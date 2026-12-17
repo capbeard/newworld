@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.env
+.env.*
+!.env.example
+newworld-handoff.zip
+newworld-handoff（Stage 3 内容包）.zip
+newworld-stage3-ready.zip
