@@ -1,0 +1,13 @@
+---
+import AppLayout from '@/layouts/AppLayout.astro';
+import SideloadHub from '@/components/SideloadHub';
+---
+
+<AppLayout
+  title="新世界 · 侧载"
+  description="iOS 官方直链小白精选、全量去重聚合与浏览器端社区源自填入口。"
+  activeTab="sideload"
+  subtitle="iOS 官方直链 · 零门槛装好工具"
+>
+  <SideloadHub client:load />
+</AppLayout>
