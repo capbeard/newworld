@@ -1,0 +1,798 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  Bell,
+  Copy,
+  Download,
+  ExternalLink,
+  Plus,
+  Search,
+  Trash2,
+  Upload,
+  X
+} from 'lucide-react';
+import {
+  STORAGE_CHANGE_EVENT,
+  addCustomSource,
+  exportBackupJson,
+  getCustomSources,
+  getDefaultPrefs,
+  getFavorites,
+  getPrefs,
+  importBackupJson,
+  removeCustomSource,
+  removeFavorite,
+  savePrefs
+} from '@/lib/storage';
+import { sanitizeHttpsUrl } from '@/lib/url';
+import {
+  FEED_CATEGORY_META,
+  type CustomSource,
+  type FavoriteRecord,
+  type FavoriteType,
+  type FeedCategory,
+  type ThemeMode,
+  type UserPrefs
+} from '@/types/contract';
+
+const CATEGORY_ORDER: FeedCategory[] = ['media', 'sideload', 'proxy', 'selfhost', 'game', 'ai'];
+
+const FAVORITE_TYPE_LABELS: Record<'all' | FavoriteType, string> = {
+  all: '全部',
+  feed: '发现',
+  guide: '教程',
+  docker: 'Docker',
+  app: '应用'
+};
+
+export default function MePanel() {
+  const [favorites, setFavorites] = useState<FavoriteRecord[]>([]);
+  const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
+  const [customSources, setCustomSources] = useState<CustomSource[]>([]);
+
+  const [favQuery, setFavQuery] = useState('');
+  const [favTypeFilter, setFavTypeFilter] = useState<'all' | FavoriteType>('all');
+
+  const [sourceUrlInput, setSourceUrlInput] = useState('');
+  const [sourceError, setSourceError] = useState<string | null>(null);
+
+  const [exportModalJson, setExportModalJson] = useState<string | null>(null);
+  const [importModalOpen, setImportModalOpen] = useState(false);
+  const [importText, setImportText] = useState('');
+  const [importFeedback, setImportFeedback] = useState<{
+    ok: boolean;
+    message: string;
+    warnings: string[];
+  } | null>(null);
+
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+
+  const showToast = useCallback((msg: string) => {
+    setToastMsg(msg);
+  }, []);
+
+  useEffect(() => {
+    if (!toastMsg) return;
+    const timer = setTimeout(() => setToastMsg(null), 2400);
+    return () => clearTimeout(timer);
+  }, [toastMsg]);
+
+  const syncAll = useCallback(() => {
+    setFavorites(getFavorites());
+    setPrefs(getPrefs());
+    setCustomSources(getCustomSources());
+  }, []);
+
+  useEffect(() => {
+    syncAll();
+    const onChange = () => syncAll();
+    window.addEventListener(STORAGE_CHANGE_EVENT, onChange);
+    window.addEventListener('storage', onChange);
+    return () => {
+      window.removeEventListener(STORAGE_CHANGE_EVENT, onChange);
+      window.removeEventListener('storage', onChange);
+    };
+  }, [syncAll]);
+
+  const filteredFavorites = useMemo(() => {
+    const q = favQuery.trim().toLowerCase();
+    return favorites.filter((item) => {
+      if (favTypeFilter !== 'all' && item.type !== favTypeFilter) return false;
+      if (!q) return true;
+      return (
+        item.snapshot.title.toLowerCase().includes(q) ||
+        item.snapshot.summary.toLowerCase().includes(q)
+      );
+    });
+  }, [favorites, favQuery, favTypeFilter]);
+
+  const copyText = async (text: string, msg: string) => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      }
+      showToast(msg);
+    } catch {
+      showToast('已生成内容，请手动复制');
+    }
+  };
+
+  const handleToggleCategory = (cat: FeedCategory) => {
+    const exists = prefs.followedCategories.includes(cat);
+    const next = exists
+      ? prefs.followedCategories.filter((c) => c !== cat)
+      : [...prefs.followedCategories, cat];
+    savePrefs({ followedCategories: next });
+    showToast(
+      cat === 'ai'
+        ? exists
+          ? '已在发现页隐藏 AI 分类'
+          : '已在发现页开启 AI 分类'
+        : '已更新关注分类'
+    );
+  };
+
+  const handleThemeChange = (mode: ThemeMode) => {
+    savePrefs({ theme: mode });
+    showToast(mode === 'dark' ? '已切换深色模式' : mode === 'light' ? '已切换浅色模式' : '已设为跟随系统');
+  };
+
+  const handleAddSource = (e: React.SyntheticEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSourceError(null);
+    const res = addCustomSource(sourceUrlInput);
+    if (!res.ok) {
+      setSourceError(res.error);
+      return;
+    }
+    setSourceUrlInput('');
+    showToast('已添加安全自填源');
+  };
+
+  const handleOpenExport = () => {
+    const payload = exportBackupJson();
+    setExportModalJson(JSON.stringify(payload, null, 2));
+  };
+
+  const handleDownloadExport = () => {
+    if (!exportModalJson) return;
+    const blob = new Blob([exportModalJson], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `newworld-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('已下载 JSON 备份文件');
+  };
+
+  const handleFileImport = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setImportText(reader.result);
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+  };
+
+  const handleConfirmImport = () => {
+    const res = importBackupJson(importText);
+    setImportFeedback(res);
+    if (res.ok) {
+      showToast(res.message);
+    }
+  };
+
+  const aiEnabled = prefs.followedCategories.includes('ai');
+
+  return (
+    <div className="space-y-3">
+      {/* 顶部 3 格概览（无证书提醒） */}
+      <section className="grid grid-cols-3 gap-2 text-center">
+        <div
+          className="rounded-2xl border p-2.5"
+          style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+        >
+          <div className="text-base font-semibold">{favorites.length}</div>
+          <div className="text-xs" style={{ color: 'var(--nw-muted)' }}>
+            收藏快照
+          </div>
+        </div>
+        <div
+          className="rounded-2xl border p-2.5"
+          style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+        >
+          <div className="text-base font-semibold">{customSources.length}</div>
+          <div className="text-xs" style={{ color: 'var(--nw-muted)' }}>
+            自填源
+          </div>
+        </div>
+        <div
+          className="rounded-2xl border p-2.5"
+          style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+        >
+          <div className="text-base font-semibold">{prefs.followedCategories.length} 类</div>
+          <div className="text-xs" style={{ color: 'var(--nw-muted)' }}>
+            关注分类
+          </div>
+        </div>
+      </section>
+
+      {/* 收藏夹 */}
+      <section
+        className="rounded-2xl border p-3.5 space-y-2.5"
+        style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold">收藏夹</h2>
+          <div className="relative w-36">
+            <Search
+              size={13}
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              style={{ color: 'var(--nw-muted)' }}
+            />
+            <input
+              type="search"
+              value={favQuery}
+              onChange={(e) => setFavQuery(e.target.value)}
+              placeholder="搜索收藏..."
+              className="w-full pl-7 pr-2.5 py-1 rounded-lg border text-xs outline-none"
+              style={{
+                backgroundColor: 'var(--nw-bg)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            />
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
+          {(['all', 'feed', 'guide', 'docker', 'app'] as const).map((t) => {
+            const active = favTypeFilter === t;
+            return (
+              <button
+                key={t}
+                type="button"
+                onClick={() => setFavTypeFilter(t)}
+                className="shrink-0 px-2.5 py-1 rounded-full text-xs transition-colors"
+                style={
+                  active
+                    ? {
+                        backgroundColor: 'var(--nw-gold)',
+                        color: 'var(--nw-gold-fg)',
+                        fontWeight: 600
+                      }
+                    : {
+                        backgroundColor: 'var(--nw-pill)',
+                        color: 'var(--nw-muted)'
+                      }
+                }
+              >
+                {FAVORITE_TYPE_LABELS[t]}
+              </button>
+            );
+          })}
+        </div>
+
+        {filteredFavorites.length === 0 ? (
+          <div className="py-4 text-center text-xs" style={{ color: 'var(--nw-muted)' }}>
+            暂无匹配收藏，在「发现」页点击书签即可保存离线快照。
+          </div>
+        ) : (
+          <div className="divide-y" style={{ borderColor: 'var(--nw-border)' }}>
+            {filteredFavorites.map((fav) => {
+              const catMeta =
+                FEED_CATEGORY_META[fav.snapshot.category as FeedCategory] || null;
+              const safeUrl = sanitizeHttpsUrl(fav.snapshot.url);
+              return (
+                <div
+                  key={`${fav.type}-${fav.id}`}
+                  className="py-2.5 flex items-start justify-between gap-2 text-xs"
+                  style={{ borderColor: 'var(--nw-border)' }}
+                >
+                  <div className="min-w-0 space-y-1">
+                    <div className="font-medium leading-snug">{fav.snapshot.title}</div>
+                    <div
+                      className="flex flex-wrap items-center gap-1.5"
+                      style={{ color: 'var(--nw-muted)' }}
+                    >
+                      <span>{catMeta ? catMeta.label : fav.snapshot.category}</span>
+                      <span>· 快照已保存（离线可读）</span>
+                      {safeUrl && (
+                        <a
+                          href={safeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-0.5 underline underline-offset-4"
+                          style={{ color: 'var(--nw-text)' }}
+                        >
+                          <span>原链接</span>
+                          <ExternalLink size={11} />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label={`移除 ${fav.snapshot.title}`}
+                    onClick={() => {
+                      removeFavorite(fav.type, fav.id);
+                      showToast('已移除收藏');
+                    }}
+                    className="shrink-0 p-1.5 rounded-lg border"
+                    style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+                  >
+                    <Trash2 size={13} />
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      {/* Telegram Bot 更新提醒 */}
+      <section
+        className="rounded-2xl border p-3.5 space-y-2.5"
+        style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5">
+              <Bell size={14} style={{ color: 'var(--nw-muted)' }} />
+              <h2 className="text-sm font-semibold">Telegram Bot 更新提醒</h2>
+            </div>
+            <p className="text-xs mt-0.5" style={{ color: 'var(--nw-muted)' }}>
+              仅推收藏项目新版动态，克制不刷屏（Stage 4 接入正式 Bot）
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              savePrefs({ botRemindersEnabled: !prefs.botRemindersEnabled });
+              showToast(!prefs.botRemindersEnabled ? '已开启提醒偏好' : '已关闭提醒偏好');
+            }}
+            className="shrink-0 px-3 py-1 rounded-full text-xs font-medium"
+            style={
+              prefs.botRemindersEnabled
+                ? {
+                    backgroundColor: 'var(--nw-gold)',
+                    color: 'var(--nw-gold-fg)',
+                    fontWeight: 600
+                  }
+                : {
+                    backgroundColor: 'var(--nw-pill)',
+                    color: 'var(--nw-muted)'
+                  }
+            }
+          >
+            {prefs.botRemindersEnabled ? '已开启' : '已关闭'}
+          </button>
+        </div>
+
+        <div
+          className="flex items-center justify-between pt-2 border-t text-xs"
+          style={{ borderColor: 'var(--nw-border)' }}
+        >
+          <span style={{ color: 'var(--nw-muted)' }}>绑定占位：/bind nw_preview</span>
+          <button
+            type="button"
+            onClick={() => void copyText('/bind nw_preview', '已复制 Bot 绑定占位指令')}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs"
+            style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-text)' }}
+          >
+            <Copy size={12} />
+            <span>复制指令</span>
+          </button>
+        </div>
+      </section>
+
+      {/* 关注分类开关 */}
+      <section
+        className="rounded-2xl border p-3.5 space-y-2.5"
+        style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-semibold">关注分类：在发现页显示 AI</h2>
+            <p className="text-xs mt-0.5" style={{ color: 'var(--nw-muted)' }}>
+              默认关闭以聚焦影视、自建、代理与侧载
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => handleToggleCategory('ai')}
+            className="shrink-0 px-3 py-1 rounded-full text-xs font-medium"
+            style={
+              aiEnabled
+                ? {
+                    backgroundColor: 'var(--nw-gold)',
+                    color: 'var(--nw-gold-fg)',
+                    fontWeight: 600
+                  }
+                : {
+                    backgroundColor: 'var(--nw-pill)',
+                    color: 'var(--nw-muted)'
+                  }
+            }
+          >
+            {aiEnabled ? '已显示' : '已隐藏'}
+          </button>
+        </div>
+
+        <div className="pt-2 border-t flex flex-wrap gap-1.5" style={{ borderColor: 'var(--nw-border)' }}>
+          {CATEGORY_ORDER.filter((c) => c !== 'ai').map((cat) => {
+            const on = prefs.followedCategories.includes(cat);
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => handleToggleCategory(cat)}
+                className="px-2.5 py-1 rounded-full border text-xs transition-colors"
+                style={
+                  on
+                    ? {
+                        backgroundColor: FEED_CATEGORY_META[cat].bg,
+                        color: FEED_CATEGORY_META[cat].fg,
+                        borderColor: FEED_CATEGORY_META[cat].border
+                      }
+                    : {
+                        backgroundColor: 'var(--nw-bg)',
+                        color: 'var(--nw-muted)',
+                        borderColor: 'var(--nw-border)'
+                      }
+                }
+              >
+                {FEED_CATEGORY_META[cat].label}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 自填社区源管理 */}
+      <section
+        className="rounded-2xl border p-3.5 space-y-2.5"
+        style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+      >
+        <div>
+          <h2 className="text-sm font-semibold">我的自填源（{customSources.length}）</h2>
+          <p className="text-xs mt-0.5" style={{ color: 'var(--nw-muted)' }}>
+            仅支持 https:// 地址，保存在本地浏览器，不经过服务端中转
+          </p>
+        </div>
+
+        <form onSubmit={handleAddSource} className="flex gap-2">
+          <input
+            type="url"
+            value={sourceUrlInput}
+            onChange={(e) => setSourceUrlInput(e.target.value)}
+            placeholder="https://example.com/source.json"
+            className="flex-1 min-w-0 px-3 py-1.5 rounded-xl border text-xs outline-none"
+            style={{
+              backgroundColor: 'var(--nw-bg)',
+              borderColor: 'var(--nw-border)',
+              color: 'var(--nw-text)'
+            }}
+          />
+          <button
+            type="submit"
+            className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-medium"
+            style={{
+              backgroundColor: 'var(--nw-surface)',
+              borderColor: 'var(--nw-border)',
+              color: 'var(--nw-text)'
+            }}
+          >
+            <Plus size={13} />
+            <span>添加</span>
+          </button>
+        </form>
+
+        {sourceError && <p className="text-xs text-red-400">{sourceError}</p>}
+
+        {customSources.length > 0 && (
+          <div className="divide-y" style={{ borderColor: 'var(--nw-border)' }}>
+            {customSources.map((src) => (
+              <div
+                key={src.id}
+                className="py-2 flex items-center justify-between gap-2 text-xs"
+                style={{ borderColor: 'var(--nw-border)' }}
+              >
+                <div className="min-w-0">
+                  <div className="font-medium truncate">{src.name}</div>
+                  <div className="truncate" style={{ color: 'var(--nw-muted)' }}>
+                    {src.url}
+                  </div>
+                </div>
+                <div className="shrink-0 flex items-center gap-1">
+                  <button
+                    type="button"
+                    aria-label="复制源地址"
+                    onClick={() => void copyText(src.url, '已复制源地址')}
+                    className="p-1.5 rounded-lg border"
+                    style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+                  >
+                    <Copy size={12} />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="删除源"
+                    onClick={() => {
+                      removeCustomSource(src.id);
+                      showToast('已删除自填源');
+                    }}
+                    className="p-1.5 rounded-lg border"
+                    style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+                  >
+                    <Trash2 size={12} />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* 外观与数据备份 */}
+      <section
+        className="rounded-2xl border p-3.5 space-y-3"
+        style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold">外观模式</h2>
+          <div
+            className="inline-flex rounded-full p-0.5 border text-xs"
+            style={{ backgroundColor: 'var(--nw-bg)', borderColor: 'var(--nw-border)' }}
+          >
+            {(
+              [
+                { id: 'dark', label: '深色' },
+                { id: 'light', label: '浅色' },
+                { id: 'system', label: '系统' }
+              ] as const
+            ).map((opt) => {
+              const active = prefs.theme === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => handleThemeChange(opt.id)}
+                  className="px-2.5 py-1 rounded-full transition-colors"
+                  style={
+                    active
+                      ? {
+                          backgroundColor: 'var(--nw-gold)',
+                          color: 'var(--nw-gold-fg)',
+                          fontWeight: 600
+                        }
+                      : { color: 'var(--nw-muted)' }
+                  }
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="pt-2.5 border-t space-y-2" style={{ borderColor: 'var(--nw-border)' }}>
+          <div>
+            <h3 className="text-sm font-semibold">数据备份与迁移（JSON）</h3>
+            <p className="text-xs mt-0.5" style={{ color: 'var(--nw-muted)' }}>
+              防 iOS 主屏幕 PWA 存储隔离或换设备丢失收藏与自填源
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={handleOpenExport}
+              className="inline-flex items-center justify-center gap-1.5 py-2 rounded-xl border text-xs font-medium"
+              style={{
+                backgroundColor: 'var(--nw-surface)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            >
+              <Download size={13} />
+              <span>导出 JSON</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setImportFeedback(null);
+                setImportModalOpen(true);
+              }}
+              className="inline-flex items-center justify-center gap-1.5 py-2 rounded-xl border text-xs font-medium"
+              style={{
+                backgroundColor: 'var(--nw-surface)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            >
+              <Upload size={13} />
+              <span>导入恢复</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 导出 JSON 抽屉 */}
+      {exportModalJson && (
+        <div
+          className="fixed inset-0 z-40 bg-black/60 flex items-end justify-center"
+          onClick={() => setExportModalJson(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="导出数据"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[480px] max-h-[82dvh] rounded-t-2xl border-t p-4 overflow-y-auto space-y-3 shadow-2xl"
+            style={{
+              backgroundColor: 'var(--nw-sheet-bg)',
+              borderColor: 'var(--nw-border)',
+              paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
+            }}
+          >
+            <div
+              className="flex items-center justify-between pb-2 border-b"
+              style={{ borderColor: 'var(--nw-border)' }}
+            >
+              <h3 className="text-sm font-semibold">导出备份（version: 2）</h3>
+              <button
+                type="button"
+                onClick={() => setExportModalJson(null)}
+                className="p-1 rounded-lg border"
+                style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+              >
+                <X size={15} />
+              </button>
+            </div>
+            <pre
+              className="p-3 rounded-xl border font-mono text-xs overflow-x-auto max-h-60"
+              style={{
+                backgroundColor: 'var(--nw-bg)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-muted)'
+              }}
+            >
+              {exportModalJson}
+            </pre>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => void copyText(exportModalJson, '已复制完整备份 JSON')}
+                className="py-2 rounded-xl border text-xs font-medium"
+                style={{
+                  backgroundColor: 'var(--nw-surface)',
+                  borderColor: 'var(--nw-border)',
+                  color: 'var(--nw-text)'
+                }}
+              >
+                一键复制
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadExport}
+                className="py-2 rounded-xl text-xs font-semibold"
+                style={{ backgroundColor: 'var(--nw-gold)', color: 'var(--nw-gold-fg)' }}
+              >
+                下载 .json 文件
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 导入 JSON 抽屉 */}
+      {importModalOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/60 flex items-end justify-center"
+          onClick={() => setImportModalOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="导入恢复"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[480px] max-h-[82dvh] rounded-t-2xl border-t p-4 overflow-y-auto space-y-3 shadow-2xl"
+            style={{
+              backgroundColor: 'var(--nw-sheet-bg)',
+              borderColor: 'var(--nw-border)',
+              paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
+            }}
+          >
+            <div
+              className="flex items-center justify-between pb-2 border-b"
+              style={{ borderColor: 'var(--nw-border)' }}
+            >
+              <h3 className="text-sm font-semibold">导入恢复（JSON）</h3>
+              <button
+                type="button"
+                onClick={() => setImportModalOpen(false)}
+                className="p-1 rounded-lg border"
+                style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+              >
+                <X size={15} />
+              </button>
+            </div>
+            <p className="text-xs" style={{ color: 'var(--nw-muted)' }}>
+              支持 version 1 或 2 备份文件；自动校验 https:// 协议并忽略未知字段。
+            </p>
+            <label
+              className="block w-full py-2 px-3 rounded-xl border text-xs text-center cursor-pointer"
+              style={{
+                backgroundColor: 'var(--nw-surface)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            >
+              选择本地 .json 文件
+              <input
+                type="file"
+                accept="application/json,.json"
+                onChange={handleFileImport}
+                className="hidden"
+              />
+            </label>
+            <textarea
+              rows={5}
+              value={importText}
+              onChange={(e) => setImportText(e.target.value)}
+              placeholder='粘贴备份 JSON，例如 {"version":2,"favorites":[],"customSources":[]}'
+              className="w-full p-2.5 rounded-xl border font-mono text-xs outline-none"
+              style={{
+                backgroundColor: 'var(--nw-bg)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            />
+            {importFeedback && (
+              <div
+                className="p-2.5 rounded-xl border text-xs space-y-1"
+                style={{
+                  backgroundColor: 'var(--nw-surface)',
+                  borderColor: 'var(--nw-border)'
+                }}
+              >
+                <div className={importFeedback.ok ? 'text-emerald-400' : 'text-red-400'}>
+                  {importFeedback.message}
+                </div>
+                {importFeedback.warnings.map((w, i) => (
+                  <div key={i} style={{ color: 'var(--nw-muted)' }}>
+                    {w}
+                  </div>
+                ))}
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={handleConfirmImport}
+              className="w-full py-2.5 rounded-xl text-xs font-semibold"
+              style={{ backgroundColor: 'var(--nw-gold)', color: 'var(--nw-gold-fg)' }}
+            >
+              校验并恢复数据
+            </button>
+          </div>
+        </div>
+      )}
+
+      {toastMsg && (
+        <div
+          role="status"
+          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-3.5 py-1.5 rounded-full text-xs font-medium border shadow-lg whitespace-nowrap"
+          style={{
+            backgroundColor: 'var(--nw-surface)',
+            borderColor: 'var(--nw-gold-border)',
+            color: 'var(--nw-text)'
+          }}
+        >
+          {toastMsg}
+        </div>
+      )}
+    </div>
+  );
+}
