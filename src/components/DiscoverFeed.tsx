@@ -13,11 +13,13 @@ import {
   getDefaultPrefs,
   getFavorites,
   getPrefs,
+  savePrefs,
   toggleFavorite
 } from '@/lib/storage';
 import { formatRelativeTime } from '@/lib/time';
 import { sanitizeHttpsUrl, sanitizeSafeHref } from '@/lib/url';
 import {
+  DEFAULT_FOLLOWED_CATEGORIES,
   FEED_CATEGORY_META,
   type FeedCategory,
   type FeedItem,
@@ -264,13 +266,31 @@ export default function DiscoverFeed() {
       {/* 空状态 */}
       {!loading && !error && visibleItems.length === 0 && (
         <div
-          className="rounded-2xl border p-6 text-center space-y-2"
+          className="rounded-2xl border p-6 text-center space-y-3"
           style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
         >
           <p className="text-sm font-medium">当前分类下暂无新内容</p>
           <p className="text-xs" style={{ color: 'var(--nw-muted)' }}>
             可切换顶部「全部」查看其他分类，或前往「我的」调整关注的分类开关。
           </p>
+          {items.length > 0 && prefs.followedCategories.length === 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                savePrefs({ followedCategories: [...DEFAULT_FOLLOWED_CATEGORIES] });
+                setSelectedCategory('all');
+                showToast('已恢复默认关注分类');
+              }}
+              className="inline-flex items-center justify-center px-3.5 py-2 rounded-xl border text-xs font-medium"
+              style={{
+                backgroundColor: 'var(--nw-surface)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            >
+              恢复默认关注分类
+            </button>
+          )}
         </div>
       )}
 
