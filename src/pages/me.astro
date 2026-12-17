@@ -1,0 +1,13 @@
+---
+import AppLayout from '@/layouts/AppLayout.astro';
+import MePanel from '@/components/MePanel';
+---
+
+<AppLayout
+  title="新世界 · 我的"
+  description="管理收藏快照、Bot 提醒偏好、关注分类与 JSON 数据导入导出。"
+  activeTab="me"
+  subtitle="收藏快照 · Bot 提醒 · 备份迁移"
+>
+  <MePanel client:load />
+</AppLayout>
