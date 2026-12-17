@@ -1,5 +1,14 @@
-const CACHE_NAME = 'nw-cache-v3';
-const APP_SHELL = ['/', '/build', '/sideload', '/me', '/manifest.webmanifest'];
+const CACHE_NAME = 'nw-cache-v4';
+const APP_SHELL = [
+  '/',
+  '/build',
+  '/sideload',
+  '/me',
+  '/manifest.webmanifest',
+  '/data/feed/latest.json',
+  '/data/apps/ios.json',
+  '/data/apps/docker.json'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -18,6 +27,20 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+function isHtmlRequest(request) {
+  if (request.mode === 'navigate') return true;
+  const accept = request.headers.get('accept') || '';
+  return accept.includes('text/html');
+}
+
+function isStaticImmutable(pathname) {
+  return (
+    pathname.startsWith('/_astro/') ||
+    pathname.startsWith('/icons/') ||
+    pathname.startsWith('/images/')
+  );
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -25,6 +48,51 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // HTML 导航强制 Network-First，避免旧 HTML 引用已淘汰的 hashed JS
+  if (isHtmlRequest(request)) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        fetch(request)
+          .then((response) => {
+            if (response && response.ok) {
+              cache.put(request, response.clone());
+            }
+            return response;
+          })
+          .catch(() =>
+            cache.match(request).then(
+              (cached) =>
+                cached ||
+                new Response('离线状态下暂无缓存页面，请联网后重试。', {
+                  status: 503,
+                  headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+                })
+            )
+          )
+      )
+    );
+    return;
+  }
+
+  // 构建产物静态资源 Cache-First
+  if (isStaticImmutable(url.pathname)) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(request).then((cached) => {
+          if (cached) return cached;
+          return fetch(request).then((response) => {
+            if (response && response.ok) {
+              cache.put(request, response.clone());
+            }
+            return response;
+          });
+        })
+      )
+    );
+    return;
+  }
+
+  // 运行时 JSON 与其他同源 GET 走 stale-while-revalidate
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) =>
       cache.match(request).then((cached) => {
@@ -37,7 +105,13 @@ self.addEventListener('fetch', (event) => {
           })
           .catch(() => cached);
 
-        return cached || networkPromise;
+        return cached || networkPromise.then((res) => {
+          if (res) return res;
+          return new Response(JSON.stringify({ error: 'offline' }), {
+            status: 503,
+            headers: { 'Content-Type': 'application/json; charset=utf-8' }
+          });
+        });
       })
     )
   );
