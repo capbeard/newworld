@@ -1,0 +1,6 @@
+{ "version": 1, "updatedAt": "2026-12-17T12:00:00Z", "items": [
+  { "id": "emby", "name": "Emby", "summary": "家庭影院服务器，4K 直放、刮削海报墙", "scene": "media", "difficulty": 2, "repoUrl": "https://emby.media", "stars": null, "lastReleaseAt": null },
+  { "id": "lucky", "name": "Lucky", "summary": "反代 + DDNS + Cloudflare 隧道一站式", "scene": "proxy", "difficulty": 2, "repoUrl": "https://github.com/gdy666/lucky", "stars": null, "lastReleaseAt": null },
+  { "id": "mihomo", "name": "mihomo", "summary": "代理内核，NAS 全屋分流", "scene": "proxy", "difficulty": 3, "repoUrl": "https://github.com/MetaCubeX/mihomo", "stars": null, "lastReleaseAt": null },
+  { "id": "tgto-drive", "name": "TgtoDrive", "summary": "网盘挂载与 Emby 反代，大流量走 CDN", "scene": "media", "difficulty": 3, "repoUrl": null, "stars": null, "lastReleaseAt": null }
+] }
