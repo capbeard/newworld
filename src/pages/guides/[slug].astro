@@ -1,0 +1,175 @@
+---
+import { getCollection, render } from 'astro:content';
+import AppLayout from '@/layouts/AppLayout.astro';
+import GuideActions from '@/components/GuideActions';
+import { DIFFICULTY_LABELS, FEED_CATEGORY_META, type GuideSummary } from '@/types/contract';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('guides');
+  return entries.map((entry) => ({
+    params: { slug: entry.id.replace(/\.md$/, '') },
+    props: { entry }
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const slug = entry.id.replace(/\.md$/, '');
+const guideSummary: GuideSummary = {
+  slug,
+  title: entry.data.title,
+  summary: entry.data.summary,
+  category: entry.data.category,
+  difficulty: entry.data.difficulty,
+  minutes: entry.data.minutes,
+  updatedAt: entry.data.updatedAt,
+  cover: entry.data.cover,
+  aiPrompt: entry.data.aiPrompt,
+  tags: entry.data.tags,
+  featured: entry.data.featured
+};
+
+const catMeta = FEED_CATEGORY_META[entry.data.category];
+---
+
+<AppLayout
+  title={`${entry.data.title} · 新世界`}
+  description={entry.data.summary}
+  activeTab="build"
+  subtitle="实录教程 · 照着一步步搭出来"
+  ogImage={entry.data.cover}
+>
+  <article class="space-y-4">
+    <div>
+      <a
+        href="/build"
+        class="inline-flex items-center gap-1 text-xs underline underline-offset-4"
+        style="color: var(--nw-muted);"
+      >
+        &lsaquo; 返回搭建列表
+      </a>
+    </div>
+
+    <header
+      class="rounded-2xl border p-4 space-y-3"
+      style="background-color: var(--nw-card); border-color: var(--nw-border);"
+    >
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span
+          class="px-2 py-0.5 rounded-full font-medium border"
+          style={`background-color:${catMeta.bg}; color:${catMeta.fg}; border-color:${catMeta.border};`}
+        >
+          {catMeta.label}
+        </span>
+        <span style="color: var(--nw-muted);">
+          {DIFFICULTY_LABELS[entry.data.difficulty]} · 约 {entry.data.minutes} 分钟
+        </span>
+        <span style="color: var(--nw-muted);">· 更新于 {entry.data.updatedAt}</span>
+      </div>
+
+      <h1 class="text-lg font-bold leading-snug">{entry.data.title}</h1>
+      <p class="text-xs leading-relaxed" style="color: var(--nw-muted);">
+        {entry.data.summary}
+      </p>
+
+      {
+        entry.data.cover && (
+          <div class="overflow-hidden rounded-xl border" style="border-color: var(--nw-border);">
+            <img
+              src={entry.data.cover}
+              alt={entry.data.title}
+              class="w-full h-40 object-cover"
+              loading="eager"
+            />
+          </div>
+        )
+      }
+
+      {
+        entry.data.tags && entry.data.tags.length > 0 && (
+          <div class="flex flex-wrap gap-1.5">
+            {entry.data.tags.map((tag: string) => (
+              <span
+                class="px-2 py-0.5 rounded-md border text-xs"
+                style="border-color: var(--nw-border); color: var(--nw-muted);"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        )
+      }
+    </header>
+
+    <GuideActions client:load guide={guideSummary} />
+
+    <div
+      class="nw-prose rounded-2xl border p-4"
+      style="background-color: var(--nw-card); border-color: var(--nw-border);"
+    >
+      <Content />
+    </div>
+
+    <!-- 轻量反馈入口（替代重评论系统） -->
+    <section
+      class="rounded-2xl border p-4 space-y-2"
+      style="background-color: var(--nw-card); border-color: var(--nw-border);"
+    >
+      <h2 class="text-sm font-semibold">遇到卡点或有更好的避坑经验？</h2>
+      <p class="text-xs leading-relaxed" style="color: var(--nw-muted);">
+        前期不开放站内匿名评论区，避免广告和失效链接刷屏。你可以复制上方「AI 一句话部署词」让 AI 协助排错，或前往后续开放的社区交流群提交纠错。
+      </p>
+      <div class="pt-1 flex items-center gap-2">
+        <a
+          href="/build"
+          class="px-3 py-1.5 rounded-xl border text-xs font-medium"
+          style="background-color: var(--nw-surface); border-color: var(--nw-border); color: var(--nw-text);"
+        >
+          查看其他 Docker 项目
+        </a>
+        <a
+          href="/"
+          class="px-3 py-1.5 rounded-xl border text-xs font-medium"
+          style="border-color: var(--nw-border); color: var(--nw-muted);"
+        >
+          回到发现页
+        </a>
+      </div>
+    </section>
+  </article>
+
+  <script is:inline>
+    (function () {
+      var blocks = document.querySelectorAll('.nw-prose pre');
+      blocks.forEach(function (pre) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = '复制代码';
+        btn.style.position = 'absolute';
+        btn.style.top = '0.45rem';
+        btn.style.right = '0.5rem';
+        btn.style.padding = '0.18rem 0.55rem';
+        btn.style.fontSize = '0.75rem';
+        btn.style.borderRadius = '0.5rem';
+        btn.style.border = '1px solid var(--nw-border)';
+        btn.style.backgroundColor = 'var(--nw-surface)';
+        btn.style.color = 'var(--nw-text)';
+        btn.style.cursor = 'pointer';
+        btn.addEventListener('click', function () {
+          var codeEl = pre.querySelector('code');
+          var text = codeEl ? codeEl.textContent || '' : pre.textContent || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              btn.textContent = '已复制';
+              setTimeout(function () {
+                btn.textContent = '复制代码';
+              }, 1600);
+            }).catch(function () {});
+          }
+        });
+        pre.appendChild(btn);
+      });
+    })();
+  </script>
+</AppLayout>
