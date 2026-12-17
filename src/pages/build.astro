@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import AppLayout from '@/layouts/AppLayout.astro';
+import BuildHub from '@/components/BuildHub';
+import type { GuideSummary } from '@/types/contract';
+
+const rawGuides = await getCollection('guides');
+
+const guides: GuideSummary[] = rawGuides
+  .map((entry) => ({
+    slug: entry.id.replace(/\.md$/, ''),
+    title: entry.data.title,
+    summary: entry.data.summary,
+    category: entry.data.category,
+    difficulty: entry.data.difficulty,
+    minutes: entry.data.minutes,
+    updatedAt: entry.data.updatedAt,
+    cover: entry.data.cover,
+    aiPrompt: entry.data.aiPrompt,
+    tags: entry.data.tags,
+    featured: entry.data.featured
+  }))
+  .sort((a, b) => {
+    if (Boolean(a.featured) !== Boolean(b.featured)) {
+      return a.featured ? -1 : 1;
+    }
+    return b.updatedAt.localeCompare(a.updatedAt);
+  });
+---
+
+<AppLayout
+  title="新世界 · 搭建"
+  description="标杆实录教程、Docker 按场景推荐与 AI 一句话部署提示词。"
+  activeTab="build"
+  subtitle="实录教程与 AI 一句话部署提示词"
+>
+  <BuildHub client:load guides={guides} />
+</AppLayout>
