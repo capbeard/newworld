@@ -140,6 +140,16 @@ export default function MePanel() {
 
   useEffect(() => {
     syncAll();
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('filter') === 'updatable') {
+        setFavSectionOpen(true);
+        setOnlyUpdatable(true);
+        setOpenFavGroups({ feed: true, app: true, docker: true, other: true });
+      }
+    } catch {
+      // Ignore URLSearchParams errors
+    }
     void fetchSiteConfig().then(setSiteConfig);
     const onChange = () => syncAll();
     window.addEventListener(STORAGE_CHANGE_EVENT, onChange);
@@ -233,6 +243,20 @@ export default function MePanel() {
     () => favorites.filter((f) => isFavUpdatable(f)).length,
     [favorites, isFavUpdatable]
   );
+
+  useEffect(() => {
+    const hasDownloaded = favorites.some((f) => Boolean(f.downloadedVersion));
+    if (hasDownloaded && Object.keys(latestMap).length === 0) return;
+    try {
+      localStorage.setItem('nw:updatable-count:v1', String(updatableCount));
+      const badgeEl = document.getElementById('nw-me-badge');
+      const linkEl = document.getElementById('nw-nav-me') as HTMLAnchorElement | null;
+      if (badgeEl) badgeEl.classList.toggle('hidden', updatableCount <= 0);
+      if (linkEl) linkEl.setAttribute('href', updatableCount > 0 ? '/me?filter=updatable' : '/me');
+    } catch {
+      // Ignore storage errors
+    }
+  }, [favorites, latestMap, updatableCount]);
 
   const favoriteGroupCounts = useMemo(() => {
     const counts = { feed: 0, app: 0, docker: 0, other: 0 };
@@ -478,7 +502,7 @@ export default function MePanel() {
     showToast(`当前已是最新版本 v${latest.appVersion}`);
   };
 
-  const appVersion = siteConfig?.appVersion || '1.5.0';
+  const appVersion = siteConfig?.appVersion || '1.6.0';
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig?.repoUrl);
   const safeGroupUrl = sanitizeHttpsUrl(
     siteConfig?.telegramGroupUrl || siteConfig?.telegramFeedbackUrl

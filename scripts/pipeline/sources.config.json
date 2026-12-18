@@ -135,16 +135,18 @@
       "handle": "zaihuapd",
       "name": "在花科技圈",
       "avatarUrl": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "enabled": false,
-      "note": "纯科技新闻频道已按 v1.4.0 策略停用，聚焦软件热榜"
+      "enabled": true,
+      "limit": 10,
+      "note": "v1.6.0 恢复频道动态，与软件热榜并存并按同源打散限流"
     },
     {
       "id": "tg-xsbb",
       "handle": "me888888888888",
       "name": "小声逼逼",
       "avatarUrl": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
-      "enabled": false,
-      "note": "纯科技新闻频道已按 v1.4.0 策略停用，聚焦软件热榜"
+      "enabled": true,
+      "limit": 10,
+      "note": "v1.6.0 恢复频道动态，与软件热榜并存并按同源打散限流"
     }
   ],
   "rssFeeds": [

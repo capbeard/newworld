@@ -1,12 +1,8 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bookmark,
-  BookOpen,
-  CheckCircle2,
   ChevronDown,
-  ChevronRight,
   ChevronUp,
-  Compass,
   Copy,
   ExternalLink,
   RefreshCw,
@@ -23,8 +19,8 @@ import {
   sortDockerByDualRank
 } from '@/lib/data';
 
-const CuratedServicesSection = lazy(() => import('./CuratedServicesSection'));
 const OnboardingModal = lazy(() => import('./OnboardingModal'));
+const RoadmapGuideSheet = lazy(() => import('./selfhost/RoadmapGuideSheet'));
 import { searchGitHubRepos, type GitHubRepoHit } from '@/lib/githubSearch';
 import {
   STORAGE_CHANGE_EVENT,
@@ -51,7 +47,7 @@ interface Props {
   guidesMap: Record<string, GuideSummary>;
 }
 
-type SelfhostTab = 'dual' | 'usecases' | 'roadmap';
+type SelfhostTab = 'dual' | 'usecases';
 
 const DOCKER_PAGE_SIZE = 20;
 
@@ -246,7 +242,7 @@ export default function SelfhostHub({ guidesMap }: Props) {
     () => visibleProjects.slice(0, visibleCount),
     [visibleProjects, visibleCount]
   );
-  const hasMoreProjects = activeTab !== 'roadmap' && visibleCount < visibleProjects.length;
+  const hasMoreProjects = visibleCount < visibleProjects.length;
 
   useEffect(() => {
     const el = loadMoreRef.current;
@@ -321,8 +317,7 @@ export default function SelfhostHub({ guidesMap }: Props) {
 
   const primaryTabs: Array<{ id: SelfhostTab; label: string }> = [
     { id: 'dual', label: '双榜热门' },
-    { id: 'usecases', label: '按用途' },
-    { id: 'roadmap', label: '入门路线' }
+    { id: 'usecases', label: '按用途' }
   ];
 
   return (
@@ -412,9 +407,8 @@ export default function SelfhostHub({ guidesMap }: Props) {
         )}
       </div>
 
-      {/* 站内搜索 + GitHub Docker 搜索（入门路线页隐藏以保持聚焦） */}
-      {activeTab !== 'roadmap' && (
-        <div className="space-y-2">
+      {/* 站内搜索 + GitHub Docker 搜索 */}
+      <div className="space-y-2">
           <div className="flex items-center gap-2">
             <div className="relative flex-1 min-w-0">
               <Search
@@ -455,29 +449,6 @@ export default function SelfhostHub({ guidesMap }: Props) {
               </button>
             )}
           </div>
-
-          {!loading && !error && (
-            <button
-              type="button"
-              onClick={() => setActiveTab('roadmap')}
-              className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs transition-colors"
-              style={{
-                backgroundColor: 'var(--nw-card)',
-                borderColor: 'var(--nw-gold-border)',
-                color: 'var(--nw-text)'
-              }}
-            >
-              <span className="inline-flex items-center gap-1.5 min-w-0 truncate">
-                <Compass size={13} style={{ color: 'var(--nw-gold)' }} className="shrink-0" />
-                <span className="truncate">
-                  新手先看：选机 → 装系统 → 网络 → 备份 → 首个容器（5 步入门路线）
-                </span>
-              </span>
-              <span className="shrink-0 font-medium" style={{ color: 'var(--nw-gold)' }}>
-                查看 &rsaquo;
-              </span>
-            </button>
-          )}
 
         {ghState && (
           <section
@@ -611,8 +582,7 @@ export default function SelfhostHub({ guidesMap }: Props) {
             )}
           </section>
         )}
-        </div>
-      )}
+      </div>
 
       {/* 骨架屏 */}
       {loading && (
@@ -656,166 +626,8 @@ export default function SelfhostHub({ guidesMap }: Props) {
         </div>
       )}
 
-      {/* 独立入门路线视图（选机 → 装系统 → 网络 → 备份 → 首个容器） */}
-      {!loading && !error && activeTab === 'roadmap' && (
-        <div className="space-y-3">
-          <div
-            className="rounded-2xl border p-3.5 space-y-1.5"
-            style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-gold-border)' }}
-          >
-            <div className="flex items-center gap-1.5 text-sm font-semibold">
-              <Compass size={15} style={{ color: 'var(--nw-gold)' }} />
-              <span>{roadmap?.title || '私服零基础五步入门路线'}</span>
-            </div>
-            <p className="text-xs leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
-              {roadmap?.subtitle ||
-                '前置条件独立成线：选机 → 装系统 → 网络 → 备份 → 首个容器。旗舰教程由 AI 撰写，通用文档均标注外部出处与日期。'}
-            </p>
-          </div>
-
-          {(roadmap?.steps || []).map((step) => (
-            <section
-              key={step.id}
-              className="rounded-2xl border p-3.5 space-y-2.5"
-              style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
-            >
-              <div className="space-y-0.5">
-                <h2 className="text-sm font-semibold">{step.title}</h2>
-                <p className="text-xs font-medium" style={{ color: 'var(--nw-gold)' }}>
-                  {step.subtitle}
-                </p>
-              </div>
-
-              <p className="text-xs leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
-                {step.summary}
-              </p>
-
-              {step.checklist && step.checklist.length > 0 && (
-                <ul className="space-y-1 text-xs" style={{ color: 'var(--nw-text)' }}>
-                  {step.checklist.map((pt, i) => (
-                    <li key={i} className="flex items-start gap-1.5 leading-relaxed">
-                      <CheckCircle2
-                        size={13}
-                        className="shrink-0 mt-0.5"
-                        style={{ color: 'var(--nw-gold)' }}
-                      />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              {step.flagshipGuides && step.flagshipGuides.length > 0 && (
-                <div className="space-y-1.5 pt-1">
-                  <div className="text-xs font-medium">站内旗舰教程</div>
-                  {step.flagshipGuides.map((fg) => {
-                    const gMeta = guidesMap[fg.slug];
-                    return (
-                      <a
-                        key={fg.slug}
-                        href={`/guides/${fg.slug}`}
-                        className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs transition-colors"
-                        style={{
-                          backgroundColor: 'var(--nw-surface)',
-                          borderColor: 'var(--nw-border)',
-                          color: 'var(--nw-text)'
-                        }}
-                      >
-                        <div className="min-w-0 space-y-0.5">
-                          <div className="flex items-center gap-1.5 min-w-0">
-                            <BookOpen
-                              size={13}
-                              style={{ color: 'var(--nw-gold)' }}
-                              className="shrink-0"
-                            />
-                            <span className="font-medium truncate">{gMeta?.title || fg.title}</span>
-                          </div>
-                          <div className="text-xs" style={{ color: 'var(--nw-muted)' }}>
-                            {fg.originLabel} · 更新于 {gMeta?.updatedAt || fg.updatedAt}
-                          </div>
-                        </div>
-                        <ChevronRight size={13} style={{ color: 'var(--nw-muted)' }} className="shrink-0" />
-                      </a>
-                    );
-                  })}
-                </div>
-              )}
-
-              {step.aggregatedDocs && step.aggregatedDocs.length > 0 && (
-                <div className="space-y-1.5 pt-1">
-                  <div className="text-xs font-medium">外部通用教程聚合（保留来源与日期）</div>
-                  {step.aggregatedDocs.map((doc) => {
-                    const safeDocUrl = sanitizeHttpsUrl(doc.url);
-                    if (!safeDocUrl) return null;
-                    return (
-                      <a
-                        key={safeDocUrl}
-                        href={safeDocUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block px-3 py-2 rounded-xl border text-xs space-y-0.5"
-                        style={{
-                          backgroundColor: 'var(--nw-bg)',
-                          borderColor: 'var(--nw-border)',
-                          color: 'var(--nw-text)'
-                        }}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-medium truncate">{doc.title}</span>
-                          <ExternalLink size={12} className="shrink-0" style={{ color: 'var(--nw-muted)' }} />
-                        </div>
-                        <p className="leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
-                          {doc.summary}
-                        </p>
-                        <div style={{ color: 'var(--nw-muted)' }}>
-                          来源：{doc.sourceName} · 日期：{doc.publishedDate}
-                        </div>
-                      </a>
-                    );
-                  })}
-                </div>
-              )}
-
-              {step.aiPrompt && (
-                <button
-                  type="button"
-                  onClick={() => void copyText(step.aiPrompt!, '已复制 AI 备份巡检提示词')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium"
-                  style={{
-                    backgroundColor: 'var(--nw-surface)',
-                    borderColor: 'var(--nw-border)',
-                    color: 'var(--nw-text)'
-                  }}
-                >
-                  <Sparkles size={12} style={{ color: 'var(--nw-gold)' }} />
-                  <span>复制 AI 备份规划提示词</span>
-                </button>
-              )}
-
-              {step.ctaAction === 'dual' && (
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('dual')}
-                  className="w-full py-2 rounded-xl text-xs font-semibold"
-                  style={{
-                    backgroundColor: 'var(--nw-gold)',
-                    color: 'var(--nw-gold-fg)'
-                  }}
-                >
-                  {step.ctaLabel || '前往双榜挑第一个容器'}
-                </button>
-              )}
-            </section>
-          ))}
-
-          <Suspense fallback={null}>
-            <CuratedServicesSection services={siteConfig?.curatedServices} placement="selfhost" />
-          </Suspense>
-        </div>
-      )}
-
       {/* 空状态 */}
-      {!loading && !error && activeTab !== 'roadmap' && visibleProjects.length === 0 && (
+      {!loading && !error && visibleProjects.length === 0 && (
         <div
           className="rounded-2xl border p-5 text-center space-y-2.5 text-xs"
           style={{
@@ -849,7 +661,7 @@ export default function SelfhostHub({ guidesMap }: Props) {
       )}
 
       {/* 容器卡片列表（仅保留 Compose / AI 部署词 / 避坑，彻底去掉底部教程链接） */}
-      {!loading && !error && activeTab !== 'roadmap' && visibleProjects.length > 0 && (
+      {!loading && !error && visibleProjects.length > 0 && (
         <div className="space-y-2.5">
           <div className="flex items-center justify-between text-xs" style={{ color: 'var(--nw-muted)' }}>
             <span>共 {visibleProjects.length} 款开源容器</span>
@@ -1157,7 +969,27 @@ export default function SelfhostHub({ guidesMap }: Props) {
         </div>
       )}
 
-      {hydrated && prefs.onboarding.selfhost === 'pending' && (
+      {hydrated && prefs.onboarding.selfhost === 'pending' && roadmap && roadmap.steps.length > 0 && (
+        <Suspense fallback={null}>
+          <RoadmapGuideSheet
+            roadmap={roadmap}
+            guidesMap={guidesMap}
+            onCopy={(text, msg) => void copyText(text, msg)}
+            onFinish={() => {
+              savePrefs({ onboarding: { ...prefs.onboarding, selfhost: 'done' } });
+              setActiveTab('dual');
+            }}
+            onSkip={() => {
+              savePrefs({ onboarding: { ...prefs.onboarding, selfhost: 'skipped' } });
+            }}
+          />
+        </Suspense>
+      )}
+
+      {hydrated &&
+        prefs.onboarding.selfhost === 'pending' &&
+        !loading &&
+        (!roadmap || roadmap.steps.length === 0) && (
         <Suspense fallback={null}>
           <OnboardingModal
             flow="selfhost"

@@ -26,7 +26,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandRight: '世界',
   slogan: '推开门，就是新世界',
   curatorName: 'capbeard',
-  appVersion: '1.5.0',
+  appVersion: '1.6.0',
   repoUrl: 'https://github.com/capbeard/newworld',
   telegramChannelUrl: '',
   telegramFeedbackUrl: '',
@@ -568,27 +568,36 @@ export async function fetchEnhancements(bypassCache = false): Promise<Enhancemen
 
   const items: EnhancementEntry[] = raw.items
     .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
-    .map((item) => ({
-      canonicalId: String(item.canonicalId ?? ''),
-      name: String(item.name ?? ''),
-      kind: (item.kind === 'checkin' || item.kind === 'adblock' || item.kind === 'network'
-        ? item.kind
-        : 'network') as EnhancementKind,
-      group: (item.group === 'net-aggregate' || item.group === 'script-repo'
-        ? item.group
-        : 'script-repo') as EnhancementGroup,
-      summary: String(item.summary ?? ''),
-      tools: Array.isArray(item.tools)
-        ? (item.tools.filter(
-            (t): t is 'Surge' | 'Loon' | 'Quantumult X' =>
-              t === 'Surge' || t === 'Loon' || t === 'Quantumult X'
-          ) as EnhancementEntry['tools'])
-        : (['Surge', 'Loon', 'Quantumult X'] as EnhancementEntry['tools']),
-      moduleUrl: String(item.moduleUrl ?? ''),
-      repoUrl: String(item.repoUrl ?? ''),
-      updatedAt: typeof item.updatedAt === 'string' ? item.updatedAt : new Date().toISOString()
-    }))
-    .filter((e) => Boolean(e.canonicalId && e.name));
+    .map((item) => {
+      const repoUrl = String(item.repoUrl ?? '');
+      const ghOwnerMatch = repoUrl.match(/^https:\/\/github\.com\/([^/]+)\//i);
+      const author =
+        typeof item.author === 'string' && item.author.trim()
+          ? item.author.trim()
+          : ghOwnerMatch?.[1];
+      return {
+        canonicalId: String(item.canonicalId ?? ''),
+        name: String(item.name ?? ''),
+        author,
+        kind: (item.kind === 'checkin' || item.kind === 'adblock' || item.kind === 'network'
+          ? item.kind
+          : 'network') as EnhancementKind,
+        group: (item.group === 'net-aggregate' || item.group === 'script-repo'
+          ? item.group
+          : 'script-repo') as EnhancementGroup,
+        summary: String(item.summary ?? ''),
+        tools: Array.isArray(item.tools)
+          ? (item.tools.filter(
+              (t): t is 'Surge' | 'Loon' | 'Quantumult X' =>
+                t === 'Surge' || t === 'Loon' || t === 'Quantumult X'
+            ) as EnhancementEntry['tools'])
+          : (['Surge', 'Loon', 'Quantumult X'] as EnhancementEntry['tools']),
+        moduleUrl: String(item.moduleUrl ?? ''),
+        repoUrl,
+        updatedAt: typeof item.updatedAt === 'string' ? item.updatedAt : new Date().toISOString()
+      };
+    })
+    .filter((e) => Boolean(e.canonicalId && e.name) && e.group !== 'net-aggregate');
 
   return {
     version: raw.version,

@@ -88,7 +88,6 @@ export default function DiscoverFeed() {
   const [selectedCategory, setSelectedCategory] = useState<FeedCategory>('news');
   const [sortMode, setSortMode] = useState<SortMode>('time');
   const [visibleCount, setVisibleCount] = useState<number>(FEED_PAGE_SIZE);
-  const [refreshNote, setRefreshNote] = useState<string | null>(null);
   const prevItemIdsRef = useRef<Set<string>>(new Set());
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const [hiddenImages, setHiddenImages] = useState<Record<string, boolean>>({});
@@ -142,7 +141,6 @@ export default function DiscoverFeed() {
         if (bypassCache) {
           const msg =
             addedCount > 0 ? `已刷新，新增 ${addedCount} 条动态` : '已是最新，暂无新增动态';
-          setRefreshNote(msg);
           showToast(msg);
         }
       } catch (err) {
@@ -279,12 +277,12 @@ export default function DiscoverFeed() {
 
   return (
     <div className="space-y-3.5">
-      {/* 吸顶三分类筛选栏 + 刷新 */}
+      {/* 吸顶三分类筛选栏 + 单按钮排序切换（与 /apps 一致） */}
       <div
-        className="nw-glass sticky top-0 z-20 -mx-4 px-4 py-2.5 border-b space-y-2"
+        className="nw-glass sticky top-0 z-20 -mx-4 px-4 py-2.5 border-b"
         style={{ borderColor: 'var(--nw-border)' }}
       >
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between gap-2">
           <div className="flex-1 flex items-center gap-2 overflow-x-auto nw-scroll-hide">
             {FILTER_TABS.map((opt) => {
               const selected = opt.id === selectedCategory;
@@ -316,62 +314,17 @@ export default function DiscoverFeed() {
 
           <button
             type="button"
-            onClick={() => void loadFeed(true)}
-            disabled={refreshing}
-            aria-label="刷新信息流"
-            className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full border text-xs font-medium transition-transform active:scale-95 disabled:opacity-60"
+            aria-label="切换排序方式"
+            onClick={() => setSortMode((s) => (s === 'time' ? 'heat' : 'time'))}
+            className="shrink-0 px-2.5 py-1 rounded-full border text-xs font-medium transition-colors"
             style={{
-              backgroundColor: 'var(--nw-card)',
+              backgroundColor: 'var(--nw-surface)',
               borderColor: 'var(--nw-border)',
-              color: 'var(--nw-muted)'
+              color: 'var(--nw-text)'
             }}
           >
-            <RefreshCw size={13} className={refreshing ? 'animate-spin' : ''} />
-            <span>刷新</span>
+            {sortMode === 'time' ? '按时间' : '按热度'}
           </button>
-        </div>
-
-        {/* 类内双排序（时间 / 热度）+ 更新时间 */}
-        <div className="flex items-center justify-between gap-2 text-xs">
-          <div
-            className="inline-flex rounded-full p-0.5 border"
-            style={{ backgroundColor: 'var(--nw-bg)', borderColor: 'var(--nw-border)' }}
-          >
-            {(
-              [
-                { id: 'time', label: '按时间' },
-                { id: 'heat', label: '按热度' }
-              ] as const
-            ).map((opt) => {
-              const active = sortMode === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setSortMode(opt.id)}
-                  className="px-2.5 py-0.5 rounded-full text-xs transition-colors"
-                  style={
-                    active
-                      ? {
-                          backgroundColor: 'var(--nw-gold-soft)',
-                          color: 'var(--nw-gold)',
-                          fontWeight: 600
-                        }
-                      : { color: 'var(--nw-muted)' }
-                  }
-                >
-                  {opt.label}
-                </button>
-              );
-            })}
-          </div>
-
-          {!loading && !error && (feedUpdatedAt || refreshNote) && (
-            <span className="truncate nw-num" style={{ color: 'var(--nw-muted)' }}>
-              {refreshNote || `更新于 ${formatRelativeTime(feedUpdatedAt)}`}
-            </span>
-          )}
         </div>
       </div>
 
@@ -611,6 +564,22 @@ export default function DiscoverFeed() {
           </div>
         </div>
       )}
+
+      {/* 右下角圆形悬浮刷新按钮 */}
+      <button
+        type="button"
+        onClick={() => void loadFeed(true)}
+        disabled={refreshing}
+        aria-label="刷新信息流"
+        title={feedUpdatedAt ? `更新于 ${formatRelativeTime(feedUpdatedAt)} · 点击刷新` : '刷新信息流'}
+        className="fixed right-[max(1rem,calc(50%-224px))] bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-30 w-11 h-11 rounded-full nw-glass border flex items-center justify-center shadow-lg transition-transform active:scale-95 disabled:opacity-60"
+        style={{
+          borderColor: 'var(--nw-border)',
+          color: refreshing ? 'var(--nw-gold)' : 'var(--nw-text)'
+        }}
+      >
+        <RefreshCw size={17} className={refreshing ? 'animate-spin' : ''} />
+      </button>
 
       {toastMsg && (
         <div

@@ -1,16 +1,40 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T09:33:11.269Z",
+  "updatedAt": "2026-12-18T10:08:54.917Z",
   "month": "2026-11",
   "items": [
+    {
+      "id": "ph-dd799f6b25fc",
+      "category": "news",
+      "title": "科普斯特",
+      "updateSummary": "GPT Live 采访您，GPT-6.3 Astra 编辑您的视频",
+      "summary": "Product Hunt 每日新品精选：GPT Live 采访您，GPT-6.3 Astra 编辑您的视频",
+      "keyPoints": [
+        "产品名称：Copostr",
+        "一句话介绍：GPT Live 采访您，GPT-6.3 Astra 编辑您的视频"
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取靠前热门产品并补充中文速览。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/copostr"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ph.png",
+      "sourceType": "ph",
+      "heatLabel": "今日榜单 #4",
+      "popularityScore": 900,
+      "publishedAt": "2026-11-16T19:38:58.000Z"
+    },
     {
       "id": "dhub-hub-lucky-2026-11-12",
       "category": "docker",
       "title": "gdy666/lucky 容器镜像同步更新",
       "updateSummary": "官方镜像同步构建 · 累计拉取 350.0万",
-      "summary": "Docker Hub 仓库 gdy666/lucky 推送了最新镜像构建（当前累计拉取 3,499,656 次）。",
+      "summary": "Docker Hub 仓库 gdy666/lucky 推送了最新镜像构建（当前累计拉取 3,499,836 次）。",
       "keyPoints": [
-        "累计拉取：3,499,656 次",
+        "累计拉取：3,499,836 次",
         "建议结合只读目录挂载与反代安全使用。"
       ],
       "background": "由 Docker Hub 配置化订阅源监测镜像更新动态。",
@@ -24,7 +48,7 @@
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
       "stars": 8482,
-      "pulls": 3499656,
+      "pulls": 3499836,
       "popularityScore": 11754,
       "publishedAt": "2026-11-12T13:58:12.683886Z",
       "targetId": "docker:lucky",

@@ -163,6 +163,7 @@ export type EnhancementGroup = 'script-repo' | 'net-aggregate';
 export interface EnhancementEntry {
   canonicalId: string;
   name: string;
+  author?: string;
   kind: EnhancementKind;
   group?: EnhancementGroup;
   summary: string;

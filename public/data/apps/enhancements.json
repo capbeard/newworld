@@ -5,6 +5,7 @@
     {
       "canonicalId": "enh:blackmatrix7:ios-rule-script-ad",
       "name": "blackmatrix7 / ios_rule_script（轻去广告规则）",
+      "author": "blackmatrix7",
       "kind": "adblock",
       "group": "script-repo",
       "summary": "社区老牌开源规则集，提供纯域名拦截与分流规则，可直接导入代理工具按需启用。",
@@ -16,6 +17,7 @@
     {
       "canonicalId": "enh:chavyleung:scripts-checkin",
       "name": "chavyleung / scripts（开源自动签到仓库）",
+      "author": "chavyleung",
       "kind": "checkin",
       "group": "script-repo",
       "summary": "经典开源明文签到与 BoxJS 订阅仓库，支持自行审查每份脚本逻辑（仅限合规签到）。",
@@ -27,6 +29,7 @@
     {
       "canonicalId": "enh:sukkaw:surge-rules",
       "name": "SukkaW / Surge（开源网络分流与 DNS 优化）",
+      "author": "SukkaW",
       "kind": "network",
       "group": "script-repo",
       "summary": "由开发者维护的开源模块与规则仓库，主打直连加速、DoH 策略与减少无效代理跳转。",
@@ -34,28 +37,6 @@
       "moduleUrl": "https://github.com/SukkaW/Surge",
       "repoUrl": "https://github.com/SukkaW/Surge",
       "updatedAt": "2026-12-17T12:00:00Z"
-    },
-    {
-      "canonicalId": "enh:loyalsoldier:surge-rules",
-      "name": "Loyalsoldier / surge-rules（网络聚合屏蔽列表）",
-      "kind": "adblock",
-      "group": "net-aggregate",
-      "summary": "每日自动聚合构建的开源去广告与隐私域名屏蔽列表，格式轻量清晰、误杀率低。",
-      "tools": ["Surge", "Loon", "Quantumult X"],
-      "moduleUrl": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/reject.txt",
-      "repoUrl": "https://github.com/Loyalsoldier/surge-rules",
-      "updatedAt": "2026-12-18T01:00:00Z"
-    },
-    {
-      "canonicalId": "enh:acl4ssr:local-network",
-      "name": "ACL4SSR / ACL4SSR（局域网与直连聚合规则）",
-      "kind": "network",
-      "group": "net-aggregate",
-      "summary": "广泛使用的开源分流聚合规则，覆盖局域网内网直连段与常用国内 CDN 优化路由。",
-      "tools": ["Surge", "Loon", "Quantumult X"],
-      "moduleUrl": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list",
-      "repoUrl": "https://github.com/ACL4SSR/ACL4SSR",
-      "updatedAt": "2026-12-17T10:00:00Z"
     }
   ]
 }

@@ -258,6 +258,10 @@ function parseTelegramChannelHtml(html, channel, adKeywords, limit = 20, minView
       ...(resolvedAvatar ? { sourceAvatar: resolvedAvatar } : {}),
       sourceType: 'telegram',
       popularityScore: views || minViews,
+      heatLabel:
+        views > 0
+          ? `${views >= 10000 ? `${(views / 10000).toFixed(1)}万` : views.toLocaleString()} 阅读`
+          : '频道动态',
       publishedAt
     });
   }

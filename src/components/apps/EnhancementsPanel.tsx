@@ -1,13 +1,11 @@
 import { useMemo, useState } from 'react';
-import { ExternalLink, Sparkles } from 'lucide-react';
+import { ExternalLink, Search, Sparkles, User, X } from 'lucide-react';
 import CuratedServicesSection from '@/components/CuratedServicesSection';
 import { formatRelativeTime } from '@/lib/time';
 import { sanitizeHttpsUrl } from '@/lib/url';
 import {
-  ENHANCEMENT_GROUP_LABELS,
   ENHANCEMENT_KIND_LABELS,
   type EnhancementEntry,
-  type EnhancementGroup,
   type SiteConfig
 } from '@/types/contract';
 
@@ -17,26 +15,36 @@ interface Props {
   onCopy: (text: string, msg: string) => void;
 }
 
-function extractScriptFileName(url?: string): string | null {
-  if (!url) return null;
-  try {
-    const clean = url.split('?')[0];
-    const parts = clean.split('/').filter(Boolean);
-    const last = parts[parts.length - 1];
-    if (last && /\.[a-z0-9]{1,8}$/i.test(last)) return last;
-    return null;
-  } catch {
-    return null;
-  }
+function resolveAuthor(item: EnhancementEntry): string {
+  if (item.author?.trim()) return item.author.trim();
+  const m = item.repoUrl.match(/^https:\/\/github\.com\/([^/]+)\//i);
+  if (m?.[1]) return m[1];
+  const prefix = item.name.split('/')[0]?.trim();
+  return prefix || '开源维护者';
 }
 
 export default function EnhancementsPanel({ enhancements, siteConfig, onCopy }: Props) {
-  const [enhGroup, setEnhGroup] = useState<'all' | EnhancementGroup>('all');
+  const [query, setQuery] = useState('');
+
+  const scriptRepos = useMemo(
+    () => enhancements.filter((e) => (e.group || 'script-repo') === 'script-repo'),
+    [enhancements]
+  );
 
   const visibleEnhancements = useMemo(() => {
-    if (enhGroup === 'all') return enhancements;
-    return enhancements.filter((e) => (e.group || 'script-repo') === enhGroup);
-  }, [enhancements, enhGroup]);
+    const q = query.trim().toLowerCase();
+    if (!q) return scriptRepos;
+    return scriptRepos.filter((item) => {
+      const author = resolveAuthor(item).toLowerCase();
+      const toolsText = item.tools.join(' ').toLowerCase();
+      return (
+        item.name.toLowerCase().includes(q) ||
+        item.summary.toLowerCase().includes(q) ||
+        author.includes(q) ||
+        toolsText.includes(q)
+      );
+    });
+  }, [scriptRepos, query]);
 
   return (
     <div className="space-y-3">
@@ -46,44 +54,40 @@ export default function EnhancementsPanel({ enhancements, siteConfig, onCopy }: 
       >
         <div className="font-semibold">使用前提与合规说明</div>
         <p style={{ color: 'var(--nw-muted)' }}>
-          需先安装 Surge / Loon / Quantumult X 等代理工具。本区仅收录开源明文的签到自动化、去广告规则与网络优化模块（绝不收录会员解锁或破解脚本），导入前请先查看开源源码，不作安全担保。
+          需先安装 Surge / Loon / Quantumult X 等代理工具。本区仅收录开源明文脚本仓库（签到自动化、去广告规则与网络优化，绝不收录会员解锁或破解脚本），导入前请先审查仓库源码，不作安全担保。
         </p>
       </div>
 
-      <div className="flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
-        {(
-          [
-            { id: 'all', label: '全部模块' },
-            { id: 'script-repo', label: ENHANCEMENT_GROUP_LABELS['script-repo'] },
-            { id: 'net-aggregate', label: ENHANCEMENT_GROUP_LABELS['net-aggregate'] }
-          ] as const
-        ).map((grp) => {
-          const active = enhGroup === grp.id;
-          return (
-            <button
-              key={grp.id}
-              type="button"
-              onClick={() => setEnhGroup(grp.id)}
-              className="shrink-0 px-3 py-1 rounded-full border text-xs transition-colors"
-              style={
-                active
-                  ? {
-                      backgroundColor: 'var(--nw-gold-soft)',
-                      borderColor: 'var(--nw-gold-border)',
-                      color: 'var(--nw-gold)',
-                      fontWeight: 600
-                    }
-                  : {
-                      backgroundColor: 'var(--nw-card)',
-                      borderColor: 'var(--nw-border)',
-                      color: 'var(--nw-muted)'
-                    }
-              }
-            >
-              {grp.label}
-            </button>
-          );
-        })}
+      {/* 按脚本名称、作者或代理工具搜索 */}
+      <div className="relative">
+        <Search
+          size={14}
+          className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+          style={{ color: 'var(--nw-muted)' }}
+        />
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="搜索脚本名称、作者或代理工具（Surge / Loon / Quantumult X）..."
+          className="w-full pl-8 pr-8 py-2 rounded-xl border text-xs outline-none"
+          style={{
+            backgroundColor: 'var(--nw-card)',
+            borderColor: 'var(--nw-border)',
+            color: 'var(--nw-text)'
+          }}
+        />
+        {query && (
+          <button
+            type="button"
+            aria-label="清空搜索"
+            onClick={() => setQuery('')}
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded"
+            style={{ color: 'var(--nw-muted)' }}
+          >
+            <X size={13} />
+          </button>
+        )}
       </div>
 
       {visibleEnhancements.length === 0 ? (
@@ -95,16 +99,14 @@ export default function EnhancementsPanel({ enhancements, siteConfig, onCopy }: 
             color: 'var(--nw-muted)'
           }}
         >
-          暂无功能增强模块。
+          {query.trim() ? `未找到匹配「${query.trim()}」的脚本仓库。` : '暂无脚本仓库模块。'}
         </div>
       ) : (
         <div className="space-y-2.5">
           {visibleEnhancements.map((item) => {
             const safeModule = sanitizeHttpsUrl(item.moduleUrl);
             const safeRepo = sanitizeHttpsUrl(item.repoUrl);
-            const groupKey: EnhancementGroup = item.group || 'script-repo';
-            const isNetAggregate = groupKey === 'net-aggregate';
-            const scriptFile = isNetAggregate ? extractScriptFileName(safeModule) : null;
+            const author = resolveAuthor(item);
 
             return (
               <article
@@ -116,21 +118,13 @@ export default function EnhancementsPanel({ enhancements, siteConfig, onCopy }: 
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span
                         className="px-2 py-0.5 rounded-full border text-xs font-medium"
-                        style={
-                          isNetAggregate
-                            ? {
-                                backgroundColor: 'rgba(6, 182, 212, 0.16)',
-                                borderColor: 'rgba(6, 182, 212, 0.34)',
-                                color: '#22d3ee'
-                              }
-                            : {
-                                backgroundColor: 'rgba(168, 85, 247, 0.16)',
-                                borderColor: 'rgba(168, 85, 247, 0.34)',
-                                color: '#c084fc'
-                              }
-                        }
+                        style={{
+                          backgroundColor: 'rgba(168, 85, 247, 0.16)',
+                          borderColor: 'rgba(168, 85, 247, 0.34)',
+                          color: '#c084fc'
+                        }}
                       >
-                        {ENHANCEMENT_GROUP_LABELS[groupKey]}
+                        脚本仓库
                       </span>
                       <span
                         className="px-2 py-0.5 rounded-full border text-xs font-medium"
@@ -152,16 +146,15 @@ export default function EnhancementsPanel({ enhancements, siteConfig, onCopy }: 
 
                 <div className="flex flex-wrap items-center gap-1.5 text-xs" style={{ color: 'var(--nw-muted)' }}>
                   <span
-                    className="px-2 py-0.5 rounded border"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border font-medium"
                     style={{
                       backgroundColor: 'var(--nw-surface)',
                       borderColor: 'var(--nw-border)',
                       color: 'var(--nw-text)'
                     }}
                   >
-                    {isNetAggregate
-                      ? `单文件规则/脚本${scriptFile ? `：${scriptFile}` : ''}`
-                      : '脚本与规则集合仓库'}
+                    <User size={11} style={{ color: 'var(--nw-gold)' }} />
+                    <span>作者：{author}</span>
                   </span>
                   {item.tools.map((t) => (
                     <span
@@ -180,12 +173,7 @@ export default function EnhancementsPanel({ enhancements, siteConfig, onCopy }: 
                     <button
                       type="button"
                       onClick={() =>
-                        onCopy(
-                          safeModule,
-                          isNetAggregate
-                            ? '已复制脚本/规则直链，可导入代理工具'
-                            : '已复制仓库/订阅地址，可导入代理工具'
-                        )
+                        onCopy(safeModule, '已复制仓库/订阅地址，可导入代理工具')
                       }
                       className="inline-flex items-center justify-center gap-1 py-2 rounded-xl border text-xs font-medium"
                       style={{
@@ -195,7 +183,7 @@ export default function EnhancementsPanel({ enhancements, siteConfig, onCopy }: 
                       }}
                     >
                       <Sparkles size={12} />
-                      <span>{isNetAggregate ? '复制脚本直链' : '复制仓库订阅'}</span>
+                      <span>复制仓库订阅</span>
                     </button>
                   ) : (
                     <span />
@@ -213,7 +201,7 @@ export default function EnhancementsPanel({ enhancements, siteConfig, onCopy }: 
                         color: 'var(--nw-muted)'
                       }}
                     >
-                      <span>{isNetAggregate ? '审查脚本源码' : '前往仓库源码'}</span>
+                      <span>前往仓库源码</span>
                       <ExternalLink size={12} />
                     </a>
                   ) : (

@@ -29,6 +29,7 @@ const rawBeaconToken = String(
     ''
 ).trim();
 const cfBeaconToken = /^[a-f0-9]{16,64}$/i.test(rawBeaconToken) ? rawBeaconToken : '';
+const dataBaseUrl = String(import.meta.env.PUBLIC_DATA_BASE_URL || '/data').replace(/\/+$/, '');
 
 const navItems = [
   { id: 'discover', label: '发现', href: '/' },
@@ -81,7 +82,7 @@ const navItems = [
       })();
     </script>
   </head>
-  <body class="min-h-dvh antialiased">
+  <body class="min-h-dvh antialiased" data-data-base={dataBaseUrl}>
     <div class="relative mx-auto w-full max-w-[480px] min-h-dvh flex flex-col">
       <!-- 顶部微弱门光光晕 -->
       <div
@@ -115,6 +116,7 @@ const navItems = [
             const isActive = item.id === activeTab;
             return (
               <a
+                id={item.id === 'me' ? 'nw-nav-me' : undefined}
                 href={item.href}
                 aria-current={isActive ? 'page' : undefined}
                 class="relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl text-[11px] font-medium transition-all active:scale-95"
@@ -146,10 +148,17 @@ const navItems = [
                   </svg>
                 )}
                 {item.id === 'me' && (
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={isActive ? '2.1' : '1.8'} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                    <circle cx="12" cy="7" r="4" />
-                  </svg>
+                  <>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={isActive ? '2.1' : '1.8'} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <span
+                      id="nw-me-badge"
+                      class="hidden absolute top-1.5 right-3.5 w-2 h-2 rounded-full bg-red-500 ring-2 ring-[var(--nw-bg)]"
+                      aria-label="有可更新应用"
+                    ></span>
+                  </>
                 )}
                 <span>{item.label}</span>
               </a>
@@ -179,8 +188,126 @@ const navItems = [
           } catch (e) {}
         }
 
+        function applyMeBadgeCount(count) {
+          var badge = document.getElementById('nw-me-badge');
+          var link = document.getElementById('nw-nav-me');
+          var n = Number(count) || 0;
+          if (badge) {
+            if (n > 0) badge.classList.remove('hidden');
+            else badge.classList.add('hidden');
+          }
+          if (link) {
+            link.setAttribute('href', n > 0 ? '/me?filter=updatable' : '/me');
+          }
+        }
+
+        function parseVerParts(v) {
+          var cleaned = String(v || '').trim().replace(/^v/i, '').split(/[+-]/)[0];
+          if (!cleaned || !/^\d+(\.\d+)*$/.test(cleaned)) return null;
+          return cleaned.split('.').map(function (p) { return parseInt(p, 10) || 0; });
+        }
+
+        function hasNewerVer(downloaded, latest) {
+          var d = String(downloaded || '').trim();
+          var l = String(latest || '').trim();
+          if (!d || !l) return false;
+          if (d.replace(/^v/i, '') === l.replace(/^v/i, '')) return false;
+          var dp = parseVerParts(d);
+          var lp = parseVerParts(l);
+          if (!dp || !lp) return d !== l;
+          var len = Math.max(dp.length, lp.length);
+          for (var i = 0; i < len; i++) {
+            var dv = dp[i] || 0;
+            var lv = lp[i] || 0;
+            if (lv > dv) return true;
+            if (lv < dv) return false;
+          }
+          return d.replace(/^v/i, '') !== l.replace(/^v/i, '');
+        }
+
+        var badgeCatalogCache = {};
+        function fetchBadgeCatalog(relPath, prefix) {
+          if (badgeCatalogCache[relPath]) return badgeCatalogCache[relPath];
+          var base = (document.body && document.body.getAttribute('data-data-base')) || '/data';
+          badgeCatalogCache[relPath] = fetch(base + '/' + relPath)
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (json) {
+              var map = {};
+              var items = (json && json.items) || [];
+              for (var i = 0; i < items.length; i++) {
+                var it = items[i];
+                var cid = it && (it.canonicalId || it.id);
+                var ver = it && (it.latestVersion || (it.channels && it.channels[0] && it.channels[0].version));
+                if (cid && ver) {
+                  var vStr = String(ver);
+                  map[cid] = vStr;
+                  if (prefix && String(cid).indexOf(prefix + ':') !== 0) {
+                    map[prefix + ':' + cid] = vStr;
+                  }
+                }
+              }
+              return map;
+            })
+            .catch(function () { return {}; });
+          return badgeCatalogCache[relPath];
+        }
+
+        function syncUpdatableBadge() {
+          try {
+            var rawFav = localStorage.getItem('nw:favorites:v3');
+            var parsedFav = rawFav ? JSON.parse(rawFav) : null;
+            var favList = Array.isArray(parsedFav) ? parsedFav : (parsedFav && Array.isArray(parsedFav.items) ? parsedFav.items : []);
+            var downloadedFavs = favList.filter(function (f) {
+              return f && typeof f.downloadedVersion === 'string' && f.downloadedVersion.trim().length > 0;
+            });
+
+            if (downloadedFavs.length === 0) {
+              localStorage.setItem('nw:updatable-count:v1', '0');
+              applyMeBadgeCount(0);
+              return;
+            }
+
+            var cachedCount = parseInt(localStorage.getItem('nw:updatable-count:v1') || '0', 10);
+            if (!isNaN(cachedCount)) applyMeBadgeCount(cachedCount);
+
+            var needIos = downloadedFavs.some(function (f) {
+              var tid = f.snapshot && f.snapshot.targetId ? String(f.snapshot.targetId) : '';
+              return (f.type === 'app' && !String(f.canonicalId).startsWith('android:')) || tid.startsWith('ios:');
+            });
+            var needAndroid = downloadedFavs.some(function (f) {
+              var tid = f.snapshot && f.snapshot.targetId ? String(f.snapshot.targetId) : '';
+              return (f.type === 'app' && String(f.canonicalId).startsWith('android:')) || tid.startsWith('android:');
+            });
+            var needDocker = downloadedFavs.some(function (f) {
+              var tid = f.snapshot && f.snapshot.targetId ? String(f.snapshot.targetId) : '';
+              return f.type === 'docker' || tid.startsWith('docker:');
+            });
+
+            Promise.all([
+              needIos ? fetchBadgeCatalog('apps/ios.json', 'ios') : Promise.resolve({}),
+              needAndroid ? fetchBadgeCatalog('apps/android.json', 'android') : Promise.resolve({}),
+              needDocker ? fetchBadgeCatalog('apps/docker.json', 'docker') : Promise.resolve({})
+            ]).then(function (maps) {
+              var merged = Object.assign({}, maps[0], maps[1], maps[2]);
+              if (Object.keys(merged).length === 0) return;
+              var count = 0;
+              for (var i = 0; i < downloadedFavs.length; i++) {
+                var fav = downloadedFavs[i];
+                var tid = fav.snapshot && fav.snapshot.targetId ? fav.snapshot.targetId : '';
+                var latestVer = merged[fav.canonicalId] || (tid ? merged[tid] : '');
+                if (latestVer && hasNewerVer(fav.downloadedVersion, latestVer)) count += 1;
+              }
+              localStorage.setItem('nw:updatable-count:v1', String(count));
+              applyMeBadgeCount(count);
+            }).catch(function () {});
+          } catch (e) {}
+        }
+
+        syncUpdatableBadge();
         window.addEventListener('nw:storage-change', syncThemeFromStorage);
+        window.addEventListener('nw:storage-change', syncUpdatableBadge);
         window.addEventListener('storage', syncThemeFromStorage);
+        window.addEventListener('storage', syncUpdatableBadge);
 
         if ('serviceWorker' in navigator) {
           var isLocalPreview =
