@@ -1,0 +1,31 @@
+{
+  "version": 3,
+  "brandLeft": "新",
+  "brandRight": "世界",
+  "slogan": "推开门，就是新世界",
+  "curatorName": "capbeard",
+  "appVersion": "0.4.0-stageA",
+  "repoUrl": "https://github.com/capbeard/newworld",
+  "telegramChannelUrl": "https://t.me/zaihua_tech",
+  "telegramFeedbackUrl": "https://t.me/capbeard_feedback",
+  "mirrors": [
+    {
+      "id": "ghfast",
+      "name": "GHFast 镜像",
+      "prefix": "https://ghfast.top/"
+    },
+    {
+      "id": "ghproxy",
+      "name": "GHProxy 镜像",
+      "prefix": "https://gh-proxy.com/"
+    },
+    {
+      "id": "bgithub",
+      "name": "GitHub 镜像站",
+      "prefix": "https://ghproxy.net/"
+    }
+  ],
+  "aboutText": "新世界面向小白与折腾爱好者，聚合降噪科技新闻、开源应用直链与可落地私服容器方案。代码开源且品牌可配置，所有外链均保留客观出处。",
+  "termsSummary": "本站仅提供公开开源项目索引、资讯摘要与外链跳转，不托管安装包或影视资源本体；所有外部文件及脚本均由第三方源或原作者提供，请在使用前自行判断与核验。",
+  "privacySummary": "本站为纯静态前端架构，不设后端数据库。你的收藏、自填软件源与偏好设置仅保存在当前浏览器的 localStorage 中，可随时导出 JSON 备份或清空。"
+}

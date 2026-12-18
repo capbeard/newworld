@@ -1,0 +1,36 @@
+{
+  "version": 3,
+  "updatedAt": "2026-12-18T00:00:00Z",
+  "items": [
+    {
+      "canonicalId": "enh:demo:checkin-assistant",
+      "name": "每日开源自动签到模板（明文示范）",
+      "kind": "checkin",
+      "summary": "基于开源脚本的常见网站日常签到自动化模板，可自行审查每行请求逻辑。",
+      "tools": ["Surge", "Loon", "Quantumult X"],
+      "moduleUrl": "https://raw.githubusercontent.com/example/open-modules/main/checkin-template.sgmodule",
+      "repoUrl": "https://github.com/example/open-modules",
+      "updatedAt": "2026-12-17T16:00:00Z"
+    },
+    {
+      "canonicalId": "enh:demo:adblock-hosts",
+      "name": "轻量去广告规则集（开源明文）",
+      "kind": "adblock",
+      "summary": "纯域名屏蔽规则列表，减少开屏广告与统计追踪请求，不涉及任何解锁修改。",
+      "tools": ["Surge", "Loon", "Quantumult X"],
+      "moduleUrl": "https://raw.githubusercontent.com/example/open-rules/main/adblock-lite.list",
+      "repoUrl": "https://github.com/example/open-rules",
+      "updatedAt": "2026-12-17T14:30:00Z"
+    },
+    {
+      "canonicalId": "enh:demo:dns-network-opt",
+      "name": "国内直连与 DoH 网络优化模块",
+      "kind": "network",
+      "summary": "优化局域网 NAS、Apple 服务与常用 CDN 的分流与加密 DNS 解析延迟。",
+      "tools": ["Surge", "Loon", "Quantumult X"],
+      "moduleUrl": "https://raw.githubusercontent.com/example/open-net/main/dns-opt.sgmodule",
+      "repoUrl": "https://github.com/example/open-net",
+      "updatedAt": "2026-12-17T12:00:00Z"
+    }
+  ]
+}

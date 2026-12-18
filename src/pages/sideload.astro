@@ -1,13 +1,29 @@
 ---
 import AppLayout from '@/layouts/AppLayout.astro';
-import SideloadHub from '@/components/SideloadHub';
 ---
 
 <AppLayout
-  title="新世界 · 侧载"
-  description="iOS 官方直链小白精选、全量去重聚合与浏览器端社区源自填入口。"
-  activeTab="sideload"
-  subtitle="iOS 官方直链 · 零门槛装好工具"
+  title="正在前往应用 · 新世界"
+  description="页面已升级为「应用」，正在自动跳转。"
+  activeTab="apps"
+  subtitle="高星热门 · 精选直链 · 我的软件源"
 >
-  <SideloadHub client:load />
+  <div
+    class="rounded-2xl border p-5 text-center space-y-3"
+    style="background-color: var(--nw-card); border-color: var(--nw-border);"
+  >
+    <p class="text-sm font-semibold">「侧载」已升级为「应用」</p>
+    <p class="text-xs" style="color: var(--nw-muted);">正在为你跳转至最新应用页...</p>
+    <a
+      href="/apps"
+      class="inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-semibold"
+      style="background-color: var(--nw-gold); color: var(--nw-gold-fg);"
+    >
+      立即前往应用
+    </a>
+  </div>
+  <meta http-equiv="refresh" content="0;url=/apps" />
+  <script is:inline>
+    window.location.replace('/apps' + window.location.search);
+  </script>
 </AppLayout>

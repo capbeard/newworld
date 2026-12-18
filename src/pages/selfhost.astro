@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import AppLayout from '@/layouts/AppLayout.astro';
+import SelfhostHub from '@/components/SelfhostHub';
+import type { GuideSummary } from '@/types/contract';
+
+const rawGuides = await getCollection('guides');
+const guidesMap: Record<string, GuideSummary> = {};
+
+for (const entry of rawGuides) {
+  const slug = entry.id.replace(/\.md$/, '');
+  guidesMap[slug] = {
+    slug,
+    title: entry.data.title,
+    summary: entry.data.summary,
+    category: entry.data.category,
+    difficulty: entry.data.difficulty,
+    minutes: entry.data.minutes,
+    updatedAt: entry.data.updatedAt,
+    cover: entry.data.cover,
+    aiPrompt: entry.data.aiPrompt,
+    tags: entry.data.tags,
+    featured: entry.data.featured
+  };
+}
+---
+
+<AppLayout
+  title="新世界 · 私服"
+  description="双榜热门容器、站长精选方案与六大用途分类，附带手把手实战教程。"
+  activeTab="selfhost"
+  subtitle="容器推荐 · 附带实战教程"
+>
+  <SelfhostHub client:load guidesMap={guidesMap} />
+</AppLayout>

@@ -25,3 +25,12 @@
 - ~~GitHub官方精选独立分类~~（官方只做徽章）
 - ~~入门教程置顶常驻~~（改为首次引导）
 - ~~发现页IPA新闻/IPA动态~~（改为应用动态）
+
+## 2026-12-18 架构审核定稿
+- 统一标识命名空间：`ios:<bundleId>`（无则为 `ios:gh:<owner>/<repo>`）、`android:<packageName>`（无则为 `android:gh:<owner>/<repo>`）、`docker:<slug>`、`enh:<owner>/<repo>:<slug>`；前端对旧无前缀 ID 自动归一化迁移
+- 数据分文件存储与开源解耦：`public/data/apps/android.json` 独立存放（与 `ios.json` 同构），新增 `public/data/apps/enhancements.json`；站长名、品牌、版本号、镜像模板与标准入口外链统一抽离至 `public/data/config/site.json`
+- 自填 `t.me` 频道方案：因严禁服务端 CORS 代理，站内白名单频道由内容管线生成静态 JSON 展示帖子；用户自填任意 `t.me` 频道解析为「频道动态」书签卡片并支持跳转 `https://t.me/s/<channel>` 或 TG 原帖
+- 安卓自填源格式：支持 F-Droid 兼容 JSON（`index-v2.json`/`index-v1.json`）、新世界通用 JSON 与 TG 频道源；下载镜像失败兜底采用下载弹窗内常驻一键切换提示条
+- 我的软件源展示：切换至「我的软件源」标签后直接展示已添加源，底部「添加自定义源（进阶）」表单默认折叠（无源时自动展开）
+- 路由升级：四 Tab 路由正式为 `/`、`/apps`、`/selfhost`、`/me`，保留 `/sideload` → `/apps`、`/build` → `/selfhost` 静态重定向
+- 协作推送：Windows 本机负责前端编码、构建、390px 验证与本地提交打包，远程仓库推送与线上 Workers 部署验证由 Muse 侧配合完成

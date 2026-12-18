@@ -1,133 +1,109 @@
 {
-  "version": 2,
-  "updatedAt": "2026-12-17T12:30:00Z",
+  "version": 3,
+  "updatedAt": "2026-12-18T00:15:00Z",
   "archives": [],
   "items": [
     {
-      "id": "feed-iduanju-v1036",
-      "category": "sideload",
-      "title": "i短剧 v1.0.36：修复 Cloudflare 人机验证",
-      "summary": "免费短剧播放器发布新版本，修复播放源验证问题，官方直链已同步至精选层。",
-      "detail": "来自 GitHub Releases 官方构建，支持无签名包下载后转入自签工具安装。",
+      "id": "news-zaihua-1",
+      "category": "news",
+      "title": "Cloudflare 静态资源与 Workers 免费额度近期保持稳定",
+      "summary": "适合个人小站点和静态 PWA 托管，官方推荐新版统一走 Workers Static Assets 架构。",
+      "detail": "汇总自科技频道讨论：零服务器成本即可全球加速，注意绑定独立域名并与家里 NAS 隧道隔离。",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihua_tech"
+        }
+      ],
+      "sourceType": "telegram",
+      "publishedAt": "2026-12-18T00:00:00Z"
+    },
+    {
+      "id": "news-xsbb-1",
+      "category": "news",
+      "title": "苹果新版签名风控收紧，免费个人证书更适合轻量尝鲜",
+      "summary": "常用主力应用建议用固定签名方式或高稳定开源源，频繁重装容易触发设备限制。",
+      "detail": "频道网友实测反馈整理，选择签名方案前可参考应用页新手引导对比四种常见方式。",
+      "sources": [
+        {
+          "id": "tg-xsbb",
+          "name": "小声逼逼",
+          "url": "https://t.me/xsbb_channel"
+        }
+      ],
+      "sourceType": "telegram",
+      "publishedAt": "2026-12-17T22:30:00Z"
+    },
+    {
+      "id": "app-iduanju-v1036",
+      "category": "app",
+      "platform": "ios",
+      "title": "i短剧 v1.0.36 发布：修复 Cloudflare 人机验证",
+      "summary": "免费短剧播放器例行更新，修复部分片源播放验证失败问题，官方直链已同步收录。",
+      "detail": "来自 GitHub Releases 官方构建，可前往应用页直接获取无签名安装包。",
       "sources": [
         {
           "id": "src-ipa-source",
-          "name": "ipa-source",
+          "name": "ipa-source · GitHub Releases",
           "url": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.36-release"
         }
       ],
-      "publishedAt": "2026-12-17T11:30:00Z",
-      "tags": ["iOS", "侧载", "短剧"],
-      "appId": "com.local.STV",
-      "guideSlug": "ios-sideload-first-steps"
+      "sourceType": "release",
+      "publishedAt": "2026-12-17T19:00:00Z",
+      "targetId": "ios:com.local.STV",
+      "appId": "ios:com.local.STV"
     },
     {
-      "id": "feed-emby-fnos-notes",
-      "category": "selfhost",
-      "title": "飞牛 NAS + Emby 4K 直放架构实践整理",
-      "summary": "老笔记本改 NAS 跑 Emby，关闭转码实现 4K 无损直放，配合隧道安全分享给朋友。",
-      "detail": "聚合自建实战笔记与 Emby 官方部署建议，包含关闭转码、目录只读与 Cloudflare 隧道收口要点。",
+      "id": "app-getipa-v131",
+      "category": "app",
+      "platform": "ios",
+      "title": "Getipa v1.3.1 更新：优化 GitHub Release 解析速度",
+      "summary": "开源 iOS IPA 客户端更新，支持直接浏览仓库 Release 资产并跳转常用签名工具。",
       "sources": [
         {
-          "id": "src-fnos-notes",
-          "name": "自建实战笔记",
-          "url": "https://example.com/posts/fnos-emby-4k"
-        },
-        {
-          "id": "src-emby-docs",
-          "name": "Emby 官方文档",
-          "url": "https://emby.media/docker-server.html"
-        }
-      ],
-      "publishedAt": "2026-12-17T10:45:00Z",
-      "tags": ["飞牛", "Emby", "NAS"],
-      "guideSlug": "fnos-emby-home-theater"
-    },
-    {
-      "id": "feed-media-danmu",
-      "category": "media",
-      "title": "开源弹幕接口服务优化多平台剧集匹配",
-      "summary": "新版显著提升冷门剧集匹配准确率与缓存命中，可配合主流播放器挂载本地弹幕源。",
-      "detail": "仅整理开源工具与协议更新动态，不提供任何影视资源本体下载。",
-      "sources": [
-        {
-          "id": "src-media-channel",
-          "name": "开源影音动态频道",
-          "url": "https://t.me/example_media_channel/1024"
-        }
-      ],
-      "publishedAt": "2026-12-17T09:50:00Z",
-      "tags": ["弹幕", "播放器", "影音"]
-    },
-    {
-      "id": "feed-mihomo-rules",
-      "category": "proxy",
-      "title": "mihomo 内核规则分流模板更新",
-      "summary": "精简冗余规则并补充常用直连服务条目，NAS 网关与桌面端均可直接平滑升级。",
-      "detail": "聚合自仓库更新日志与三端分流配置备忘，切换规则前建议先保留一份可回滚旧配置。",
-      "sources": [
-        {
-          "id": "src-mihomo-repo",
-          "name": "MetaCubeX GitHub",
-          "url": "https://github.com/MetaCubeX/mihomo"
-        },
-        {
-          "id": "src-proxy-notes",
-          "name": "三端配置备忘",
-          "url": "https://example.com/posts/mihomo-rules"
-        }
-      ],
-      "publishedAt": "2026-12-17T08:40:00Z",
-      "tags": ["mihomo", "分流", "代理"]
-    },
-    {
-      "id": "feed-moonlight-stream",
-      "category": "game",
-      "title": "Moonlight 局域网 4K 120Hz 串流调优笔记",
-      "summary": "实测千兆有线主机配合移动端低延迟解码参数，减少远程玩电脑大作的画面抖动。",
-      "detail": "建议主机开启硬件编码并固定高刷新率，iOS 端关闭低电量模式以稳定帧间隔。",
-      "sources": [
-        {
-          "id": "src-moonlight-community",
-          "name": "串流爱好者社区",
-          "url": "https://github.com/moonlight-stream"
-        }
-      ],
-      "publishedAt": "2026-12-17T07:20:00Z",
-      "tags": ["串流", "Moonlight", "游戏"]
-    },
-    {
-      "id": "feed-getipa-v131",
-      "category": "sideload",
-      "title": "Getipa v1.3.1：支持直接浏览 GitHub Release IPA",
-      "summary": "开源 iOS IPA 客户端更新，支持从仓库 Release 页面直达常见签名工具。",
-      "detail": "已同步更新精选层渠道版本与体积信息，最近检查状态可用。",
-      "sources": [
-        {
-          "id": "src-getipa-release",
+          "id": "src-getipa",
           "name": "Getipa GitHub Releases",
           "url": "https://github.com/sngxpro3/Getipa/releases"
         }
       ],
-      "publishedAt": "2026-12-17T06:15:00Z",
-      "tags": ["Getipa", "开源", "侧载"],
-      "appId": "com.capbeard.ipasource.sngxpro3-getipa"
+      "sourceType": "release",
+      "publishedAt": "2026-12-17T17:20:00Z",
+      "targetId": "ios:com.capbeard.ipasource.sngxpro3-getipa",
+      "appId": "ios:com.capbeard.ipasource.sngxpro3-getipa"
     },
     {
-      "id": "feed-ai-optional",
-      "category": "ai",
-      "title": "本地开源模型推理工具轻量更新",
-      "summary": "优化消费级显卡内存占用，默认隐藏在发现流之外，在「我的」开启 AI 分类后可见。",
-      "detail": "面向有兴趣在本地 NAS 或主机跑轻量模型的进阶玩家。",
+      "id": "docker-emby-release",
+      "category": "docker",
+      "title": "Emby Server 容器镜像更新，优化媒体库扫描稳定性",
+      "summary": "官方镜像持续维护硬件解码与刮削性能，老设备建议关闭转码走 4K 直放更省 CPU。",
+      "detail": "推荐配合只读媒体挂载使用，若需外网看片可结合 Lucky 隧道收口在本地回环地址。",
       "sources": [
         {
-          "id": "src-ai-weekly",
-          "name": "开源 AI 工具周报",
-          "url": "https://github.com/example/local-ai-tool"
+          "id": "src-emby-hub",
+          "name": "Docker Hub · emby/embyserver",
+          "url": "https://hub.docker.com/r/emby/embyserver"
         }
       ],
-      "publishedAt": "2026-12-17T05:00:00Z",
-      "tags": ["本地模型", "AI"]
+      "sourceType": "dockerhub",
+      "publishedAt": "2026-12-17T15:10:00Z",
+      "targetId": "docker:emby"
+    },
+    {
+      "id": "docker-mihomo-update",
+      "category": "docker",
+      "title": "mihomo 核心镜像发布维护版本，精简规则匹配内存",
+      "summary": "NAS 端统一分流核心容器更新，适合低内存小主机或改造笔记本长期稳定运行。",
+      "sources": [
+        {
+          "id": "src-mihomo-gh",
+          "name": "MetaCubeX GitHub Releases",
+          "url": "https://github.com/MetaCubeX/mihomo/releases"
+        }
+      ],
+      "sourceType": "release",
+      "publishedAt": "2026-12-17T13:40:00Z",
+      "targetId": "docker:mihomo"
     }
   ]
 }

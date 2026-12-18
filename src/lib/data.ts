@@ -1,16 +1,44 @@
 import type {
-  AppCategory,
-  AppsIosResponse,
+  AppEntry,
+  AppsResponse,
   Channel,
   DockerProject,
   DockerProjectsResponse,
+  EnhancementEntry,
+  EnhancementKind,
+  EnhancementsResponse,
   FeedArchiveResponse,
   FeedCategory,
   FeedItem,
   FeedLatestResponse,
   FeedSource,
-  ProjectCategory
+  SiteConfig,
+  UseCaseId
 } from '@/types/contract';
+import { classifyAppCategory } from './classify';
+import { sanitizeHttpsUrl } from './url';
+
+const DEFAULT_SITE_CONFIG: SiteConfig = {
+  version: 3,
+  brandLeft: '新',
+  brandRight: '世界',
+  slogan: '推开门，就是新世界',
+  curatorName: 'capbeard',
+  appVersion: '0.4.0-stageA',
+  repoUrl: 'https://github.com/capbeard/newworld',
+  telegramChannelUrl: 'https://t.me/zaihua_tech',
+  telegramFeedbackUrl: 'https://t.me/capbeard_feedback',
+  mirrors: [
+    { id: 'ghfast', name: 'GHFast 镜像', prefix: 'https://ghfast.top/' },
+    { id: 'ghproxy', name: 'GHProxy 镜像', prefix: 'https://gh-proxy.com/' }
+  ],
+  aboutText:
+    '新世界面向小白与折腾爱好者，聚合降噪科技新闻、开源应用直链与可落地私服容器方案。',
+  termsSummary:
+    '本站仅提供公开开源项目索引、资讯摘要与外链跳转，不托管安装包或影视资源本体。',
+  privacySummary:
+    '本站为纯静态前端架构，你的收藏、软件源与偏好仅保存在当前浏览器的 localStorage 中。'
+};
 
 /** Base URL for runtime JSON datasets. */
 export function getDataBaseUrl(): string {
@@ -58,25 +86,44 @@ function assertCompatibleList(
     throw new Error(`${label} 数据格式无效`);
   }
   const obj = data as { version?: unknown; items?: unknown };
-  if ((obj.version !== 1 && obj.version !== 2) || !Array.isArray(obj.items)) {
-    throw new Error(`${label} 数据格式不符合契约 v1/v2`);
+  if ((obj.version !== 1 && obj.version !== 2 && obj.version !== 3) || !Array.isArray(obj.items)) {
+    throw new Error(`${label} 数据格式不符合契约`);
   }
 }
 
-const VALID_FEED_CATEGORIES = new Set<FeedCategory>([
-  'media',
-  'selfhost',
-  'proxy',
-  'sideload',
-  'game',
-  'ai'
-]);
+export async function fetchSiteConfig(): Promise<SiteConfig> {
+  try {
+    const raw = await fetchJsonWithTimeout<Partial<SiteConfig>>('config/site.json');
+    if (!raw || typeof raw !== 'object') return DEFAULT_SITE_CONFIG;
+    return {
+      ...DEFAULT_SITE_CONFIG,
+      ...raw,
+      mirrors:
+        Array.isArray(raw.mirrors) && raw.mirrors.length > 0
+          ? raw.mirrors
+          : DEFAULT_SITE_CONFIG.mirrors
+    };
+  } catch {
+    return DEFAULT_SITE_CONFIG;
+  }
+}
+
+function mapLegacyFeedCategory(rawCat: unknown): FeedCategory {
+  if (rawCat === 'news' || rawCat === 'app' || rawCat === 'docker') return rawCat;
+  if (rawCat === 'sideload') return 'app';
+  if (rawCat === 'selfhost' || rawCat === 'proxy') return 'docker';
+  return 'news';
+}
+
+function normalizeCanonicalId(rawId: unknown, kind: 'ios' | 'android' | 'docker'): string {
+  const s = String(rawId ?? '').trim();
+  if (!s) return '';
+  if (s.includes(':')) return s;
+  return `${kind}:${s}`;
+}
 
 function normalizeFeedItem(raw: Record<string, unknown>): FeedItem {
-  const rawCategory = typeof raw.category === 'string' ? raw.category : 'selfhost';
-  const category: FeedCategory = VALID_FEED_CATEGORIES.has(rawCategory as FeedCategory)
-    ? (rawCategory as FeedCategory)
-    : 'selfhost';
+  const category = mapLegacyFeedCategory(raw.category);
 
   let sources: FeedSource[] = [];
   if (Array.isArray(raw.sources) && raw.sources.length > 0) {
@@ -97,27 +144,50 @@ function normalizeFeedItem(raw: Record<string, unknown>): FeedItem {
     ].filter((s) => Boolean(s.url));
   }
 
-  const guideSlug =
-    typeof raw.guideSlug === 'string' && raw.guideSlug
-      ? raw.guideSlug
-      : typeof raw.guideId === 'string' && raw.guideId
-        ? raw.guideId
-        : undefined;
+  const rawAppId = typeof raw.appId === 'string' && raw.appId ? raw.appId : undefined;
+  const rawTargetId = typeof raw.targetId === 'string' && raw.targetId ? raw.targetId : undefined;
+  const targetId =
+    rawTargetId ||
+    (rawAppId ? normalizeCanonicalId(rawAppId, 'ios') : undefined);
 
   return {
     id: String(raw.id ?? ''),
     category,
+    platform:
+      raw.platform === 'ios' || raw.platform === 'android'
+        ? raw.platform
+        : category === 'app'
+          ? 'ios'
+          : undefined,
     title: String(raw.title ?? ''),
     summary: String(raw.summary ?? ''),
     detail: typeof raw.detail === 'string' ? raw.detail : undefined,
     sources,
+    channelAvatar: sanitizeHttpsUrl(
+      typeof raw.channelAvatar === 'string' ? raw.channelAvatar : undefined
+    ),
+    sourceType:
+      raw.sourceType === 'telegram' ||
+      raw.sourceType === 'rss' ||
+      raw.sourceType === 'hn' ||
+      raw.sourceType === 'ph' ||
+      raw.sourceType === 'release' ||
+      raw.sourceType === 'dockerhub'
+        ? raw.sourceType
+        : undefined,
     publishedAt: typeof raw.publishedAt === 'string' ? raw.publishedAt : new Date().toISOString(),
-    imageUrl: typeof raw.imageUrl === 'string' ? raw.imageUrl : undefined,
+    imageUrl: sanitizeHttpsUrl(typeof raw.imageUrl === 'string' ? raw.imageUrl : undefined),
     tags: Array.isArray(raw.tags)
       ? raw.tags.filter((t): t is string => typeof t === 'string')
       : undefined,
-    guideSlug,
-    appId: typeof raw.appId === 'string' && raw.appId ? raw.appId : undefined
+    targetId,
+    guideSlug:
+      typeof raw.guideSlug === 'string' && raw.guideSlug
+        ? raw.guideSlug
+        : typeof raw.guideId === 'string' && raw.guideId
+          ? raw.guideId
+          : undefined,
+    appId: rawAppId ? normalizeCanonicalId(rawAppId, 'ios') : undefined
   };
 }
 
@@ -152,13 +222,18 @@ export async function fetchFeedArchive(month: string): Promise<FeedArchiveRespon
   };
 }
 
-function inferChannelAction(kind: Channel['kind'], url: string, rawAction: unknown): Channel['action'] {
-  if (rawAction === 'ipa' || rawAction === 'repo' || rawAction === 'page') {
+function inferChannelAction(
+  kind: Channel['kind'],
+  url: string,
+  rawAction: unknown
+): Channel['action'] {
+  if (rawAction === 'ipa' || rawAction === 'apk' || rawAction === 'repo' || rawAction === 'page') {
     return rawAction;
   }
   if (kind === 'post') return 'page';
   if (kind === 'altsource') return 'repo';
   if (/\.ipa($|\?)/i.test(url)) return 'ipa';
+  if (/\.apk($|\?)/i.test(url)) return 'apk';
   return 'page';
 }
 
@@ -187,49 +262,62 @@ function normalizeChannel(raw: Record<string, unknown>): Channel {
   };
 }
 
-export async function fetchIosApps(bypassCache = false): Promise<AppsIosResponse> {
+export async function fetchIosApps(bypassCache = false): Promise<AppsResponse> {
   const raw = await fetchJsonWithTimeout<unknown>('apps/ios.json', { bypassCache });
-  assertCompatibleList(raw, '侧载应用');
+  assertCompatibleList(raw, 'iOS 应用');
 
-  const items = raw.items
+  const items: AppEntry[] = raw.items
     .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
     .map((item) => {
+      const name = String(item.name ?? '');
+      const summary = String(item.summary ?? '');
       const channels = Array.isArray(item.channels)
         ? item.channels
             .filter((c): c is Record<string, unknown> => Boolean(c && typeof c === 'object'))
             .map(normalizeChannel)
         : [];
-      const guideSlug =
-        typeof item.guideSlug === 'string' && item.guideSlug
-          ? item.guideSlug
-          : typeof item.guideId === 'string' && item.guideId
-            ? item.guideId
-            : undefined;
-      const category: AppCategory =
-        item.category === 'media' ||
-        item.category === 'tool' ||
-        item.category === 'proxy' ||
-        item.category === 'game' ||
-        item.category === 'other'
-          ? item.category
-          : 'other';
+      const primary = channels[0];
+      // Do not auto-mark LCSign as official until station master confirms
+      const isLcsign = /lcsign/i.test(name);
+      const isOfficial =
+        typeof item.isOfficial === 'boolean'
+          ? item.isOfficial
+          : !isLcsign && primary?.kind === 'official';
 
       return {
-        canonicalId: String(item.canonicalId ?? ''),
-        name: String(item.name ?? ''),
+        canonicalId: normalizeCanonicalId(item.canonicalId, 'ios'),
+        platform: 'ios' as const,
+        name,
         bundleId: typeof item.bundleId === 'string' ? item.bundleId : undefined,
-        iconUrl: typeof item.iconUrl === 'string' ? item.iconUrl : undefined,
-        summary: String(item.summary ?? ''),
-        category,
+        iconUrl: sanitizeHttpsUrl(typeof item.iconUrl === 'string' ? item.iconUrl : undefined),
+        summary,
+        category: classifyAppCategory(name, summary, item.category),
         featured: Boolean(item.featured),
-        minIosVersion: typeof item.minIosVersion === 'string' ? item.minIosVersion : undefined,
+        isOfficial,
+        stars: typeof item.stars === 'number' ? item.stars : undefined,
+        updatedAt:
+          (typeof item.updatedAt === 'string' && item.updatedAt) ||
+          primary?.releasedAt ||
+          primary?.lastCheckedAt,
+        latestVersion:
+          (typeof item.latestVersion === 'string' && item.latestVersion) || primary?.version,
+        minOsVersion:
+          typeof item.minOsVersion === 'string'
+            ? item.minOsVersion
+            : typeof item.minIosVersion === 'string'
+              ? item.minIosVersion
+              : undefined,
         requiresComputer:
           typeof item.requiresComputer === 'boolean' ? item.requiresComputer : undefined,
-        guideSlug,
+        guideSlug:
+          typeof item.guideSlug === 'string' && item.guideSlug
+            ? item.guideSlug
+            : typeof item.guideId === 'string' && item.guideId
+              ? item.guideId
+              : undefined,
         channels
       };
-    })
-    .sort((a, b) => Number(b.featured) - Number(a.featured));
+    });
 
   return {
     version: raw.version,
@@ -238,61 +326,126 @@ export async function fetchIosApps(bypassCache = false): Promise<AppsIosResponse
   };
 }
 
-const VALID_PROJECT_CATEGORIES = new Set<ProjectCategory>([
+export async function fetchEnhancements(bypassCache = false): Promise<EnhancementsResponse> {
+  const raw = await fetchJsonWithTimeout<unknown>('apps/enhancements.json', { bypassCache });
+  assertCompatibleList(raw, '功能增强');
+
+  const items: EnhancementEntry[] = raw.items
+    .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
+    .map((item) => ({
+      canonicalId: String(item.canonicalId ?? ''),
+      name: String(item.name ?? ''),
+      kind: (item.kind === 'checkin' || item.kind === 'adblock' || item.kind === 'network'
+        ? item.kind
+        : 'network') as EnhancementKind,
+      summary: String(item.summary ?? ''),
+      tools: Array.isArray(item.tools)
+        ? (item.tools.filter(
+            (t): t is 'Surge' | 'Loon' | 'Quantumult X' =>
+              t === 'Surge' || t === 'Loon' || t === 'Quantumult X'
+          ) as EnhancementEntry['tools'])
+        : (['Surge', 'Loon', 'Quantumult X'] as EnhancementEntry['tools']),
+      moduleUrl: String(item.moduleUrl ?? ''),
+      repoUrl: String(item.repoUrl ?? ''),
+      updatedAt: typeof item.updatedAt === 'string' ? item.updatedAt : new Date().toISOString()
+    }))
+    .filter((e) => Boolean(e.canonicalId && e.name));
+
+  return {
+    version: raw.version,
+    updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
+    items
+  };
+}
+
+const VALID_USE_CASES = new Set<UseCaseId>([
   'media',
-  'selfhost',
   'proxy',
-  'sideload',
-  'game'
+  'ai',
+  'storage',
+  'smarthome',
+  'ops'
 ]);
 
+function mapLegacySceneToUseCase(raw: unknown): UseCaseId {
+  if (typeof raw === 'string' && VALID_USE_CASES.has(raw as UseCaseId)) {
+    return raw as UseCaseId;
+  }
+  if (raw === 'selfhost') return 'ops';
+  return 'ops';
+}
+
 function buildDefaultDockerAiPrompt(name: string, summary: string, repoUrl?: string): string {
-  const repoHint = repoUrl ? `（参考项目主页：${repoUrl}）` : '';
-  return `请帮我用 Docker Compose 部署 ${name}${repoHint}，它的用途是：${summary}。开始前先向我确认 NAS/系统环境、配置目录和需要映射的数据路径；生成配置时优先使用官方镜像并遵循最小权限（媒体或只读目录加 :ro，管理后台不直接裸奔公网）；部署完成后给我一条验证服务可用性的命令和常见避坑自检。`;
+  const repoHint = repoUrl ? `（参考主页：${repoUrl}）` : '';
+  return `请帮我用 Docker Compose 部署 ${name}${repoHint}，用途：${summary}。开始前先向我确认服务器系统、配置目录和挂载路径；优先用官方镜像、媒体目录只读挂载，并提醒管理后台不要直接裸奔公网。`;
 }
 
 function normalizeDockerProject(raw: Record<string, unknown>): DockerProject {
-  const rawCat =
-    typeof raw.category === 'string'
-      ? raw.category
-      : typeof raw.scene === 'string'
-        ? raw.scene
-        : 'selfhost';
-  const category: ProjectCategory = VALID_PROJECT_CATEGORIES.has(rawCat as ProjectCategory)
-    ? (rawCat as ProjectCategory)
-    : 'selfhost';
-  const rawDiff = raw.difficulty;
-  const difficulty: 1 | 2 | 3 = rawDiff === 1 || rawDiff === 2 || rawDiff === 3 ? rawDiff : 2;
+  const id = String(raw.id ?? '');
+  const canonicalId = normalizeCanonicalId(raw.canonicalId || id, 'docker');
   const name = String(raw.name ?? '');
   const summary = String(raw.summary ?? '');
-  const repoUrl = typeof raw.repoUrl === 'string' && raw.repoUrl ? raw.repoUrl : undefined;
-  const aiPrompt =
-    typeof raw.aiPrompt === 'string' && raw.aiPrompt.trim()
-      ? raw.aiPrompt
-      : buildDefaultDockerAiPrompt(name, summary, repoUrl);
-
-  const guideSlug =
-    typeof raw.guideSlug === 'string' && raw.guideSlug
-      ? raw.guideSlug
-      : typeof raw.guideId === 'string' && raw.guideId
-        ? raw.guideId
+  const repoUrl =
+    typeof raw.githubRepo === 'string' && raw.githubRepo
+      ? raw.githubRepo
+      : typeof raw.repoUrl === 'string' && raw.repoUrl
+        ? raw.repoUrl
         : undefined;
 
+  let useCases: UseCaseId[] = [];
+  if (Array.isArray(raw.useCases) && raw.useCases.length > 0) {
+    useCases = raw.useCases
+      .filter((u): u is string => typeof u === 'string')
+      .map(mapLegacySceneToUseCase);
+  } else {
+    useCases = [mapLegacySceneToUseCase(raw.category ?? raw.scene)];
+  }
+  useCases = Array.from(new Set(useCases));
+
+  const guideSlugs: string[] = [];
+  if (Array.isArray(raw.guideSlugs)) {
+    for (const s of raw.guideSlugs) {
+      if (typeof s === 'string' && s) guideSlugs.push(s);
+    }
+  } else if (typeof raw.guideSlug === 'string' && raw.guideSlug) {
+    guideSlugs.push(raw.guideSlug);
+  } else if (typeof raw.guideId === 'string' && raw.guideId) {
+    guideSlugs.push(raw.guideId);
+  }
+
+  const rawDiff = raw.difficulty;
+  const difficulty: 1 | 2 | 3 = rawDiff === 1 || rawDiff === 2 || rawDiff === 3 ? rawDiff : 2;
+
   return {
-    id: String(raw.id ?? ''),
+    canonicalId,
+    id,
     name,
     summary,
-    category,
+    useCases,
     difficulty,
-    hardware: typeof raw.hardware === 'string' && raw.hardware ? raw.hardware : undefined,
+    featured: Boolean(raw.featured),
+    githubRepo: repoUrl,
     repoUrl,
+    githubStars: typeof raw.githubStars === 'number' ? raw.githubStars : undefined,
+    dockerImage: typeof raw.dockerImage === 'string' ? raw.dockerImage : undefined,
+    dockerPulls: typeof raw.dockerPulls === 'number' ? raw.dockerPulls : undefined,
+    isOfficialImage:
+      typeof raw.isOfficialImage === 'boolean' ? raw.isOfficialImage : undefined,
+    latestVersion: typeof raw.latestVersion === 'string' ? raw.latestVersion : undefined,
+    hardware: typeof raw.hardware === 'string' && raw.hardware ? raw.hardware : undefined,
     compose: typeof raw.compose === 'string' && raw.compose ? raw.compose : undefined,
-    aiPrompt,
+    aiPrompt:
+      typeof raw.aiPrompt === 'string' && raw.aiPrompt.trim()
+        ? raw.aiPrompt
+        : buildDefaultDockerAiPrompt(name, summary, repoUrl),
     pitfalls: Array.isArray(raw.pitfalls)
       ? raw.pitfalls.filter((p): p is string => typeof p === 'string')
       : undefined,
-    guideSlug,
-    updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : undefined
+    guideSlugs: guideSlugs.length > 0 ? guideSlugs : undefined,
+    updatedAt:
+      (typeof raw.updatedAt === 'string' && raw.updatedAt) ||
+      (typeof raw.lastReleaseAt === 'string' && raw.lastReleaseAt) ||
+      undefined
   };
 }
 
@@ -303,7 +456,7 @@ export async function fetchDockerProjects(bypassCache = false): Promise<DockerPr
   } catch {
     raw = await fetchJsonWithTimeout<unknown>('projects/docker.json', { bypassCache });
   }
-  assertCompatibleList(raw, 'Docker 项目');
+  assertCompatibleList(raw, '私服容器');
 
   return {
     version: raw.version,

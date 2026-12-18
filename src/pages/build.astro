@@ -1,38 +1,29 @@
 ---
-import { getCollection } from 'astro:content';
 import AppLayout from '@/layouts/AppLayout.astro';
-import BuildHub from '@/components/BuildHub';
-import type { GuideSummary } from '@/types/contract';
-
-const rawGuides = await getCollection('guides');
-
-const guides: GuideSummary[] = rawGuides
-  .map((entry) => ({
-    slug: entry.id.replace(/\.md$/, ''),
-    title: entry.data.title,
-    summary: entry.data.summary,
-    category: entry.data.category,
-    difficulty: entry.data.difficulty,
-    minutes: entry.data.minutes,
-    updatedAt: entry.data.updatedAt,
-    cover: entry.data.cover,
-    aiPrompt: entry.data.aiPrompt,
-    tags: entry.data.tags,
-    featured: entry.data.featured
-  }))
-  .sort((a, b) => {
-    if (Boolean(a.featured) !== Boolean(b.featured)) {
-      return a.featured ? -1 : 1;
-    }
-    return b.updatedAt.localeCompare(a.updatedAt);
-  });
 ---
 
 <AppLayout
-  title="新世界 · 搭建"
-  description="标杆实录教程、Docker 按场景推荐与 AI 一句话部署提示词。"
-  activeTab="build"
-  subtitle="实录教程与 AI 一句话部署提示词"
+  title="正在前往私服 · 新世界"
+  description="页面已升级为「私服」容器推荐，正在自动跳转。"
+  activeTab="selfhost"
+  subtitle="容器推荐 · 附带实战教程"
 >
-  <BuildHub client:load guides={guides} />
+  <div
+    class="rounded-2xl border p-5 text-center space-y-3"
+    style="background-color: var(--nw-card); border-color: var(--nw-border);"
+  >
+    <p class="text-sm font-semibold">「搭建」已升级为「私服」</p>
+    <p class="text-xs" style="color: var(--nw-muted);">正在为你跳转至最新容器推荐页...</p>
+    <a
+      href="/selfhost"
+      class="inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-semibold"
+      style="background-color: var(--nw-gold); color: var(--nw-gold-fg);"
+    >
+      立即前往私服
+    </a>
+  </div>
+  <meta http-equiv="refresh" content="0;url=/selfhost" />
+  <script is:inline>
+    window.location.replace('/selfhost' + window.location.search);
+  </script>
 </AppLayout>

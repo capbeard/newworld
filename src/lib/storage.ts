@@ -1,32 +1,41 @@
 import {
-  DEFAULT_FOLLOWED_CATEGORIES,
   type CustomSource,
-  type ExportPayloadV2,
+  type CustomSourceKind,
+  type ExportPayloadV3,
   type FavoriteRecord,
-  type FeedCategory,
+  type FavoriteType,
+  type Platform,
   type ThemeMode,
   type UserPrefs
 } from '@/types/contract';
+import { detectCustomSourceKind } from './altsource';
 import { isSafeHttpsUrl } from './url';
 
 export const STORAGE_KEYS = {
-  favorites: 'nw:favorites:v2',
-  prefs: 'nw:prefs:v2',
-  customSources: 'nw:custom-sources:v2'
+  favorites: 'nw:favorites:v3',
+  prefs: 'nw:prefs:v3',
+  customSources: 'nw:custom-sources:v3',
+  legacyFavoritesV2: 'nw:favorites:v2',
+  legacyPrefsV2: 'nw:prefs:v2',
+  legacyCustomSourcesV2: 'nw:custom-sources:v2'
 } as const;
 
 export const STORAGE_CHANGE_EVENT = 'nw:storage-change';
 
-const VALID_CATEGORIES = new Set<FeedCategory>([
-  'media',
-  'selfhost',
-  'proxy',
-  'sideload',
-  'game',
-  'ai'
+const VALID_FAVORITE_TYPES = new Set<FavoriteType>([
+  'feed',
+  'app',
+  'guide',
+  'docker',
+  'enhancement'
 ]);
 
-const VALID_FAVORITE_TYPES = new Set(['feed', 'app', 'guide', 'docker']);
+const VALID_SOURCE_KINDS = new Set<CustomSourceKind>([
+  'altsource',
+  'telegram',
+  'fdroid',
+  'newworld'
+]);
 
 function isBrowser(): boolean {
   return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined';
@@ -55,66 +64,149 @@ function writeJson<T>(key: string, value: T): void {
     window.localStorage.setItem(key, JSON.stringify(value));
     emitStorageChange();
   } catch {
-    // Ignore storage quota errors gracefully
+    // Ignore quota errors gracefully
   }
+}
+
+function detectInitialPlatform(): Platform {
+  if (typeof navigator !== 'undefined' && /android/i.test(navigator.userAgent)) {
+    return 'android';
+  }
+  return 'ios';
 }
 
 export function getDefaultPrefs(): UserPrefs {
   return {
     theme: 'dark',
-    followedCategories: [...DEFAULT_FOLLOWED_CATEGORIES],
-    botRemindersEnabled: true
+    platform: detectInitialPlatform(),
+    onboarding: {
+      appsIos: 'pending',
+      appsAndroid: 'pending',
+      selfhost: 'pending'
+    },
+    mirror: {
+      enabled: false,
+      activeMirrorId: 'ghfast',
+      customPrefix: ''
+    },
+    botRemindersEnabled: false
+  };
+}
+
+function normalizeCanonical(type: FavoriteType, id: string): string {
+  if (id.includes(':')) return id;
+  if (type === 'app') return `ios:${id}`;
+  if (type === 'docker') return `docker:${id}`;
+  if (type === 'enhancement') return `enh:${id}`;
+  return `${type}:${id}`;
+}
+
+function normalizeFavoriteItem(raw: unknown): FavoriteRecord | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const rec = raw as Record<string, unknown>;
+  const type =
+    typeof rec.type === 'string' && VALID_FAVORITE_TYPES.has(rec.type as FavoriteType)
+      ? (rec.type as FavoriteType)
+      : null;
+  const id = typeof rec.id === 'string' ? rec.id.trim() : '';
+  if (!type || !id) return null;
+
+  const snapRaw =
+    rec.snapshot && typeof rec.snapshot === 'object'
+      ? (rec.snapshot as Record<string, unknown>)
+      : {};
+  const rawUrl = typeof snapRaw.url === 'string' ? snapRaw.url.trim() : '';
+
+  return {
+    canonicalId:
+      typeof rec.canonicalId === 'string' && rec.canonicalId
+        ? rec.canonicalId
+        : normalizeCanonical(type, id),
+    type,
+    id,
+    starred: typeof rec.starred === 'boolean' ? rec.starred : true,
+    savedAt: typeof rec.savedAt === 'string' ? rec.savedAt : new Date().toISOString(),
+    downloadedVersion:
+      typeof rec.downloadedVersion === 'string' ? rec.downloadedVersion : undefined,
+    downloadedAt: typeof rec.downloadedAt === 'string' ? rec.downloadedAt : undefined,
+    snapshot: {
+      title: typeof snapRaw.title === 'string' && snapRaw.title ? snapRaw.title : id,
+      summary: typeof snapRaw.summary === 'string' ? snapRaw.summary : '',
+      category: typeof snapRaw.category === 'string' ? snapRaw.category : 'other',
+      url: rawUrl && isSafeHttpsUrl(rawUrl) ? rawUrl : undefined,
+      archiveMonth:
+        typeof snapRaw.archiveMonth === 'string' ? snapRaw.archiveMonth : undefined
+    }
   };
 }
 
 export function getFavorites(): FavoriteRecord[] {
-  const list = readJson<unknown>(STORAGE_KEYS.favorites, []);
+  let list = readJson<unknown>(STORAGE_KEYS.favorites, null);
+  if (!Array.isArray(list)) {
+    const legacy = readJson<unknown>(STORAGE_KEYS.legacyFavoritesV2, []);
+    list = Array.isArray(legacy) ? legacy : [];
+  }
   if (!Array.isArray(list)) return [];
-  return list.filter((item): item is FavoriteRecord => {
-    if (!item || typeof item !== 'object') return false;
-    const rec = item as Partial<FavoriteRecord>;
-    return (
-      typeof rec.id === 'string' &&
-      typeof rec.type === 'string' &&
-      VALID_FAVORITE_TYPES.has(rec.type) &&
-      typeof rec.savedAt === 'string' &&
-      Boolean(rec.snapshot && typeof rec.snapshot.title === 'string')
-    );
-  });
+  return list
+    .map(normalizeFavoriteItem)
+    .filter((item): item is FavoriteRecord => item !== null);
 }
 
-export function isFavorited(type: FavoriteRecord['type'], id: string): boolean {
-  return getFavorites().some((item) => item.type === type && item.id === id);
+export function isFavorited(type: FavoriteType, id: string): boolean {
+  const canonical = normalizeCanonical(type, id);
+  return getFavorites().some(
+    (item) => item.canonicalId === canonical || (item.type === type && item.id === id)
+  );
 }
 
-export function toggleFavorite(record: Omit<FavoriteRecord, 'savedAt'>): boolean {
+export function toggleFavorite(record: {
+  type: FavoriteType;
+  id: string;
+  canonicalId?: string;
+  snapshot: FavoriteRecord['snapshot'];
+}): boolean {
   const current = getFavorites();
-  const idx = current.findIndex((item) => item.type === record.type && item.id === record.id);
+  const canonical = record.canonicalId || normalizeCanonical(record.type, record.id);
+  const idx = current.findIndex(
+    (item) => item.canonicalId === canonical || (item.type === record.type && item.id === record.id)
+  );
   if (idx >= 0) {
     current.splice(idx, 1);
     writeJson(STORAGE_KEYS.favorites, current);
     return false;
   }
   const next: FavoriteRecord = {
-    ...record,
+    canonicalId: canonical,
+    type: record.type,
+    id: record.id,
+    starred: true,
     savedAt: new Date().toISOString(),
     snapshot: {
       ...record.snapshot,
-      url: record.snapshot.url && isSafeHttpsUrl(record.snapshot.url) ? record.snapshot.url : undefined
+      url:
+        record.snapshot.url && isSafeHttpsUrl(record.snapshot.url)
+          ? record.snapshot.url
+          : undefined
     }
   };
   writeJson(STORAGE_KEYS.favorites, [next, ...current]);
   return true;
 }
 
-export function removeFavorite(type: FavoriteRecord['type'], id: string): void {
-  const next = getFavorites().filter((item) => !(item.type === type && item.id === id));
+export function removeFavorite(type: FavoriteType, id: string): void {
+  const canonical = normalizeCanonical(type, id);
+  const next = getFavorites().filter(
+    (item) => !(item.canonicalId === canonical || (item.type === type && item.id === id))
+  );
   writeJson(STORAGE_KEYS.favorites, next);
 }
 
 export function getPrefs(): UserPrefs {
   const defaults = getDefaultPrefs();
-  const raw = readJson<Partial<UserPrefs> | null>(STORAGE_KEYS.prefs, null);
+  let raw = readJson<Record<string, unknown> | null>(STORAGE_KEYS.prefs, null);
+  if (!raw || typeof raw !== 'object') {
+    raw = readJson<Record<string, unknown> | null>(STORAGE_KEYS.legacyPrefsV2, null);
+  }
   if (!raw || typeof raw !== 'object') return defaults;
 
   const theme: ThemeMode =
@@ -122,13 +214,41 @@ export function getPrefs(): UserPrefs {
       ? raw.theme
       : defaults.theme;
 
-  const cats = Array.isArray(raw.followedCategories)
-    ? raw.followedCategories.filter((c): c is FeedCategory => VALID_CATEGORIES.has(c))
-    : defaults.followedCategories;
+  const platform: Platform =
+    raw.platform === 'ios' ||
+    raw.platform === 'android' ||
+    raw.platform === 'windows' ||
+    raw.platform === 'macos'
+      ? raw.platform
+      : defaults.platform;
+
+  const obRaw =
+    raw.onboarding && typeof raw.onboarding === 'object'
+      ? (raw.onboarding as Record<string, unknown>)
+      : {};
+  const validOb = (v: unknown) => (v === 'done' || v === 'skipped' ? v : 'pending');
+
+  const mRaw =
+    raw.mirror && typeof raw.mirror === 'object'
+      ? (raw.mirror as Record<string, unknown>)
+      : {};
 
   return {
     theme,
-    followedCategories: cats,
+    platform,
+    onboarding: {
+      appsIos: validOb(obRaw.appsIos),
+      appsAndroid: validOb(obRaw.appsAndroid),
+      selfhost: validOb(obRaw.selfhost)
+    },
+    mirror: {
+      enabled: typeof mRaw.enabled === 'boolean' ? mRaw.enabled : defaults.mirror.enabled,
+      activeMirrorId:
+        typeof mRaw.activeMirrorId === 'string' && mRaw.activeMirrorId
+          ? mRaw.activeMirrorId
+          : defaults.mirror.activeMirrorId,
+      customPrefix: typeof mRaw.customPrefix === 'string' ? mRaw.customPrefix : ''
+    },
     botRemindersEnabled:
       typeof raw.botRemindersEnabled === 'boolean'
         ? raw.botRemindersEnabled
@@ -147,57 +267,101 @@ export function resolveEffectiveTheme(mode: ThemeMode): 'dark' | 'light' {
 
 export function applyThemeToDocument(mode: ThemeMode): void {
   if (typeof document === 'undefined') return;
-  const resolved = resolveEffectiveTheme(mode);
-  document.documentElement.setAttribute('data-theme', resolved);
+  document.documentElement.setAttribute('data-theme', resolveEffectiveTheme(mode));
 }
 
 export function savePrefs(partial: Partial<UserPrefs>): UserPrefs {
+  const curr = getPrefs();
   const next: UserPrefs = {
-    ...getPrefs(),
-    ...partial
+    ...curr,
+    ...partial,
+    onboarding: { ...curr.onboarding, ...(partial.onboarding || {}) },
+    mirror: { ...curr.mirror, ...(partial.mirror || {}) }
   };
   writeJson(STORAGE_KEYS.prefs, next);
   applyThemeToDocument(next.theme);
   return next;
 }
 
+function normalizeCustomSource(raw: unknown): CustomSource | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const s = raw as Record<string, unknown>;
+  const url = typeof s.url === 'string' ? s.url.trim() : '';
+  if (!isSafeHttpsUrl(url)) return null;
+
+  const detected = detectCustomSourceKind(url);
+  const kind: CustomSourceKind =
+    typeof s.kind === 'string' && VALID_SOURCE_KINDS.has(s.kind as CustomSourceKind)
+      ? (s.kind as CustomSourceKind)
+      : detected?.kind || 'altsource';
+
+  const platform: Platform =
+    s.platform === 'ios' || s.platform === 'android' ? s.platform : 'ios';
+
+  return {
+    id: typeof s.id === 'string' && s.id ? s.id : `src-${Date.now()}`,
+    name:
+      typeof s.name === 'string' && s.name.trim()
+        ? s.name.trim()
+        : detected?.name || new URL(url).hostname,
+    url,
+    kind,
+    platform,
+    addedAt: typeof s.addedAt === 'string' ? s.addedAt : new Date().toISOString()
+  };
+}
+
 export function getCustomSources(): CustomSource[] {
-  const raw = readJson<unknown>(STORAGE_KEYS.customSources, []);
+  let raw = readJson<unknown>(STORAGE_KEYS.customSources, null);
+  if (!Array.isArray(raw)) {
+    const legacy = readJson<unknown>(STORAGE_KEYS.legacyCustomSourcesV2, []);
+    raw = Array.isArray(legacy) ? legacy : [];
+  }
   if (!Array.isArray(raw)) return [];
-  return raw.filter((item): item is CustomSource => {
-    if (!item || typeof item !== 'object') return false;
-    const s = item as Partial<CustomSource>;
-    return (
-      typeof s.id === 'string' &&
-      typeof s.name === 'string' &&
-      typeof s.url === 'string' &&
-      isSafeHttpsUrl(s.url) &&
-      typeof s.addedAt === 'string'
-    );
-  });
+  return raw
+    .map(normalizeCustomSource)
+    .filter((item): item is CustomSource => item !== null);
 }
 
 export function addCustomSource(
-  url: string,
-  name?: string
+  rawUrl: string,
+  opts?: { name?: string; platform?: Platform; kind?: CustomSourceKind }
 ): { ok: true; source: CustomSource } | { ok: false; error: string } {
-  const trimmed = url.trim();
-  if (!isSafeHttpsUrl(trimmed)) {
-    return { ok: false, error: '只允许添加 https:// 开头的安全地址' };
+  const trimmed = rawUrl.trim();
+  if (!trimmed) {
+    return { ok: false, error: '请先粘贴源地址' };
   }
+  if (!isSafeHttpsUrl(trimmed)) {
+    return { ok: false, error: '只允许添加 https:// 开头的安全源地址' };
+  }
+
+  const detected = detectCustomSourceKind(trimmed);
+  if (!detected) {
+    return { ok: false, error: '源地址格式无效，请检查后重试' };
+  }
+
   const current = getCustomSources();
   if (current.some((s) => s.url === trimmed)) {
     return { ok: false, error: '该源地址已经在列表中' };
   }
-  const parsed = new URL(trimmed);
+
   const source: CustomSource = {
     id: `src-${Date.now()}`,
-    name: (name && name.trim()) || parsed.hostname,
+    name: opts?.name?.trim() || detected.name,
     url: trimmed,
+    kind: opts?.kind || detected.kind,
+    platform: opts?.platform || 'ios',
     addedAt: new Date().toISOString()
   };
   writeJson(STORAGE_KEYS.customSources, [source, ...current]);
   return { ok: true, source };
+}
+
+export function updateCustomSourceName(id: string, name: string): void {
+  const clean = name.trim();
+  if (!clean) return;
+  const next = getCustomSources().map((s) => (s.id === id ? { ...s, name: clean } : s));
+  writeJson(STORAGE_KEYS.customSources, next);
 }
 
 export function removeCustomSource(id: string): void {
@@ -205,13 +369,16 @@ export function removeCustomSource(id: string): void {
   writeJson(STORAGE_KEYS.customSources, next);
 }
 
-export function exportBackupJson(): ExportPayloadV2 {
-  const prefs = getPrefs();
+export function exportBackupJson(): ExportPayloadV3 {
   return {
-    version: 2,
+    version: 3,
     exportedAt: new Date().toISOString(),
+    prefs: getPrefs(),
+    syncMeta: {
+      provider: 'none',
+      lastSyncedAt: null
+    },
     favorites: getFavorites(),
-    followedCategories: prefs.followedCategories,
     customSources: getCustomSources()
   };
 }
@@ -250,10 +417,10 @@ export function importBackupJson(rawText: string): ImportResult {
   }
 
   const obj = parsed as Record<string, unknown>;
-  if (obj.version !== 1 && obj.version !== 2) {
+  if (obj.version !== 1 && obj.version !== 2 && obj.version !== 3) {
     return {
       ok: false,
-      message: '不支持的备份版本（仅支持 version 1 或 2）',
+      message: '不支持的备份版本（支持 version 1 / 2 / 3）',
       warnings,
       favoritesCount: 0,
       sourcesCount: 0
@@ -263,83 +430,42 @@ export function importBackupJson(rawText: string): ImportResult {
   const nextFavorites: FavoriteRecord[] = [];
   if (Array.isArray(obj.favorites)) {
     for (const rawItem of obj.favorites) {
-      if (!rawItem || typeof rawItem !== 'object') continue;
-      const item = rawItem as Record<string, unknown>;
-      const type =
-        typeof item.type === 'string' && VALID_FAVORITE_TYPES.has(item.type)
-          ? (item.type as FavoriteRecord['type'])
-          : null;
-      const id = typeof item.id === 'string' ? item.id.trim() : '';
-      if (!type || !id) continue;
-
-      const snapRaw =
-        item.snapshot && typeof item.snapshot === 'object'
-          ? (item.snapshot as Record<string, unknown>)
-          : {};
-      const rawUrl = typeof snapRaw.url === 'string' ? snapRaw.url.trim() : '';
-      let safeUrl: string | undefined;
-      if (rawUrl) {
-        if (isSafeHttpsUrl(rawUrl)) {
-          safeUrl = rawUrl;
-        } else {
-          warnings.push(`已过滤收藏「${id}」中的非 https 链接`);
-        }
+      const normalized = normalizeFavoriteItem(rawItem);
+      if (normalized) {
+        nextFavorites.push(normalized);
       }
-
-      nextFavorites.push({
-        type,
-        id,
-        savedAt: typeof item.savedAt === 'string' ? item.savedAt : new Date().toISOString(),
-        snapshot: {
-          title: typeof snapRaw.title === 'string' && snapRaw.title ? snapRaw.title : id,
-          summary: typeof snapRaw.summary === 'string' ? snapRaw.summary : '',
-          category: typeof snapRaw.category === 'string' ? snapRaw.category : 'selfhost',
-          url: safeUrl,
-          archiveMonth:
-            typeof snapRaw.archiveMonth === 'string' ? snapRaw.archiveMonth : undefined
-        }
-      });
     }
   }
-
-  const nextCategories = Array.isArray(obj.followedCategories)
-    ? obj.followedCategories.filter(
-        (c): c is FeedCategory => typeof c === 'string' && VALID_CATEGORIES.has(c as FeedCategory)
-      )
-    : [...DEFAULT_FOLLOWED_CATEGORIES];
 
   const nextSources: CustomSource[] = [];
   if (Array.isArray(obj.customSources)) {
     for (const rawSrc of obj.customSources) {
-      if (!rawSrc || typeof rawSrc !== 'object') continue;
-      const src = rawSrc as Record<string, unknown>;
-      const url = typeof src.url === 'string' ? src.url.trim() : '';
-      if (!isSafeHttpsUrl(url)) {
-        warnings.push(`已过滤非法自填源地址：${url || '空地址'}`);
-        continue;
+      const normalized = normalizeCustomSource(rawSrc);
+      if (normalized) {
+        nextSources.push(normalized);
+      } else {
+        warnings.push('已自动过滤格式无效或非 https:// 的自填源');
       }
-      const parsedUrl = new URL(url);
-      nextSources.push({
-        id:
-          typeof src.id === 'string' && src.id
-            ? src.id
-            : `src-${Date.now()}-${nextSources.length}`,
-        name: typeof src.name === 'string' && src.name ? src.name : parsedUrl.hostname,
-        url,
-        addedAt: typeof src.addedAt === 'string' ? src.addedAt : new Date().toISOString()
-      });
     }
+  }
+
+  if (obj.prefs && typeof obj.prefs === 'object') {
+    const p = obj.prefs as Partial<UserPrefs>;
+    savePrefs({
+      theme: p.theme,
+      platform: p.platform,
+      onboarding: p.onboarding,
+      mirror: p.mirror,
+      botRemindersEnabled: p.botRemindersEnabled
+    });
   }
 
   writeJson(STORAGE_KEYS.favorites, nextFavorites);
   writeJson(STORAGE_KEYS.customSources, nextSources);
-  savePrefs({
-    followedCategories: nextCategories.length ? nextCategories : [...DEFAULT_FOLLOWED_CATEGORIES]
-  });
 
   return {
     ok: true,
-    message: `已恢复 ${nextFavorites.length} 条收藏与 ${nextSources.length} 个自填源`,
+    message: `已恢复 ${nextFavorites.length} 条收藏与 ${nextSources.length} 个软件源`,
     warnings,
     favoritesCount: nextFavorites.length,
     sourcesCount: nextSources.length

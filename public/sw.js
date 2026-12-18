@@ -1,12 +1,14 @@
-const CACHE_NAME = 'nw-cache-v4';
+const CACHE_NAME = 'nw-cache-v5';
 const APP_SHELL = [
   '/',
-  '/build',
-  '/sideload',
+  '/apps',
+  '/selfhost',
   '/me',
   '/manifest.webmanifest',
+  '/data/config/site.json',
   '/data/feed/latest.json',
   '/data/apps/ios.json',
+  '/data/apps/enhancements.json',
   '/data/apps/docker.json'
 ];
 

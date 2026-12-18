@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import AppLayout from '@/layouts/AppLayout.astro';
 import GuideActions from '@/components/GuideActions';
-import { DIFFICULTY_LABELS, FEED_CATEGORY_META, type GuideSummary } from '@/types/contract';
+import { DIFFICULTY_LABELS, type GuideSummary } from '@/types/contract';
 
 export async function getStaticPaths() {
   const entries = await getCollection('guides');
@@ -16,6 +16,10 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 
 const slug = entry.id.replace(/\.md$/, '');
+const isAppsGuide = entry.data.category === 'sideload';
+const parentHref = isAppsGuide ? '/apps' : '/selfhost';
+const parentLabel = isAppsGuide ? '应用' : '私服';
+
 const guideSummary: GuideSummary = {
   slug,
   title: entry.data.title,
@@ -30,24 +34,29 @@ const guideSummary: GuideSummary = {
   featured: entry.data.featured
 };
 
-const catMeta = FEED_CATEGORY_META[entry.data.category];
+const categoryLabel =
+  entry.data.category === 'sideload'
+    ? '应用指南'
+    : entry.data.category === 'selfhost'
+      ? '私服教程'
+      : '实战指南';
 ---
 
 <AppLayout
   title={`${entry.data.title} · 新世界`}
   description={entry.data.summary}
-  activeTab="build"
-  subtitle="实录教程 · 照着一步步搭出来"
+  activeTab={isAppsGuide ? 'apps' : 'selfhost'}
+  subtitle="实战教程 · 照着一步步搭出来"
   ogImage={entry.data.cover}
 >
   <article class="space-y-4">
     <div>
       <a
-        href="/build"
+        href={parentHref}
         class="inline-flex items-center gap-1 text-xs underline underline-offset-4"
         style="color: var(--nw-muted);"
       >
-        &lsaquo; 返回搭建列表
+        &lsaquo; 返回{parentLabel}列表
       </a>
     </div>
 
@@ -58,9 +67,9 @@ const catMeta = FEED_CATEGORY_META[entry.data.category];
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <span
           class="px-2 py-0.5 rounded-full font-medium border"
-          style={`background-color:${catMeta.bg}; color:${catMeta.fg}; border-color:${catMeta.border};`}
+          style="background-color: var(--nw-surface); color: var(--nw-text); border-color: var(--nw-border);"
         >
-          {catMeta.label}
+          {categoryLabel}
         </span>
         <span style="color: var(--nw-muted);">
           {DIFFICULTY_LABELS[entry.data.difficulty]} · 约 {entry.data.minutes} 分钟
@@ -111,29 +120,28 @@ const catMeta = FEED_CATEGORY_META[entry.data.category];
       <Content />
     </div>
 
-    <!-- 轻量反馈入口（替代重评论系统） -->
     <section
       class="rounded-2xl border p-4 space-y-2"
       style="background-color: var(--nw-card); border-color: var(--nw-border);"
     >
       <h2 class="text-sm font-semibold">遇到卡点或有更好的避坑经验？</h2>
       <p class="text-xs leading-relaxed" style="color: var(--nw-muted);">
-        前期不开放站内匿名评论区，避免广告和失效链接刷屏。你可以复制上方「AI 一句话部署词」让 AI 协助排错，或前往后续开放的社区交流群提交纠错。
+        你可以复制上方「AI 一句话部署词」让 AI 协助排错，或前往「我的」里的 Telegram 反馈入口提交建议。
       </p>
       <div class="pt-1 flex items-center gap-2">
         <a
-          href="/build"
+          href={parentHref}
           class="px-3 py-1.5 rounded-xl border text-xs font-medium"
           style="background-color: var(--nw-surface); border-color: var(--nw-border); color: var(--nw-text);"
         >
-          查看其他 Docker 项目
+          返回{parentLabel}
         </a>
         <a
           href="/"
           class="px-3 py-1.5 rounded-xl border text-xs font-medium"
           style="border-color: var(--nw-border); color: var(--nw-muted);"
         >
-          回到发现页
+          逛逛发现页
         </a>
       </div>
     </section>

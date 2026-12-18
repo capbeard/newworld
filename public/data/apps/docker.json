@@ -1,6 +1,92 @@
-{ "version": 1, "updatedAt": "2026-12-17T12:00:00Z", "items": [
-  { "id": "emby", "name": "Emby", "summary": "家庭影院服务器，4K 直放、刮削海报墙", "scene": "media", "difficulty": 2, "repoUrl": "https://emby.media", "stars": null, "lastReleaseAt": null },
-  { "id": "lucky", "name": "Lucky", "summary": "反代 + DDNS + Cloudflare 隧道一站式", "scene": "proxy", "difficulty": 2, "repoUrl": "https://github.com/gdy666/lucky", "stars": null, "lastReleaseAt": null },
-  { "id": "mihomo", "name": "mihomo", "summary": "代理内核，NAS 全屋分流", "scene": "proxy", "difficulty": 3, "repoUrl": "https://github.com/MetaCubeX/mihomo", "stars": null, "lastReleaseAt": null },
-  { "id": "tgto-drive", "name": "TgtoDrive", "summary": "网盘挂载与 Emby 反代，大流量走 CDN", "scene": "media", "difficulty": 3, "repoUrl": null, "stars": null, "lastReleaseAt": null }
-] }
+{
+  "version": 3,
+  "updatedAt": "2026-12-18T00:00:00Z",
+  "items": [
+    {
+      "canonicalId": "docker:emby",
+      "id": "emby",
+      "name": "Emby Server",
+      "summary": "家庭影院服务器，自动刮削海报墙，4K 直放不转码零压力。",
+      "useCases": ["media"],
+      "difficulty": 2,
+      "featured": true,
+      "githubRepo": "https://emby.media",
+      "repoUrl": "https://emby.media",
+      "dockerImage": "emby/embyserver",
+      "isOfficialImage": false,
+      "hardware": "x86_64 / ARM64，直放建议内存 >= 1GB",
+      "compose": "services:\n  emby:\n    image: emby/embyserver:latest\n    container_name: emby\n    ports:\n      - \"8096:8096\"\n    volumes:\n      - ./config:/config\n      - /vol1/1000/media:/data/media:ro\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 Emby Server（镜像 emby/embyserver:latest），采用 4K 直放不转码方案。开始前先向我确认配置目录与媒体目录路径。生成配置时务必遵守：媒体目录以 :ro 只读挂载；不强求核显转码以免老 CPU 卡顿；给出验证 8096 端口的方法，并提醒外网访问需配合反向代理或隧道且为朋友开受限账号。",
+      "pitfalls": [
+        "老 CPU 跑 4K 转码必卡，客户端支持直放时建议在控制台关闭转码。",
+        "媒体目录务必加 :ro 只读挂载，防止客户端误删片源。",
+        "不要把 8096 明文端口直接映射暴露到公网。"
+      ],
+      "guideSlugs": ["fnos-emby-home-theater", "idle-device-server"],
+      "updatedAt": "2026-12-17T12:00:00Z"
+    },
+    {
+      "canonicalId": "docker:lucky",
+      "id": "lucky",
+      "name": "Lucky",
+      "summary": "反代 + DDNS + 自动证书 + Cloudflare 隧道一站式网关。",
+      "useCases": ["proxy", "ops"],
+      "difficulty": 2,
+      "featured": true,
+      "githubRepo": "https://github.com/gdy666/lucky",
+      "repoUrl": "https://github.com/gdy666/lucky",
+      "dockerImage": "gdy666/lucky",
+      "isOfficialImage": false,
+      "hardware": "任意 NAS 或闲置主机，内存 >= 128MB",
+      "compose": "services:\n  lucky:\n    image: gdy666/lucky:latest\n    container_name: lucky\n    network_mode: host\n    volumes:\n      - ./luckyconf:/goodluck\n    restart: unless-stopped",
+      "aiPrompt": "请帮我在服务器上用 Docker Compose 部署 Lucky（gdy666/lucky:latest）。先确认配置目录与是否走 Cloudflare 隧道。生成 host 网络模式配置后，提醒我首次登录 16601 立即修改默认口令，管理后台绝不直接暴露到公网，隧道后端尽量指向 127.0.0.1。",
+      "pitfalls": [
+        "管理后台若挂载 docker.sock 权限极大，绝不能裸奔公网。",
+        "首次进入 16601 管理页第一时间修改默认用户名与强口令。"
+      ],
+      "guideSlugs": ["fnos-emby-home-theater", "ai-connect-server", "vps-beginner"],
+      "updatedAt": "2026-12-17T12:00:00Z"
+    },
+    {
+      "canonicalId": "docker:mihomo",
+      "id": "mihomo",
+      "name": "mihomo",
+      "summary": "高性能代理内核，适合做家里 NAS 全屋智能分流网关。",
+      "useCases": ["proxy"],
+      "difficulty": 3,
+      "featured": true,
+      "githubRepo": "https://github.com/MetaCubeX/mihomo",
+      "repoUrl": "https://github.com/MetaCubeX/mihomo",
+      "dockerImage": "metacubex/mihomo",
+      "isOfficialImage": false,
+      "hardware": "x86_64 / ARM64，内存 >= 256MB",
+      "compose": "services:\n  mihomo:\n    image: metacubex/mihomo:latest\n    container_name: mihomo\n    network_mode: host\n    volumes:\n      - ./config.yaml:/root/.config/mihomo/config.yaml:ro\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 mihomo（metacubex/mihomo:latest）。先向我确认配置文件路径、宿主机 DNS 端口占用情况，要求配置文件只读挂载且控制面板端口仅绑定内网地址，修改网络配置前提醒我保留回滚通道。",
+      "pitfalls": [
+        "修改路由器或 NAS 网络分流前务必留好救援通道，避免把自己锁在外面。",
+        "外部控制端口切勿暴露在公网。"
+      ],
+      "guideSlugs": ["ai-connect-server", "vps-beginner"],
+      "updatedAt": "2026-12-17T12:00:00Z"
+    },
+    {
+      "canonicalId": "docker:tgto-drive",
+      "id": "tgto-drive",
+      "name": "TgtoDrive",
+      "summary": "网盘挂载与 Emby 反代搭档，大流量直接走网盘 CDN。",
+      "useCases": ["media", "storage"],
+      "difficulty": 3,
+      "featured": true,
+      "dockerImage": "tgtodrive/tgtodrive",
+      "isOfficialImage": false,
+      "hardware": "x86_64 / ARM64，内存 >= 512MB",
+      "aiPrompt": "请帮我了解并规划 TgtoDrive 的 Docker 部署。开始前先向我确认要挂载的网盘类型、Emby 内网地址与域名配置，提醒我网盘多端并发容易触发风控，先小范围测试再分享给朋友。",
+      "pitfalls": [
+        "网盘账号多端同时播放易触发风控，建议先小范围自用验证。",
+        "反代流媒体时注意配置好缓存与连接超时参数。"
+      ],
+      "guideSlugs": ["fnos-emby-home-theater"],
+      "updatedAt": "2026-12-17T12:00:00Z"
+    }
+  ]
+}

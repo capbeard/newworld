@@ -1,0 +1,13 @@
+---
+import AppLayout from '@/layouts/AppLayout.astro';
+import AppsHub from '@/components/AppsHub';
+---
+
+<AppLayout
+  title="新世界 · 应用"
+  description="高星热门应用、站长精选直链、我的软件源与开源功能增强模块。"
+  activeTab="apps"
+  subtitle="高星热门 · 精选直链 · 我的软件源"
+>
+  <AppsHub client:load />
+</AppLayout>

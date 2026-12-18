@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Bookmark,
   ChevronRight,
@@ -10,23 +10,23 @@ import {
 import { fetchFeedArchive, fetchFeedLatest } from '@/lib/data';
 import {
   STORAGE_CHANGE_EVENT,
-  getDefaultPrefs,
   getFavorites,
-  getPrefs,
-  savePrefs,
   toggleFavorite
 } from '@/lib/storage';
 import { formatRelativeTime } from '@/lib/time';
 import { sanitizeHttpsUrl, sanitizeSafeHref } from '@/lib/url';
 import {
-  DEFAULT_FOLLOWED_CATEGORIES,
   FEED_CATEGORY_META,
   type FeedCategory,
-  type FeedItem,
-  type UserPrefs
+  type FeedItem
 } from '@/types/contract';
 
-const CORE_FILTER_ORDER: FeedCategory[] = ['media', 'sideload', 'proxy', 'selfhost', 'game'];
+const FILTER_TABS: Array<{ id: 'all' | FeedCategory; label: string }> = [
+  { id: 'all', label: '全部' },
+  { id: 'news', label: '科技新闻' },
+  { id: 'app', label: '应用动态' },
+  { id: 'docker', label: 'Docker 动态' }
+];
 
 export default function DiscoverFeed() {
   const [items, setItems] = useState<FeedItem[]>([]);
@@ -38,8 +38,7 @@ export default function DiscoverFeed() {
   const [error, setError] = useState<string | null>(null);
 
   const [selectedCategory, setSelectedCategory] = useState<'all' | FeedCategory>('all');
-  const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
-  const [favoriteIds, setFavoriteIds] = useState<Set<string>>(() => new Set());
+  const [favoriteKeys, setFavoriteKeys] = useState<Set<string>>(() => new Set());
   const [popId, setPopId] = useState<string | null>(null);
   const [activeItem, setActiveItem] = useState<FeedItem | null>(null);
   const [hiddenImages, setHiddenImages] = useState<Record<string, boolean>>({});
@@ -55,84 +54,79 @@ export default function DiscoverFeed() {
     return () => clearTimeout(timer);
   }, [toastMsg]);
 
-  const syncLocalState = useCallback(() => {
-    setPrefs(getPrefs());
-    setFavoriteIds(new Set(getFavorites().filter((f) => f.type === 'feed').map((f) => f.id)));
+  const syncFavorites = useCallback(() => {
+    const keys = new Set<string>();
+    for (const f of getFavorites()) {
+      keys.add(f.canonicalId);
+      keys.add(`${f.type}:${f.id}`);
+    }
+    setFavoriteKeys(keys);
   }, []);
 
   useEffect(() => {
-    syncLocalState();
-    const onChange = () => syncLocalState();
+    syncFavorites();
+    const onChange = () => syncFavorites();
     window.addEventListener(STORAGE_CHANGE_EVENT, onChange);
     window.addEventListener('storage', onChange);
     return () => {
       window.removeEventListener(STORAGE_CHANGE_EVENT, onChange);
       window.removeEventListener('storage', onChange);
     };
-  }, [syncLocalState]);
+  }, [syncFavorites]);
 
-  const loadFeed = useCallback(async (bypassCache = false) => {
-    if (bypassCache) {
-      setRefreshing(true);
-    } else {
-      setLoading(true);
-    }
-    setError(null);
-    try {
-      const data = await fetchFeedLatest(bypassCache);
-      setItems(data.items);
-      setArchives(data.archives);
-      setLoadedArchives([]);
-      if (bypassCache) {
-        showToast('已刷新最新信息流');
+  const loadFeed = useCallback(
+    async (bypassCache = false) => {
+      if (bypassCache) setRefreshing(true);
+      else setLoading(true);
+      setError(null);
+      try {
+        const data = await fetchFeedLatest(bypassCache);
+        setItems(data.items);
+        setArchives(data.archives);
+        setLoadedArchives([]);
+        if (bypassCache) {
+          showToast('已刷新最新信息流');
+        }
+      } catch (err) {
+        setError(err instanceof Error ? err.message : '加载信息流失败');
+      } finally {
+        setLoading(false);
+        setRefreshing(false);
       }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : '加载信息流失败');
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
-    }
-  }, [showToast]);
+    },
+    [showToast]
+  );
 
   useEffect(() => {
     void loadFeed(false);
   }, [loadFeed]);
 
-  const showAiTab = prefs.followedCategories.includes('ai');
-
-  useEffect(() => {
-    if (selectedCategory === 'ai' && !showAiTab) {
-      setSelectedCategory('all');
-    }
-  }, [selectedCategory, showAiTab]);
-
-  const filterOptions = useMemo(() => {
-    const base: Array<{ id: 'all' | FeedCategory; label: string }> = [{ id: 'all', label: '全部' }];
-    for (const cat of CORE_FILTER_ORDER) {
-      if (prefs.followedCategories.includes(cat)) {
-        base.push({ id: cat, label: FEED_CATEGORY_META[cat].label });
-      }
-    }
-    if (showAiTab) {
-      base.push({ id: 'ai', label: FEED_CATEGORY_META.ai.label });
-    }
-    return base;
-  }, [prefs.followedCategories, showAiTab]);
-
   const visibleItems = useMemo(() => {
     return items.filter((item) => {
-      if (!prefs.followedCategories.includes(item.category)) return false;
       if (selectedCategory === 'all') return true;
       return item.category === selectedCategory;
     });
-  }, [items, prefs.followedCategories, selectedCategory]);
+  }, [items, selectedCategory]);
+
+  const isItemFav = (item: FeedItem): boolean => {
+    if (item.targetId && favoriteKeys.has(item.targetId)) return true;
+    return favoriteKeys.has(`feed:${item.id}`);
+  };
 
   const handleToggleFav = (e: React.MouseEvent, item: FeedItem) => {
     e.stopPropagation();
     const primaryUrl = sanitizeHttpsUrl(item.sources[0]?.url);
+    const favType =
+      item.targetId?.startsWith('docker:')
+        ? 'docker'
+        : item.targetId?.startsWith('ios:') || item.targetId?.startsWith('android:')
+          ? 'app'
+          : 'feed';
+
     const saved = toggleFavorite({
-      type: 'feed',
-      id: item.id,
+      type: favType,
+      id: item.targetId || item.id,
+      canonicalId: item.targetId || `feed:${item.id}`,
       snapshot: {
         title: item.title,
         summary: item.summary,
@@ -142,7 +136,7 @@ export default function DiscoverFeed() {
     });
     setPopId(item.id);
     setTimeout(() => setPopId((prev) => (prev === item.id ? null : prev)), 260);
-    showToast(saved ? '已加入收藏夹（含本地快照）' : '已取消收藏');
+    showToast(saved ? '已加入收藏夹（含离线快照）' : '已取消收藏');
   };
 
   const nextArchiveMonth = useMemo(() => {
@@ -167,12 +161,26 @@ export default function DiscoverFeed() {
     }
   };
 
+  const getTargetHref = (item: FeedItem): { href: string; label: string } | null => {
+    const tid = item.targetId || item.appId;
+    if (tid?.startsWith('docker:')) {
+      return { href: `/selfhost?project=${encodeURIComponent(tid)}`, label: '前往私服查看容器' };
+    }
+    if (tid && (tid.startsWith('ios:') || tid.startsWith('android:') || item.category === 'app')) {
+      return { href: `/apps?app=${encodeURIComponent(tid)}`, label: '前往应用页获取' };
+    }
+    if (item.guideSlug) {
+      return { href: `/guides/${item.guideSlug}`, label: '查看关联教程' };
+    }
+    return null;
+  };
+
   return (
     <div className="space-y-3">
-      {/* 顶部分类筛选栏 + 刷新按钮 */}
+      {/* 顶部分类筛选栏（三类 + 全部）+ 刷新 */}
       <div className="flex items-center gap-2">
         <div className="flex-1 flex items-center gap-2 overflow-x-auto nw-scroll-hide py-0.5">
-          {filterOptions.map((opt) => {
+          {FILTER_TABS.map((opt) => {
             const selected = opt.id === selectedCategory;
             return (
               <button
@@ -266,31 +274,13 @@ export default function DiscoverFeed() {
       {/* 空状态 */}
       {!loading && !error && visibleItems.length === 0 && (
         <div
-          className="rounded-2xl border p-6 text-center space-y-3"
+          className="rounded-2xl border p-6 text-center space-y-2"
           style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
         >
-          <p className="text-sm font-medium">当前分类下暂无新内容</p>
+          <p className="text-sm font-medium">该分类下暂时没有新动态</p>
           <p className="text-xs" style={{ color: 'var(--nw-muted)' }}>
-            可切换顶部「全部」查看其他分类，或前往「我的」调整关注的分类开关。
+            切换顶部「全部」查看科技新闻、应用与 Docker 动态，或点击右上角刷新。
           </p>
-          {items.length > 0 && prefs.followedCategories.length === 0 && (
-            <button
-              type="button"
-              onClick={() => {
-                savePrefs({ followedCategories: [...DEFAULT_FOLLOWED_CATEGORIES] });
-                setSelectedCategory('all');
-                showToast('已恢复默认关注分类');
-              }}
-              className="inline-flex items-center justify-center px-3.5 py-2 rounded-xl border text-xs font-medium"
-              style={{
-                backgroundColor: 'var(--nw-surface)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-text)'
-              }}
-            >
-              恢复默认关注分类
-            </button>
-          )}
         </div>
       )}
 
@@ -298,12 +288,17 @@ export default function DiscoverFeed() {
       {!loading && !error && visibleItems.length > 0 && (
         <div className="space-y-2.5">
           {visibleItems.map((item) => {
-            const meta = FEED_CATEGORY_META[item.category] || FEED_CATEGORY_META.selfhost;
-            const isFav = favoriteIds.has(item.id);
+            const meta = FEED_CATEGORY_META[item.category] || FEED_CATEGORY_META.news;
+            const isFav = isItemFav(item);
             const primarySource = item.sources[0];
+            const safeSourceLink = sanitizeSafeHref(primarySource?.url);
             const extraSources = item.sources.length > 1 ? ` · +${item.sources.length - 1} 源` : '';
             const safeImg = sanitizeHttpsUrl(item.imageUrl);
             const showImg = Boolean(safeImg && !hiddenImages[item.id]);
+            const safeAvatar = sanitizeHttpsUrl(item.channelAvatar);
+            const avatarKey = `avatar-${item.id}`;
+            const showAvatar = Boolean(safeAvatar && !hiddenImages[avatarKey]);
+            const targetLink = getTargetHref(item);
 
             return (
               <article
@@ -324,10 +319,49 @@ export default function DiscoverFeed() {
                     >
                       {meta.label}
                     </span>
-                    <span className="text-xs truncate" style={{ color: 'var(--nw-muted)' }}>
-                      {primarySource ? primarySource.name : '未知来源'}
-                      {extraSources}
-                    </span>
+
+                    {showAvatar ? (
+                      <img
+                        src={safeAvatar}
+                        alt={primarySource?.name || '频道头像'}
+                        referrerPolicy="no-referrer"
+                        onError={() =>
+                          setHiddenImages((prev) => ({ ...prev, [avatarKey]: true }))
+                        }
+                        className="w-5 h-5 rounded-full object-cover shrink-0 border"
+                        style={{ borderColor: 'var(--nw-border)' }}
+                      />
+                    ) : (
+                      <span
+                        className="w-5 h-5 rounded-full shrink-0 inline-flex items-center justify-center text-xs font-semibold border"
+                        style={{
+                          backgroundColor: 'var(--nw-surface)',
+                          borderColor: 'var(--nw-border)',
+                          color: 'var(--nw-muted)'
+                        }}
+                      >
+                        {(primarySource?.name || '源').slice(0, 1)}
+                      </span>
+                    )}
+
+                    {safeSourceLink ? (
+                      <a
+                        href={safeSourceLink.href}
+                        target={safeSourceLink.external ? '_blank' : undefined}
+                        rel={safeSourceLink.external ? 'noopener noreferrer' : undefined}
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-xs truncate hover:underline underline-offset-4"
+                        style={{ color: 'var(--nw-muted)' }}
+                      >
+                        {primarySource?.name || '外部来源'}
+                        {extraSources}
+                      </a>
+                    ) : (
+                      <span className="text-xs truncate" style={{ color: 'var(--nw-muted)' }}>
+                        {primarySource?.name || '外部来源'}
+                        {extraSources}
+                      </span>
+                    )}
                   </div>
 
                   <button
@@ -375,9 +409,7 @@ export default function DiscoverFeed() {
                 >
                   <span>{formatRelativeTime(item.publishedAt)}</span>
                   <span className="inline-flex items-center gap-0.5">
-                    <span>
-                      {item.guideSlug ? '含搭建教程' : item.appId ? '含官方下载' : '查看来源'}
-                    </span>
+                    <span>{targetLink ? targetLink.label : '查看原帖'}</span>
                     <ChevronRight size={13} />
                   </span>
                 </div>
@@ -461,14 +493,11 @@ export default function DiscoverFeed() {
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-medium"
                 style={{
                   borderColor: 'var(--nw-border)',
-                  color: favoriteIds.has(activeItem.id) ? 'var(--nw-gold)' : 'var(--nw-text)'
+                  color: isItemFav(activeItem) ? 'var(--nw-gold)' : 'var(--nw-text)'
                 }}
               >
-                <Bookmark
-                  size={13}
-                  fill={favoriteIds.has(activeItem.id) ? 'currentColor' : 'none'}
-                />
-                <span>{favoriteIds.has(activeItem.id) ? '已收藏' : '收藏'}</span>
+                <Bookmark size={13} fill={isItemFav(activeItem) ? 'currentColor' : 'none'} />
+                <span>{isItemFav(activeItem) ? '已收藏' : '收藏'}</span>
               </button>
             </div>
 
@@ -489,7 +518,7 @@ export default function DiscoverFeed() {
 
             <div className="space-y-1.5">
               <div className="text-xs font-medium">
-                聚合来源（{activeItem.sources.length}）
+                来源出处（{activeItem.sources.length}）
               </div>
               <div className="divide-y" style={{ borderColor: 'var(--nw-border)' }}>
                 {activeItem.sources.map((src, idx) => {
@@ -509,7 +538,7 @@ export default function DiscoverFeed() {
                           className="shrink-0 inline-flex items-center gap-1 underline underline-offset-4"
                           style={{ color: 'var(--nw-text)' }}
                         >
-                          <span>{safeLink.external ? '前往原帖' : '查看教程'}</span>
+                          <span>{safeLink.external ? '前往原帖' : '查看详情'}</span>
                           {safeLink.external && <ExternalLink size={12} />}
                         </a>
                       ) : (
@@ -521,40 +550,43 @@ export default function DiscoverFeed() {
               </div>
             </div>
 
-            {(activeItem.guideSlug || activeItem.appId) && (
-              <div className="pt-1 space-y-2">
-                {activeItem.guideSlug && (
-                  <a
-                    href={`/guides/${activeItem.guideSlug}`}
-                    className="block w-full py-2.5 rounded-xl text-center text-xs font-semibold border"
-                    style={{
-                      backgroundColor: 'var(--nw-surface)',
-                      borderColor: 'var(--nw-border)',
-                      color: 'var(--nw-text)'
-                    }}
-                  >
-                    怎么搭：查看关联教程与 AI 部署词
-                  </a>
-                )}
-                {activeItem.appId && (
-                  <a
-                    href={`/sideload?app=${encodeURIComponent(activeItem.appId)}`}
-                    className="block w-full py-2.5 rounded-xl text-center text-xs font-semibold"
-                    style={{
-                      backgroundColor: 'var(--nw-gold)',
-                      color: 'var(--nw-gold-fg)'
-                    }}
-                  >
-                    去获取：直达侧载下载抽屉
-                  </a>
-                )}
-              </div>
-            )}
+            {(() => {
+              const target = getTargetHref(activeItem);
+              if (!target && !activeItem.guideSlug) return null;
+              return (
+                <div className="pt-1 space-y-2">
+                  {target && (
+                    <a
+                      href={target.href}
+                      className="block w-full py-2.5 rounded-xl text-center text-xs font-semibold"
+                      style={{
+                        backgroundColor: 'var(--nw-gold)',
+                        color: 'var(--nw-gold-fg)'
+                      }}
+                    >
+                      {target.label}
+                    </a>
+                  )}
+                  {activeItem.guideSlug && target?.href !== `/guides/${activeItem.guideSlug}` && (
+                    <a
+                      href={`/guides/${activeItem.guideSlug}`}
+                      className="block w-full py-2.5 rounded-xl text-center text-xs font-semibold border"
+                      style={{
+                        backgroundColor: 'var(--nw-surface)',
+                        borderColor: 'var(--nw-border)',
+                        color: 'var(--nw-text)'
+                      }}
+                    >
+                      查看关联实战教程
+                    </a>
+                  )}
+                </div>
+              );
+            })()}
           </div>
         </div>
       )}
 
-      {/* 轻提示 Toast */}
       {toastMsg && (
         <div
           role="status"

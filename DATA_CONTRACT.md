@@ -1,230 +1,181 @@
-# 新世界（New World）— 数据契约 v2
+# 新世界（New World）— 数据契约 v3
 
-本文档是前端与内容管线的唯一耦合面。任何字段增删或枚举修改，必须先更新本契约并同步升级版本号，禁止前端或管线私自改动结构。
+本文档是前端与内容管线的唯一耦合面，严格对齐 `docs/DECISIONS.md`。字段变更必须先更新本契约并同步版本号。
+
+---
 
 ## 一、目录结构与加载方式
 
 ### 1. 运行时拉取数据（JSON）
-基准路径由环境变量 `PUBLIC_DATA_BASE_URL` 控制（本地开发默认 `/data`，对应 `public/data/`；线上可指向独立 R2 公开桶或静态数据域名）：
+基准路径由环境变量 `PUBLIC_DATA_BASE_URL` 控制（本地默认 `/data`，对应 `public/data/`）：
 
 ```text
 <PUBLIC_DATA_BASE_URL>/
+  config/
+    site.json                # 开源解耦配置（品牌、站长展示名、版本、镜像列表、标准入口）
   feed/
-    latest.json              # 近 14 天滚动信息流
+    latest.json              # 发现信息流（纯资讯/动态，不混入教程）
     archive/
-      YYYY-MM.json           # 按月归档（同 FeedItem 结构）
+      YYYY-MM.json           # 按月归档
   apps/
-    ios.json                 # iOS 应用聚合索引
-  projects/
-    docker.json              # Docker 推荐项目列表
+    ios.json                 # iOS 应用索引
+    android.json             # 安卓应用索引（闭环段起用，只收高星热门）
+    enhancements.json        # 功能增强模块（开源明文签到/去广告/网络优化）
+    docker.json              # 私服容器索引（GitHub + Docker Hub 双榜、精选、6 用途）
 ```
 
 ### 2. 构建期静态内容（Markdown）
-由 Astro Content Collections 在构建时编译为静态 HTML，保障 SEO 与 Telegram 转发 OG 卡片：
+由 Astro Content Collections 在构建时编译为静态 HTML，附挂在对应容器或引导步骤中，不在发现页或私服页单独平铺：
 
 ```text
-src/content/guides/
-  <slug>.md                  # 教程文档（frontmatter + Markdown 正文）
+src/content/guides/<slug>.md
 ```
-
-### 3. 通用约定
-- 所有时间字段一律使用 **ISO 8601 UTC**（如 `2026-12-17T10:00:00Z`），前端按用户时区本地化渲染。
-- 所有外链 URL 必须以 `https://` 开头；不合法的 URL 在管线侧剔除，前端二次校验并拦截非 `https:` 协议。
-- 通用顶层 JSON 包装格式：
-
-```json
-{
-  "version": 2,
-  "updatedAt": "2026-12-17T10:00:00Z",
-  "items": []
-}
-```
-
-- `feed/latest.json` 顶层额外包含 `"archives": ["2026-12", ...]`（按时间倒序排列），供前端按需加载历史月份归档，不依赖目录枚举。
-- `feed/archive/YYYY-MM.json` 顶层额外包含 `"month": "YYYY-MM"`。
 
 ---
 
-## 二、分类枚举与前端映射
+## 二、统一标识规范（Canonical ID）
 
-### 1. 主内容分类（适用于 `FeedItem`、`GuideDoc`、`DockerProject`）
+跨分类去重、发现页动态关联、星标收藏、下载记录与版本对比统一使用带命名空间前缀的 `canonicalId`：
 
-| 枚举值 | 中文名 | 建议色相语义 | 默认在「发现」展示 |
-|---|---|---|---|
-| `media` | 影视 | 紫色（`#a855f7`） | 是 |
-| `selfhost` | 自建 | 蓝色（`#3b82f6`） | 是 |
-| `proxy` | 代理 | 青色（`#06b6d4`） | 是 |
-| `sideload` | 侧载 | 橙色（`#f97316`） | 是 |
-| `game` | 游戏 | 绿色（`#22c55e`） | 是 |
-| `ai` | AI | 靛蓝（`#6366f1`） | 否（仅 `FeedItem` 支持，用户在「我的」开启后显示） |
-
-### 2. iOS 应用分类（适用于 `AppEntry`）
-
-| 枚举值 | 中文名 | 建议色相语义 |
+| 类型 | 格式 | 示例 |
 |---|---|---|
-| `media` | 影音 | 紫色（`#a855f7`） |
-| `tool` | 工具 | 蓝色（`#3b82f6`） |
-| `proxy` | 网络工具 | 青色（`#06b6d4`） |
-| `game` | 游戏 | 绿色（`#22c55e`） |
-| `other` | 其他 | 灰蓝（`#64748b`） |
+| iOS 应用 | `ios:<bundleId>`（无则 `ios:gh:<owner>/<repo>`） | `ios:com.local.STV` |
+| 安卓应用 | `android:<packageName>`（无则 `android:gh:<owner>/<repo>`） | `android:org.fdroid.fdroid` |
+| 功能增强 | `enh:<owner>/<repo>:<slug>` | `enh:demo/rules:adblock-lite` |
+| 私服容器 | `docker:<slug>` | `docker:emby` |
+
+适配层向后兼容：管线侧历史无前缀 ID（如 `com.local.STV`、`emby`）在读取时自动归一化为对应命名空间 ID。
 
 ---
 
-## 三、`FeedItem`（信息流条目）
+## 三、`SiteConfig`（`config/site.json`）
 
-位于 `feed/latest.json` 与 `feed/archive/YYYY-MM.json` 的 `items[]` 中：
-
-| 字段 | 类型 | 必填 | 说明 |
-|---|---|---|---|
-| `id` | `string` | 是 | 稳定唯一 ID，管线生成，跨天保持不变 |
-| `category` | `FeedCategory` | 是 | `media` / `selfhost` / `proxy` / `sideload` / `game` / `ai` |
-| `title` | `string` | 是 | 标题，大白话 |
-| `summary` | `string` | 是 | 一句话摘要，建议 60 字以内 |
-| `detail` | `string` | 否 | 详情页补充要点（纯文本简述，严禁搬运侵权或长篇原文） |
-| `sources` | `FeedSource[]` | 是 | 来源列表，至少 1 项；`sources[0]` 为主来源，支持同事件多来源聚合 |
-| `publishedAt` | `string` | 是 | 发布时间（ISO 8601 UTC） |
-| `imageUrl` | `string` | 否 | 稳定图床直链；若无稳定图床则省略（禁用会过期的 TG CDN 临时图链） |
-| `tags` | `string[]` | 否 | 辅助标签（建议最多 3 个） |
-| `guideSlug` | `string` | 否 | 关联教程文件名 slug，存在时详情页显示「怎么搭」入口 |
-| `appId` | `string` | 否 | 关联 `AppEntry.canonicalId`，存在时详情页显示「去下载」入口 |
-
-### `FeedSource` 结构
+实现开源代码与个人运营品牌/渠道解耦：
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
-| `id` | `string` | 否 | 稳定来源标识，预留给后续细粒度订阅 |
-| `name` | `string` | 是 | 来源展示名（如 GitHub 仓库名、频道名） |
-| `url` | `string` | 是 | 原文/原帖跳转链接（`https:`） |
-
-去重、广告过滤与同一事件合并均在内容管线侧完成，前端拿到即渲染。
+| `version` | `number` | 是 | `3` |
+| `brandLeft` / `brandRight` | `string` | 是 | 如 `"新"` / `"世界"` |
+| `slogan` | `string` | 是 | 口号 |
+| `curatorName` | `string` | 是 | 精选区展示名（如 `"capbeard"`） |
+| `appVersion` | `string` | 是 | 前端展示版本号 |
+| `repoUrl` | `string` | 是 | 开源仓库地址（`https:`） |
+| `telegramChannelUrl` | `string` | 否 | 官方频道链接 |
+| `telegramFeedbackUrl` | `string` | 否 | TG 反馈入口 |
+| `mirrors` | `MirrorSource[]` | 是 | 内置 GitHub 下载加速镜像前缀模板 |
+| `aboutText` | `string` | 是 | 关于页简介 |
+| `termsSummary` | `string` | 是 | 用户协议摘要 |
+| `privacySummary` | `string` | 是 | 隐私说明摘要 |
 
 ---
 
-## 四、`AppEntry` 与 `Channel`（iOS 应用）
+## 四、`FeedItem`（发现信息流）
 
-位于 `apps/ios.json` 的 `items[]` 中：
-
-### `AppEntry` 结构
-
-| 字段 | 类型 | 必填 | 说明 |
-|---|---|---|---|
-| `canonicalId` | `string` | 是 | 跨渠道统一 ID（管线维护映射表；多开或独立分支单独编号） |
-| `name` | `string` | 是 | 应用名称 |
-| `bundleId` | `string` | 否 | iOS Bundle ID，已知时填写 |
-| `iconUrl` | `string` | 否 | 应用图标直链（`https:`） |
-| `summary` | `string` | 是 | 一句话用途说明，大白话 |
-| `category` | `AppCategory` | 是 | `media` / `tool` / `proxy` / `game` / `other` |
-| `featured` | `boolean` | 是 | 是否进入「小白精选层」（人工确认官方源与引导后置 `true`） |
-| `minIosVersion` | `string` | 否 | 最低系统版本要求（如 `"15.0"`） |
-| `requiresComputer` | `boolean` | 否 | 是否需要电脑辅助安装/激活 |
-| `guideSlug` | `string` | 条件必填 | 关联签名或使用引导教程 slug；`featured === true` 时必填 |
-| `channels` | `Channel[]` | 是 | 渠道列表，至少 1 项；**必须由管线完成排序**，`channels[0]` 即默认推荐 |
-
-### `Channel` 结构
+分类枚举严格收敛为 3 类：
+- `news`：科技新闻（来源为 TG 在花科技圈 / 小声逼逼，预留 RSS / HN / PH / 官方日志 `sourceType`）
+- `app`：应用动态（可带 `platform: "ios" | "android"`，跟随平台开关）
+- `docker`：Docker 动态
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
-| `kind` | `"official" \| "altsource" \| "post"` | 是 | `official` 官方发布；`altsource` 合规源；`post` 社区帖跳转 |
-| `action` | `"ipa" \| "repo" \| "page"` | 是 | `ipa`：`.ipa` 直链，可转入签名；`repo`：标准 AltSource JSON 地址，可复制/导入；`page`：网页或 TG 帖子，仅外部跳转 |
-| `label` | `string` | 是 | 渠道展示名（如 `GitHub Releases`、`官方 AltSource`、`TG 发布频道`） |
-| `url` | `string` | 是 | 实际跳转或下载地址（必须 `https:`） |
-| `releaseUrl` | `string` | 否 | 更新日志或仓库 Release 网页链接（当 `url` 为 `.ipa` 直链时推荐填写） |
-| `version` | `string` | 否 | 归一化后的版本号（如 `0.6.2`） |
-| `releasedAt` | `string` | 否 | 该版本实际发布时间（ISO 8601 UTC） |
-| `sizeBytes` | `number` | 否 | 文件体积（字节） |
-| `sha256` | `string` | 否 | 校验哈希（仅证明文件完整性，不代表安全性） |
-| `lastCheckedAt` | `string` | 是 | 最近一次可用性检查时间（ISO 8601 UTC） |
-| `status` | `"ok" \| "broken" \| "unknown"` | 是 | 链接检测状态；管线默认剔除 `broken`，若保留须排到末尾并由前端禁用一键转入 |
-
-### `AppEntry` 硬性合规规则
-1. 内置 `apps/ios.json` 中的 `altsource` 仅限**开发者官方维护源或纯开源软件源**，严禁收录含破解、脱壳、去广告注入的第三方源。
-2. `kind === "post"` 时，`action` 必须为 `"page"`，前端只提供原帖跳转，不提供一键转入签名。
-3. 前端只能展示客观事实标签（如「官方发布」「AltSource 源」「社区帖」「最近检查：2 小时前」），**禁止**生成「安全」「无毒」「官方认证」等担保性文案。
+| `id` | `string` | 是 | 稳定唯一 ID |
+| `category` | `"news" \| "app" \| "docker"` | 是 | 信息流三分类 |
+| `platform` | `"ios" \| "android"` | 否 | 当 `category === "app"` 时填写 |
+| `title` | `string` | 是 | 大白话标题 |
+| `summary` | `string` | 是 | 一句话摘要 |
+| `detail` | `string` | 否 | 补充要点 |
+| `sources` | `FeedSource[]` | 是 | 至少 1 项，`sources[0]` 为主来源（支持点击跳原帖） |
+| `channelAvatar` | `string` | 否 | 频道/来源头像直链（`https:`） |
+| `sourceType` | `"telegram" \| "rss" \| "hn" \| "ph" \| "release" \| "dockerhub"` | 否 | 预留后续来源池类型 |
+| `publishedAt` | `string` | 是 | ISO 8601 UTC |
+| `imageUrl` | `string` | 否 | 稳定配图直链 |
+| `targetId` | `string` | 否 | 关联应用或容器的 `canonicalId`（用于发现页直接星标与「我的收藏动态」优先置顶） |
+| `guideSlug` | `string` | 否 | 关联教程 slug（仅作参考关联，教程不作为独立动态条目混入） |
+| `appId` | `string` | 否 | 历史兼容字段，等同于应用 `targetId` |
 
 ---
 
-## 五、`DockerProject`（Docker 项目推荐卡）
-
-位于 `projects/docker.json` 的 `items[]` 中：
+## 五、`AppEntry` 与 `Channel`（`apps/ios.json` / `apps/android.json`）
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
-| `id` | `string` | 是 | 稳定唯一 ID（如 `emby`、`lucky`） |
+| `canonicalId` | `string` | 是 | 统一标识 |
+| `platform` | `"ios" \| "android" \| "windows" \| "macos"` | 是 | 所属平台 |
+| `name` | `string` | 是 | 应用名 |
+| `bundleId` | `string` | 否 | iOS Bundle ID 或安卓 Package Name |
+| `iconUrl` | `string` | 否 | 图标直链 |
+| `summary` | `string` | 是 | 一句话大白话简介 |
+| `category` | `"media" \| "tool" \| "proxy" \| "game" \| "other"` | 是 | 分类（前端与管线配合关键词归类，避免全为 `other`） |
+| `featured` | `boolean` | 是 | 是否进入 `{curatorName} 精选`（仅 iOS 人工亲测启用；安卓端必须为 `false`） |
+| `isOfficial` | `boolean` | 否 | 是否显示「官方」客观徽章（仅当确认来自官方发布时置 `true`；不自行给 LCSign 标官方） |
+| `stars` | `number` | 否 | GitHub 仓库星标数（用于高星热门排序） |
+| `updatedAt` | `string` | 否 | 最近更新/发布时间（ISO 8601 UTC） |
+| `latestVersion` | `string` | 否 | 当前最新版本号（供收藏版本对比） |
+| `minOsVersion` | `string` | 否 | 最低系统版本 |
+| `requiresComputer` | `boolean` | 否 | 是否首次需要电脑 |
+| `guideSlug` | `string` | 否 | 关联安装/签名引导教程 |
+| `channels` | `Channel[]` | 是 | 渠道列表（`official` / `altsource` / `post`） |
+
+---
+
+## 六、`EnhancementEntry`（`apps/enhancements.json`）
+
+应用页「功能增强」标签数据源（代理工具模块：Surge / Loon / Quantumult X），**严禁收录破解/解锁会员脚本**：
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `canonicalId` | `string` | 是 | `enh:<owner>/<repo>:<slug>` |
+| `name` | `string` | 是 | 模块名称 |
+| `kind` | `"checkin" \| "adblock" \| "network"` | 是 | `签到自动化` / `去广告规则` / `网络优化` |
+| `summary` | `string` | 是 | 一句话用途 |
+| `tools` | `("Surge" \| "Loon" \| "Quantumult X")[]` | 是 | 适用代理工具 |
+| `moduleUrl` | `string` | 是 | 模块/规则文件 `https:` 链接 |
+| `repoUrl` | `string` | 是 | 明文开源仓库页（`https:`，供用户审查源码） |
+| `updatedAt` | `string` | 是 | 最近更新时间 |
+
+---
+
+## 七、`DockerProject`（`apps/docker.json`）
+
+私服页统一数据模型，支持 GitHub + Docker Hub 双榜合并、精选与 6 用途多分类：
+
+- `UseCaseId` 6 类：
+  - `media`（娱乐媒体）
+  - `proxy`（网络与代理）
+  - `ai`（AI 工具）
+  - `storage`（存储与同步）
+  - `smarthome`（智能家居）
+  - `ops`（系统运维）
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `canonicalId` | `string` | 是 | `docker:<slug>` |
+| `id` | `string` | 是 | 原始 slug |
 | `name` | `string` | 是 | 项目名称 |
-| `summary` | `string` | 是 | 一句话用途，大白话 |
-| `category` | `ProjectCategory` | 是 | `media` / `selfhost` / `proxy` / `sideload` / `game` |
-| `difficulty` | `1 \| 2 \| 3` | 是 | `1` 入门、`2` 进阶、`3` 硬核 |
-| `hardware` | `string` | 是 | 硬件与环境门槛（如 `x86/ARM64，内存 >= 1GB`） |
-| `repoUrl` | `string` | 是 | 官方项目或文档主页（`https:`） |
-| `compose` | `string` | 是 | 可一键复制的最小可用 `docker-compose.yml` 片段 |
-| `aiPrompt` | `string` | 是 | 一句话部署 AI 提示词（含环境询问、官方镜像、避坑约束与验证要求） |
-| `pitfalls` | `string[]` | 是 | 避坑清单（至少 1 条） |
-| `guideSlug` | `string` | 否 | 关联完整实战教程 slug |
-| `updatedAt` | `string` | 是 | 最近核验更新时间（ISO 8601 UTC） |
+| `summary` | `string` | 是 | 一句话用途 |
+| `useCases` | `UseCaseId[]` | 是 | 所属用途分类（至少 1 项，支持多选） |
+| `difficulty` | `1 \| 2 \| 3` | 是 | 1 入门 / 2 进阶 / 3 硬核 |
+| `featured` | `boolean` | 否 | 是否进入 `{curatorName} 精选` |
+| `githubRepo` / `repoUrl` | `string` | 否 | GitHub 仓库地址 |
+| `githubStars` | `number` | 否 | GitHub 星标数 |
+| `dockerImage` | `string` | 否 | Docker Hub 镜像名（如 `emby/embyserver`） |
+| `dockerPulls` | `number` | 否 | Docker Hub 总拉取量（整数） |
+| `isOfficialImage` | `boolean` | 否 | 是否 Docker 官方镜像（展示官方徽章） |
+| `latestVersion` | `string` | 否 | 最新稳定版本标签 |
+| `updatedAt` | `string` | 否 | 最近更新时间 |
+| `hardware` | `string` | 否 | 硬件建议 |
+| `compose` | `string` | 否 | 可一键复制的 Compose 片段 |
+| `aiPrompt` | `string` | 是 | AI 一句话部署提示词 |
+| `pitfalls` | `string[]` | 否 | 避坑清单 |
+| `guideSlugs` | `string[]` | 否 | 挂接在该容器卡上的教程列表 |
 
 ---
 
-## 六、`GuideDoc`（教程，Markdown Frontmatter）
+## 八、前端本地存储与导入导出（`version: 3`，向下兼容 v1/v2）
 
-位于 `src/content/guides/<slug>.md`（`slug` 取不含后缀的文件名）：
+存储键：`nw:favorites:v3`、`nw:prefs:v3`、`nw:custom-sources:v3`（首次读取自动迁移 v2 数据）。
 
-```yaml
----
-title: 飞牛 + Emby 家庭影院全流程
-summary: 用飞牛 NAS 和 Emby 搭一套随时随地看片的家庭影院，并安全分享给朋友。
-category: selfhost        # media | selfhost | proxy | sideload | game
-difficulty: 2             # 1 入门 | 2 进阶 | 3 硬核
-minutes: 45               # 预计耗时（分钟）
-updatedAt: 2026-12-17     # YYYY-MM-DD
-cover: /images/guides/fnos-emby.jpg   # 站内相对路径（可暂用统一占位图）
-aiPrompt: "请帮我按飞牛 NAS + Emby 家庭影院流程部署..." # 可选，供一键复制给 AI 助手
-tags: ["飞牛", "Emby", "Docker"]       # 可选
-featured: true                         # 可选，是否置顶推荐
----
-正文使用标准 Markdown，步骤清晰编号，命令与 compose 使用围栏代码块（支持一键复制）。
-```
-
-**OG 标签要求**：每个教程页的 `<head>` 必须输出完整 `og:title`、`og:description`、`og:image`、`og:url` 及 `twitter:card="summary_large_image"`；其中 `og:image` 必须使用 Astro `site` 配置拼出**完整绝对 URL**，确保 Telegram 转发能正确渲染封面预览卡片。
-
----
-
-## 七、前端本地存储与导入导出格式（`version: 2`）
-
-localStorage 键名统一带版本前缀：`nw:favorites:v2`、`nw:prefs:v2`、`nw:custom-sources:v2`。
-
-导出 JSON 格式：
-
-```json
-{
-  "version": 2,
-  "exportedAt": "2026-12-17T10:00:00Z",
-  "favorites": [
-    {
-      "type": "feed",
-      "id": "feed-emby-fnos-guide",
-      "savedAt": "2026-12-17T10:00:00Z",
-      "snapshot": {
-        "title": "飞牛 + Emby 家庭影院全流程整理",
-        "summary": "包含 Docker 部署、115 直连思路与外网安全访问清单。",
-        "category": "selfhost",
-        "url": "https://example.com/guide",
-        "archiveMonth": "2026-12"
-      }
-    }
-  ],
-  "followedCategories": ["media", "selfhost", "proxy", "sideload", "game"],
-  "customSources": [
-    {
-      "id": "src-1734429600",
-      "name": "我的社区订阅源",
-      "url": "https://example.com/source.json",
-      "addedAt": "2026-12-17T10:00:00Z"
-    }
-  ]
-}
-```
-
-导入容错规则：
-1. 校验 `version`（同时向后兼容读取 `version: 1` 文件并自动补全缺失字段）。
-2. 忽略未知字段；缺失字段填充默认值。
-3. 所有导入的 `url` 必须校验 `https:` 协议；非法 URL 条目自动过滤并向用户提示，绝不崩溃或覆写错误数据。
+- `CustomSource`：`{ id, name, url, kind: "altsource" | "telegram" | "fdroid" | "newworld", platform: "ios" | "android", addedAt }`
+- `FavoriteRecord`：`{ canonicalId, type: "app" | "docker" | "enhancement" | "feed" | "guide", starred: boolean, savedAt, downloadedVersion?, downloadedAt?, snapshot: { title, summary, category, url? } }`
+- `UserPrefs`：`{ theme, platform: "ios" | "android" | "windows" | "macos", onboarding: { appsIos, appsAndroid, selfhost }, mirror: { enabled, activeMirrorId, customPrefix }, botBound: boolean }`
+- `syncMeta`（仅预留，三段内不实现云同步，绝不导出任何 WebDAV 密码或 Token）：`{ provider: "none" | "gist" | "webdav", lastSyncedAt: string | null }`
