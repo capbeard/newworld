@@ -90,9 +90,46 @@ function normalizeSafeUrl(rawUrl) {
   return u.startsWith('https://') ? u : '';
 }
 
-function hasAdKeyword(text, adKeywords) {
+function hasBlockedKeyword(text, keywords) {
   if (!text) return false;
-  return adKeywords.some((kw) => kw && text.includes(kw));
+  return keywords.some((kw) => kw && text.includes(kw));
+}
+
+function parseViewsCount(raw) {
+  const s = String(raw || '').trim().toUpperCase();
+  if (!s) return 0;
+  const num = parseFloat(s.replace(/[^0-9.]/g, ''));
+  if (!Number.isFinite(num)) return 0;
+  if (s.endsWith('M')) return Math.round(num * 1000000);
+  if (s.endsWith('K')) return Math.round(num * 1000);
+  return Math.round(num);
+}
+
+function cleanVersionNumber(rawVer) {
+  if (!rawVer) return '';
+  const s = String(rawVer).trim().replace(/^[a-z0-9_-]*@/i, '').replace(/^v+/i, '');
+  return s;
+}
+
+function formatCompactStat(num) {
+  if (typeof num !== 'number' || num <= 0) return '';
+  if (num >= 100000000) return `${(num / 100000000).toFixed(1)}亿`;
+  if (num >= 10000) return `${(num / 10000).toFixed(1)}万`;
+  return num.toLocaleString();
+}
+
+function buildUpdateSummary(item) {
+  if (typeof item.updateSummary === 'string' && item.updateSummary.trim().length >= 8) {
+    return stripEmoji(item.updateSummary).slice(0, 56);
+  }
+  const cleanSummary = stripEmoji(String(item.summary || '')).replace(/\s+/g, ' ').trim();
+  const cleanTitle = stripEmoji(String(item.title || '')).trim();
+  const firstClause = cleanSummary.split(/[。！？!?\n]/)[0]?.trim() || cleanSummary;
+  if (firstClause && firstClause !== cleanTitle) {
+    return firstClause.slice(0, 52);
+  }
+  const kp = Array.isArray(item.keyPoints) && item.keyPoints[0] ? stripEmoji(item.keyPoints[0]) : '';
+  return (kp || cleanSummary || cleanTitle).slice(0, 52);
 }
 
 function summarizePostText(rawText) {
@@ -105,6 +142,8 @@ function summarizePostText(rawText) {
   const first = sentences[0] || clean.slice(0, 48);
   const title = first.replace(/[。！？!?]+$/, '').slice(0, 44) || '频道动态速览';
   const summary = sentences.slice(0, 3).join('').slice(0, 140) || clean.slice(0, 140);
+  const updateSource = (sentences[1] || sentences[0] || clean).replace(/[。！？!?]+$/, '');
+  const updateSummary = updateSource.slice(0, 48) || '来自关注频道的热门科技动态';
   const keyPoints = sentences.slice(0, 3).map((s) => s.slice(0, 90));
   if (keyPoints.length < 2) {
     keyPoints.push('原文已保留外部来源跳转，可在底部点击前往原帖核对上下文。');
@@ -112,6 +151,7 @@ function summarizePostText(rawText) {
 
   return {
     title,
+    updateSummary,
     summary: summary || '来自关注科技频道的最新动态摘要。',
     keyPoints,
     background: '由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。'
@@ -128,7 +168,7 @@ function extractTelegramAvatar(html, fallbackAvatar) {
   return isValidHttpsAvatar(fallbackAvatar) ? fallbackAvatar.trim() : undefined;
 }
 
-function parseTelegramChannelHtml(html, channel, adKeywords, limit = 20) {
+function parseTelegramChannelHtml(html, channel, adKeywords, limit = 20, minViews = 2500) {
   if (!html) return { items: [], avatar: extractTelegramAvatar(null, channel.avatarUrl) };
   const resolvedAvatar = extractTelegramAvatar(html, channel.avatarUrl);
 
@@ -138,24 +178,29 @@ function parseTelegramChannelHtml(html, channel, adKeywords, limit = 20) {
   for (const block of blocks.slice(1)) {
     const postMatch = block.match(/data-post="([^"]+)"/);
     const timeMatch = block.match(/<time[^>]+datetime="([^"]+)"/);
+    const viewsMatch = block.match(/tgme_widget_message_views">([^<]+)</);
     const textMatch = block.match(
       /<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/
     );
     if (!postMatch || !textMatch) continue;
 
+    const views = parseViewsCount(viewsMatch?.[1] || '0');
+    if (views > 0 && views < minViews) continue;
+
     const postPath = postMatch[1];
     const postUrl = `https://t.me/${postPath}`;
     const plain = decodeHtmlEntities(textMatch[1]);
     if (plain.length < 24) continue;
-    if (hasAdKeyword(plain, adKeywords)) continue;
+    if (hasBlockedKeyword(plain, adKeywords)) continue;
 
-    const { title, summary, keyPoints, background } = summarizePostText(plain);
+    const { title, updateSummary, summary, keyPoints, background } = summarizePostText(plain);
     const publishedAt = timeMatch?.[1] || new Date().toISOString();
 
     results.push({
       id: `tg-${postPath.replace(/\//g, '-')}`,
       category: 'news',
       title,
+      updateSummary,
       summary,
       keyPoints,
       background,
@@ -168,6 +213,7 @@ function parseTelegramChannelHtml(html, channel, adKeywords, limit = 20) {
       ],
       ...(resolvedAvatar ? { sourceAvatar: resolvedAvatar, channelAvatar: resolvedAvatar } : {}),
       sourceType: 'telegram',
+      popularityScore: views || minViews,
       publishedAt
     });
   }
@@ -175,11 +221,13 @@ function parseTelegramChannelHtml(html, channel, adKeywords, limit = 20) {
   return { items: results.slice(-limit).reverse(), avatar: resolvedAvatar };
 }
 
-function parseRssFeedXml(xml, feedCfg, adKeywords, limit = 10) {
+function parseRssFeedXml(xml, feedCfg, excludeKeywords, limit = 5, maxAgeHours = 96) {
   if (!xml) return [];
   const matches = xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [];
   const parsed = [];
   const avatar = isValidHttpsAvatar(feedCfg.avatarUrl) ? feedCfg.avatarUrl.trim() : undefined;
+  const nowMs = Date.now();
+  const maxAgeMs = maxAgeHours * 3600 * 1000;
 
   for (const block of matches) {
     if (parsed.length >= limit) break;
@@ -207,45 +255,55 @@ function parseRssFeedXml(xml, feedCfg, adKeywords, limit = 10) {
     const url = normalizeSafeUrl(rawLink.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1'));
     const plain = decodeHtmlEntities(rawDesc);
     if (!title || !url) continue;
-    if (hasAdKeyword(`${title} ${plain}`, adKeywords)) continue;
+    if (hasBlockedKeyword(`${title} ${plain}`, excludeKeywords)) continue;
 
     const parsedDate = rawDate ? new Date(rawDate) : new Date();
-    const publishedAt = Number.isNaN(parsedDate.getTime())
-      ? new Date().toISOString()
-      : parsedDate.toISOString();
+    const ts = Number.isNaN(parsedDate.getTime()) ? nowMs : parsedDate.getTime();
+    if (nowMs - ts > maxAgeMs) continue;
+    const publishedAt = new Date(ts).toISOString();
 
-    const summary = plain.slice(0, 140) || `${feedCfg.name}最新科技动态：${title}`;
+    const summary = plain.slice(0, 140) || `${feedCfg.name}热门科技动态：${title}`;
+    const firstSentence = plain.split(/[。！？!?\n]/)[0]?.trim() || '';
+    const updateSummary = (firstSentence && firstSentence !== title ? firstSentence : summary).slice(0, 48);
+
     parsed.push({
       id: `rss-${feedCfg.id}-${shortUrlHash(url)}`,
       category: 'news',
       title,
+      updateSummary,
       summary,
       keyPoints: [
         plain.slice(0, 90) || title,
-        `来自 ${feedCfg.name} RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。`
+        `来自 ${feedCfg.name} 热门科技流摘要，点击底部「前往原帖」查看完整原文。`
       ],
-      background: '由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。',
+      background: '已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。',
       sources: [{ id: feedCfg.id, name: feedCfg.name, url }],
       ...(avatar ? { sourceAvatar: avatar } : {}),
       sourceType: 'rss',
+      popularityScore: Math.max(100, 1000 - parsed.length * 120),
       publishedAt
     });
   }
   return parsed;
 }
 
-async function fetchHackerNewsItems(hnCfg) {
+async function fetchHackerNewsItems(hnCfg, thresholds) {
   if (!hnCfg?.enabled) return [];
   const ids = await fetchJsonSafe('https://hacker-news.firebaseio.com/v0/topstories.json');
   if (!Array.isArray(ids) || ids.length === 0) return [];
 
   const limit = typeof hnCfg.limit === 'number' ? hnCfg.limit : 10;
-  const minScore = typeof hnCfg.minScore === 'number' ? hnCfg.minScore : 40;
+  const minScore = typeof thresholds?.hnMinScore === 'number'
+    ? thresholds.hnMinScore
+    : typeof hnCfg.minScore === 'number'
+      ? hnCfg.minScore
+      : 100;
+  const minComments = typeof thresholds?.hnMinComments === 'number' ? thresholds.hnMinComments : 25;
   const avatar = isValidHttpsAvatar(hnCfg.avatarUrl)
     ? hnCfg.avatarUrl.trim()
     : 'https://news.ycombinator.com/y18.svg';
 
-  const candidates = ids.slice(0, 26);
+  const candidates = ids.slice(0, 30);
   const rawStories = [];
 
   for (let i = 0; i < candidates.length; i += 8) {
@@ -254,7 +312,13 @@ async function fetchHackerNewsItems(hnCfg) {
       chunk.map((id) => fetchJsonSafe(`https://hacker-news.firebaseio.com/v0/item/${id}.json`, {}, 6000))
     );
     for (const s of loaded) {
-      if (s && s.type === 'story' && typeof s.title === 'string' && (s.score || 0) >= minScore) {
+      if (
+        s &&
+        s.type === 'story' &&
+        typeof s.title === 'string' &&
+        Number(s.score || 0) >= minScore &&
+        Number(s.descendants || 0) >= minComments
+      ) {
         const targetUrl =
           typeof s.url === 'string' && s.url.startsWith('https://')
             ? s.url
@@ -279,12 +343,13 @@ async function fetchHackerNewsItems(hnCfg) {
         id: `hn-${s.id}`,
         category: 'news',
         title: zhTitle.slice(0, 60),
+        updateSummary: `HN 高赞热议（${score} 赞 · ${comments} 评论）：${cleanOrig}`.slice(0, 52),
         summary: `Hacker News 热门讨论（${score} 赞 · ${comments} 条评论）：${zhTitle}。英文原标题：${cleanOrig}。`,
         keyPoints: [
           `社区热度：${score} 分，累计 ${comments} 条英文开发者讨论`,
           `英文原标题：${cleanOrig}`
         ],
-        background: '由 Hacker News Top Stories 自动筛选高热度技术议题并提供中文导读。',
+        background: '已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。',
         sources: [
           {
             id: 'src-hn',
@@ -294,13 +359,14 @@ async function fetchHackerNewsItems(hnCfg) {
         ],
         sourceAvatar: avatar,
         sourceType: 'hn',
+        popularityScore: score * 10 + comments * 5,
         publishedAt
       };
     })
   );
 }
 
-async function fetchProductHuntItems(phCfg, adKeywords) {
+async function fetchProductHuntItems(phCfg, excludeKeywords) {
   if (!phCfg?.enabled) return [];
   const xml = await fetchTextSafe(phCfg.url || 'https://www.producthunt.com/feed');
   if (!xml) return [];
@@ -337,14 +403,14 @@ async function fetchProductHuntItems(phCfg, adKeywords) {
     const url = normalizeSafeUrl(rawLink);
     const plainDesc = decodeHtmlEntities(rawDesc).replace(/\s*Discussion\s*\|\s*Link\s*$/i, '').trim();
     if (!origTitle || !url) continue;
-    if (hasAdKeyword(`${origTitle} ${plainDesc}`, adKeywords)) continue;
+    if (hasBlockedKeyword(`${origTitle} ${plainDesc}`, excludeKeywords)) continue;
 
     const parsedDate = rawDate ? new Date(rawDate) : new Date();
     const publishedAt = Number.isNaN(parsedDate.getTime())
       ? new Date().toISOString()
       : parsedDate.toISOString();
 
-    candidates.push({ origTitle, plainDesc, url, publishedAt });
+    candidates.push({ origTitle, plainDesc, url, publishedAt, rank: candidates.length });
   }
 
   return Promise.all(
@@ -355,6 +421,7 @@ async function fetchProductHuntItems(phCfg, adKeywords) {
         id: `ph-${shortUrlHash(c.url)}`,
         category: 'news',
         title: `${zhTitle.slice(0, 56)}`,
+        updateSummary: zhDesc ? zhDesc.slice(0, 48) : `Product Hunt 当日热门新品：${c.origTitle}`.slice(0, 48),
         summary: zhDesc
           ? `Product Hunt 每日新品精选：${zhDesc.slice(0, 120)}`
           : `Product Hunt 每日热门新品：${c.origTitle}，点击前往产品主页了解详情。`,
@@ -362,43 +429,56 @@ async function fetchProductHuntItems(phCfg, adKeywords) {
           `产品名称：${c.origTitle}`,
           zhDesc ? `一句话介绍：${zhDesc.slice(0, 100)}` : '来自 Product Hunt 每日新工具榜单推荐。'
         ],
-        background: '由 Product Hunt 每日榜单自动提取并补充中文速览，点击底部前往产品原帖。',
+        background: '由 Product Hunt 每日榜单自动提取靠前热门产品并补充中文速览。',
         sources: [{ id: 'src-ph', name: 'Product Hunt 精选', url: c.url }],
         sourceAvatar: avatar,
         sourceType: 'ph',
+        popularityScore: Math.max(200, 1200 - c.rank * 100),
         publishedAt: c.publishedAt
       };
     })
   );
 }
 
-function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvatars) {
+function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvatars, thresholds) {
   const generated = [];
+  const appMinStars = typeof thresholds?.appMinStars === 'number' ? thresholds.appMinStars : 50;
+  const dockerMinPulls = typeof thresholds?.dockerMinPulls === 'number' ? thresholds.dockerMinPulls : 100000;
 
-  // Top 12 newest iOS updates from full catalog
-  const iosSorted = [...(iosData?.items || [])]
+  // Popular + recently updated iOS apps (up to 18) sorted by stars desc -> date desc
+  const iosPopular = [...(iosData?.items || [])]
     .filter((a) => a && a.name && a.latestVersion && (a.versionDate || a.updatedAt))
-    .sort((a, b) => String(b.versionDate || b.updatedAt).localeCompare(String(a.versionDate || a.updatedAt)))
-    .slice(0, 12);
+    .filter((a) => Number(a.stars || 0) >= appMinStars || a.featured)
+    .sort((a, b) => {
+      const starDiff = Number(b.stars || 0) - Number(a.stars || 0);
+      if (starDiff !== 0) return starDiff;
+      return String(b.versionDate || b.updatedAt).localeCompare(String(a.versionDate || a.updatedAt));
+    })
+    .slice(0, 18);
 
-  for (const app of iosSorted) {
+  for (const app of iosPopular) {
     const ch = app.channels?.[0];
     const ownerRepo = extractGitHubOwnerRepo(ch?.releaseUrl || ch?.url || '');
     const sourceUrl =
       (ch?.releaseUrl && ch.releaseUrl.startsWith('https://') && ch.releaseUrl) ||
       (ownerRepo ? `https://github.com/${ownerRepo}/releases` : undefined);
     const pubAt = app.versionDate || app.updatedAt;
+    const cleanVer = cleanVersionNumber(app.latestVersion);
+    const stars = typeof app.stars === 'number' ? app.stars : 0;
+    const cleanAppSummary = stripEmoji(app.summary || '').slice(0, 40);
+
     generated.push({
-      id: `rel-ios-${app.canonicalId}-${app.latestVersion}`,
+      id: `rel-ios-${app.canonicalId}-${cleanVer || 'latest'}`,
       category: 'app',
       platform: 'ios',
-      title: `${stripEmoji(app.name)} v${app.latestVersion} 发布更新`,
-      summary: `${stripEmoji(app.name)}（iOS）同步新版本 v${app.latestVersion}：${stripEmoji(app.summary || '').slice(0, 95)}`,
+      title: `${stripEmoji(app.name)}${cleanVer ? ` v${cleanVer}` : ''} 发布更新`,
+      updateSummary: `${cleanVer ? `更新至 v${cleanVer} · ` : ''}${cleanAppSummary || 'GitHub 开源 iOS 应用同步新版本'}`,
+      summary: `${stripEmoji(app.name)}（iOS）同步新版本${cleanVer ? ` v${cleanVer}` : ''}：${stripEmoji(app.summary || '').slice(0, 95)}`,
       keyPoints: [
-        `最新版本：v${app.latestVersion}`,
-        `应用说明：${stripEmoji(app.summary || '前往应用页核对渠道与版本信息。').slice(0, 90)}`
+        cleanVer ? `最新版本：v${cleanVer}` : 'GitHub 开源版本持续更新',
+        stars > 0 ? `GitHub 热度：${stars.toLocaleString()} Stars` : `应用说明：${cleanAppSummary}`
       ],
-      background: '根据应用目录公开上游版本时间戳自动生成更新动态，可在下方直接联动前往应用页获取。',
+      background: '按高星热度与发布时间自动追踪热门开源 iOS 应用动态。',
       sources: [
         {
           id: 'src-ios-catalog',
@@ -408,35 +488,47 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
       ],
       sourceAvatar: githubOrgAvatar(ownerRepo, defaultAvatars?.github),
       sourceType: 'release',
+      ...(stars > 0 ? { stars } : {}),
+      popularityScore: stars,
       publishedAt: pubAt,
       targetId: app.canonicalId.includes(':') ? app.canonicalId : `ios:${app.canonicalId}`
     });
   }
 
-  // Top 10 newest Android updates from full catalog
-  const androidSorted = [...(androidData?.items || [])]
+  // Popular + recently updated Android apps (up to 15) sorted by stars desc -> date desc
+  const androidPopular = [...(androidData?.items || [])]
     .filter((a) => a && a.name && (a.versionDate || a.updatedAt))
-    .sort((a, b) => String(b.versionDate || b.updatedAt).localeCompare(String(a.versionDate || a.updatedAt)))
-    .slice(0, 10);
+    .filter((a) => Number(a.stars || 0) >= appMinStars)
+    .sort((a, b) => {
+      const starDiff = Number(b.stars || 0) - Number(a.stars || 0);
+      if (starDiff !== 0) return starDiff;
+      return String(b.versionDate || b.updatedAt).localeCompare(String(a.versionDate || a.updatedAt));
+    })
+    .slice(0, 15);
 
-  for (const app of androidSorted) {
+  for (const app of androidPopular) {
     const ch = app.channels?.[0];
-    const verLabel = app.latestVersion ? `v${app.latestVersion}` : '近期仓库更新';
+    const cleanVer = cleanVersionNumber(app.latestVersion);
+    const verLabel = cleanVer ? `v${cleanVer}` : '近期仓库更新';
     const releaseUrl = ch?.releaseUrl || ch?.url;
     const ownerRepo = extractGitHubOwnerRepo(releaseUrl || '');
+    const stars = typeof app.stars === 'number' ? app.stars : 0;
+    const cleanAppSummary = stripEmoji(app.summary || '').slice(0, 38);
+
     generated.push({
-      id: `rel-android-${app.canonicalId}-${app.latestVersion || String(app.updatedAt).slice(0, 10)}`,
+      id: `rel-android-${app.canonicalId}-${cleanVer || String(app.updatedAt).slice(0, 10)}`,
       category: 'app',
       platform: 'android',
       title: `${stripEmoji(app.name)} ${verLabel} 同步动态`,
+      updateSummary: `${verLabel} · ${cleanAppSummary || '安卓高星开源项目维护更新'}`,
       summary: `${stripEmoji(app.name)}（安卓开源）保持活跃维护：${stripEmoji(app.summary || '').slice(0, 95)}`,
       keyPoints: [
         `版本与状态：${verLabel}`,
-        typeof app.stars === 'number'
-          ? `GitHub 星标：${app.stars.toLocaleString()} Stars`
+        stars > 0
+          ? `GitHub 星标：${stars.toLocaleString()} Stars`
           : '开源项目直链发布，可在应用页查看历史或一键跳转 Release'
       ],
-      background: '根据安卓高星开源目录自动追踪最新 Release 与仓库活跃度。',
+      background: '按高星热度阈值与最近发布自动追踪安卓高星开源应用。',
       sources: [
         {
           id: 'src-android-catalog',
@@ -446,33 +538,55 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
       ],
       sourceAvatar: githubOrgAvatar(ownerRepo, defaultAvatars?.github),
       sourceType: 'release',
+      ...(stars > 0 ? { stars } : {}),
+      popularityScore: stars,
       publishedAt: app.versionDate || app.updatedAt,
       targetId: app.canonicalId
     });
   }
 
-  // Top 12 newest Docker updates from full catalog
-  const dockerSorted = [...(dockerData?.items || [])]
-    .filter((d) => d && d.name && d.updatedAt)
-    .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))
-    .slice(0, 12);
+  // Popular + recently updated Docker containers (up to 18) sorted by dual-rank score
+  const dockerScore = (d) =>
+    Number(d.githubStars || 0) + (d.dockerPulls ? Math.log10(Number(d.dockerPulls) + 1) * 500 : 0);
 
-  for (const d of dockerSorted) {
-    const verStr = d.latestVersion ? ` v${d.latestVersion}` : '';
+  const dockerPopular = [...(dockerData?.items || [])]
+    .filter((d) => d && d.name && d.updatedAt)
+    .filter((d) => Number(d.githubStars || 0) >= 5000 || Number(d.dockerPulls || 0) >= dockerMinPulls)
+    .sort((a, b) => {
+      const diff = dockerScore(b) - dockerScore(a);
+      if (diff !== 0) return diff;
+      return String(b.updatedAt).localeCompare(String(a.updatedAt));
+    })
+    .slice(0, 18);
+
+  for (const d of dockerPopular) {
+    const cleanVer = cleanVersionNumber(d.latestVersion);
+    const verStr = cleanVer ? ` v${cleanVer}` : '';
     const repoUrl = d.githubRepo || d.repoUrl;
     const guideSlug = Array.isArray(d.guideSlugs) && d.guideSlugs[0] ? d.guideSlugs[0] : undefined;
+    const stars = typeof d.githubStars === 'number' ? d.githubStars : 0;
+    const pulls = typeof d.dockerPulls === 'number' ? d.dockerPulls : 0;
+    const popScore = Math.round(dockerScore(d));
+    const statPart = [
+      stars > 0 ? `${formatCompactStat(stars)} 星` : '',
+      pulls > 0 ? `${formatCompactStat(pulls)} 拉取` : ''
+    ]
+      .filter(Boolean)
+      .join(' · ');
+
     generated.push({
       id: `rel-docker-${d.id}-${String(d.updatedAt).slice(0, 10)}`,
       category: 'docker',
       title: `${stripEmoji(d.name)}${verStr} 容器项目动态`,
-      summary: `${stripEmoji(d.summary)}（${typeof d.githubStars === 'number' ? `${d.githubStars.toLocaleString()} Stars` : '开源容器'}${typeof d.dockerPulls === 'number' ? ` / ${d.dockerPulls.toLocaleString()} 拉取` : ''}）`,
+      updateSummary: `${verStr ? `${verStr.trim()} 镜像同步` : '镜像同步更新'}${statPart ? ` (${statPart})` : ''} · ${stripEmoji(d.summary).slice(0, 26)}`,
+      summary: `${stripEmoji(d.summary)}（${stars > 0 ? `${stars.toLocaleString()} Stars` : '开源容器'}${pulls > 0 ? ` / ${pulls.toLocaleString()} 拉取` : ''}）`,
       keyPoints: [
         `镜像标识：${d.dockerImage || d.name}`,
         Array.isArray(d.pitfalls) && d.pitfalls[0]
           ? `避坑提醒：${stripEmoji(d.pitfalls[0])}`
           : '可在下方联动私服容器卡一键复制 AI 部署提示词或 Compose。'
       ],
-      background: '由私服双榜容器目录自动追踪上游镜像与仓库活跃度。',
+      background: '按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。',
       sources: [
         {
           id: 'src-docker-catalog',
@@ -482,6 +596,9 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
       ],
       sourceAvatar: defaultAvatars?.dockerHub || 'https://github.com/docker.png?size=64',
       sourceType: 'dockerhub',
+      ...(stars > 0 ? { stars } : {}),
+      ...(pulls > 0 ? { pulls } : {}),
+      popularityScore: popScore,
       publishedAt: d.updatedAt,
       targetId: d.canonicalId,
       ...(guideSlug ? { guideSlug } : {})
@@ -566,7 +683,25 @@ function resolveFallbackAvatar(item, lookup) {
   return lookup.defaultAvatars.github || 'https://github.githubassets.com/favicons/favicon.png';
 }
 
-function sanitizeFeedItem(item, lookup) {
+function resolveStrictCategory(rawItem) {
+  const srcType = rawItem.sourceType;
+  const tid = rawItem.targetId || rawItem.appId || '';
+  if (srcType === 'telegram' || srcType === 'rss' || srcType === 'hn' || srcType === 'ph') {
+    return { category: 'news', platform: undefined };
+  }
+  if (tid.startsWith('docker:') || srcType === 'dockerhub' || rawItem.category === 'docker') {
+    return { category: 'docker', platform: undefined };
+  }
+  if (tid.startsWith('android:') || rawItem.platform === 'android') {
+    return { category: 'app', platform: 'android' };
+  }
+  if (tid.startsWith('ios:') || rawItem.category === 'app') {
+    return { category: 'app', platform: 'ios' };
+  }
+  return { category: 'news', platform: undefined };
+}
+
+function sanitizeFeedItem(item, lookup, metricsIndex) {
   if (!item || typeof item !== 'object') return null;
   const cleanSources = Array.isArray(item.sources)
     ? item.sources
@@ -578,9 +713,18 @@ function sanitizeFeedItem(item, lookup) {
         .filter((s) => s.name)
     : [];
 
-  const resolvedAvatar = resolveFallbackAvatar({ ...item, sources: cleanSources }, lookup);
+  const { category, platform } = resolveStrictCategory(item);
+  const tid = item.targetId || item.appId;
+  const metaStat = tid ? metricsIndex?.get(tid) : undefined;
+  const stars = typeof item.stars === 'number' ? item.stars : metaStat?.stars;
+  const pulls = typeof item.pulls === 'number' ? item.pulls : metaStat?.pulls;
+  const popularityScore =
+    typeof item.popularityScore === 'number' ? item.popularityScore : metaStat?.popularityScore;
+
+  const resolvedAvatar = resolveFallbackAvatar({ ...item, category, sources: cleanSources }, lookup);
   const next = {
     ...item,
+    category,
     title: stripEmoji(String(item.title || '')),
     summary: stripEmoji(String(item.summary || '')),
     ...(item.detail ? { detail: stripEmoji(String(item.detail)) } : {}),
@@ -590,11 +734,38 @@ function sanitizeFeedItem(item, lookup) {
     ...(item.background ? { background: stripEmoji(String(item.background)) } : {}),
     sources: cleanSources
   };
+  if (platform) next.platform = platform;
+  else delete next.platform;
+  if (typeof stars === 'number' && stars > 0) next.stars = stars;
+  if (typeof pulls === 'number' && pulls > 0) next.pulls = pulls;
+  if (typeof popularityScore === 'number' && popularityScore > 0) next.popularityScore = popularityScore;
+  next.updateSummary = buildUpdateSummary(next);
   if (isValidHttpsAvatar(resolvedAvatar)) {
     next.sourceAvatar = resolvedAvatar;
     if (next.sourceType === 'telegram') next.channelAvatar = resolvedAvatar;
   }
   return next;
+}
+
+function buildMetricsIndex(iosData, androidData, dockerData) {
+  const index = new Map();
+  for (const a of [...(iosData?.items || []), ...(androidData?.items || [])]) {
+    if (!a?.canonicalId) continue;
+    const stars = typeof a.stars === 'number' ? a.stars : 0;
+    if (stars > 0) index.set(a.canonicalId, { stars, popularityScore: stars });
+  }
+  for (const d of dockerData?.items || []) {
+    if (!d?.canonicalId) continue;
+    const stars = typeof d.githubStars === 'number' ? d.githubStars : 0;
+    const pulls = typeof d.dockerPulls === 'number' ? d.dockerPulls : 0;
+    const pop = Math.round(stars + (pulls > 0 ? Math.log10(pulls + 1) * 500 : 0));
+    index.set(d.canonicalId, {
+      ...(stars > 0 ? { stars } : {}),
+      ...(pulls > 0 ? { pulls } : {}),
+      popularityScore: pop
+    });
+  }
+  return index;
 }
 
 async function main() {
@@ -611,62 +782,80 @@ async function main() {
   ]);
 
   const existingItems = Array.isArray(existingFeed?.items) ? existingFeed.items : [];
+  const thresholds = cfg.popularityThresholds || {};
   const adKeywords = Array.isArray(cfg.adKeywords) ? cfg.adKeywords : [];
+  const rssExclude = Array.isArray(thresholds.rssExcludeKeywords) ? thresholds.rssExcludeKeywords : [];
+  const allExcludeKeywords = [...new Set([...adKeywords, ...rssExclude])];
   const maxFeedItems = typeof cfg.maxFeedItems === 'number' ? cfg.maxFeedItems : 100;
   const defaultTgLimit = typeof cfg.tgLimitPerChannel === 'number' ? cfg.tgLimitPerChannel : 20;
-  const defaultRssLimit = typeof cfg.rssLimitPerFeed === 'number' ? cfg.rssLimitPerFeed : 10;
+  const defaultRssLimit = Math.min(
+    typeof cfg.rssLimitPerFeed === 'number' ? cfg.rssLimitPerFeed : 10,
+    typeof thresholds.rssPerFeedPopularCap === 'number' ? thresholds.rssPerFeedPopularCap : 5
+  );
+  const tgMinViews = typeof thresholds.tgMinViews === 'number' ? thresholds.tgMinViews : 2500;
+  const rssMaxAgeHours = typeof thresholds.rssMaxAgeHours === 'number' ? thresholds.rssMaxAgeHours : 96;
 
   const liveNews = [];
   const liveTgAvatars = new Map();
 
-  // 1. Public Telegram channels (configurable per-channel limit, default 20)
+  // 1. Public Telegram channels filtered by popularity views threshold
   for (const ch of cfg.telegramChannels || []) {
     if (!ch.enabled || !ch.handle) continue;
     const chLimit = typeof ch.limit === 'number' ? ch.limit : defaultTgLimit;
+    const chMinViews = typeof ch.minViews === 'number' ? ch.minViews : tgMinViews;
     const html = await fetchTextSafe(`https://t.me/s/${ch.handle}`);
-    const { items, avatar } = parseTelegramChannelHtml(html, ch, adKeywords, chLimit);
+    const { items, avatar } = parseTelegramChannelHtml(html, ch, adKeywords, chLimit, chMinViews);
     if (isValidHttpsAvatar(avatar)) liveTgAvatars.set(ch.id, avatar);
     liveNews.push(...items);
   }
 
-  // 2. All configured RSS tech feeds (concurrently in chunks of 5, configurable per-feed limit, default 10)
+  // 2. All configured RSS tech feeds (capped for quality, filtered by max age & noise keywords)
   const enabledRss = (cfg.rssFeeds || []).filter((r) => r.enabled && r.url);
   for (let i = 0; i < enabledRss.length; i += 5) {
     const chunk = enabledRss.slice(i, i + 5);
     const parsedGroups = await Promise.all(
       chunk.map(async (rss) => {
-        const rssLimit = typeof rss.limit === 'number' ? rss.limit : defaultRssLimit;
-        return parseRssFeedXml(await fetchTextSafe(rss.url), rss, adKeywords, rssLimit);
+        const rssLimit = Math.min(
+          typeof rss.limit === 'number' ? rss.limit : 10,
+          defaultRssLimit
+        );
+        return parseRssFeedXml(await fetchTextSafe(rss.url), rss, allExcludeKeywords, rssLimit, rssMaxAgeHours);
       })
     );
     for (const g of parsedGroups) liveNews.push(...g);
   }
 
-  // 3. Hacker News & Product Hunt curated Chinese summaries
+  // 3. Hacker News & Product Hunt curated popular summaries
   const [hnItems, phItems] = await Promise.all([
-    fetchHackerNewsItems(cfg.hnConfig),
-    fetchProductHuntItems(cfg.productHuntConfig, adKeywords)
+    fetchHackerNewsItems(cfg.hnConfig, thresholds),
+    fetchProductHuntItems(cfg.productHuntConfig, allExcludeKeywords)
   ]);
   liveNews.push(...hnItems, ...phItems);
 
-  // 4. Configured release/dockerhub feeds + full catalog release updates
+  // 4. Configured release/dockerhub feeds + popular catalog updates
+  const metricsIndex = buildMetricsIndex(iosData, androidData, dockerData);
+
   for (const gh of cfg.githubReleaseFeeds || []) {
     if (!gh.enabled || !gh.ownerRepo) continue;
     const info = await fetchGitHubMetrics(gh.ownerRepo);
     if (info?.latestVersion && info?.releaseUrl) {
+      const stat = gh.targetId ? metricsIndex.get(gh.targetId) : undefined;
       liveNews.push({
-        id: `ghrel-${gh.id}-${info.latestVersion}`,
+        id: `ghrel-${gh.id}-${cleanVersionNumber(info.latestVersion)}`,
         category: gh.category || 'app',
         ...(gh.platform ? { platform: gh.platform } : {}),
-        title: `${gh.ownerRepo.split('/')[1]} v${info.latestVersion} 发布更新`,
-        summary: `开源项目 ${gh.ownerRepo} 在 GitHub 发布新版本 v${info.latestVersion}，可跳转官方 Release 页面核对变更日志。`,
-        keyPoints: [`最新版本：v${info.latestVersion}`, '来自 GitHub Releases 官方仓库动态。'],
+        title: `${gh.ownerRepo.split('/')[1]} v${cleanVersionNumber(info.latestVersion)} 发布更新`,
+        updateSummary: `v${cleanVersionNumber(info.latestVersion)} 正式发布，点击查看变更日志或一键获取`,
+        summary: `开源项目 ${gh.ownerRepo} 在 GitHub 发布新版本 v${cleanVersionNumber(info.latestVersion)}，可跳转官方 Release 页面核对变更日志。`,
+        keyPoints: [`最新版本：v${cleanVersionNumber(info.latestVersion)}`, '来自 GitHub Releases 官方仓库动态。'],
         background: '由 GitHub Releases 配置化订阅源自动生成动态提示。',
         sources: [{ id: gh.id, name: gh.name, url: info.releaseUrl }],
         sourceAvatar: isValidHttpsAvatar(gh.avatarUrl)
           ? gh.avatarUrl
           : githubOrgAvatar(gh.ownerRepo, cfg.defaultAvatars?.github),
         sourceType: 'release',
+        ...(typeof info.stars === 'number' ? { stars: info.stars } : stat?.stars ? { stars: stat.stars } : {}),
+        popularityScore: typeof info.stars === 'number' ? info.stars : stat?.popularityScore || 1000,
         publishedAt: info.updatedAt || new Date().toISOString(),
         ...(gh.targetId ? { targetId: gh.targetId } : {}),
         ...(gh.guideSlug ? { guideSlug: gh.guideSlug } : {})
@@ -678,18 +867,25 @@ async function main() {
     if (!hub.enabled || !hub.dockerHubRepo) continue;
     const info = await fetchDockerHubMetrics(hub.dockerHubRepo);
     if (info?.updatedAt) {
+      const stat = hub.targetId ? metricsIndex.get(hub.targetId) : undefined;
+      const pulls = typeof info.pulls === 'number' ? info.pulls : stat?.pulls || 0;
+      const stars = stat?.stars || 0;
       liveNews.push({
         id: `dhub-${hub.id}-${info.updatedAt.slice(0, 10)}`,
         category: 'docker',
         title: `${hub.dockerHubRepo} 容器镜像同步更新`,
-        summary: `Docker Hub 仓库 ${hub.dockerHubRepo} 推送了最新镜像构建（当前累计拉取 ${(info.pulls || 0).toLocaleString()} 次）。`,
-        keyPoints: [`累计拉取：${(info.pulls || 0).toLocaleString()} 次`, '建议结合只读目录挂载与反代安全使用。'],
+        updateSummary: `官方镜像同步构建 · 累计拉取 ${formatCompactStat(pulls) || '活跃'}`,
+        summary: `Docker Hub 仓库 ${hub.dockerHubRepo} 推送了最新镜像构建（当前累计拉取 ${pulls.toLocaleString()} 次）。`,
+        keyPoints: [`累计拉取：${pulls.toLocaleString()} 次`, '建议结合只读目录挂载与反代安全使用。'],
         background: '由 Docker Hub 配置化订阅源监测镜像更新动态。',
         sources: [{ id: hub.id, name: hub.name, url: `https://hub.docker.com/r/${hub.dockerHubRepo}` }],
         sourceAvatar: isValidHttpsAvatar(hub.avatarUrl)
           ? hub.avatarUrl
           : cfg.defaultAvatars?.dockerHub || 'https://github.com/docker.png?size=64',
         sourceType: 'dockerhub',
+        ...(stars > 0 ? { stars } : {}),
+        ...(pulls > 0 ? { pulls } : {}),
+        popularityScore: Math.round(stars + (pulls > 0 ? Math.log10(pulls + 1) * 500 : 0)),
         publishedAt: info.updatedAt,
         ...(hub.targetId ? { targetId: hub.targetId } : {}),
         ...(hub.guideSlug ? { guideSlug: hub.guideSlug } : {})
@@ -697,18 +893,19 @@ async function main() {
     }
   }
 
-  liveNews.push(...buildCatalogReleaseItems(iosData, androidData, dockerData, cfg.defaultAvatars));
+  liveNews.push(...buildCatalogReleaseItems(iosData, androidData, dockerData, cfg.defaultAvatars, thresholds));
 
   const avatarLookup = buildAvatarLookup(cfg, liveTgAvatars);
 
-  // Merge, backfill avatars, sanitize emojis, deduplicate by id/url/title
+  // Merge, backfill avatars & metrics, enforce strict categories, filter stale noisy items
   const combined = [...liveNews, ...existingItems];
   const deduped = [];
   const seenKeys = new Set();
 
   for (const rawItem of combined) {
-    const item = sanitizeFeedItem(rawItem, avatarLookup);
+    const item = sanitizeFeedItem(rawItem, avatarLookup, metricsIndex);
     if (!item || !item.id || !item.title) continue;
+    if (hasBlockedKeyword(`${item.title} ${item.summary}`, allExcludeKeywords)) continue;
     const urlKey = item.sources?.[0]?.url || '';
     const titleKey = item.title.trim().toLowerCase();
     if (seenKeys.has(item.id) || (urlKey && seenKeys.has(urlKey)) || seenKeys.has(titleKey)) {
@@ -720,9 +917,31 @@ async function main() {
     deduped.push(item);
   }
 
-  deduped.sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
-  const latestItems = deduped.slice(0, maxFeedItems);
-  const overflowItems = deduped.slice(maxFeedItems);
+  // Ensure latest.json keeps all three categories well-represented without news drowning out app/docker updates
+  const appBucket = deduped
+    .filter((x) => x.category === 'app')
+    .sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0) || String(b.publishedAt).localeCompare(String(a.publishedAt)));
+  const dockerBucket = deduped
+    .filter((x) => x.category === 'docker')
+    .sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0) || String(b.publishedAt).localeCompare(String(a.publishedAt)));
+  const newsBucket = deduped
+    .filter((x) => x.category === 'news')
+    .sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)) || (b.popularityScore || 0) - (a.popularityScore || 0));
+
+  const pickedApps = [
+    ...appBucket.filter((x) => (x.platform || 'ios') === 'ios').slice(0, 15),
+    ...appBucket.filter((x) => x.platform === 'android').slice(0, 15)
+  ];
+  const pickedDocker = dockerBucket.slice(0, 18);
+  const pickedIds = new Set([...pickedApps, ...pickedDocker].map((x) => x.id));
+  const pickedNews = newsBucket.filter((x) => !pickedIds.has(x.id)).slice(0, Math.max(0, maxFeedItems - pickedApps.length - pickedDocker.length));
+
+  const latestItems = [...pickedNews, ...pickedApps, ...pickedDocker]
+    .sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')))
+    .slice(0, maxFeedItems);
+
+  const latestIdSet = new Set(latestItems.map((x) => x.id));
+  const overflowItems = deduped.filter((x) => !latestIdSet.has(x.id));
 
   const archivesSet = new Set(Array.isArray(existingFeed?.archives) ? existingFeed.archives : []);
   const byMonthOverflow = new Map();
@@ -734,14 +953,13 @@ async function main() {
     archivesSet.add(month);
   }
 
-  // Ensure ALL archive months (overflow + existing) have backfilled sourceAvatar
   for (const month of archivesSet) {
     const archivePath = path.join(DATA_DIR, 'feed', 'archive', `${month}.json`);
     const prevArch = await readJsonSafe(archivePath, { version: 3, month, items: [] });
     const incoming = byMonthOverflow.get(month) || [];
     const prevMap = new Map();
     for (const raw of prevArch.items || []) {
-      const cleaned = sanitizeFeedItem(raw, avatarLookup);
+      const cleaned = sanitizeFeedItem(raw, avatarLookup, metricsIndex);
       if (cleaned?.id) prevMap.set(cleaned.id, cleaned);
     }
     for (const it of incoming) {
@@ -750,15 +968,12 @@ async function main() {
     const mergedMonth = [...prevMap.values()].sort((a, b) =>
       String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''))
     );
-    const shouldWrite = incoming.length > 0 || (prevArch.items || []).some((x) => !x.sourceAvatar);
-    if (shouldWrite) {
-      await writeJsonPretty(archivePath, {
-        version: 3,
-        updatedAt: new Date().toISOString(),
-        month,
-        items: mergedMonth
-      });
-    }
+    await writeJsonPretty(archivePath, {
+      version: 3,
+      updatedAt: new Date().toISOString(),
+      month,
+      items: mergedMonth
+    });
   }
 
   const sortedArchives = [...archivesSet].sort((a, b) => b.localeCompare(a));
@@ -769,9 +984,10 @@ async function main() {
     items: latestItems
   });
 
-  const missingAv = latestItems.filter((x) => !isValidHttpsAvatar(x.sourceAvatar)).length;
+  const catCounts = { news: 0, app: 0, docker: 0 };
+  for (const x of latestItems) catCounts[x.category] = (catCounts[x.category] || 0) + 1;
   console.log(
-    `[sync-feed] wrote ${latestItems.length} feed items (live fetched: ${liveNews.length}, overflow archived: ${overflowItems.length}, missing sourceAvatar: ${missingAv})`
+    `[sync-feed] wrote ${latestItems.length} feed items (news: ${catCounts.news}, app: ${catCounts.app}, docker: ${catCounts.docker}, overflow archived: ${overflowItems.length})`
   );
 }
 

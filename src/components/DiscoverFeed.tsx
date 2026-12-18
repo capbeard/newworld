@@ -54,6 +54,13 @@ function formatShortDate(iso?: string): string {
   return d.toISOString().slice(0, 10);
 }
 
+function formatCompactCount(num?: number): string | null {
+  if (typeof num !== 'number' || num <= 0) return null;
+  if (num >= 100000000) return `${(num / 100000000).toFixed(1)}亿`;
+  if (num >= 10000) return `${(num / 10000).toFixed(1)}万`;
+  return num.toLocaleString();
+}
+
 export default function DiscoverFeed() {
   const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
   const [siteConfig, setSiteConfig] = useState<SiteConfig | null>(null);
@@ -73,6 +80,11 @@ export default function DiscoverFeed() {
   const [refreshNote, setRefreshNote] = useState<string | null>(null);
   const prevItemIdsRef = useRef<Set<string>>(new Set());
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
+  const loadedCatalogsRef = useRef<{ ios: boolean; android: boolean; docker: boolean }>({
+    ios: false,
+    android: false,
+    docker: false
+  });
   const [favoriteKeys, setFavoriteKeys] = useState<Set<string>>(() => new Set());
   const [popId, setPopId] = useState<string | null>(null);
   const [activeItem, setActiveItem] = useState<FeedItem | null>(null);
@@ -116,12 +128,10 @@ export default function DiscoverFeed() {
       else setLoading(true);
       setError(null);
       try {
-        const [data, cfg, iosRes, androidRes, dockerRes] = await Promise.all([
+        // 首屏仅请求 feed/latest.json 与 site.json，避免预拉取 ~305KB 应用与容器全量目录
+        const [data, cfg] = await Promise.all([
           fetchFeedLatest(bypassCache),
-          fetchSiteConfig(),
-          fetchIosApps(bypassCache).catch(() => null),
-          fetchAndroidApps(bypassCache).catch(() => null),
-          fetchDockerProjects(bypassCache).catch(() => null)
+          fetchSiteConfig()
         ]);
         const prevIds = prevItemIdsRef.current;
         const addedCount =
@@ -137,19 +147,8 @@ export default function DiscoverFeed() {
         setLoadedArchives([]);
         setVisibleCount(FEED_PAGE_SIZE);
 
-        const nextApps: Record<string, AppEntry> = {};
-        for (const a of [...(iosRes?.items || []), ...(androidRes?.items || [])]) {
-          nextApps[a.canonicalId] = a;
-        }
-        setAppsById(nextApps);
-
-        const nextDocker: Record<string, DockerProject> = {};
-        for (const d of dockerRes?.items || []) {
-          nextDocker[d.canonicalId] = d;
-        }
-        setDockerById(nextDocker);
-
         if (bypassCache) {
+          loadedCatalogsRef.current = { ios: false, android: false, docker: false };
           const msg =
             addedCount > 0 ? `已刷新，新增 ${addedCount} 条动态` : '已是最新，暂无新增动态';
           setRefreshNote(msg);
@@ -164,6 +163,46 @@ export default function DiscoverFeed() {
     },
     [showToast]
   );
+
+  // 点开含联动目标的详情抽屉时按需懒加载对应目录
+  useEffect(() => {
+    const tid = activeItem?.targetId || activeItem?.appId;
+    if (!tid) return;
+    if (tid.startsWith('docker:') && !loadedCatalogsRef.current.docker) {
+      loadedCatalogsRef.current.docker = true;
+      void fetchDockerProjects()
+        .then((res) => {
+          const next: Record<string, DockerProject> = {};
+          for (const d of res.items) next[d.canonicalId] = d;
+          setDockerById((prev) => ({ ...prev, ...next }));
+        })
+        .catch(() => {
+          loadedCatalogsRef.current.docker = false;
+        });
+    } else if (tid.startsWith('ios:') && !loadedCatalogsRef.current.ios) {
+      loadedCatalogsRef.current.ios = true;
+      void fetchIosApps()
+        .then((res) => {
+          const next: Record<string, AppEntry> = {};
+          for (const a of res.items) next[a.canonicalId] = a;
+          setAppsById((prev) => ({ ...prev, ...next }));
+        })
+        .catch(() => {
+          loadedCatalogsRef.current.ios = false;
+        });
+    } else if (tid.startsWith('android:') && !loadedCatalogsRef.current.android) {
+      loadedCatalogsRef.current.android = true;
+      void fetchAndroidApps()
+        .then((res) => {
+          const next: Record<string, AppEntry> = {};
+          for (const a of res.items) next[a.canonicalId] = a;
+          setAppsById((prev) => ({ ...prev, ...next }));
+        })
+        .catch(() => {
+          loadedCatalogsRef.current.android = false;
+        });
+    }
+  }, [activeItem]);
 
   useEffect(() => {
     void loadFeed(false);
@@ -188,13 +227,36 @@ export default function DiscoverFeed() {
 
   const orderedItems = useMemo(() => {
     const filtered = items.filter((item) => {
-      if (selectedCategory !== 'all' && item.category !== selectedCategory) return false;
-      if (item.category === 'app') {
-        const itemPlat = item.platform || 'ios';
-        return itemPlat === activePlatform;
+      if (selectedCategory === 'all') {
+        if (item.category === 'app') {
+          return (item.platform || 'ios') === activePlatform;
+        }
+        return true;
+      }
+      if (item.category !== selectedCategory) return false;
+      if (selectedCategory === 'app') {
+        return (item.platform || 'ios') === activePlatform;
       }
       return true;
     });
+
+    const getPopularity = (item: FeedItem): number => {
+      const tid = item.targetId || item.appId || '';
+      if (item.category === 'docker') {
+        const d = tid ? dockerById[tid] : undefined;
+        const stars = item.stars ?? d?.githubStars ?? 0;
+        const pulls = item.pulls ?? d?.dockerPulls ?? 0;
+        return (
+          item.popularityScore ??
+          Math.round(stars + (pulls > 0 ? Math.log10(pulls + 1) * 500 : 0))
+        );
+      }
+      if (item.category === 'app') {
+        const a = tid ? appsById[tid] : undefined;
+        return item.stars ?? a?.stars ?? item.popularityScore ?? 0;
+      }
+      return item.popularityScore ?? 0;
+    };
 
     const pinned: FeedItem[] = [];
     const regular: FeedItem[] = [];
@@ -202,11 +264,28 @@ export default function DiscoverFeed() {
       if (isItemFav(item)) pinned.push(item);
       else regular.push(item);
     }
+
+    const compareGroup = (a: FeedItem, b: FeedItem) => {
+      // 应用动态 / Docker 动态：关注置顶后按热门度（星标/拉取量）降序，其次发布时间降序
+      if (selectedCategory === 'app' || selectedCategory === 'docker') {
+        const popDiff = getPopularity(b) - getPopularity(a);
+        if (popDiff !== 0) return popDiff;
+        return String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''));
+      }
+      // 全部 / 科技新闻：时间降序，时间相同时按热度降序
+      const timeDiff = String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''));
+      if (timeDiff !== 0) return timeDiff;
+      return getPopularity(b) - getPopularity(a);
+    };
+
+    pinned.sort(compareGroup);
+    regular.sort(compareGroup);
+
     return {
       pinnedCount: pinned.length,
       list: [...pinned, ...regular]
     };
-  }, [items, selectedCategory, activePlatform, isItemFav]);
+  }, [items, selectedCategory, activePlatform, isItemFav, appsById, dockerById]);
 
   const copyText = async (text: string, msg: string) => {
     try {
@@ -806,8 +885,12 @@ export default function DiscoverFeed() {
 
                 <div className="space-y-1">
                   <h2 className="text-sm font-semibold leading-snug">{item.title}</h2>
-                  <p className="text-xs leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
-                    {item.summary}
+                  <p
+                    className="text-xs truncate"
+                    style={{ color: 'var(--nw-muted)' }}
+                    title={item.updateSummary || item.summary}
+                  >
+                    {item.updateSummary || item.summary}
                   </p>
                 </div>
 
@@ -815,8 +898,16 @@ export default function DiscoverFeed() {
                   className="flex items-center justify-between gap-2 pt-1 text-xs"
                   style={{ color: 'var(--nw-muted)' }}
                 >
-                  <span>
+                  <span className="truncate">
                     {formatRelativeTime(item.publishedAt)} · {formatShortDate(item.publishedAt)}
+                    {item.category === 'app' && formatCompactCount(item.stars)
+                      ? ` · ${formatCompactCount(item.stars)} 星`
+                      : ''}
+                    {item.category === 'docker' && formatCompactCount(item.pulls)
+                      ? ` · ${formatCompactCount(item.pulls)} 拉取`
+                      : item.category === 'docker' && formatCompactCount(item.stars)
+                        ? ` · ${formatCompactCount(item.stars)} 星`
+                        : ''}
                   </span>
                   <div className="flex items-center gap-3 shrink-0">
                     {safeSourceLink && safeSourceLink.external && (

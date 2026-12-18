@@ -26,7 +26,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandRight: '世界',
   slogan: '推开门，就是新世界',
   curatorName: 'capbeard',
-  appVersion: '1.2.2',
+  appVersion: '1.2.3',
   repoUrl: 'https://github.com/capbeard/newworld',
   telegramChannelUrl: '',
   telegramFeedbackUrl: '',
@@ -223,7 +223,7 @@ function normalizeCanonicalId(rawId: unknown, kind: 'ios' | 'android' | 'docker'
 }
 
 function normalizeFeedItem(raw: Record<string, unknown>): FeedItem {
-  const category = mapLegacyFeedCategory(raw.category);
+  let category = mapLegacyFeedCategory(raw.category);
 
   let sources: FeedSource[] = [];
   if (Array.isArray(raw.sources) && raw.sources.length > 0) {
@@ -253,6 +253,31 @@ function normalizeFeedItem(raw: Record<string, unknown>): FeedItem {
     rawTargetId ||
     (rawAppId ? normalizeCanonicalId(rawAppId, 'ios') : undefined);
 
+  const sourceType =
+    raw.sourceType === 'telegram' ||
+    raw.sourceType === 'rss' ||
+    raw.sourceType === 'hn' ||
+    raw.sourceType === 'ph' ||
+    raw.sourceType === 'release' ||
+    raw.sourceType === 'dockerhub'
+      ? raw.sourceType
+      : undefined;
+
+  if (sourceType === 'telegram' || sourceType === 'rss' || sourceType === 'hn' || sourceType === 'ph') {
+    category = 'news';
+  } else if (targetId?.startsWith('docker:') || sourceType === 'dockerhub') {
+    category = 'docker';
+  } else if (targetId?.startsWith('ios:') || targetId?.startsWith('android:')) {
+    category = 'app';
+  }
+
+  const platform =
+    category === 'app'
+      ? raw.platform === 'android' || targetId?.startsWith('android:')
+        ? 'android'
+        : 'ios'
+      : undefined;
+
   const resolvedAvatar = sanitizeHttpsUrl(
     typeof raw.sourceAvatar === 'string' && raw.sourceAvatar
       ? raw.sourceAvatar
@@ -264,13 +289,12 @@ function normalizeFeedItem(raw: Record<string, unknown>): FeedItem {
   return {
     id: String(raw.id ?? ''),
     category,
-    platform:
-      raw.platform === 'ios' || raw.platform === 'android'
-        ? raw.platform
-        : category === 'app'
-          ? 'ios'
-          : undefined,
+    platform,
     title: String(raw.title ?? ''),
+    updateSummary:
+      typeof raw.updateSummary === 'string' && raw.updateSummary.trim()
+        ? raw.updateSummary.trim()
+        : undefined,
     summary: String(raw.summary ?? ''),
     detail: typeof raw.detail === 'string' ? raw.detail : undefined,
     keyPoints: Array.isArray(raw.keyPoints)
@@ -280,15 +304,10 @@ function normalizeFeedItem(raw: Record<string, unknown>): FeedItem {
     sources,
     sourceAvatar: resolvedAvatar,
     channelAvatar: resolvedAvatar,
-    sourceType:
-      raw.sourceType === 'telegram' ||
-      raw.sourceType === 'rss' ||
-      raw.sourceType === 'hn' ||
-      raw.sourceType === 'ph' ||
-      raw.sourceType === 'release' ||
-      raw.sourceType === 'dockerhub'
-        ? raw.sourceType
-        : undefined,
+    sourceType,
+    stars: typeof raw.stars === 'number' ? raw.stars : undefined,
+    pulls: typeof raw.pulls === 'number' ? raw.pulls : undefined,
+    popularityScore: typeof raw.popularityScore === 'number' ? raw.popularityScore : undefined,
     publishedAt: typeof raw.publishedAt === 'string' ? raw.publishedAt : new Date().toISOString(),
     imageUrl: sanitizeHttpsUrl(typeof raw.imageUrl === 'string' ? raw.imageUrl : undefined),
     tags: Array.isArray(raw.tags)

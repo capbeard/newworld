@@ -1,0 +1,33 @@
+{
+  "version": 3,
+  "updatedAt": "2026-12-18T06:20:54.904Z",
+  "month": "2026-10",
+  "items": [
+    {
+      "id": "rel-ios-ios:wiki.qaq.Asspp-4.2.0",
+      "category": "app",
+      "platform": "ios",
+      "title": "Asspp v4.2.0 发布更新",
+      "updateSummary": "更新至 v4.2.0 · The ultimate multi-region App Store mana",
+      "summary": "Asspp（iOS）同步新版本 v4.2.0：The ultimate multi-region App Store manager",
+      "keyPoints": [
+        "最新版本：v4.2.0",
+        "GitHub 热度：6,136 Stars"
+      ],
+      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
+      "sources": [
+        {
+          "id": "src-ios-catalog",
+          "name": "GitHub · Lakr233/Asspp",
+          "url": "https://github.com/Lakr233/Asspp/releases"
+        }
+      ],
+      "sourceAvatar": "https://github.com/Lakr233.png?size=64",
+      "sourceType": "release",
+      "stars": 6136,
+      "popularityScore": 6136,
+      "publishedAt": "2026-10-20T03:08:48Z",
+      "targetId": "ios:wiki.qaq.Asspp"
+    }
+  ]
+}

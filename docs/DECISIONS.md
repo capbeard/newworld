@@ -84,3 +84,9 @@
 ## 2026-12-18 来源头像全覆盖定稿（v1.2.2）
 - 来源头像配置化与必填校验：`sources.config.json` 为每个启用的 TG 频道、RSS 源、GitHub Releases 源、Docker Hub 源以及 HN / Product Hunt 新增 `avatarUrl` 字段并设 `defaultAvatars`，`sync-feed.mjs` 启动时强制校验已启用来源均带合法 `https://` `avatarUrl`（缺失即阻断报错）。
 - 全量写入与安全回退：契约 `FeedItem` 新增 `sourceAvatar`（兼容保留 `channelAvatar`），管线为所有主列表与历史归档条目统一补齐真实来源头像，同时改为 `sha1` URL 摘要避开同源前缀碰撞；前端发现页卡片与详情抽屉统一渲染 `referrerPolicy="no-referrer"` 圆形来源头像，加载失败立即回退圆形首字母占位，杜绝破图。
+
+## 2026-12-18 发现页分类隔离与热度过滤定稿（v1.2.3）
+- 四分类严格隔离不串类：管线侧与前端 `normalizeFeedItem` / `DiscoverFeed` 统一按来源类型和 `targetId` 强制归口——`全部` 为三类混排，`科技新闻` 严格仅含 `news`，`应用动态` 严格仅含当前平台 `app`，`Docker 动态` 严格仅含 `docker`。
+- 应用/Docker 热门三级排序：进入「应用动态」「Docker 动态」时，按「用户已收藏/关注置顶 → 热门度（GitHub 星标 / Docker Hub 拉取双榜分）降序 → 发布时间降序」排列；「全部 / 科技新闻」维持「已收藏置顶 → 发布时间降序 → 热度降序」。
+- 卡片单行更新总结与按需懒加载：发现页卡片展示单行截断 `updateSummary`（详情保留完整摘要、要点、背景与联动卡）；发现页首屏仅加载 `latest.json` 与 `site.json`，联动目标全量目录延迟至用户打开详情抽屉时按需加载，减轻首屏 ~305KB 预拉取。
+- 热门热度阈值过滤：`sources.config.json` 新增 `popularityThresholds`（TG `tgMinViews: 2500`、HN `hnMinScore: 100` / `hnMinComments: 25`、RSS `96h` 时效及低价值/促销/招聘杂讯屏蔽、应用最低 50 星 / Docker 10 万拉取或 5 千星），只收热门、受众广内容并避免新闻流淹没应用/Docker 动态。

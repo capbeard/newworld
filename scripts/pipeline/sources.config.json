@@ -17,10 +17,33 @@
     "hn": "https://news.ycombinator.com/y18.svg",
     "productHunt": "https://ph-static.imgix.net/ph-favicon-brand-500.ico"
   },
+  "popularityThresholds": {
+    "tgMinViews": 2500,
+    "hnMinScore": 100,
+    "hnMinComments": 25,
+    "rssMaxAgeHours": 96,
+    "rssPerFeedPopularCap": 5,
+    "rssExcludeKeywords": [
+      "早报",
+      "晚报",
+      "促销",
+      "折扣",
+      "冬促",
+      "预告片",
+      "实机演示",
+      "招聘",
+      "求职",
+      "酷工作",
+      "问与答",
+      "二手交易"
+    ],
+    "appMinStars": 50,
+    "dockerMinPulls": 100000
+  },
   "hnConfig": {
     "enabled": true,
     "limit": 10,
-    "minScore": 40,
+    "minScore": 100,
     "avatarUrl": "https://news.ycombinator.com/y18.svg"
   },
   "productHuntConfig": {

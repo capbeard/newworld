@@ -79,6 +79,7 @@ export interface FeedItem {
   category: FeedCategory;
   platform?: Platform;
   title: string;
+  updateSummary?: string;
   summary: string;
   detail?: string;
   keyPoints?: string[];
@@ -87,6 +88,9 @@ export interface FeedItem {
   sourceAvatar?: string;
   channelAvatar?: string;
   sourceType?: 'telegram' | 'rss' | 'hn' | 'ph' | 'release' | 'dockerhub';
+  stars?: number;
+  pulls?: number;
+  popularityScore?: number;
   publishedAt: string;
   imageUrl?: string;
   tags?: string[];
