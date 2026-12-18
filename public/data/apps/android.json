@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T03:02:37.903Z",
+  "updatedAt": "2026-12-18T04:26:17.748Z",
   "items": [
     {
       "canonicalId": "android:dev.imranr.obtainium.fdroid",
@@ -11,7 +11,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 22739,
+      "stars": 22742,
       "updatedAt": "2026-11-23T19:41:54Z",
       "latestVersion": "1.7.5",
       "minOsVersion": "8.0",
@@ -25,7 +25,7 @@
           "version": "1.7.5",
           "releasedAt": "2026-11-23T19:41:54Z",
           "sizeBytes": 34089646,
-          "lastCheckedAt": "2026-12-18T03:02:37.903Z",
+          "lastCheckedAt": "2026-12-18T04:26:17.748Z",
           "status": "ok"
         }
       ]
@@ -39,7 +39,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 104582,
+      "stars": 104589,
       "updatedAt": "2026-12-12T13:22:09Z",
       "latestVersion": "1.19.1",
       "minOsVersion": "6.0",
@@ -53,7 +53,7 @@
           "version": "1.19.1",
           "releasedAt": "2026-12-12T13:22:09Z",
           "sizeBytes": 39654267,
-          "lastCheckedAt": "2026-12-18T03:02:37.903Z",
+          "lastCheckedAt": "2026-12-18T04:26:17.748Z",
           "status": "ok"
         }
       ]
@@ -67,7 +67,7 @@
       "category": "proxy",
       "featured": false,
       "isOfficial": true,
-      "stars": 51646,
+      "stars": 51649,
       "updatedAt": "2026-12-12T09:38:44Z",
       "latestVersion": "2.11.38",
       "minOsVersion": "7.0",
@@ -81,7 +81,7 @@
           "version": "2.11.38",
           "releasedAt": "2026-12-12T09:38:44Z",
           "sizeBytes": 47842472,
-          "lastCheckedAt": "2026-12-18T03:02:37.903Z",
+          "lastCheckedAt": "2026-12-18T04:26:17.748Z",
           "status": "ok"
         }
       ]
@@ -95,7 +95,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "stars": 26287,
+      "stars": 26288,
       "updatedAt": "2026-10-25T21:53:00Z",
       "latestVersion": "0.21.3",
       "minOsVersion": "8.0",
@@ -109,7 +109,7 @@
           "version": "0.21.3",
           "releasedAt": "2026-10-25T21:53:00Z",
           "sizeBytes": 27755052,
-          "lastCheckedAt": "2026-12-18T03:02:37.903Z",
+          "lastCheckedAt": "2026-12-18T04:26:17.748Z",
           "status": "ok"
         }
       ]
@@ -137,7 +137,7 @@
           "version": "2.7.3",
           "releasedAt": "2026-09-14T15:50:19Z",
           "sizeBytes": 8964986,
-          "lastCheckedAt": "2026-12-18T03:02:37.903Z",
+          "lastCheckedAt": "2026-12-18T04:26:17.748Z",
           "status": "ok"
         }
       ]
@@ -164,7 +164,7 @@
           "releaseUrl": "https://github.com/libretro/RetroArch/releases/tag/v1.22.2",
           "version": "1.22.2",
           "releasedAt": "2025-11-20T03:12:17Z",
-          "lastCheckedAt": "2026-12-18T03:02:37.903Z",
+          "lastCheckedAt": "2026-12-18T04:26:17.748Z",
           "status": "ok"
         }
       ]
