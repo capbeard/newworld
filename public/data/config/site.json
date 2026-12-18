@@ -6,11 +6,11 @@
   "curatorName": "capbeard",
   "appVersion": "1.1.0",
   "repoUrl": "https://github.com/capbeard/newworld",
-  "telegramChannelUrl": "",
-  "telegramFeedbackUrl": "",
+  "telegramChannelUrl": "https://t.me/newworld_app",
+  "telegramFeedbackUrl": "https://t.me/newworld_app_chat",
   "telegramGroupUrl": "",
-  "telegramNote": "待站长确认",
-  "telegramBotUsername": "",
+  "telegramNote": "官方频道与交流群",
+  "telegramBotUsername": "newworld_update_bot",
   "telegramBotNote": "待站长接入 Bot Token 后启用",
   "mirrors": [
     {
