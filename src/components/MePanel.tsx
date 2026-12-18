@@ -291,10 +291,19 @@ export default function MePanel() {
     showToast(`当前已是最新版本 v${latest.appVersion}`);
   };
 
-  const appVersion = siteConfig?.appVersion || '0.5.0-stageB';
+  const appVersion = siteConfig?.appVersion || '1.0.0-stageC';
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig?.repoUrl);
   const safeFeedbackUrl = sanitizeHttpsUrl(siteConfig?.telegramFeedbackUrl);
   const safeChannelUrl = sanitizeHttpsUrl(siteConfig?.telegramChannelUrl);
+  const botHandle = (siteConfig?.telegramBotUsername || '').replace(/^@/, '').replace(/[^a-zA-Z0-9_]/g, '');
+  const safeBotUrl = botHandle ? sanitizeHttpsUrl(`https://t.me/${botHandle}`) : undefined;
+  const boundTargets = useMemo(() => {
+    return favorites
+      .filter((f) => f.type === 'app' || f.type === 'docker')
+      .slice(0, 12)
+      .map((f) => f.canonicalId);
+  }, [favorites]);
+  const bindCommand = boundTargets.length > 0 ? `/bind ${boundTargets.join(',')}` : '/bind';
   const activeAppOnboardingStatus =
     prefs.platform === 'android' ? prefs.onboarding.appsAndroid : prefs.onboarding.appsIos;
 
@@ -547,35 +556,81 @@ export default function MePanel() {
               <h2 className="text-sm font-semibold">Telegram 更新提醒</h2>
             </div>
             <p className="text-xs mt-0.5" style={{ color: 'var(--nw-muted)' }}>
-              仅推你收藏应用/容器的新版本动态（实际推送待后续管线接通）
+              根据你收藏的应用/容器生成订阅指令，仅推关注项的新版本动态
             </p>
           </div>
-          <span
-            className="shrink-0 px-2.5 py-1 rounded-full border text-xs"
-            style={{
-              backgroundColor: 'var(--nw-surface)',
-              borderColor: 'var(--nw-border)',
-              color: 'var(--nw-muted)'
+          <button
+            type="button"
+            onClick={() => {
+              const next = !prefs.botRemindersEnabled;
+              savePrefs({ botRemindersEnabled: next });
+              showToast(next ? '已标记为已绑定（需配合 Bot Token 推送）' : '已切换为未绑定');
             }}
+            className="shrink-0 px-2.5 py-1 rounded-full border text-xs transition-colors"
+            style={
+              prefs.botRemindersEnabled
+                ? {
+                    backgroundColor: 'var(--nw-gold-soft)',
+                    borderColor: 'var(--nw-gold-border)',
+                    color: 'var(--nw-gold)',
+                    fontWeight: 600
+                  }
+                : {
+                    backgroundColor: 'var(--nw-surface)',
+                    borderColor: 'var(--nw-border)',
+                    color: 'var(--nw-muted)'
+                  }
+            }
           >
             {prefs.botRemindersEnabled ? '已绑定' : '未绑定'}
-          </span>
+          </button>
         </div>
 
         <div
-          className="flex items-center justify-between pt-2 border-t text-xs"
+          className="pt-2 border-t space-y-2 text-xs"
           style={{ borderColor: 'var(--nw-border)' }}
         >
-          <span style={{ color: 'var(--nw-muted)' }}>绑定指令：/bind（待运营段 Bot 上线）</span>
-          <button
-            type="button"
-            onClick={() => void copyText('/bind', '已复制占位绑定指令')}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs"
-            style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-text)' }}
-          >
-            <Copy size={12} />
-            <span>复制指令</span>
-          </button>
+          <div className="flex items-center justify-between gap-2">
+            <code
+              className="flex-1 min-w-0 truncate px-2 py-1 rounded border font-mono text-xs"
+              style={{
+                backgroundColor: 'var(--nw-bg)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-muted)'
+              }}
+            >
+              {bindCommand}
+            </code>
+            <button
+              type="button"
+              onClick={() => void copyText(bindCommand, '已复制绑定指令')}
+              className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-medium"
+              style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-text)' }}
+            >
+              <Copy size={12} />
+              <span>复制指令</span>
+            </button>
+          </div>
+
+          <div className="flex items-center justify-between gap-2" style={{ color: 'var(--nw-muted)' }}>
+            <span>
+              {safeBotUrl
+                ? `已配置订阅 Bot：@${botHandle}`
+                : siteConfig?.telegramBotNote || '待站长接入 Bot Token 后启用'}
+            </span>
+            {safeBotUrl && (
+              <a
+                href={safeBotUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 inline-flex items-center gap-1 underline underline-offset-4"
+                style={{ color: 'var(--nw-text)' }}
+              >
+                <span>打开 Bot</span>
+                <ExternalLink size={11} />
+              </a>
+            )}
+          </div>
         </div>
       </section>
 

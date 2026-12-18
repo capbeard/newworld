@@ -1,18 +1,21 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T00:00:00Z",
+  "updatedAt": "2026-12-18T03:02:28.854Z",
   "items": [
     {
       "canonicalId": "docker:emby",
       "id": "emby",
       "name": "Emby Server",
       "summary": "家庭影院服务器，自动刮削海报墙，4K 直放不转码零压力。",
-      "useCases": ["media"],
+      "useCases": [
+        "media"
+      ],
       "difficulty": 2,
       "featured": true,
       "githubRepo": "https://emby.media",
       "repoUrl": "https://emby.media",
       "dockerImage": "emby/embyserver",
+      "dockerPulls": 267948830,
       "isOfficialImage": false,
       "hardware": "x86_64 / ARM64，直放建议内存 >= 1GB",
       "compose": "services:\n  emby:\n    image: emby/embyserver:latest\n    container_name: emby\n    ports:\n      - \"8096:8096\"\n    volumes:\n      - ./config:/config\n      - /vol1/1000/media:/data/media:ro\n    restart: unless-stopped",
@@ -22,21 +25,30 @@
         "媒体目录务必加 :ro 只读挂载，防止客户端误删片源。",
         "不要把 8096 明文端口直接映射暴露到公网。"
       ],
-      "guideSlugs": ["fnos-emby-home-theater", "idle-device-server"],
-      "updatedAt": "2026-12-17T12:00:00Z"
+      "guideSlugs": [
+        "fnos-emby-home-theater",
+        "idle-device-server"
+      ],
+      "updatedAt": "2026-12-15T21:34:47.290966Z"
     },
     {
       "canonicalId": "docker:lucky",
       "id": "lucky",
       "name": "Lucky",
       "summary": "反代 + DDNS + 自动证书 + Cloudflare 隧道一站式网关。",
-      "useCases": ["proxy", "ops"],
+      "useCases": [
+        "proxy",
+        "ops"
+      ],
       "difficulty": 2,
       "featured": true,
       "githubRepo": "https://github.com/gdy666/lucky",
       "repoUrl": "https://github.com/gdy666/lucky",
+      "githubStars": 8481,
       "dockerImage": "gdy666/lucky",
+      "dockerPulls": 3498015,
       "isOfficialImage": false,
+      "latestVersion": "3.5.0",
       "hardware": "任意 NAS 或闲置主机，内存 >= 128MB",
       "compose": "services:\n  lucky:\n    image: gdy666/lucky:latest\n    container_name: lucky\n    network_mode: host\n    volumes:\n      - ./luckyconf:/goodluck\n    restart: unless-stopped",
       "aiPrompt": "请帮我在服务器上用 Docker Compose 部署 Lucky（gdy666/lucky:latest）。先确认配置目录与是否走 Cloudflare 隧道。生成 host 网络模式配置后，提醒我首次登录 16601 立即修改默认口令，管理后台绝不直接暴露到公网，隧道后端尽量指向 127.0.0.1。",
@@ -44,21 +56,30 @@
         "管理后台若挂载 docker.sock 权限极大，绝不能裸奔公网。",
         "首次进入 16601 管理页第一时间修改默认用户名与强口令。"
       ],
-      "guideSlugs": ["fnos-emby-home-theater", "ai-connect-server", "vps-beginner"],
-      "updatedAt": "2026-12-17T12:00:00Z"
+      "guideSlugs": [
+        "fnos-emby-home-theater",
+        "ai-connect-server",
+        "vps-beginner"
+      ],
+      "updatedAt": "2026-10-29T05:42:28Z"
     },
     {
       "canonicalId": "docker:mihomo",
       "id": "mihomo",
       "name": "mihomo",
       "summary": "高性能代理内核，适合做家里 NAS 全屋智能分流网关。",
-      "useCases": ["proxy"],
+      "useCases": [
+        "proxy"
+      ],
       "difficulty": 3,
       "featured": true,
       "githubRepo": "https://github.com/MetaCubeX/mihomo",
       "repoUrl": "https://github.com/MetaCubeX/mihomo",
+      "githubStars": 36757,
       "dockerImage": "metacubex/mihomo",
+      "dockerPulls": 2497967,
       "isOfficialImage": false,
+      "latestVersion": "1.19.35",
       "hardware": "x86_64 / ARM64，内存 >= 256MB",
       "compose": "services:\n  mihomo:\n    image: metacubex/mihomo:latest\n    container_name: mihomo\n    network_mode: host\n    volumes:\n      - ./config.yaml:/root/.config/mihomo/config.yaml:ro\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 mihomo（metacubex/mihomo:latest）。先向我确认配置文件路径、宿主机 DNS 端口占用情况，要求配置文件只读挂载且控制面板端口仅绑定内网地址，修改网络配置前提醒我保留回滚通道。",
@@ -66,15 +87,21 @@
         "修改路由器或 NAS 网络分流前务必留好救援通道，避免把自己锁在外面。",
         "外部控制端口切勿暴露在公网。"
       ],
-      "guideSlugs": ["ai-connect-server", "vps-beginner"],
-      "updatedAt": "2026-12-17T12:00:00Z"
+      "guideSlugs": [
+        "ai-connect-server",
+        "vps-beginner"
+      ],
+      "updatedAt": "2026-12-12T09:47:27Z"
     },
     {
       "canonicalId": "docker:tgto-drive",
       "id": "tgto-drive",
       "name": "TgtoDrive",
       "summary": "网盘挂载与 Emby 反代搭档，大流量直接走网盘 CDN。",
-      "useCases": ["media", "storage"],
+      "useCases": [
+        "media",
+        "storage"
+      ],
       "difficulty": 3,
       "featured": true,
       "dockerImage": "tgtodrive/tgtodrive",
@@ -85,7 +112,9 @@
         "网盘账号多端同时播放易触发风控，建议先小范围自用验证。",
         "反代流媒体时注意配置好缓存与连接超时参数。"
       ],
-      "guideSlugs": ["fnos-emby-home-theater"],
+      "guideSlugs": [
+        "fnos-emby-home-theater"
+      ],
       "updatedAt": "2026-12-17T12:00:00Z"
     },
     {
@@ -93,13 +122,17 @@
       "id": "open-webui",
       "name": "Open WebUI",
       "summary": "开源本地大模型与 API 对话面板，支持 Ollama 与多种 OpenAI 兼容接口。",
-      "useCases": ["ai"],
+      "useCases": [
+        "ai"
+      ],
       "difficulty": 2,
       "featured": false,
       "githubRepo": "https://github.com/open-webui/open-webui",
       "repoUrl": "https://github.com/open-webui/open-webui",
+      "githubStars": 161384,
       "dockerImage": "ghcr.io/open-webui/open-webui",
       "isOfficialImage": false,
+      "latestVersion": "0.14.2",
       "hardware": "x86_64 / ARM64，内存 >= 1GB",
       "compose": "services:\n  open-webui:\n    image: ghcr.io/open-webui/open-webui:main\n    container_name: open-webui\n    ports:\n      - \"3000:8080\"\n    volumes:\n      - ./data:/app/backend/data\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 Open WebUI（ghcr.io/open-webui/open-webui:main）。开始前先确认数据目录、宿主机端口 3000 是否冲突以及要对接本地 Ollama 还是外部 API。提醒我首次注册的账号即管理员，对外访问请加反代和 HTTPS。",
@@ -107,21 +140,29 @@
         "首次启动注册的第一个账号默认成为管理员，部署后尽快完成初始化。",
         "镜像首次拉取体积较大，网络不稳时可配合镜像加速前缀。"
       ],
-      "guideSlugs": ["ai-connect-server", "vps-beginner"],
-      "updatedAt": "2026-12-17T12:00:00Z"
+      "guideSlugs": [
+        "ai-connect-server",
+        "vps-beginner"
+      ],
+      "updatedAt": "2026-12-18T01:23:38Z"
     },
     {
       "canonicalId": "docker:syncthing",
       "id": "syncthing",
       "name": "Syncthing",
       "summary": "开源点对点跨设备文件同步工具，电脑手机与 NAS 自动增量备份不经第三方。",
-      "useCases": ["storage"],
+      "useCases": [
+        "storage"
+      ],
       "difficulty": 1,
       "featured": false,
       "githubRepo": "https://github.com/syncthing/syncthing",
       "repoUrl": "https://github.com/syncthing/syncthing",
+      "githubStars": 91802,
       "dockerImage": "syncthing/syncthing",
+      "dockerPulls": 157179346,
       "isOfficialImage": false,
+      "latestVersion": "2.2.0",
       "hardware": "任意 NAS 或 VPS，内存 >= 256MB",
       "compose": "services:\n  syncthing:\n    image: syncthing/syncthing:latest\n    container_name: syncthing\n    ports:\n      - \"8384:8384\"\n      - \"22000:22000/tcp\"\n      - \"22000:22000/udp\"\n    volumes:\n      - ./config:/var/syncthing/config\n      - /vol1/1000/sync:/var/syncthing/sync\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 Syncthing（syncthing/syncthing:latest）。先确认同步文件夹宿主机路径与读写权限（PUID/PGID），提醒我在 8384 管理页第一时间设置登录用户名和密码，避免局域网或公网未鉴权访问。",
@@ -129,21 +170,28 @@
         "务必在 Web 管理页设置界面账号密码后再开放远程访问。",
         "注意核对宿主机目录权限（PUID/PGID），避免容器无写入权限报错。"
       ],
-      "guideSlugs": ["idle-device-server"],
-      "updatedAt": "2026-12-17T12:00:00Z"
+      "guideSlugs": [
+        "idle-device-server"
+      ],
+      "updatedAt": "2026-12-08T10:17:33Z"
     },
     {
       "canonicalId": "docker:home-assistant",
       "id": "home-assistant",
       "name": "Home Assistant",
       "summary": "开源全屋智能中枢，把米家等不同品牌设备统一接入本地自动化。",
-      "useCases": ["smarthome"],
+      "useCases": [
+        "smarthome"
+      ],
       "difficulty": 2,
       "featured": false,
       "githubRepo": "https://github.com/home-assistant/core",
       "repoUrl": "https://github.com/home-assistant/core",
+      "githubStars": 92989,
       "dockerImage": "ghcr.io/home-assistant/home-assistant",
+      "dockerPulls": 814757704,
       "isOfficialImage": false,
+      "latestVersion": "2026.12.2",
       "hardware": "x86_64 / ARM64，内存 >= 1GB",
       "compose": "services:\n  homeassistant:\n    image: ghcr.io/home-assistant/home-assistant:stable\n    container_name: homeassistant\n    network_mode: host\n    volumes:\n      - ./config:/config\n      - /etc/localtime:/etc/localtime:ro\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 Home Assistant（ghcr.io/home-assistant/home-assistant:stable）。开始前先确认宿主机 8123 端口是否空闲及配置持久化目录，使用 host 网络以便自动发现局域网智能设备，并给出访问 8123 完成初始化的步骤。",
@@ -151,8 +199,100 @@
         "局域网设备发现（mDNS/SSDP）通常需要开启 network_mode: host。",
         "修改 configuration.yaml 后重启前先执行配置校验。"
       ],
-      "guideSlugs": ["idle-device-server"],
-      "updatedAt": "2026-12-17T12:00:00Z"
+      "guideSlugs": [
+        "idle-device-server"
+      ],
+      "updatedAt": "2026-12-10T20:30:43Z"
+    },
+    {
+      "canonicalId": "docker:jellyfin",
+      "id": "jellyfin",
+      "name": "Jellyfin",
+      "summary": "完全免费开源的家庭影院服务端，无会员收费墙，插件生态丰富。",
+      "useCases": [
+        "media"
+      ],
+      "difficulty": 2,
+      "featured": false,
+      "githubRepo": "https://github.com/jellyfin/jellyfin",
+      "repoUrl": "https://github.com/jellyfin/jellyfin",
+      "githubStars": 60626,
+      "dockerImage": "jellyfin/jellyfin",
+      "dockerPulls": 495033138,
+      "isOfficialImage": false,
+      "latestVersion": "12.4",
+      "hardware": "x86_64 / ARM64，直放建议内存 >= 1GB",
+      "compose": "services:\n  jellyfin:\n    image: jellyfin/jellyfin:latest\n    container_name: jellyfin\n    ports:\n      - \"8096:8096\"\n    volumes:\n      - ./config:/config\n      - ./cache:/cache\n      - /vol1/1000/media:/media:ro\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署完全开源的 Jellyfin（jellyfin/jellyfin:latest）。先确认配置、缓存与媒体目录路径，媒体目录保持 :ro 只读挂载，并提醒管理后台不要直接暴露明文端口到公网。",
+      "pitfalls": [
+        "国内刮削 TMDB 海报墙如超时，需给宿主环境配置网络代理或反代镜像。",
+        "媒体库目录坚持 :ro 只读挂载，保护片源不被客户端误删。"
+      ],
+      "guideSlugs": [
+        "fnos-emby-home-theater",
+        "idle-device-server"
+      ],
+      "updatedAt": "2026-10-26T21:30:17Z"
+    },
+    {
+      "canonicalId": "docker:uptime-kuma",
+      "id": "uptime-kuma",
+      "name": "Uptime Kuma",
+      "summary": "颜值与实用兼备的开源网站/容器在线监控面板，支持 Telegram 等多渠道告警。",
+      "useCases": [
+        "ops"
+      ],
+      "difficulty": 1,
+      "featured": false,
+      "githubRepo": "https://github.com/louislam/uptime-kuma",
+      "repoUrl": "https://github.com/louislam/uptime-kuma",
+      "githubStars": 95676,
+      "dockerImage": "louislam/uptime-kuma",
+      "dockerPulls": 219201136,
+      "isOfficialImage": false,
+      "latestVersion": "2.5.13",
+      "hardware": "任意主机或 VPS，内存 >= 128MB",
+      "compose": "services:\n  uptime-kuma:\n    image: louislam/uptime-kuma:1\n    container_name: uptime-kuma\n    ports:\n      - \"3001:3001\"\n    volumes:\n      - ./data:/app/data\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 Uptime Kuma（louislam/uptime-kuma:1）来监控家里的容器与个人站点。先确认宿主机 3001 端口空闲及数据持久化目录，并提示如何对接 Telegram Bot 发送掉线告警。",
+      "pitfalls": [
+        "不要直接将管理面板裸露公网，建议仅在内网或反代鉴权后访问。",
+        "数据卷 /app/data 必须持久化，否则重建容器后监控记录全丢。"
+      ],
+      "guideSlugs": [
+        "vps-beginner"
+      ],
+      "updatedAt": "2026-12-01T06:39:09Z"
+    },
+    {
+      "canonicalId": "docker:vaultwarden",
+      "id": "vaultwarden",
+      "name": "Vaultwarden",
+      "summary": "轻量开源私有密码库（兼容 Bitwarden 客户端），自己掌控全平台账号密码。",
+      "useCases": [
+        "ops",
+        "storage"
+      ],
+      "difficulty": 2,
+      "featured": false,
+      "githubRepo": "https://github.com/dani-garcia/vaultwarden",
+      "repoUrl": "https://github.com/dani-garcia/vaultwarden",
+      "githubStars": 72811,
+      "dockerImage": "vaultwarden/server",
+      "dockerPulls": 380869455,
+      "isOfficialImage": false,
+      "latestVersion": "1.37.5",
+      "hardware": "任意 NAS 或 VPS，内存 >= 128MB",
+      "compose": "services:\n  vaultwarden:\n    image: vaultwarden/server:latest\n    container_name: vaultwarden\n    environment:\n      - SIGNUPS_ALLOWED=false\n    ports:\n      - \"8080:80\"\n    volumes:\n      - ./vw-data:/data\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署私有密码库 Vaultwarden（vaultwarden/server:latest）。强调必须通过 HTTPS 反向代理访问（否则浏览器客户端无法登录），同时提醒先创建好自己账号后立即设置 SIGNUPS_ALLOWED=false 禁止陌生人注册，并配置定期备份 /data 目录。",
+      "pitfalls": [
+        "Vaultwarden 必须经由 HTTPS 访问，局域网纯 HTTP 下浏览器插件会拒绝登录。",
+        "注册完自己的账号后务必设置 SIGNUPS_ALLOWED=false 关闭公开注册，并做好数据库备份。"
+      ],
+      "guideSlugs": [
+        "vps-beginner",
+        "idle-device-server"
+      ],
+      "updatedAt": "2026-11-01T22:16:50Z"
     }
   ]
 }

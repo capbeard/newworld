@@ -7,7 +7,12 @@
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro check && astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "pipeline:docker": "node scripts/pipeline/sync-docker.mjs",
+    "pipeline:android": "node scripts/pipeline/sync-android.mjs",
+    "pipeline:feed": "node scripts/pipeline/sync-feed.mjs",
+    "pipeline:notify": "node scripts/pipeline/notify-telegram.mjs",
+    "pipeline:sync": "node scripts/pipeline/run-all.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.2.0",

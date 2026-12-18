@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T00:00:00Z",
+  "updatedAt": "2026-12-18T03:02:37.903Z",
   "items": [
     {
       "canonicalId": "android:dev.imranr.obtainium.fdroid",
@@ -11,20 +11,21 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 9800,
-      "updatedAt": "2026-12-17T18:00:00Z",
-      "latestVersion": "1.1.38",
+      "stars": 22739,
+      "updatedAt": "2026-11-23T19:41:54Z",
+      "latestVersion": "1.7.5",
       "minOsVersion": "8.0",
       "channels": [
         {
           "kind": "official",
           "action": "apk",
           "label": "GitHub 官方发布",
-          "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.1.38/app-release.apk",
-          "releaseUrl": "https://github.com/ImranR98/Obtainium/releases/tag/v1.1.38",
-          "version": "1.1.38",
-          "releasedAt": "2026-12-17T18:00:00Z",
-          "lastCheckedAt": "2026-12-18T00:00:00Z",
+          "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.5/app-arm64-v8a-fdroid-release.apk",
+          "releaseUrl": "https://github.com/ImranR98/Obtainium/releases/tag/v1.7.5",
+          "version": "1.7.5",
+          "releasedAt": "2026-11-23T19:41:54Z",
+          "sizeBytes": 34089646,
+          "lastCheckedAt": "2026-12-18T03:02:37.903Z",
           "status": "ok"
         }
       ]
@@ -38,20 +39,21 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 56000,
-      "updatedAt": "2026-12-16T10:00:00Z",
-      "latestVersion": "1.16.1",
+      "stars": 104582,
+      "updatedAt": "2026-12-12T13:22:09Z",
+      "latestVersion": "1.19.1",
       "minOsVersion": "6.0",
       "channels": [
         {
           "kind": "official",
           "action": "apk",
           "label": "GitHub 官方发布",
-          "url": "https://github.com/localsend/localsend/releases/download/v1.16.1/LocalSend-1.16.1-android-arm64v8.apk",
-          "releaseUrl": "https://github.com/localsend/localsend/releases/tag/v1.16.1",
-          "version": "1.16.1",
-          "releasedAt": "2026-12-16T10:00:00Z",
-          "lastCheckedAt": "2026-12-18T00:00:00Z",
+          "url": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-android-arm32v7.apk",
+          "releaseUrl": "https://github.com/localsend/localsend/releases/tag/v1.19.1",
+          "version": "1.19.1",
+          "releasedAt": "2026-12-12T13:22:09Z",
+          "sizeBytes": 39654267,
+          "lastCheckedAt": "2026-12-18T03:02:37.903Z",
           "status": "ok"
         }
       ]
@@ -65,20 +67,21 @@
       "category": "proxy",
       "featured": false,
       "isOfficial": true,
-      "stars": 16500,
-      "updatedAt": "2026-12-15T14:00:00Z",
-      "latestVersion": "2.11.4",
+      "stars": 51646,
+      "updatedAt": "2026-12-12T09:38:44Z",
+      "latestVersion": "2.11.38",
       "minOsVersion": "7.0",
       "channels": [
         {
           "kind": "official",
-          "action": "page",
-          "label": "GitHub Releases 列表",
-          "url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/latest",
-          "releaseUrl": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases",
-          "version": "2.11.4",
-          "releasedAt": "2026-12-15T14:00:00Z",
-          "lastCheckedAt": "2026-12-18T00:00:00Z",
+          "action": "apk",
+          "label": "GitHub 官方发布",
+          "url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.38/cmfa-2.11.38-meta-arm64-v8a-release.apk",
+          "releaseUrl": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/tag/v2.11.38",
+          "version": "2.11.38",
+          "releasedAt": "2026-12-12T09:38:44Z",
+          "sizeBytes": 47842472,
+          "lastCheckedAt": "2026-12-18T03:02:37.903Z",
           "status": "ok"
         }
       ]
@@ -92,20 +95,21 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "stars": 12400,
-      "updatedAt": "2026-12-17T08:00:00Z",
-      "latestVersion": "0.17.1",
+      "stars": 26287,
+      "updatedAt": "2026-10-25T21:53:00Z",
+      "latestVersion": "0.21.3",
       "minOsVersion": "8.0",
       "channels": [
         {
           "kind": "official",
           "action": "apk",
           "label": "GitHub 官方发布",
-          "url": "https://github.com/mihonapp/mihon/releases/download/v0.17.1/mihon-v0.17.1.apk",
-          "releaseUrl": "https://github.com/mihonapp/mihon/releases/tag/v0.17.1",
-          "version": "0.17.1",
-          "releasedAt": "2026-12-17T08:00:00Z",
-          "lastCheckedAt": "2026-12-18T00:00:00Z",
+          "url": "https://github.com/mihonapp/mihon/releases/download/v0.21.3/mihon-arm64-v8a-v0.21.3.apk",
+          "releaseUrl": "https://github.com/mihonapp/mihon/releases/tag/v0.21.3",
+          "version": "0.21.3",
+          "releasedAt": "2026-10-25T21:53:00Z",
+          "sizeBytes": 27755052,
+          "lastCheckedAt": "2026-12-18T03:02:37.903Z",
           "status": "ok"
         }
       ]
@@ -119,20 +123,21 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "stars": 2900,
-      "updatedAt": "2026-12-14T12:00:00Z",
-      "latestVersion": "2.6.2",
+      "stars": 2927,
+      "updatedAt": "2026-09-14T15:50:19Z",
+      "latestVersion": "2.7.3",
       "minOsVersion": "5.0",
       "channels": [
         {
           "kind": "official",
-          "action": "page",
+          "action": "apk",
           "label": "GitHub 官方发布",
-          "url": "https://github.com/jellyfin/jellyfin-android/releases/latest",
-          "releaseUrl": "https://github.com/jellyfin/jellyfin-android/releases",
-          "version": "2.6.2",
-          "releasedAt": "2026-12-14T12:00:00Z",
-          "lastCheckedAt": "2026-12-18T00:00:00Z",
+          "url": "https://github.com/jellyfin/jellyfin-android/releases/download/v2.7.3/jellyfin-android-v2.7.3-libre-release.apk",
+          "releaseUrl": "https://github.com/jellyfin/jellyfin-android/releases/tag/v2.7.3",
+          "version": "2.7.3",
+          "releasedAt": "2026-09-14T15:50:19Z",
+          "sizeBytes": 8964986,
+          "lastCheckedAt": "2026-12-18T03:02:37.903Z",
           "status": "ok"
         }
       ]
@@ -146,20 +151,20 @@
       "category": "game",
       "featured": false,
       "isOfficial": true,
-      "stars": 11200,
-      "updatedAt": "2026-12-12T09:00:00Z",
-      "latestVersion": "1.19.1",
+      "stars": 14869,
+      "updatedAt": "2025-11-20T03:12:17Z",
+      "latestVersion": "1.22.2",
       "minOsVersion": "7.0",
       "channels": [
         {
           "kind": "official",
           "action": "page",
-          "label": "GitHub / 官网发布",
-          "url": "https://github.com/libretro/RetroArch/releases/latest",
-          "releaseUrl": "https://github.com/libretro/RetroArch/releases",
-          "version": "1.19.1",
-          "releasedAt": "2026-12-12T09:00:00Z",
-          "lastCheckedAt": "2026-12-18T00:00:00Z",
+          "label": "GitHub Releases 列表",
+          "url": "https://github.com/libretro/RetroArch/releases/tag/v1.22.2",
+          "releaseUrl": "https://github.com/libretro/RetroArch/releases/tag/v1.22.2",
+          "version": "1.22.2",
+          "releasedAt": "2025-11-20T03:12:17Z",
+          "lastCheckedAt": "2026-12-18T03:02:37.903Z",
           "status": "ok"
         }
       ]

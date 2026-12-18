@@ -14,6 +14,7 @@ import {
   Star,
   X
 } from 'lucide-react';
+import CuratedServicesSection from './CuratedServicesSection';
 import OnboardingModal from './OnboardingModal';
 import {
   fetchDockerProjects,
@@ -906,6 +907,10 @@ export default function SelfhostHub({ guidesMap }: Props) {
             );
           })}
         </div>
+      )}
+
+      {!loading && !error && activeTab === 'curated' && (
+        <CuratedServicesSection services={siteConfig?.curatedServices} placement="selfhost" />
       )}
 
       {hydrated && prefs.onboarding.selfhost === 'pending' && (

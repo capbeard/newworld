@@ -63,8 +63,11 @@ src/content/guides/<slug>.md
 | `telegramChannelUrl` | `string` | 否 | 官方频道链接 |
 | `telegramFeedbackUrl` | `string` | 否 | TG 反馈入口 |
 | `telegramNote` | `string` | 否 | 频道/反馈未配置时的展示说明（如 `"待站长确认"`） |
+| `telegramBotUsername` | `string` | 否 | 订阅提醒 Bot 用户名（不含 `@`；禁止写任何 Token） |
+| `telegramBotNote` | `string` | 否 | Bot 未接入时的提示文案 |
 | `mirrors` | `MirrorSource[]` | 是 | 内置 GitHub 下载加速镜像前缀模板 |
 | `onboardingRecs` | `{ iosCert, selfhostServer }` | 否 | 引导第 2 步推荐位配置（`badge` / `priceHint` / `riskNote` / `guideSlug`） |
+| `curatedServices` | `CuratedServiceItem[]` | 否 | 精选页底部配置化服务推荐位（`placement` / `priceHint` / `riskNote`） |
 | `aboutText` | `string` | 是 | 关于页简介 |
 | `termsSummary` | `string` | 是 | 用户协议摘要 |
 | `privacySummary` | `string` | 是 | 隐私说明摘要 |

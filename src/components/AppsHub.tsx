@@ -17,6 +17,7 @@ import {
   X,
   Zap
 } from 'lucide-react';
+import CuratedServicesSection from './CuratedServicesSection';
 import OnboardingModal from './OnboardingModal';
 import { detectCustomSourceKind, fetchAndParseAltSource } from '@/lib/altsource';
 import {
@@ -943,6 +944,7 @@ export default function AppsHub() {
           ) : (
             curatedApps.map(renderAppCard)
           )}
+          <CuratedServicesSection services={siteConfig?.curatedServices} placement="apps" />
         </div>
       )}
 

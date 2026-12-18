@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T02:00:00Z",
+  "updatedAt": "2026-12-18T03:02:58.291Z",
   "archives": [],
   "items": [
     {
@@ -74,29 +74,6 @@
       "appId": "ios:com.local.STV"
     },
     {
-      "id": "app-getipa-v131",
-      "category": "app",
-      "platform": "ios",
-      "title": "Getipa v1.3.1 更新：优化 GitHub Release 解析速度",
-      "summary": "开源 iOS IPA 获取工具 Getipa 发布 v1.3.1，简化了从 GitHub Release 抓取安装包的等待时间。装好后可直接把开源仓库的 IPA 资产转给 SideStore 或 Feather 安装。",
-      "keyPoints": [
-        "优化了多资产仓库的 Release 解析路径，降低弱网下超时概率。",
-        "纯开源 iOS 工具，配合 GitHub 镜像使用体验更顺畅。"
-      ],
-      "background": "在手机端直接翻 GitHub Release 页面常常找不到正确附件，专用客户端能把下载和转交签名工具串成一步。",
-      "sources": [
-        {
-          "id": "src-getipa",
-          "name": "Getipa GitHub Releases",
-          "url": "https://github.com/sngxpro3/Getipa/releases"
-        }
-      ],
-      "sourceType": "release",
-      "publishedAt": "2026-12-17T17:20:00Z",
-      "targetId": "ios:com.capbeard.ipasource.sngxpro3-getipa",
-      "appId": "ios:com.capbeard.ipasource.sngxpro3-getipa"
-    },
-    {
       "id": "app-obtainium-v1138",
       "category": "app",
       "platform": "android",
@@ -120,27 +97,27 @@
       "appId": "android:dev.imranr.obtainium.fdroid"
     },
     {
-      "id": "app-mihon-v0171",
+      "id": "app-getipa-v131",
       "category": "app",
-      "platform": "android",
-      "title": "Mihon v0.17.1 更新：优化本地与自建漫画库加载表现",
-      "summary": "Tachiyomi 开源继任者 Mihon 发布 v0.17.1，改良了大图分页缓存与长条阅读流畅度。如果你家里 NAS 已经搭了漫画库容器，配合这个客户端在安卓平板上看漫画非常跟手。",
+      "platform": "ios",
+      "title": "Getipa v1.3.1 更新：优化 GitHub Release 解析速度",
+      "summary": "开源 iOS IPA 获取工具 Getipa 发布 v1.3.1，简化了从 GitHub Release 抓取安装包的等待时间。装好后可直接把开源仓库的 IPA 资产转给 SideStore 或 Feather 安装。",
       "keyPoints": [
-        "减少长章节高分辨率图片的翻页卡顿，内存占用更收敛。",
-        "继续采用开放扩展架构，不内置任何版权内容源。"
+        "优化了多资产仓库的 Release 解析路径，降低弱网下超时概率。",
+        "纯开源 iOS 工具，配合 GitHub 镜像使用体验更顺畅。"
       ],
-      "background": "Mihon 延续了开源社区接力维护，是安卓端配合自建书库/漫画私服最稳定的本地阅读器之一。",
+      "background": "在手机端直接翻 GitHub Release 页面常常找不到正确附件，专用客户端能把下载和转交签名工具串成一步。",
       "sources": [
         {
-          "id": "src-mihon",
-          "name": "Mihon GitHub Releases",
-          "url": "https://github.com/mihonapp/mihon/releases/tag/v0.17.1"
+          "id": "src-getipa",
+          "name": "Getipa GitHub Releases",
+          "url": "https://github.com/sngxpro3/Getipa/releases"
         }
       ],
       "sourceType": "release",
-      "publishedAt": "2026-12-17T08:00:00Z",
-      "targetId": "android:app.mihon",
-      "appId": "android:app.mihon"
+      "publishedAt": "2026-12-17T17:20:00Z",
+      "targetId": "ios:com.capbeard.ipasource.sngxpro3-getipa",
+      "appId": "ios:com.capbeard.ipasource.sngxpro3-getipa"
     },
     {
       "id": "docker-emby-release",
@@ -187,6 +164,29 @@
       "publishedAt": "2026-12-17T13:40:00Z",
       "targetId": "docker:mihomo",
       "guideSlug": "ai-connect-server"
+    },
+    {
+      "id": "app-mihon-v0171",
+      "category": "app",
+      "platform": "android",
+      "title": "Mihon v0.17.1 更新：优化本地与自建漫画库加载表现",
+      "summary": "Tachiyomi 开源继任者 Mihon 发布 v0.17.1，改良了大图分页缓存与长条阅读流畅度。如果你家里 NAS 已经搭了漫画库容器，配合这个客户端在安卓平板上看漫画非常跟手。",
+      "keyPoints": [
+        "减少长章节高分辨率图片的翻页卡顿，内存占用更收敛。",
+        "继续采用开放扩展架构，不内置任何版权内容源。"
+      ],
+      "background": "Mihon 延续了开源社区接力维护，是安卓端配合自建书库/漫画私服最稳定的本地阅读器之一。",
+      "sources": [
+        {
+          "id": "src-mihon",
+          "name": "Mihon GitHub Releases",
+          "url": "https://github.com/mihonapp/mihon/releases/tag/v0.17.1"
+        }
+      ],
+      "sourceType": "release",
+      "publishedAt": "2026-12-17T08:00:00Z",
+      "targetId": "android:app.mihon",
+      "appId": "android:app.mihon"
     }
   ]
 }

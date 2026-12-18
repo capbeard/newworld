@@ -21,6 +21,19 @@ export interface OnboardingRecItem {
   url?: string;
 }
 
+export interface CuratedServiceItem {
+  id: string;
+  placement: 'apps' | 'selfhost';
+  category: 'proxy' | 'ai' | 'cert' | 'server';
+  name: string;
+  badge: string;
+  priceHint: string;
+  riskNote: string;
+  summary: string;
+  guideSlug?: string;
+  url?: string;
+}
+
 export interface SiteConfig {
   version: number;
   brandLeft: string;
@@ -32,11 +45,14 @@ export interface SiteConfig {
   telegramChannelUrl?: string;
   telegramFeedbackUrl?: string;
   telegramNote?: string;
+  telegramBotUsername?: string;
+  telegramBotNote?: string;
   mirrors: MirrorSource[];
   onboardingRecs?: {
     iosCert: OnboardingRecItem[];
     selfhostServer: OnboardingRecItem[];
   };
+  curatedServices?: CuratedServiceItem[];
   aboutText: string;
   termsSummary: string;
   privacySummary: string;

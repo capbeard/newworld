@@ -24,11 +24,13 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandRight: '世界',
   slogan: '推开门，就是新世界',
   curatorName: 'capbeard',
-  appVersion: '0.5.0-stageB',
+  appVersion: '1.0.0-stageC',
   repoUrl: 'https://github.com/capbeard/newworld',
   telegramChannelUrl: '',
   telegramFeedbackUrl: '',
   telegramNote: '待站长确认',
+  telegramBotUsername: '',
+  telegramBotNote: '待站长接入 Bot Token 后启用',
   mirrors: [
     { id: 'ghfast', name: 'GHFast 镜像', prefix: 'https://ghfast.top/' },
     { id: 'ghproxy', name: 'GHProxy 镜像', prefix: 'https://gh-proxy.com/' },
@@ -85,6 +87,32 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
       }
     ]
   },
+  curatedServices: [
+    {
+      id: 'svc-proxy-ios',
+      placement: 'apps',
+      category: 'proxy',
+      name: '网络代理节点与配置参考',
+      badge: '站长推荐 · 渠道待站长确认',
+      priceHint: '市场参考约 ¥15–35/月',
+      riskNote: '风险提示：按月按需选择，切勿一次购买多年超低价套餐，避免跑路或节点不稳定。',
+      summary: '配合 Surge / Loon / Shadowrocket / mihomo 使用，支持分流国内外流量与稳定访问 GitHub。',
+      guideSlug: 'vps-beginner',
+      url: ''
+    },
+    {
+      id: 'svc-ai-relay',
+      placement: 'selfhost',
+      category: 'ai',
+      name: 'AI API 中转站接入参考',
+      badge: '站长推荐 · 渠道待站长确认',
+      priceHint: '按量计费（参考约 ¥10–50 起充）',
+      riskNote: '风险提示：中转服务属于第三方转发，切勿传入个人隐私或敏感密钥，建议小额按需充值。',
+      summary: '给 Open WebUI 或自建 AI 容器提供免折腾海外支付的 OpenAI 兼容接口。',
+      guideSlug: 'ai-connect-server',
+      url: ''
+    }
+  ],
   aboutText:
     '新世界面向小白与折腾爱好者，聚合降噪科技新闻、开源应用直链与可落地私服容器方案。',
   termsSummary:

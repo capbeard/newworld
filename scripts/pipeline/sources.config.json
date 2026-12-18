@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "maxFeedItems": 30,
+  "adKeywords": [
+    "推广",
+    "广告",
+    "返利",
+    "抽奖",
+    "领券",
+    "私信领取",
+    "加群领",
+    "赞助商",
+    "优惠码"
+  ],
+  "telegramChannels": [
+    {
+      "id": "tg-zaihua",
+      "handle": "zaihua_tech",
+      "name": "在花科技圈",
+      "enabled": false,
+      "note": "待站长确认真实频道 handle 后将 enabled 改为 true"
+    },
+    {
+      "id": "tg-xsbb",
+      "handle": "xsbb_channel",
+      "name": "小声逼逼",
+      "enabled": false,
+      "note": "待站长确认真实频道 handle 后将 enabled 改为 true"
+    }
+  ],
+  "android": [
+    {
+      "canonicalId": "android:dev.imranr.obtainium.fdroid",
+      "name": "Obtainium",
+      "bundleId": "dev.imranr.obtainium.fdroid",
+      "githubOwnerRepo": "ImranR98/Obtainium",
+      "category": "tool",
+      "summary": "直接跟踪 GitHub / GitLab 等开源仓库 Release，不用等商店上架就能收应用更新提醒。",
+      "minOsVersion": "8.0"
+    },
+    {
+      "canonicalId": "android:org.localsend.localsend_app",
+      "name": "LocalSend",
+      "bundleId": "org.localsend.localsend_app",
+      "githubOwnerRepo": "localsend/localsend",
+      "category": "tool",
+      "summary": "开源局域网跨平台传文件神器，同一 Wi-Fi 下手机电脑互相秒传，不走外网不限速。",
+      "minOsVersion": "6.0"
+    },
+    {
+      "canonicalId": "android:com.github.metacubex.clash.meta",
+      "name": "Clash Meta for Android",
+      "bundleId": "com.github.metacubex.clash.meta",
+      "githubOwnerRepo": "MetaCubeX/ClashMetaForAndroid",
+      "category": "proxy",
+      "summary": "开源安卓代理客户端，原生支持 mihomo 规则与最新分流协议，配置与桌面/NAS 互通。",
+      "minOsVersion": "7.0"
+    },
+    {
+      "canonicalId": "android:app.mihon",
+      "name": "Mihon",
+      "bundleId": "app.mihon",
+      "githubOwnerRepo": "mihonapp/mihon",
+      "category": "media",
+      "summary": "Tachiyomi 正统开源继任漫画阅读器，阅读器体验干净顺滑，支持自建漫画源扩展。",
+      "minOsVersion": "8.0"
+    },
+    {
+      "canonicalId": "android:org.jellyfin.mobile",
+      "name": "Jellyfin for Android",
+      "bundleId": "org.jellyfin.mobile",
+      "githubOwnerRepo": "jellyfin/jellyfin-android",
+      "category": "media",
+      "summary": "Jellyfin 开源家庭影院官方客户端，配合家里 NAS 私服直放海报墙与字幕。",
+      "minOsVersion": "5.0"
+    },
+    {
+      "canonicalId": "android:com.retroarch",
+      "name": "RetroArch",
+      "bundleId": "com.retroarch",
+      "githubOwnerRepo": "libretro/RetroArch",
+      "category": "game",
+      "summary": "老牌开源多机种复古游戏前端，一份软件搞定 FC/GBA/PSP 等经典模拟器核心。",
+      "minOsVersion": "7.0"
+    }
+  ],
+  "docker": [
+    {
+      "canonicalId": "docker:emby",
+      "id": "emby",
+      "name": "Emby Server",
+      "summary": "家庭影院服务器，自动刮削海报墙，4K 直放不转码零压力。",
+      "useCases": ["media"],
+      "difficulty": 2,
+      "featured": true,
+      "githubRepo": "https://emby.media",
+      "dockerImage": "emby/embyserver",
+      "dockerHubRepo": "emby/embyserver",
+      "hardware": "x86_64 / ARM64，直放建议内存 >= 1GB",
+      "compose": "services:\n  emby:\n    image: emby/embyserver:latest\n    container_name: emby\n    ports:\n      - \"8096:8096\"\n    volumes:\n      - ./config:/config\n      - /vol1/1000/media:/data/media:ro\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 Emby Server（镜像 emby/embyserver:latest），采用 4K 直放不转码方案。开始前先向我确认配置目录与媒体目录路径。生成配置时务必遵守：媒体目录以 :ro 只读挂载；不强求核显转码以免老 CPU 卡顿；给出验证 8096 端口的方法，并提醒外网访问需配合反向代理或隧道且为朋友开受限账号。",
+      "pitfalls": [
+        "老 CPU 跑 4K 转码必卡，客户端支持直放时建议在控制台关闭转码。",
+        "媒体目录务必加 :ro 只读挂载，防止客户端误删片源。",
+        "不要把 8096 明文端口直接映射暴露到公网。"
+      ],
+      "guideSlugs": ["fnos-emby-home-theater", "idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:lucky",
+      "id": "lucky",
+      "name": "Lucky",
+      "summary": "反代 + DDNS + 自动证书 + Cloudflare 隧道一站式网关。",
+      "useCases": ["proxy", "ops"],
+      "difficulty": 2,
+      "featured": true,
+      "githubOwnerRepo": "gdy666/lucky",
+      "dockerImage": "gdy666/lucky",
+      "dockerHubRepo": "gdy666/lucky",
+      "hardware": "任意 NAS 或闲置主机，内存 >= 128MB",
+      "compose": "services:\n  lucky:\n    image: gdy666/lucky:latest\n    container_name: lucky\n    network_mode: host\n    volumes:\n      - ./luckyconf:/goodluck\n    restart: unless-stopped",
+      "aiPrompt": "请帮我在服务器上用 Docker Compose 部署 Lucky（gdy666/lucky:latest）。先确认配置目录与是否走 Cloudflare 隧道。生成 host 网络模式配置后，提醒我首次登录 16601 立即修改默认口令，管理后台绝不直接暴露到公网，隧道后端尽量指向 127.0.0.1。",
+      "pitfalls": [
+        "管理后台若挂载 docker.sock 权限极大，绝不能裸奔公网。",
+        "首次进入 16601 管理页第一时间修改默认用户名与强口令。"
+      ],
+      "guideSlugs": ["fnos-emby-home-theater", "ai-connect-server", "vps-beginner"]
+    },
+    {
+      "canonicalId": "docker:mihomo",
+      "id": "mihomo",
+      "name": "mihomo",
+      "summary": "高性能代理内核，适合做家里 NAS 全屋智能分流网关。",
+      "useCases": ["proxy"],
+      "difficulty": 3,
+      "featured": true,
+      "githubOwnerRepo": "MetaCubeX/mihomo",
+      "dockerImage": "metacubex/mihomo",
+      "dockerHubRepo": "metacubex/mihomo",
+      "hardware": "x86_64 / ARM64，内存 >= 256MB",
+      "compose": "services:\n  mihomo:\n    image: metacubex/mihomo:latest\n    container_name: mihomo\n    network_mode: host\n    volumes:\n      - ./config.yaml:/root/.config/mihomo/config.yaml:ro\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 mihomo（metacubex/mihomo:latest）。先向我确认配置文件路径、宿主机 DNS 端口占用情况，要求配置文件只读挂载且控制面板端口仅绑定内网地址，修改网络配置前提醒我保留回滚通道。",
+      "pitfalls": [
+        "修改路由器或 NAS 网络分流前务必留好救援通道，避免把自己锁在外面。",
+        "外部控制端口切勿暴露在公网。"
+      ],
+      "guideSlugs": ["ai-connect-server", "vps-beginner"]
+    },
+    {
+      "canonicalId": "docker:tgto-drive",
+      "id": "tgto-drive",
+      "name": "TgtoDrive",
+      "summary": "网盘挂载与 Emby 反代搭档，大流量直接走网盘 CDN。",
+      "useCases": ["media", "storage"],
+      "difficulty": 3,
+      "featured": true,
+      "dockerImage": "tgtodrive/tgtodrive",
+      "dockerHubRepo": "tgtodrive/tgtodrive",
+      "hardware": "x86_64 / ARM64，内存 >= 512MB",
+      "aiPrompt": "请帮我了解并规划 TgtoDrive 的 Docker 部署。开始前先向我确认要挂载的网盘类型、Emby 内网地址与域名配置，提醒我网盘多端并发容易触发风控，先小范围测试再分享给朋友。",
+      "pitfalls": [
+        "网盘账号多端同时播放易触发风控，建议先小范围自用验证。",
+        "反代流媒体时注意配置好缓存与连接超时参数。"
+      ],
+      "guideSlugs": ["fnos-emby-home-theater"]
+    },
+    {
+      "canonicalId": "docker:open-webui",
+      "id": "open-webui",
+      "name": "Open WebUI",
+      "summary": "开源本地大模型与 API 对话面板，支持 Ollama 与多种 OpenAI 兼容接口。",
+      "useCases": ["ai"],
+      "difficulty": 2,
+      "featured": false,
+      "githubOwnerRepo": "open-webui/open-webui",
+      "dockerImage": "ghcr.io/open-webui/open-webui",
+      "hardware": "x86_64 / ARM64，内存 >= 1GB",
+      "compose": "services:\n  open-webui:\n    image: ghcr.io/open-webui/open-webui:main\n    container_name: open-webui\n    ports:\n      - \"3000:8080\"\n    volumes:\n      - ./data:/app/backend/data\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 Open WebUI（ghcr.io/open-webui/open-webui:main）。开始前先确认数据目录、宿主机端口 3000 是否冲突以及要对接本地 Ollama 还是外部 API。提醒我首次注册的账号即管理员，对外访问请加反代和 HTTPS。",
+      "pitfalls": [
+        "首次启动注册的第一个账号默认成为管理员，部署后尽快完成初始化。",
+        "镜像首次拉取体积较大，网络不稳时可配合镜像加速前缀。"
+      ],
+      "guideSlugs": ["ai-connect-server", "vps-beginner"]
+    },
+    {
+      "canonicalId": "docker:syncthing",
+      "id": "syncthing",
+      "name": "Syncthing",
+      "summary": "开源点对点跨设备文件同步工具，电脑手机与 NAS 自动增量备份不经第三方。",
+      "useCases": ["storage"],
+      "difficulty": 1,
+      "featured": false,
+      "githubOwnerRepo": "syncthing/syncthing",
+      "dockerImage": "syncthing/syncthing",
+      "dockerHubRepo": "syncthing/syncthing",
+      "hardware": "任意 NAS 或 VPS，内存 >= 256MB",
+      "compose": "services:\n  syncthing:\n    image: syncthing/syncthing:latest\n    container_name: syncthing\n    ports:\n      - \"8384:8384\"\n      - \"22000:22000/tcp\"\n      - \"22000:22000/udp\"\n    volumes:\n      - ./config:/var/syncthing/config\n      - /vol1/1000/sync:/var/syncthing/sync\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 Syncthing（syncthing/syncthing:latest）。先确认同步文件夹宿主机路径与读写权限（PUID/PGID），提醒我在 8384 管理页第一时间设置登录用户名和密码，避免局域网或公网未鉴权访问。",
+      "pitfalls": [
+        "务必在 Web 管理页设置界面账号密码后再开放远程访问。",
+        "注意核对宿主机目录权限（PUID/PGID），避免容器无写入权限报错。"
+      ],
+      "guideSlugs": ["idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:home-assistant",
+      "id": "home-assistant",
+      "name": "Home Assistant",
+      "summary": "开源全屋智能中枢，把米家等不同品牌设备统一接入本地自动化。",
+      "useCases": ["smarthome"],
+      "difficulty": 2,
+      "featured": false,
+      "githubOwnerRepo": "home-assistant/core",
+      "dockerImage": "ghcr.io/home-assistant/home-assistant",
+      "dockerHubRepo": "homeassistant/home-assistant",
+      "hardware": "x86_64 / ARM64，内存 >= 1GB",
+      "compose": "services:\n  homeassistant:\n    image: ghcr.io/home-assistant/home-assistant:stable\n    container_name: homeassistant\n    network_mode: host\n    volumes:\n      - ./config:/config\n      - /etc/localtime:/etc/localtime:ro\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 Home Assistant（ghcr.io/home-assistant/home-assistant:stable）。开始前先确认宿主机 8123 端口是否空闲及配置持久化目录，使用 host 网络以便自动发现局域网智能设备，并给出访问 8123 完成初始化的步骤。",
+      "pitfalls": [
+        "局域网设备发现（mDNS/SSDP）通常需要开启 network_mode: host。",
+        "修改 configuration.yaml 后重启前先执行配置校验。"
+      ],
+      "guideSlugs": ["idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:jellyfin",
+      "id": "jellyfin",
+      "name": "Jellyfin",
+      "summary": "完全免费开源的家庭影院服务端，无会员收费墙，插件生态丰富。",
+      "useCases": ["media"],
+      "difficulty": 2,
+      "featured": false,
+      "githubOwnerRepo": "jellyfin/jellyfin",
+      "dockerImage": "jellyfin/jellyfin",
+      "dockerHubRepo": "jellyfin/jellyfin",
+      "hardware": "x86_64 / ARM64，直放建议内存 >= 1GB",
+      "compose": "services:\n  jellyfin:\n    image: jellyfin/jellyfin:latest\n    container_name: jellyfin\n    ports:\n      - \"8096:8096\"\n    volumes:\n      - ./config:/config\n      - ./cache:/cache\n      - /vol1/1000/media:/media:ro\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署完全开源的 Jellyfin（jellyfin/jellyfin:latest）。先确认配置、缓存与媒体目录路径，媒体目录保持 :ro 只读挂载，并提醒管理后台不要直接暴露明文端口到公网。",
+      "pitfalls": [
+        "国内刮削 TMDB 海报墙如超时，需给宿主环境配置网络代理或反代镜像。",
+        "媒体库目录坚持 :ro 只读挂载，保护片源不被客户端误删。"
+      ],
+      "guideSlugs": ["fnos-emby-home-theater", "idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:uptime-kuma",
+      "id": "uptime-kuma",
+      "name": "Uptime Kuma",
+      "summary": "颜值与实用兼备的开源网站/容器在线监控面板，支持 Telegram 等多渠道告警。",
+      "useCases": ["ops"],
+      "difficulty": 1,
+      "featured": false,
+      "githubOwnerRepo": "louislam/uptime-kuma",
+      "dockerImage": "louislam/uptime-kuma",
+      "dockerHubRepo": "louislam/uptime-kuma",
+      "hardware": "任意主机或 VPS，内存 >= 128MB",
+      "compose": "services:\n  uptime-kuma:\n    image: louislam/uptime-kuma:1\n    container_name: uptime-kuma\n    ports:\n      - \"3001:3001\"\n    volumes:\n      - ./data:/app/data\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 Uptime Kuma（louislam/uptime-kuma:1）来监控家里的容器与个人站点。先确认宿主机 3001 端口空闲及数据持久化目录，并提示如何对接 Telegram Bot 发送掉线告警。",
+      "pitfalls": [
+        "不要直接将管理面板裸露公网，建议仅在内网或反代鉴权后访问。",
+        "数据卷 /app/data 必须持久化，否则重建容器后监控记录全丢。"
+      ],
+      "guideSlugs": ["vps-beginner"]
+    },
+    {
+      "canonicalId": "docker:vaultwarden",
+      "id": "vaultwarden",
+      "name": "Vaultwarden",
+      "summary": "轻量开源私有密码库（兼容 Bitwarden 客户端），自己掌控全平台账号密码。",
+      "useCases": ["ops", "storage"],
+      "difficulty": 2,
+      "featured": false,
+      "githubOwnerRepo": "dani-garcia/vaultwarden",
+      "dockerImage": "vaultwarden/server",
+      "dockerHubRepo": "vaultwarden/server",
+      "hardware": "任意 NAS 或 VPS，内存 >= 128MB",
+      "compose": "services:\n  vaultwarden:\n    image: vaultwarden/server:latest\n    container_name: vaultwarden\n    environment:\n      - SIGNUPS_ALLOWED=false\n    ports:\n      - \"8080:80\"\n    volumes:\n      - ./vw-data:/data\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署私有密码库 Vaultwarden（vaultwarden/server:latest）。强调必须通过 HTTPS 反向代理访问（否则浏览器客户端无法登录），同时提醒先创建好自己账号后立即设置 SIGNUPS_ALLOWED=false 禁止陌生人注册，并配置定期备份 /data 目录。",
+      "pitfalls": [
+        "Vaultwarden 必须经由 HTTPS 访问，局域网纯 HTTP 下浏览器插件会拒绝登录。",
+        "注册完自己的账号后务必设置 SIGNUPS_ALLOWED=false 关闭公开注册，并做好数据库备份。"
+      ],
+      "guideSlugs": ["vps-beginner", "idle-device-server"]
+    }
+  ]
+}

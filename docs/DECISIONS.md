@@ -46,3 +46,10 @@
 - 引导推荐位配置化：iOS 证书推荐与私服服务器推荐（含站长推荐标记、参考价格、风险提示）统一收口在 `site.json` 的 `onboardingRecs` 字段
 - 收藏与下载同库：卡片星标与点击下载写入同一 `nw:favorites:v3` 记录，`recordDownloadFavorite` 保留 `downloadedVersion` / `downloadedAt` 并与最新版对比提示「有新版」
 - GitHub 公开搜索防限速：客户端直连 GitHub Search API，带 300ms 防抖与 `nw:gh-search-cache:v1` 20 分钟本地缓存；仅对前 3 条并发检测 Release IPA/APK，403/429 时降级提供网页搜索跳转
+
+## 2026-12-18 运营段定稿（Stage C）
+- 开源双榜与安卓同步管线：`scripts/pipeline/` 零外部依赖 ESM 脚本直连 GitHub API 与 Docker Hub API，定时工作流 `.github/workflows/sync-data.yml` 默认通过 `vars.ENABLE_PIPELINE == 'true'` 开关受控启用
+- 频道与 Bot 占位严格保护：`sources.config.json` 中未确认句柄默认 `enabled: false`；`TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` 绝不入库，仅由 CI Secrets 注入 `notify-telegram.mjs`
+- 服务推荐位完全配置化：代理与 AI 中转推荐位通过 `site.json` 的 `curatedServices` 注入精选页底部，强制标明价格与风险提示，确认前 `url` 保持为空
+- 新手引导文案与 `docs/HANDOFF.md` 对齐：iOS 四步（认识签名 → 购买签名或自签 → 下载签名工具 → 添加源并使用）、安卓四步（认识 APK 安装 → 允许未知来源 → 下载应用 → 添加源并使用）、私服四步（认识私服与 Docker 容器 → 选服务器 → 连接服务器 → 部署第一个容器并使用）
+- 仓库二进制过滤：`.gitignore` 新增 `*.apk` 与 `*.ipa`，避免测试安装包误提交入库
