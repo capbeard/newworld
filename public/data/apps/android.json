@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T04:56:45.612Z",
+  "updatedAt": "2026-12-18T05:00:42.266Z",
   "items": [
     {
       "canonicalId": "android:dev.imranr.obtainium.fdroid",
@@ -25,7 +25,7 @@
           "version": "1.7.5",
           "releasedAt": "2026-11-23T19:41:54Z",
           "sizeBytes": 34089646,
-          "lastCheckedAt": "2026-12-18T04:56:45.612Z",
+          "lastCheckedAt": "2026-12-18T05:00:42.266Z",
           "status": "ok"
         }
       ]
@@ -53,7 +53,7 @@
           "version": "1.19.1",
           "releasedAt": "2026-12-12T13:22:09Z",
           "sizeBytes": 39654267,
-          "lastCheckedAt": "2026-12-18T04:56:45.612Z",
+          "lastCheckedAt": "2026-12-18T05:00:42.266Z",
           "status": "ok"
         }
       ]
@@ -67,7 +67,7 @@
       "category": "proxy",
       "featured": false,
       "isOfficial": true,
-      "stars": 51650,
+      "stars": 51651,
       "updatedAt": "2026-12-12T09:38:44Z",
       "latestVersion": "2.11.38",
       "minOsVersion": "7.0",
@@ -81,7 +81,7 @@
           "version": "2.11.38",
           "releasedAt": "2026-12-12T09:38:44Z",
           "sizeBytes": 47842472,
-          "lastCheckedAt": "2026-12-18T04:56:45.612Z",
+          "lastCheckedAt": "2026-12-18T05:00:42.266Z",
           "status": "ok"
         }
       ]
@@ -109,7 +109,7 @@
           "version": "0.21.3",
           "releasedAt": "2026-10-25T21:53:00Z",
           "sizeBytes": 27755052,
-          "lastCheckedAt": "2026-12-18T04:56:45.612Z",
+          "lastCheckedAt": "2026-12-18T05:00:42.266Z",
           "status": "ok"
         }
       ]
@@ -137,7 +137,7 @@
           "version": "2.7.3",
           "releasedAt": "2026-09-14T15:50:19Z",
           "sizeBytes": 8964986,
-          "lastCheckedAt": "2026-12-18T04:56:45.612Z",
+          "lastCheckedAt": "2026-12-18T05:00:42.266Z",
           "status": "ok"
         }
       ]
@@ -164,7 +164,7 @@
           "releaseUrl": "https://github.com/libretro/RetroArch/releases/tag/v1.22.2",
           "version": "1.22.2",
           "releasedAt": "2025-11-20T03:12:17Z",
-          "lastCheckedAt": "2026-12-18T04:56:45.612Z",
+          "lastCheckedAt": "2026-12-18T05:00:42.266Z",
           "status": "ok"
         }
       ]
