@@ -26,7 +26,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandRight: '世界',
   slogan: '推开门，就是新世界',
   curatorName: 'capbeard',
-  appVersion: '1.2.1',
+  appVersion: '1.2.2',
   repoUrl: 'https://github.com/capbeard/newworld',
   telegramChannelUrl: '',
   telegramFeedbackUrl: '',
@@ -253,6 +253,14 @@ function normalizeFeedItem(raw: Record<string, unknown>): FeedItem {
     rawTargetId ||
     (rawAppId ? normalizeCanonicalId(rawAppId, 'ios') : undefined);
 
+  const resolvedAvatar = sanitizeHttpsUrl(
+    typeof raw.sourceAvatar === 'string' && raw.sourceAvatar
+      ? raw.sourceAvatar
+      : typeof raw.channelAvatar === 'string'
+        ? raw.channelAvatar
+        : undefined
+  );
+
   return {
     id: String(raw.id ?? ''),
     category,
@@ -270,9 +278,8 @@ function normalizeFeedItem(raw: Record<string, unknown>): FeedItem {
       : undefined,
     background: typeof raw.background === 'string' ? raw.background : undefined,
     sources,
-    channelAvatar: sanitizeHttpsUrl(
-      typeof raw.channelAvatar === 'string' ? raw.channelAvatar : undefined
-    ),
+    sourceAvatar: resolvedAvatar,
+    channelAvatar: resolvedAvatar,
     sourceType:
       raw.sourceType === 'telegram' ||
       raw.sourceType === 'rss' ||

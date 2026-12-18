@@ -11,15 +11,23 @@
       "topic:ios-app language:swift stars:>1500"
     ]
   },
+  "defaultAvatars": {
+    "github": "https://github.githubassets.com/favicons/favicon.png",
+    "dockerHub": "https://github.com/docker.png?size=64",
+    "hn": "https://news.ycombinator.com/y18.svg",
+    "productHunt": "https://ph-static.imgix.net/ph-favicon-brand-500.ico"
+  },
   "hnConfig": {
     "enabled": true,
     "limit": 10,
-    "minScore": 40
+    "minScore": 40,
+    "avatarUrl": "https://news.ycombinator.com/y18.svg"
   },
   "productHuntConfig": {
     "enabled": true,
     "limit": 8,
-    "url": "https://www.producthunt.com/feed"
+    "url": "https://www.producthunt.com/feed",
+    "avatarUrl": "https://ph-static.imgix.net/ph-favicon-brand-500.ico"
   },
   "adKeywords": [
     "推广",
@@ -43,6 +51,7 @@
       "id": "tg-zaihua",
       "handle": "zaihuapd",
       "name": "在花科技圈",
+      "avatarUrl": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "enabled": true,
       "note": "在花科技圈公开频道，站长确认"
     },
@@ -50,6 +59,7 @@
       "id": "tg-xsbb",
       "handle": "me888888888888",
       "name": "小声逼逼",
+      "avatarUrl": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
       "enabled": true,
       "note": "小声逼逼公开频道"
     }
@@ -59,60 +69,70 @@
       "id": "rss-sspai",
       "name": "少数派",
       "url": "https://sspai.com/feed",
+      "avatarUrl": "https://cdn-static.sspai.com/favicon/sspai.ico",
       "enabled": true
     },
     {
       "id": "rss-ifanr",
       "name": "爱范儿",
       "url": "https://www.ifanr.com/feed",
+      "avatarUrl": "https://www.ifanr.com/favicon.ico",
       "enabled": true
     },
     {
       "id": "rss-v2ex",
       "name": "V2EX 技术社区",
       "url": "https://www.v2ex.com/index.xml",
+      "avatarUrl": "https://www.v2ex.com/static/icon-192.png",
       "enabled": true
     },
     {
       "id": "rss-ithome",
       "name": "IT之家",
       "url": "https://www.ithome.com/rss/",
+      "avatarUrl": "https://www.ithome.com/favicon.ico",
       "enabled": true
     },
     {
       "id": "rss-ruanyf",
       "name": "阮一峰的网络日志",
       "url": "https://www.ruanyifeng.com/blog/atom.xml",
+      "avatarUrl": "https://www.ruanyifeng.com/favicon.ico",
       "enabled": true
     },
     {
       "id": "rss-appinn",
       "name": "小众软件",
       "url": "https://www.appinn.com/feed/",
+      "avatarUrl": "https://www.appinn.com/favicon.ico",
       "enabled": true
     },
     {
       "id": "rss-solidot",
       "name": "Solidot",
       "url": "https://www.solidot.org/index.rss",
+      "avatarUrl": "https://www.solidot.org/favicon.ico",
       "enabled": true
     },
     {
       "id": "rss-gcores",
       "name": "机核",
       "url": "https://www.gcores.com/rss",
+      "avatarUrl": "https://www.gcores.com/favicon.ico",
       "enabled": true
     },
     {
       "id": "rss-landian",
       "name": "蓝点网",
       "url": "https://www.landiannews.com/feed",
+      "avatarUrl": "https://www.landiannews.com/favicon.ico",
       "enabled": true
     },
     {
       "id": "rss-oschina",
       "name": "开源中国",
       "url": "https://www.oschina.net/news/rss",
+      "avatarUrl": "https://www.oschina.net/favicon.ico",
       "enabled": true
     }
   ],
@@ -121,6 +141,7 @@
       "id": "gh-rel-mihomo",
       "name": "MetaCubeX GitHub Releases",
       "ownerRepo": "MetaCubeX/mihomo",
+      "avatarUrl": "https://github.com/MetaCubeX.png?size=64",
       "category": "docker",
       "targetId": "docker:mihomo",
       "guideSlug": "ai-connect-server",
@@ -130,6 +151,7 @@
       "id": "gh-rel-localsend",
       "name": "LocalSend GitHub Releases",
       "ownerRepo": "localsend/localsend",
+      "avatarUrl": "https://github.com/localsend.png?size=64",
       "category": "app",
       "platform": "android",
       "targetId": "android:org.localsend.localsend_app",
@@ -141,6 +163,7 @@
       "id": "hub-emby",
       "name": "Docker Hub · emby/embyserver",
       "dockerHubRepo": "emby/embyserver",
+      "avatarUrl": "https://github.com/docker.png?size=64",
       "targetId": "docker:emby",
       "guideSlug": "fnos-emby-home-theater",
       "enabled": true
@@ -149,6 +172,7 @@
       "id": "hub-lucky",
       "name": "Docker Hub · gdy666/lucky",
       "dockerHubRepo": "gdy666/lucky",
+      "avatarUrl": "https://github.com/docker.png?size=64",
       "targetId": "docker:lucky",
       "guideSlug": "fnos-emby-home-theater",
       "enabled": true

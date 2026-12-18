@@ -674,7 +674,7 @@ export default function DiscoverFeed() {
             const extraSources = item.sources.length > 1 ? ` · +${item.sources.length - 1} 源` : '';
             const safeImg = sanitizeHttpsUrl(item.imageUrl);
             const showImg = Boolean(safeImg && !hiddenImages[item.id]);
-            const safeAvatar = sanitizeHttpsUrl(item.channelAvatar);
+            const safeAvatar = sanitizeHttpsUrl(item.sourceAvatar || item.channelAvatar);
             const avatarKey = `avatar-${item.id}`;
             const showAvatar = Boolean(safeAvatar && !hiddenImages[avatarKey]);
 
@@ -717,13 +717,17 @@ export default function DiscoverFeed() {
                     {showAvatar ? (
                       <img
                         src={safeAvatar}
-                        alt={primarySource?.name || '频道头像'}
+                        alt={primarySource?.name || '来源头像'}
+                        loading="lazy"
                         referrerPolicy="no-referrer"
                         onError={() =>
                           setHiddenImages((prev) => ({ ...prev, [avatarKey]: true }))
                         }
                         className="w-5 h-5 rounded-full object-cover shrink-0 border"
-                        style={{ borderColor: 'var(--nw-border)' }}
+                        style={{
+                          borderColor: 'var(--nw-border)',
+                          backgroundColor: '#ffffff'
+                        }}
                       />
                     ) : (
                       <span
@@ -1000,15 +1004,53 @@ export default function DiscoverFeed() {
                     <div className="divide-y" style={{ borderColor: 'var(--nw-border)' }}>
                       {activeItem.sources.map((src, idx) => {
                         const safeLink = sanitizeSafeHref(src.url);
+                        const drawerAvatar = sanitizeHttpsUrl(
+                          activeItem.sourceAvatar || activeItem.channelAvatar
+                        );
+                        const drawerAvatarKey = `avatar-${activeItem.id}`;
+                        const showDrawerAvatar = Boolean(
+                          idx === 0 && drawerAvatar && !hiddenImages[drawerAvatarKey]
+                        );
                         return (
                           <div
                             key={`${src.name}-${idx}`}
                             className="flex items-center justify-between gap-2 py-2 text-xs"
                             style={{ borderColor: 'var(--nw-border)' }}
                           >
-                            <span className="truncate">
-                              {src.name}（{formatShortDate(activeItem.publishedAt)}）
-                            </span>
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              {showDrawerAvatar ? (
+                                <img
+                                  src={drawerAvatar}
+                                  alt={src.name}
+                                  referrerPolicy="no-referrer"
+                                  onError={() =>
+                                    setHiddenImages((prev) => ({
+                                      ...prev,
+                                      [drawerAvatarKey]: true
+                                    }))
+                                  }
+                                  className="w-5 h-5 rounded-full object-cover shrink-0 border"
+                                  style={{
+                                    borderColor: 'var(--nw-border)',
+                                    backgroundColor: '#ffffff'
+                                  }}
+                                />
+                              ) : (
+                                <span
+                                  className="w-5 h-5 rounded-full shrink-0 inline-flex items-center justify-center text-xs font-semibold border"
+                                  style={{
+                                    backgroundColor: 'var(--nw-surface)',
+                                    borderColor: 'var(--nw-border)',
+                                    color: 'var(--nw-muted)'
+                                  }}
+                                >
+                                  {src.name.slice(0, 1)}
+                                </span>
+                              )}
+                              <span className="truncate">
+                                {src.name}（{formatShortDate(activeItem.publishedAt)}）
+                              </span>
+                            </div>
                             {safeLink ? (
                               <a
                                 href={safeLink.href}

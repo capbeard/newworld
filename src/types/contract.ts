@@ -84,6 +84,7 @@ export interface FeedItem {
   keyPoints?: string[];
   background?: string;
   sources: FeedSource[];
+  sourceAvatar?: string;
   channelAvatar?: string;
   sourceType?: 'telegram' | 'rss' | 'hn' | 'ph' | 'release' | 'dockerhub';
   publishedAt: string;

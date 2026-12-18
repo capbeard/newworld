@@ -80,3 +80,7 @@
 - 取消站长人工精选专区：应用页去掉 `capbeard 精选` 标签（iOS 收敛为「高星热门 / 我的软件源 / 功能增强」，安卓为「高星热门 / 我的软件源」），`capbeard` 的 `lcsign.json` 仅作「我的软件源」公开推荐预设供勾选添加；私服页同步取消 `capbeard 精选` 标签。
 - 私服卡片降噪与独立「入门路线」：容器卡片彻底去掉底部教程链接，仅保留 Compose / AI 提示词 / 避坑清单；私服页新增独立「入门路线」标签（并配双榜顶部快捷入口），按「1. 选机 → 2. 装系统 → 3. 网络 → 4. 备份 → 5. 首个容器」组织前置路径，站内旗舰教程标注 AI 撰写与更新日期，外部通用文档标注出处与日期（`public/data/selfhost/roadmap.json`）。
 - 发现页收藏闭环与标签样式回归：发现页点击收藏统一以 `type: 'feed'`、`canonicalId: 'feed:<id>'` 入库并在 `snapshot` 保留 `feedId` 与可选 `targetId`，确保新闻与应用/容器动态都能稳定显示在「我的 → 我的收藏 → 动态」并支持回顾详情，同时保留关联应用/容器动态的置顶能力；发现、应用、私服三页卡片收藏按钮统一恢复为 `Bookmark` 书签图标 +「收藏 / 已收藏」标签胶囊样式。
+
+## 2026-12-18 来源头像全覆盖定稿（v1.2.2）
+- 来源头像配置化与必填校验：`sources.config.json` 为每个启用的 TG 频道、RSS 源、GitHub Releases 源、Docker Hub 源以及 HN / Product Hunt 新增 `avatarUrl` 字段并设 `defaultAvatars`，`sync-feed.mjs` 启动时强制校验已启用来源均带合法 `https://` `avatarUrl`（缺失即阻断报错）。
+- 全量写入与安全回退：契约 `FeedItem` 新增 `sourceAvatar`（兼容保留 `channelAvatar`），管线为所有主列表与历史归档条目统一补齐真实来源头像，同时改为 `sha1` URL 摘要避开同源前缀碰撞；前端发现页卡片与详情抽屉统一渲染 `referrerPolicy="no-referrer"` 圆形来源头像，加载失败立即回退圆形首字母占位，杜绝破图。

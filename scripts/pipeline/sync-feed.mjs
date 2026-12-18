@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import {
   DATA_DIR,
@@ -12,6 +13,57 @@ import {
   translateEnToZhSafe,
   writeJsonPretty
 } from './lib.mjs';
+
+function shortUrlHash(url) {
+  return createHash('sha1').update(String(url || '')).digest('hex').slice(0, 12);
+}
+
+function isValidHttpsAvatar(url) {
+  return typeof url === 'string' && url.trim().startsWith('https://');
+}
+
+function validateSourceAvatars(cfg) {
+  const missing = [];
+  for (const ch of cfg.telegramChannels || []) {
+    if (ch.enabled && !isValidHttpsAvatar(ch.avatarUrl)) {
+      missing.push(`telegramChannels:${ch.id || ch.handle}`);
+    }
+  }
+  for (const rss of cfg.rssFeeds || []) {
+    if (rss.enabled && !isValidHttpsAvatar(rss.avatarUrl)) {
+      missing.push(`rssFeeds:${rss.id || rss.name}`);
+    }
+  }
+  for (const gh of cfg.githubReleaseFeeds || []) {
+    if (gh.enabled && !isValidHttpsAvatar(gh.avatarUrl)) {
+      missing.push(`githubReleaseFeeds:${gh.id || gh.ownerRepo}`);
+    }
+  }
+  for (const hub of cfg.dockerHubFeeds || []) {
+    if (hub.enabled && !isValidHttpsAvatar(hub.avatarUrl)) {
+      missing.push(`dockerHubFeeds:${hub.id || hub.dockerHubRepo}`);
+    }
+  }
+  if (cfg.hnConfig?.enabled && !isValidHttpsAvatar(cfg.hnConfig.avatarUrl)) {
+    missing.push('hnConfig');
+  }
+  if (cfg.productHuntConfig?.enabled && !isValidHttpsAvatar(cfg.productHuntConfig.avatarUrl)) {
+    missing.push('productHuntConfig');
+  }
+  if (missing.length > 0) {
+    throw new Error(`[sync-feed] Enabled sources missing required https:// avatarUrl: ${missing.join(', ')}`);
+  }
+}
+
+function githubOrgAvatar(ownerRepo, fallbackUrl) {
+  if (typeof ownerRepo === 'string' && ownerRepo.includes('/')) {
+    const owner = ownerRepo.split('/')[0].trim();
+    if (/^[A-Za-z0-9_.-]+$/.test(owner)) {
+      return `https://github.com/${owner}.png?size=64`;
+    }
+  }
+  return fallbackUrl || 'https://github.githubassets.com/favicons/favicon.png';
+}
 
 function decodeHtmlEntities(str) {
   return stripEmoji(
@@ -66,11 +118,19 @@ function summarizePostText(rawText) {
   };
 }
 
+function extractTelegramAvatar(html, fallbackAvatar) {
+  if (html) {
+    const ogMatch = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i);
+    if (isValidHttpsAvatar(ogMatch?.[1])) return ogMatch[1].trim();
+    const photoMatch = html.match(/tgme_page_photo_image[^>]*>\s*<img[^>]+src="([^"]+)"/i);
+    if (isValidHttpsAvatar(photoMatch?.[1])) return photoMatch[1].trim();
+  }
+  return isValidHttpsAvatar(fallbackAvatar) ? fallbackAvatar.trim() : undefined;
+}
+
 function parseTelegramChannelHtml(html, channel, adKeywords, limit = 20) {
-  if (!html) return [];
-  const avatarMatch = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i);
-  const channelAvatar =
-    avatarMatch?.[1] && avatarMatch[1].startsWith('https://') ? avatarMatch[1] : undefined;
+  if (!html) return { items: [], avatar: extractTelegramAvatar(null, channel.avatarUrl) };
+  const resolvedAvatar = extractTelegramAvatar(html, channel.avatarUrl);
 
   const blocks = html.split('<div class="tgme_widget_message_wrap');
   const results = [];
@@ -106,19 +166,21 @@ function parseTelegramChannelHtml(html, channel, adKeywords, limit = 20) {
           url: postUrl
         }
       ],
-      ...(channelAvatar ? { channelAvatar } : {}),
+      ...(resolvedAvatar ? { sourceAvatar: resolvedAvatar, channelAvatar: resolvedAvatar } : {}),
       sourceType: 'telegram',
       publishedAt
     });
   }
 
-  return results.slice(-limit).reverse();
+  return { items: results.slice(-limit).reverse(), avatar: resolvedAvatar };
 }
 
 function parseRssFeedXml(xml, feedCfg, adKeywords, limit = 10) {
   if (!xml) return [];
   const matches = xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [];
   const parsed = [];
+  const avatar = isValidHttpsAvatar(feedCfg.avatarUrl) ? feedCfg.avatarUrl.trim() : undefined;
+
   for (const block of matches) {
     if (parsed.length >= limit) break;
     const rawTitle = (block.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '').replace(
@@ -154,7 +216,7 @@ function parseRssFeedXml(xml, feedCfg, adKeywords, limit = 10) {
 
     const summary = plain.slice(0, 140) || `${feedCfg.name}最新科技动态：${title}`;
     parsed.push({
-      id: `rss-${feedCfg.id}-${Buffer.from(url).toString('base64url').slice(0, 14)}`,
+      id: `rss-${feedCfg.id}-${shortUrlHash(url)}`,
       category: 'news',
       title,
       summary,
@@ -164,6 +226,7 @@ function parseRssFeedXml(xml, feedCfg, adKeywords, limit = 10) {
       ],
       background: '由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。',
       sources: [{ id: feedCfg.id, name: feedCfg.name, url }],
+      ...(avatar ? { sourceAvatar: avatar } : {}),
       sourceType: 'rss',
       publishedAt
     });
@@ -178,6 +241,10 @@ async function fetchHackerNewsItems(hnCfg) {
 
   const limit = typeof hnCfg.limit === 'number' ? hnCfg.limit : 10;
   const minScore = typeof hnCfg.minScore === 'number' ? hnCfg.minScore : 40;
+  const avatar = isValidHttpsAvatar(hnCfg.avatarUrl)
+    ? hnCfg.avatarUrl.trim()
+    : 'https://news.ycombinator.com/y18.svg';
+
   const candidates = ids.slice(0, 26);
   const rawStories = [];
 
@@ -199,7 +266,7 @@ async function fetchHackerNewsItems(hnCfg) {
   }
 
   const picked = rawStories.slice(0, limit);
-  const translated = await Promise.all(
+  return Promise.all(
     picked.map(async (s) => {
       const zhTitle = (await translateEnToZhSafe(s.title)) || stripEmoji(s.title);
       const cleanOrig = stripEmoji(s.title);
@@ -225,13 +292,12 @@ async function fetchHackerNewsItems(hnCfg) {
             url: s.targetUrl
           }
         ],
+        sourceAvatar: avatar,
         sourceType: 'hn',
         publishedAt
       };
     })
   );
-
-  return translated;
 }
 
 async function fetchProductHuntItems(phCfg, adKeywords) {
@@ -240,6 +306,9 @@ async function fetchProductHuntItems(phCfg, adKeywords) {
   if (!xml) return [];
 
   const limit = typeof phCfg.limit === 'number' ? phCfg.limit : 8;
+  const avatar = isValidHttpsAvatar(phCfg.avatarUrl)
+    ? phCfg.avatarUrl.trim()
+    : 'https://ph-static.imgix.net/ph-favicon-brand-500.ico';
   const matches = xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [];
   const candidates = [];
 
@@ -279,11 +348,11 @@ async function fetchProductHuntItems(phCfg, adKeywords) {
   }
 
   return Promise.all(
-    candidates.map(async (c, idx) => {
+    candidates.map(async (c) => {
       const zhTitle = (await translateEnToZhSafe(c.origTitle)) || c.origTitle;
       const zhDesc = c.plainDesc ? (await translateEnToZhSafe(c.plainDesc)) || c.plainDesc : '';
       return {
-        id: `ph-${Buffer.from(c.url).toString('base64url').slice(0, 14)}-${idx}`,
+        id: `ph-${shortUrlHash(c.url)}`,
         category: 'news',
         title: `${zhTitle.slice(0, 56)}`,
         summary: zhDesc
@@ -295,6 +364,7 @@ async function fetchProductHuntItems(phCfg, adKeywords) {
         ],
         background: '由 Product Hunt 每日榜单自动提取并补充中文速览，点击底部前往产品原帖。',
         sources: [{ id: 'src-ph', name: 'Product Hunt 精选', url: c.url }],
+        sourceAvatar: avatar,
         sourceType: 'ph',
         publishedAt: c.publishedAt
       };
@@ -302,7 +372,7 @@ async function fetchProductHuntItems(phCfg, adKeywords) {
   );
 }
 
-function buildCatalogReleaseItems(iosData, androidData, dockerData) {
+function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvatars) {
   const generated = [];
 
   // Top 12 newest iOS updates from full catalog
@@ -336,6 +406,7 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData) {
           ...(sourceUrl ? { url: sourceUrl } : {})
         }
       ],
+      sourceAvatar: githubOrgAvatar(ownerRepo, defaultAvatars?.github),
       sourceType: 'release',
       publishedAt: pubAt,
       targetId: app.canonicalId.includes(':') ? app.canonicalId : `ios:${app.canonicalId}`
@@ -352,6 +423,7 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData) {
     const ch = app.channels?.[0];
     const verLabel = app.latestVersion ? `v${app.latestVersion}` : '近期仓库更新';
     const releaseUrl = ch?.releaseUrl || ch?.url;
+    const ownerRepo = extractGitHubOwnerRepo(releaseUrl || '');
     generated.push({
       id: `rel-android-${app.canonicalId}-${app.latestVersion || String(app.updatedAt).slice(0, 10)}`,
       category: 'app',
@@ -368,10 +440,11 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData) {
       sources: [
         {
           id: 'src-android-catalog',
-          name: 'Android GitHub Releases',
+          name: ownerRepo ? `GitHub · ${ownerRepo}` : 'Android GitHub Releases',
           ...(releaseUrl && releaseUrl.startsWith('https://') ? { url: releaseUrl } : {})
         }
       ],
+      sourceAvatar: githubOrgAvatar(ownerRepo, defaultAvatars?.github),
       sourceType: 'release',
       publishedAt: app.versionDate || app.updatedAt,
       targetId: app.canonicalId
@@ -403,10 +476,11 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData) {
       sources: [
         {
           id: 'src-docker-catalog',
-          name: 'Docker & GitHub 双榜同步',
+          name: 'Docker Hub 官方生态',
           ...(repoUrl && repoUrl.startsWith('https://') ? { url: repoUrl } : {})
         }
       ],
+      sourceAvatar: defaultAvatars?.dockerHub || 'https://github.com/docker.png?size=64',
       sourceType: 'dockerhub',
       publishedAt: d.updatedAt,
       targetId: d.canonicalId,
@@ -417,7 +491,82 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData) {
   return generated;
 }
 
-function sanitizeFeedItem(item) {
+function buildAvatarLookup(cfg, liveTgAvatars) {
+  const bySourceId = new Map();
+  const bySourceName = new Map();
+
+  for (const ch of cfg.telegramChannels || []) {
+    const av = liveTgAvatars.get(ch.id) || ch.avatarUrl;
+    if (isValidHttpsAvatar(av)) {
+      if (ch.id) bySourceId.set(ch.id, av);
+      if (ch.name) bySourceName.set(ch.name, av);
+    }
+  }
+  for (const rss of cfg.rssFeeds || []) {
+    if (isValidHttpsAvatar(rss.avatarUrl)) {
+      if (rss.id) bySourceId.set(rss.id, rss.avatarUrl);
+      if (rss.name) bySourceName.set(rss.name, rss.avatarUrl);
+    }
+  }
+  for (const gh of cfg.githubReleaseFeeds || []) {
+    const av = isValidHttpsAvatar(gh.avatarUrl) ? gh.avatarUrl : githubOrgAvatar(gh.ownerRepo, cfg.defaultAvatars?.github);
+    if (gh.id) bySourceId.set(gh.id, av);
+    if (gh.name) bySourceName.set(gh.name, av);
+  }
+  for (const hub of cfg.dockerHubFeeds || []) {
+    const av = isValidHttpsAvatar(hub.avatarUrl) ? hub.avatarUrl : cfg.defaultAvatars?.dockerHub;
+    if (isValidHttpsAvatar(av)) {
+      if (hub.id) bySourceId.set(hub.id, av);
+      if (hub.name) bySourceName.set(hub.name, av);
+    }
+  }
+  if (isValidHttpsAvatar(cfg.hnConfig?.avatarUrl)) {
+    bySourceId.set('src-hn', cfg.hnConfig.avatarUrl);
+    bySourceName.set('Hacker News 精选', cfg.hnConfig.avatarUrl);
+  }
+  if (isValidHttpsAvatar(cfg.productHuntConfig?.avatarUrl)) {
+    bySourceId.set('src-ph', cfg.productHuntConfig.avatarUrl);
+    bySourceName.set('Product Hunt 精选', cfg.productHuntConfig.avatarUrl);
+  }
+
+  return { bySourceId, bySourceName, defaultAvatars: cfg.defaultAvatars || {} };
+}
+
+function resolveFallbackAvatar(item, lookup) {
+  const existing = item.sourceAvatar || item.channelAvatar;
+  if (isValidHttpsAvatar(existing)) return existing.trim();
+
+  const src = item.sources?.[0];
+  if (src?.id && lookup.bySourceId.has(src.id)) {
+    return lookup.bySourceId.get(src.id);
+  }
+  if (src?.name && lookup.bySourceName.has(src.name)) {
+    return lookup.bySourceName.get(src.name);
+  }
+  const ownerRepo = extractGitHubOwnerRepo(src?.url || '');
+  if (ownerRepo) {
+    return githubOrgAvatar(ownerRepo, lookup.defaultAvatars.github);
+  }
+  if (src?.name?.includes('GitHub') || item.sourceType === 'release' || item.category === 'app') {
+    if (src?.name?.includes('Mihon')) return 'https://github.com/mihonapp.png?size=64';
+    if (src?.name?.includes('Obtainium')) return 'https://github.com/ImranR98.png?size=64';
+    if (src?.name?.includes('MetaCubeX')) return 'https://github.com/MetaCubeX.png?size=64';
+    if (src?.name?.includes('LocalSend')) return 'https://github.com/localsend.png?size=64';
+    return lookup.defaultAvatars.github || 'https://github.githubassets.com/favicons/favicon.png';
+  }
+  if (item.sourceType === 'dockerhub' || item.category === 'docker') {
+    return lookup.defaultAvatars.dockerHub || 'https://github.com/docker.png?size=64';
+  }
+  if (item.sourceType === 'hn') {
+    return lookup.defaultAvatars.hn || 'https://news.ycombinator.com/y18.svg';
+  }
+  if (item.sourceType === 'ph') {
+    return lookup.defaultAvatars.productHunt || 'https://ph-static.imgix.net/ph-favicon-brand-500.ico';
+  }
+  return lookup.defaultAvatars.github || 'https://github.githubassets.com/favicons/favicon.png';
+}
+
+function sanitizeFeedItem(item, lookup) {
   if (!item || typeof item !== 'object') return null;
   const cleanSources = Array.isArray(item.sources)
     ? item.sources
@@ -429,7 +578,8 @@ function sanitizeFeedItem(item) {
         .filter((s) => s.name)
     : [];
 
-  return {
+  const resolvedAvatar = resolveFallbackAvatar({ ...item, sources: cleanSources }, lookup);
+  const next = {
     ...item,
     title: stripEmoji(String(item.title || '')),
     summary: stripEmoji(String(item.summary || '')),
@@ -440,11 +590,17 @@ function sanitizeFeedItem(item) {
     ...(item.background ? { background: stripEmoji(String(item.background)) } : {}),
     sources: cleanSources
   };
+  if (isValidHttpsAvatar(resolvedAvatar)) {
+    next.sourceAvatar = resolvedAvatar;
+    if (next.sourceType === 'telegram') next.channelAvatar = resolvedAvatar;
+  }
+  return next;
 }
 
 async function main() {
   const cfg = await readJsonSafe(path.join(PIPELINE_DIR, 'sources.config.json'));
   if (!cfg) throw new Error('Missing sources.config.json');
+  validateSourceAvatars(cfg);
 
   const feedLatestPath = path.join(DATA_DIR, 'feed', 'latest.json');
   const [existingFeed, iosData, androidData, dockerData] = await Promise.all([
@@ -461,14 +617,16 @@ async function main() {
   const defaultRssLimit = typeof cfg.rssLimitPerFeed === 'number' ? cfg.rssLimitPerFeed : 10;
 
   const liveNews = [];
+  const liveTgAvatars = new Map();
 
   // 1. Public Telegram channels (configurable per-channel limit, default 20)
   for (const ch of cfg.telegramChannels || []) {
     if (!ch.enabled || !ch.handle) continue;
     const chLimit = typeof ch.limit === 'number' ? ch.limit : defaultTgLimit;
     const html = await fetchTextSafe(`https://t.me/s/${ch.handle}`);
-    const parsed = parseTelegramChannelHtml(html, ch, adKeywords, chLimit);
-    liveNews.push(...parsed);
+    const { items, avatar } = parseTelegramChannelHtml(html, ch, adKeywords, chLimit);
+    if (isValidHttpsAvatar(avatar)) liveTgAvatars.set(ch.id, avatar);
+    liveNews.push(...items);
   }
 
   // 2. All configured RSS tech feeds (concurrently in chunks of 5, configurable per-feed limit, default 10)
@@ -505,6 +663,9 @@ async function main() {
         keyPoints: [`最新版本：v${info.latestVersion}`, '来自 GitHub Releases 官方仓库动态。'],
         background: '由 GitHub Releases 配置化订阅源自动生成动态提示。',
         sources: [{ id: gh.id, name: gh.name, url: info.releaseUrl }],
+        sourceAvatar: isValidHttpsAvatar(gh.avatarUrl)
+          ? gh.avatarUrl
+          : githubOrgAvatar(gh.ownerRepo, cfg.defaultAvatars?.github),
         sourceType: 'release',
         publishedAt: info.updatedAt || new Date().toISOString(),
         ...(gh.targetId ? { targetId: gh.targetId } : {}),
@@ -525,6 +686,9 @@ async function main() {
         keyPoints: [`累计拉取：${(info.pulls || 0).toLocaleString()} 次`, '建议结合只读目录挂载与反代安全使用。'],
         background: '由 Docker Hub 配置化订阅源监测镜像更新动态。',
         sources: [{ id: hub.id, name: hub.name, url: `https://hub.docker.com/r/${hub.dockerHubRepo}` }],
+        sourceAvatar: isValidHttpsAvatar(hub.avatarUrl)
+          ? hub.avatarUrl
+          : cfg.defaultAvatars?.dockerHub || 'https://github.com/docker.png?size=64',
         sourceType: 'dockerhub',
         publishedAt: info.updatedAt,
         ...(hub.targetId ? { targetId: hub.targetId } : {}),
@@ -533,15 +697,17 @@ async function main() {
     }
   }
 
-  liveNews.push(...buildCatalogReleaseItems(iosData, androidData, dockerData));
+  liveNews.push(...buildCatalogReleaseItems(iosData, androidData, dockerData, cfg.defaultAvatars));
 
-  // Merge, sanitize emojis, deduplicate by id/url/title
+  const avatarLookup = buildAvatarLookup(cfg, liveTgAvatars);
+
+  // Merge, backfill avatars, sanitize emojis, deduplicate by id/url/title
   const combined = [...liveNews, ...existingItems];
   const deduped = [];
   const seenKeys = new Set();
 
   for (const rawItem of combined) {
-    const item = sanitizeFeedItem(rawItem);
+    const item = sanitizeFeedItem(rawItem, avatarLookup);
     if (!item || !item.id || !item.title) continue;
     const urlKey = item.sources?.[0]?.url || '';
     const titleKey = item.title.trim().toLowerCase();
@@ -559,29 +725,39 @@ async function main() {
   const overflowItems = deduped.slice(maxFeedItems);
 
   const archivesSet = new Set(Array.isArray(existingFeed?.archives) ? existingFeed.archives : []);
-  if (overflowItems.length > 0) {
-    const byMonth = new Map();
-    for (const item of overflowItems) {
-      const month = String(item.publishedAt || '').slice(0, 7);
-      if (!/^\d{4}-\d{2}$/.test(month)) continue;
-      if (!byMonth.has(month)) byMonth.set(month, []);
-      byMonth.get(month).push(item);
+  const byMonthOverflow = new Map();
+  for (const item of overflowItems) {
+    const month = String(item.publishedAt || '').slice(0, 7);
+    if (!/^\d{4}-\d{2}$/.test(month)) continue;
+    if (!byMonthOverflow.has(month)) byMonthOverflow.set(month, []);
+    byMonthOverflow.get(month).push(item);
+    archivesSet.add(month);
+  }
+
+  // Ensure ALL archive months (overflow + existing) have backfilled sourceAvatar
+  for (const month of archivesSet) {
+    const archivePath = path.join(DATA_DIR, 'feed', 'archive', `${month}.json`);
+    const prevArch = await readJsonSafe(archivePath, { version: 3, month, items: [] });
+    const incoming = byMonthOverflow.get(month) || [];
+    const prevMap = new Map();
+    for (const raw of prevArch.items || []) {
+      const cleaned = sanitizeFeedItem(raw, avatarLookup);
+      if (cleaned?.id) prevMap.set(cleaned.id, cleaned);
     }
-    for (const [month, monthItems] of byMonth.entries()) {
-      const archivePath = path.join(DATA_DIR, 'feed', 'archive', `${month}.json`);
-      const prevArch = await readJsonSafe(archivePath, { version: 3, month, items: [] });
-      const prevMap = new Map((prevArch.items || []).map((x) => [x.id, sanitizeFeedItem(x)]).filter(([, x]) => Boolean(x)));
-      for (const it of monthItems) prevMap.set(it.id, it);
-      const mergedMonth = [...prevMap.values()].sort((a, b) =>
-        String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''))
-      );
+    for (const it of incoming) {
+      if (it?.id) prevMap.set(it.id, it);
+    }
+    const mergedMonth = [...prevMap.values()].sort((a, b) =>
+      String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''))
+    );
+    const shouldWrite = incoming.length > 0 || (prevArch.items || []).some((x) => !x.sourceAvatar);
+    if (shouldWrite) {
       await writeJsonPretty(archivePath, {
         version: 3,
         updatedAt: new Date().toISOString(),
         month,
         items: mergedMonth
       });
-      archivesSet.add(month);
     }
   }
 
@@ -593,8 +769,9 @@ async function main() {
     items: latestItems
   });
 
+  const missingAv = latestItems.filter((x) => !isValidHttpsAvatar(x.sourceAvatar)).length;
   console.log(
-    `[sync-feed] wrote ${latestItems.length} feed items (live fetched: ${liveNews.length}, overflow archived: ${overflowItems.length}, archive months: ${sortedArchives.join(',') || 'none'})`
+    `[sync-feed] wrote ${latestItems.length} feed items (live fetched: ${liveNews.length}, overflow archived: ${overflowItems.length}, missing sourceAvatar: ${missingAv})`
   );
 }
 
