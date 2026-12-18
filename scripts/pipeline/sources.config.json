@@ -16,10 +16,10 @@
   "telegramChannels": [
     {
       "id": "tg-zaihua",
-      "handle": "",
+      "handle": "zaihuapd",
       "name": "在花科技圈",
-      "enabled": false,
-      "note": "在花科技圈无公开username，公开管线无法抓取，待替代来源"
+      "enabled": true,
+      "note": "在花科技圈公开频道，站长确认"
     },
     {
       "id": "tg-xsbb",
