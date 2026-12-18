@@ -56,6 +56,7 @@ export default function DiscoverFeed() {
   const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
   const [siteConfig, setSiteConfig] = useState<SiteConfig | null>(null);
   const [items, setItems] = useState<FeedItem[]>([]);
+  const [feedUpdatedAt, setFeedUpdatedAt] = useState<string>('');
   const [appsById, setAppsById] = useState<Record<string, AppEntry>>({});
   const [dockerById, setDockerById] = useState<Record<string, DockerProject>>({});
   const [archives, setArchives] = useState<string[]>([]);
@@ -118,6 +119,7 @@ export default function DiscoverFeed() {
         ]);
         setSiteConfig(cfg);
         setItems(data.items);
+        setFeedUpdatedAt(data.updatedAt || new Date().toISOString());
         setArchives(data.archives);
         setLoadedArchives([]);
 
@@ -206,18 +208,20 @@ export default function DiscoverFeed() {
           ? 'app'
           : 'feed';
 
-    const linkedApp = tid ? appsById[tid] : undefined;
-    const linkedDocker = tid ? dockerById[tid] : undefined;
-
     const saved = toggleFavorite({
       type: favType,
       id: tid || item.id,
       canonicalId: tid || `feed:${item.id}`,
       snapshot: {
-        title: linkedApp?.name || linkedDocker?.name || item.title,
-        summary: linkedApp?.summary || linkedDocker?.summary || item.summary,
+        title: item.title,
+        summary: item.summary,
         category: item.category,
-        url: primaryUrl
+        url: primaryUrl,
+        keyPoints: item.keyPoints,
+        background: item.background || item.detail,
+        sourceName: item.sources[0]?.name,
+        publishedAt: item.publishedAt,
+        feedId: item.id
       }
     });
     setPopId(item.id);
@@ -505,9 +509,18 @@ export default function DiscoverFeed() {
         </button>
       </div>
 
-      {!loading && !error && orderedItems.pinnedCount > 0 && (
-        <div className="text-xs" style={{ color: 'var(--nw-muted)' }}>
-          已将你收藏关注的 {orderedItems.pinnedCount} 条关联动态优先置顶
+      {!loading && !error && (feedUpdatedAt || orderedItems.pinnedCount > 0) && (
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs" style={{ color: 'var(--nw-muted)' }}>
+          {feedUpdatedAt ? (
+            <span>
+              数据更新：{formatRelativeTime(feedUpdatedAt)}（{formatShortDate(feedUpdatedAt)}）
+            </span>
+          ) : (
+            <span />
+          )}
+          {orderedItems.pinnedCount > 0 && (
+            <span>已优先置顶 {orderedItems.pinnedCount} 条收藏动态</span>
+          )}
         </div>
       )}
 
@@ -890,7 +903,9 @@ export default function DiscoverFeed() {
                                 {safeLink.external && <ExternalLink size={12} />}
                               </a>
                             ) : (
-                              <span style={{ color: 'var(--nw-muted)' }}>链接格式受限</span>
+                              <span style={{ color: 'var(--nw-muted)' }}>
+                                {src.url ? '链接格式受限' : '仅作来源标注（暂无原帖直链）'}
+                              </span>
                             )}
                           </div>
                         );

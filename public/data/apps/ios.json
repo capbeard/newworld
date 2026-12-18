@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T13:00:34Z",
+  "updatedAt": "2026-12-18T04:11:33.166Z",
   "items": [
     {
       "canonicalId": "com.local.STV",
@@ -17,9 +17,13 @@
           "url": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.36-release/STV-1.0.36b37-unsigned.ipa",
           "version": "1.0.36",
           "sizeBytes": 55789135,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-12-16T11:47:10Z"
         }
-      ]
+      ],
+      "latestVersion": "1.0.36",
+      "versionDate": "2026-12-16T11:47:10Z",
+      "updatedAt": "2026-12-16T11:47:10Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.a54731037-hg-ios",
@@ -36,9 +40,13 @@
           "url": "https://github.com/a54731037/HG-ios/releases/download/v1.3.75-109/Hongguo-1.3.75-109-unsigned.ipa",
           "version": "1.3.75",
           "sizeBytes": 10187955,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-12-15T09:06:59Z"
         }
-      ]
+      ],
+      "latestVersion": "1.3.75",
+      "versionDate": "2026-12-15T09:06:59Z",
+      "updatedAt": "2026-12-15T09:06:59Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.juzinailao-xmgo",
@@ -55,9 +63,13 @@
           "url": "https://github.com/juzinailao/XMGO/releases/download/v0.1.0/XMGO.ipa",
           "version": "0.1.0",
           "sizeBytes": 27988910,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-12-08T01:51:22Z"
         }
-      ]
+      ],
+      "latestVersion": "0.1.0",
+      "versionDate": "2026-12-08T01:51:22Z",
+      "updatedAt": "2026-12-08T01:51:22Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.onekb-openuu",
@@ -74,9 +86,13 @@
           "url": "https://github.com/onekb/OpenUU/releases/download/v0.12.3/OpenUU-v0.12.3-iOS-unsigned.ipa",
           "version": "0.12.3",
           "sizeBytes": 13090463,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-12-16T10:44:20Z"
         }
-      ]
+      ],
+      "latestVersion": "0.12.3",
+      "versionDate": "2026-12-16T10:44:20Z",
+      "updatedAt": "2026-12-16T10:44:20Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.gideonsenku-relay",
@@ -93,9 +109,13 @@
           "url": "https://github.com/gideonsenku/Relay/releases/download/v1.0.1/Relay-1.0.1.ipa",
           "version": "1.0.1",
           "sizeBytes": 4079832,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-11-29T12:17:52Z"
         }
-      ]
+      ],
+      "latestVersion": "1.0.1",
+      "versionDate": "2026-11-29T12:17:52Z",
+      "updatedAt": "2026-11-29T12:17:52Z"
     },
     {
       "canonicalId": "com.huami.gestultx",
@@ -112,9 +132,13 @@
           "url": "https://github.com/huami1314/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa",
           "version": "1.1.1",
           "sizeBytes": 6774794,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-11-13T16:46:05Z"
         }
-      ]
+      ],
+      "latestVersion": "1.1.1",
+      "versionDate": "2026-11-13T16:46:05Z",
+      "updatedAt": "2026-11-13T16:46:05Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.gholts-sphere",
@@ -131,9 +155,13 @@
           "url": "https://github.com/gholts/sphere./releases/download/v1.6.2/sphere-v1.6.2.ipa",
           "version": "1.6.2",
           "sizeBytes": 3603023,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-08-04T15:56:48Z"
         }
-      ]
+      ],
+      "latestVersion": "1.6.2",
+      "versionDate": "2026-08-04T15:56:48Z",
+      "updatedAt": "2026-08-04T15:56:48Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.nowubh-clash-dash",
@@ -150,9 +178,13 @@
           "url": "https://github.com/nowubh/Clash-Dash/releases/download/v1.4.3/Clash.Dash.ipa",
           "version": "1.4.3",
           "sizeBytes": 4734393,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2025-12-23T03:22:11Z"
         }
-      ]
+      ],
+      "latestVersion": "1.4.3",
+      "versionDate": "2025-12-23T03:22:11Z",
+      "updatedAt": "2025-12-23T03:22:11Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.yfgqh-gitvault",
@@ -169,9 +201,13 @@
           "url": "https://github.com/yfgqh/gitvault/releases/download/v3.7.1/GitVault-3.7.1-unsigned.ipa",
           "version": "3.7.1",
           "sizeBytes": 2677959,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-11-28T13:50:56Z"
         }
-      ]
+      ],
+      "latestVersion": "3.7.1",
+      "versionDate": "2026-11-28T13:50:56Z",
+      "updatedAt": "2026-11-28T13:50:56Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.provenance-emu-provenance",
@@ -188,9 +224,13 @@
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
           "version": "alpha",
           "sizeBytes": 1210114859,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-12-17T00:06:04Z"
         }
-      ]
+      ],
+      "latestVersion": "alpha",
+      "versionDate": "2026-12-17T00:06:04Z",
+      "updatedAt": "2026-12-17T00:06:04Z"
     },
     {
       "canonicalId": "org.spotube.spotube.Spotube",
@@ -207,9 +247,13 @@
           "url": "https://github.com/team-spotube/spotube/releases/download/v6.2.0/Spotube-ios.ipa",
           "version": "6.2.0",
           "sizeBytes": 47659467,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-12-08T03:28:41Z"
         }
-      ]
+      ],
+      "latestVersion": "6.2.0",
+      "versionDate": "2026-12-08T03:28:41Z",
+      "updatedAt": "2026-12-08T03:28:41Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.orz12-pilipalax",
@@ -226,9 +270,13 @@
           "url": "https://github.com/orz12/PiliPalaX/releases/download/1.1.2-beta%2B187/Pili-1.1.2-beta.ipa",
           "version": "1.1.2-beta+187",
           "sizeBytes": 19877549,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2025-02-24T19:18:23Z"
         }
-      ]
+      ],
+      "latestVersion": "1.1.2-beta+187",
+      "versionDate": "2025-02-24T19:18:23Z",
+      "updatedAt": "2025-02-24T19:18:23Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.mabdc-eso",
@@ -245,9 +293,13 @@
           "url": "https://github.com/mabDc/eso/releases/download/ESO-1.22.3-12203/eso.ipa",
           "version": "1.22.3",
           "sizeBytes": 92856064,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2022-03-04T11:39:33Z"
         }
-      ]
+      ],
+      "latestVersion": "1.22.3",
+      "versionDate": "2022-03-04T11:39:33Z",
+      "updatedAt": "2022-03-04T11:39:33Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.z7786-wenxi",
@@ -264,9 +316,13 @@
           "url": "https://github.com/z7786/wenxi/releases/download/v2.6.0%2B260/asterlink-2.6.0%2B260-ios-arm64-unsigned.ipa",
           "version": "2.6.0+260",
           "sizeBytes": 40347377,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-12-05T09:08:01Z"
         }
-      ]
+      ],
+      "latestVersion": "2.6.0+260",
+      "versionDate": "2026-12-05T09:08:01Z",
+      "updatedAt": "2026-12-05T09:08:01Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.moontechlab-selene",
@@ -283,9 +339,13 @@
           "url": "https://github.com/MoonTechLab/Selene/releases/download/v1.6.8/selene-1.6.8.ipa",
           "version": "1.6.8",
           "sizeBytes": 21844544,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-05-25T10:26:26Z"
         }
-      ]
+      ],
+      "latestVersion": "1.6.8",
+      "versionDate": "2026-05-25T10:26:26Z",
+      "updatedAt": "2026-05-25T10:26:26Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.whykang-ssts-android",
@@ -302,9 +362,13 @@
           "url": "https://github.com/whykang/ssts--Android/releases/download/v6.0/ssts-ios-6.0-unsigned.ipa",
           "version": "6.0",
           "sizeBytes": 8471925,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-12-08T08:15:39Z"
         }
-      ]
+      ],
+      "latestVersion": "6.0",
+      "versionDate": "2026-12-08T08:15:39Z",
+      "updatedAt": "2026-12-08T08:15:39Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.lovegaoshi-azusa-player-mobile",
@@ -319,11 +383,15 @@
           "kind": "official",
           "label": "GitHub Releases",
           "url": "https://github.com/lovegaoshi/azusa-player-mobile/releases/download/master-build-2026-12-16/APM.ipa",
-          "version": "2026.12.16",
+          "version": "2026.12.17",
           "sizeBytes": 39018004,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-12-17T19:07:20Z"
         }
-      ]
+      ],
+      "latestVersion": "2026.12.17",
+      "versionDate": "2026-12-17T19:07:20Z",
+      "updatedAt": "2026-12-17T19:07:20Z"
     },
     {
       "canonicalId": "com.hghubx.app",
@@ -340,9 +408,13 @@
           "url": "https://github.com/zxsos/HGhubX/releases/download/v3.8.2/HGhubX_3.8.2_ios.ipa",
           "version": "3.8.2",
           "sizeBytes": 8061957,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-12-11T17:11:25Z"
         }
-      ]
+      ],
+      "latestVersion": "3.8.2",
+      "versionDate": "2026-12-11T17:11:25Z",
+      "updatedAt": "2026-12-11T17:11:25Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.xiaohucode-yidarule",
@@ -359,9 +431,13 @@
           "url": "https://github.com/xiaohucode/yidaRule/releases/download/1.4.4/yidaApp-1.4.4-release-nosign.ipa",
           "version": "1.4.4",
           "sizeBytes": 37340273,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-06-12T17:30:21Z"
         }
-      ]
+      ],
+      "latestVersion": "1.4.4",
+      "versionDate": "2026-06-12T17:30:21Z",
+      "updatedAt": "2026-06-12T17:30:21Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.twobirdsfly-hentai-park",
@@ -376,11 +452,15 @@
           "kind": "official",
           "label": "GitHub Releases",
           "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.17.2/HentaiPark-0.17.2-93-ios-arm64-unsigned.ipa",
-          "version": "0.17.2",
+          "version": "0.17.3",
           "sizeBytes": 19575055,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-12-17T17:56:46Z"
         }
-      ]
+      ],
+      "latestVersion": "0.17.3",
+      "versionDate": "2026-12-17T17:56:46Z",
+      "updatedAt": "2026-12-17T17:56:46Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.ccch1mneyyy-dsh-go",
@@ -397,9 +477,13 @@
           "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.0/dsh-go-2.1.0-ios-unsigned.ipa",
           "version": "2.1.0",
           "sizeBytes": 167368416,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-12-17T08:08:35Z"
         }
-      ]
+      ],
+      "latestVersion": "2.1.0",
+      "versionDate": "2026-12-17T08:08:35Z",
+      "updatedAt": "2026-12-17T08:08:35Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.oneapp2020-oneapp",
@@ -416,9 +500,13 @@
           "url": "https://github.com/oneApp2020/OneApp/releases/download/v2.6.3.1/One_v2.6.3.1_release.ipa",
           "version": "2.6.3.1",
           "sizeBytes": 33973664,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-03-11T08:27:20Z"
         }
-      ]
+      ],
+      "latestVersion": "2.6.3.1",
+      "versionDate": "2026-03-11T08:27:20Z",
+      "updatedAt": "2026-03-11T08:27:20Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.sngxpro3-getipa",
@@ -433,11 +521,15 @@
           "kind": "official",
           "label": "GitHub Releases",
           "url": "https://github.com/sngxpro3/Getipa/releases/download/v1.3.1/Getipa-unsigned.ipa",
-          "version": "1.3.1",
+          "version": "1.3.3",
           "sizeBytes": 1805174,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-12-17T16:28:16Z"
         }
-      ]
+      ],
+      "latestVersion": "1.3.3",
+      "versionDate": "2026-12-17T16:28:16Z",
+      "updatedAt": "2026-12-17T16:28:16Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.owngoal-dev-trollrecorder",
@@ -454,9 +546,13 @@
           "url": "https://github.com/owngoal-dev/TrollRecorder/releases/download/v4.8.1-3700/TRApp_4.8.1-3700.tipa",
           "version": "4.8.1-3700",
           "sizeBytes": 16388569,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-12-14T17:22:50Z"
         }
-      ]
+      ],
+      "latestVersion": "4.8.1-3700",
+      "versionDate": "2026-12-14T17:22:50Z",
+      "updatedAt": "2026-12-14T17:22:50Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.nihildigit-piko",
@@ -473,9 +569,13 @@
           "url": "https://github.com/NihilDigit/piko/releases/download/v1.7.1/piko-ios-arm64-1.7.1.ipa",
           "version": "1.7.1",
           "sizeBytes": 28979681,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-12-07T20:01:14Z"
         }
-      ]
+      ],
+      "latestVersion": "1.7.1",
+      "versionDate": "2026-12-07T20:01:14Z",
+      "updatedAt": "2026-12-07T20:01:14Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.margbug01-mydouyin",
@@ -490,11 +590,15 @@
           "kind": "official",
           "label": "GitHub Releases",
           "url": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.1/mydouyin-ios-0.4.1-unsigned.ipa",
-          "version": "mobile-v0.4.1",
+          "version": "mobile-v0.4.2",
           "sizeBytes": 19113654,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-12-17T13:50:34Z"
         }
-      ]
+      ],
+      "latestVersion": "mobile-v0.4.2",
+      "versionDate": "2026-12-17T13:50:34Z",
+      "updatedAt": "2026-12-17T13:50:34Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.mac-xk-kmusic",
@@ -511,9 +615,13 @@
           "url": "https://github.com/Mac-XK/KMusic/releases/download/%E6%AD%8C%E4%B8%80%E5%88%802.3.0/_2.3.0_22.2.ipa",
           "version": "歌一刀2.3.0",
           "sizeBytes": 3836900,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-03-12T08:39:59Z"
         }
-      ]
+      ],
+      "latestVersion": "歌一刀2.3.0",
+      "versionDate": "2026-03-12T08:39:59Z",
+      "updatedAt": "2026-03-12T08:39:59Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.lcmovie-bilisponsorblock-ios",
@@ -530,9 +638,13 @@
           "url": "https://github.com/lcmovie/BiliSponsorBlock-ios/releases/download/v2.0.0/bili-9.10.0-BiliSponsorBlock.V2.0.0.ipa",
           "version": "2.0.0",
           "sizeBytes": 279835183,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-10-19T07:09:39Z"
         }
-      ]
+      ],
+      "latestVersion": "2.0.0",
+      "versionDate": "2026-10-19T07:09:39Z",
+      "updatedAt": "2026-10-19T07:09:39Z"
     },
     {
       "canonicalId": "com.capbeard.ipasource.huami1314-facet",
@@ -549,9 +661,13 @@
           "url": "https://github.com/huami1314/Facet/releases/download/v0.2.5/Facet_0.2.5.ipa",
           "version": "0.2.5",
           "sizeBytes": 1621341,
-          "lastCheckedAt": "2026-12-17T13:00:34Z"
+          "lastCheckedAt": "2026-12-17T13:00:34Z",
+          "releasedAt": "2026-12-16T08:44:08Z"
         }
-      ]
+      ],
+      "latestVersion": "0.2.5",
+      "versionDate": "2026-12-16T08:44:08Z",
+      "updatedAt": "2026-12-16T08:44:08Z"
     }
   ]
 }

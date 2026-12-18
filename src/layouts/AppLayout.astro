@@ -14,7 +14,7 @@ const {
   description = '推开门，就是新世界。先发现好东西，再照着一步步搭出来。',
   activeTab,
   subtitle = '推开门，就是新世界',
-  ogImage = '/icons/icon.svg'
+  ogImage = '/icons/icon-512.png'
 } = Astro.props;
 
 const siteBase = Astro.site || new URL('https://newworld.example.com');
@@ -37,7 +37,9 @@ const navItems = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b0d13" />
-    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="canonical" href={canonicalUrl} />
 

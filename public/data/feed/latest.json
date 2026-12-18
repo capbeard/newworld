@@ -19,7 +19,7 @@
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihua_tech"
+          "url": ""
         }
       ],
       "sourceType": "telegram",
@@ -41,7 +41,7 @@
         {
           "id": "tg-xsbb",
           "name": "小声逼逼",
-          "url": "https://t.me/xsbb_channel"
+          "url": ""
         }
       ],
       "sourceType": "telegram",
@@ -88,7 +88,7 @@
         {
           "id": "src-obtainium",
           "name": "Obtainium GitHub Releases",
-          "url": "https://github.com/ImranR98/Obtainium/releases/tag/v1.1.38"
+          "url": "https://github.com/ImranR98/Obtainium/releases"
         }
       ],
       "sourceType": "release",
@@ -180,7 +180,7 @@
         {
           "id": "src-mihon",
           "name": "Mihon GitHub Releases",
-          "url": "https://github.com/mihonapp/mihon/releases/tag/v0.17.1"
+          "url": "https://github.com/mihonapp/mihon/releases"
         }
       ],
       "sourceType": "release",

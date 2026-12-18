@@ -2,6 +2,8 @@ import path from 'node:path';
 import {
   DATA_DIR,
   PIPELINE_DIR,
+  fetchDockerHubMetrics,
+  fetchGitHubMetrics,
   fetchTextSafe,
   readJsonSafe,
   writeJsonPretty
@@ -93,6 +95,52 @@ function parseTelegramChannelHtml(html, channel, adKeywords) {
   return results.slice(-6).reverse();
 }
 
+function parseRssFeedXml(xml, feedCfg, adKeywords) {
+  if (!xml) return [];
+  const matches = xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [];
+  const parsed = [];
+  for (const block of matches.slice(0, 6)) {
+    const rawTitle = (block.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
+    const rawLink =
+      block.match(/<link[^>]+href="([^"]+)"/i)?.[1] ||
+      block.match(/<link[^>]*>([\s\S]*?)<\/link>/i)?.[1] ||
+      '';
+    const rawDesc = (
+      block.match(/<description[^>]*>([\s\S]*?)<\/description>/i)?.[1] ||
+      block.match(/<summary[^>]*>([\s\S]*?)<\/summary>/i)?.[1] ||
+      ''
+    ).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
+    const rawDate =
+      block.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i)?.[1] ||
+      block.match(/<updated[^>]*>([\s\S]*?)<\/updated>/i)?.[1] ||
+      '';
+
+    const title = decodeHtmlEntities(rawTitle).slice(0, 44);
+    const url = decodeHtmlEntities(rawLink).trim();
+    const plain = decodeHtmlEntities(rawDesc);
+    if (!title || !url.startsWith('https://')) continue;
+    if (adKeywords.some((kw) => title.includes(kw) || plain.includes(kw))) continue;
+
+    const parsedDate = rawDate ? new Date(rawDate) : new Date();
+    const publishedAt = Number.isNaN(parsedDate.getTime())
+      ? new Date().toISOString()
+      : parsedDate.toISOString();
+
+    parsed.push({
+      id: `rss-${feedCfg.id}-${Buffer.from(url).toString('base64').slice(0, 12)}`,
+      category: 'news',
+      title,
+      summary: plain.slice(0, 140) || title,
+      keyPoints: [plain.slice(0, 80) || title, '来自 RSS 科技站点精选摘要，完整正文请跳转原站。'],
+      background: '由配置化 RSS 源提取标题与简述，不搬运全文。',
+      sources: [{ id: feedCfg.id, name: feedCfg.name, url }],
+      sourceType: 'rss',
+      publishedAt
+    });
+  }
+  return parsed;
+}
+
 async function main() {
   const cfg = await readJsonSafe(path.join(PIPELINE_DIR, 'sources.config.json'));
   if (!cfg) throw new Error('Missing sources.config.json');
@@ -109,6 +157,53 @@ async function main() {
     const html = await fetchTextSafe(`https://t.me/s/${ch.handle}`);
     const parsed = parseTelegramChannelHtml(html, ch, adKeywords);
     liveNews.push(...parsed);
+  }
+
+  for (const rss of cfg.rssFeeds || []) {
+    if (!rss.enabled || !rss.url) continue;
+    const xml = await fetchTextSafe(rss.url);
+    liveNews.push(...parseRssFeedXml(xml, rss, adKeywords));
+  }
+
+  for (const gh of cfg.githubReleaseFeeds || []) {
+    if (!gh.enabled || !gh.ownerRepo) continue;
+    const info = await fetchGitHubMetrics(gh.ownerRepo);
+    if (info?.latestVersion && info?.releaseUrl) {
+      liveNews.push({
+        id: `ghrel-${gh.id}-${info.latestVersion}`,
+        category: gh.category || 'app',
+        ...(gh.platform ? { platform: gh.platform } : {}),
+        title: `${gh.ownerRepo.split('/')[1]} v${info.latestVersion} 发布更新`,
+        summary: `开源项目 ${gh.ownerRepo} 在 GitHub 发布新版本 v${info.latestVersion}，可跳转官方 Release 页面核对变更日志。`,
+        keyPoints: [`最新版本：v${info.latestVersion}`, '来自 GitHub Releases 官方仓库动态。'],
+        background: '由 GitHub Releases 配置化订阅源自动生成动态提示。',
+        sources: [{ id: gh.id, name: gh.name, url: info.releaseUrl }],
+        sourceType: 'release',
+        publishedAt: info.updatedAt || new Date().toISOString(),
+        ...(gh.targetId ? { targetId: gh.targetId } : {}),
+        ...(gh.guideSlug ? { guideSlug: gh.guideSlug } : {})
+      });
+    }
+  }
+
+  for (const hub of cfg.dockerHubFeeds || []) {
+    if (!hub.enabled || !hub.dockerHubRepo) continue;
+    const info = await fetchDockerHubMetrics(hub.dockerHubRepo);
+    if (info?.updatedAt) {
+      liveNews.push({
+        id: `dhub-${hub.id}-${info.updatedAt.slice(0, 10)}`,
+        category: 'docker',
+        title: `${hub.dockerHubRepo} 容器镜像同步更新`,
+        summary: `Docker Hub 仓库 ${hub.dockerHubRepo} 推送了最新镜像构建（当前累计拉取 ${(info.pulls || 0).toLocaleString()} 次）。`,
+        keyPoints: [`累计拉取：${(info.pulls || 0).toLocaleString()} 次`, '建议结合只读目录挂载与反代安全使用。'],
+        background: '由 Docker Hub 配置化订阅源监测镜像更新动态。',
+        sources: [{ id: hub.id, name: hub.name, url: `https://hub.docker.com/r/${hub.dockerHubRepo}` }],
+        sourceType: 'dockerhub',
+        publishedAt: info.updatedAt,
+        ...(hub.targetId ? { targetId: hub.targetId } : {}),
+        ...(hub.guideSlug ? { guideSlug: hub.guideSlug } : {})
+      });
+    }
   }
 
   // Keep existing curated feed items cleanly when live TG preview fetch returns 0 items

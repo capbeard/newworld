@@ -3,6 +3,7 @@ import path from 'node:path';
 import { PIPELINE_DIR, ROOT_DIR } from './lib.mjs';
 
 const steps = [
+  'sync-ios.mjs',
   'sync-docker.mjs',
   'sync-android.mjs',
   'sync-feed.mjs',

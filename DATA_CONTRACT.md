@@ -62,12 +62,14 @@ src/content/guides/<slug>.md
 | `repoUrl` | `string` | 是 | 开源仓库地址（`https:`） |
 | `telegramChannelUrl` | `string` | 否 | 官方频道链接 |
 | `telegramFeedbackUrl` | `string` | 否 | TG 反馈入口 |
-| `telegramNote` | `string` | 否 | 频道/反馈未配置时的展示说明（如 `"待站长确认"`） |
+| `telegramGroupUrl` | `string` | 否 | 加入 Telegram 群组链接（我的页快捷入口） |
+| `telegramNote` | `string` | 否 | 频道/群组未配置时的展示说明（如 `"待站长确认"`） |
 | `telegramBotUsername` | `string` | 否 | 订阅提醒 Bot 用户名（不含 `@`；禁止写任何 Token） |
 | `telegramBotNote` | `string` | 否 | Bot 未接入时的提示文案 |
 | `mirrors` | `MirrorSource[]` | 是 | 内置 GitHub 下载加速镜像前缀模板 |
 | `onboardingRecs` | `{ iosCert, selfhostServer }` | 否 | 引导第 2 步推荐位配置（`badge` / `priceHint` / `riskNote` / `guideSlug`） |
-| `curatedServices` | `CuratedServiceItem[]` | 否 | 精选页底部配置化服务推荐位（`placement` / `priceHint` / `riskNote`） |
+| `curatedServices` | `CuratedServiceItem[]` | 否 | 精选/功能增强页底部配置化服务推荐位（`placement` / `priceHint` / `riskNote`） |
+| `presetSources` | `PresetSourceItem[]` | 否 | 软件源推荐公开预设清单（只收公开 GitHub 源，严禁私有内网 IP） |
 | `aboutText` | `string` | 是 | 关于页简介 |
 | `termsSummary` | `string` | 是 | 用户协议摘要 |
 | `privacySummary` | `string` | 是 | 隐私说明摘要 |
@@ -91,7 +93,7 @@ src/content/guides/<slug>.md
 | `detail` | `string` | 否 | 补充要点（向后兼容） |
 | `keyPoints` | `string[]` | 否 | AI 改写的核心要点列表（点开详情展示） |
 | `background` | `string` | 否 | 1~2 句背景说明（点开详情展示，不搬运原帖全文） |
-| `sources` | `FeedSource[]` | 是 | 至少 1 项，`sources[0]` 为主来源（支持点击跳原帖） |
+| `sources` | `FeedSource[]` | 是 | 至少 1 项，`sources[0]` 为主来源（仅当 `url` 真实可达时展示外链跳转，否则只展示来源标注） |
 | `channelAvatar` | `string` | 否 | 频道/来源头像直链（`https:`） |
 | `sourceType` | `"telegram" \| "rss" \| "hn" \| "ph" \| "release" \| "dockerhub"` | 否 | 预留后续来源池类型 |
 | `publishedAt` | `string` | 是 | ISO 8601 UTC |
@@ -116,6 +118,7 @@ src/content/guides/<slug>.md
 | `featured` | `boolean` | 是 | 是否进入 `{curatorName} 精选`（仅 iOS 人工亲测启用；安卓端必须为 `false`） |
 | `isOfficial` | `boolean` | 否 | 是否显示「官方」客观徽章（仅当确认来自官方发布时置 `true`；不自行给 LCSign 标官方） |
 | `stars` | `number` | 否 | GitHub 仓库星标数（用于高星热门排序） |
+| `versionDate` | `string` | 否 | 上游真实发布日期（如从 `lcsign.json` 同步的 ISO 8601 UTC，展示相对时间与日期并支持按此排序） |
 | `updatedAt` | `string` | 否 | 最近更新/发布时间（ISO 8601 UTC） |
 | `latestVersion` | `string` | 否 | 当前最新版本号（供收藏版本对比） |
 | `minOsVersion` | `string` | 否 | 最低系统版本 |
@@ -134,6 +137,7 @@ src/content/guides/<slug>.md
 | `canonicalId` | `string` | 是 | `enh:<owner>/<repo>:<slug>` |
 | `name` | `string` | 是 | 模块名称 |
 | `kind` | `"checkin" \| "adblock" \| "network"` | 是 | `签到自动化` / `去广告规则` / `网络优化` |
+| `group` | `"script-repo" \| "net-aggregate"` | 否 | `代理脚本仓库` / `网络聚合`（默认 `script-repo`） |
 | `summary` | `string` | 是 | 一句话用途 |
 | `tools` | `("Surge" \| "Loon" \| "Quantumult X")[]` | 是 | 适用代理工具 |
 | `moduleUrl` | `string` | 是 | 模块/规则文件 `https:` 链接 |
@@ -183,6 +187,6 @@ src/content/guides/<slug>.md
 存储键：`nw:favorites:v3`、`nw:prefs:v3`、`nw:custom-sources:v3`（首次读取自动迁移 v2 数据）。
 
 - `CustomSource`：`{ id, name, url, kind: "altsource" | "telegram" | "fdroid" | "newworld", platform: "ios" | "android", addedAt }`
-- `FavoriteRecord`：`{ canonicalId, type: "app" | "docker" | "enhancement" | "feed" | "guide", starred: boolean, savedAt, downloadedVersion?, downloadedAt?, snapshot: { title, summary, category, url? } }`
+- `FavoriteRecord`：`{ canonicalId, type: "app" | "docker" | "enhancement" | "feed" | "guide", starred: boolean, savedAt, downloadedVersion?, downloadedAt?, snapshot: { title, summary, category, url?, keyPoints?, background?, sourceName?, publishedAt?, feedId? } }`
 - `UserPrefs`：`{ theme, platform: "ios" | "android" | "windows" | "macos", onboarding: { appsIos, appsAndroid, selfhost }, mirror: { enabled, activeMirrorId, customPrefix }, telegramOverride?: { channelUrl, feedbackUrl }, botRemindersEnabled: boolean }`
 - `syncMeta`（仅预留，三段内不实现云同步，绝不导出任何 WebDAV 密码或 Token）：`{ provider: "none" | "gist" | "webdav", lastSyncedAt: string | null }`

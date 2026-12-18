@@ -23,7 +23,7 @@ export interface OnboardingRecItem {
 
 export interface CuratedServiceItem {
   id: string;
-  placement: 'apps' | 'selfhost';
+  placement: 'apps' | 'enhancements' | 'selfhost';
   category: 'proxy' | 'ai' | 'cert' | 'server';
   name: string;
   badge: string;
@@ -32,6 +32,14 @@ export interface CuratedServiceItem {
   summary: string;
   guideSlug?: string;
   url?: string;
+}
+
+export interface PresetSourceItem {
+  id: string;
+  name: string;
+  url: string;
+  platform: 'ios' | 'android';
+  summary: string;
 }
 
 export interface SiteConfig {
@@ -44,6 +52,7 @@ export interface SiteConfig {
   repoUrl: string;
   telegramChannelUrl?: string;
   telegramFeedbackUrl?: string;
+  telegramGroupUrl?: string;
   telegramNote?: string;
   telegramBotUsername?: string;
   telegramBotNote?: string;
@@ -53,6 +62,7 @@ export interface SiteConfig {
     selfhostServer: OnboardingRecItem[];
   };
   curatedServices?: CuratedServiceItem[];
+  presetSources?: PresetSourceItem[];
   aboutText: string;
   termsSummary: string;
   privacySummary: string;
@@ -61,7 +71,7 @@ export interface SiteConfig {
 export interface FeedSource {
   id?: string;
   name: string;
-  url: string;
+  url?: string;
 }
 
 export interface FeedItem {
@@ -123,6 +133,7 @@ export interface AppEntry {
   featured: boolean;
   isOfficial?: boolean;
   stars?: number;
+  versionDate?: string;
   updatedAt?: string;
   latestVersion?: string;
   minOsVersion?: string;
@@ -137,10 +148,13 @@ export interface AppsResponse {
   items: AppEntry[];
 }
 
+export type EnhancementGroup = 'script-repo' | 'net-aggregate';
+
 export interface EnhancementEntry {
   canonicalId: string;
   name: string;
   kind: EnhancementKind;
+  group?: EnhancementGroup;
   summary: string;
   tools: Array<'Surge' | 'Loon' | 'Quantumult X'>;
   moduleUrl: string;
@@ -191,6 +205,11 @@ export interface FavoriteSnapshot {
   category: string;
   url?: string;
   archiveMonth?: string;
+  keyPoints?: string[];
+  background?: string;
+  sourceName?: string;
+  publishedAt?: string;
+  feedId?: string;
 }
 
 export interface FavoriteRecord {
@@ -370,6 +389,11 @@ export const ENHANCEMENT_KIND_LABELS: Record<EnhancementKind, string> = {
   checkin: '签到自动化',
   adblock: '去广告规则',
   network: '网络优化'
+};
+
+export const ENHANCEMENT_GROUP_LABELS: Record<EnhancementGroup, string> = {
+  'script-repo': '代理脚本仓库',
+  'net-aggregate': '网络聚合'
 };
 
 export const DIFFICULTY_LABELS: Record<1 | 2 | 3, string> = {

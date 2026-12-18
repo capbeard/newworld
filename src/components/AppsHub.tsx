@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Check,
   ChevronDown,
   ChevronUp,
   Copy,
@@ -25,7 +26,8 @@ import {
   fetchEnhancements,
   fetchIosApps,
   fetchSiteConfig,
-  sortAppsByTrending
+  sortAppsByTrending,
+  sortAppsByUpdatedAt
 } from '@/lib/data';
 import { searchGitHubRepos, type GitHubRepoHit } from '@/lib/githubSearch';
 import { applyMirrorUrl, compareVersions } from '@/lib/mirror';
@@ -45,11 +47,14 @@ import { formatRelativeTime } from '@/lib/time';
 import { sanitizeHttpsUrl } from '@/lib/url';
 import {
   APP_CATEGORY_META,
+  ENHANCEMENT_GROUP_LABELS,
   ENHANCEMENT_KIND_LABELS,
+  type AppCategory,
   type AppEntry,
   type Channel,
   type CustomSource,
   type EnhancementEntry,
+  type EnhancementGroup,
   type FavoriteRecord,
   type SiteConfig,
   type UserPrefs
@@ -74,6 +79,13 @@ function formatBytesMb(bytes?: number): string | null {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+function formatShortDate(iso?: string): string {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toISOString().slice(0, 10);
+}
+
 interface SourceLoadState {
   loading: boolean;
   expanded: boolean;
@@ -93,6 +105,11 @@ export default function AppsHub() {
   const [error, setError] = useState<string | null>(null);
 
   const [activeTab, setActiveTab] = useState<AppsTab>('trending');
+  const [selectedCategory, setSelectedCategory] = useState<'all' | AppCategory>('all');
+  const [sortBy, setSortBy] = useState<'stars' | 'updated'>('stars');
+  const [enhGroup, setEnhGroup] = useState<'all' | EnhancementGroup>('all');
+  const [selectedPresets, setSelectedPresets] = useState<Record<string, boolean>>({});
+  const [addingPresets, setAddingPresets] = useState(false);
   const [activeApp, setActiveApp] = useState<AppEntry | null>(null);
   const [failedIcons, setFailedIcons] = useState<Record<string, boolean>>({});
   const [favKeys, setFavKeys] = useState<Set<string>>(() => new Set());
@@ -271,13 +288,80 @@ export default function AppsHub() {
     [debouncedQuery]
   );
 
+  const matchesCategoryAndSearch = useCallback(
+    (app: AppEntry) => {
+      if (selectedCategory !== 'all' && app.category !== selectedCategory) return false;
+      return matchesSearch(app);
+    },
+    [selectedCategory, matchesSearch]
+  );
+
+  const categoryCounts = useMemo(() => {
+    const base = activeTab === 'curated' ? apps.filter((a) => a.featured) : apps;
+    const counts: Record<'all' | AppCategory, number> = {
+      all: base.length,
+      media: 0,
+      tool: 0,
+      proxy: 0,
+      game: 0,
+      other: 0
+    };
+    for (const a of base) {
+      counts[a.category] = (counts[a.category] || 0) + 1;
+    }
+    return counts;
+  }, [apps, activeTab]);
+
   const trendingApps = useMemo(() => {
-    return sortAppsByTrending(apps).filter(matchesSearch);
-  }, [apps, matchesSearch]);
+    const sorted = sortBy === 'updated' ? sortAppsByUpdatedAt(apps) : sortAppsByTrending(apps);
+    return sorted.filter(matchesCategoryAndSearch);
+  }, [apps, sortBy, matchesCategoryAndSearch]);
 
   const curatedApps = useMemo(() => {
-    return apps.filter((a) => a.featured).filter(matchesSearch);
-  }, [apps, matchesSearch]);
+    const base = apps.filter((a) => a.featured);
+    const sorted = sortBy === 'updated' ? sortAppsByUpdatedAt(base) : base;
+    return sorted.filter(matchesCategoryAndSearch);
+  }, [apps, sortBy, matchesCategoryAndSearch]);
+
+  const visibleEnhancements = useMemo(() => {
+    if (enhGroup === 'all') return enhancements;
+    return enhancements.filter((e) => (e.group || 'script-repo') === enhGroup);
+  }, [enhancements, enhGroup]);
+
+  const presetList = useMemo(() => {
+    return (siteConfig?.presetSources || []).filter((p) => p.platform === platform);
+  }, [siteConfig, platform]);
+
+  const existingSourceUrls = useMemo(() => {
+    return new Set(customSources.map((s) => s.url));
+  }, [customSources]);
+
+  const handleAddCheckedPresets = async () => {
+    const checked = presetList.filter(
+      (p) => selectedPresets[p.id] && !existingSourceUrls.has(p.url)
+    );
+    if (checked.length === 0) {
+      showToast('请先勾选尚未添加的公开推荐源');
+      return;
+    }
+    setAddingPresets(true);
+    let addedCount = 0;
+    const createdSources: CustomSource[] = [];
+    for (const preset of checked) {
+      const res = addCustomSource(preset.url, {
+        name: preset.name,
+        platform: preset.platform
+      });
+      if (res.ok) {
+        addedCount += 1;
+        createdSources.push(res.source);
+      }
+    }
+    setSelectedPresets({});
+    await Promise.all(createdSources.map((src) => loadCustomJsonSource(src)));
+    setAddingPresets(false);
+    showToast(`已添加 ${addedCount} 个推荐公开软件源`);
+  };
 
   const handleToggleFav = (e: React.MouseEvent, app: AppEntry) => {
     e.stopPropagation();
@@ -435,7 +519,9 @@ export default function AppsHub() {
     const hasUpdate =
       compareVersions(favRecord?.downloadedVersion, app.latestVersion || primary?.version) ===
       'update';
-    const timeSource = app.updatedAt || primary?.releasedAt || primary?.lastCheckedAt;
+    const timeSource =
+      app.versionDate || app.updatedAt || primary?.releasedAt || primary?.lastCheckedAt;
+    const shortDate = formatShortDate(timeSource);
 
     return (
       <article
@@ -550,7 +636,9 @@ export default function AppsHub() {
             {primary
               ? `${primary.label}${primary.version ? ` v${primary.version}` : app.latestVersion ? ` v${app.latestVersion}` : ''}`
               : '渠道信息'}
-            {timeSource ? ` · 更新于 ${formatRelativeTime(timeSource)}` : ''}
+            {timeSource
+              ? ` · 更新于 ${formatRelativeTime(timeSource)}${shortDate ? `（${shortDate}）` : ''}`
+              : ''}
           </span>
 
           {typeof app.stars === 'number' && app.stars > 0 && (
@@ -840,6 +928,57 @@ export default function AppsHub() {
         </div>
       )}
 
+      {/* 分类快速筛选与排序切换（高星热门 / 精选） */}
+      {(activeTab === 'trending' || (platform === 'ios' && activeTab === 'curated')) && (
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex-1 flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
+            {(['all', 'media', 'tool', 'proxy', 'game', 'other'] as const)
+              .filter((c) => c === 'all' || categoryCounts[c] > 0)
+              .map((cat) => {
+                const active = selectedCategory === cat;
+                const label = cat === 'all' ? '全部分类' : APP_CATEGORY_META[cat].label;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat)}
+                    className="shrink-0 px-2.5 py-1 rounded-full border text-xs transition-colors"
+                    style={
+                      active
+                        ? {
+                            backgroundColor: 'var(--nw-gold-soft)',
+                            borderColor: 'var(--nw-gold-border)',
+                            color: 'var(--nw-gold)',
+                            fontWeight: 600
+                          }
+                        : {
+                            backgroundColor: 'var(--nw-card)',
+                            borderColor: 'var(--nw-border)',
+                            color: 'var(--nw-muted)'
+                          }
+                    }
+                  >
+                    {label} ({categoryCounts[cat]})
+                  </button>
+                );
+              })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setSortBy((s) => (s === 'stars' ? 'updated' : 'stars'))}
+            className="shrink-0 px-2.5 py-1 rounded-full border text-xs font-medium"
+            style={{
+              backgroundColor: 'var(--nw-surface)',
+              borderColor: 'var(--nw-border)',
+              color: 'var(--nw-text)'
+            }}
+          >
+            {sortBy === 'updated' ? '最近更新' : '默认排序'}
+          </button>
+        </div>
+      )}
+
       {/* 加载与错误 */}
       {loading && (
         <div className="space-y-2.5">
@@ -944,7 +1083,6 @@ export default function AppsHub() {
           ) : (
             curatedApps.map(renderAppCard)
           )}
-          <CuratedServicesSection services={siteConfig?.curatedServices} placement="apps" />
         </div>
       )}
 
@@ -1167,6 +1305,99 @@ export default function AppsHub() {
             </div>
           )}
 
+          {/* 公开推荐源预设勾选添加（零私有内网地址） */}
+          {presetList.length > 0 && (
+            <section
+              className="rounded-2xl border p-3.5 space-y-2.5"
+              style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+            >
+              <div className="space-y-0.5">
+                <h3 className="text-sm font-semibold">推荐公开软件源（勾选添加）</h3>
+                <p className="text-xs" style={{ color: 'var(--nw-muted)' }}>
+                  仅预置 GitHub 公开仓库标准软件源，勾选后一键添加并解析列表
+                </p>
+              </div>
+              <div className="space-y-2">
+                {presetList.map((preset) => {
+                  const alreadyAdded = existingSourceUrls.has(preset.url);
+                  const checked = Boolean(selectedPresets[preset.id]);
+                  return (
+                    <label
+                      key={preset.id}
+                      className={`flex items-start gap-2.5 p-2.5 rounded-xl border text-xs ${
+                        alreadyAdded ? 'opacity-60' : 'cursor-pointer'
+                      }`}
+                      style={{
+                        backgroundColor: 'var(--nw-surface)',
+                        borderColor: checked ? 'var(--nw-gold-border)' : 'var(--nw-border)'
+                      }}
+                    >
+                      <button
+                        type="button"
+                        role="checkbox"
+                        aria-checked={alreadyAdded || checked}
+                        disabled={alreadyAdded}
+                        onClick={() =>
+                          setSelectedPresets((prev) => ({
+                            ...prev,
+                            [preset.id]: !prev[preset.id]
+                          }))
+                        }
+                        className="mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0"
+                        style={
+                          alreadyAdded || checked
+                            ? {
+                                backgroundColor: 'var(--nw-gold)',
+                                borderColor: 'var(--nw-gold)',
+                                color: 'var(--nw-gold-fg)'
+                              }
+                            : {
+                                backgroundColor: 'var(--nw-bg)',
+                                borderColor: 'var(--nw-border)'
+                              }
+                        }
+                      >
+                        {(alreadyAdded || checked) && <Check size={11} />}
+                      </button>
+                      <div className="min-w-0 flex-1 space-y-0.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-semibold">{preset.name}</span>
+                          {alreadyAdded && (
+                            <span style={{ color: 'var(--nw-muted)' }}>已添加</span>
+                          )}
+                        </div>
+                        <p style={{ color: 'var(--nw-muted)' }}>{preset.summary}</p>
+                      </div>
+                    </label>
+                  );
+                })}
+              </div>
+              {presetList.some((p) => !existingSourceUrls.has(p.id)) && (
+                <button
+                  type="button"
+                  disabled={
+                    addingPresets ||
+                    !presetList.some((p) => selectedPresets[p.id] && !existingSourceUrls.has(p.id))
+                  }
+                  onClick={() => void handleAddCheckedPresets()}
+                  className="w-full py-2 rounded-xl text-xs font-semibold disabled:opacity-50"
+                  style={{
+                    backgroundColor: 'var(--nw-gold)',
+                    color: 'var(--nw-gold-fg)'
+                  }}
+                >
+                  {addingPresets
+                    ? '正在添加并解析...'
+                    : `添加已勾选推荐源（${
+                        presetList.filter(
+                          (p) => selectedPresets[p.id] && !existingSourceUrls.has(p.id)
+                        ).length
+                      }）`}
+                </button>
+              )}
+            </section>
+          )}
+
           {/* 社区源添加表单 */}
           <section
             className="rounded-2xl border p-3.5 space-y-2.5"
@@ -1263,7 +1494,43 @@ export default function AppsHub() {
             </p>
           </div>
 
-          {enhancements.length === 0 ? (
+          <div className="flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
+            {(
+              [
+                { id: 'all', label: '全部模块' },
+                { id: 'script-repo', label: ENHANCEMENT_GROUP_LABELS['script-repo'] },
+                { id: 'net-aggregate', label: ENHANCEMENT_GROUP_LABELS['net-aggregate'] }
+              ] as const
+            ).map((grp) => {
+              const active = enhGroup === grp.id;
+              return (
+                <button
+                  key={grp.id}
+                  type="button"
+                  onClick={() => setEnhGroup(grp.id)}
+                  className="shrink-0 px-3 py-1 rounded-full border text-xs transition-colors"
+                  style={
+                    active
+                      ? {
+                          backgroundColor: 'var(--nw-gold-soft)',
+                          borderColor: 'var(--nw-gold-border)',
+                          color: 'var(--nw-gold)',
+                          fontWeight: 600
+                        }
+                      : {
+                          backgroundColor: 'var(--nw-card)',
+                          borderColor: 'var(--nw-border)',
+                          color: 'var(--nw-muted)'
+                        }
+                  }
+                >
+                  {grp.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {visibleEnhancements.length === 0 ? (
             <div
               className="rounded-2xl border p-5 text-center text-xs"
               style={{
@@ -1276,7 +1543,7 @@ export default function AppsHub() {
             </div>
           ) : (
             <div className="space-y-2.5">
-              {enhancements.map((item) => {
+              {visibleEnhancements.map((item) => {
                 const safeModule = sanitizeHttpsUrl(item.moduleUrl);
                 const safeRepo = sanitizeHttpsUrl(item.repoUrl);
 
@@ -1298,6 +1565,16 @@ export default function AppsHub() {
                             }}
                           >
                             {ENHANCEMENT_KIND_LABELS[item.kind]}
+                          </span>
+                          <span
+                            className="px-2 py-0.5 rounded-full border text-xs"
+                            style={{
+                              backgroundColor: 'var(--nw-bg)',
+                              borderColor: 'var(--nw-border)',
+                              color: 'var(--nw-muted)'
+                            }}
+                          >
+                            {ENHANCEMENT_GROUP_LABELS[item.group || 'script-repo']}
                           </span>
                           <h3 className="text-sm font-semibold">{item.name}</h3>
                         </div>
@@ -1363,6 +1640,9 @@ export default function AppsHub() {
               })}
             </div>
           )}
+
+          {/* 从应用精选区移入的代理与配套服务参考 */}
+          <CuratedServicesSection services={siteConfig?.curatedServices} placement="enhancements" />
         </div>
       )}
 

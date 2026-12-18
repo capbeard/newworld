@@ -55,3 +55,13 @@
 - 仓库二进制过滤：`.gitignore` 新增 `*.apk` 与 `*.ipa`，避免测试安装包误提交入库
 - 频道与反馈双模式（2026-12-18 验收定稿）：`site.json` 中 `telegramChannelUrl` 与 `telegramFeedbackUrl` 作为官方默认（未确认前留空显示待确认），`UserPrefs.telegramOverride` 在「我的」页提供本地自定义频道/反馈覆盖（留空用官方，填写即覆盖）
 - 双榜指标补齐原则：所有容器卡片同时展示 GitHub 星标与 Docker Hub 拉取量两个指标位，公开 API 无数据时显式标注「暂无数据」不留空；官方镜像徽章仅 `isOfficialImage === true` 时显示
+
+## 2026-12-18 试用反馈一轮定稿（v1.1.0）
+- 集装箱玻璃方块新图标上线：PWA Manifest、`AppLayout.astro` favicon/apple-touch-icon 与 `sw.js` 全量切换至 `public/icons/` 6 尺寸 PNG，清除旧 SVG 图标引用
+- 官方镜像徽章校准：`docker.json` 10 款容器均由项目方直接维护镜像，全部置为 `isOfficialImage: true` 并展示官方镜像徽章
+- 发现页无死链原则：`FeedSource.url` 仅在真实可达时显示外链跳转，无确认直链时只展示来源名称与日期标注，不伪造链接；手动刷新走 `?t=` / `no-store` 绕过 SW 缓存并显示数据更新时间
+- 发现页动态扩展来源池：`sources.config.json` 配置化扩展 `rssFeeds`、`githubReleaseFeeds`、`dockerHubFeeds`，所有自动化抓取开关默认 `enabled: false`（`ENABLE_PIPELINE` 维持关闭）
+- 应用真实发布时间：`sync-ios.mjs` 从上游 `lcsign.json` 同步 29 款 `versionDate`，卡片同时显示相对时间与日期并支持切换「最近更新」排序及分类快速筛选
+- 配套服务参考与 IPA 脱钩：`svc-proxy-ios` 从应用「精选」移入「功能增强」底部；功能增强分「代理脚本仓库 / 网络聚合」两类且仅收签到自动化、去广告、网络优化
+- 我的页频率重排与反馈降门槛：按高频到低频重排卡片（概览 → 收藏含「动态」筛选与详情回顾 → 平台 → 镜像 → 软件源 → 提醒 → 引导 → 备份 → 外观 → 自定义频道 → 标准入口），反馈改为「加入 Telegram 群组」按钮并保留仅频道自定义覆盖
+- 软件源公开预设：仅预置公开 GitHub 开源源（`capbeard lcsign.json`、`AltGallery`），严禁写入任何私有 `100.x` 地址

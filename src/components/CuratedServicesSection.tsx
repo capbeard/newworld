@@ -4,7 +4,7 @@ import type { CuratedServiceItem } from '@/types/contract';
 
 interface Props {
   services?: CuratedServiceItem[];
-  placement: 'apps' | 'selfhost';
+  placement: 'apps' | 'enhancements' | 'selfhost';
 }
 
 export default function CuratedServicesSection({ services = [], placement }: Props) {

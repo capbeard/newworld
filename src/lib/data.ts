@@ -5,6 +5,7 @@ import type {
   DockerProject,
   DockerProjectsResponse,
   EnhancementEntry,
+  EnhancementGroup,
   EnhancementKind,
   EnhancementsResponse,
   FeedArchiveResponse,
@@ -24,10 +25,11 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandRight: '世界',
   slogan: '推开门，就是新世界',
   curatorName: 'capbeard',
-  appVersion: '1.0.1-stageC',
+  appVersion: '1.1.0',
   repoUrl: 'https://github.com/capbeard/newworld',
   telegramChannelUrl: '',
   telegramFeedbackUrl: '',
+  telegramGroupUrl: '',
   telegramNote: '待站长确认',
   telegramBotUsername: '',
   telegramBotNote: '待站长接入 Bot Token 后启用',
@@ -90,13 +92,13 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   curatedServices: [
     {
       id: 'svc-proxy-ios',
-      placement: 'apps',
+      placement: 'enhancements',
       category: 'proxy',
       name: '网络代理节点与配置参考',
       badge: '站长推荐 · 渠道待站长确认',
       priceHint: '市场参考约 ¥15–35/月',
       riskNote: '风险提示：按月按需选择，切勿一次购买多年超低价套餐，避免跑路或节点不稳定。',
-      summary: '配合 Surge / Loon / Shadowrocket / mihomo 使用，支持分流国内外流量与稳定访问 GitHub。',
+      summary: '配合 Surge / Loon / Quantumult X / mihomo 使用，支持分流国内外流量与稳定访问 GitHub。',
       guideSlug: 'vps-beginner',
       url: ''
     },
@@ -111,6 +113,22 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
       summary: '给 Open WebUI 或自建 AI 容器提供免折腾海外支付的 OpenAI 兼容接口。',
       guideSlug: 'ai-connect-server',
       url: ''
+    }
+  ],
+  presetSources: [
+    {
+      id: 'preset-capbeard-lcsign',
+      name: 'capbeard 开源软件源（lcsign.json）',
+      url: 'https://raw.githubusercontent.com/capbeard/ipa-source/main/lcsign.json',
+      platform: 'ios',
+      summary: '公开 GitHub 仓库维护的常用开源 iOS 应用直链源（29 款）'
+    },
+    {
+      id: 'preset-altgallery',
+      name: 'AltGallery 开源合集',
+      url: 'https://raw.githubusercontent.com/bebound/AltGallery/master/all-apps.json',
+      platform: 'ios',
+      summary: '社区公开维护的 AltSource 开源应用聚合源'
     }
   ],
   aboutText:
@@ -213,16 +231,19 @@ function normalizeFeedItem(raw: Record<string, unknown>): FeedItem {
       .map((s) => ({
         id: typeof s.id === 'string' ? s.id : undefined,
         name: typeof s.name === 'string' && s.name ? s.name : '外部来源',
-        url: typeof s.url === 'string' ? s.url : ''
+        url: typeof s.url === 'string' && s.url.trim() ? s.url.trim() : undefined
       }))
-      .filter((s) => Boolean(s.url));
+      .filter((s) => Boolean(s.name));
   } else if (typeof raw.sourceName === 'string' || typeof raw.sourceUrl === 'string') {
     sources = [
       {
         name: typeof raw.sourceName === 'string' && raw.sourceName ? raw.sourceName : '外部来源',
-        url: typeof raw.sourceUrl === 'string' ? raw.sourceUrl : ''
+        url:
+          typeof raw.sourceUrl === 'string' && raw.sourceUrl.trim()
+            ? raw.sourceUrl.trim()
+            : undefined
       }
-    ].filter((s) => Boolean(s.url));
+    ].filter((s) => Boolean(s.name));
   }
 
   const rawAppId = typeof raw.appId === 'string' && raw.appId ? raw.appId : undefined;
@@ -385,8 +406,14 @@ async function fetchPlatformApps(
         featured: platform === 'ios' ? Boolean(item.featured) : false,
         isOfficial,
         stars: typeof item.stars === 'number' ? item.stars : undefined,
+        versionDate:
+          (typeof item.versionDate === 'string' && item.versionDate) ||
+          (typeof primary?.releasedAt === 'string' && primary.releasedAt) ||
+          (typeof item.updatedAt === 'string' && item.updatedAt) ||
+          undefined,
         updatedAt:
           (typeof item.updatedAt === 'string' && item.updatedAt) ||
+          (typeof item.versionDate === 'string' && item.versionDate) ||
           primary?.releasedAt ||
           primary?.lastCheckedAt,
         latestVersion:
@@ -429,7 +456,17 @@ export function sortAppsByTrending(apps: AppEntry[]): AppEntry[] {
   return [...apps].sort((a, b) => {
     const starDiff = (b.stars ?? 0) - (a.stars ?? 0);
     if (starDiff !== 0) return starDiff;
-    return (b.updatedAt || '').localeCompare(a.updatedAt || '');
+    const tA = a.versionDate || a.updatedAt || '';
+    const tB = b.versionDate || b.updatedAt || '';
+    return tB.localeCompare(tA);
+  });
+}
+
+export function sortAppsByUpdatedAt(apps: AppEntry[]): AppEntry[] {
+  return [...apps].sort((a, b) => {
+    const tA = a.versionDate || a.updatedAt || '';
+    const tB = b.versionDate || b.updatedAt || '';
+    return tB.localeCompare(tA);
   });
 }
 
@@ -460,6 +497,9 @@ export async function fetchEnhancements(bypassCache = false): Promise<Enhancemen
       kind: (item.kind === 'checkin' || item.kind === 'adblock' || item.kind === 'network'
         ? item.kind
         : 'network') as EnhancementKind,
+      group: (item.group === 'net-aggregate' || item.group === 'script-repo'
+        ? item.group
+        : 'script-repo') as EnhancementGroup,
       summary: String(item.summary ?? ''),
       tools: Array.isArray(item.tools)
         ? (item.tools.filter(

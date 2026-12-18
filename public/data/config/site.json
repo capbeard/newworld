@@ -4,10 +4,11 @@
   "brandRight": "世界",
   "slogan": "推开门，就是新世界",
   "curatorName": "capbeard",
-  "appVersion": "1.0.1-stageC",
+  "appVersion": "1.1.0",
   "repoUrl": "https://github.com/capbeard/newworld",
   "telegramChannelUrl": "",
   "telegramFeedbackUrl": "",
+  "telegramGroupUrl": "",
   "telegramNote": "待站长确认",
   "telegramBotUsername": "",
   "telegramBotNote": "待站长接入 Bot Token 后启用",
@@ -82,13 +83,13 @@
   "curatedServices": [
     {
       "id": "svc-proxy-ios",
-      "placement": "apps",
+      "placement": "enhancements",
       "category": "proxy",
       "name": "网络代理节点与配置参考",
       "badge": "站长推荐 · 渠道待站长确认",
       "priceHint": "市场参考约 ¥15–35/月",
       "riskNote": "风险提示：按月按需选择，切勿一次购买多年超低价套餐，避免跑路或节点不稳定。",
-      "summary": "配合 Surge / Loon / Shadowrocket / mihomo 使用，支持分流国内外流量与稳定访问 GitHub。",
+      "summary": "配合 Surge / Loon / Quantumult X / mihomo 使用，支持分流国内外流量与稳定访问 GitHub。",
       "guideSlug": "vps-beginner",
       "url": ""
     },
@@ -115,6 +116,22 @@
       "summary": "配合私服页 mihomo 容器使用，解决 Docker 镜像拉取与媒体元数据刮削超时问题。",
       "guideSlug": "ai-connect-server",
       "url": ""
+    }
+  ],
+  "presetSources": [
+    {
+      "id": "preset-capbeard-lcsign",
+      "name": "capbeard 开源软件源（lcsign.json）",
+      "url": "https://raw.githubusercontent.com/capbeard/ipa-source/main/lcsign.json",
+      "platform": "ios",
+      "summary": "公开 GitHub 仓库维护的常用开源 iOS 应用直链源（29 款）"
+    },
+    {
+      "id": "preset-altgallery",
+      "name": "AltGallery 开源合集",
+      "url": "https://raw.githubusercontent.com/bebound/AltGallery/master/all-apps.json",
+      "platform": "ios",
+      "summary": "社区公开维护的 AltSource 开源应用聚合源"
     }
   ],
   "aboutText": "新世界面向小白与折腾爱好者，聚合降噪科技新闻、开源应用直链与可落地私服容器方案。代码开源且品牌可配置，所有外链均保留客观出处。",

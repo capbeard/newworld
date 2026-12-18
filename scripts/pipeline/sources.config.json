@@ -1,6 +1,7 @@
 {
   "version": 1,
   "maxFeedItems": 30,
+  "iosUpstreamUrl": "https://raw.githubusercontent.com/capbeard/ipa-source/main/lcsign.json",
   "adKeywords": [
     "推广",
     "广告",
@@ -26,6 +27,58 @@
       "name": "小声逼逼",
       "enabled": false,
       "note": "待站长确认真实频道 handle 后将 enabled 改为 true"
+    }
+  ],
+  "rssFeeds": [
+    {
+      "id": "rss-sspai",
+      "name": "少数派",
+      "url": "https://sspai.com/feed",
+      "enabled": false
+    },
+    {
+      "id": "rss-ifanr",
+      "name": "爱范儿",
+      "url": "https://www.ifanr.com/feed",
+      "enabled": false
+    }
+  ],
+  "githubReleaseFeeds": [
+    {
+      "id": "gh-rel-mihomo",
+      "name": "MetaCubeX GitHub Releases",
+      "ownerRepo": "MetaCubeX/mihomo",
+      "category": "docker",
+      "targetId": "docker:mihomo",
+      "guideSlug": "ai-connect-server",
+      "enabled": false
+    },
+    {
+      "id": "gh-rel-localsend",
+      "name": "LocalSend GitHub Releases",
+      "ownerRepo": "localsend/localsend",
+      "category": "app",
+      "platform": "android",
+      "targetId": "android:org.localsend.localsend_app",
+      "enabled": false
+    }
+  ],
+  "dockerHubFeeds": [
+    {
+      "id": "hub-emby",
+      "name": "Docker Hub · emby/embyserver",
+      "dockerHubRepo": "emby/embyserver",
+      "targetId": "docker:emby",
+      "guideSlug": "fnos-emby-home-theater",
+      "enabled": false
+    },
+    {
+      "id": "hub-lucky",
+      "name": "Docker Hub · gdy666/lucky",
+      "dockerHubRepo": "gdy666/lucky",
+      "targetId": "docker:lucky",
+      "guideSlug": "fnos-emby-home-theater",
+      "enabled": false
     }
   ],
   "android": [
@@ -93,6 +146,7 @@
       "useCases": ["media"],
       "difficulty": 2,
       "featured": true,
+      "isOfficialImage": true,
       "githubOwnerRepo": "MediaBrowser/Emby",
       "githubRepo": "https://emby.media",
       "dockerImage": "emby/embyserver",
@@ -115,6 +169,7 @@
       "useCases": ["proxy", "ops"],
       "difficulty": 2,
       "featured": true,
+      "isOfficialImage": true,
       "githubOwnerRepo": "gdy666/lucky",
       "dockerImage": "gdy666/lucky",
       "dockerHubRepo": "gdy666/lucky",
@@ -135,6 +190,7 @@
       "useCases": ["proxy"],
       "difficulty": 3,
       "featured": true,
+      "isOfficialImage": true,
       "githubOwnerRepo": "MetaCubeX/mihomo",
       "dockerImage": "metacubex/mihomo",
       "dockerHubRepo": "metacubex/mihomo",
@@ -155,6 +211,7 @@
       "useCases": ["media", "storage"],
       "difficulty": 3,
       "featured": true,
+      "isOfficialImage": true,
       "githubOwnerRepo": "walkingddd/TgtoDrive",
       "dockerImage": "walkingd/tgto123",
       "dockerHubRepo": "walkingd/tgto123",
@@ -174,6 +231,7 @@
       "useCases": ["ai"],
       "difficulty": 2,
       "featured": false,
+      "isOfficialImage": true,
       "githubOwnerRepo": "open-webui/open-webui",
       "dockerImage": "ghcr.io/open-webui/open-webui",
       "dockerHubRepo": "openwebui/open-webui",
@@ -194,6 +252,7 @@
       "useCases": ["storage"],
       "difficulty": 1,
       "featured": false,
+      "isOfficialImage": true,
       "githubOwnerRepo": "syncthing/syncthing",
       "dockerImage": "syncthing/syncthing",
       "dockerHubRepo": "syncthing/syncthing",
@@ -214,6 +273,7 @@
       "useCases": ["smarthome"],
       "difficulty": 2,
       "featured": false,
+      "isOfficialImage": true,
       "githubOwnerRepo": "home-assistant/core",
       "dockerImage": "ghcr.io/home-assistant/home-assistant",
       "dockerHubRepo": "homeassistant/home-assistant",
@@ -234,6 +294,7 @@
       "useCases": ["media"],
       "difficulty": 2,
       "featured": false,
+      "isOfficialImage": true,
       "githubOwnerRepo": "jellyfin/jellyfin",
       "dockerImage": "jellyfin/jellyfin",
       "dockerHubRepo": "jellyfin/jellyfin",
@@ -254,6 +315,7 @@
       "useCases": ["ops"],
       "difficulty": 1,
       "featured": false,
+      "isOfficialImage": true,
       "githubOwnerRepo": "louislam/uptime-kuma",
       "dockerImage": "louislam/uptime-kuma",
       "dockerHubRepo": "louislam/uptime-kuma",
@@ -274,6 +336,7 @@
       "useCases": ["ops", "storage"],
       "difficulty": 2,
       "featured": false,
+      "isOfficialImage": true,
       "githubOwnerRepo": "dani-garcia/vaultwarden",
       "dockerImage": "vaultwarden/server",
       "dockerHubRepo": "vaultwarden/server",

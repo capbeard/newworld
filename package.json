@@ -8,6 +8,7 @@
     "check": "astro check",
     "build": "astro check && astro build",
     "preview": "astro preview",
+    "pipeline:ios": "node scripts/pipeline/sync-ios.mjs",
     "pipeline:docker": "node scripts/pipeline/sync-docker.mjs",
     "pipeline:android": "node scripts/pipeline/sync-android.mjs",
     "pipeline:feed": "node scripts/pipeline/sync-feed.mjs",

@@ -1,10 +1,12 @@
-const CACHE_NAME = 'nw-cache-v9';
+const CACHE_NAME = 'nw-cache-v10';
 const APP_SHELL = [
   '/',
   '/apps',
   '/selfhost',
   '/me',
   '/manifest.webmanifest',
+  '/icons/favicon-32.png',
+  '/icons/icon-192.png',
   '/data/config/site.json',
   '/data/feed/latest.json',
   '/data/apps/ios.json',
@@ -90,6 +92,32 @@ self.addEventListener('fetch', (event) => {
             return response;
           });
         })
+      )
+    );
+    return;
+  }
+
+  // 显式强制刷新（?t= 或 no-store）绕过缓存走 Network-First，并回写稳定路径缓存
+  const bypassCache = url.searchParams.has('t') || request.cache === 'no-store';
+  if (bypassCache) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        fetch(request)
+          .then((response) => {
+            if (response && response.ok) {
+              cache.put(url.pathname, response.clone());
+            }
+            return response;
+          })
+          .catch(() =>
+            cache.match(url.pathname).then((cached) => {
+              if (cached) return cached;
+              return new Response(JSON.stringify({ error: 'offline' }), {
+                status: 503,
+                headers: { 'Content-Type': 'application/json; charset=utf-8' }
+              });
+            })
+          )
       )
     );
     return;

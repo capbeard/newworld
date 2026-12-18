@@ -139,7 +139,17 @@ function normalizeFavoriteItem(raw: unknown): FavoriteRecord | null {
       category: typeof snapRaw.category === 'string' ? snapRaw.category : 'other',
       url: rawUrl && isSafeHttpsUrl(rawUrl) ? rawUrl : undefined,
       archiveMonth:
-        typeof snapRaw.archiveMonth === 'string' ? snapRaw.archiveMonth : undefined
+        typeof snapRaw.archiveMonth === 'string' ? snapRaw.archiveMonth : undefined,
+      keyPoints: Array.isArray(snapRaw.keyPoints)
+        ? snapRaw.keyPoints.filter((k): k is string => typeof k === 'string')
+        : undefined,
+      background:
+        typeof snapRaw.background === 'string' ? snapRaw.background : undefined,
+      sourceName:
+        typeof snapRaw.sourceName === 'string' ? snapRaw.sourceName : undefined,
+      publishedAt:
+        typeof snapRaw.publishedAt === 'string' ? snapRaw.publishedAt : undefined,
+      feedId: typeof snapRaw.feedId === 'string' ? snapRaw.feedId : undefined
     }
   };
 }
