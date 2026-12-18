@@ -68,6 +68,7 @@ const InfoLegalModal = lazy(() =>
 );
 
 type SubmenuKey = 'prefs' | 'sources' | 'telegram' | 'backup' | null;
+type FavFilter = 'all' | 'downloaded' | 'updatable';
 
 const THEME_LABELS: Record<ThemeMode, string> = {
   dark: '深色',
@@ -86,7 +87,7 @@ export default function MePanel() {
   const [customSources, setCustomSources] = useState<CustomSource[]>([]);
 
   const [favSectionOpen, setFavSectionOpen] = useState(false);
-  const [onlyUpdatable, setOnlyUpdatable] = useState(false);
+  const [favFilter, setFavFilter] = useState<FavFilter>('all');
   const [openFavGroups, setOpenFavGroups] = useState<Record<string, boolean>>({
     feed: true,
     app: true,
@@ -140,9 +141,10 @@ export default function MePanel() {
     syncAll();
     try {
       const params = new URLSearchParams(window.location.search);
-      if (params.get('filter') === 'updatable') {
+      const filterParam = params.get('filter');
+      if (filterParam === 'updatable' || filterParam === 'downloaded') {
         setFavSectionOpen(true);
-        setOnlyUpdatable(true);
+        setFavFilter(filterParam);
         setOpenFavGroups({ feed: true, app: true, docker: true, other: true });
       }
       const sub = params.get('submenu');
@@ -241,6 +243,11 @@ export default function MePanel() {
     [latestMap]
   );
 
+  const downloadedCount = useMemo(
+    () => favorites.filter((f) => Boolean(f.downloadedVersion?.trim())).length,
+    [favorites]
+  );
+
   const updatableCount = useMemo(
     () => favorites.filter((f) => isFavUpdatable(f)).length,
     [favorites, isFavUpdatable]
@@ -274,14 +281,15 @@ export default function MePanel() {
   const filteredFavorites = useMemo(() => {
     const q = favQuery.trim().toLowerCase();
     return favorites.filter((item) => {
-      if (onlyUpdatable && !isFavUpdatable(item)) return false;
+      if (favFilter === 'updatable' && !isFavUpdatable(item)) return false;
+      if (favFilter === 'downloaded' && !item.downloadedVersion?.trim()) return false;
       if (!q) return true;
       return (
         item.snapshot.title.toLowerCase().includes(q) ||
         item.snapshot.summary.toLowerCase().includes(q)
       );
     });
-  }, [favorites, favQuery, onlyUpdatable, isFavUpdatable]);
+  }, [favorites, favQuery, favFilter, isFavUpdatable]);
 
   const groupedFavorites = useMemo(() => {
     const groups: Array<{
@@ -303,9 +311,9 @@ export default function MePanel() {
     return groups.filter((g) => g.key !== 'other' || g.items.length > 0);
   }, [filteredFavorites]);
 
-  const jumpToFavorites = (updatableOnly: boolean) => {
+  const jumpToFavorites = (filter: FavFilter) => {
     setFavSectionOpen(true);
-    setOnlyUpdatable(updatableOnly);
+    setFavFilter(filter);
     setOpenFavGroups({ feed: true, app: true, docker: true, other: true });
     setTimeout(() => {
       favSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -476,7 +484,7 @@ export default function MePanel() {
     showToast(`当前已是最新版本 v${latest.appVersion}`);
   };
 
-  const appVersion = siteConfig?.appVersion || '2.0.0';
+  const appVersion = siteConfig?.appVersion || '2.1.0';
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig?.repoUrl);
   const safeGroupUrl = sanitizeHttpsUrl(
     siteConfig?.telegramGroupUrl || siteConfig?.telegramFeedbackUrl
@@ -502,43 +510,59 @@ export default function MePanel() {
 
   return (
     <div className="space-y-3.5">
-      {/* 1. 顶部 2 格交互统计：已收藏数量 + 可更新应用数量（无当前版本） */}
-      <section className="grid grid-cols-2 gap-2.5">
+      {/* 1. 顶部 3 格交互统计：已收藏 + 已下载 + 可更新 */}
+      <section className="grid grid-cols-3 gap-2">
         <button
           type="button"
-          onClick={() => jumpToFavorites(false)}
-          className="nw-card nw-card-press border p-3.5 text-left space-y-1"
+          onClick={() => jumpToFavorites('all')}
+          className="nw-card nw-card-press border p-3 text-left space-y-1 min-w-0"
         >
-          <div className="text-xs font-medium" style={{ color: 'var(--nw-muted)' }}>
+          <div className="text-[11px] font-medium truncate" style={{ color: 'var(--nw-muted)' }}>
             已收藏
           </div>
-          <div className="text-2xl font-bold nw-num leading-none" style={{ color: 'var(--nw-text)' }}>
+          <div className="text-xl font-bold nw-num leading-none" style={{ color: 'var(--nw-text)' }}>
             {favorites.length}
           </div>
           <div className="text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
-            点击展开收藏夹明细
+            收藏明细
           </div>
         </button>
 
         <button
           type="button"
-          onClick={() => jumpToFavorites(true)}
-          className="nw-card nw-card-press border p-3.5 text-left space-y-1"
+          onClick={() => jumpToFavorites('downloaded')}
+          className="nw-card nw-card-press border p-3 text-left space-y-1 min-w-0"
+        >
+          <div className="text-[11px] font-medium truncate" style={{ color: 'var(--nw-muted)' }}>
+            已下载
+          </div>
+          <div className="text-xl font-bold nw-num leading-none" style={{ color: 'var(--nw-text)' }}>
+            {downloadedCount}
+          </div>
+          <div className="text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
+            已记版本
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => jumpToFavorites('updatable')}
+          className="nw-card nw-card-press border p-3 text-left space-y-1 min-w-0"
           style={{
             borderColor: updatableCount > 0 ? 'var(--nw-gold-border)' : 'var(--nw-border)'
           }}
         >
-          <div className="text-xs font-medium" style={{ color: 'var(--nw-muted)' }}>
-            可更新应用
+          <div className="text-[11px] font-medium truncate" style={{ color: 'var(--nw-muted)' }}>
+            可更新
           </div>
           <div
-            className="text-2xl font-bold nw-num leading-none"
+            className="text-xl font-bold nw-num leading-none"
             style={{ color: updatableCount > 0 ? 'var(--nw-gold)' : 'var(--nw-text)' }}
           >
             {updatableCount}
           </div>
           <div className="text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
-            {updatableCount > 0 ? '点击筛选待更新条目' : '已下载版本均已比对'}
+            {updatableCount > 0 ? '点此查看' : '均已最新'}
           </div>
         </button>
       </section>
@@ -595,13 +619,13 @@ export default function MePanel() {
         {favSectionOpen && (
           <div className="pt-2.5 border-t space-y-3" style={{ borderColor: 'var(--nw-border)' }}>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
-                  onClick={() => setOnlyUpdatable(false)}
+                  onClick={() => setFavFilter('all')}
                   className="px-2.5 py-1 rounded-full text-xs transition-colors"
                   style={
-                    !onlyUpdatable
+                    favFilter === 'all'
                       ? {
                           backgroundColor: 'var(--nw-gold)',
                           color: 'var(--nw-gold-fg)',
@@ -617,10 +641,29 @@ export default function MePanel() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setOnlyUpdatable(true)}
+                  onClick={() => setFavFilter('downloaded')}
                   className="px-2.5 py-1 rounded-full text-xs transition-colors nw-num"
                   style={
-                    onlyUpdatable
+                    favFilter === 'downloaded'
+                      ? {
+                          backgroundColor: 'var(--nw-gold)',
+                          color: 'var(--nw-gold-fg)',
+                          fontWeight: 600
+                        }
+                      : {
+                          backgroundColor: 'var(--nw-pill)',
+                          color: 'var(--nw-muted)'
+                        }
+                  }
+                >
+                  已下载（{downloadedCount}）
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFavFilter('updatable')}
+                  className="px-2.5 py-1 rounded-full text-xs transition-colors nw-num"
+                  style={
+                    favFilter === 'updatable'
                       ? {
                           backgroundColor: 'var(--nw-gold)',
                           color: 'var(--nw-gold-fg)',
@@ -660,12 +703,18 @@ export default function MePanel() {
             {filteredFavorites.length === 0 ? (
               <div className="py-4 text-center space-y-1 text-xs" style={{ color: 'var(--nw-muted)' }}>
                 <p className="font-medium" style={{ color: 'var(--nw-text)' }}>
-                  {onlyUpdatable ? '当前没有检测到待更新应用' : '还没有匹配的收藏条目'}
+                  {favFilter === 'updatable'
+                    ? '当前没有检测到待更新应用'
+                    : favFilter === 'downloaded'
+                      ? '当前还没有记录已下载的应用'
+                      : '还没有匹配的收藏条目'}
                 </p>
                 <p>
-                  {onlyUpdatable
+                  {favFilter === 'updatable'
                     ? '所有已记录下载版本的条目均已是目录最新版本，或尚未通过下载入藏记录版本号。'
-                    : '去「应用」或「私服」点亮星标或下载应用，即可保存到本地并检测更新。'}
+                    : favFilter === 'downloaded'
+                      ? '在「应用」点击「获取」打开外链时会自动记录当前下载版本，便于后续追踪更新。'
+                      : '去「应用」或「私服」点亮星标或下载应用，即可保存到本地并检测更新。'}
                 </p>
               </div>
             ) : (

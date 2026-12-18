@@ -1,16 +1,15 @@
 # STATE — 新世界当前状态
 
-更新：2026-12-18 19:45 +07（Antigravity · v2.0.0 发现页去标签/全文展开、三页左右滑屏、极简线条图标与iPhone桌面缓存修复、安卓功能增强与图标补齐、直链分享及软件源防重复收藏完工）
+更新：2026-12-18 21:00 +07（Antigravity · v2.1.0 发现应用动态去重星标并改软件分类/展开详情、应用与私服卡片重构、私服取消按用途单行平铺、我的页三格统计含已下载、站内更新轻弹窗上线）
 
 - 线上：https://newworld.finn199502.workers.dev（隔离CF账号 Workers Static Assets，不绑主域名）
-- 仓库：capbeard/newworld main（版本 `2.0.0`；`ENABLE_PIPELINE=true` 定时管线已开启，Secrets 已接入）
-- 本轮完成清单（v2.0.0 交互与全端细节收官）：
-  1. **发现页去标签 + 全文展开 + 简化「原帖」**：`DiscoverFeed.tsx` 去掉卡片内「科技新闻/应用动态/Docker 动态」分类胶囊；`sync-feed.mjs` 为 TG/RSS/V2EX 条目写入完整正文 `detail`，新闻卡底部「原帖」前增加「展开 / 收起」查看全文按钮，所有原帖链接统一简化为「原帖」。
-  2. **三页左右滑动切换**：新增 `src/lib/useSwipeTabs.ts`，发现页、应用页、私服页均支持左右滑动切页签，并自动避开横向胶囊条防误触。
-  3. **Apple Store 风格简化魔方图标 + iPhone PWA 图标缓存修复**：重绘极简线条魔方 `icon.svg` 并光栅化全套 PNG；为萌系「一家三口小猪」补充 `piggy-180.png`/`192.png`/`512.png`；`manifest.webmanifest`、`AppLayout.astro` 统一带 `?v=20` 版本号并补充 `apple-touch-icon-precomposed`；`sw.js` 升级至 `nw-cache-v23`。
-  4. **安卓平台保留功能增强 + 补齐 APK 图标**：`AppsHub.tsx` 取消安卓切走限制，切换安卓后「功能增强」继续可用；`sync-android.mjs` 为全部 56 款安卓高星开源应用补齐 GitHub 组织 `iconUrl`（加载失败回退首字母占位）。
-  5. **应用直链分享（微信兼容）+ 软件源收藏去重**：`AppsHub.tsx` `handleShareApp` 改回直链下载 URL（镜像开启时自动带前缀）并以纯文本 `{ text: "${name} v${ver}\n${directUrl}" }` 调用 `navigator.share`；`storage.ts` 按标准化名称/`bundleId`/URL 统一去重，`CustomSourcesPanel.tsx` 每款软件源应用均新增防重复「收藏 / 已收藏」按钮。
+- 仓库：capbeard/newworld main（版本 `2.1.0`；`ENABLE_PIPELINE=true` 定时管线已开启，Secrets 已接入）
+- 本轮完成清单（v2.1.0 卡片密度与交互收敛）：
+  1. **发现 → 应用动态卡片精简与可展开**：`sync-feed.mjs` 将二级列表里与右上角星数重复的 `GitHub 星标 / 项目热度` 改为 `软件分类：<分类名>` 并补充 `detail` 正文（同步清洗历史与归档条目）；`DiscoverFeed.tsx` 将「去应用获取」简化为「获取」，为应用动态增加「展开 / 收起」查看完整更新说明、全量要点与背景备注。
+  2. **应用页卡片重构**：`AppsHub.tsx` 将「获取」移至卡片右下角，右上角展示紧凑星标胶囊（与发现页对齐）；元信息行去掉冗余的 `GitHub 官方发布` 固定前缀，直接显示 `版本 · 体积 · 更新时间`。
+  3. **私服页卡片重构 + 取消「按用途」二层标签**：`SelfhostHub.tsx` 将收藏与展开移至卡片右下角，右上角采用紧凑 GitHub / Docker Hub 小图标 + 数量徽标，原指标行改为项目更新日期（`更新于 X 前（YYYY-MM-DD）`）+ 难度 + 体积 + 镜像名；移除「按用途」Tab，将「双榜热门」与 6 个用途分类统一合并为单行横向可滑页签。
+  4. **站内发现新版弹窗提醒（诚实边界说明）**：`AppLayout.astro` 在检测到已下载应用存在新版本且非 `/me` 页时，于底栏上方弹出可关闭的会话级玻璃提示条（`#nw-update-popup`），点击「立即查看」直达 `/me?filter=updatable`；纯静态前端无后端推送服务无法在杀进程/关浏览器后下发 OS 通知，离线推送保持 Telegram Bot 路线。
+  5. **我的页顶部三格统计**：`MePanel.tsx` 顶部升级为 `已收藏 / 已下载 / 可更新` 三格统计卡，收藏夹筛选新增 `已下载（N）` 胶囊并支持 `?filter=downloaded` 直达。
 - 待办：
-  1. iPhone 测试若仍显示旧桌面图标，需先移除旧桌面快捷方式并在 Safari 删除站点缓存（或无痕）重添以拉取 `?v=20` 新图标
-  2. Muse 线上 390px 验收全 10 项改动
+  1. Muse 线上 390px 验收 v2.1.0 改动
 - 分工：Antigravity 负责前端与开源管线；Muse 负责线上验收与运维发布；站长拍板

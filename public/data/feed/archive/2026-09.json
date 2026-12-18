@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T12:50:57.570Z",
+  "updatedAt": "2026-12-18T13:36:36.962Z",
   "month": "2026-09",
   "items": [
     {
@@ -10,9 +10,10 @@
       "title": "Droid-ify v0.7.8 同步动态",
       "updateSummary": "v0.7.8 · 采用现代 Material 3 界面的 F-Droid 第三方开源客",
       "summary": "采用现代 Material 3 界面的 F-Droid 第三方开源客户端，索引刷新速度更快。（APK 体积约 5.7 MB）",
+      "detail": "采用现代 Material 3 界面的 F-Droid 第三方开源客户端，索引刷新速度更快。 版本与包体：v0.7.8（5.7 MB） 发布渠道：GitHub 官方发布",
       "keyPoints": [
         "版本与包体：v0.7.8 · 5.7 MB",
-        "GitHub 星标：7,930 Stars",
+        "软件分类：效率工具",
         "渠道来源：GitHub 官方发布，支持跳转应用页下载"
       ],
       "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",

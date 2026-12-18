@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T12:50:57.568Z",
+  "updatedAt": "2026-12-18T13:36:36.959Z",
   "month": "2026-11",
   "items": [
     {
@@ -10,9 +10,10 @@
       "title": "HermesEnabler v1.0 发布更新",
       "updateSummary": "v1.0 · Enable Hermès Watch Faces on any A",
       "summary": "Enable Hermès Watch Faces on any Apple Watch（包体约 0.9 MB）",
+      "detail": "Enable Hermès Watch Faces on any Apple Watch 最新版本：v1.0（包体 0.9 MB） 发布渠道：GitHub Releases",
       "keyPoints": [
         "当前版本：v1.0 · 包体 0.9 MB",
-        "项目热度：2,917 Stars",
+        "软件分类：效率工具",
         "发布渠道：GitHub Releases，可前往应用页获取直链"
       ],
       "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
@@ -39,7 +40,7 @@
       "summary": "下载 App Store 的历史版本与已下架应用（包体约 47.7 MB）",
       "keyPoints": [
         "当前版本：v2.3.5 · 包体 47.7 MB",
-        "项目热度：3,444 Stars",
+        "软件分类：效率工具",
         "发布渠道：GitHub Releases，可前往应用页获取直链"
       ],
       "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
@@ -61,11 +62,11 @@
       "id": "dhub-hub-lucky-2026-11-12",
       "category": "docker",
       "title": "gdy666/lucky 容器镜像同步更新",
-      "updateSummary": "官方镜像同步构建 · 累计拉取 350.0万",
-      "summary": "Docker Hub 仓库 gdy666/lucky 推送了最新镜像构建（当前累计拉取 3,500,472 次）。",
+      "updateSummary": "官方镜像同步构建 · 累计拉取 350.1万",
+      "summary": "Docker Hub 仓库 gdy666/lucky 推送了最新镜像构建（当前累计拉取 3,500,654 次）。",
       "keyPoints": [
         "镜像标识：gdy666/lucky",
-        "累计拉取：3,500,472 次 · 8,482 Stars",
+        "累计拉取：3,500,654 次 · 8,482 Stars",
         "建议结合只读目录挂载与反代安全使用，前往私服可复制 Compose。"
       ],
       "background": "由 Docker Hub 配置化订阅源监测镜像更新动态。",
@@ -79,7 +80,7 @@
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
       "stars": 8482,
-      "pulls": 3500472,
+      "pulls": 3500654,
       "popularityScore": 11754,
       "publishedAt": "2026-11-12T13:58:12.683886Z",
       "targetId": "docker:lucky",

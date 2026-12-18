@@ -399,7 +399,7 @@ export default function DiscoverFeed() {
       return { href: `/selfhost?project=${encodeURIComponent(tid)}`, label: '去私服部署' };
     }
     if (tid && (tid.startsWith('ios:') || tid.startsWith('android:') || item.category === 'app')) {
-      return { href: `/apps?app=${encodeURIComponent(tid)}`, label: '去应用获取' };
+      return { href: `/apps?app=${encodeURIComponent(tid)}`, label: '获取' };
     }
     if (item.guideSlug) {
       return { href: `/guides/${item.guideSlug}`, label: '看关联教程' };
@@ -561,23 +561,29 @@ export default function DiscoverFeed() {
             const isExpanded = Boolean(expandedIds[item.id]);
             const bodySummary = formatBodySummary(item.summary || item.updateSummary, item.title);
             const fullBody =
-              item.category === 'news'
+              item.category === 'news' || item.category === 'app'
                 ? formatFullBody(item.detail || item.summary || item.updateSummary, item.title)
                 : bodySummary;
-            const canExpandNews =
-              item.category === 'news' &&
-              fullBody.length > 0 &&
-              (fullBody.length > bodySummary.length ||
-                bodySummary.endsWith('…') ||
-                bodySummary.length >= 90);
-            const followState =
-              item.category === 'app' || item.category === 'docker'
-                ? getItemFollowState(item, followLookup)
-                : null;
             const versionPoints =
               item.category === 'app' || item.category === 'docker'
                 ? (item.keyPoints || []).filter(Boolean).slice(0, 3)
                 : [];
+            const canExpand =
+              item.category === 'news'
+                ? fullBody.length > 0 &&
+                  (fullBody.length > bodySummary.length ||
+                    bodySummary.endsWith('…') ||
+                    bodySummary.length >= 90)
+                : item.category === 'app' &&
+                  Boolean(
+                    (fullBody && fullBody.length > bodySummary.length) ||
+                      versionPoints.length > 0 ||
+                      item.background
+                  );
+            const followState =
+              item.category === 'app' || item.category === 'docker'
+                ? getItemFollowState(item, followLookup)
+                : null;
             const heatBadge =
               item.heatLabel ||
               (item.category === 'app' && formatCompactCount(item.stars)
@@ -697,10 +703,15 @@ export default function DiscoverFeed() {
                             className="mt-1.5 w-1 h-1 rounded-full shrink-0"
                             style={{ backgroundColor: 'var(--nw-gold)' }}
                           />
-                          <span className="line-clamp-1">{kp}</span>
+                          <span className={isExpanded ? 'leading-relaxed' : 'line-clamp-1'}>{kp}</span>
                         </li>
                       ))}
                     </ul>
+                  )}
+                  {item.category === 'app' && isExpanded && item.background && (
+                    <p className="text-[11px] leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
+                      {item.background}
+                    </p>
                   )}
                 </div>
 
@@ -723,7 +734,7 @@ export default function DiscoverFeed() {
                         <ChevronRight size={13} />
                       </a>
                     )}
-                    {canExpandNews && (
+                    {canExpand && (
                       <button
                         type="button"
                         aria-expanded={isExpanded}

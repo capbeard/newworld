@@ -14,6 +14,14 @@ import {
   writeJsonPretty
 } from './lib.mjs';
 
+const APP_CATEGORY_LABELS = {
+  media: '影音阅读',
+  tool: '效率工具',
+  proxy: '网络代理',
+  game: '游戏娱乐',
+  other: '实用软件'
+};
+
 function shortUrlHash(url) {
   return createHash('sha1').update(String(url || '')).digest('hex').slice(0, 12);
 }
@@ -514,10 +522,18 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
         : '';
 
     const rawDesc = stripEmoji(app.summary || '').trim();
+    const catLabel = APP_CATEGORY_LABELS[app.category] || '实用软件';
     const richDesc =
       sizeMb && rawDesc.length > 0 && rawDesc.length < 70
         ? `${rawDesc}（包体约 ${sizeMb}）`
-        : rawDesc || `GitHub 高星开源 iOS 应用${sizeMb ? `，安装包体积约 ${sizeMb}` : ''}，点击下方前往应用页获取直链。`;
+        : rawDesc || `GitHub 高星开源 iOS 应用${sizeMb ? `，安装包体积约 ${sizeMb}` : ''}，点击下方获取直链。`;
+    const detailText = [
+      rawDesc,
+      cleanVer ? `最新版本：v${cleanVer}${sizeMb ? `（包体 ${sizeMb}）` : ''}` : '',
+      ch?.label ? `发布渠道：${ch.label}` : ''
+    ]
+      .filter(Boolean)
+      .join('\n');
 
     generated.push({
       id: `rel-ios-${app.canonicalId}-${cleanVer || 'latest'}`,
@@ -526,9 +542,10 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
       title: `${stripEmoji(app.name)}${cleanVer ? ` v${cleanVer}` : ''} 发布更新`,
       updateSummary: `${cleanVer ? `v${cleanVer} · ` : ''}${cleanAppSummary || 'GitHub 开源 iOS 应用新版本'}`.slice(0, 48),
       summary: richDesc.slice(0, 140),
+      ...(detailText ? { detail: detailText } : {}),
       keyPoints: [
         cleanVer ? `当前版本：v${cleanVer}${sizeMb ? ` · 包体 ${sizeMb}` : ''}` : 'GitHub 开源版本持续更新',
-        stars > 0 ? `项目热度：${stars.toLocaleString()} Stars` : `功能摘要：${cleanAppSummary || '开源 iOS 工具'}`,
+        `软件分类：${catLabel}`,
         ch?.label ? `发布渠道：${ch.label}，可前往应用页获取直链` : '支持进入应用页核对更新记录与下载直链'
       ],
       background: '按高星热度与发布时间自动追踪热门开源 iOS 应用动态。',
@@ -574,10 +591,18 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
         : '';
 
     const rawDesc = stripEmoji(app.summary || '').trim();
+    const catLabel = APP_CATEGORY_LABELS[app.category] || '实用软件';
     const richDesc =
       sizeMb && rawDesc.length > 0 && rawDesc.length < 70
         ? `${rawDesc}（APK 体积约 ${sizeMb}）`
-        : rawDesc || `开源安卓项目持续维护更新${sizeMb ? `，APK 约 ${sizeMb}` : ''}，可前往应用页获取直链。`;
+        : rawDesc || `开源安卓项目持续维护更新${sizeMb ? `，APK 约 ${sizeMb}` : ''}，可点击获取直链。`;
+    const detailText = [
+      rawDesc,
+      `版本与包体：${verLabel}${sizeMb ? `（${sizeMb}）` : ''}`,
+      ch?.label ? `发布渠道：${ch.label}` : ''
+    ]
+      .filter(Boolean)
+      .join('\n');
 
     generated.push({
       id: `rel-android-${app.canonicalId}-${cleanVer || String(app.updatedAt).slice(0, 10)}`,
@@ -586,12 +611,11 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
       title: `${stripEmoji(app.name)} ${verLabel} 同步动态`,
       updateSummary: `${verLabel} · ${cleanAppSummary || '安卓高星开源项目维护更新'}`.slice(0, 48),
       summary: richDesc.slice(0, 140),
+      ...(detailText ? { detail: detailText } : {}),
       keyPoints: [
         `版本与包体：${verLabel}${sizeMb ? ` · ${sizeMb}` : ''}`,
-        stars > 0
-          ? `GitHub 星标：${stars.toLocaleString()} Stars`
-          : '开源项目直链发布，可在应用页查看历史更新',
-        ch?.label ? `渠道来源：${ch.label}，支持跳转应用页下载` : '点击下方前往应用页获取 APK 直链'
+        `软件分类：${catLabel}`,
+        ch?.label ? `渠道来源：${ch.label}，支持跳转应用页下载` : '点击下方获取 APK 直链'
       ],
       background: '按高星热度阈值与最近发布自动追踪安卓高星开源应用。',
       sources: [
@@ -821,15 +845,24 @@ function sanitizeFeedItem(item, lookup, metricsIndex) {
       .trim();
   }
 
+  let cleanedKeyPoints = Array.isArray(item.keyPoints)
+    ? item.keyPoints.map((k) => cleanHtmlText(String(k))).filter(Boolean)
+    : undefined;
+  if (category === 'app' && Array.isArray(cleanedKeyPoints)) {
+    const catText = `软件分类：${metaStat?.categoryLabel || '实用软件'}`;
+    const mapped = cleanedKeyPoints.map((kp) =>
+      /^(?:GitHub\s*星标|项目热度)[：:]/i.test(kp) ? catText : kp
+    );
+    cleanedKeyPoints = [...new Set(mapped)];
+  }
+
   const next = {
     ...item,
     category,
     title: cleanedTitle,
     summary: cleanedSummary,
     ...(item.detail ? { detail: cleanHtmlText(String(item.detail)) } : {}),
-    ...(Array.isArray(item.keyPoints)
-      ? { keyPoints: item.keyPoints.map((k) => cleanHtmlText(String(k))).filter(Boolean) }
-      : {}),
+    ...(cleanedKeyPoints ? { keyPoints: cleanedKeyPoints } : {}),
     ...(item.background ? { background: cleanHtmlText(String(item.background)) } : {}),
     sources: cleanSources
   };
@@ -859,7 +892,11 @@ function buildMetricsIndex(iosData, androidData, dockerData) {
   for (const a of [...(iosData?.items || []), ...(androidData?.items || [])]) {
     if (!a?.canonicalId) continue;
     const stars = typeof a.stars === 'number' ? a.stars : 0;
-    if (stars > 0) index.set(a.canonicalId, { stars, popularityScore: stars });
+    const categoryLabel = APP_CATEGORY_LABELS[a.category] || '实用软件';
+    index.set(a.canonicalId, {
+      ...(stars > 0 ? { stars, popularityScore: stars } : {}),
+      categoryLabel
+    });
   }
   for (const d of dockerData?.items || []) {
     if (!d?.canonicalId) continue;
@@ -948,18 +985,23 @@ async function main() {
     const info = await fetchGitHubMetrics(gh.ownerRepo);
     if (info?.latestVersion && info?.releaseUrl) {
       const stat = gh.targetId ? metricsIndex.get(gh.targetId) : undefined;
+      const itemCategory = gh.category || 'app';
+      const cleanRelVer = cleanVersionNumber(info.latestVersion);
       liveNews.push({
-        id: `ghrel-${gh.id}-${cleanVersionNumber(info.latestVersion)}`,
-        category: gh.category || 'app',
+        id: `ghrel-${gh.id}-${cleanRelVer}`,
+        category: itemCategory,
         ...(gh.platform ? { platform: gh.platform } : {}),
-        title: `${gh.ownerRepo.split('/')[1]} v${cleanVersionNumber(info.latestVersion)} 发布更新`,
-        updateSummary: `v${cleanVersionNumber(info.latestVersion)} 正式发布，点击查看变更日志或一键获取`,
-        summary: `开源项目 ${gh.ownerRepo} 在 GitHub 发布新版本 v${cleanVersionNumber(info.latestVersion)}，可跳转官方 Release 页面核对变更日志。`,
+        title: `${gh.ownerRepo.split('/')[1]} v${cleanRelVer} 发布更新`,
+        updateSummary: `v${cleanRelVer} 正式发布，点击查看变更日志或一键获取`,
+        summary: `开源项目 ${gh.ownerRepo} 在 GitHub 发布新版本 v${cleanRelVer}，可跳转官方 Release 页面核对变更日志。`,
+        detail: `开源项目 ${gh.ownerRepo} 在 GitHub 发布新版本 v${cleanRelVer}。\n${stat?.categoryLabel ? `软件分类：${stat.categoryLabel}\n` : ''}可点击下方「获取」跳转详情页，或点击「原帖」查看完整 Release 说明。`,
         keyPoints: [
-          `最新版本：v${cleanVersionNumber(info.latestVersion)}`,
-          ...(typeof info.stars === 'number' || stat?.stars
-            ? [`GitHub 星标：${(info.stars ?? stat?.stars ?? 0).toLocaleString()} Stars`]
-            : []),
+          `最新版本：v${cleanRelVer}`,
+          ...(itemCategory === 'app'
+            ? [`软件分类：${stat?.categoryLabel || '效率工具'}`]
+            : typeof info.stars === 'number' || stat?.stars
+              ? [`GitHub 星标：${(info.stars ?? stat?.stars ?? 0).toLocaleString()} Stars`]
+              : []),
           '来自 GitHub Releases 官方仓库动态，支持跳转核对变更说明。'
         ],
         background: '由 GitHub Releases 配置化订阅源自动生成动态提示。',

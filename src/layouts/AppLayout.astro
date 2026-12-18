@@ -125,6 +125,39 @@ const navItems = [
         <slot />
       </main>
 
+      <!-- 站内发现新版本轻提示条（单次会话可关闭） -->
+      <div
+        id="nw-update-popup"
+        role="status"
+        aria-live="polite"
+        class="hidden fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-[456px] rounded-2xl border px-3.5 py-2.5 shadow-lg nw-glass items-center justify-between gap-2.5"
+        style="border-color: var(--nw-gold-border);"
+      >
+        <div class="min-w-0 flex items-center gap-2 text-xs">
+          <span class="w-2 h-2 rounded-full bg-red-500 shrink-0" aria-hidden="true"></span>
+          <span id="nw-update-popup-text" class="truncate font-medium" style="color: var(--nw-text);">
+            发现可更新应用
+          </span>
+        </div>
+        <div class="shrink-0 flex items-center gap-1.5">
+          <a
+            href="/me?filter=updatable"
+            class="px-2.5 py-1 rounded-full text-[11px] font-semibold"
+            style="background-color: var(--nw-gold); color: var(--nw-gold-fg);"
+          >
+            立即查看
+          </a>
+          <button
+            id="nw-update-popup-close"
+            type="button"
+            class="px-2 py-1 rounded-full border text-[11px]"
+            style="background-color: var(--nw-surface); border-color: var(--nw-border); color: var(--nw-muted);"
+          >
+            稍后
+          </button>
+        </div>
+      </div>
+
       <!-- 底部四 Tab 悬浮毛玻璃导航（发现 → 应用 → 私服 → 我的） -->
       <nav
         aria-label="主导航"
@@ -239,6 +272,8 @@ const navItems = [
         function applyMeBadgeCount(count) {
           var badge = document.getElementById('nw-me-badge');
           var link = document.getElementById('nw-nav-me');
+          var popup = document.getElementById('nw-update-popup');
+          var popupText = document.getElementById('nw-update-popup-text');
           var n = Number(count) || 0;
           if (badge) {
             if (n > 0) badge.classList.remove('hidden');
@@ -247,6 +282,35 @@ const navItems = [
           if (link) {
             link.setAttribute('href', n > 0 ? '/me?filter=updatable' : '/me');
           }
+          if (popup) {
+            var dismissed = false;
+            try {
+              dismissed = sessionStorage.getItem('nw:update-popup-dismissed') === '1';
+            } catch (e) {}
+            var onMePage = window.location.pathname === '/me' || window.location.pathname === '/me/';
+            if (n > 0 && !onMePage && !dismissed) {
+              if (popupText) popupText.textContent = '发现 ' + n + ' 款已下载应用有新版本';
+              popup.classList.remove('hidden');
+              popup.classList.add('flex');
+            } else {
+              popup.classList.add('hidden');
+              popup.classList.remove('flex');
+            }
+          }
+        }
+
+        var popupCloseBtn = document.getElementById('nw-update-popup-close');
+        if (popupCloseBtn) {
+          popupCloseBtn.addEventListener('click', function () {
+            try {
+              sessionStorage.setItem('nw:update-popup-dismissed', '1');
+            } catch (e) {}
+            var popupEl = document.getElementById('nw-update-popup');
+            if (popupEl) {
+              popupEl.classList.add('hidden');
+              popupEl.classList.remove('flex');
+            }
+          });
         }
 
         function parseVerParts(v) {

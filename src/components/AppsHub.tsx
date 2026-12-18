@@ -54,6 +54,13 @@ type AppsTab = 'trending' | 'sources' | 'enhancements';
 
 const APPS_PAGE_SIZE = 20;
 
+function formatCompactCount(num?: number): string | null {
+  if (typeof num !== 'number' || num <= 0) return null;
+  if (num >= 100000000) return `${(num / 100000000).toFixed(1)}亿`;
+  if (num >= 10000) return `${(num / 10000).toFixed(1)}万`;
+  return num.toLocaleString();
+}
+
 function formatShortDate(iso?: string): string {
   if (!iso) return '';
   const d = new Date(iso);
@@ -390,6 +397,20 @@ export default function AppsHub() {
       app.versionDate || app.updatedAt || primary?.releasedAt || primary?.lastCheckedAt;
     const shortDate = formatShortDate(timeSource);
     const sizeText = formatPackageSize(primary?.sizeBytes);
+    const starsText = formatCompactCount(app.stars);
+    const rawVersion = primary?.version || app.latestVersion || '';
+    const versionText = rawVersion
+      ? /^v/i.test(rawVersion)
+        ? rawVersion
+        : `v${rawVersion}`
+      : '版本见发布页';
+    const metaLine = [
+      versionText,
+      sizeText ? `体积 ${sizeText}` : '体积见发布页',
+      timeSource ? `${formatRelativeTime(timeSource)}${shortDate ? `（${shortDate}）` : ''}` : ''
+    ]
+      .filter(Boolean)
+      .join(' · ');
 
     return (
       <article
@@ -468,39 +489,27 @@ export default function AppsHub() {
             </div>
           </div>
 
-          <div className="shrink-0">
-            <button
-              type="button"
-              onClick={() => setActiveApp(app)}
-              className="px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm transition-transform active:scale-95"
+          {starsText && (
+            <span
+              className="shrink-0 px-2 py-0.5 rounded-full border text-[11px] font-medium nw-num"
               style={{
-                backgroundColor: 'var(--nw-gold)',
-                color: 'var(--nw-gold-fg)'
+                backgroundColor: 'var(--nw-surface)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-muted)'
               }}
             >
-              获取
-            </button>
-          </div>
+              {starsText} 星
+            </span>
+          )}
         </div>
 
         <div
           className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t text-xs"
           style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
         >
-          <span className="truncate nw-num">
-            {primary
-              ? `${primary.label}${primary.version ? ` v${primary.version}` : app.latestVersion ? ` v${app.latestVersion}` : ''}`
-              : '渠道信息'}
-            {` · ${sizeText ? `体积 ${sizeText}` : '体积见发布页'}`}
-            {timeSource
-              ? ` · ${formatRelativeTime(timeSource)}${shortDate ? `（${shortDate}）` : ''}`
-              : ''}
-          </span>
+          <span className="min-w-0 truncate nw-num">{metaLine}</span>
 
-          <div className="shrink-0 flex items-center gap-1.5">
-            {typeof app.stars === 'number' && app.stars > 0 && (
-              <span className="nw-num mr-0.5">{app.stars.toLocaleString()} 星标</span>
-            )}
+          <div className="ml-auto shrink-0 flex items-center gap-1.5">
             <button
               type="button"
               aria-label={`分享 ${app.name}`}
@@ -538,6 +547,17 @@ export default function AppsHub() {
             >
               <Bookmark size={11} fill={isFav ? 'currentColor' : 'none'} />
               <span>{isFav ? '已收藏' : '收藏'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveApp(app)}
+              className="px-3 py-1 rounded-full text-xs font-semibold shadow-sm transition-transform active:scale-95"
+              style={{
+                backgroundColor: 'var(--nw-gold)',
+                color: 'var(--nw-gold-fg)'
+              }}
+            >
+              获取
             </button>
           </div>
         </div>

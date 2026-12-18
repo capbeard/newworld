@@ -142,3 +142,10 @@
 - Apple Store 风格线条图标与桌面缓存破除：重绘极简等轴测圆角线条魔方 `icon.svg` 并渲染全尺寸 PNG；为小猪萌系主题同步生成 `piggy-180/192/512.png` 兼容 iOS `apple-touch-icon`；`manifest.webmanifest` 与 `AppLayout.astro` 统一带 `?v=20` 并新增 `apple-touch-icon-precomposed` 解决 iPhone 添加桌面旧图标缓存问题。
 - 安卓生态与直链分享闭环：取消安卓端隐藏「功能增强」限制，确保切换安卓平台后脚本仓库继续展示；`sync-android.mjs` 自动为 56 款高星安卓应用补齐 GitHub 组织头像 `iconUrl`；`AppsHub` 分享改用 `{ text: "${appName} v${ver}\n${directUrl}" }` 分享直链兼容 iOS 微信。
 - 软件源收藏与全局去重：`storage.ts` 按平台 + 标准化应用名 / `bundleId` / URL 统一判重，并在 `CustomSourcesPanel.tsx` 为软件源应用增加「收藏 / 已收藏」按钮，杜绝同一软件跨源重复收藏；`sw.js` 升级至 `nw-cache-v23`。
+
+## 2026-12-18 (v2.1.0)：卡片视觉去重收敛 + 私服单行平铺 + 站内更新轻弹窗
+
+- 发现 → 应用动态去重与可展开：`sync-feed.mjs` 将二级列表里与右上角星数重复的 `GitHub 星标 / 项目热度` 改为 `软件分类：<分类名>` 并输出 `detail` 正文（历史归档同步清洗）；`DiscoverFeed.tsx` 将跳转链接简化为「获取」并支持「展开 / 收起」完整更新说明。
+- 应用与私服卡片动作统一：两页均将高频主操作（应用「获取」/ 私服「收藏」+「展开」）统一收纳到卡片底部右下角，卡片右上角仅保留轻量指标（应用星标胶囊 / 私服 GitHub + Docker Hub 紧凑图标计数），同时去掉应用元信息冗余 `GitHub 官方发布` 前缀、私服释放行展示容器更新日期。
+- 私服单行标签栏：取消「按用途」中间层级，直接在「双榜热门」后单行平铺 6 个用途分类并支持左右滑动切换。
+- 站内更新弹窗与三格统计：`AppLayout.astro` 增加会话级可关闭站内更新提醒条（纯静态无服务端 VAPID 推送能力，离线通知仍走 Telegram Bot）；`MePanel.tsx` 顶部升级为 `已收藏 / 已下载 / 可更新` 三格统计；`sw.js` 升级至 `nw-cache-v24`。
