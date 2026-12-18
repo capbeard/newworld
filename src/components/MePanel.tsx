@@ -346,7 +346,7 @@ export default function MePanel() {
     showToast(`当前已是最新版本 v${latest.appVersion}`);
   };
 
-  const appVersion = siteConfig?.appVersion || '1.1.0';
+  const appVersion = siteConfig?.appVersion || '1.2.1';
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig?.repoUrl);
   const safeGroupUrl = sanitizeHttpsUrl(
     siteConfig?.telegramGroupUrl || siteConfig?.telegramFeedbackUrl
@@ -473,7 +473,9 @@ export default function MePanel() {
           <div className="divide-y" style={{ borderColor: 'var(--nw-border)' }}>
             {filteredFavorites.map((fav) => {
               const safeUrl = sanitizeHttpsUrl(fav.snapshot.url);
-              const latestInfo = latestMap[fav.canonicalId];
+              const latestInfo =
+                latestMap[fav.canonicalId] ||
+                (fav.snapshot.targetId ? latestMap[fav.snapshot.targetId] : undefined);
               const verStatus = compareVersions(fav.downloadedVersion, latestInfo?.version);
               const linkedFeed =
                 feedMap[fav.snapshot.feedId || fav.id] || feedMap[fav.canonicalId];

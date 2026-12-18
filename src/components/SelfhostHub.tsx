@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Bookmark,
   BookOpen,
+  CheckCircle2,
   ChevronDown,
   ChevronRight,
   ChevronUp,
+  Compass,
   Copy,
   ExternalLink,
   RefreshCw,
@@ -11,13 +14,13 @@ import {
   Search,
   ShieldCheck,
   Sparkles,
-  Star,
   X
 } from 'lucide-react';
 import CuratedServicesSection from './CuratedServicesSection';
 import OnboardingModal from './OnboardingModal';
 import {
   fetchDockerProjects,
+  fetchSelfhostRoadmap,
   fetchSiteConfig,
   sortDockerByDualRank
 } from '@/lib/data';
@@ -37,6 +40,7 @@ import {
   USE_CASE_META,
   type DockerProject,
   type GuideSummary,
+  type SelfhostRoadmapResponse,
   type SiteConfig,
   type UseCaseId,
   type UserPrefs
@@ -46,7 +50,7 @@ interface Props {
   guidesMap: Record<string, GuideSummary>;
 }
 
-type SelfhostTab = 'dual' | 'curated' | 'usecases';
+type SelfhostTab = 'dual' | 'usecases' | 'roadmap';
 
 const DOCKER_PAGE_SIZE = 20;
 
@@ -71,6 +75,7 @@ export default function SelfhostHub({ guidesMap }: Props) {
   const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
   const [siteConfig, setSiteConfig] = useState<SiteConfig | null>(null);
   const [projects, setProjects] = useState<DockerProject[]>([]);
+  const [roadmap, setRoadmap] = useState<SelfhostRoadmapResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -142,12 +147,14 @@ export default function SelfhostHub({ guidesMap }: Props) {
       else setLoading(true);
       setError(null);
       try {
-        const [cfg, res] = await Promise.all([
+        const [cfg, res, roadmapRes] = await Promise.all([
           fetchSiteConfig(),
-          fetchDockerProjects(bypassCache)
+          fetchDockerProjects(bypassCache),
+          fetchSelfhostRoadmap(bypassCache)
         ]);
         setSiteConfig(cfg);
         setProjects(res.items);
+        if (roadmapRes) setRoadmap(roadmapRes);
 
         if (!handledDeepLinkRef.current && typeof window !== 'undefined') {
           handledDeepLinkRef.current = true;
@@ -190,8 +197,6 @@ export default function SelfhostHub({ guidesMap }: Props) {
     }
   };
 
-  const curatorName = siteConfig?.curatorName || 'capbeard';
-
   const useCaseCounts = useMemo(() => {
     const counts: Record<UseCaseId, number> = {
       media: 0,
@@ -211,11 +216,9 @@ export default function SelfhostHub({ guidesMap }: Props) {
 
   const visibleProjects = useMemo(() => {
     const base =
-      activeTab === 'curated'
-        ? projects.filter((p) => p.featured)
-        : activeTab === 'usecases'
-          ? projects.filter((p) => p.useCases.includes(selectedUseCase))
-          : sortDockerByDualRank(projects);
+      activeTab === 'usecases'
+        ? projects.filter((p) => p.useCases.includes(selectedUseCase))
+        : sortDockerByDualRank(projects);
 
     if (!debouncedQuery) return base;
     return base.filter(
@@ -234,7 +237,7 @@ export default function SelfhostHub({ guidesMap }: Props) {
     () => visibleProjects.slice(0, visibleCount),
     [visibleProjects, visibleCount]
   );
-  const hasMoreProjects = visibleCount < visibleProjects.length;
+  const hasMoreProjects = activeTab !== 'roadmap' && visibleCount < visibleProjects.length;
 
   useEffect(() => {
     const el = loadMoreRef.current;
@@ -309,8 +312,8 @@ export default function SelfhostHub({ guidesMap }: Props) {
 
   const primaryTabs: Array<{ id: SelfhostTab; label: string }> = [
     { id: 'dual', label: '双榜热门' },
-    { id: 'curated', label: `${curatorName} 精选` },
-    { id: 'usecases', label: '按用途' }
+    { id: 'usecases', label: '按用途' },
+    { id: 'roadmap', label: '入门路线' }
   ];
 
   return (
@@ -403,54 +406,72 @@ export default function SelfhostHub({ guidesMap }: Props) {
         )}
       </div>
 
-      {/* 站内搜索 + GitHub Docker 搜索 */}
-      <div className="space-y-2">
-        <div className="flex items-center gap-2">
-          <div className="relative flex-1 min-w-0">
-            <Search
-              size={13}
-              className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-              style={{ color: 'var(--nw-muted)' }}
-            />
-            <input
-              type="search"
-              value={searchInput}
-              onChange={(e) => {
-                setSearchInput(e.target.value);
-                if (!e.target.value.trim()) setGhState(null);
-              }}
-              placeholder="搜索站内容器项目或 GitHub Docker 仓库..."
-              className="w-full pl-8 pr-3 py-2 rounded-xl border text-xs outline-none"
-              style={{
-                backgroundColor: 'var(--nw-card)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-text)'
-              }}
-            />
+      {/* 站内搜索 + GitHub Docker 搜索（入门路线页隐藏以保持聚焦） */}
+      {activeTab !== 'roadmap' && (
+        <div className="space-y-2">
+          <div className="flex items-center gap-2">
+            <div className="relative flex-1 min-w-0">
+              <Search
+                size={13}
+                className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                style={{ color: 'var(--nw-muted)' }}
+              />
+              <input
+                type="search"
+                value={searchInput}
+                onChange={(e) => {
+                  setSearchInput(e.target.value);
+                  if (!e.target.value.trim()) setGhState(null);
+                }}
+                placeholder="搜索站内容器项目或 GitHub Docker 仓库..."
+                className="w-full pl-8 pr-3 py-2 rounded-xl border text-xs outline-none"
+                style={{
+                  backgroundColor: 'var(--nw-card)',
+                  borderColor: 'var(--nw-border)',
+                  color: 'var(--nw-text)'
+                }}
+              />
+            </div>
+
+            {searchInput.trim() && (
+              <button
+                type="button"
+                onClick={() => void handleGitHubSearch()}
+                disabled={ghState?.loading}
+                className="shrink-0 px-3 py-2 rounded-xl border text-xs font-medium disabled:opacity-60"
+                style={{
+                  backgroundColor: 'var(--nw-surface)',
+                  borderColor: 'var(--nw-border)',
+                  color: 'var(--nw-text)'
+                }}
+              >
+                {ghState?.loading ? '搜索中' : '搜 GitHub'}
+              </button>
+            )}
           </div>
 
-          {searchInput.trim() && (
+          {!loading && !error && (
             <button
               type="button"
-              onClick={() => void handleGitHubSearch()}
-              disabled={ghState?.loading}
-              className="shrink-0 px-3 py-2 rounded-xl border text-xs font-medium disabled:opacity-60"
+              onClick={() => setActiveTab('roadmap')}
+              className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs transition-colors"
               style={{
-                backgroundColor: 'var(--nw-surface)',
-                borderColor: 'var(--nw-border)',
+                backgroundColor: 'var(--nw-card)',
+                borderColor: 'var(--nw-gold-border)',
                 color: 'var(--nw-text)'
               }}
             >
-              {ghState?.loading ? '搜索中' : '搜 GitHub'}
+              <span className="inline-flex items-center gap-1.5 min-w-0 truncate">
+                <Compass size={13} style={{ color: 'var(--nw-gold)' }} className="shrink-0" />
+                <span className="truncate">
+                  新手先看：选机 → 装系统 → 网络 → 备份 → 首个容器（5 步入门路线）
+                </span>
+              </span>
+              <span className="shrink-0 font-medium" style={{ color: 'var(--nw-gold)' }}>
+                查看 &rsaquo;
+              </span>
             </button>
           )}
-        </div>
-
-        {activeTab === 'dual' && !loading && !error && (
-          <div className="text-xs" style={{ color: 'var(--nw-muted)' }}>
-            按 GitHub 星标与 Docker Hub 拉取量预留排序（当前为种子清单，运营段管线替换实时双榜）
-          </div>
-        )}
 
         {ghState && (
           <section
@@ -539,13 +560,23 @@ export default function SelfhostHub({ guidesMap }: Props) {
                           type="button"
                           aria-label="收藏 GitHub 项目"
                           onClick={() => handleToggleGhFav(hit)}
-                          className="shrink-0 p-1.5 rounded-lg border"
-                          style={{
-                            borderColor: 'var(--nw-border)',
-                            color: isFav ? 'var(--nw-gold)' : 'var(--nw-muted)'
-                          }}
+                          className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-xs font-medium"
+                          style={
+                            isFav
+                              ? {
+                                  backgroundColor: 'var(--nw-gold-soft)',
+                                  borderColor: 'var(--nw-gold-border)',
+                                  color: 'var(--nw-gold)'
+                                }
+                              : {
+                                  backgroundColor: 'var(--nw-surface)',
+                                  borderColor: 'var(--nw-border)',
+                                  color: 'var(--nw-muted)'
+                                }
+                          }
                         >
-                          <Star size={13} fill={isFav ? 'currentColor' : 'none'} />
+                          <Bookmark size={11} fill={isFav ? 'currentColor' : 'none'} />
+                          <span>{isFav ? '已收藏' : '收藏'}</span>
                         </button>
                       </div>
                       <div
@@ -574,7 +605,8 @@ export default function SelfhostHub({ guidesMap }: Props) {
             )}
           </section>
         )}
-      </div>
+        </div>
+      )}
 
       {/* 骨架屏 */}
       {loading && (
@@ -618,8 +650,164 @@ export default function SelfhostHub({ guidesMap }: Props) {
         </div>
       )}
 
+      {/* 独立入门路线视图（选机 → 装系统 → 网络 → 备份 → 首个容器） */}
+      {!loading && !error && activeTab === 'roadmap' && (
+        <div className="space-y-3">
+          <div
+            className="rounded-2xl border p-3.5 space-y-1.5"
+            style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-gold-border)' }}
+          >
+            <div className="flex items-center gap-1.5 text-sm font-semibold">
+              <Compass size={15} style={{ color: 'var(--nw-gold)' }} />
+              <span>{roadmap?.title || '私服零基础五步入门路线'}</span>
+            </div>
+            <p className="text-xs leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
+              {roadmap?.subtitle ||
+                '前置条件独立成线：选机 → 装系统 → 网络 → 备份 → 首个容器。旗舰教程由 AI 撰写，通用文档均标注外部出处与日期。'}
+            </p>
+          </div>
+
+          {(roadmap?.steps || []).map((step) => (
+            <section
+              key={step.id}
+              className="rounded-2xl border p-3.5 space-y-2.5"
+              style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+            >
+              <div className="space-y-0.5">
+                <h2 className="text-sm font-semibold">{step.title}</h2>
+                <p className="text-xs font-medium" style={{ color: 'var(--nw-gold)' }}>
+                  {step.subtitle}
+                </p>
+              </div>
+
+              <p className="text-xs leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
+                {step.summary}
+              </p>
+
+              {step.checklist && step.checklist.length > 0 && (
+                <ul className="space-y-1 text-xs" style={{ color: 'var(--nw-text)' }}>
+                  {step.checklist.map((pt, i) => (
+                    <li key={i} className="flex items-start gap-1.5 leading-relaxed">
+                      <CheckCircle2
+                        size={13}
+                        className="shrink-0 mt-0.5"
+                        style={{ color: 'var(--nw-gold)' }}
+                      />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {step.flagshipGuides && step.flagshipGuides.length > 0 && (
+                <div className="space-y-1.5 pt-1">
+                  <div className="text-xs font-medium">站内旗舰教程</div>
+                  {step.flagshipGuides.map((fg) => {
+                    const gMeta = guidesMap[fg.slug];
+                    return (
+                      <a
+                        key={fg.slug}
+                        href={`/guides/${fg.slug}`}
+                        className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs transition-colors"
+                        style={{
+                          backgroundColor: 'var(--nw-surface)',
+                          borderColor: 'var(--nw-border)',
+                          color: 'var(--nw-text)'
+                        }}
+                      >
+                        <div className="min-w-0 space-y-0.5">
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <BookOpen
+                              size={13}
+                              style={{ color: 'var(--nw-gold)' }}
+                              className="shrink-0"
+                            />
+                            <span className="font-medium truncate">{gMeta?.title || fg.title}</span>
+                          </div>
+                          <div className="text-xs" style={{ color: 'var(--nw-muted)' }}>
+                            {fg.originLabel} · 更新于 {gMeta?.updatedAt || fg.updatedAt}
+                          </div>
+                        </div>
+                        <ChevronRight size={13} style={{ color: 'var(--nw-muted)' }} className="shrink-0" />
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
+
+              {step.aggregatedDocs && step.aggregatedDocs.length > 0 && (
+                <div className="space-y-1.5 pt-1">
+                  <div className="text-xs font-medium">外部通用教程聚合（保留来源与日期）</div>
+                  {step.aggregatedDocs.map((doc) => {
+                    const safeDocUrl = sanitizeHttpsUrl(doc.url);
+                    if (!safeDocUrl) return null;
+                    return (
+                      <a
+                        key={safeDocUrl}
+                        href={safeDocUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block px-3 py-2 rounded-xl border text-xs space-y-0.5"
+                        style={{
+                          backgroundColor: 'var(--nw-bg)',
+                          borderColor: 'var(--nw-border)',
+                          color: 'var(--nw-text)'
+                        }}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-medium truncate">{doc.title}</span>
+                          <ExternalLink size={12} className="shrink-0" style={{ color: 'var(--nw-muted)' }} />
+                        </div>
+                        <p className="leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
+                          {doc.summary}
+                        </p>
+                        <div style={{ color: 'var(--nw-muted)' }}>
+                          来源：{doc.sourceName} · 日期：{doc.publishedDate}
+                        </div>
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
+
+              {step.aiPrompt && (
+                <button
+                  type="button"
+                  onClick={() => void copyText(step.aiPrompt!, '已复制 AI 备份巡检提示词')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium"
+                  style={{
+                    backgroundColor: 'var(--nw-surface)',
+                    borderColor: 'var(--nw-border)',
+                    color: 'var(--nw-text)'
+                  }}
+                >
+                  <Sparkles size={12} style={{ color: 'var(--nw-gold)' }} />
+                  <span>复制 AI 备份规划提示词</span>
+                </button>
+              )}
+
+              {step.ctaAction === 'dual' && (
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('dual')}
+                  className="w-full py-2 rounded-xl text-xs font-semibold"
+                  style={{
+                    backgroundColor: 'var(--nw-gold)',
+                    color: 'var(--nw-gold-fg)'
+                  }}
+                >
+                  {step.ctaLabel || '前往双榜挑第一个容器'}
+                </button>
+              )}
+            </section>
+          ))}
+
+          <CuratedServicesSection services={siteConfig?.curatedServices} placement="selfhost" />
+        </div>
+      )}
+
       {/* 空状态 */}
-      {!loading && !error && visibleProjects.length === 0 && (
+      {!loading && !error && activeTab !== 'roadmap' && visibleProjects.length === 0 && (
         <div
           className="rounded-2xl border p-5 text-center space-y-2.5 text-xs"
           style={{
@@ -652,8 +840,8 @@ export default function SelfhostHub({ guidesMap }: Props) {
         </div>
       )}
 
-      {/* 容器卡片列表（教程挂在容器卡片上，不单独平铺） */}
-      {!loading && !error && visibleProjects.length > 0 && (
+      {/* 容器卡片列表（仅保留 Compose / AI 部署词 / 避坑，彻底去掉底部教程链接） */}
+      {!loading && !error && activeTab !== 'roadmap' && visibleProjects.length > 0 && (
         <div className="space-y-2.5">
           <div className="flex items-center justify-between text-xs" style={{ color: 'var(--nw-muted)' }}>
             <span>共 {visibleProjects.length} 款开源容器</span>
@@ -665,9 +853,6 @@ export default function SelfhostHub({ guidesMap }: Props) {
             const safeRepoUrl = sanitizeHttpsUrl(project.githubRepo || project.repoUrl);
             const starsText = formatCompactCount(project.githubStars);
             const pullsText = formatCompactCount(project.dockerPulls);
-            const attachedGuides = (project.guideSlugs || [])
-              .map((slug) => guidesMap[slug])
-              .filter(Boolean);
 
             return (
               <article
@@ -726,15 +911,25 @@ export default function SelfhostHub({ guidesMap }: Props) {
                       type="button"
                       aria-label={isFav ? '取消收藏容器' : '收藏容器'}
                       onClick={() => handleToggleFav(project)}
-                      className={`p-1.5 rounded-lg border ${
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-medium transition-colors ${
                         popId === project.canonicalId ? 'nw-pop' : ''
                       }`}
-                      style={{
-                        borderColor: 'var(--nw-border)',
-                        color: isFav ? 'var(--nw-gold)' : 'var(--nw-muted)'
-                      }}
+                      style={
+                        isFav
+                          ? {
+                              backgroundColor: 'var(--nw-gold-soft)',
+                              borderColor: 'var(--nw-gold-border)',
+                              color: 'var(--nw-gold)'
+                            }
+                          : {
+                              backgroundColor: 'var(--nw-surface)',
+                              borderColor: 'var(--nw-border)',
+                              color: 'var(--nw-muted)'
+                            }
+                      }
                     >
-                      <Star size={14} fill={isFav ? 'currentColor' : 'none'} />
+                      <Bookmark size={12} fill={isFav ? 'currentColor' : 'none'} />
+                      <span>{isFav ? '已收藏' : '收藏'}</span>
                     </button>
 
                     <button
@@ -745,7 +940,7 @@ export default function SelfhostHub({ guidesMap }: Props) {
                           prev === project.canonicalId ? null : project.canonicalId
                         )
                       }
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs"
                       style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
                     >
                       <span>{isExpanded ? '收起' : '展开'}</span>
@@ -807,33 +1002,6 @@ export default function SelfhostHub({ guidesMap }: Props) {
                     <span>复制 AI 部署词</span>
                   </button>
                 </div>
-
-                {/* 挂在容器卡片上的附带教程 */}
-                {attachedGuides.length > 0 && (
-                  <div
-                    className="pt-2 border-t space-y-1.5"
-                    style={{ borderColor: 'var(--nw-border)' }}
-                  >
-                    {attachedGuides.map((g) => (
-                      <a
-                        key={g.slug}
-                        href={`/guides/${g.slug}`}
-                        className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl border text-xs transition-colors"
-                        style={{
-                          backgroundColor: 'var(--nw-surface)',
-                          borderColor: 'var(--nw-border)',
-                          color: 'var(--nw-text)'
-                        }}
-                      >
-                        <div className="flex items-center gap-1.5 min-w-0">
-                          <BookOpen size={13} style={{ color: 'var(--nw-gold)' }} className="shrink-0" />
-                          <span className="truncate font-medium">附带教程：{g.title}</span>
-                        </div>
-                        <ChevronRight size={13} style={{ color: 'var(--nw-muted)' }} className="shrink-0" />
-                      </a>
-                    ))}
-                  </div>
-                )}
 
                 {/* 展开详情 */}
                 {isExpanded && (
@@ -973,10 +1141,6 @@ export default function SelfhostHub({ guidesMap }: Props) {
             )}
           </div>
         </div>
-      )}
-
-      {!loading && !error && activeTab === 'curated' && (
-        <CuratedServicesSection services={siteConfig?.curatedServices} placement="selfhost" />
       )}
 
       {hydrated && prefs.onboarding.selfhost === 'pending' && (

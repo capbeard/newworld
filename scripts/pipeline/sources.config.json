@@ -1,6 +1,8 @@
 {
   "version": 2,
-  "maxFeedItems": 80,
+  "maxFeedItems": 100,
+  "tgLimitPerChannel": 20,
+  "rssLimitPerFeed": 10,
   "iosUpstreamUrl": "https://raw.githubusercontent.com/capbeard/ipa-source/main/lcsign.json",
   "iosExtraSources": {
     "altGalleryUrl": "https://raw.githubusercontent.com/bebound/AltGallery/master/all-apps.json",

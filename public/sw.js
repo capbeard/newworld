@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nw-cache-v11';
+const CACHE_NAME = 'nw-cache-v12';
 const APP_SHELL = [
   '/',
   '/apps',
@@ -12,7 +12,8 @@ const APP_SHELL = [
   '/data/apps/ios.json',
   '/data/apps/android.json',
   '/data/apps/enhancements.json',
-  '/data/apps/docker.json'
+  '/data/apps/docker.json',
+  '/data/selfhost/roadmap.json'
 ];
 
 self.addEventListener('install', (event) => {

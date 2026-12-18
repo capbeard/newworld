@@ -66,7 +66,7 @@ function summarizePostText(rawText) {
   };
 }
 
-function parseTelegramChannelHtml(html, channel, adKeywords) {
+function parseTelegramChannelHtml(html, channel, adKeywords, limit = 20) {
   if (!html) return [];
   const avatarMatch = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i);
   const channelAvatar =
@@ -112,10 +112,10 @@ function parseTelegramChannelHtml(html, channel, adKeywords) {
     });
   }
 
-  return results.slice(-15).reverse();
+  return results.slice(-limit).reverse();
 }
 
-function parseRssFeedXml(xml, feedCfg, adKeywords, limit = 5) {
+function parseRssFeedXml(xml, feedCfg, adKeywords, limit = 10) {
   if (!xml) return [];
   const matches = xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [];
   const parsed = [];
@@ -456,24 +456,30 @@ async function main() {
 
   const existingItems = Array.isArray(existingFeed?.items) ? existingFeed.items : [];
   const adKeywords = Array.isArray(cfg.adKeywords) ? cfg.adKeywords : [];
-  const maxFeedItems = typeof cfg.maxFeedItems === 'number' ? cfg.maxFeedItems : 80;
+  const maxFeedItems = typeof cfg.maxFeedItems === 'number' ? cfg.maxFeedItems : 100;
+  const defaultTgLimit = typeof cfg.tgLimitPerChannel === 'number' ? cfg.tgLimitPerChannel : 20;
+  const defaultRssLimit = typeof cfg.rssLimitPerFeed === 'number' ? cfg.rssLimitPerFeed : 10;
 
   const liveNews = [];
 
-  // 1. Public Telegram channels (up to 15 per channel)
+  // 1. Public Telegram channels (configurable per-channel limit, default 20)
   for (const ch of cfg.telegramChannels || []) {
     if (!ch.enabled || !ch.handle) continue;
+    const chLimit = typeof ch.limit === 'number' ? ch.limit : defaultTgLimit;
     const html = await fetchTextSafe(`https://t.me/s/${ch.handle}`);
-    const parsed = parseTelegramChannelHtml(html, ch, adKeywords);
+    const parsed = parseTelegramChannelHtml(html, ch, adKeywords, chLimit);
     liveNews.push(...parsed);
   }
 
-  // 2. All configured RSS tech feeds (concurrently in chunks of 5, up to 5 items each)
+  // 2. All configured RSS tech feeds (concurrently in chunks of 5, configurable per-feed limit, default 10)
   const enabledRss = (cfg.rssFeeds || []).filter((r) => r.enabled && r.url);
   for (let i = 0; i < enabledRss.length; i += 5) {
     const chunk = enabledRss.slice(i, i + 5);
     const parsedGroups = await Promise.all(
-      chunk.map(async (rss) => parseRssFeedXml(await fetchTextSafe(rss.url), rss, adKeywords, 5))
+      chunk.map(async (rss) => {
+        const rssLimit = typeof rss.limit === 'number' ? rss.limit : defaultRssLimit;
+        return parseRssFeedXml(await fetchTextSafe(rss.url), rss, adKeywords, rssLimit);
+      })
     );
     for (const g of parsedGroups) liveNews.push(...g);
   }

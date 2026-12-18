@@ -1,23 +1,15 @@
 # STATE — 新世界当前状态
 
-更新：2026-12-18 12:30 +07（Antigravity · v1.2.0 内容扩充与分页懒加载完工）
+更新：2026-12-18 12:48 +07（Antigravity · v1.2.1 内容扩充 v2 与结构修正完工）
 
 - 线上：https://newworld.finn199502.workers.dev（隔离CF账号 Workers Static Assets，不绑主域名）
-- 仓库：capbeard/newworld main（版本 `1.2.0`；`ENABLE_PIPELINE=true` 定时管线已开启，Secrets 已接入）
-- 本轮完成清单（v1.2.0 内容扩充）：
-  1. **信息流日更 50+ 与无限滚动**：
-     - `sources.config.json` 启用 10 个科技 RSS 源（少数派/爱范儿/V2EX/IT之家/阮一峰周刊/小众软件/Solidot/机核/蓝点网/开源中国）、TG 双频道（`zaihuapd`、`me888888888888`，广告过滤+去重+摘要+原帖外链，不抓全文）、Hacker News / Product Hunt 精选中文速览，以及 iOS/安卓/Docker 全目录更新动态。
-     - `sync-feed.mjs` 主信息流保留最新 80 条，溢出自动写入 `public/data/feed/archive/YYYY-MM.json`。
-     - `DiscoverFeed.tsx` 实现首屏 20 条分页 + `IntersectionObserver` 无限滚动与自动串联月份归档，手动刷新展示「已刷新，新增 N 条动态」或「已是最新，暂无新增动态」。
-  2. **应用目录扩充（iOS 160+ / 安卓 55+）**：
-     - `sync-ios.mjs` 合并 `lcsign.json`（保留 29 款精选/非官方边界与 `versionDate`）与 `AltGallery` 开源直链并批量同步 GitHub 星标，总量扩展至 161 款。
-     - `sync-android.mjs` 扩展至 55 款高星开源安卓项目（覆盖影音/工具/代理/游戏，`featured: false`，同步真实星标、Release APK 与 `versionDate`）。
-     - `AppsHub.tsx` 新增 20 款/页分页懒加载 + 无限滚动，保留分类快速筛选与「最近更新」排序。
-  3. **私服容器扩充（58 款 · 六类每类 9+）**：
-     - `sync-docker.mjs` 扩展至 58 款开源容器，`media`/`proxy`/`ai`/`storage`/`smarthome`/`ops` 六大用途每类不少于 9 款，均保留双榜真实星标/拉取量与官方镜像徽章。
-     - `SelfhostHub.tsx` 新增 20 款/页分页懒加载 + 无限滚动，并在「按用途」标签展示各类实时计数。
-  4. **每小时调度与失败告警**：
-     - `.github/workflows/sync-data.yml` 更新为每小时 `15 * * * *` 执行，维持 `public/data` 无变化不提交，新增 `if: failure()` 执行 `alert-failure.mjs` 向 `t.me/newworld_app` 发送失败告警；`site.json` 完整保留站长官方频道/群组/Bot 配置并升级版本号至 `1.2.0`，`sw.js` 升级 `nw-cache-v11`。
+- 仓库：capbeard/newworld main（版本 `1.2.1`；`ENABLE_PIPELINE=true` 定时管线已开启，Secrets 已接入）
+- 本轮完成清单（v1.2.1 内容扩充 v2 + 结构修正）：
+  1. **信息流单源上限提高**：`sources.config.json` 将 `maxFeedItems` 提高至 `100`，新增 `tgLimitPerChannel: 20` 与 `rssLimitPerFeed: 10`，`sync-feed.mjs` 已实跑同步 **96 条**动态 + 2 个历史归档月份，结合 20 条/页无限滚动与刷新新增提示。
+  2. **取消应用/私服 `capbeard 精选` 区**：`AppsHub.tsx` 与 `SelfhostHub.tsx` 均移除「精选」标签页；`capbeard` 的 `lcsign.json` 仅作为「我的软件源」公开推荐预设供勾选添加；应用页 iOS 161 款 / 安卓 56 款分页懒加载正常。
+  3. **私服卡片去教程杂讯 + 独立「入门路线」**：容器卡片彻底去掉底部教程链接，仅保留 Compose / AI 部署词 / 避坑清单；新增独立 `public/data/selfhost/roadmap.json` 与私服页「入门路线」标签（选机 → 装系统 → 网络 → 备份 → 首个容器），明确区隔「旗舰教程 · AI 撰写」与「外部通用教程聚合（来源+日期）」。
+  4. **发现页收藏闭环修复与标签样式回归**：`DiscoverFeed.tsx` 收藏写入统一按 `type: 'feed'` + `feedId` 入库（保留 `targetId` 关联与动态置顶），彻底解决应用/容器动态收藏后在「我的收藏 · 动态」缺失的问题；发现、应用、私服三页卡片收藏按钮全部改回 `Bookmark` 标签胶囊样式。
+  5. **每小时调度与缓存同步**：`.github/workflows/sync-data.yml` 保持 `15 * * * *` 每小时调度、`if: failure()` TG 告警、无 diff 不提交；`site.json` 升级 `1.2.1`，`sw.js` 升级 `nw-cache-v12` 并预缓存 `roadmap.json`。
 - 待办：
-  1. Muse 线上 390px 复验 v1.2.0 扩充后信息流分页、iOS 100+/安卓 50+、私服 50+ 六类及刷新新增提示
+  1. Muse 线上 390px 复验 v1.2.1 结构修正（无精选区、独立入门路线、私服卡去杂讯、发现页收藏入「动态」闭环、收藏标签样式）
 - 分工：Antigravity 负责前端与开源管线；Muse 负责线上验收与运维发布；站长拍板

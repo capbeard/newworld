@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Bookmark,
   ChevronRight,
   Copy,
   ExternalLink,
   RefreshCw,
   RotateCcw,
   Sparkles,
-  Star,
   X
 } from 'lucide-react';
 import {
@@ -172,13 +172,18 @@ export default function DiscoverFeed() {
   const activePlatform: 'ios' | 'android' =
     prefs.platform === 'android' ? 'android' : 'ios';
 
+  const isFeedSaved = useCallback(
+    (item: FeedItem): boolean => favoriteKeys.has(`feed:${item.id}`),
+    [favoriteKeys]
+  );
+
   const isItemFav = useCallback(
     (item: FeedItem): boolean => {
+      if (isFeedSaved(item)) return true;
       const tid = item.targetId || item.appId;
-      if (tid && favoriteKeys.has(tid)) return true;
-      return favoriteKeys.has(`feed:${item.id}`);
+      return Boolean(tid && favoriteKeys.has(tid));
     },
-    [favoriteKeys]
+    [favoriteKeys, isFeedSaved]
   );
 
   const orderedItems = useMemo(() => {
@@ -218,17 +223,11 @@ export default function DiscoverFeed() {
     e.stopPropagation();
     const tid = item.targetId || item.appId;
     const primaryUrl = sanitizeHttpsUrl(item.sources[0]?.url);
-    const favType =
-      tid?.startsWith('docker:')
-        ? 'docker'
-        : tid?.startsWith('ios:') || tid?.startsWith('android:')
-          ? 'app'
-          : 'feed';
 
     const saved = toggleFavorite({
-      type: favType,
-      id: tid || item.id,
-      canonicalId: tid || `feed:${item.id}`,
+      type: 'feed',
+      id: item.id,
+      canonicalId: `feed:${item.id}`,
       snapshot: {
         title: item.title,
         summary: item.summary,
@@ -238,12 +237,13 @@ export default function DiscoverFeed() {
         background: item.background || item.detail,
         sourceName: item.sources[0]?.name,
         publishedAt: item.publishedAt,
-        feedId: item.id
+        feedId: item.id,
+        ...(tid ? { targetId: tid } : {})
       }
     });
     setPopId(item.id);
     setTimeout(() => setPopId((prev) => (prev === item.id ? null : prev)), 260);
-    showToast(saved ? '已加入收藏夹（含动态优先置顶）' : '已取消收藏');
+    showToast(saved ? '已加入「我的收藏 · 动态」并置顶' : '已取消收藏');
   };
 
   const nextArchiveMonth = useMemo(() => {
@@ -356,13 +356,23 @@ export default function DiscoverFeed() {
                 });
                 showToast(saved ? '已收藏该容器' : '已取消收藏');
               }}
-              className="shrink-0 p-1.5 rounded-lg border"
-              style={{
-                borderColor: 'var(--nw-border)',
-                color: isFav ? 'var(--nw-gold)' : 'var(--nw-muted)'
-              }}
+              className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-xs font-medium"
+              style={
+                isFav
+                  ? {
+                      backgroundColor: 'var(--nw-gold-soft)',
+                      borderColor: 'var(--nw-gold-border)',
+                      color: 'var(--nw-gold)'
+                    }
+                  : {
+                      backgroundColor: 'var(--nw-card)',
+                      borderColor: 'var(--nw-border)',
+                      color: 'var(--nw-muted)'
+                    }
+              }
             >
-              <Star size={13} fill={isFav ? 'currentColor' : 'none'} />
+              <Bookmark size={11} fill={isFav ? 'currentColor' : 'none'} />
+              <span>{isFav ? '已收藏' : '收藏'}</span>
             </button>
           </div>
 
@@ -457,13 +467,23 @@ export default function DiscoverFeed() {
                 });
                 showToast(saved ? '已收藏该应用' : '已取消收藏');
               }}
-              className="shrink-0 p-1.5 rounded-lg border"
-              style={{
-                borderColor: 'var(--nw-border)',
-                color: isFav ? 'var(--nw-gold)' : 'var(--nw-muted)'
-              }}
+              className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-xs font-medium"
+              style={
+                isFav
+                  ? {
+                      backgroundColor: 'var(--nw-gold-soft)',
+                      borderColor: 'var(--nw-gold-border)',
+                      color: 'var(--nw-gold)'
+                    }
+                  : {
+                      backgroundColor: 'var(--nw-card)',
+                      borderColor: 'var(--nw-border)',
+                      color: 'var(--nw-muted)'
+                    }
+              }
             >
-              <Star size={13} fill={isFav ? 'currentColor' : 'none'} />
+              <Bookmark size={11} fill={isFav ? 'currentColor' : 'none'} />
+              <span>{isFav ? '已收藏' : '收藏'}</span>
             </button>
           </div>
 
@@ -647,7 +667,8 @@ export default function DiscoverFeed() {
         <div className="space-y-2.5">
           {displayedItems.map((item) => {
             const meta = FEED_CATEGORY_META[item.category] || FEED_CATEGORY_META.news;
-            const isFav = isItemFav(item);
+            const feedSaved = isFeedSaved(item);
+            const isPinned = isItemFav(item);
             const primarySource = item.sources[0];
             const safeSourceLink = sanitizeSafeHref(primarySource?.url);
             const extraSources = item.sources.length > 1 ? ` · +${item.sources.length - 1} 源` : '';
@@ -664,11 +685,11 @@ export default function DiscoverFeed() {
                 className="rounded-2xl border p-3.5 space-y-2.5 cursor-pointer transition-colors"
                 style={{
                   backgroundColor: 'var(--nw-card)',
-                  borderColor: isFav ? 'var(--nw-gold-border)' : 'var(--nw-border)'
+                  borderColor: isPinned ? 'var(--nw-gold-border)' : 'var(--nw-border)'
                 }}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 min-w-0">
+                  <div className="flex items-center gap-1.5 min-w-0 flex-1">
                     <span
                       className="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border"
                       style={{
@@ -680,7 +701,7 @@ export default function DiscoverFeed() {
                       {meta.label}
                     </span>
 
-                    {isFav && (
+                    {isPinned && (
                       <span
                         className="shrink-0 px-1.5 py-0.5 rounded-full border text-xs"
                         style={{
@@ -689,7 +710,7 @@ export default function DiscoverFeed() {
                           borderColor: 'var(--nw-gold-border)'
                         }}
                       >
-                        已收藏优先
+                        置顶
                       </span>
                     )}
 
@@ -739,17 +760,27 @@ export default function DiscoverFeed() {
 
                   <button
                     type="button"
-                    aria-label={isFav ? '取消收藏' : '收藏'}
+                    aria-label={feedSaved ? '取消收藏' : '收藏'}
                     onClick={(e) => handleToggleFav(e, item)}
-                    className={`shrink-0 p-1.5 rounded-lg border transition-colors ${
+                    className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-medium transition-colors ${
                       popId === item.id ? 'nw-pop' : ''
                     }`}
-                    style={{
-                      borderColor: 'var(--nw-border)',
-                      color: isFav ? 'var(--nw-gold)' : 'var(--nw-muted)'
-                    }}
+                    style={
+                      feedSaved
+                        ? {
+                            backgroundColor: 'var(--nw-gold-soft)',
+                            borderColor: 'var(--nw-gold-border)',
+                            color: 'var(--nw-gold)'
+                          }
+                        : {
+                            backgroundColor: 'var(--nw-surface)',
+                            borderColor: 'var(--nw-border)',
+                            color: 'var(--nw-muted)'
+                          }
+                    }
                   >
-                    <Star size={14} fill={isFav ? 'currentColor' : 'none'} />
+                    <Bookmark size={12} fill={feedSaved ? 'currentColor' : 'none'} />
+                    <span>{feedSaved ? '已收藏' : '收藏'}</span>
                   </button>
                 </div>
 
@@ -898,14 +929,23 @@ export default function DiscoverFeed() {
               <button
                 type="button"
                 onClick={(e) => handleToggleFav(e, activeItem)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-medium shrink-0"
-                style={{
-                  borderColor: 'var(--nw-border)',
-                  color: isItemFav(activeItem) ? 'var(--nw-gold)' : 'var(--nw-text)'
-                }}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-medium shrink-0"
+                style={
+                  isFeedSaved(activeItem)
+                    ? {
+                        backgroundColor: 'var(--nw-gold-soft)',
+                        borderColor: 'var(--nw-gold-border)',
+                        color: 'var(--nw-gold)'
+                      }
+                    : {
+                        backgroundColor: 'var(--nw-surface)',
+                        borderColor: 'var(--nw-border)',
+                        color: 'var(--nw-text)'
+                      }
+                }
               >
-                <Star size={13} fill={isItemFav(activeItem) ? 'currentColor' : 'none'} />
-                <span>{isItemFav(activeItem) ? '已收藏' : '收藏'}</span>
+                <Bookmark size={12} fill={isFeedSaved(activeItem) ? 'currentColor' : 'none'} />
+                <span>{isFeedSaved(activeItem) ? '已收藏' : '收藏'}</span>
               </button>
             </div>
 

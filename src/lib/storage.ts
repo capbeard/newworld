@@ -149,7 +149,8 @@ function normalizeFavoriteItem(raw: unknown): FavoriteRecord | null {
         typeof snapRaw.sourceName === 'string' ? snapRaw.sourceName : undefined,
       publishedAt:
         typeof snapRaw.publishedAt === 'string' ? snapRaw.publishedAt : undefined,
-      feedId: typeof snapRaw.feedId === 'string' ? snapRaw.feedId : undefined
+      feedId: typeof snapRaw.feedId === 'string' ? snapRaw.feedId : undefined,
+      targetId: typeof snapRaw.targetId === 'string' ? snapRaw.targetId : undefined
     }
   };
 }
@@ -245,7 +246,13 @@ export function recordDownloadFavorite(record: {
     downloadedAt: now,
     snapshot: {
       ...record.snapshot,
-      url: safeUrl
+      url: safeUrl,
+      ...(existing?.snapshot.feedId && !record.snapshot.feedId
+        ? { feedId: existing.snapshot.feedId }
+        : {}),
+      ...(existing?.snapshot.targetId && !record.snapshot.targetId
+        ? { targetId: existing.snapshot.targetId }
+        : {})
     }
   };
 

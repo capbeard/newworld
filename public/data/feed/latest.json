@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T05:11:17.432Z",
+  "updatedAt": "2026-12-18T05:39:31.079Z",
   "archives": [
     "2026-12",
     "2026-11"
@@ -9,10 +9,10 @@
     {
       "id": "rss-rss-gcores-aHR0cHM6Ly93d3",
       "category": "news",
-      "title": "《全面战争：战锤40000》最新视频及《全面战争：中世纪3》新资讯公开",
-      "summary": "世嘉宣布，《全面战争》系列年末展示与分享直播回放现已于Creative Assembly官方Bilibili公开。本次直播涵盖《全面战争：战锤40000》、《全面战争：战锤3》，和《全面战争：中世纪3》的最新进展，以及与核心技术总监Roberto Geroli的问答环节。 <内嵌",
+      "title": "《魔界战记DISGAEA 7》全新DLC、《Nintendo Switch 2 Edition》、Steam版免",
+      "summary": "日本一宣布，史上最凶SRPG《DISGAEA 7》已于2026年12月17日（周四）开始发布全新DLC、Nintendo Switch 2 Edition，以及Steam版免费更新与DLC。 【日本一的人气角色参战！新DLC加入全新剧情】 《DISGAEA 7》新DLC已于今日1",
       "keyPoints": [
-        "世嘉宣布，《全面战争》系列年末展示与分享直播回放现已于Creative Assembly官方Bilibili公开。本次直播涵盖《全面战争：战锤40000》、《全面战争：战锤3》，和",
+        "日本一宣布，史上最凶SRPG《DISGAEA 7》已于2026年12月17日（周四）开始发布全新DLC、Nintendo Switch 2 Edition，以及Steam版免费更新",
         "来自 机核 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
       ],
       "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
@@ -20,11 +20,71 @@
         {
           "id": "rss-gcores",
           "name": "机核",
-          "url": "https://www.gcores.com/articles/223691"
+          "url": "https://www.gcores.com/articles/223693"
         }
       ],
       "sourceType": "rss",
-      "publishedAt": "2026-12-18T05:08:01.000Z"
+      "publishedAt": "2026-12-18T05:36:42.000Z"
+    },
+    {
+      "id": "rss-rss-v2ex-aHR0cHM6Ly93d3",
+      "category": "news",
+      "title": "[分享创造] 野心勃勃的计划，我要做一个全新的移动端操作系统，做华为也没做到的事。",
+      "summary": "https://github.com/619dev/velox-os 写代码的是 gpt 6.3 astra 欢迎大佬们多提意见",
+      "keyPoints": [
+        "https://github.com/619dev/velox-os 写代码的是 gpt 6.3 astra 欢迎大佬们多提意见",
+        "来自 V2EX 技术社区 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
+      ],
+      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
+      "sources": [
+        {
+          "id": "rss-v2ex",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265693#reply1"
+        }
+      ],
+      "sourceType": "rss",
+      "publishedAt": "2026-12-18T05:36:15.000Z"
+    },
+    {
+      "id": "rss-rss-landian-aHR0cHM6Ly93d3",
+      "category": "news",
+      "title": "[已修复] 安全实验室披露以色列间谍软件开发商利用微信零点击漏洞发起攻击",
+      "summary": "#安全资讯 公民实验室披露微信零点击漏洞，以色列间谍软件开发商开发完整攻击链用于间谍行动。目前漏洞已经完成修复，所以公民实验室才会发布详细的技术报告。此次事件涉及微信服务器 2 个漏洞和微信安卓版 4 个漏洞，攻击者只需要向目标发送好友申请即可。即使用户未同意好友申请也会被触发漏",
+      "keyPoints": [
+        "#安全资讯 公民实验室披露微信零点击漏洞，以色列间谍软件开发商开发完整攻击链用于间谍行动。目前漏洞已经完成修复，所以公民实验室才会发布详细的技术报告。此次事件涉及微信服务器 2 个",
+        "来自 蓝点网 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
+      ],
+      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156153.html"
+        }
+      ],
+      "sourceType": "rss",
+      "publishedAt": "2026-12-18T05:30:00.000Z"
+    },
+    {
+      "id": "rss-rss-ithome-aHR0cHM6Ly93d3",
+      "category": "news",
+      "title": "角色只有一条命：《魔兽世界》“无限”专家模式 2027 年 2 月 4 日上线",
+      "summary": "<p data-vmark=\"ed1f\">IT之家 12 月 18 日消息，《魔兽世界》官方当地时间 17 日宣布，《魔兽世界》：“无限”专家（硬核）模式将于太平洋标准时间 2027 年 2 月 4 日 15:00 上线。</p><p data-vmark=\"2e9c\" styl",
+      "keyPoints": [
+        "<p data-vmark=\"ed1f\">IT之家 12 月 18 日消息，《魔兽世界》官方当地时间 17 日宣布，《魔兽世界》：“无限”专家（硬核）模式将于太平洋标准时间 202",
+        "来自 IT之家 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
+      ],
+      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
+      "sources": [
+        {
+          "id": "rss-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/043/985.htm"
+        }
+      ],
+      "sourceType": "rss",
+      "publishedAt": "2026-12-18T05:29:05.000Z"
     },
     {
       "id": "rel-docker-esphome-2026-12-18",
@@ -114,26 +174,6 @@
       "targetId": "android:dev.imranr.obtainium.fdroid"
     },
     {
-      "id": "rss-rss-v2ex-aHR0cHM6Ly93d3",
-      "category": "news",
-      "title": "[独立开发者 ] 数字/LLM 产品 waffo/Paddle 收款，有啥好办法对付&#34;用(完)了 cre",
-      "summary": "客单价本来就小，credits 也便宜。 但是 waffo/Paddle 每单的手续费最少要 4 元($0.5), 怎么把赔了夫人又折手续费 这种情况降到最低呢？",
-      "keyPoints": [
-        "客单价本来就小，credits 也便宜。 但是 waffo/Paddle 每单的手续费最少要 4 元($0.5), 怎么把赔了夫人又折手续费 这种情况降到最低呢？",
-        "来自 V2EX 技术社区 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
-      ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265686#reply0"
-        }
-      ],
-      "sourceType": "rss",
-      "publishedAt": "2026-12-18T05:00:57.000Z"
-    },
-    {
       "id": "rel-docker-n8n-2026-12-18",
       "category": "docker",
       "title": "n8n vn8n@3.6.6 容器项目动态",
@@ -198,46 +238,6 @@
       "channelAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
       "publishedAt": "2026-12-18T05:00:04+00:00"
-    },
-    {
-      "id": "rss-rss-landian-aHR0cHM6Ly93d3",
-      "category": "news",
-      "title": "Windows 11更新安装到99%后失败 微软建议用户通过恢复功能重装系统",
-      "summary": "#系统资讯 微软确认部分 Windows 11 安装 12 月更新失败，下载失败或安装到 99% 时出现 0x800f081f 错误代码。微软已经通过系统更新提供缓解方案，但如果缓解方案无效，微软建议用户重装系统。用户可以使用系统内置的立即重新安装当前版本的 Windows，应用",
-      "keyPoints": [
-        "#系统资讯 微软确认部分 Windows 11 安装 12 月更新失败，下载失败或安装到 99% 时出现 0x800f081f 错误代码。微软已经通过系统更新提供缓解方案，但如果缓",
-        "来自 蓝点网 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
-      ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
-      "sources": [
-        {
-          "id": "rss-landian",
-          "name": "蓝点网",
-          "url": "https://www.landian.news/archives/156152.html"
-        }
-      ],
-      "sourceType": "rss",
-      "publishedAt": "2026-12-18T05:00:00.000Z"
-    },
-    {
-      "id": "rss-rss-ithome-aHR0cHM6Ly93d3",
-      "category": "news",
-      "title": "技嘉展示 Z990 AERO WOOD 主板：延续侘寂美学，配备木纹饰板、皮质拉环",
-      "summary": "<p data-vmark=\"03d1\" style=\"text-align: justify;\">IT之家 12 月 18 日消息，技嘉 (GIGABYTE) 今日对英特尔 Z990 芯片组主板 Z990 AERO WOOD 进行了预热。该型号<strong>延续了 AERO",
-      "keyPoints": [
-        "<p data-vmark=\"03d1\" style=\"text-align: justify;\">IT之家 12 月 18 日消息，技嘉 (GIGABYTE) 今日对英特尔 Z9",
-        "来自 IT之家 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
-      ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/043/978.htm"
-        }
-      ],
-      "sourceType": "rss",
-      "publishedAt": "2026-12-18T04:59:37.000Z"
     },
     {
       "id": "rel-docker-home-assistant-2026-12-18",
@@ -743,9 +743,9 @@
       "id": "hn-50945279",
       "category": "news",
       "title": "数学灾难追踪器",
-      "summary": "Hacker News 热门讨论（101 赞 · 83 条评论）：数学灾难追踪器。英文原标题：Mathocalypse Tracker。",
+      "summary": "Hacker News 热门讨论（107 赞 · 85 条评论）：数学灾难追踪器。英文原标题：Mathocalypse Tracker。",
       "keyPoints": [
-        "社区热度：101 分，累计 83 条英文开发者讨论",
+        "社区热度：107 分，累计 85 条英文开发者讨论",
         "英文原标题：Mathocalypse Tracker"
       ],
       "background": "由 Hacker News Top Stories 自动筛选高热度技术议题并提供中文导读。",
@@ -892,9 +892,9 @@
       "id": "hn-50942394",
       "category": "news",
       "title": "Keycloak身份验证绕过/帐户接管漏洞",
-      "summary": "Hacker News 热门讨论（318 赞 · 92 条评论）：Keycloak身份验证绕过/帐户接管漏洞。英文原标题：Keycloak authentication bypass/account takeover vulnerability。",
+      "summary": "Hacker News 热门讨论（321 赞 · 97 条评论）：Keycloak身份验证绕过/帐户接管漏洞。英文原标题：Keycloak authentication bypass/account takeover vulnerability。",
       "keyPoints": [
-        "社区热度：318 分，累计 92 条英文开发者讨论",
+        "社区热度：321 分，累计 97 条英文开发者讨论",
         "英文原标题：Keycloak authentication bypass/account takeover vulnerability"
       ],
       "background": "由 Hacker News Top Stories 自动筛选高热度技术议题并提供中文导读。",
@@ -912,9 +912,9 @@
       "id": "hn-50942178",
       "category": "news",
       "title": "Magnolia，在欧洲运营的免费后量子 CA",
-      "summary": "Hacker News 热门讨论（222 赞 · 33 条评论）：Magnolia，在欧洲运营的免费后量子 CA。英文原标题：Magnolia, a free post-quantum CA operated in Europe。",
+      "summary": "Hacker News 热门讨论（226 赞 · 34 条评论）：Magnolia，在欧洲运营的免费后量子 CA。英文原标题：Magnolia, a free post-quantum CA operated in Europe。",
       "keyPoints": [
-        "社区热度：222 分，累计 33 条英文开发者讨论",
+        "社区热度：226 分，累计 34 条英文开发者讨论",
         "英文原标题：Magnolia, a free post-quantum CA operated in Europe"
       ],
       "background": "由 Hacker News Top Stories 自动筛选高热度技术议题并提供中文导读。",
@@ -1001,9 +1001,9 @@
       "id": "hn-50940325",
       "category": "news",
       "title": "Mistral 5 Nano 和闪存",
-      "summary": "Hacker News 热门讨论（1129 赞 · 311 条评论）：Mistral 5 Nano 和闪存。英文原标题：Mistral 5 Nano and Flash。",
+      "summary": "Hacker News 热门讨论（1149 赞 · 314 条评论）：Mistral 5 Nano 和闪存。英文原标题：Mistral 5 Nano and Flash。",
       "keyPoints": [
-        "社区热度：1129 分，累计 311 条英文开发者讨论",
+        "社区热度：1149 分，累计 314 条英文开发者讨论",
         "英文原标题：Mistral 5 Nano and Flash"
       ],
       "background": "由 Hacker News Top Stories 自动筛选高热度技术议题并提供中文导读。",
@@ -1066,9 +1066,9 @@
       "id": "hn-50939439",
       "category": "news",
       "title": "1密码自动填充泄露的姓名、电子邮件和部分卡号",
-      "summary": "Hacker News 热门讨论（393 赞 · 190 条评论）：1密码自动填充泄露的姓名、电子邮件和部分卡号。英文原标题：1Password autofill leaked name, email and partial card numbers。",
+      "summary": "Hacker News 热门讨论（398 赞 · 192 条评论）：1密码自动填充泄露的姓名、电子邮件和部分卡号。英文原标题：1Password autofill leaked name, email and partial card numbers。",
       "keyPoints": [
-        "社区热度：393 分，累计 190 条英文开发者讨论",
+        "社区热度：398 分，累计 192 条英文开发者讨论",
         "英文原标题：1Password autofill leaked name, email and partial card numbers"
       ],
       "background": "由 Hacker News Top Stories 自动筛选高热度技术议题并提供中文导读。",
@@ -1086,9 +1086,9 @@
       "id": "hn-50938868",
       "category": "news",
       "title": "克劳德猜想",
-      "summary": "Hacker News 热门讨论（540 赞 · 316 条评论）：克劳德猜想。英文原标题：Claude Conjectures。",
+      "summary": "Hacker News 热门讨论（548 赞 · 319 条评论）：克劳德猜想。英文原标题：Claude Conjectures。",
       "keyPoints": [
-        "社区热度：540 分，累计 316 条英文开发者讨论",
+        "社区热度：548 分，累计 319 条英文开发者讨论",
         "英文原标题：Claude Conjectures"
       ],
       "background": "由 Hacker News Top Stories 自动筛选高热度技术议题并提供中文导读。",
@@ -1192,9 +1192,9 @@
       "id": "hn-50936753",
       "category": "news",
       "title": "再见 Electron：Rune 上的本机桌面和 Web",
-      "summary": "Hacker News 热门讨论（868 赞 · 501 条评论）：再见 Electron：Rune 上的本机桌面和 Web。英文原标题：Goodbye Electron: Native desktop and web on Rune。",
+      "summary": "Hacker News 热门讨论（878 赞 · 508 条评论）：再见 Electron：Rune 上的本机桌面和 Web。英文原标题：Goodbye Electron: Native desktop and web on Rune。",
       "keyPoints": [
-        "社区热度：868 分，累计 501 条英文开发者讨论",
+        "社区热度：878 分，累计 508 条英文开发者讨论",
         "英文原标题：Goodbye Electron: Native desktop and web on Rune"
       ],
       "background": "由 Hacker News Top Stories 自动筛选高热度技术议题并提供中文导读。",
@@ -1278,9 +1278,9 @@
       "id": "hn-50936183",
       "category": "news",
       "title": "C-22法案的通过是一代人的错误",
-      "summary": "Hacker News 热门讨论（1377 赞 · 382 条评论）：C-22法案的通过是一代人的错误。英文原标题：Bill C-22's passage is a generational mistake。",
+      "summary": "Hacker News 热门讨论（1393 赞 · 389 条评论）：C-22法案的通过是一代人的错误。英文原标题：Bill C-22's passage is a generational mistake。",
       "keyPoints": [
-        "社区热度：1377 分，累计 382 条英文开发者讨论",
+        "社区热度：1393 分，累计 389 条英文开发者讨论",
         "英文原标题：Bill C-22's passage is a generational mistake"
       ],
       "background": "由 Hacker News Top Stories 自动筛选高热度技术议题并提供中文导读。",
@@ -1405,6 +1405,50 @@
       "publishedAt": "2026-12-17T12:16:40+00:00"
     },
     {
+      "id": "tg-zaihuapd-45838",
+      "category": "news",
+      "title": "中金报告：红果 11 月日活 2.24 亿，人均单日使用 173 分钟 中金公司发布《A",
+      "summary": "中金报告：红果 11 月日活 2.24 亿，人均单日使用 173 分钟 中金公司发布《AI 应用参考（8）：AI 短剧》报告称，红果平台 11 月日活用户达 2.24 亿，人均单日使用时长 173 分钟，高于抖音、B站、微信和小红书。报告称，字节以 Seedance 和即梦提供制",
+      "keyPoints": [
+        "中金报告：红果 11 月日活 2.24 亿，人均单日使用 173 分钟 中金公司发布《AI 应用参考（8）：AI 短剧》报告称，红果平台 11 月日活用户达 2.24 亿，人均单日",
+        "报告称，字节以 Seedance 和即梦提供制作工具、番茄承接 IP 供给，抖音和红果完成分发与变现，形成闭环。",
+        "报告还称，10 月红果总榜前五均由 AI 短剧包揽，字节旗下 PineDrama 海外月活超 4500 万；微信生态内短剧时长约为红果的 10%。"
+      ],
+      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45838"
+        }
+      ],
+      "channelAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
+      "sourceType": "telegram",
+      "publishedAt": "2026-12-17T10:04:41+00:00"
+    },
+    {
+      "id": "tg-zaihuapd-45837",
+      "category": "news",
+      "title": "谷歌搜索翻页要登录",
+      "summary": "谷歌搜索翻页要登录？不登不让你看更多 2026 年 12 月，谷歌正小范围测试新的真人验证方式：用户翻过搜索结果前几页后，不再弹验证码，而是弹出「登录以继续」，要求登录谷歌账号才能看更多结果。提示语写明「登录验证你是真人并查看更多结果」。",
+      "keyPoints": [
+        "谷歌搜索翻页要登录？",
+        "不登不让你看更多 2026 年 12 月，谷歌正小范围测试新的真人验证方式：用户翻过搜索结果前几页后，不再弹验证码，而是弹出「登录以继续」，要求登录谷歌账号才能看更多结果。",
+        "提示语写明「登录验证你是真人并查看更多结果」。"
+      ],
+      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45837"
+        }
+      ],
+      "channelAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
+      "sourceType": "telegram",
+      "publishedAt": "2026-12-17T09:29:41+00:00"
+    },
+    {
       "id": "rss-rss-appinn-aHR0cHM6Ly93d3",
       "category": "news",
       "title": "自建相册 Immich 紧急安全更新：上传图片可能触发远程代码执行漏洞",
@@ -1423,6 +1467,50 @@
       ],
       "sourceType": "rss",
       "publishedAt": "2026-12-17T09:22:56.000Z"
+    },
+    {
+      "id": "tg-zaihuapd-45836",
+      "category": "news",
+      "title": "腾讯混元发布混元图像 3.5，面向专业视觉设计 腾讯混元发布专业级生图模型混元图像 3.",
+      "summary": "腾讯混元发布混元图像 3.5，面向专业视觉设计 腾讯混元发布专业级生图模型混元图像 3.5（Hy Image3.5），支持文生图、图生图、最高 2K 分辨率及多轮连续编辑。新增透明生成、组图生成、视觉指代三项能力，面向商业海报、剧集分镜、UI 设计及游戏视觉等场景。腾讯内部盲测显",
+      "keyPoints": [
+        "腾讯混元发布混元图像 3.5，面向专业视觉设计 腾讯混元发布专业级生图模型混元图像 3.5（Hy Image3.5），支持文生图、图生图、最高 2K 分辨率及多轮连续编辑。",
+        "新增透明生成、组图生成、视觉指代三项能力，面向商业海报、剧集分镜、UI 设计及游戏视觉等场景。",
+        "腾讯内部盲测显示，正式版较 preview 综合能力提升超过 30%，中文文生图、中文图生图、多轮一致性分别提升 20%、27% 和近 50%。"
+      ],
+      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45836"
+        }
+      ],
+      "channelAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
+      "sourceType": "telegram",
+      "publishedAt": "2026-12-17T08:59:41+00:00"
+    },
+    {
+      "id": "tg-zaihuapd-45835",
+      "category": "news",
+      "title": "​ 全球碳计划预测中国今年碳排放下降 0.9%，或为 2016 年以来首次 ​全球碳计划",
+      "summary": "​ 全球碳计划预测中国今年碳排放下降 0.9%，或为 2016 年以来首次 ​全球碳计划预测，2026 年中国化石二氧化碳排放量将下降 0.9% 至 123 亿吨，有望实现 2016 年以来首次年度下降。其中石油、水泥与天然气排放预计分别降 4.6%、6.2% 和 0.9%，煤炭",
+      "keyPoints": [
+        "​ 全球碳计划预测中国今年碳排放下降 0.9%，或为 2016 年以来首次 ​全球碳计划预测，2026 年中国化石二氧化碳排放量将下降 0.9% 至 123 亿吨，有望实现 201",
+        "其中石油、水泥与天然气排放预计分别降 4.6%、6.2% 和 0.9%，煤炭排放仍预计微增 0.3%。",
+        "能源与清洁空气研究中心也预计，除非年底煤炭用量激增，否则全年排放将呈下降趋势。"
+      ],
+      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45835"
+        }
+      ],
+      "channelAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
+      "sourceType": "telegram",
+      "publishedAt": "2026-12-17T08:26:41+00:00"
     },
     {
       "id": "app-mihon-v0171",
@@ -1451,9 +1539,9 @@
       "id": "hn-50931799",
       "category": "news",
       "title": "Gmail 第三方帐户的“发送方式”功能将保留",
-      "summary": "Hacker News 热门讨论（157 赞 · 73 条评论）：Gmail 第三方帐户的“发送方式”功能将保留。英文原标题：Gmail \"Send as\" for third-party accounts is staying。",
+      "summary": "Hacker News 热门讨论（174 赞 · 83 条评论）：Gmail 第三方帐户的“发送方式”功能将保留。英文原标题：Gmail \"Send as\" for third-party accounts is staying。",
       "keyPoints": [
-        "社区热度：157 分，累计 73 条英文开发者讨论",
+        "社区热度：174 分，累计 83 条英文开发者讨论",
         "英文原标题：Gmail \"Send as\" for third-party accounts is staying"
       ],
       "background": "由 Hacker News Top Stories 自动筛选高热度技术议题并提供中文导读。",
@@ -1534,26 +1622,6 @@
       "targetId": "android:com.shatteredpixel.shatteredpixeldungeon"
     },
     {
-      "id": "ph-aHR0cHM6Ly93d3-4",
-      "category": "news",
-      "title": "爱马仕手机",
-      "summary": "Product Hunt 每日新品精选：<p> 适用于 iOS 和 Android 的官方 Hermes Agent 应用程序</p> <p> <a href=\"https://www.producthunt.com/products/hermes-4?utm_campaign=",
-      "keyPoints": [
-        "产品名称：Hermes Mobile",
-        "一句话介绍：<p> 适用于 iOS 和 Android 的官方 Hermes Agent 应用程序</p> <p> <a href=\"https://www.producthunt.com/products/he"
-      ],
-      "background": "由 Product Hunt 每日榜单自动提取并补充中文速览，点击底部前往产品原帖。",
-      "sources": [
-        {
-          "id": "src-ph",
-          "name": "Product Hunt 精选",
-          "url": "https://www.producthunt.com/products/hermes-4"
-        }
-      ],
-      "sourceType": "ph",
-      "publishedAt": "2026-12-17T02:43:15.000Z"
-    },
-    {
       "id": "rel-android-android:org.ppsspp.ppsspp-2.0.1",
       "category": "app",
       "platform": "android",
@@ -1579,9 +1647,9 @@
       "id": "hn-50924121",
       "category": "news",
       "title": "网友",
-      "summary": "Hacker News 热门讨论（2286 赞 · 458 条评论）：网友。英文原标题：Internet Friends。",
+      "summary": "Hacker News 热门讨论（2341 赞 · 463 条评论）：网友。英文原标题：Internet Friends。",
       "keyPoints": [
-        "社区热度：2286 分，累计 458 条英文开发者讨论",
+        "社区热度：2341 分，累计 463 条英文开发者讨论",
         "英文原标题：Internet Friends"
       ],
       "background": "由 Hacker News Top Stories 自动筛选高热度技术议题并提供中文导读。",
@@ -1596,24 +1664,64 @@
       "publishedAt": "2026-12-16T18:53:47.000Z"
     },
     {
-      "id": "ph-aHR0cHM6Ly93d3-5",
+      "id": "ph-aHR0cHM6Ly93d3-7",
       "category": "news",
-      "title": "线索人工智能",
-      "summary": "Product Hunt 每日新品精选：<p> 通过聊天编辑任何视频</p> <p> <a href=\"https://www.producthunt.com/products/clueso?utm_campaign=producthunt-atom-posts-feed&utm",
+      "title": "推理云",
+      "summary": "Product Hunt 每日新品精选：<p> 配置和连接本地 AI 推理</p> <p> <a href=\"https://www.producthunt.com/products/infercloud?utm_campaign=producthunt-atom-posts-f",
       "keyPoints": [
-        "产品名称：Clueso AI",
-        "一句话介绍：<p> 通过聊天编辑任何视频</p> <p> <a href=\"https://www.producthunt.com/products/clueso?utm_campaign=producthunt"
+        "产品名称：InferCloud",
+        "一句话介绍：<p> 配置和连接本地 AI 推理</p> <p> <a href=\"https://www.producthunt.com/products/infercloud?utm_campaign=prod"
       ],
       "background": "由 Product Hunt 每日榜单自动提取并补充中文速览，点击底部前往产品原帖。",
       "sources": [
         {
           "id": "src-ph",
           "name": "Product Hunt 精选",
-          "url": "https://www.producthunt.com/products/clueso"
+          "url": "https://www.producthunt.com/products/infercloud"
         }
       ],
       "sourceType": "ph",
-      "publishedAt": "2026-12-16T14:23:43.000Z"
+      "publishedAt": "2026-12-16T17:16:09.000Z"
+    },
+    {
+      "id": "ph-aHR0cHM6Ly93d3-2",
+      "category": "news",
+      "title": "邮件弹簧2.0",
+      "summary": "Product Hunt 每日新品精选：<p> 一个可以用句子重塑的电子邮件客户端</p> <p> <a href=\"https://www.producthunt.com/products/mailspring?utm_campaign=producthunt-atom-pos",
+      "keyPoints": [
+        "产品名称：Mailspring 2.0",
+        "一句话介绍：<p> 一个可以用句子重塑的电子邮件客户端</p> <p> <a href=\"https://www.producthunt.com/products/mailspring?utm_campaign="
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取并补充中文速览，点击底部前往产品原帖。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/mailspring"
+        }
+      ],
+      "sourceType": "ph",
+      "publishedAt": "2026-12-16T16:40:35.000Z"
+    },
+    {
+      "id": "ph-aHR0cHM6Ly93d3-5",
+      "category": "news",
+      "title": "Z玩家",
+      "summary": "Product Hunt 每日新品精选：<p> Zune HD 启发的 Spotify 播放器，适用于 Windows、Android 和 TV </p> <p> <a href=\"https://www.producthunt.com/products/zplayer?utm_",
+      "keyPoints": [
+        "产品名称：ZPLAYER",
+        "一句话介绍：<p> Zune HD 启发的 Spotify 播放器，适用于 Windows、Android 和 TV </p> <p> <a href=\"https://www.producthunt.com/p"
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取并补充中文速览，点击底部前往产品原帖。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/zplayer"
+        }
+      ],
+      "sourceType": "ph",
+      "publishedAt": "2026-12-16T15:28:29.000Z"
     },
     {
       "id": "rel-android-android:org.breezyweather-6.2.3",
@@ -1638,7 +1746,7 @@
       "targetId": "android:org.breezyweather"
     },
     {
-      "id": "ph-aHR0cHM6Ly93d3-2",
+      "id": "ph-aHR0cHM6Ly93d3-0",
       "category": "news",
       "title": "双子座的决定2",
       "summary": "Product Hunt 每日新品精选：<p> 更快的多模式决策，在 AA 决策指数中并列第一</p> <p> <a href=\"https://www.producthunt.com/products/gemini-6?utm_campaign=producthunt-atom",
@@ -1680,44 +1788,282 @@
       "targetId": "android:io.ente.auth"
     },
     {
-      "id": "ph-aHR0cHM6Ly93d3-1",
+      "id": "ph-aHR0cHM6Ly93d3-4",
       "category": "news",
-      "title": "东念",
-      "summary": "Product Hunt 每日新品精选：<p> 直接在您的网站和原型上发表评论</p> <p> <a href=\"https://www.producthunt.com/products/tonen?utm_campaign=producthunt-atom-posts-feed",
+      "title": "侧铃",
+      "summary": "Product Hunt 每日新品精选：<p> 在社交对话中寻找您的下一个客户</p> <p> <a href=\"https://www.producthunt.com/products/sidechime?utm_campaign=producthunt-atom-posts-",
       "keyPoints": [
-        "产品名称：Tonen",
-        "一句话介绍：<p> 直接在您的网站和原型上发表评论</p> <p> <a href=\"https://www.producthunt.com/products/tonen?utm_campaign=product"
+        "产品名称：SideChime",
+        "一句话介绍：<p> 在社交对话中寻找您的下一个客户</p> <p> <a href=\"https://www.producthunt.com/products/sidechime?utm_campaign=pro"
       ],
       "background": "由 Product Hunt 每日榜单自动提取并补充中文速览，点击底部前往产品原帖。",
       "sources": [
         {
           "id": "src-ph",
           "name": "Product Hunt 精选",
-          "url": "https://www.producthunt.com/products/tonen"
+          "url": "https://www.producthunt.com/products/sidechime"
         }
       ],
       "sourceType": "ph",
-      "publishedAt": "2026-12-16T09:16:34.000Z"
+      "publishedAt": "2026-12-16T06:34:33.000Z"
     },
     {
-      "id": "ph-aHR0cHM6Ly93d3-7",
+      "id": "tg-me888888888888-10488",
       "category": "news",
-      "title": "沃奇",
-      "summary": "Product Hunt 每日新品精选：<p> 将对话转化为 Claude 或 Codex 的任务 </p> <p> <a href=\"https://www.producthunt.com/products/vocci?utm_campaign=producthunt-atom",
+      "title": "▎BB Cast 想在安卓电视上搜部剧，光输剧名就想放弃，遥控器按了十几下，才拼出两个字",
+      "summary": "▎BB Cast 想在安卓电视上搜部剧，光输剧名就想放弃，遥控器按了十几下，才拼出两个字。选错一个，还得把光标挪回删除键。网址里再多几个斜杠和下划线，输到一半就想关电视。",
       "keyPoints": [
-        "产品名称：Vocci",
-        "一句话介绍：<p> 将对话转化为 Claude 或 Codex 的任务 </p> <p> <a href=\"https://www.producthunt.com/products/vocci?utm_campa"
+        "▎BB Cast 想在安卓电视上搜部剧，光输剧名就想放弃，遥控器按了十几下，才拼出两个字。",
+        "选错一个，还得把光标挪回删除键。",
+        "网址里再多几个斜杠和下划线，输到一半就想关电视。"
+      ],
+      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
+      "sources": [
+        {
+          "id": "tg-xsbb",
+          "name": "小声逼逼",
+          "url": "https://t.me/me888888888888/10488"
+        }
+      ],
+      "channelAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
+      "sourceType": "telegram",
+      "publishedAt": "2026-12-16T01:03:45+00:00"
+    },
+    {
+      "id": "tg-me888888888888-10487",
+      "category": "news",
+      "title": "▎ Bundlehunt 临时加码了 BundleHunt 临时活动加码，就这两天，俺旁",
+      "summary": "▎ Bundlehunt 临时加码了 BundleHunt 临时活动加码，就这两天，俺旁光一扫，这波折扣力度还挺大。光是 &#036;4.99 的 iStat Menus 7，就比不少拼车价还低。iStat Menus 7｜&#036;4.99（原价 &#036;11.99） M",
+      "keyPoints": [
+        "▎ Bundlehunt 临时加码了 BundleHunt 临时活动加码，就这两天，俺旁光一扫，这波折扣力度还挺大。",
+        "光是 &#036;4.99 的 iStat Menus 7，就比不少拼车价还低。",
+        "iStat Menus 7｜&#036;4.99（原价 &#036;11.99） Mac 菜单栏系统监控工具，这次到了史低价。"
+      ],
+      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
+      "sources": [
+        {
+          "id": "tg-xsbb",
+          "name": "小声逼逼",
+          "url": "https://t.me/me888888888888/10487"
+        }
+      ],
+      "channelAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
+      "sourceType": "telegram",
+      "publishedAt": "2026-12-15T23:01:36+00:00"
+    },
+    {
+      "id": "dhub-hub-emby-2026-12-15",
+      "category": "docker",
+      "title": "emby/embyserver 容器镜像同步更新",
+      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建（当前累计拉取 267,954,477 次）。",
+      "keyPoints": [
+        "累计拉取：267,954,477 次",
+        "建议结合只读目录挂载与反代安全使用。"
+      ],
+      "background": "由 Docker Hub 配置化订阅源监测镜像更新动态。",
+      "sources": [
+        {
+          "id": "hub-emby",
+          "name": "Docker Hub · emby/embyserver",
+          "url": "https://hub.docker.com/r/emby/embyserver"
+        }
+      ],
+      "sourceType": "dockerhub",
+      "publishedAt": "2026-12-15T21:34:47.290966Z",
+      "targetId": "docker:emby",
+      "guideSlug": "fnos-emby-home-theater"
+    },
+    {
+      "id": "ph-aHR0cHM6Ly93d3-1",
+      "category": "news",
+      "title": "阿特夫",
+      "summary": "Product Hunt 每日新品精选：<p> 为 AI 代理构建的搜索，成本仅为 Exa 的一小部分</p> <p> <a href=\"https://www.producthunt.com/products/ateve?utm_campaign=producthunt-ato",
+      "keyPoints": [
+        "产品名称：Ateve",
+        "一句话介绍：<p> 为 AI 代理构建的搜索，成本仅为 Exa 的一小部分</p> <p> <a href=\"https://www.producthunt.com/products/ateve?utm_camp"
       ],
       "background": "由 Product Hunt 每日榜单自动提取并补充中文速览，点击底部前往产品原帖。",
       "sources": [
         {
           "id": "src-ph",
           "name": "Product Hunt 精选",
-          "url": "https://www.producthunt.com/products/vocci"
+          "url": "https://www.producthunt.com/products/ateve"
         }
       ],
       "sourceType": "ph",
-      "publishedAt": "2026-12-16T03:22:52.000Z"
+      "publishedAt": "2026-12-15T14:12:03.000Z"
+    },
+    {
+      "id": "rel-android-android:com.github.catfriend1.syncthingandroid-2.2.0.2",
+      "category": "app",
+      "platform": "android",
+      "title": "Syncthing-Fork v2.2.0.2 同步动态",
+      "summary": "Syncthing-Fork（安卓开源）保持活跃维护：安卓端开源点对点文件同步客户端，支持按 Wi-Fi 与充电条件自动增量备份照片到 NAS。",
+      "keyPoints": [
+        "版本与状态：v2.2.0.2",
+        "开源项目直链发布，可在应用页查看历史或一键跳转 Release"
+      ],
+      "background": "根据安卓高星开源目录自动追踪最新 Release 与仓库活跃度。",
+      "sources": [
+        {
+          "id": "src-android-catalog",
+          "name": "Android GitHub Releases",
+          "url": "https://github.com/researchxxl/syncthing-android/releases/tag/v2.2.0.2"
+        }
+      ],
+      "sourceType": "release",
+      "publishedAt": "2026-12-15T13:24:38Z",
+      "targetId": "android:com.github.catfriend1.syncthingandroid"
+    },
+    {
+      "id": "rel-android-android:org.videolan.vlc-2026-12-15",
+      "category": "app",
+      "platform": "android",
+      "title": "VLC for Android 近期仓库更新 同步动态",
+      "summary": "VLC for Android（安卓开源）保持活跃维护：全能开源本地与局域网视频播放器，通吃 SMB/WebDAV 与各类高清编码格式。",
+      "keyPoints": [
+        "版本与状态：近期仓库更新",
+        "GitHub 星标：4,222 Stars"
+      ],
+      "background": "根据安卓高星开源目录自动追踪最新 Release 与仓库活跃度。",
+      "sources": [
+        {
+          "id": "src-android-catalog",
+          "name": "Android GitHub Releases",
+          "url": "https://github.com/videolan/vlc-android/releases"
+        }
+      ],
+      "sourceType": "release",
+      "publishedAt": "2026-12-15T10:29:40Z",
+      "targetId": "android:org.videolan.vlc"
+    },
+    {
+      "id": "rel-android-android:com.kunzisoft.keepass.free-4.6.2",
+      "category": "app",
+      "platform": "android",
+      "title": "KeePassDX v4.6.2 同步动态",
+      "summary": "KeePassDX（安卓开源）保持活跃维护：完全离线的开源 KeePass 数据库客户端，支持生物识别解锁与本地密钥文件。",
+      "keyPoints": [
+        "版本与状态：v4.6.2",
+        "GitHub 星标：7,938 Stars"
+      ],
+      "background": "根据安卓高星开源目录自动追踪最新 Release 与仓库活跃度。",
+      "sources": [
+        {
+          "id": "src-android-catalog",
+          "name": "Android GitHub Releases",
+          "url": "https://github.com/Kunzisoft/KeePassDX/releases/tag/4.6.2"
+        }
+      ],
+      "sourceType": "release",
+      "publishedAt": "2026-12-13T12:18:24Z",
+      "targetId": "android:com.kunzisoft.keepass.free"
+    },
+    {
+      "id": "ghrel-gh-rel-localsend-1.19.1",
+      "category": "app",
+      "platform": "android",
+      "title": "localsend v1.19.1 发布更新",
+      "summary": "开源项目 localsend/localsend 在 GitHub 发布新版本 v1.19.1，可跳转官方 Release 页面核对变更日志。",
+      "keyPoints": [
+        "最新版本：v1.19.1",
+        "来自 GitHub Releases 官方仓库动态。"
+      ],
+      "background": "由 GitHub Releases 配置化订阅源自动生成动态提示。",
+      "sources": [
+        {
+          "id": "gh-rel-localsend",
+          "name": "LocalSend GitHub Releases",
+          "url": "https://github.com/localsend/localsend/releases/tag/v1.19.1"
+        }
+      ],
+      "sourceType": "release",
+      "publishedAt": "2026-12-12T13:22:09Z",
+      "targetId": "android:org.localsend.localsend_app"
+    },
+    {
+      "id": "ghrel-gh-rel-mihomo-1.19.35",
+      "category": "docker",
+      "title": "mihomo v1.19.35 发布更新",
+      "summary": "开源项目 MetaCubeX/mihomo 在 GitHub 发布新版本 v1.19.35，可跳转官方 Release 页面核对变更日志。",
+      "keyPoints": [
+        "最新版本：v1.19.35",
+        "来自 GitHub Releases 官方仓库动态。"
+      ],
+      "background": "由 GitHub Releases 配置化订阅源自动生成动态提示。",
+      "sources": [
+        {
+          "id": "gh-rel-mihomo",
+          "name": "MetaCubeX GitHub Releases",
+          "url": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35"
+        }
+      ],
+      "sourceType": "release",
+      "publishedAt": "2026-12-12T09:47:27Z",
+      "targetId": "docker:mihomo",
+      "guideSlug": "ai-connect-server"
+    },
+    {
+      "id": "ph-aHR0cHM6Ly93d3-6",
+      "category": "news",
+      "title": "麦迪鲁姆工作室",
+      "summary": "Product Hunt 每日新品精选：<p> 适用于 DAW、Synth V 和 Suno Cover 的 AI 多轨 MIDI 工作室</p> <p> <a href=\"https://www.producthunt.com/products/madiroom-studio?",
+      "keyPoints": [
+        "产品名称：Madiroom Studio",
+        "一句话介绍：<p> 适用于 DAW、Synth V 和 Suno Cover 的 AI 多轨 MIDI 工作室</p> <p> <a href=\"https://www.producthunt.com/produ"
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取并补充中文速览，点击底部前往产品原帖。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/madiroom-studio"
+        }
+      ],
+      "sourceType": "ph",
+      "publishedAt": "2026-12-11T03:48:42.000Z"
+    },
+    {
+      "id": "ph-aHR0cHM6Ly93d3-3",
+      "category": "news",
+      "title": "层像素",
+      "summary": "Product Hunt 每日新品精选：<p> 从杂乱的想法到单独或团队工作的计划树</p> <p> <a href=\"https://www.producthunt.com/products/layer-4?utm_campaign=producthunt-atom-posts",
+      "keyPoints": [
+        "产品名称：LayerPx",
+        "一句话介绍：<p> 从杂乱的想法到单独或团队工作的计划树</p> <p> <a href=\"https://www.producthunt.com/products/layer-4?utm_campaign=pr"
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取并补充中文速览，点击底部前往产品原帖。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/layer-4"
+        }
+      ],
+      "sourceType": "ph",
+      "publishedAt": "2026-12-07T15:37:19.000Z"
+    },
+    {
+      "id": "dhub-hub-lucky-2026-11-12",
+      "category": "docker",
+      "title": "gdy666/lucky 容器镜像同步更新",
+      "summary": "Docker Hub 仓库 gdy666/lucky 推送了最新镜像构建（当前累计拉取 3,498,718 次）。",
+      "keyPoints": [
+        "累计拉取：3,498,718 次",
+        "建议结合只读目录挂载与反代安全使用。"
+      ],
+      "background": "由 Docker Hub 配置化订阅源监测镜像更新动态。",
+      "sources": [
+        {
+          "id": "hub-lucky",
+          "name": "Docker Hub · gdy666/lucky",
+          "url": "https://hub.docker.com/r/gdy666/lucky"
+        }
+      ],
+      "sourceType": "dockerhub",
+      "publishedAt": "2026-11-12T13:58:12.683886Z",
+      "targetId": "docker:lucky",
+      "guideSlug": "fnos-emby-home-theater"
     }
   ]
 }

@@ -210,6 +210,7 @@ export interface FavoriteSnapshot {
   sourceName?: string;
   publishedAt?: string;
   feedId?: string;
+  targetId?: string;
 }
 
 export interface FavoriteRecord {
@@ -401,3 +402,38 @@ export const DIFFICULTY_LABELS: Record<1 | 2 | 3, string> = {
   2: '进阶',
   3: '硬核'
 };
+
+export interface RoadmapExternalDoc {
+  title: string;
+  summary: string;
+  sourceName: string;
+  publishedDate: string;
+  url: string;
+}
+
+export interface RoadmapStep {
+  id: string;
+  order: number;
+  title: string;
+  subtitle: string;
+  summary: string;
+  checklist: string[];
+  flagshipGuides?: Array<{
+    slug: string;
+    title: string;
+    originLabel: string;
+    updatedAt: string;
+  }>;
+  aggregatedDocs?: RoadmapExternalDoc[];
+  aiPrompt?: string;
+  ctaLabel?: string;
+  ctaAction?: 'dual' | 'onboarding';
+}
+
+export interface SelfhostRoadmapResponse {
+  version: number;
+  updatedAt: string;
+  title: string;
+  subtitle: string;
+  steps: RoadmapStep[];
+}

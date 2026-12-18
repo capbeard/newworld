@@ -13,6 +13,7 @@ import type {
   FeedItem,
   FeedLatestResponse,
   FeedSource,
+  SelfhostRoadmapResponse,
   SiteConfig,
   UseCaseId
 } from '@/types/contract';
@@ -25,7 +26,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandRight: '世界',
   slogan: '推开门，就是新世界',
   curatorName: 'capbeard',
-  appVersion: '1.2.0',
+  appVersion: '1.2.1',
   repoUrl: 'https://github.com/capbeard/newworld',
   telegramChannelUrl: '',
   telegramFeedbackUrl: '',
@@ -627,4 +628,25 @@ export async function fetchDockerProjects(bypassCache = false): Promise<DockerPr
       .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
       .map(normalizeDockerProject)
   };
+}
+
+export async function fetchSelfhostRoadmap(
+  bypassCache = false
+): Promise<SelfhostRoadmapResponse | null> {
+  try {
+    const raw = await fetchJsonWithTimeout<Partial<SelfhostRoadmapResponse>>(
+      'selfhost/roadmap.json',
+      { bypassCache }
+    );
+    if (!raw || !Array.isArray(raw.steps)) return null;
+    return {
+      version: typeof raw.version === 'number' ? raw.version : 1,
+      updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
+      title: typeof raw.title === 'string' ? raw.title : '私服入门路线',
+      subtitle: typeof raw.subtitle === 'string' ? raw.subtitle : '',
+      steps: raw.steps
+    };
+  } catch {
+    return null;
+  }
 }

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Bookmark,
   Check,
   ChevronDown,
   ChevronUp,
@@ -13,7 +14,6 @@ import {
   Search,
   ShieldCheck,
   Sparkles,
-  Star,
   Trash2,
   X,
   Zap
@@ -60,7 +60,7 @@ import {
   type UserPrefs
 } from '@/types/contract';
 
-type AppsTab = 'trending' | 'curated' | 'sources' | 'enhancements';
+type AppsTab = 'trending' | 'sources' | 'enhancements';
 
 const APPS_PAGE_SIZE = 20;
 
@@ -197,7 +197,7 @@ export default function AppsHub() {
   }, [syncLocalState]);
 
   useEffect(() => {
-    if (platform === 'android' && (activeTab === 'curated' || activeTab === 'enhancements')) {
+    if (platform === 'android' && activeTab === 'enhancements') {
       setActiveTab('trending');
     }
   }, [platform, activeTab]);
@@ -246,7 +246,6 @@ export default function AppsHub() {
             );
             if (matched) {
               setActiveApp(matched);
-              if (matched.featured && targetPlatform === 'ios') setActiveTab('curated');
             }
           }
         }
@@ -278,8 +277,6 @@ export default function AppsHub() {
     }
   };
 
-  const curatorName = siteConfig?.curatorName || 'capbeard';
-
   const matchesSearch = useCallback(
     (app: AppEntry) => {
       if (!debouncedQuery) return true;
@@ -301,29 +298,22 @@ export default function AppsHub() {
   );
 
   const categoryCounts = useMemo(() => {
-    const base = activeTab === 'curated' ? apps.filter((a) => a.featured) : apps;
     const counts: Record<'all' | AppCategory, number> = {
-      all: base.length,
+      all: apps.length,
       media: 0,
       tool: 0,
       proxy: 0,
       game: 0,
       other: 0
     };
-    for (const a of base) {
+    for (const a of apps) {
       counts[a.category] = (counts[a.category] || 0) + 1;
     }
     return counts;
-  }, [apps, activeTab]);
+  }, [apps]);
 
   const trendingApps = useMemo(() => {
     const sorted = sortBy === 'updated' ? sortAppsByUpdatedAt(apps) : sortAppsByTrending(apps);
-    return sorted.filter(matchesCategoryAndSearch);
-  }, [apps, sortBy, matchesCategoryAndSearch]);
-
-  const curatedApps = useMemo(() => {
-    const base = apps.filter((a) => a.featured);
-    const sorted = sortBy === 'updated' ? sortAppsByUpdatedAt(base) : base;
     return sorted.filter(matchesCategoryAndSearch);
   }, [apps, sortBy, matchesCategoryAndSearch]);
 
@@ -331,18 +321,11 @@ export default function AppsHub() {
     setVisibleCount(APPS_PAGE_SIZE);
   }, [activeTab, platform, selectedCategory, sortBy, debouncedQuery]);
 
-  const activeAppList = activeTab === 'curated' ? curatedApps : trendingApps;
   const displayedTrendingApps = useMemo(
     () => trendingApps.slice(0, visibleCount),
     [trendingApps, visibleCount]
   );
-  const displayedCuratedApps = useMemo(
-    () => curatedApps.slice(0, visibleCount),
-    [curatedApps, visibleCount]
-  );
-  const hasMoreApps =
-    (activeTab === 'trending' || activeTab === 'curated') &&
-    visibleCount < activeAppList.length;
+  const hasMoreApps = activeTab === 'trending' && visibleCount < trendingApps.length;
 
   useEffect(() => {
     const el = loadMoreRef.current;
@@ -641,13 +624,25 @@ export default function AppsHub() {
               type="button"
               aria-label={isFav ? '取消收藏应用' : '收藏应用'}
               onClick={(e) => handleToggleFav(e, app)}
-              className={`p-1.5 rounded-lg border ${popId === app.canonicalId ? 'nw-pop' : ''}`}
-              style={{
-                borderColor: 'var(--nw-border)',
-                color: isFav ? 'var(--nw-gold)' : 'var(--nw-muted)'
-              }}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-medium transition-colors ${
+                popId === app.canonicalId ? 'nw-pop' : ''
+              }`}
+              style={
+                isFav
+                  ? {
+                      backgroundColor: 'var(--nw-gold-soft)',
+                      borderColor: 'var(--nw-gold-border)',
+                      color: 'var(--nw-gold)'
+                    }
+                  : {
+                      backgroundColor: 'var(--nw-surface)',
+                      borderColor: 'var(--nw-border)',
+                      color: 'var(--nw-muted)'
+                    }
+              }
             >
-              <Star size={14} fill={isFav ? 'currentColor' : 'none'} />
+              <Bookmark size={12} fill={isFav ? 'currentColor' : 'none'} />
+              <span>{isFav ? '已收藏' : '收藏'}</span>
             </button>
 
             <button
@@ -693,7 +688,6 @@ export default function AppsHub() {
         ]
       : [
           { id: 'trending', label: '高星热门' },
-          { id: 'curated', label: `${curatorName} 精选` },
           { id: 'sources', label: '我的软件源' },
           { id: 'enhancements', label: '功能增强' }
         ];
@@ -757,7 +751,7 @@ export default function AppsHub() {
       </div>
 
       {/* 站内搜索 + GitHub 公开搜索栏 */}
-      {(activeTab === 'trending' || activeTab === 'curated') && (
+      {activeTab === 'trending' && (
         <div className="space-y-2">
           <div className="flex items-center gap-2">
             <div className="relative flex-1 min-w-0">
@@ -894,13 +888,23 @@ export default function AppsHub() {
                             type="button"
                             aria-label="收藏 GitHub 仓库"
                             onClick={() => handleToggleGhFav(hit)}
-                            className="shrink-0 p-1.5 rounded-lg border"
-                            style={{
-                              borderColor: 'var(--nw-border)',
-                              color: isFav ? 'var(--nw-gold)' : 'var(--nw-muted)'
-                            }}
+                            className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-xs font-medium"
+                            style={
+                              isFav
+                                ? {
+                                    backgroundColor: 'var(--nw-gold-soft)',
+                                    borderColor: 'var(--nw-gold-border)',
+                                    color: 'var(--nw-gold)'
+                                  }
+                                : {
+                                    backgroundColor: 'var(--nw-surface)',
+                                    borderColor: 'var(--nw-border)',
+                                    color: 'var(--nw-muted)'
+                                  }
+                            }
                           >
-                            <Star size={13} fill={isFav ? 'currentColor' : 'none'} />
+                            <Bookmark size={11} fill={isFav ? 'currentColor' : 'none'} />
+                            <span>{isFav ? '已收藏' : '收藏'}</span>
                           </button>
                         </div>
 
@@ -964,8 +968,8 @@ export default function AppsHub() {
         </div>
       )}
 
-      {/* 分类快速筛选与排序切换（高星热门 / 精选） */}
-      {(activeTab === 'trending' || (platform === 'ios' && activeTab === 'curated')) && (
+      {/* 分类快速筛选与排序切换（高星热门） */}
+      {activeTab === 'trending' && (
         <div className="flex items-center justify-between gap-2">
           <div className="flex-1 flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
             {(['all', 'media', 'tool', 'proxy', 'game', 'other'] as const)
@@ -1121,52 +1125,7 @@ export default function AppsHub() {
         </div>
       )}
 
-      {/* Tab 2: 站长精选（仅 iOS） */}
-      {!loading && !error && platform === 'ios' && activeTab === 'curated' && (
-        <div className="space-y-2.5">
-          <div className="text-xs" style={{ color: 'var(--nw-muted)' }}>
-            {curatorName} 亲测推荐（{curatedApps.length} 款）· 仅展示客观来源与检查时间
-          </div>
-          {curatedApps.length === 0 ? (
-            <div
-              className="rounded-2xl border p-5 text-center text-xs"
-              style={{
-                backgroundColor: 'var(--nw-card)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-muted)'
-              }}
-            >
-              暂无匹配精选应用，可查看「高星热门」或搜索 GitHub。
-            </div>
-          ) : (
-            <>
-              {displayedCuratedApps.map(renderAppCard)}
-              <div ref={loadMoreRef} className="pt-1">
-                {visibleCount < curatedApps.length ? (
-                  <button
-                    type="button"
-                    onClick={() => setVisibleCount((prev) => prev + APPS_PAGE_SIZE)}
-                    className="w-full py-2.5 rounded-2xl border text-xs font-medium"
-                    style={{
-                      backgroundColor: 'var(--nw-card)',
-                      borderColor: 'var(--nw-border)',
-                      color: 'var(--nw-muted)'
-                    }}
-                  >
-                    加载更多精选应用（已展示 {displayedCuratedApps.length} / {curatedApps.length} 款）
-                  </button>
-                ) : (
-                  <p className="text-center py-2 text-xs" style={{ color: 'var(--nw-muted)' }}>
-                    已展示全部 {curatedApps.length} 款精选应用
-                  </p>
-                )}
-              </div>
-            </>
-          )}
-        </div>
-      )}
-
-      {/* Tab 3: 我的软件源 */}
+      {/* Tab 2: 我的软件源 */}
       {!loading && !error && activeTab === 'sources' && (
         <div className="space-y-3">
           {customSources.length > 0 && (
