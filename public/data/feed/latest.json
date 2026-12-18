@@ -1,14 +1,20 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T00:15:00Z",
+  "updatedAt": "2026-12-18T02:00:00Z",
   "archives": [],
   "items": [
     {
       "id": "news-zaihua-1",
       "category": "news",
       "title": "Cloudflare 静态资源与 Workers 免费额度近期保持稳定",
-      "summary": "适合个人小站点和静态 PWA 托管，官方推荐新版统一走 Workers Static Assets 架构。",
+      "summary": "Cloudflare 近期对免费套餐的 Static Assets 静态资源配额继续保持不限带宽策略。个人小站点与轻量 PWA 无需租传统服务器即可实现全球边缘加速，维护门槛进一步下降。",
       "detail": "汇总自科技频道讨论：零服务器成本即可全球加速，注意绑定独立域名并与家里 NAS 隧道隔离。",
+      "keyPoints": [
+        "静态资源（HTML/CSS/JS/JSON）直接走 Cloudflare 边缘节点分发，不计额外主机费用。",
+        "适合部署纯前端工具、文档站与客户端直连 JSON 订阅面板。",
+        "建议个人主页账号与家里内网隧道分开管理，避免误触统一风控。"
+      ],
+      "background": "越来越多独立开发者将个人网站从 VPS 迁往 Workers Static Assets，省去服务器运维与续费成本，同时获得更高的抗突发访问能力。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -23,8 +29,14 @@
       "id": "news-xsbb-1",
       "category": "news",
       "title": "苹果新版签名风控收紧，免费个人证书更适合轻量尝鲜",
-      "summary": "常用主力应用建议用固定签名方式或高稳定开源源，频繁重装容易触发设备限制。",
+      "summary": "近期 iOS 侧载圈反馈企业共享证书与低价超售证书掉签周期明显缩短。如果只是装 1 到 3 个开源工具，使用自己 Apple ID 配合免费自签工具反而更稳。",
       "detail": "频道网友实测反馈整理，选择签名方案前可参考应用页新手引导对比四种常见方式。",
+      "keyPoints": [
+        "共享企业证书易被集中吊销，安装后可能突然无法打开并需要重签。",
+        "免费 Apple ID 自签受限于 3 个名额与 7 天续签，适合日常刚需应用。",
+        "如需主力多开，优先选择口碑稳定的独立个人证书，远离「永久不掉签」话术。"
+      ],
+      "background": "苹果对非 App Store 应用签名的设备风控逐年收严，不同需求对应的签名路线差异很大，新手入坑前看清利弊能省去不少反复折腾。",
       "sources": [
         {
           "id": "tg-xsbb",
@@ -33,15 +45,22 @@
         }
       ],
       "sourceType": "telegram",
-      "publishedAt": "2026-12-17T22:30:00Z"
+      "publishedAt": "2026-12-17T22:30:00Z",
+      "guideSlug": "ios-signing-methods"
     },
     {
       "id": "app-iduanju-v1036",
       "category": "app",
       "platform": "ios",
       "title": "i短剧 v1.0.36 发布：修复 Cloudflare 人机验证",
-      "summary": "免费短剧播放器例行更新，修复部分片源播放验证失败问题，官方直链已同步收录。",
+      "summary": "开源短剧播放器 i短剧发布 v1.0.36 维护更新，重点修复部分片源站开启 Cloudflare 盾后加载失败的问题。本次依然提供 GitHub 官方直链 IPA，下载后导入签名工具即可安装。",
       "detail": "来自 GitHub Releases 官方构建，可前往应用页直接获取无签名安装包。",
+      "keyPoints": [
+        "版本号更新至 v1.0.36，针对受 Cloudflare 保护的接口调整了请求校验处理。",
+        "安装包由原作者仓库直接构建发布，可核对发布页变更记录。",
+        "已收藏本应用的用户可在「我的」页查看版本对比并一键开启镜像加速下载。"
+      ],
+      "background": "近期不少公共解析站点加强了边缘人机拦截，客户端同步适配后播放稳定性显著恢复。",
       "sources": [
         {
           "id": "src-ipa-source",
@@ -59,7 +78,12 @@
       "category": "app",
       "platform": "ios",
       "title": "Getipa v1.3.1 更新：优化 GitHub Release 解析速度",
-      "summary": "开源 iOS IPA 客户端更新，支持直接浏览仓库 Release 资产并跳转常用签名工具。",
+      "summary": "开源 iOS IPA 获取工具 Getipa 发布 v1.3.1，简化了从 GitHub Release 抓取安装包的等待时间。装好后可直接把开源仓库的 IPA 资产转给 SideStore 或 Feather 安装。",
+      "keyPoints": [
+        "优化了多资产仓库的 Release 解析路径，降低弱网下超时概率。",
+        "纯开源 iOS 工具，配合 GitHub 镜像使用体验更顺畅。"
+      ],
+      "background": "在手机端直接翻 GitHub Release 页面常常找不到正确附件，专用客户端能把下载和转交签名工具串成一步。",
       "sources": [
         {
           "id": "src-getipa",
@@ -73,11 +97,63 @@
       "appId": "ios:com.capbeard.ipasource.sngxpro3-getipa"
     },
     {
+      "id": "app-obtainium-v1138",
+      "category": "app",
+      "platform": "android",
+      "title": "Obtainium v1.1.38 发布：更稳追踪 GitHub 开源 APK 更新",
+      "summary": "安卓开源追更神器 Obtainium 推出 v1.1.38，修复了部分多架构 APK 资产识别顺序问题。只要贴上开源项目地址，以后应用发新版就能直接提醒下载安装，不再依赖商店审核。",
+      "keyPoints": [
+        "提升 GitHub / GitLab 多架构 APK 自动匹配准确度。",
+        "无需谷歌套件或第三方市场，全流程直连开发者发布页。"
+      ],
+      "background": "很多安卓精品开源工具并不上架国内应用商店，用 Obtainium 统一订阅仓库 Release 是最接近官方直链的追更方式。",
+      "sources": [
+        {
+          "id": "src-obtainium",
+          "name": "Obtainium GitHub Releases",
+          "url": "https://github.com/ImranR98/Obtainium/releases/tag/v1.1.38"
+        }
+      ],
+      "sourceType": "release",
+      "publishedAt": "2026-12-17T18:30:00Z",
+      "targetId": "android:dev.imranr.obtainium.fdroid",
+      "appId": "android:dev.imranr.obtainium.fdroid"
+    },
+    {
+      "id": "app-mihon-v0171",
+      "category": "app",
+      "platform": "android",
+      "title": "Mihon v0.17.1 更新：优化本地与自建漫画库加载表现",
+      "summary": "Tachiyomi 开源继任者 Mihon 发布 v0.17.1，改良了大图分页缓存与长条阅读流畅度。如果你家里 NAS 已经搭了漫画库容器，配合这个客户端在安卓平板上看漫画非常跟手。",
+      "keyPoints": [
+        "减少长章节高分辨率图片的翻页卡顿，内存占用更收敛。",
+        "继续采用开放扩展架构，不内置任何版权内容源。"
+      ],
+      "background": "Mihon 延续了开源社区接力维护，是安卓端配合自建书库/漫画私服最稳定的本地阅读器之一。",
+      "sources": [
+        {
+          "id": "src-mihon",
+          "name": "Mihon GitHub Releases",
+          "url": "https://github.com/mihonapp/mihon/releases/tag/v0.17.1"
+        }
+      ],
+      "sourceType": "release",
+      "publishedAt": "2026-12-17T08:00:00Z",
+      "targetId": "android:app.mihon",
+      "appId": "android:app.mihon"
+    },
+    {
       "id": "docker-emby-release",
       "category": "docker",
       "title": "Emby Server 容器镜像更新，优化媒体库扫描稳定性",
-      "summary": "官方镜像持续维护硬件解码与刮削性能，老设备建议关闭转码走 4K 直放更省 CPU。",
+      "summary": "家庭影院服务端 Emby 官方容器镜像带来例行维护更新，提升了大体积剧集刮削稳定性。用闲置电脑或飞牛 NAS 搭建时，开启客户端 4K 直放不转码即可大幅降低老 CPU 压力。",
       "detail": "推荐配合只读媒体挂载使用，若需外网看片可结合 Lucky 隧道收口在本地回环地址。",
+      "keyPoints": [
+        "媒体库卷挂载务必保留 :ro 只读权限，防止播放器端误删片源。",
+        "老处理器关闭实时转码走客户端硬解直放，几乎不占服务端 CPU。",
+        "外网访问不要直接暴露 8096 明文端口，建议套反代或 Cloudflare 隧道。"
+      ],
+      "background": "Emby + 飞牛 NAS 是小白入门家庭影院最省事的组合，配合下面卡片可一键复制 Compose 与 AI 部署词直接跑通。",
       "sources": [
         {
           "id": "src-emby-hub",
@@ -87,13 +163,19 @@
       ],
       "sourceType": "dockerhub",
       "publishedAt": "2026-12-17T15:10:00Z",
-      "targetId": "docker:emby"
+      "targetId": "docker:emby",
+      "guideSlug": "fnos-emby-home-theater"
     },
     {
       "id": "docker-mihomo-update",
       "category": "docker",
       "title": "mihomo 核心镜像发布维护版本，精简规则匹配内存",
-      "summary": "NAS 端统一分流核心容器更新，适合低内存小主机或改造笔记本长期稳定运行。",
+      "summary": "NAS 全屋分流内核 mihomo 发布容器维护更新，进一步压缩长规则集的常驻内存占用。改造后的旧笔记本或入门小主机跑起来更轻松，适合作为家庭网络的统一分流网关。",
+      "keyPoints": [
+        "规则集内存峰值更低，512MB 内存设备也能稳定常驻。",
+        "控制面板接口建议仅绑定内网回环地址，配置文件保持只读挂载。"
+      ],
+      "background": "相比在每个手机电脑单独装客户端维护多套规则，在家里常驻主机跑一份 mihomo 容器能大幅简化后续管理。",
       "sources": [
         {
           "id": "src-mihomo-gh",
@@ -103,7 +185,8 @@
       ],
       "sourceType": "release",
       "publishedAt": "2026-12-17T13:40:00Z",
-      "targetId": "docker:mihomo"
+      "targetId": "docker:mihomo",
+      "guideSlug": "ai-connect-server"
     }
   ]
 }

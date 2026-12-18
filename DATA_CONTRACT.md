@@ -62,7 +62,9 @@ src/content/guides/<slug>.md
 | `repoUrl` | `string` | 是 | 开源仓库地址（`https:`） |
 | `telegramChannelUrl` | `string` | 否 | 官方频道链接 |
 | `telegramFeedbackUrl` | `string` | 否 | TG 反馈入口 |
+| `telegramNote` | `string` | 否 | 频道/反馈未配置时的展示说明（如 `"待站长确认"`） |
 | `mirrors` | `MirrorSource[]` | 是 | 内置 GitHub 下载加速镜像前缀模板 |
+| `onboardingRecs` | `{ iosCert, selfhostServer }` | 否 | 引导第 2 步推荐位配置（`badge` / `priceHint` / `riskNote` / `guideSlug`） |
 | `aboutText` | `string` | 是 | 关于页简介 |
 | `termsSummary` | `string` | 是 | 用户协议摘要 |
 | `privacySummary` | `string` | 是 | 隐私说明摘要 |
@@ -82,8 +84,10 @@ src/content/guides/<slug>.md
 | `category` | `"news" \| "app" \| "docker"` | 是 | 信息流三分类 |
 | `platform` | `"ios" \| "android"` | 否 | 当 `category === "app"` 时填写 |
 | `title` | `string` | 是 | 大白话标题 |
-| `summary` | `string` | 是 | 一句话摘要 |
-| `detail` | `string` | 否 | 补充要点 |
+| `summary` | `string` | 是 | 2~3 句大白话摘要 |
+| `detail` | `string` | 否 | 补充要点（向后兼容） |
+| `keyPoints` | `string[]` | 否 | AI 改写的核心要点列表（点开详情展示） |
+| `background` | `string` | 否 | 1~2 句背景说明（点开详情展示，不搬运原帖全文） |
 | `sources` | `FeedSource[]` | 是 | 至少 1 项，`sources[0]` 为主来源（支持点击跳原帖） |
 | `channelAvatar` | `string` | 否 | 频道/来源头像直链（`https:`） |
 | `sourceType` | `"telegram" \| "rss" \| "hn" \| "ph" \| "release" \| "dockerhub"` | 否 | 预留后续来源池类型 |

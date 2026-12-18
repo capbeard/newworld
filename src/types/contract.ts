@@ -10,6 +10,17 @@ export interface MirrorSource {
   prefix: string;
 }
 
+export interface OnboardingRecItem {
+  id: string;
+  title: string;
+  badge: string;
+  priceHint: string;
+  riskNote: string;
+  summary: string;
+  guideSlug?: string;
+  url?: string;
+}
+
 export interface SiteConfig {
   version: number;
   brandLeft: string;
@@ -22,6 +33,10 @@ export interface SiteConfig {
   telegramFeedbackUrl?: string;
   telegramNote?: string;
   mirrors: MirrorSource[];
+  onboardingRecs?: {
+    iosCert: OnboardingRecItem[];
+    selfhostServer: OnboardingRecItem[];
+  };
   aboutText: string;
   termsSummary: string;
   privacySummary: string;
@@ -40,6 +55,8 @@ export interface FeedItem {
   title: string;
   summary: string;
   detail?: string;
+  keyPoints?: string[];
+  background?: string;
   sources: FeedSource[];
   channelAvatar?: string;
   sourceType?: 'telegram' | 'rss' | 'hn' | 'ph' | 'release' | 'dockerhub';

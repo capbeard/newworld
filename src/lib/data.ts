@@ -24,7 +24,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandRight: '世界',
   slogan: '推开门，就是新世界',
   curatorName: 'capbeard',
-  appVersion: '0.4.1-stageA',
+  appVersion: '0.5.0-stageB',
   repoUrl: 'https://github.com/capbeard/newworld',
   telegramChannelUrl: '',
   telegramFeedbackUrl: '',
@@ -34,6 +34,57 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
     { id: 'ghproxy', name: 'GHProxy 镜像', prefix: 'https://gh-proxy.com/' },
     { id: 'bgithub', name: 'GitHub 镜像站', prefix: 'https://ghproxy.net/' }
   ],
+  onboardingRecs: {
+    iosCert: [
+      {
+        id: 'cert-personal',
+        title: '个人签名证书（稳定省心）',
+        badge: '站长推荐 · 渠道待站长确认',
+        priceHint: '市场参考约 ¥30–80/年',
+        riskNote: '风险提示：低价超售易掉签，切勿轻信永久不掉签宣传，购买前核实售后质保期。',
+        summary: '无需电脑 7 天续签，支持推送与多开常见需求，适合长期主力使用。',
+        guideSlug: 'ios-signing-methods'
+      },
+      {
+        id: 'cert-freesign',
+        title: '免费自签（SideStore / AltStore）',
+        badge: '开源免费',
+        priceHint: '¥0',
+        riskNote: '风险提示：免费 Apple ID 每 7 天需续签一次，且同时最多激活 3 个侧载应用。',
+        summary: '用自己的 Apple ID 搭配电脑引导一次即可脱离数据线续签，适合轻量尝鲜。',
+        guideSlug: 'ios-sideload-first-steps'
+      }
+    ],
+    selfhostServer: [
+      {
+        id: 'srv-idle',
+        title: '闲置电脑 / 笔记本改飞牛 NAS',
+        badge: '站长推荐',
+        priceHint: '¥0 硬件成本（仅电费）',
+        riskNote: '风险提示：老旧设备建议拆电池直接通电，重要数据做好硬盘备份。',
+        summary: '利用吃灰旧主机装飞牛 fnOS，硬件性能充裕且一次投入长期免费跑容器。',
+        guideSlug: 'idle-device-server'
+      },
+      {
+        id: 'srv-nas',
+        title: '入门成品 NAS 设备',
+        badge: '省心之选',
+        priceHint: '参考约 ¥1000–2500（不含硬盘）',
+        riskNote: '风险提示：需额外预留硬盘预算，开放外网访问前务必做好隧道或反代隔离。',
+        summary: '静音低功耗、开箱自带系统与多盘位保障，适合全家长期照片与影音存储。',
+        guideSlug: 'fnos-emby-home-theater'
+      },
+      {
+        id: 'srv-vps',
+        title: '云服务器 VPS',
+        badge: '站长推荐 · 渠道待站长确认',
+        priceHint: '参考约 ¥30–80/月',
+        riskNote: '风险提示：留意月流量上限与续费涨价，切勿将管理后台端口直接裸奔公网。',
+        summary: '拥有公网固定 IP，适合跑代理转发、Webhook 与随时可销毁实验的小服务。',
+        guideSlug: 'vps-beginner'
+      }
+    ]
+  },
   aboutText:
     '新世界面向小白与折腾爱好者，聚合降噪科技新闻、开源应用直链与可落地私服容器方案。',
   termsSummary:
@@ -164,6 +215,10 @@ function normalizeFeedItem(raw: Record<string, unknown>): FeedItem {
     title: String(raw.title ?? ''),
     summary: String(raw.summary ?? ''),
     detail: typeof raw.detail === 'string' ? raw.detail : undefined,
+    keyPoints: Array.isArray(raw.keyPoints)
+      ? raw.keyPoints.filter((k): k is string => typeof k === 'string' && Boolean(k.trim()))
+      : undefined,
+    background: typeof raw.background === 'string' ? raw.background : undefined,
     sources,
     channelAvatar: sanitizeHttpsUrl(
       typeof raw.channelAvatar === 'string' ? raw.channelAvatar : undefined
@@ -264,9 +319,14 @@ function normalizeChannel(raw: Record<string, unknown>): Channel {
   };
 }
 
-export async function fetchIosApps(bypassCache = false): Promise<AppsResponse> {
-  const raw = await fetchJsonWithTimeout<unknown>('apps/ios.json', { bypassCache });
-  assertCompatibleList(raw, 'iOS 应用');
+async function fetchPlatformApps(
+  platform: 'ios' | 'android',
+  bypassCache = false
+): Promise<AppsResponse> {
+  const relPath = platform === 'android' ? 'apps/android.json' : 'apps/ios.json';
+  const label = platform === 'android' ? '安卓应用' : 'iOS 应用';
+  const raw = await fetchJsonWithTimeout<unknown>(relPath, { bypassCache });
+  assertCompatibleList(raw, label);
 
   const items: AppEntry[] = raw.items
     .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
@@ -287,14 +347,14 @@ export async function fetchIosApps(bypassCache = false): Promise<AppsResponse> {
           : !isLcsign && primary?.kind === 'official';
 
       return {
-        canonicalId: normalizeCanonicalId(item.canonicalId, 'ios'),
-        platform: 'ios' as const,
+        canonicalId: normalizeCanonicalId(item.canonicalId, platform),
+        platform,
         name,
         bundleId: typeof item.bundleId === 'string' ? item.bundleId : undefined,
         iconUrl: sanitizeHttpsUrl(typeof item.iconUrl === 'string' ? item.iconUrl : undefined),
         summary,
         category: classifyAppCategory(name, summary, item.category),
-        featured: Boolean(item.featured),
+        featured: platform === 'ios' ? Boolean(item.featured) : false,
         isOfficial,
         stars: typeof item.stars === 'number' ? item.stars : undefined,
         updatedAt:
@@ -326,6 +386,38 @@ export async function fetchIosApps(bypassCache = false): Promise<AppsResponse> {
     updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
     items
   };
+}
+
+export function fetchIosApps(bypassCache = false): Promise<AppsResponse> {
+  return fetchPlatformApps('ios', bypassCache);
+}
+
+export function fetchAndroidApps(bypassCache = false): Promise<AppsResponse> {
+  return fetchPlatformApps('android', bypassCache);
+}
+
+/** Dynamic ranking comparator reserving stars/updatedAt fields for Stage C live pipeline. */
+export function sortAppsByTrending(apps: AppEntry[]): AppEntry[] {
+  return [...apps].sort((a, b) => {
+    const starDiff = (b.stars ?? 0) - (a.stars ?? 0);
+    if (starDiff !== 0) return starDiff;
+    return (b.updatedAt || '').localeCompare(a.updatedAt || '');
+  });
+}
+
+/** Dynamic composite comparator for GitHub stars + Docker Hub pulls + official badge. */
+export function sortDockerByDualRank(projects: DockerProject[]): DockerProject[] {
+  const rankScore = (p: DockerProject) => {
+    const stars = p.githubStars ?? 0;
+    const pullsBonus = p.dockerPulls ? Math.log10(p.dockerPulls + 1) * 500 : 0;
+    const officialBonus = p.isOfficialImage ? 800 : 0;
+    return stars + pullsBonus + officialBonus;
+  };
+  return [...projects].sort((a, b) => {
+    const diff = rankScore(b) - rankScore(a);
+    if (diff !== 0) return diff;
+    return (b.updatedAt || '').localeCompare(a.updatedAt || '');
+  });
 }
 
 export async function fetchEnhancements(bypassCache = false): Promise<EnhancementsResponse> {

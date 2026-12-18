@@ -1,24 +1,41 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Bookmark,
   ChevronRight,
+  Copy,
   ExternalLink,
   RefreshCw,
   RotateCcw,
+  Sparkles,
+  Star,
   X
 } from 'lucide-react';
-import { fetchFeedArchive, fetchFeedLatest } from '@/lib/data';
+import {
+  fetchAndroidApps,
+  fetchDockerProjects,
+  fetchFeedArchive,
+  fetchFeedLatest,
+  fetchIosApps,
+  fetchSiteConfig
+} from '@/lib/data';
+import { applyMirrorUrl } from '@/lib/mirror';
 import {
   STORAGE_CHANGE_EVENT,
+  getDefaultPrefs,
   getFavorites,
+  getPrefs,
+  recordDownloadFavorite,
   toggleFavorite
 } from '@/lib/storage';
 import { formatRelativeTime } from '@/lib/time';
 import { sanitizeHttpsUrl, sanitizeSafeHref } from '@/lib/url';
 import {
   FEED_CATEGORY_META,
+  type AppEntry,
+  type DockerProject,
   type FeedCategory,
-  type FeedItem
+  type FeedItem,
+  type SiteConfig,
+  type UserPrefs
 } from '@/types/contract';
 
 const FILTER_TABS: Array<{ id: 'all' | FeedCategory; label: string }> = [
@@ -28,8 +45,19 @@ const FILTER_TABS: Array<{ id: 'all' | FeedCategory; label: string }> = [
   { id: 'docker', label: 'Docker 动态' }
 ];
 
+function formatShortDate(iso?: string): string {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toISOString().slice(0, 10);
+}
+
 export default function DiscoverFeed() {
+  const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
+  const [siteConfig, setSiteConfig] = useState<SiteConfig | null>(null);
   const [items, setItems] = useState<FeedItem[]>([]);
+  const [appsById, setAppsById] = useState<Record<string, AppEntry>>({});
+  const [dockerById, setDockerById] = useState<Record<string, DockerProject>>({});
   const [archives, setArchives] = useState<string[]>([]);
   const [loadedArchives, setLoadedArchives] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
@@ -54,7 +82,8 @@ export default function DiscoverFeed() {
     return () => clearTimeout(timer);
   }, [toastMsg]);
 
-  const syncFavorites = useCallback(() => {
+  const syncLocalState = useCallback(() => {
+    setPrefs(getPrefs());
     const keys = new Set<string>();
     for (const f of getFavorites()) {
       keys.add(f.canonicalId);
@@ -64,15 +93,15 @@ export default function DiscoverFeed() {
   }, []);
 
   useEffect(() => {
-    syncFavorites();
-    const onChange = () => syncFavorites();
+    syncLocalState();
+    const onChange = () => syncLocalState();
     window.addEventListener(STORAGE_CHANGE_EVENT, onChange);
     window.addEventListener('storage', onChange);
     return () => {
       window.removeEventListener(STORAGE_CHANGE_EVENT, onChange);
       window.removeEventListener('storage', onChange);
     };
-  }, [syncFavorites]);
+  }, [syncLocalState]);
 
   const loadFeed = useCallback(
     async (bypassCache = false) => {
@@ -80,10 +109,30 @@ export default function DiscoverFeed() {
       else setLoading(true);
       setError(null);
       try {
-        const data = await fetchFeedLatest(bypassCache);
+        const [data, cfg, iosRes, androidRes, dockerRes] = await Promise.all([
+          fetchFeedLatest(bypassCache),
+          fetchSiteConfig(),
+          fetchIosApps(bypassCache).catch(() => null),
+          fetchAndroidApps(bypassCache).catch(() => null),
+          fetchDockerProjects(bypassCache).catch(() => null)
+        ]);
+        setSiteConfig(cfg);
         setItems(data.items);
         setArchives(data.archives);
         setLoadedArchives([]);
+
+        const nextApps: Record<string, AppEntry> = {};
+        for (const a of [...(iosRes?.items || []), ...(androidRes?.items || [])]) {
+          nextApps[a.canonicalId] = a;
+        }
+        setAppsById(nextApps);
+
+        const nextDocker: Record<string, DockerProject> = {};
+        for (const d of dockerRes?.items || []) {
+          nextDocker[d.canonicalId] = d;
+        }
+        setDockerById(nextDocker);
+
         if (bypassCache) {
           showToast('已刷新最新信息流');
         }
@@ -101,42 +150,79 @@ export default function DiscoverFeed() {
     void loadFeed(false);
   }, [loadFeed]);
 
-  const visibleItems = useMemo(() => {
-    return items.filter((item) => {
-      if (selectedCategory === 'all') return true;
-      return item.category === selectedCategory;
-    });
-  }, [items, selectedCategory]);
+  const activePlatform: 'ios' | 'android' =
+    prefs.platform === 'android' ? 'android' : 'ios';
 
-  const isItemFav = (item: FeedItem): boolean => {
-    if (item.targetId && favoriteKeys.has(item.targetId)) return true;
-    return favoriteKeys.has(`feed:${item.id}`);
+  const isItemFav = useCallback(
+    (item: FeedItem): boolean => {
+      const tid = item.targetId || item.appId;
+      if (tid && favoriteKeys.has(tid)) return true;
+      return favoriteKeys.has(`feed:${item.id}`);
+    },
+    [favoriteKeys]
+  );
+
+  const orderedItems = useMemo(() => {
+    const filtered = items.filter((item) => {
+      if (selectedCategory !== 'all' && item.category !== selectedCategory) return false;
+      if (item.category === 'app') {
+        const itemPlat = item.platform || 'ios';
+        return itemPlat === activePlatform;
+      }
+      return true;
+    });
+
+    const pinned: FeedItem[] = [];
+    const regular: FeedItem[] = [];
+    for (const item of filtered) {
+      if (isItemFav(item)) pinned.push(item);
+      else regular.push(item);
+    }
+    return {
+      pinnedCount: pinned.length,
+      list: [...pinned, ...regular]
+    };
+  }, [items, selectedCategory, activePlatform, isItemFav]);
+
+  const copyText = async (text: string, msg: string) => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      }
+      showToast(msg);
+    } catch {
+      showToast('已生成内容，请手动复制');
+    }
   };
 
   const handleToggleFav = (e: React.MouseEvent, item: FeedItem) => {
     e.stopPropagation();
+    const tid = item.targetId || item.appId;
     const primaryUrl = sanitizeHttpsUrl(item.sources[0]?.url);
     const favType =
-      item.targetId?.startsWith('docker:')
+      tid?.startsWith('docker:')
         ? 'docker'
-        : item.targetId?.startsWith('ios:') || item.targetId?.startsWith('android:')
+        : tid?.startsWith('ios:') || tid?.startsWith('android:')
           ? 'app'
           : 'feed';
 
+    const linkedApp = tid ? appsById[tid] : undefined;
+    const linkedDocker = tid ? dockerById[tid] : undefined;
+
     const saved = toggleFavorite({
       type: favType,
-      id: item.targetId || item.id,
-      canonicalId: item.targetId || `feed:${item.id}`,
+      id: tid || item.id,
+      canonicalId: tid || `feed:${item.id}`,
       snapshot: {
-        title: item.title,
-        summary: item.summary,
+        title: linkedApp?.name || linkedDocker?.name || item.title,
+        summary: linkedApp?.summary || linkedDocker?.summary || item.summary,
         category: item.category,
         url: primaryUrl
       }
     });
     setPopId(item.id);
     setTimeout(() => setPopId((prev) => (prev === item.id ? null : prev)), 260);
-    showToast(saved ? '已加入收藏夹（含离线快照）' : '已取消收藏');
+    showToast(saved ? '已加入收藏夹（含动态优先置顶）' : '已取消收藏');
   };
 
   const nextArchiveMonth = useMemo(() => {
@@ -172,6 +258,200 @@ export default function DiscoverFeed() {
     if (item.guideSlug) {
       return { href: `/guides/${item.guideSlug}`, label: '查看关联教程' };
     }
+    return null;
+  };
+
+  const renderLinkedCard = (item: FeedItem) => {
+    const tid = item.targetId || item.appId;
+    if (!tid) return null;
+
+    const linkedDocker = dockerById[tid];
+    if (linkedDocker) {
+      const isFav = favoriteKeys.has(linkedDocker.canonicalId);
+      return (
+        <div
+          className="rounded-xl border p-3 space-y-2 text-xs"
+          style={{ backgroundColor: 'var(--nw-surface)', borderColor: 'var(--nw-gold-border)' }}
+        >
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0 space-y-0.5">
+              <div className="font-semibold">联动容器 · {linkedDocker.name}</div>
+              <p style={{ color: 'var(--nw-muted)' }}>{linkedDocker.summary}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                const saved = toggleFavorite({
+                  type: 'docker',
+                  id: linkedDocker.canonicalId,
+                  canonicalId: linkedDocker.canonicalId,
+                  snapshot: {
+                    title: linkedDocker.name,
+                    summary: linkedDocker.summary,
+                    category: linkedDocker.useCases[0] || 'ops',
+                    url: sanitizeHttpsUrl(linkedDocker.githubRepo || linkedDocker.repoUrl)
+                  }
+                });
+                showToast(saved ? '已收藏该容器' : '已取消收藏');
+              }}
+              className="shrink-0 p-1.5 rounded-lg border"
+              style={{
+                borderColor: 'var(--nw-border)',
+                color: isFav ? 'var(--nw-gold)' : 'var(--nw-muted)'
+              }}
+            >
+              <Star size={13} fill={isFav ? 'currentColor' : 'none'} />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                void copyText(
+                  linkedDocker.aiPrompt,
+                  `已复制 ${linkedDocker.name} AI 一句话部署词`
+                )
+              }
+              className="inline-flex items-center justify-center gap-1 py-2 rounded-xl border font-medium"
+              style={{
+                backgroundColor: 'var(--nw-card)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            >
+              <Sparkles size={12} />
+              <span>复制 AI 部署词</span>
+            </button>
+            {linkedDocker.compose ? (
+              <button
+                type="button"
+                onClick={() =>
+                  void copyText(
+                    linkedDocker.compose!,
+                    `已复制 ${linkedDocker.name} Compose`
+                  )
+                }
+                className="inline-flex items-center justify-center gap-1 py-2 rounded-xl border font-medium"
+                style={{
+                  backgroundColor: 'var(--nw-card)',
+                  borderColor: 'var(--nw-border)',
+                  color: 'var(--nw-text)'
+                }}
+              >
+                <Copy size={12} />
+                <span>复制 Compose</span>
+              </button>
+            ) : (
+              <a
+                href={`/selfhost?project=${encodeURIComponent(linkedDocker.canonicalId)}`}
+                className="inline-flex items-center justify-center gap-1 py-2 rounded-xl font-semibold"
+                style={{
+                  backgroundColor: 'var(--nw-gold)',
+                  color: 'var(--nw-gold-fg)'
+                }}
+              >
+                <span>去私服查看</span>
+              </a>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    const linkedApp = appsById[tid];
+    if (linkedApp) {
+      const ch = linkedApp.channels[0];
+      const safeUrl = sanitizeHttpsUrl(ch?.url);
+      const mirrorRes = safeUrl ? applyMirrorUrl(safeUrl, prefs, siteConfig) : null;
+      const isFav = favoriteKeys.has(linkedApp.canonicalId);
+
+      return (
+        <div
+          className="rounded-xl border p-3 space-y-2 text-xs"
+          style={{ backgroundColor: 'var(--nw-surface)', borderColor: 'var(--nw-gold-border)' }}
+        >
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0 space-y-0.5">
+              <div className="font-semibold">
+                联动应用 · {linkedApp.name}
+                {linkedApp.latestVersion ? ` v${linkedApp.latestVersion}` : ''}
+              </div>
+              <p style={{ color: 'var(--nw-muted)' }}>{linkedApp.summary}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                const saved = toggleFavorite({
+                  type: 'app',
+                  id: linkedApp.canonicalId,
+                  canonicalId: linkedApp.canonicalId,
+                  snapshot: {
+                    title: linkedApp.name,
+                    summary: linkedApp.summary,
+                    category: linkedApp.category,
+                    url: safeUrl
+                  }
+                });
+                showToast(saved ? '已收藏该应用' : '已取消收藏');
+              }}
+              className="shrink-0 p-1.5 rounded-lg border"
+              style={{
+                borderColor: 'var(--nw-border)',
+                color: isFav ? 'var(--nw-gold)' : 'var(--nw-muted)'
+              }}
+            >
+              <Star size={13} fill={isFav ? 'currentColor' : 'none'} />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            <a
+              href={`/apps?app=${encodeURIComponent(linkedApp.canonicalId)}`}
+              className="inline-flex items-center justify-center gap-1 py-2 rounded-xl border font-medium"
+              style={{
+                backgroundColor: 'var(--nw-card)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            >
+              <span>去应用页查看</span>
+            </a>
+            {mirrorRes && (
+              <a
+                href={mirrorRes.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => {
+                  recordDownloadFavorite({
+                    type: 'app',
+                    id: linkedApp.canonicalId,
+                    canonicalId: linkedApp.canonicalId,
+                    version: ch?.version || linkedApp.latestVersion,
+                    snapshot: {
+                      title: linkedApp.name,
+                      summary: linkedApp.summary,
+                      category: linkedApp.category,
+                      url: safeUrl
+                    }
+                  });
+                  showToast('已开始下载并自动收藏');
+                }}
+                className="inline-flex items-center justify-center gap-1 py-2 rounded-xl font-semibold"
+                style={{
+                  backgroundColor: 'var(--nw-gold)',
+                  color: 'var(--nw-gold-fg)'
+                }}
+              >
+                <span>{mirrorRes.mirrored ? '镜像获取' : '直接获取'}</span>
+                <ExternalLink size={12} />
+              </a>
+            )}
+          </div>
+        </div>
+      );
+    }
+
     return null;
   };
 
@@ -225,6 +505,12 @@ export default function DiscoverFeed() {
         </button>
       </div>
 
+      {!loading && !error && orderedItems.pinnedCount > 0 && (
+        <div className="text-xs" style={{ color: 'var(--nw-muted)' }}>
+          已将你收藏关注的 {orderedItems.pinnedCount} 条关联动态优先置顶
+        </div>
+      )}
+
       {/* 加载骨架屏 */}
       {loading && (
         <div className="space-y-2.5" aria-label="加载中">
@@ -272,22 +558,22 @@ export default function DiscoverFeed() {
       )}
 
       {/* 空状态 */}
-      {!loading && !error && visibleItems.length === 0 && (
+      {!loading && !error && orderedItems.list.length === 0 && (
         <div
           className="rounded-2xl border p-6 text-center space-y-2"
           style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
         >
           <p className="text-sm font-medium">该分类下暂时没有新动态</p>
           <p className="text-xs" style={{ color: 'var(--nw-muted)' }}>
-            切换顶部「全部」查看科技新闻、应用与 Docker 动态，或点击右上角刷新。
+            当前展示 {activePlatform === 'android' ? '安卓' : 'iOS'} 平台动态，可在「我的」切换平台或点右上角刷新。
           </p>
         </div>
       )}
 
       {/* 信息流卡片列表 */}
-      {!loading && !error && visibleItems.length > 0 && (
+      {!loading && !error && orderedItems.list.length > 0 && (
         <div className="space-y-2.5">
-          {visibleItems.map((item) => {
+          {orderedItems.list.map((item) => {
             const meta = FEED_CATEGORY_META[item.category] || FEED_CATEGORY_META.news;
             const isFav = isItemFav(item);
             const primarySource = item.sources[0];
@@ -298,14 +584,16 @@ export default function DiscoverFeed() {
             const safeAvatar = sanitizeHttpsUrl(item.channelAvatar);
             const avatarKey = `avatar-${item.id}`;
             const showAvatar = Boolean(safeAvatar && !hiddenImages[avatarKey]);
-            const targetLink = getTargetHref(item);
 
             return (
               <article
                 key={item.id}
                 onClick={() => setActiveItem(item)}
                 className="rounded-2xl border p-3.5 space-y-2.5 cursor-pointer transition-colors"
-                style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+                style={{
+                  backgroundColor: 'var(--nw-card)',
+                  borderColor: isFav ? 'var(--nw-gold-border)' : 'var(--nw-border)'
+                }}
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
@@ -319,6 +607,19 @@ export default function DiscoverFeed() {
                     >
                       {meta.label}
                     </span>
+
+                    {isFav && (
+                      <span
+                        className="shrink-0 px-1.5 py-0.5 rounded-full border text-xs"
+                        style={{
+                          backgroundColor: 'var(--nw-gold-soft)',
+                          color: 'var(--nw-gold)',
+                          borderColor: 'var(--nw-gold-border)'
+                        }}
+                      >
+                        已收藏优先
+                      </span>
+                    )}
 
                     {showAvatar ? (
                       <img
@@ -376,7 +677,7 @@ export default function DiscoverFeed() {
                       color: isFav ? 'var(--nw-gold)' : 'var(--nw-muted)'
                     }}
                   >
-                    <Bookmark size={14} fill={isFav ? 'currentColor' : 'none'} />
+                    <Star size={14} fill={isFav ? 'currentColor' : 'none'} />
                   </button>
                 </div>
 
@@ -404,14 +705,30 @@ export default function DiscoverFeed() {
                 </div>
 
                 <div
-                  className="flex items-center justify-between pt-1 text-xs"
+                  className="flex items-center justify-between gap-2 pt-1 text-xs"
                   style={{ color: 'var(--nw-muted)' }}
                 >
-                  <span>{formatRelativeTime(item.publishedAt)}</span>
-                  <span className="inline-flex items-center gap-0.5">
-                    <span>{targetLink ? targetLink.label : '查看原帖'}</span>
-                    <ChevronRight size={13} />
+                  <span>
+                    {formatRelativeTime(item.publishedAt)} · {formatShortDate(item.publishedAt)}
                   </span>
+                  <div className="flex items-center gap-3 shrink-0">
+                    {safeSourceLink && safeSourceLink.external && (
+                      <a
+                        href={safeSourceLink.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-0.5 hover:underline underline-offset-4"
+                      >
+                        <span>原帖</span>
+                        <ExternalLink size={11} />
+                      </a>
+                    )}
+                    <span className="inline-flex items-center gap-0.5" style={{ color: 'var(--nw-text)' }}>
+                      <span>展开要点</span>
+                      <ChevronRight size={13} />
+                    </span>
+                  </div>
                 </div>
               </article>
             );
@@ -435,7 +752,7 @@ export default function DiscoverFeed() {
         </div>
       )}
 
-      {/* 底部详情抽屉 */}
+      {/* 扩展详情抽屉：AI 要点 + 背景 + 联动应用/容器卡 + 原帖外链 */}
       {activeItem && (
         <div
           className="fixed inset-0 z-40 bg-black/60 flex items-end justify-center"
@@ -446,7 +763,7 @@ export default function DiscoverFeed() {
             aria-modal="true"
             aria-label={activeItem.title}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[480px] max-h-[82dvh] rounded-t-2xl border-t p-4 overflow-y-auto space-y-3 shadow-2xl"
+            className="w-full max-w-[480px] max-h-[84dvh] rounded-t-2xl border-t p-4 overflow-y-auto space-y-3.5 shadow-2xl"
             style={{
               backgroundColor: 'var(--nw-sheet-bg)',
               borderColor: 'var(--nw-border)',
@@ -471,7 +788,7 @@ export default function DiscoverFeed() {
             </div>
 
             <div className="flex items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <span
                   className="inline-flex items-center px-2 py-0.5 rounded-full font-medium border"
                   style={{
@@ -483,91 +800,105 @@ export default function DiscoverFeed() {
                   {FEED_CATEGORY_META[activeItem.category].label}
                 </span>
                 <span style={{ color: 'var(--nw-muted)' }}>
-                  {formatRelativeTime(activeItem.publishedAt)}
+                  {formatShortDate(activeItem.publishedAt)} · {formatRelativeTime(activeItem.publishedAt)}
                 </span>
               </div>
 
               <button
                 type="button"
                 onClick={(e) => handleToggleFav(e, activeItem)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-medium"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-medium shrink-0"
                 style={{
                   borderColor: 'var(--nw-border)',
                   color: isItemFav(activeItem) ? 'var(--nw-gold)' : 'var(--nw-text)'
                 }}
               >
-                <Bookmark size={13} fill={isItemFav(activeItem) ? 'currentColor' : 'none'} />
+                <Star size={13} fill={isItemFav(activeItem) ? 'currentColor' : 'none'} />
                 <span>{isItemFav(activeItem) ? '已收藏' : '收藏'}</span>
               </button>
             </div>
 
             <p className="text-xs leading-relaxed">{activeItem.summary}</p>
 
-            {activeItem.detail && (
+            {activeItem.keyPoints && activeItem.keyPoints.length > 0 && (
               <div
-                className="p-3 rounded-xl border text-xs leading-relaxed"
+                className="p-3 rounded-xl border space-y-1.5 text-xs"
                 style={{
                   backgroundColor: 'var(--nw-surface)',
-                  borderColor: 'var(--nw-border)',
-                  color: 'var(--nw-muted)'
+                  borderColor: 'var(--nw-border)'
                 }}
               >
-                {activeItem.detail}
+                <div className="font-semibold">核心要点</div>
+                <ul className="list-disc pl-4 space-y-1" style={{ color: 'var(--nw-muted)' }}>
+                  {activeItem.keyPoints.map((pt, i) => (
+                    <li key={i} className="leading-relaxed">
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
 
-            <div className="space-y-1.5">
-              <div className="text-xs font-medium">
-                来源出处（{activeItem.sources.length}）
+            {(activeItem.background || activeItem.detail) && (
+              <div
+                className="p-3 rounded-xl border space-y-1 text-xs leading-relaxed"
+                style={{
+                  backgroundColor: 'var(--nw-bg)',
+                  borderColor: 'var(--nw-border)'
+                }}
+              >
+                <div className="font-semibold">背景说明</div>
+                <p style={{ color: 'var(--nw-muted)' }}>
+                  {activeItem.background || activeItem.detail}
+                </p>
               </div>
-              <div className="divide-y" style={{ borderColor: 'var(--nw-border)' }}>
-                {activeItem.sources.map((src, idx) => {
-                  const safeLink = sanitizeSafeHref(src.url);
-                  return (
-                    <div
-                      key={`${src.name}-${idx}`}
-                      className="flex items-center justify-between gap-2 py-2 text-xs"
-                      style={{ borderColor: 'var(--nw-border)' }}
-                    >
-                      <span className="truncate">{src.name}</span>
-                      {safeLink ? (
-                        <a
-                          href={safeLink.href}
-                          target={safeLink.external ? '_blank' : undefined}
-                          rel={safeLink.external ? 'noopener noreferrer' : undefined}
-                          className="shrink-0 inline-flex items-center gap-1 underline underline-offset-4"
-                          style={{ color: 'var(--nw-text)' }}
-                        >
-                          <span>{safeLink.external ? '前往原帖' : '查看详情'}</span>
-                          {safeLink.external && <ExternalLink size={12} />}
-                        </a>
-                      ) : (
-                        <span style={{ color: 'var(--nw-muted)' }}>链接格式受限</span>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+            )}
 
+            {/* 关联应用 / 容器互动卡片与原帖出处 */}
             {(() => {
-              const target = getTargetHref(activeItem);
-              if (!target && !activeItem.guideSlug) return null;
+              const linkedNode = renderLinkedCard(activeItem);
+              const fallbackTarget = linkedNode ? null : getTargetHref(activeItem);
               return (
-                <div className="pt-1 space-y-2">
-                  {target && (
-                    <a
-                      href={target.href}
-                      className="block w-full py-2.5 rounded-xl text-center text-xs font-semibold"
-                      style={{
-                        backgroundColor: 'var(--nw-gold)',
-                        color: 'var(--nw-gold-fg)'
-                      }}
-                    >
-                      {target.label}
-                    </a>
-                  )}
-                  {activeItem.guideSlug && target?.href !== `/guides/${activeItem.guideSlug}` && (
+                <>
+                  {linkedNode}
+
+                  <div className="space-y-1.5">
+                    <div className="text-xs font-medium">
+                      原帖来源（{activeItem.sources.length} · 不展示原文全文）
+                    </div>
+                    <div className="divide-y" style={{ borderColor: 'var(--nw-border)' }}>
+                      {activeItem.sources.map((src, idx) => {
+                        const safeLink = sanitizeSafeHref(src.url);
+                        return (
+                          <div
+                            key={`${src.name}-${idx}`}
+                            className="flex items-center justify-between gap-2 py-2 text-xs"
+                            style={{ borderColor: 'var(--nw-border)' }}
+                          >
+                            <span className="truncate">
+                              {src.name}（{formatShortDate(activeItem.publishedAt)}）
+                            </span>
+                            {safeLink ? (
+                              <a
+                                href={safeLink.href}
+                                target={safeLink.external ? '_blank' : undefined}
+                                rel={safeLink.external ? 'noopener noreferrer' : undefined}
+                                className="shrink-0 inline-flex items-center gap-1 underline underline-offset-4"
+                                style={{ color: 'var(--nw-text)' }}
+                              >
+                                <span>{safeLink.external ? '前往原帖' : '查看详情'}</span>
+                                {safeLink.external && <ExternalLink size={12} />}
+                              </a>
+                            ) : (
+                              <span style={{ color: 'var(--nw-muted)' }}>链接格式受限</span>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {activeItem.guideSlug && (
                     <a
                       href={`/guides/${activeItem.guideSlug}`}
                       className="block w-full py-2.5 rounded-xl text-center text-xs font-semibold border"
@@ -580,7 +911,20 @@ export default function DiscoverFeed() {
                       查看关联实战教程
                     </a>
                   )}
-                </div>
+
+                  {fallbackTarget && (
+                    <a
+                      href={fallbackTarget.href}
+                      className="block w-full py-2.5 rounded-xl text-center text-xs font-semibold"
+                      style={{
+                        backgroundColor: 'var(--nw-gold)',
+                        color: 'var(--nw-gold-fg)'
+                      }}
+                    >
+                      {fallbackTarget.label}
+                    </a>
+                  )}
+                </>
               );
             })()}
           </div>

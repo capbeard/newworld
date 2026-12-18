@@ -1,17 +1,19 @@
 # STATE — 新世界当前状态
 
-更新：2026-12-18 09:22 +07（Antigravity · 结构段验收问题修复完成，版本 `0.4.1-stageA`）
+更新：2026-12-18 09:55 +07（Antigravity · 第二段闭环段完工，版本 `0.5.0-stageB`）
 
 - 线上：https://newworld.finn199502.workers.dev（隔离CF账号 Workers Static Assets，不绑主域名）
-- 仓库：capbeard/newworld main（已打通单仓库 Deploy Key，直接推送触发 CF 构建）
-- 本轮验收问题修复（`0.4.1-stageA`）：
-  1. **吸顶修复**：`src/styles/global.css` 将 `html, body` 的 `overflow-x: hidden` 改为 `overflow-x: clip`，恢复 `/apps` 与 `/selfhost` 横向分类栏 `sticky top-0` 吸顶。
-  2. **我的页补齐 3 项入口**：`MePanel.tsx` 新增「应用平台（iOS / 安卓）」切换、「镜像下载加速（读取 `site.json` 3 个镜像源 + 自填 `https://` 前缀 + 合规提示）」开关、「重新查看新手引导（应用 / 私服）」重置入口，状态均写入 `nw:prefs:v3` 并随备份导出。
-  3. **Telegram 占位清理**：`site.json` 置空未确认的 `telegramChannelUrl` / `telegramFeedbackUrl`，新增 `telegramNote: "待站长确认"`，我的页无链接时展示不可点击的「待站长确认」状态行，不上线未确认 `t.me` 地址；`sw.js` 缓存升级至 `nw-cache-v6`。
-  4. **私服按用途 6 子类补齐**：`public/data/apps/docker.json` 与 `public/data/projects/docker.json` 补齐 Open WebUI（AI 工具）、Syncthing（存储与同步）、Home Assistant（智能家居）3 个真实开源容器（均设 `featured: false`，保持精选区 4 项不变）。
+- 仓库：capbeard/newworld main（直接 `git push origin main` 触发 CF 构建）
+- 第二段（闭环段 `0.5.0-stageB`）已完成：
+  1. **首次四步引导弹窗（`OnboardingModal.tsx`）**：应用页 iOS 四步（认识签名 → 购买签名或自签二选一 → 下载签名工具 → 添加源并使用）、安卓四步（认识 APK → 允许未知来源 → 下载应用 → 添加源并使用）、私服页四步（认识容器 → 闲置/成品 NAS/VPS 三选一 → AI/SSH 连接服务器 → 部署第一个容器）；证书与服务器推荐位配置化抽离到 `site.json`（含站长推荐、参考价格与风险提示），支持跳过不再自动弹出与我的页重看。
+  2. **收藏闭环与版本对比**：全站切换为星标收藏，下载自动入藏（`recordDownloadFavorite`）并记录 `downloadedVersion` 与 `downloadedAt`；我的页对比 `ios.json` / `android.json` / `docker.json` 最新版本并提示「有新版」；发现页自动将已收藏应用/容器关联动态优先置顶。
+  3. **站内 + GitHub 公开搜索**：应用页与私服页支持 300ms 防抖站内筛选，并可直连 GitHub 公开 API 搜索（20 分钟本地缓存 + 403/429 限速网页降级），自动识别 Release `.ipa` / `.apk` / Docker Compose 特征，零服务端代理。
+  4. **安卓平台接入**：新增 `public/data/apps/android.json`（6 款高星开源应用，`featured: false`），配合我的页平台开关切换应用页与发现页「应用动态」，并在 `altsource.ts` 接入 F-Droid `index-v2/v1.json` 兼容解析。
+  5. **信息流摘要 + 详情联动**：更新 `feed/latest.json`（含 iOS 与安卓动态），卡片展示 2~3 句摘要 + 来源头像 + 日期与原帖外链；点开详情展示 AI 要点、背景说明及嵌入式联动应用/容器互动卡（支持一键下载/复制 AI 部署词/Compose），不展示原帖全文。
+  6. **镜像下载加速闭环**：新增 `src/lib/mirror.ts`，开启镜像后 GitHub Release 下载与复制链接自动拼接镜像前缀，获取弹窗显式标注「官方直连 / 镜像加速」，直连模式下内置「一键开启镜像」兜底提示条；`sw.js` 升级至 `nw-cache-v7`。
+  7. **预留动态排序**：应用与私服榜单均改为按 `stars` / `dockerPulls` / `updatedAt` 动态排序，不固化种子列表顺序。
 - 待办：
-  1. Muse 复验 Stage A 结构段线上 4 项修复
-  2. 复验通过后启动第二段「闭环段」（首次引导四步流弹窗、安卓支持与 `android.json`、星标 + 下载自动入藏与版本对比、下载弹窗内镜像切换、站内 + GitHub 搜索、发现页摘要+详情扩展联动卡）
-  3. 后续第三段「运营段」（双榜真实管线、在花+小声逼逼真实抓取、TG Bot 提醒、精选与困难推荐位配置注入）
+  1. Muse 完成 Stage B（闭环段）390px 线上验收
+  2. 验收通过后进入第三段「运营段」（GitHub + Docker Hub 实时双榜管线、在花科技圈 + 小声逼逼真实抓取、Telegram Bot 绑定推送、正式渠道/推荐位注入）
 - 分工：Antigravity写前端代码与直接推送（Windows）；Muse管内容管线/数据/教程/推流/部署验收；站长拍板
 - 协作规则：开工前拉最新main读DECISIONS.md+STATE.md+HANDOFF.md；完工更新STATE.md；新决定追加DECISIONS.md

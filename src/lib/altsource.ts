@@ -29,6 +29,14 @@ export function detectCustomSourceKind(rawUrl: string): DetectedSourceInfo | nul
       };
     }
 
+    if (/index-v[12]\.json$/i.test(parsed.pathname) || /\/fdroid\/repo/i.test(parsed.pathname)) {
+      return {
+        kind: 'fdroid',
+        name: `${parsed.hostname} (F-Droid)`,
+        normalizedUrl: trimmed
+      };
+    }
+
     return {
       kind: 'altsource',
       name: parsed.hostname,
@@ -135,7 +143,11 @@ function parseAltStoreApps(raw: Record<string, unknown>, sourceLabel: string): A
   return parsed;
 }
 
-function parseNewWorldApps(raw: Record<string, unknown>, sourceLabel: string): AppEntry[] {
+function parseNewWorldApps(
+  raw: Record<string, unknown>,
+  sourceLabel: string,
+  defaultPlatform: 'ios' | 'android'
+): AppEntry[] {
   const list = Array.isArray(raw.items) ? raw.items : [];
   const nowIso = new Date().toISOString();
   const parsed: AppEntry[] = [];
@@ -146,6 +158,8 @@ function parseNewWorldApps(raw: Record<string, unknown>, sourceLabel: string): A
     const obj = item as Record<string, unknown>;
     const name = typeof obj.name === 'string' ? obj.name.trim() : '';
     if (!name) continue;
+    const platform =
+      obj.platform === 'android' || obj.platform === 'ios' ? obj.platform : defaultPlatform;
 
     const rawChannels = Array.isArray(obj.channels) ? obj.channels : [];
     const channels: Channel[] = [];
@@ -178,8 +192,8 @@ function parseNewWorldApps(raw: Record<string, unknown>, sourceLabel: string): A
       canonicalId:
         typeof obj.canonicalId === 'string' && obj.canonicalId
           ? obj.canonicalId
-          : `ios:custom:${sourceLabel}:${i}`,
-      platform: 'ios',
+          : `${platform}:custom:${sourceLabel}:${i}`,
+      platform,
       name,
       bundleId: typeof obj.bundleId === 'string' ? obj.bundleId : undefined,
       iconUrl: sanitizeHttpsUrl(typeof obj.iconUrl === 'string' ? obj.iconUrl : undefined),
@@ -196,9 +210,157 @@ function parseNewWorldApps(raw: Record<string, unknown>, sourceLabel: string): A
   return parsed;
 }
 
+function resolveFDroidRepoBase(raw: Record<string, unknown>, sourceUrl: string): string {
+  const repoObj = raw.repo && typeof raw.repo === 'object' ? (raw.repo as Record<string, unknown>) : null;
+  const addr = repoObj && typeof repoObj.address === 'string' ? sanitizeHttpsUrl(repoObj.address) : undefined;
+  if (addr) return addr.replace(/\/+$/, '');
+  return sourceUrl.replace(/\/[^/]*\.json(\?.*)?$/i, '').replace(/\/+$/, '');
+}
+
+function pickLocalizedText(val: unknown): string {
+  if (typeof val === 'string') return val.trim();
+  if (!val || typeof val !== 'object') return '';
+  const map = val as Record<string, unknown>;
+  for (const k of ['zh-CN', 'zh_CN', 'zh', 'en-US', 'en']) {
+    if (typeof map[k] === 'string' && (map[k] as string).trim()) {
+      return (map[k] as string).trim();
+    }
+  }
+  const first = Object.values(map).find((v) => typeof v === 'string' && v.trim());
+  return typeof first === 'string' ? first.trim() : '';
+}
+
+function parseFDroidApps(
+  raw: Record<string, unknown>,
+  sourceLabel: string,
+  sourceUrl: string
+): AppEntry[] {
+  const packagesRaw =
+    raw.packages && typeof raw.packages === 'object' && !Array.isArray(raw.packages)
+      ? (raw.packages as Record<string, unknown>)
+      : null;
+  if (!packagesRaw) return [];
+
+  const repoBase = resolveFDroidRepoBase(raw, sourceUrl);
+  const nowIso = new Date().toISOString();
+  const parsed: AppEntry[] = [];
+
+  // index-v1.json puts metadata inside raw.apps array
+  const v1MetaMap = new Map<string, Record<string, unknown>>();
+  if (Array.isArray(raw.apps)) {
+    for (const item of raw.apps) {
+      if (!item || typeof item !== 'object') continue;
+      const obj = item as Record<string, unknown>;
+      if (typeof obj.packageName === 'string' && obj.packageName) {
+        v1MetaMap.set(obj.packageName, obj);
+      }
+    }
+  }
+
+  for (const [pkgName, entryVal] of Object.entries(packagesRaw)) {
+    if (parsed.length >= 60) break;
+    if (!entryVal || typeof entryVal !== 'object') continue;
+
+    let name = '';
+    let summary = '';
+    let apkFileName = '';
+    let version = '';
+    let addedMs: number | undefined;
+    let sizeBytes: number | undefined;
+    let rawCategory: unknown;
+
+    if (Array.isArray(entryVal)) {
+      // index-v1.json format
+      const latestApk = entryVal.find(
+        (x): x is Record<string, unknown> => Boolean(x && typeof x === 'object' && typeof (x as Record<string, unknown>).apkName === 'string')
+      );
+      if (!latestApk) continue;
+      const meta = v1MetaMap.get(pkgName);
+      name =
+        (meta && pickLocalizedText(meta.name)) ||
+        (meta && typeof meta.name === 'string' ? meta.name : '') ||
+        pkgName;
+      summary =
+        (meta && (pickLocalizedText(meta.summary) || pickLocalizedText(meta.description))) ||
+        '来自 F-Droid 兼容软件源';
+      apkFileName = String(latestApk.apkName || '');
+      version = typeof latestApk.versionName === 'string' ? latestApk.versionName : '';
+      addedMs = typeof latestApk.added === 'number' ? latestApk.added : undefined;
+      sizeBytes = typeof latestApk.size === 'number' ? latestApk.size : undefined;
+      rawCategory = meta?.categories;
+    } else {
+      // index-v2.json format
+      const pkgObj = entryVal as Record<string, unknown>;
+      const metadata =
+        pkgObj.metadata && typeof pkgObj.metadata === 'object'
+          ? (pkgObj.metadata as Record<string, unknown>)
+          : null;
+      const versions =
+        pkgObj.versions && typeof pkgObj.versions === 'object'
+          ? Object.values(pkgObj.versions as Record<string, unknown>).filter(
+              (v): v is Record<string, unknown> => Boolean(v && typeof v === 'object')
+            )
+          : [];
+      const firstVer = versions[0];
+      const fileObj =
+        firstVer?.file && typeof firstVer.file === 'object'
+          ? (firstVer.file as Record<string, unknown>)
+          : null;
+      const manifest =
+        firstVer?.manifest && typeof firstVer.manifest === 'object'
+          ? (firstVer.manifest as Record<string, unknown>)
+          : null;
+      if (!fileObj || typeof fileObj.name !== 'string') continue;
+
+      name = (metadata && pickLocalizedText(metadata.name)) || pkgName;
+      summary =
+        (metadata && (pickLocalizedText(metadata.summary) || pickLocalizedText(metadata.description))) ||
+        '来自 F-Droid 兼容软件源';
+      apkFileName = fileObj.name.replace(/^\/+/, '');
+      version = typeof manifest?.versionName === 'string' ? manifest.versionName : '';
+      addedMs = typeof firstVer?.added === 'number' ? firstVer.added : undefined;
+      sizeBytes = typeof fileObj.size === 'number' ? fileObj.size : undefined;
+      rawCategory = metadata?.categories;
+    }
+
+    const downloadUrl = sanitizeHttpsUrl(`${repoBase}/${apkFileName.replace(/^\/+/, '')}`);
+    if (!downloadUrl) continue;
+    const releasedAt = addedMs ? new Date(addedMs).toISOString() : undefined;
+
+    parsed.push({
+      canonicalId: `android:${pkgName}`,
+      platform: 'android',
+      name,
+      bundleId: pkgName,
+      summary: summary.slice(0, 90),
+      category: classifyAppCategory(name, `${summary} ${String(rawCategory || '')}`),
+      featured: false,
+      isOfficial: false,
+      updatedAt: releasedAt,
+      latestVersion: version || undefined,
+      channels: [
+        {
+          kind: 'altsource',
+          action: 'apk',
+          label: sourceLabel,
+          url: downloadUrl,
+          version: version || undefined,
+          releasedAt,
+          sizeBytes,
+          lastCheckedAt: nowIso,
+          status: 'ok'
+        }
+      ]
+    });
+  }
+
+  return parsed;
+}
+
 /** Directly fetch and parse a custom JSON repository in the browser without any server proxy. */
 export async function fetchAndParseAltSource(
-  url: string
+  url: string,
+  platform: 'ios' | 'android' = 'ios'
 ): Promise<ParsedSourceResult | ParsedSourceError> {
   if (!isSafeHttpsUrl(url)) {
     return {
@@ -230,19 +392,24 @@ export async function fetchAndParseAltSource(
     }
 
     const fallbackHost = new URL(url).hostname;
+    const repoObj = json.repo && typeof json.repo === 'object' ? (json.repo as Record<string, unknown>) : null;
     const sourceName =
-      typeof json.name === 'string' && json.name.trim() ? json.name.trim() : fallbackHost;
+      (typeof json.name === 'string' && json.name.trim()) ||
+      (repoObj && pickLocalizedText(repoObj.name)) ||
+      fallbackHost;
 
     let apps: AppEntry[] = [];
-    if (Array.isArray(json.apps)) {
+    if (json.packages && typeof json.packages === 'object' && !Array.isArray(json.packages)) {
+      apps = parseFDroidApps(json, sourceName, url);
+    } else if (Array.isArray(json.apps)) {
       apps = parseAltStoreApps(json, sourceName);
     } else if (Array.isArray(json.items)) {
-      apps = parseNewWorldApps(json, sourceName);
+      apps = parseNewWorldApps(json, sourceName, platform);
     } else {
       return {
         ok: false,
         errorType: 'format',
-        message: '未识别到 AltSource（apps）或标准（items）应用字段，请复制地址到签名工具中添加。'
+        message: '未识别到 AltSource、F-Droid 或新世界标准 JSON 字段，请复制地址到客户端中添加。'
       };
     }
 

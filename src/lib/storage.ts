@@ -78,7 +78,7 @@ function detectInitialPlatform(): Platform {
 export function getDefaultPrefs(): UserPrefs {
   return {
     theme: 'dark',
-    platform: detectInitialPlatform(),
+    platform: 'ios',
     onboarding: {
       appsIos: 'pending',
       appsAndroid: 'pending',
@@ -201,13 +201,59 @@ export function removeFavorite(type: FavoriteType, id: string): void {
   writeJson(STORAGE_KEYS.favorites, next);
 }
 
+/** Auto-favorite an item on download and track downloadedVersion + downloadedAt in the same store. */
+export function recordDownloadFavorite(record: {
+  type: 'app' | 'docker';
+  id: string;
+  canonicalId: string;
+  version?: string;
+  snapshot: FavoriteRecord['snapshot'];
+}): FavoriteRecord {
+  const current = getFavorites();
+  const now = new Date().toISOString();
+  const canonical = record.canonicalId || normalizeCanonical(record.type, record.id);
+  const idx = current.findIndex(
+    (item) => item.canonicalId === canonical || (item.type === record.type && item.id === record.id)
+  );
+  const existing = idx >= 0 ? current[idx] : undefined;
+  const safeUrl =
+    record.snapshot.url && isSafeHttpsUrl(record.snapshot.url)
+      ? record.snapshot.url
+      : existing?.snapshot.url;
+
+  const updated: FavoriteRecord = {
+    canonicalId: canonical,
+    type: record.type,
+    id: record.id,
+    starred: true,
+    savedAt: existing?.savedAt || now,
+    downloadedVersion: record.version?.trim() || existing?.downloadedVersion,
+    downloadedAt: now,
+    snapshot: {
+      ...record.snapshot,
+      url: safeUrl
+    }
+  };
+
+  if (idx >= 0) {
+    current.splice(idx, 1);
+  }
+  writeJson(STORAGE_KEYS.favorites, [updated, ...current]);
+  return updated;
+}
+
 export function getPrefs(): UserPrefs {
   const defaults = getDefaultPrefs();
   let raw = readJson<Record<string, unknown> | null>(STORAGE_KEYS.prefs, null);
   if (!raw || typeof raw !== 'object') {
     raw = readJson<Record<string, unknown> | null>(STORAGE_KEYS.legacyPrefsV2, null);
   }
-  if (!raw || typeof raw !== 'object') return defaults;
+  if (!raw || typeof raw !== 'object') {
+    return {
+      ...defaults,
+      platform: detectInitialPlatform()
+    };
+  }
 
   const theme: ThemeMode =
     raw.theme === 'dark' || raw.theme === 'light' || raw.theme === 'system'

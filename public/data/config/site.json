@@ -4,7 +4,7 @@
   "brandRight": "世界",
   "slogan": "推开门，就是新世界",
   "curatorName": "capbeard",
-  "appVersion": "0.4.1-stageA",
+  "appVersion": "0.5.0-stageB",
   "repoUrl": "https://github.com/capbeard/newworld",
   "telegramChannelUrl": "",
   "telegramFeedbackUrl": "",
@@ -26,6 +26,57 @@
       "prefix": "https://ghproxy.net/"
     }
   ],
+  "onboardingRecs": {
+    "iosCert": [
+      {
+        "id": "cert-personal",
+        "title": "个人签名证书（稳定省心）",
+        "badge": "站长推荐 · 渠道待站长确认",
+        "priceHint": "市场参考约 ¥30–80/年",
+        "riskNote": "风险提示：低价超售易掉签，切勿轻信永久不掉签宣传，购买前核实售后质保期。",
+        "summary": "无需电脑 7 天续签，支持推送与多开常见需求，适合长期主力使用。",
+        "guideSlug": "ios-signing-methods"
+      },
+      {
+        "id": "cert-freesign",
+        "title": "免费自签（SideStore / AltStore）",
+        "badge": "开源免费",
+        "priceHint": "¥0",
+        "riskNote": "风险提示：免费 Apple ID 每 7 天需续签一次，且同时最多激活 3 个侧载应用。",
+        "summary": "用自己的 Apple ID 搭配电脑引导一次即可脱离数据线续签，适合轻量尝鲜。",
+        "guideSlug": "ios-sideload-first-steps"
+      }
+    ],
+    "selfhostServer": [
+      {
+        "id": "srv-idle",
+        "title": "闲置电脑 / 笔记本改飞牛 NAS",
+        "badge": "站长推荐",
+        "priceHint": "¥0 硬件成本（仅电费）",
+        "riskNote": "风险提示：老旧设备建议拆电池直接通电，重要数据做好硬盘备份。",
+        "summary": "利用吃灰旧主机装飞牛 fnOS，硬件性能充裕且一次投入长期免费跑容器。",
+        "guideSlug": "idle-device-server"
+      },
+      {
+        "id": "srv-nas",
+        "title": "入门成品 NAS 设备",
+        "badge": "省心之选",
+        "priceHint": "参考约 ¥1000–2500（不含硬盘）",
+        "riskNote": "风险提示：需额外预留硬盘预算，开放外网访问前务必做好隧道或反代隔离。",
+        "summary": "静音低功耗、开箱自带系统与多盘位保障，适合全家长期照片与影音存储。",
+        "guideSlug": "fnos-emby-home-theater"
+      },
+      {
+        "id": "srv-vps",
+        "title": "云服务器 VPS",
+        "badge": "站长推荐 · 渠道待站长确认",
+        "priceHint": "参考约 ¥30–80/月",
+        "riskNote": "风险提示：留意月流量上限与续费涨价，切勿将管理后台端口直接裸奔公网。",
+        "summary": "拥有公网固定 IP，适合跑代理转发、Webhook 与随时可销毁实验的小服务。",
+        "guideSlug": "vps-beginner"
+      }
+    ]
+  },
   "aboutText": "新世界面向小白与折腾爱好者，聚合降噪科技新闻、开源应用直链与可落地私服容器方案。代码开源且品牌可配置，所有外链均保留客观出处。",
   "termsSummary": "本站仅提供公开开源项目索引、资讯摘要与外链跳转，不托管安装包或影视资源本体；所有外部文件及脚本均由第三方源或原作者提供，请在使用前自行判断与核验。",
   "privacySummary": "本站为纯静态前端架构，不设后端数据库。你的收藏、自填软件源与偏好设置仅保存在当前浏览器的 localStorage 中，可随时导出 JSON 备份或清空。"

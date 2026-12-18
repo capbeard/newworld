@@ -16,7 +16,14 @@ import {
   X,
   Zap
 } from 'lucide-react';
-import { fetchSiteConfig } from '@/lib/data';
+import {
+  fetchAndroidApps,
+  fetchDockerProjects,
+  fetchIosApps,
+  fetchSiteConfig
+} from '@/lib/data';
+import { compareVersions } from '@/lib/mirror';
+import { formatRelativeTime } from '@/lib/time';
 import {
   STORAGE_CHANGE_EVENT,
   exportBackupJson,
@@ -51,6 +58,9 @@ const FAVORITE_TYPE_LABELS: Record<'all' | FavoriteType, string> = {
 
 export default function MePanel() {
   const [siteConfig, setSiteConfig] = useState<SiteConfig | null>(null);
+  const [latestMap, setLatestMap] = useState<
+    Record<string, { version?: string; href: string }>
+  >({});
   const [favorites, setFavorites] = useState<FavoriteRecord[]>([]);
   const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
   const [customSources, setCustomSources] = useState<CustomSource[]>([]);
@@ -94,6 +104,26 @@ export default function MePanel() {
   useEffect(() => {
     syncAll();
     void fetchSiteConfig().then(setSiteConfig);
+    void Promise.all([
+      fetchIosApps().catch(() => null),
+      fetchAndroidApps().catch(() => null),
+      fetchDockerProjects().catch(() => null)
+    ]).then(([iosRes, androidRes, dockerRes]) => {
+      const map: Record<string, { version?: string; href: string }> = {};
+      for (const app of [...(iosRes?.items || []), ...(androidRes?.items || [])]) {
+        map[app.canonicalId] = {
+          version: app.latestVersion || app.channels[0]?.version,
+          href: `/apps?app=${encodeURIComponent(app.canonicalId)}`
+        };
+      }
+      for (const proj of dockerRes?.items || []) {
+        map[proj.canonicalId] = {
+          version: proj.latestVersion,
+          href: `/selfhost?project=${encodeURIComponent(proj.canonicalId)}`
+        };
+      }
+      setLatestMap(map);
+    });
     const onChange = () => syncAll();
     window.addEventListener(STORAGE_CHANGE_EVENT, onChange);
     window.addEventListener('storage', onChange);
@@ -261,7 +291,7 @@ export default function MePanel() {
     showToast(`当前已是最新版本 v${latest.appVersion}`);
   };
 
-  const appVersion = siteConfig?.appVersion || '0.4.1-stageA';
+  const appVersion = siteConfig?.appVersion || '0.5.0-stageB';
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig?.repoUrl);
   const safeFeedbackUrl = sanitizeHttpsUrl(siteConfig?.telegramFeedbackUrl);
   const safeChannelUrl = sanitizeHttpsUrl(siteConfig?.telegramChannelUrl);
@@ -406,12 +436,15 @@ export default function MePanel() {
             <p className="font-medium" style={{ color: 'var(--nw-text)' }}>
               还没有收藏任何条目
             </p>
-            <p>去「发现」「应用」或「私服」点亮书签，即可保存到本地随时查看。</p>
+            <p>去「发现」「应用」或「私服」点亮星标或下载应用，即可保存到本地并追踪新版。</p>
           </div>
         ) : (
           <div className="divide-y" style={{ borderColor: 'var(--nw-border)' }}>
             {filteredFavorites.map((fav) => {
               const safeUrl = sanitizeHttpsUrl(fav.snapshot.url);
+              const latestInfo = latestMap[fav.canonicalId];
+              const verStatus = compareVersions(fav.downloadedVersion, latestInfo?.version);
+
               return (
                 <div
                   key={fav.canonicalId}
@@ -419,13 +452,56 @@ export default function MePanel() {
                   style={{ borderColor: 'var(--nw-border)' }}
                 >
                   <div className="min-w-0 space-y-1">
-                    <div className="font-medium leading-snug">{fav.snapshot.title}</div>
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="font-medium leading-snug">{fav.snapshot.title}</span>
+                      {verStatus === 'update' && latestInfo?.version && (
+                        <a
+                          href={latestInfo.href}
+                          className="px-1.5 py-0.5 rounded-full border text-xs font-medium"
+                          style={{
+                            backgroundColor: 'var(--nw-gold-soft)',
+                            borderColor: 'var(--nw-gold-border)',
+                            color: 'var(--nw-gold)'
+                          }}
+                        >
+                          有新版 v{latestInfo.version}
+                        </a>
+                      )}
+                      {verStatus === 'current' && fav.downloadedVersion && (
+                        <span
+                          className="px-1.5 py-0.5 rounded-full border text-xs"
+                          style={{
+                            backgroundColor: 'var(--nw-surface)',
+                            borderColor: 'var(--nw-border)',
+                            color: 'var(--nw-muted)'
+                          }}
+                        >
+                          已是最新
+                        </span>
+                      )}
+                    </div>
                     <div
                       className="flex flex-wrap items-center gap-1.5"
                       style={{ color: 'var(--nw-muted)' }}
                     >
                       <span>{FAVORITE_TYPE_LABELS[fav.type] || '收藏'}</span>
-                      <span>· 已保存在本地（离线可读）</span>
+                      {fav.downloadedVersion ? (
+                        <span>
+                          · 已下载 v{fav.downloadedVersion}
+                          {fav.downloadedAt ? `（${formatRelativeTime(fav.downloadedAt)}）` : ''}
+                        </span>
+                      ) : (
+                        <span>· 已保存在本地（离线可读）</span>
+                      )}
+                      {latestInfo && (
+                        <a
+                          href={latestInfo.href}
+                          className="underline underline-offset-4"
+                          style={{ color: 'var(--nw-text)' }}
+                        >
+                          站内查看
+                        </a>
+                      )}
                       {safeUrl && (
                         <a
                           href={safeUrl}
@@ -763,6 +839,14 @@ export default function MePanel() {
               当前：{formatObStatus(prefs.onboarding.selfhost)}
             </div>
           </button>
+        </div>
+        <div className="flex items-center justify-between text-xs pt-0.5" style={{ color: 'var(--nw-muted)' }}>
+          <a href="/apps" className="underline underline-offset-4" style={{ color: 'var(--nw-text)' }}>
+            前往应用页查看引导 &rsaquo;
+          </a>
+          <a href="/selfhost" className="underline underline-offset-4" style={{ color: 'var(--nw-text)' }}>
+            前往私服页查看引导 &rsaquo;
+          </a>
         </div>
       </section>
 

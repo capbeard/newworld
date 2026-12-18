@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nw-cache-v6';
+const CACHE_NAME = 'nw-cache-v7';
 const APP_SHELL = [
   '/',
   '/apps',
@@ -8,6 +8,7 @@ const APP_SHELL = [
   '/data/config/site.json',
   '/data/feed/latest.json',
   '/data/apps/ios.json',
+  '/data/apps/android.json',
   '/data/apps/enhancements.json',
   '/data/apps/docker.json'
 ];

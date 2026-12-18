@@ -39,3 +39,10 @@
 - 信息流内容形态（闭环段实现）：卡片展示标题 + 2~3 句大白话摘要 + 来源头像/频道 + 时间 + 原帖跳转链接；点击进入扩展详情视图展示 AI 改写要点、背景说明与关联应用/容器互动卡；**不展示原帖全文**，原帖仅作外链跳转并注明来源与日期
 - 配置占位规范：`site.json` 中未由站长确认的 Telegram 频道/反馈地址置空并标注「待站长确认」，禁止未确认 `t.me` 链接上线
 - 协同推送已打通：已配置单仓库 Deploy Key，由 Antigravity 直接 `git push origin main` 推送，不再传递压缩包
+
+## 2026-12-18 闭环段定稿（Stage B）
+- SSR 水合安全：`getDefaultPrefs()` 固定返回 `platform: 'ios'`，设备系统平台探测仅在客户端 `getPrefs()` 首次无缓存时执行，杜绝 React #418 水合不匹配
+- 统一排行排序契约：应用页按 `stars` 降序 → `updatedAt` 降序，私服双榜按 `githubStars` + `dockerPulls` + `isOfficialImage` 复合分 → `updatedAt` 降序，不把种子顺序写死为热榜逻辑，直接兼容运营段实时管线
+- 引导推荐位配置化：iOS 证书推荐与私服服务器推荐（含站长推荐标记、参考价格、风险提示）统一收口在 `site.json` 的 `onboardingRecs` 字段
+- 收藏与下载同库：卡片星标与点击下载写入同一 `nw:favorites:v3` 记录，`recordDownloadFavorite` 保留 `downloadedVersion` / `downloadedAt` 并与最新版对比提示「有新版」
+- GitHub 公开搜索防限速：客户端直连 GitHub Search API，带 300ms 防抖与 `nw:gh-search-cache:v1` 20 分钟本地缓存；仅对前 3 条并发检测 Release IPA/APK，403/429 时降级提供网页搜索跳转

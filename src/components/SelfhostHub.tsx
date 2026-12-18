@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
-  Bookmark,
   ChevronDown,
   ChevronRight,
   ChevronUp,
@@ -9,11 +8,28 @@ import {
   ExternalLink,
   RefreshCw,
   RotateCcw,
+  Search,
   ShieldCheck,
-  Sparkles
+  Sparkles,
+  Star,
+  X
 } from 'lucide-react';
-import { fetchDockerProjects, fetchSiteConfig } from '@/lib/data';
-import { STORAGE_CHANGE_EVENT, getFavorites, toggleFavorite } from '@/lib/storage';
+import OnboardingModal from './OnboardingModal';
+import {
+  fetchDockerProjects,
+  fetchSiteConfig,
+  sortDockerByDualRank
+} from '@/lib/data';
+import { searchGitHubRepos, type GitHubRepoHit } from '@/lib/githubSearch';
+import {
+  STORAGE_CHANGE_EVENT,
+  getDefaultPrefs,
+  getFavorites,
+  getPrefs,
+  savePrefs,
+  toggleFavorite
+} from '@/lib/storage';
+import { formatRelativeTime } from '@/lib/time';
 import { sanitizeHttpsUrl } from '@/lib/url';
 import {
   DIFFICULTY_LABELS,
@@ -21,7 +37,8 @@ import {
   type DockerProject,
   type GuideSummary,
   type SiteConfig,
-  type UseCaseId
+  type UseCaseId,
+  type UserPrefs
 } from '@/types/contract';
 
 interface Props {
@@ -47,6 +64,8 @@ function formatCompactCount(num?: number): string | null {
 }
 
 export default function SelfhostHub({ guidesMap }: Props) {
+  const [hydrated, setHydrated] = useState(false);
+  const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
   const [siteConfig, setSiteConfig] = useState<SiteConfig | null>(null);
   const [projects, setProjects] = useState<DockerProject[]>([]);
   const [loading, setLoading] = useState(true);
@@ -60,6 +79,17 @@ export default function SelfhostHub({ guidesMap }: Props) {
   const [popId, setPopId] = useState<string | null>(null);
   const handledDeepLinkRef = useRef(false);
 
+  const [searchInput, setSearchInput] = useState('');
+  const [debouncedQuery, setDebouncedQuery] = useState('');
+  const [ghState, setGhState] = useState<{
+    loading: boolean;
+    query: string;
+    items: GitHubRepoHit[];
+    fromCache?: boolean;
+    errorMsg?: string;
+    fallbackUrl?: string;
+  } | null>(null);
+
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const showToast = useCallback((msg: string) => {
@@ -72,25 +102,34 @@ export default function SelfhostHub({ guidesMap }: Props) {
     return () => clearTimeout(timer);
   }, [toastMsg]);
 
-  const syncFavorites = useCallback(() => {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedQuery(searchInput.trim().toLowerCase());
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchInput]);
+
+  const syncLocalState = useCallback(() => {
+    setPrefs(getPrefs());
     const keys = new Set<string>();
     for (const f of getFavorites()) {
       keys.add(f.canonicalId);
       keys.add(`${f.type}:${f.id}`);
     }
     setFavKeys(keys);
+    setHydrated(true);
   }, []);
 
   useEffect(() => {
-    syncFavorites();
-    const onChange = () => syncFavorites();
+    syncLocalState();
+    const onChange = () => syncLocalState();
     window.addEventListener(STORAGE_CHANGE_EVENT, onChange);
     window.addEventListener('storage', onChange);
     return () => {
       window.removeEventListener(STORAGE_CHANGE_EVENT, onChange);
       window.removeEventListener('storage', onChange);
     };
-  }, [syncFavorites]);
+  }, [syncLocalState]);
 
   const loadProjects = useCallback(
     async (bypassCache = false) => {
@@ -149,18 +188,60 @@ export default function SelfhostHub({ guidesMap }: Props) {
   const curatorName = siteConfig?.curatorName || 'capbeard';
 
   const visibleProjects = useMemo(() => {
-    if (activeTab === 'curated') {
-      return projects.filter((p) => p.featured);
-    }
-    if (activeTab === 'usecases') {
-      return projects.filter((p) => p.useCases.includes(selectedUseCase));
-    }
-    return [...projects].sort((a, b) => {
-      const scoreA = (a.githubStars ?? 0) + (a.dockerPulls ? 1000 : 0);
-      const scoreB = (b.githubStars ?? 0) + (b.dockerPulls ? 1000 : 0);
-      return scoreB - scoreA;
+    const base =
+      activeTab === 'curated'
+        ? projects.filter((p) => p.featured)
+        : activeTab === 'usecases'
+          ? projects.filter((p) => p.useCases.includes(selectedUseCase))
+          : sortDockerByDualRank(projects);
+
+    if (!debouncedQuery) return base;
+    return base.filter(
+      (p) =>
+        p.name.toLowerCase().includes(debouncedQuery) ||
+        p.summary.toLowerCase().includes(debouncedQuery) ||
+        (p.dockerImage || '').toLowerCase().includes(debouncedQuery)
+    );
+  }, [projects, activeTab, selectedUseCase, debouncedQuery]);
+
+  const handleToggleGhFav = (hit: GitHubRepoHit) => {
+    const cid = `docker:gh:${hit.fullName}`;
+    const saved = toggleFavorite({
+      type: 'docker',
+      id: cid,
+      canonicalId: cid,
+      snapshot: {
+        title: hit.name,
+        summary: hit.description,
+        category: 'ops',
+        url: hit.htmlUrl
+      }
     });
-  }, [projects, activeTab, selectedUseCase]);
+    showToast(saved ? '已加入收藏夹' : '已取消收藏');
+  };
+
+  const handleGitHubSearch = async () => {
+    const q = searchInput.trim();
+    if (!q) return;
+    setGhState({ loading: true, query: q, items: [] });
+    const res = await searchGitHubRepos(q, 'docker');
+    if (res.ok) {
+      setGhState({
+        loading: false,
+        query: q,
+        items: res.items,
+        fromCache: res.fromCache
+      });
+      return;
+    }
+    setGhState({
+      loading: false,
+      query: q,
+      items: [],
+      errorMsg: res.message,
+      fallbackUrl: res.fallbackUrl
+    });
+  };
 
   const handleToggleFav = (project: DockerProject) => {
     const saved = toggleFavorite({
@@ -275,6 +356,179 @@ export default function SelfhostHub({ guidesMap }: Props) {
         )}
       </div>
 
+      {/* 站内搜索 + GitHub Docker 搜索 */}
+      <div className="space-y-2">
+        <div className="flex items-center gap-2">
+          <div className="relative flex-1 min-w-0">
+            <Search
+              size={13}
+              className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              style={{ color: 'var(--nw-muted)' }}
+            />
+            <input
+              type="search"
+              value={searchInput}
+              onChange={(e) => {
+                setSearchInput(e.target.value);
+                if (!e.target.value.trim()) setGhState(null);
+              }}
+              placeholder="搜索站内容器项目或 GitHub Docker 仓库..."
+              className="w-full pl-8 pr-3 py-2 rounded-xl border text-xs outline-none"
+              style={{
+                backgroundColor: 'var(--nw-card)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            />
+          </div>
+
+          {searchInput.trim() && (
+            <button
+              type="button"
+              onClick={() => void handleGitHubSearch()}
+              disabled={ghState?.loading}
+              className="shrink-0 px-3 py-2 rounded-xl border text-xs font-medium disabled:opacity-60"
+              style={{
+                backgroundColor: 'var(--nw-surface)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            >
+              {ghState?.loading ? '搜索中' : '搜 GitHub'}
+            </button>
+          )}
+        </div>
+
+        {activeTab === 'dual' && !loading && !error && (
+          <div className="text-xs" style={{ color: 'var(--nw-muted)' }}>
+            按 GitHub 星标与 Docker Hub 拉取量预留排序（当前为种子清单，运营段管线替换实时双榜）
+          </div>
+        )}
+
+        {ghState && (
+          <section
+            className="rounded-2xl border p-3.5 space-y-2.5 text-xs"
+            style={{ backgroundColor: 'var(--nw-surface)', borderColor: 'var(--nw-border)' }}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-semibold">
+                GitHub 公开搜索：{ghState.query}
+                {ghState.fromCache ? '（缓存）' : ''}
+              </span>
+              <button
+                type="button"
+                onClick={() => setGhState(null)}
+                className="p-1 rounded border"
+                style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+              >
+                <X size={12} />
+              </button>
+            </div>
+
+            {ghState.loading && (
+              <p style={{ color: 'var(--nw-muted)' }}>正在检索 Docker / Compose 相关仓库...</p>
+            )}
+
+            {!ghState.loading && ghState.errorMsg && (
+              <div className="space-y-2">
+                <p style={{ color: 'var(--nw-muted)' }}>{ghState.errorMsg}</p>
+                {ghState.fallbackUrl && (
+                  <a
+                    href={ghState.fallbackUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border font-medium"
+                    style={{
+                      backgroundColor: 'var(--nw-card)',
+                      borderColor: 'var(--nw-border)',
+                      color: 'var(--nw-text)'
+                    }}
+                  >
+                    <span>前往 GitHub 网页搜索</span>
+                    <ExternalLink size={12} />
+                  </a>
+                )}
+              </div>
+            )}
+
+            {!ghState.loading && !ghState.errorMsg && ghState.items.length === 0 && (
+              <p style={{ color: 'var(--nw-muted)' }}>未检索到相关 Docker 项目。</p>
+            )}
+
+            {!ghState.loading && ghState.items.length > 0 && (
+              <div className="space-y-2">
+                {ghState.items.map((hit) => {
+                  const cid = `docker:gh:${hit.fullName}`;
+                  const isFav = favKeys.has(cid);
+                  return (
+                    <div
+                      key={hit.id}
+                      className="rounded-xl border p-2.5 space-y-1.5"
+                      style={{
+                        backgroundColor: 'var(--nw-card)',
+                        borderColor: 'var(--nw-border)'
+                      }}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0 space-y-0.5">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="font-semibold truncate">{hit.fullName}</span>
+                            {hit.assetKind === 'docker' && (
+                              <span
+                                className="px-1.5 py-0.5 rounded-full border text-xs"
+                                style={{
+                                  backgroundColor: 'var(--nw-gold-soft)',
+                                  color: 'var(--nw-gold)',
+                                  borderColor: 'var(--nw-gold-border)'
+                                }}
+                              >
+                                含 Docker / Compose
+                              </span>
+                            )}
+                          </div>
+                          <p style={{ color: 'var(--nw-muted)' }}>{hit.description}</p>
+                        </div>
+                        <button
+                          type="button"
+                          aria-label="收藏 GitHub 项目"
+                          onClick={() => handleToggleGhFav(hit)}
+                          className="shrink-0 p-1.5 rounded-lg border"
+                          style={{
+                            borderColor: 'var(--nw-border)',
+                            color: isFav ? 'var(--nw-gold)' : 'var(--nw-muted)'
+                          }}
+                        >
+                          <Star size={13} fill={isFav ? 'currentColor' : 'none'} />
+                        </button>
+                      </div>
+                      <div
+                        className="flex items-center justify-between gap-2 pt-1"
+                        style={{ color: 'var(--nw-muted)' }}
+                      >
+                        <span>
+                          {hit.stars.toLocaleString()} 星标
+                          {hit.updatedAt ? ` · ${formatRelativeTime(hit.updatedAt)}` : ''}
+                        </span>
+                        <a
+                          href={hit.htmlUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 underline underline-offset-4"
+                          style={{ color: 'var(--nw-text)' }}
+                        >
+                          <span>仓库主页</span>
+                          <ExternalLink size={11} />
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        )}
+      </div>
+
       {/* 骨架屏 */}
       {loading && (
         <div className="space-y-2.5">
@@ -320,7 +574,7 @@ export default function SelfhostHub({ guidesMap }: Props) {
       {/* 空状态 */}
       {!loading && !error && visibleProjects.length === 0 && (
         <div
-          className="rounded-2xl border p-5 text-center space-y-1.5 text-xs"
+          className="rounded-2xl border p-5 text-center space-y-2.5 text-xs"
           style={{
             backgroundColor: 'var(--nw-card)',
             borderColor: 'var(--nw-border)',
@@ -328,9 +582,26 @@ export default function SelfhostHub({ guidesMap }: Props) {
           }}
         >
           <p className="text-sm font-medium" style={{ color: 'var(--nw-text)' }}>
-            该用途下暂无收录容器
+            {searchInput.trim()
+              ? `站内未找到匹配「${searchInput.trim()}」的容器`
+              : '该用途下暂无收录容器'}
           </p>
-          <p>更多双榜热门容器将在后续运营管线接通后自动补齐。</p>
+          {searchInput.trim() ? (
+            <button
+              type="button"
+              onClick={() => void handleGitHubSearch()}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold"
+              style={{
+                backgroundColor: 'var(--nw-gold)',
+                color: 'var(--nw-gold-fg)'
+              }}
+            >
+              <Search size={12} />
+              <span>在 GitHub 搜索「{searchInput.trim()}」</span>
+            </button>
+          ) : (
+            <p>更多双榜热门容器将在后续运营管线接通后自动补齐。</p>
+          )}
         </div>
       )}
 
@@ -412,7 +683,7 @@ export default function SelfhostHub({ guidesMap }: Props) {
                         color: isFav ? 'var(--nw-gold)' : 'var(--nw-muted)'
                       }}
                     >
-                      <Bookmark size={14} fill={isFav ? 'currentColor' : 'none'} />
+                      <Star size={14} fill={isFav ? 'currentColor' : 'none'} />
                     </button>
 
                     <button
@@ -635,6 +906,20 @@ export default function SelfhostHub({ guidesMap }: Props) {
             );
           })}
         </div>
+      )}
+
+      {hydrated && prefs.onboarding.selfhost === 'pending' && (
+        <OnboardingModal
+          flow="selfhost"
+          siteConfig={siteConfig}
+          onFinish={() => {
+            savePrefs({ onboarding: { ...prefs.onboarding, selfhost: 'done' } });
+            setActiveTab('dual');
+          }}
+          onSkip={() => {
+            savePrefs({ onboarding: { ...prefs.onboarding, selfhost: 'skipped' } });
+          }}
+        />
       )}
 
       {toastMsg && (

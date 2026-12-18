@@ -1,0 +1,168 @@
+{
+  "version": 3,
+  "updatedAt": "2026-12-18T00:00:00Z",
+  "items": [
+    {
+      "canonicalId": "android:dev.imranr.obtainium.fdroid",
+      "platform": "android",
+      "name": "Obtainium",
+      "bundleId": "dev.imranr.obtainium.fdroid",
+      "summary": "直接跟踪 GitHub / GitLab 等开源仓库 Release，不用等商店上架就能收应用更新提醒。",
+      "category": "tool",
+      "featured": false,
+      "isOfficial": true,
+      "stars": 9800,
+      "updatedAt": "2026-12-17T18:00:00Z",
+      "latestVersion": "1.1.38",
+      "minOsVersion": "8.0",
+      "channels": [
+        {
+          "kind": "official",
+          "action": "apk",
+          "label": "GitHub 官方发布",
+          "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.1.38/app-release.apk",
+          "releaseUrl": "https://github.com/ImranR98/Obtainium/releases/tag/v1.1.38",
+          "version": "1.1.38",
+          "releasedAt": "2026-12-17T18:00:00Z",
+          "lastCheckedAt": "2026-12-18T00:00:00Z",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "canonicalId": "android:org.localsend.localsend_app",
+      "platform": "android",
+      "name": "LocalSend",
+      "bundleId": "org.localsend.localsend_app",
+      "summary": "开源局域网跨平台传文件神器，同一 Wi-Fi 下手机电脑互相秒传，不走外网不限速。",
+      "category": "tool",
+      "featured": false,
+      "isOfficial": true,
+      "stars": 56000,
+      "updatedAt": "2026-12-16T10:00:00Z",
+      "latestVersion": "1.16.1",
+      "minOsVersion": "6.0",
+      "channels": [
+        {
+          "kind": "official",
+          "action": "apk",
+          "label": "GitHub 官方发布",
+          "url": "https://github.com/localsend/localsend/releases/download/v1.16.1/LocalSend-1.16.1-android-arm64v8.apk",
+          "releaseUrl": "https://github.com/localsend/localsend/releases/tag/v1.16.1",
+          "version": "1.16.1",
+          "releasedAt": "2026-12-16T10:00:00Z",
+          "lastCheckedAt": "2026-12-18T00:00:00Z",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "canonicalId": "android:com.github.metacubex.clash.meta",
+      "platform": "android",
+      "name": "Clash Meta for Android",
+      "bundleId": "com.github.metacubex.clash.meta",
+      "summary": "开源安卓代理客户端，原生支持 mihomo 规则与最新分流协议，配置与桌面/NAS 互通。",
+      "category": "proxy",
+      "featured": false,
+      "isOfficial": true,
+      "stars": 16500,
+      "updatedAt": "2026-12-15T14:00:00Z",
+      "latestVersion": "2.11.4",
+      "minOsVersion": "7.0",
+      "channels": [
+        {
+          "kind": "official",
+          "action": "page",
+          "label": "GitHub Releases 列表",
+          "url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/latest",
+          "releaseUrl": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases",
+          "version": "2.11.4",
+          "releasedAt": "2026-12-15T14:00:00Z",
+          "lastCheckedAt": "2026-12-18T00:00:00Z",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "canonicalId": "android:app.mihon",
+      "platform": "android",
+      "name": "Mihon",
+      "bundleId": "app.mihon",
+      "summary": "Tachiyomi 正统开源继任漫画阅读器，阅读器体验干净顺滑，支持自建漫画源扩展。",
+      "category": "media",
+      "featured": false,
+      "isOfficial": true,
+      "stars": 12400,
+      "updatedAt": "2026-12-17T08:00:00Z",
+      "latestVersion": "0.17.1",
+      "minOsVersion": "8.0",
+      "channels": [
+        {
+          "kind": "official",
+          "action": "apk",
+          "label": "GitHub 官方发布",
+          "url": "https://github.com/mihonapp/mihon/releases/download/v0.17.1/mihon-v0.17.1.apk",
+          "releaseUrl": "https://github.com/mihonapp/mihon/releases/tag/v0.17.1",
+          "version": "0.17.1",
+          "releasedAt": "2026-12-17T08:00:00Z",
+          "lastCheckedAt": "2026-12-18T00:00:00Z",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "canonicalId": "android:org.jellyfin.mobile",
+      "platform": "android",
+      "name": "Jellyfin for Android",
+      "bundleId": "org.jellyfin.mobile",
+      "summary": "Jellyfin 开源家庭影院官方客户端，配合家里 NAS 私服直放海报墙与字幕。",
+      "category": "media",
+      "featured": false,
+      "isOfficial": true,
+      "stars": 2900,
+      "updatedAt": "2026-12-14T12:00:00Z",
+      "latestVersion": "2.6.2",
+      "minOsVersion": "5.0",
+      "channels": [
+        {
+          "kind": "official",
+          "action": "page",
+          "label": "GitHub 官方发布",
+          "url": "https://github.com/jellyfin/jellyfin-android/releases/latest",
+          "releaseUrl": "https://github.com/jellyfin/jellyfin-android/releases",
+          "version": "2.6.2",
+          "releasedAt": "2026-12-14T12:00:00Z",
+          "lastCheckedAt": "2026-12-18T00:00:00Z",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "canonicalId": "android:com.retroarch",
+      "platform": "android",
+      "name": "RetroArch",
+      "bundleId": "com.retroarch",
+      "summary": "老牌开源多机种复古游戏前端，一份软件搞定 FC/GBA/PSP 等经典模拟器核心。",
+      "category": "game",
+      "featured": false,
+      "isOfficial": true,
+      "stars": 11200,
+      "updatedAt": "2026-12-12T09:00:00Z",
+      "latestVersion": "1.19.1",
+      "minOsVersion": "7.0",
+      "channels": [
+        {
+          "kind": "official",
+          "action": "page",
+          "label": "GitHub / 官网发布",
+          "url": "https://github.com/libretro/RetroArch/releases/latest",
+          "releaseUrl": "https://github.com/libretro/RetroArch/releases",
+          "version": "1.19.1",
+          "releasedAt": "2026-12-12T09:00:00Z",
+          "lastCheckedAt": "2026-12-18T00:00:00Z",
+          "status": "ok"
+        }
+      ]
+    }
+  ]
+}
