@@ -3,11 +3,10 @@ import { useRef, type TouchEvent } from 'react';
 const IGNORE_SELECTOR =
   '.overflow-x-auto, [data-no-swipe], input, textarea, select, pre, code';
 
-export function useSwipeTabs<T extends string>(
-  tabs: readonly T[],
-  activeTab: T,
-  onSelect: (tab: T) => void
-) {
+export function useSwipeNavigation(options: {
+  onSwipeLeft?: () => void;
+  onSwipeRight?: () => void;
+}) {
   const startRef = useRef<{ x: number; y: number; time: number; blocked: boolean } | null>(null);
 
   const onTouchStart = (e: TouchEvent<HTMLElement>) => {
@@ -35,14 +34,34 @@ export function useSwipeTabs<T extends string>(
       return;
     }
 
-    const idx = tabs.indexOf(activeTab);
-    if (idx === -1) return;
-    if (dx < 0 && idx < tabs.length - 1) {
-      onSelect(tabs[idx + 1]);
-    } else if (dx > 0 && idx > 0) {
-      onSelect(tabs[idx - 1]);
-    }
+    if (dx < 0) options.onSwipeLeft?.();
+    else if (dx > 0) options.onSwipeRight?.();
   };
 
-  return { onTouchStart, onTouchEnd };
+  const onTouchCancel = () => {
+    startRef.current = null;
+  };
+
+  return { onTouchStart, onTouchEnd, onTouchCancel };
+}
+
+export function useSwipeTabs<T extends string>(
+  tabs: readonly T[],
+  activeTab: T,
+  onSelect: (tab: T) => void
+) {
+  return useSwipeNavigation({
+    onSwipeLeft: () => {
+      const idx = tabs.indexOf(activeTab);
+      if (idx !== -1 && idx < tabs.length - 1) {
+        onSelect(tabs[idx + 1]);
+      }
+    },
+    onSwipeRight: () => {
+      const idx = tabs.indexOf(activeTab);
+      if (idx > 0) {
+        onSelect(tabs[idx - 1]);
+      }
+    }
+  });
 }

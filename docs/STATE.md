@@ -1,15 +1,14 @@
 # STATE — 新世界当前状态
 
-更新：2026-12-18 21:00 +07（Antigravity · v2.1.0 发现应用动态去重星标并改软件分类/展开详情、应用与私服卡片重构、私服取消按用途单行平铺、我的页三格统计含已下载、站内更新轻弹窗上线）
+更新：2026-12-18 21:35 +07（Antigravity · v2.2.0 全站取消展开按钮改为点击卡片自动展开、全类别左右滑动切换、应用页底栏左右分离及版本号前缀补全）
 
 - 线上：https://newworld.finn199502.workers.dev（隔离CF账号 Workers Static Assets，不绑主域名）
-- 仓库：capbeard/newworld main（版本 `2.1.0`；`ENABLE_PIPELINE=true` 定时管线已开启，Secrets 已接入）
-- 本轮完成清单（v2.1.0 卡片密度与交互收敛）：
-  1. **发现 → 应用动态卡片精简与可展开**：`sync-feed.mjs` 将二级列表里与右上角星数重复的 `GitHub 星标 / 项目热度` 改为 `软件分类：<分类名>` 并补充 `detail` 正文（同步清洗历史与归档条目）；`DiscoverFeed.tsx` 将「去应用获取」简化为「获取」，为应用动态增加「展开 / 收起」查看完整更新说明、全量要点与背景备注。
-  2. **应用页卡片重构**：`AppsHub.tsx` 将「获取」移至卡片右下角，右上角展示紧凑星标胶囊（与发现页对齐）；元信息行去掉冗余的 `GitHub 官方发布` 固定前缀，直接显示 `版本 · 体积 · 更新时间`。
-  3. **私服页卡片重构 + 取消「按用途」二层标签**：`SelfhostHub.tsx` 将收藏与展开移至卡片右下角，右上角采用紧凑 GitHub / Docker Hub 小图标 + 数量徽标，原指标行改为项目更新日期（`更新于 X 前（YYYY-MM-DD）`）+ 难度 + 体积 + 镜像名；移除「按用途」Tab，将「双榜热门」与 6 个用途分类统一合并为单行横向可滑页签。
-  4. **站内发现新版弹窗提醒（诚实边界说明）**：`AppLayout.astro` 在检测到已下载应用存在新版本且非 `/me` 页时，于底栏上方弹出可关闭的会话级玻璃提示条（`#nw-update-popup`），点击「立即查看」直达 `/me?filter=updatable`；纯静态前端无后端推送服务无法在杀进程/关浏览器后下发 OS 通知，离线推送保持 Telegram Bot 路线。
-  5. **我的页顶部三格统计**：`MePanel.tsx` 顶部升级为 `已收藏 / 已下载 / 可更新` 三格统计卡，收藏夹筛选新增 `已下载（N）` 胶囊并支持 `?filter=downloaded` 直达。
+- 仓库：capbeard/newworld main（版本 `2.2.0`；`ENABLE_PIPELINE=true` 定时管线已开启，Secrets 已接入）
+- 本轮完成清单（v2.2.0 交互收敛与原生级手势体验）：
+  1. **全站取消「展开 / 收起」按钮，点击卡片直接展开/收起**：`DiscoverFeed.tsx`、`SelfhostHub.tsx` 与 `CustomSourcesPanel.tsx` 移除卡片内的展开/收起文字按钮，改为点击卡片任意空白区域即可平滑展开/收起（自动避开 `a / button / input / pre / code` 及文本选中态）。
+  2. **全类别左右滑动切换 + 激活胶囊自动居中**：升级 `src/lib/useSwipeTabs.ts`（新增 `useSwipeNavigation` 与 `onTouchCancel` 清理），`AppsHub.tsx` 支持在「高星热门」子分类间顺滑左右滑动并越界进入下一主标签，`MePanel.tsx` 收藏筛选同样支持左右滑屏；发现/应用/私服页切换后顶部激活胶囊自动滚入可视居中位。
+  3. **应用页底栏主次分明 + 「版本」前缀**：`AppsHub.tsx` 将版本/体积/时间独立成元信息行并补充「版本 」前缀（同步对齐 `CustomSourcesPanel.tsx`）；卡片底部将轻量「分享 / 收藏」放在左侧，实心暖金「获取」独占右侧。
 - 待办：
-  1. Muse 线上 390px 验收 v2.1.0 改动
+  1. Muse 线上 390px 验收 v2.2.0 改动
+  2. 筹备下周原生 App（iOS SwiftUI / Capacitor 过渡）路线落地
 - 分工：Antigravity 负责前端与开源管线；Muse 负责线上验收与运维发布；站长拍板

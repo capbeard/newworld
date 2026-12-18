@@ -204,7 +204,29 @@ export default function CustomSourcesPanel({
             return (
               <div
                 key={src.id}
-                className="rounded-2xl border p-3.5 space-y-2.5"
+                aria-expanded={!isTg ? Boolean(st?.expanded) : undefined}
+                onClick={(e) => {
+                  if (isTg) return;
+                  if (
+                    (e.target as HTMLElement | null)?.closest(
+                      'a, button, input, [data-nested-app-card]'
+                    )
+                  ) {
+                    return;
+                  }
+                  if (typeof window !== 'undefined' && window.getSelection()?.toString().trim()) {
+                    return;
+                  }
+                  if (st?.apps || st?.errorMsg) {
+                    setSourceStates((prev) => ({
+                      ...prev,
+                      [src.id]: { ...prev[src.id], expanded: !prev[src.id]?.expanded }
+                    }));
+                  } else if (!st?.loading) {
+                    void loadCustomJsonSource(src);
+                  }
+                }}
+                className={`rounded-2xl border p-3.5 space-y-2.5 ${!isTg ? 'cursor-pointer' : ''}`}
                 style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -300,36 +322,11 @@ export default function CustomSourcesPanel({
                         {st?.loading
                           ? '正在浏览器直连解析...'
                           : st?.apps
-                            ? `已解析 ${st.apps.length} 个应用`
-                            : '点击展开可浏览器直连解析应用列表'}
+                            ? `已解析 ${st.apps.length} 个应用 · 点击卡片${st.expanded ? '收起' : '展开'}`
+                            : st?.errorMsg
+                              ? `解析异常 · 点击卡片${st.expanded ? '收起' : '查看详情'}`
+                              : '点击卡片解析并展开应用列表'}
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (st?.apps || st?.errorMsg) {
-                            setSourceStates((prev) => ({
-                              ...prev,
-                              [src.id]: { ...prev[src.id], expanded: !prev[src.id]?.expanded }
-                            }));
-                          } else {
-                            void loadCustomJsonSource(src);
-                          }
-                        }}
-                        className="px-2.5 py-1 rounded-lg border text-xs font-medium"
-                        style={{
-                          backgroundColor: 'var(--nw-surface)',
-                          borderColor: 'var(--nw-border)',
-                          color: 'var(--nw-text)'
-                        }}
-                      >
-                        {st?.loading
-                          ? '加载中'
-                          : st?.apps || st?.errorMsg
-                            ? st.expanded
-                              ? '收起'
-                              : '展开'
-                            : '读取应用列表'}
-                      </button>
                     </div>
 
                     {st?.expanded && st.errorMsg && (
@@ -370,6 +367,7 @@ export default function CustomSourcesPanel({
                           return (
                             <div
                               key={parsedApp.canonicalId}
+                              data-nested-app-card="true"
                               className="rounded-xl border p-2.5 flex items-center justify-between gap-2 text-xs"
                               style={{
                                 backgroundColor: 'var(--nw-surface)',
@@ -422,7 +420,9 @@ export default function CustomSourcesPanel({
                                     </span>
                                   </div>
                                   <div className="truncate" style={{ color: 'var(--nw-muted)' }}>
-                                    {parsedApp.latestVersion ? `v${parsedApp.latestVersion} · ` : ''}
+                                    {parsedApp.latestVersion
+                                      ? `版本 ${/^v/i.test(parsedApp.latestVersion) ? parsedApp.latestVersion : `v${parsedApp.latestVersion}`} · `
+                                      : ''}
                                     {parsedApp.summary}
                                   </div>
                                 </div>

@@ -161,7 +161,7 @@ export default function OnboardingModal({ flow, siteConfig, onFinish, onSkip }: 
             },
             {
               title: '第 4 步 · 部署第一个容器',
-              desc: '回到私服页「双榜热门」挑选第一个容器，展开卡片一键复制「AI 一句话部署词」或 Compose 配置，对照避坑清单即可跑通使用。'
+              desc: '回到私服页「双榜热门」挑选第一个容器，点击卡片展开后一键复制「AI 一句话部署词」或 Compose 配置，对照避坑清单即可跑通使用。'
             }
           ];
 

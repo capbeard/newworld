@@ -32,7 +32,7 @@ import {
   toggleFavorite
 } from '@/lib/storage';
 import { formatRelativeTime } from '@/lib/time';
-import { useSwipeTabs } from '@/lib/useSwipeTabs';
+import { useSwipeNavigation } from '@/lib/useSwipeTabs';
 import { sanitizeHttpsUrl } from '@/lib/url';
 import {
   APP_CATEGORY_META,
@@ -272,6 +272,14 @@ export default function AppsHub() {
     return counts;
   }, [apps]);
 
+  const availableCategories = useMemo(
+    () =>
+      (['all', 'media', 'tool', 'proxy', 'game', 'other'] as const).filter(
+        (c) => c === 'all' || categoryCounts[c] > 0
+      ),
+    [categoryCounts]
+  );
+
   const trendingApps = useMemo(() => {
     const sorted = sortBy === 'updated' ? sortAppsByUpdatedAt(apps) : sortAppsByTrending(apps);
     return sorted.filter(matchesCategoryAndSearch);
@@ -400,9 +408,7 @@ export default function AppsHub() {
     const starsText = formatCompactCount(app.stars);
     const rawVersion = primary?.version || app.latestVersion || '';
     const versionText = rawVersion
-      ? /^v/i.test(rawVersion)
-        ? rawVersion
-        : `v${rawVersion}`
+      ? `版本 ${/^v/i.test(rawVersion) ? rawVersion : `v${rawVersion}`}`
       : '版本见发布页';
     const metaLine = [
       versionText,
@@ -503,18 +509,20 @@ export default function AppsHub() {
           )}
         </div>
 
+        <div className="text-xs truncate nw-num" style={{ color: 'var(--nw-muted)' }}>
+          {metaLine}
+        </div>
+
         <div
-          className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t text-xs"
+          className="flex items-center justify-between gap-2 pt-2 border-t text-xs"
           style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
         >
-          <span className="min-w-0 truncate nw-num">{metaLine}</span>
-
-          <div className="ml-auto shrink-0 flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 min-w-0">
             <button
               type="button"
               aria-label={`分享 ${app.name}`}
               onClick={() => void handleShareApp(app)}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-medium transition-colors"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium transition-colors"
               style={{
                 backgroundColor: 'var(--nw-surface)',
                 borderColor: 'var(--nw-border)',
@@ -528,7 +536,7 @@ export default function AppsHub() {
               type="button"
               aria-label={isFav ? '取消收藏应用' : '收藏应用'}
               onClick={(e) => handleToggleFav(e, app)}
-              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-medium transition-colors ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium transition-colors ${
                 popId === app.canonicalId ? 'nw-pop' : ''
               }`}
               style={
@@ -548,18 +556,19 @@ export default function AppsHub() {
               <Bookmark size={11} fill={isFav ? 'currentColor' : 'none'} />
               <span>{isFav ? '已收藏' : '收藏'}</span>
             </button>
-            <button
-              type="button"
-              onClick={() => setActiveApp(app)}
-              className="px-3 py-1 rounded-full text-xs font-semibold shadow-sm transition-transform active:scale-95"
-              style={{
-                backgroundColor: 'var(--nw-gold)',
-                color: 'var(--nw-gold-fg)'
-              }}
-            >
-              获取
-            </button>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setActiveApp(app)}
+            className="shrink-0 px-3.5 py-1 rounded-full text-xs font-semibold shadow-sm transition-transform active:scale-95"
+            style={{
+              backgroundColor: 'var(--nw-gold)',
+              color: 'var(--nw-gold-fg)'
+            }}
+          >
+            获取
+          </button>
         </div>
       </article>
     );
@@ -571,11 +580,44 @@ export default function AppsHub() {
     { id: 'enhancements', label: '功能增强' }
   ];
 
-  const swipeHandlers = useSwipeTabs(
-    tabOptions.map((t) => t.id),
-    activeTab,
-    setActiveTab
-  );
+  const primaryTabBarRef = useRef<HTMLDivElement | null>(null);
+  const categoryBarRef = useRef<HTMLDivElement | null>(null);
+
+  const swipeHandlers = useSwipeNavigation({
+    onSwipeLeft: () => {
+      if (activeTab === 'trending') {
+        const idx = availableCategories.indexOf(selectedCategory);
+        if (idx !== -1 && idx < availableCategories.length - 1) {
+          setSelectedCategory(availableCategories[idx + 1]);
+        } else {
+          setActiveTab('sources');
+        }
+      } else if (activeTab === 'sources') {
+        setActiveTab('enhancements');
+      }
+    },
+    onSwipeRight: () => {
+      if (activeTab === 'enhancements') {
+        setActiveTab('sources');
+      } else if (activeTab === 'sources') {
+        setActiveTab('trending');
+      } else if (activeTab === 'trending') {
+        const idx = availableCategories.indexOf(selectedCategory);
+        if (idx > 0) {
+          setSelectedCategory(availableCategories[idx - 1]);
+        }
+      }
+    }
+  });
+
+  useEffect(() => {
+    primaryTabBarRef.current
+      ?.querySelector<HTMLElement>('[data-active-pill="true"]')
+      ?.scrollIntoView?.({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    categoryBarRef.current
+      ?.querySelector<HTMLElement>('[data-active-pill="true"]')
+      ?.scrollIntoView?.({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }, [activeTab, selectedCategory]);
 
   const currentObKey = platform === 'android' ? 'appsAndroid' : 'appsIos';
   const showOnboarding = hydrated && prefs.onboarding[currentObKey] === 'pending';
@@ -587,13 +629,14 @@ export default function AppsHub() {
         className="nw-glass sticky top-0 z-20 -mx-4 px-4 py-2.5 border-b flex items-center gap-2"
         style={{ borderColor: 'var(--nw-border)' }}
       >
-        <div className="flex-1 flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
+        <div ref={primaryTabBarRef} className="flex-1 flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
           {tabOptions.map((tab) => {
             const selected = tab.id === activeTab;
             return (
               <button
                 key={tab.id}
                 type="button"
+                data-active-pill={selected ? 'true' : undefined}
                 onClick={() => setActiveTab(tab.id)}
                 className="shrink-0 px-3 py-1.5 rounded-full text-xs transition-colors"
                 style={
@@ -857,16 +900,15 @@ export default function AppsHub() {
 
       {/* 二级分类快速筛选（高星热门，无右侧排序遮挡） */}
       {activeTab === 'trending' && (
-        <div className="flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
-          {(['all', 'media', 'tool', 'proxy', 'game', 'other'] as const)
-            .filter((c) => c === 'all' || categoryCounts[c] > 0)
-            .map((cat) => {
+        <div ref={categoryBarRef} className="flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
+          {availableCategories.map((cat) => {
               const active = selectedCategory === cat;
               const label = cat === 'all' ? '全部分类' : APP_CATEGORY_META[cat].label;
               return (
                 <button
                   key={cat}
                   type="button"
+                  data-active-pill={active ? 'true' : undefined}
                   onClick={() => setSelectedCategory(cat)}
                   className="shrink-0 px-2.5 py-1 rounded-full border text-xs transition-colors"
                   style={

@@ -29,6 +29,7 @@ import {
 } from '@/lib/data';
 import { compareVersions } from '@/lib/mirror';
 import { formatRelativeTime } from '@/lib/time';
+import { useSwipeTabs } from '@/lib/useSwipeTabs';
 import {
   STORAGE_CHANGE_EVENT,
   addCustomSource,
@@ -484,7 +485,13 @@ export default function MePanel() {
     showToast(`当前已是最新版本 v${latest.appVersion}`);
   };
 
-  const appVersion = siteConfig?.appVersion || '2.1.0';
+  const favSwipeHandlers = useSwipeTabs(
+    ['all', 'downloaded', 'updatable'] as const,
+    favFilter,
+    setFavFilter
+  );
+
+  const appVersion = siteConfig?.appVersion || '2.2.0';
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig?.repoUrl);
   const safeGroupUrl = sanitizeHttpsUrl(
     siteConfig?.telegramGroupUrl || siteConfig?.telegramFeedbackUrl
@@ -617,7 +624,11 @@ export default function MePanel() {
         </button>
 
         {favSectionOpen && (
-          <div className="pt-2.5 border-t space-y-3" style={{ borderColor: 'var(--nw-border)' }}>
+          <div
+            {...favSwipeHandlers}
+            className="pt-2.5 border-t space-y-3"
+            style={{ borderColor: 'var(--nw-border)' }}
+          >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-1.5">
                 <button

@@ -1,8 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bookmark,
-  ChevronDown,
-  ChevronUp,
   Copy,
   ExternalLink,
   RefreshCw,
@@ -98,6 +96,7 @@ export default function SelfhostHub({ guidesMap }: Props) {
   const [activeTab, setActiveTab] = useState<SelfhostTab>('all');
   const [visibleCount, setVisibleCount] = useState<number>(DOCKER_PAGE_SIZE);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
+  const tabBarRef = useRef<HTMLDivElement | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [favKeys, setFavKeys] = useState<Set<string>>(() => new Set());
   const [popId, setPopId] = useState<string | null>(null);
@@ -334,6 +333,11 @@ export default function SelfhostHub({ guidesMap }: Props) {
 
   const swipeHandlers = useSwipeTabs(SELFHOST_TABS, activeTab, setActiveTab);
 
+  useEffect(() => {
+    const activeEl = tabBarRef.current?.querySelector<HTMLElement>('[data-active-pill="true"]');
+    activeEl?.scrollIntoView?.({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }, [activeTab]);
+
   return (
     <div className="space-y-3" {...swipeHandlers}>
       {/* 吸顶横向分类标签栏（双榜热门 + 6 分类单行平铺） */}
@@ -341,13 +345,14 @@ export default function SelfhostHub({ guidesMap }: Props) {
         className="nw-glass sticky top-0 z-20 -mx-4 px-4 py-2.5 border-b"
         style={{ borderColor: 'var(--nw-border)' }}
       >
-        <div className="flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
+        <div ref={tabBarRef} className="flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
           {primaryTabs.map((tab) => {
             const selected = tab.id === activeTab;
             return (
               <button
                 key={tab.id}
                 type="button"
+                data-active-pill={selected ? 'true' : undefined}
                 onClick={() => setActiveTab(tab.id)}
                 className="shrink-0 px-3.5 py-1.5 rounded-full text-xs transition-colors"
                 style={
@@ -646,17 +651,26 @@ export default function SelfhostHub({ guidesMap }: Props) {
             return (
               <article
                 key={project.canonicalId}
-                className="nw-card border p-4 space-y-2.5"
+                aria-expanded={isExpanded}
+                onClick={(e) => {
+                  if (
+                    (e.target as HTMLElement | null)?.closest(
+                      'a, button, input, textarea, select, pre, code'
+                    )
+                  ) {
+                    return;
+                  }
+                  if (typeof window !== 'undefined' && window.getSelection()?.toString().trim()) {
+                    return;
+                  }
+                  setExpandedId((prev) =>
+                    prev === project.canonicalId ? null : project.canonicalId
+                  );
+                }}
+                className="nw-card border p-4 space-y-2.5 cursor-pointer"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div
-                    onClick={() =>
-                      setExpandedId((prev) =>
-                        prev === project.canonicalId ? null : project.canonicalId
-                      )
-                    }
-                    className="min-w-0 flex-1 space-y-1 cursor-pointer"
-                  >
+                  <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       {project.useCases.map((uc) => {
                         const meta = USE_CASE_META[uc];
@@ -772,7 +786,7 @@ export default function SelfhostHub({ guidesMap }: Props) {
                   )}
                 </div>
 
-                {/* 底部操作栏：AI 部署词 + 收藏/展开 */}
+                {/* 底部操作栏：AI 部署词 + 收藏 */}
                 <div
                   className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t"
                   style={{ borderColor: 'var(--nw-border)' }}
@@ -820,25 +834,6 @@ export default function SelfhostHub({ guidesMap }: Props) {
                     >
                       <Bookmark size={12} fill={isFav ? 'currentColor' : 'none'} />
                       <span>{isFav ? '已收藏' : '收藏'}</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      aria-expanded={isExpanded}
-                      onClick={() =>
-                        setExpandedId((prev) =>
-                          prev === project.canonicalId ? null : project.canonicalId
-                        )
-                      }
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs"
-                      style={{
-                        backgroundColor: 'var(--nw-surface)',
-                        borderColor: 'var(--nw-border)',
-                        color: 'var(--nw-text)'
-                      }}
-                    >
-                      <span>{isExpanded ? '收起' : '展开'}</span>
-                      {isExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
                     </button>
                   </div>
                 </div>

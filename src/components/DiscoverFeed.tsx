@@ -167,6 +167,7 @@ export default function DiscoverFeed() {
   const [visibleCount, setVisibleCount] = useState<number>(FEED_PAGE_SIZE);
   const prevItemIdsRef = useRef<Set<string>>(new Set());
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
+  const categoryBarRef = useRef<HTMLDivElement | null>(null);
   const [hiddenImages, setHiddenImages] = useState<Record<string, boolean>>({});
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -176,6 +177,11 @@ export default function DiscoverFeed() {
     selectedCategory,
     setSelectedCategory
   );
+
+  useEffect(() => {
+    const activeEl = categoryBarRef.current?.querySelector<HTMLElement>('[data-active-pill="true"]');
+    activeEl?.scrollIntoView?.({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }, [selectedCategory]);
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -415,13 +421,14 @@ export default function DiscoverFeed() {
         style={{ borderColor: 'var(--nw-border)' }}
       >
         <div className="flex items-center justify-between gap-2">
-          <div className="flex-1 flex items-center gap-2 overflow-x-auto nw-scroll-hide">
+          <div ref={categoryBarRef} className="flex-1 flex items-center gap-2 overflow-x-auto nw-scroll-hide">
             {FILTER_TABS.map((opt) => {
               const selected = opt.id === selectedCategory;
               return (
                 <button
                   key={opt.id}
                   type="button"
+                  data-active-pill={selected ? 'true' : undefined}
                   onClick={() => setSelectedCategory(opt.id)}
                   className="shrink-0 px-3.5 py-1.5 rounded-full text-xs transition-all active:scale-95"
                   style={
@@ -595,7 +602,23 @@ export default function DiscoverFeed() {
                     : '');
 
             return (
-              <article key={item.id} className="nw-card border p-4 flex flex-col gap-2.5">
+              <article
+                key={item.id}
+                aria-expanded={canExpand ? isExpanded : undefined}
+                onClick={(e) => {
+                  if (!canExpand) return;
+                  if ((e.target as HTMLElement | null)?.closest('a, button, input, textarea, select')) {
+                    return;
+                  }
+                  if (typeof window !== 'undefined' && window.getSelection()?.toString().trim()) {
+                    return;
+                  }
+                  setExpandedIds((prev) => ({ ...prev, [item.id]: !prev[item.id] }));
+                }}
+                className={`nw-card border p-4 flex flex-col gap-2.5 ${
+                  canExpand ? 'cursor-pointer' : ''
+                }`}
+              >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 min-w-0 flex-1">
                     {followState && (
@@ -733,19 +756,6 @@ export default function DiscoverFeed() {
                         <span>{targetLink.label}</span>
                         <ChevronRight size={13} />
                       </a>
-                    )}
-                    {canExpand && (
-                      <button
-                        type="button"
-                        aria-expanded={isExpanded}
-                        onClick={() =>
-                          setExpandedIds((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
-                        }
-                        className="inline-flex items-center font-medium hover:underline underline-offset-4"
-                        style={{ color: 'var(--nw-gold)' }}
-                      >
-                        {isExpanded ? '收起' : '展开'}
-                      </button>
                     )}
                     {safeSourceLink && safeSourceLink.external && (
                       <a
