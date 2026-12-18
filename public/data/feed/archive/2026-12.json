@@ -1,8 +1,36 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T18:06:55.272Z",
+  "updatedAt": "2026-12-18T21:57:08.636Z",
   "month": "2026-12",
   "items": [
+    {
+      "id": "dhub-hub-emby-2026-12-18",
+      "category": "docker",
+      "title": "emby/embyserver 容器镜像同步更新",
+      "updateSummary": "官方镜像同步构建 · 累计拉取 2.7亿",
+      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建（当前累计拉取 267,995,366 次）。",
+      "keyPoints": [
+        "镜像标识：emby/embyserver",
+        "累计拉取：267,995,366 次 · 5,052 Stars",
+        "建议结合只读目录挂载与反代安全使用，前往私服可复制 Compose。"
+      ],
+      "background": "由 Docker Hub 配置化订阅源监测镜像更新动态。",
+      "sources": [
+        {
+          "id": "hub-emby",
+          "name": "Docker Hub · emby/embyserver",
+          "url": "https://hub.docker.com/r/emby/embyserver"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 5052,
+      "pulls": 267995366,
+      "popularityScore": 9266,
+      "publishedAt": "2026-12-18T19:47:23.479489Z",
+      "targetId": "docker:emby",
+      "guideSlug": "fnos-emby-home-theater"
+    },
     {
       "id": "tg-zaihuapd-45858",
       "category": "news",
@@ -1420,8 +1448,8 @@
       ],
       "sourceAvatar": "https://github.com/CyrilPeng.png?size=64",
       "sourceType": "release",
-      "stars": 2947,
-      "popularityScore": 2947,
+      "stars": 2948,
+      "popularityScore": 2948,
       "publishedAt": "2026-12-17T07:20:16Z",
       "targetId": "ios:com.github.cyrilpeng.veneranext"
     },
@@ -1624,8 +1652,8 @@
       ],
       "sourceAvatar": "https://github.com/onekb.png?size=64",
       "sourceType": "release",
-      "stars": 3143,
-      "popularityScore": 3143,
+      "stars": 3148,
+      "popularityScore": 3148,
       "publishedAt": "2026-12-16T10:44:20Z",
       "targetId": "ios:com.capbeard.ipasource.onekb-openuu"
     },

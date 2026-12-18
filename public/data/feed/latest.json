@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T18:06:55.281Z",
+  "updatedAt": "2026-12-18T21:57:08.641Z",
   "archives": [
     "2026-12",
     "2026-11",
@@ -9,6 +9,370 @@
     "2026-02"
   ],
   "items": [
+    {
+      "id": "rel-docker-netdata-2026-12-18",
+      "category": "docker",
+      "title": "Netdata v2.13.1 容器项目动态",
+      "updateSummary": "v2.13.1 · 秒级粒度的实时服务器 CPU/内存/磁盘/网络性能监测仪表盘，开箱零",
+      "summary": "秒级粒度的实时服务器 CPU/内存/磁盘/网络性能监测仪表盘，开箱零配置自动出图。（81,951 Stars / 535,397,414 拉取）",
+      "keyPoints": [
+        "镜像标识：netdata/netdata · 体积 715.9 MB",
+        "生态指标：81,951 Stars · 5.4亿 次拉取",
+        "避坑提醒：19999 面板会暴露详尽进程与硬件信息，不建议直接挂在公网而不加鉴权。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/netdata/netdata"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 81951,
+      "pulls": 535397414,
+      "popularityScore": 86315,
+      "publishedAt": "2026-12-18T21:53:09Z",
+      "targetId": "docker:netdata",
+      "guideSlug": "vps-beginner"
+    },
+    {
+      "id": "rel-docker-immich-2026-12-18",
+      "category": "docker",
+      "title": "Immich v3.4.3 容器项目动态",
+      "updateSummary": "v3.4.3 · 高口碑开源自建手机照片与视频自动备份相册，支持 AI 人脸识别与地图时",
+      "summary": "高口碑开源自建手机照片与视频自动备份相册，支持 AI 人脸识别与地图时间轴。（121,846 Stars / 33,733,246 拉取）",
+      "keyPoints": [
+        "镜像标识：ghcr.io/immich-app/immich-server · 体积 620.9 MB",
+        "生态指标：121,846 Stars · 3373.3万 次拉取",
+        "避坑提醒：Immich 迭代极快，升级前务必仔细阅读 Release Breaking Changes 说明。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/immich-app/immich"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 121846,
+      "pulls": 33733246,
+      "popularityScore": 125610,
+      "publishedAt": "2026-12-18T21:51:51Z",
+      "targetId": "docker:immich",
+      "guideSlug": "idle-device-server"
+    },
+    {
+      "id": "rel-docker-tailscale-2026-12-18",
+      "category": "docker",
+      "title": "Tailscale v1.106.7 容器项目动态",
+      "updateSummary": "v1.106.7 · 零配置异地组网容器节点，无公网 IP 也能在外安全访问家中全部 N",
+      "summary": "零配置异地组网容器节点，无公网 IP 也能在外安全访问家中全部 NAS 与子网设备。（41,104 Stars / 212,183,645 拉取）",
+      "keyPoints": [
+        "镜像标识：tailscale/tailscale · 体积 64.6 MB",
+        "生态指标：41,104 Stars · 2.1亿 次拉取",
+        "避坑提醒：宿主机需挂载 /dev/net/tun 且赋予 NET_ADMIN 权限。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/tailscale/tailscale"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 41104,
+      "pulls": 212183645,
+      "popularityScore": 45267,
+      "publishedAt": "2026-12-18T21:49:56Z",
+      "targetId": "docker:tailscale",
+      "guideSlug": "idle-device-server"
+    },
+    {
+      "id": "rel-docker-nextcloud-2026-12-18",
+      "category": "docker",
+      "title": "Nextcloud v35.0.4 容器项目动态",
+      "updateSummary": "v35.0.4 · 功能最完整的开源私有云盘与协同办公套件，支持文档编辑、日历、通讯录与",
+      "summary": "功能最完整的开源私有云盘与协同办公套件，支持文档编辑、日历、通讯录与相册同步。（37,890 Stars / 1,055,174,799 拉取）",
+      "keyPoints": [
+        "镜像标识：nextcloud · 体积 348.5 MB",
+        "生态指标：37,890 Stars · 10.6亿 次拉取",
+        "避坑提醒：生产建议搭配独立 PostgreSQL 或 MariaDB，避免 SQLite 在多端同步时锁库卡顿。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/nextcloud/server"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 37890,
+      "pulls": 1055174799,
+      "popularityScore": 42402,
+      "publishedAt": "2026-12-18T21:48:17Z",
+      "targetId": "docker:nextcloud",
+      "guideSlug": "idle-device-server"
+    },
+    {
+      "id": "rel-docker-grafana-2026-12-18",
+      "category": "docker",
+      "title": "Grafana v13.4.0 容器项目动态",
+      "updateSummary": "v13.4.0 · 业界标准的开源可观测性与服务器指标可视化大屏面板，图表美观扩展插件极",
+      "summary": "业界标准的开源可观测性与服务器指标可视化大屏面板，图表美观扩展插件极多。（78,610 Stars / 70,598,461 拉取）",
+      "keyPoints": [
+        "镜像标识：grafana/grafana-oss · 体积 335.7 MB",
+        "生态指标：78,610 Stars · 7059.8万 次拉取",
+        "避坑提醒：Grafana 容器内部以 uid 472 运行，挂载宿主机目录如无写权限会启动退出。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/grafana/grafana"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 78610,
+      "pulls": 70598461,
+      "popularityScore": 82534,
+      "publishedAt": "2026-12-18T21:35:12Z",
+      "targetId": "docker:grafana",
+      "guideSlug": "vps-beginner"
+    },
+    {
+      "id": "rel-docker-n8n-2026-12-18",
+      "category": "docker",
+      "title": "n8n v3.6.6 容器项目动态",
+      "updateSummary": "v3.6.6 · 高星开源可视化工作流与 AI Agent 自动化引擎，轻松串接 Web",
+      "summary": "高星开源可视化工作流与 AI Agent 自动化引擎，轻松串接 Webhook、TG 与大模型。（214,596 Stars / 302,239,759 拉取）",
+      "keyPoints": [
+        "镜像标识：docker.n8n.io/n8nio/n8n · 体积 307.2 MB",
+        "生态指标：214,596 Stars · 3.0亿 次拉取",
+        "避坑提醒：纯 HTTP 下部分现代浏览器会拦截 n8n 登录 cookie，外网使用请走 HTTPS 或设置 N8N_SECURE_COOKIE=false（仅限内网）。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/n8n-io/n8n"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 214596,
+      "pulls": 302239759,
+      "popularityScore": 218836,
+      "publishedAt": "2026-12-18T21:35:03Z",
+      "targetId": "docker:n8n",
+      "guideSlug": "ai-connect-server"
+    },
+    {
+      "id": "rel-docker-ollama-2026-12-18",
+      "category": "docker",
+      "title": "Ollama v0.40.23 容器项目动态",
+      "updateSummary": "v0.40.23 · 最受欢迎的开源本地大模型运行引擎，一条命令拉取并运行 Qwen /",
+      "summary": "最受欢迎的开源本地大模型运行引擎，一条命令拉取并运行 Qwen / DeepSeek / Llama。（190,645 Stars / 215,252,358 拉取）",
+      "keyPoints": [
+        "镜像标识：ollama/ollama · 体积 3317.5 MB",
+        "生态指标：190,645 Stars · 2.2亿 次拉取",
+        "避坑提醒：11434 端口默认无登录认证，切勿绑定 0.0.0.0 直接暴露到公网。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 190645,
+      "pulls": 215252358,
+      "popularityScore": 194811,
+      "publishedAt": "2026-12-18T21:27:16Z",
+      "targetId": "docker:ollama",
+      "guideSlug": "ai-connect-server"
+    },
+    {
+      "id": "rel-docker-home-assistant-2026-12-18",
+      "category": "docker",
+      "title": "Home Assistant v2026.12.2 容器项目动态",
+      "updateSummary": "v2026.12.2 · 开源全屋智能中枢，把米家等不同品牌设备统一接入本地自动化。",
+      "summary": "开源全屋智能中枢，把米家等不同品牌设备统一接入本地自动化。（93,015 Stars / 814,963,006 拉取）",
+      "keyPoints": [
+        "镜像标识：ghcr.io/home-assistant/home-assistant · 体积 809.4 MB",
+        "生态指标：93,015 Stars · 8.1亿 次拉取",
+        "避坑提醒：局域网设备发现（mDNS/SSDP）通常需要开启 network_mode: host。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/home-assistant/core"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 93015,
+      "pulls": 814963006,
+      "popularityScore": 97471,
+      "publishedAt": "2026-12-18T21:16:54Z",
+      "targetId": "docker:home-assistant",
+      "guideSlug": "idle-device-server"
+    },
+    {
+      "id": "rel-docker-vaultwarden-2026-12-18",
+      "category": "docker",
+      "title": "Vaultwarden v1.37.5 容器项目动态",
+      "updateSummary": "v1.37.5 · 轻量开源私有密码库（兼容 Bitwarden 客户端），自己掌控全平",
+      "summary": "轻量开源私有密码库（兼容 Bitwarden 客户端），自己掌控全平台账号密码。（72,844 Stars / 381,287,127 拉取）",
+      "keyPoints": [
+        "镜像标识：vaultwarden/server · 体积 99.2 MB",
+        "生态指标：72,844 Stars · 3.8亿 次拉取",
+        "避坑提醒：Vaultwarden 必须经由 HTTPS 访问，局域网纯 HTTP 下浏览器插件会拒绝登录。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/dani-garcia/vaultwarden"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 72844,
+      "pulls": 381287127,
+      "popularityScore": 77135,
+      "publishedAt": "2026-12-18T20:54:48Z",
+      "targetId": "docker:vaultwarden",
+      "guideSlug": "vps-beginner"
+    },
+    {
+      "id": "rel-docker-gitea-2026-12-18",
+      "category": "docker",
+      "title": "Gitea v28.5.0 容器项目动态",
+      "updateSummary": "v28.5.0 · 极轻量的自建开源 Git 代码托管与 CI 平台，占用极低内存即可替",
+      "summary": "极轻量的自建开源 Git 代码托管与 CI 平台，占用极低内存即可替代私有 GitHub。（59,701 Stars / 401,171,134 拉取）",
+      "keyPoints": [
+        "镜像标识：gitea/gitea · 体积 67.7 MB",
+        "生态指标：59,701 Stars · 4.0亿 次拉取",
+        "避坑提醒：SSH 克隆端口若改映射为 222，配置页面的 SSH 端口也需同步填写 222。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/go-gitea/gitea"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 59701,
+      "pulls": 401171134,
+      "popularityScore": 64003,
+      "publishedAt": "2026-12-18T20:45:44Z",
+      "targetId": "docker:gitea",
+      "guideSlug": "vps-beginner"
+    },
+    {
+      "id": "rel-docker-jellyfin-2026-12-18",
+      "category": "docker",
+      "title": "Jellyfin v12.4 容器项目动态",
+      "updateSummary": "v12.4 · 完全免费开源的家庭影院服务端，无会员收费墙，插件生态丰富。",
+      "summary": "完全免费开源的家庭影院服务端，无会员收费墙，插件生态丰富。（60,663 Stars / 495,753,044 拉取）",
+      "keyPoints": [
+        "镜像标识：jellyfin/jellyfin · 体积 725.7 MB",
+        "生态指标：60,663 Stars · 5.0亿 次拉取",
+        "避坑提醒：国内刮削 TMDB 海报墙如超时，需给宿主环境配置网络代理或反代镜像。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/jellyfin/jellyfin"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 60663,
+      "pulls": 495753044,
+      "popularityScore": 65011,
+      "publishedAt": "2026-12-18T20:01:42Z",
+      "targetId": "docker:jellyfin",
+      "guideSlug": "fnos-emby-home-theater"
+    },
+    {
+      "id": "rel-docker-frigate-2026-12-18",
+      "category": "docker",
+      "title": "Frigate NVR v0.18.4 容器项目动态",
+      "updateSummary": "v0.18.4 · 结合本地实时 AI 目标识别（人形/车辆/宠物检测）的开源智能监控录",
+      "summary": "结合本地实时 AI 目标识别（人形/车辆/宠物检测）的开源智能监控录像服务器，深度集成 HA。（38,737 Stars / 7,469,975 拉取）",
+      "keyPoints": [
+        "镜像标识：ghcr.io/blakeblackshear/frigate · 体积 597.3 MB",
+        "生态指标：38,737 Stars · 747.0万 次拉取",
+        "避坑提醒：未配置够大的 shm_size 会导致多路高清 RTSP 摄像头流解码崩溃。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/blakeblackshear/frigate"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 38737,
+      "pulls": 7469975,
+      "popularityScore": 42174,
+      "publishedAt": "2026-12-18T19:24:01Z",
+      "targetId": "docker:frigate",
+      "guideSlug": "idle-device-server"
+    },
+    {
+      "id": "rel-docker-dify-2026-12-18",
+      "category": "docker",
+      "title": "Dify v1.21.0 容器项目动态",
+      "updateSummary": "v1.21.0 · 开源企业级 LLM 应用与 AI 工作流编排平台，可视化搭建 RAG",
+      "summary": "开源企业级 LLM 应用与 AI 工作流编排平台，可视化搭建 RAG 知识库与 Agent。（163,292 Stars / 18,059,724 拉取）",
+      "keyPoints": [
+        "镜像标识：langgenius/dify-web · 体积 142.5 MB",
+        "生态指标：163,292 Stars · 1806.0万 次拉取",
+        "避坑提醒：生产使用官方仓库完整 docker-compose.yaml，单镜像仅含前端无法独立运行。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/langgenius/dify"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 163292,
+      "pulls": 18059724,
+      "popularityScore": 166920,
+      "publishedAt": "2026-12-18T18:30:43Z",
+      "targetId": "docker:dify",
+      "guideSlug": "ai-connect-server"
+    },
     {
       "id": "pojie52-9ddb5e93e8a4",
       "category": "news",
@@ -490,182 +854,14 @@
       "publishedAt": "2026-12-18T18:06:53.631Z"
     },
     {
-      "id": "rel-docker-ollama-2026-12-18",
-      "category": "docker",
-      "title": "Ollama v0.40.23 容器项目动态",
-      "updateSummary": "v0.40.23 · 最受欢迎的开源本地大模型运行引擎，一条命令拉取并运行 Qwen /",
-      "summary": "最受欢迎的开源本地大模型运行引擎，一条命令拉取并运行 Qwen / DeepSeek / Llama。（190,628 Stars / 215,189,780 拉取）",
-      "keyPoints": [
-        "镜像标识：ollama/ollama · 体积 3317.5 MB",
-        "生态指标：190,628 Stars · 2.2亿 次拉取",
-        "避坑提醒：11434 端口默认无登录认证，切勿绑定 0.0.0.0 直接暴露到公网。"
-      ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
-      "sources": [
-        {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/ollama/ollama"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 190628,
-      "pulls": 215189780,
-      "popularityScore": 194794,
-      "publishedAt": "2026-12-18T18:06:06Z",
-      "targetId": "docker:ollama",
-      "guideSlug": "ai-connect-server"
-    },
-    {
-      "id": "rel-docker-gitea-2026-12-18",
-      "category": "docker",
-      "title": "Gitea v28.5.0 容器项目动态",
-      "updateSummary": "v28.5.0 · 极轻量的自建开源 Git 代码托管与 CI 平台，占用极低内存即可替",
-      "summary": "极轻量的自建开源 Git 代码托管与 CI 平台，占用极低内存即可替代私有 GitHub。（59,699 Stars / 401,139,982 拉取）",
-      "keyPoints": [
-        "镜像标识：gitea/gitea · 体积 67.7 MB",
-        "生态指标：59,699 Stars · 4.0亿 次拉取",
-        "避坑提醒：SSH 克隆端口若改映射为 222，配置页面的 SSH 端口也需同步填写 222。"
-      ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
-      "sources": [
-        {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/go-gitea/gitea"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 59699,
-      "pulls": 401139982,
-      "popularityScore": 64001,
-      "publishedAt": "2026-12-18T18:03:15Z",
-      "targetId": "docker:gitea",
-      "guideSlug": "vps-beginner"
-    },
-    {
-      "id": "rel-docker-dify-2026-12-18",
-      "category": "docker",
-      "title": "Dify v1.21.0 容器项目动态",
-      "updateSummary": "v1.21.0 · 开源企业级 LLM 应用与 AI 工作流编排平台，可视化搭建 RAG",
-      "summary": "开源企业级 LLM 应用与 AI 工作流编排平台，可视化搭建 RAG 知识库与 Agent。（163,288 Stars / 18,057,661 拉取）",
-      "keyPoints": [
-        "镜像标识：langgenius/dify-web · 体积 142.4 MB",
-        "生态指标：163,288 Stars · 1805.8万 次拉取",
-        "避坑提醒：生产使用官方仓库完整 docker-compose.yaml，单镜像仅含前端无法独立运行。"
-      ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
-      "sources": [
-        {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/langgenius/dify"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 163288,
-      "pulls": 18057661,
-      "popularityScore": 166916,
-      "publishedAt": "2026-12-18T18:02:57Z",
-      "targetId": "docker:dify",
-      "guideSlug": "ai-connect-server"
-    },
-    {
-      "id": "rel-docker-home-assistant-2026-12-18",
-      "category": "docker",
-      "title": "Home Assistant v2026.12.2 容器项目动态",
-      "updateSummary": "v2026.12.2 · 开源全屋智能中枢，把米家等不同品牌设备统一接入本地自动化。",
-      "summary": "开源全屋智能中枢，把米家等不同品牌设备统一接入本地自动化。（93,009 Stars / 814,916,364 拉取）",
-      "keyPoints": [
-        "镜像标识：ghcr.io/home-assistant/home-assistant · 体积 809.4 MB",
-        "生态指标：93,009 Stars · 8.1亿 次拉取",
-        "避坑提醒：局域网设备发现（mDNS/SSDP）通常需要开启 network_mode: host。"
-      ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
-      "sources": [
-        {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/home-assistant/core"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 93009,
-      "pulls": 814916364,
-      "popularityScore": 97465,
-      "publishedAt": "2026-12-18T18:02:01Z",
-      "targetId": "docker:home-assistant",
-      "guideSlug": "idle-device-server"
-    },
-    {
-      "id": "rel-docker-n8n-2026-12-18",
-      "category": "docker",
-      "title": "n8n v3.6.6 容器项目动态",
-      "updateSummary": "v3.6.6 · 高星开源可视化工作流与 AI Agent 自动化引擎，轻松串接 Web",
-      "summary": "高星开源可视化工作流与 AI Agent 自动化引擎，轻松串接 Webhook、TG 与大模型。（214,582 Stars / 302,165,651 拉取）",
-      "keyPoints": [
-        "镜像标识：docker.n8n.io/n8nio/n8n · 体积 307.2 MB",
-        "生态指标：214,582 Stars · 3.0亿 次拉取",
-        "避坑提醒：纯 HTTP 下部分现代浏览器会拦截 n8n 登录 cookie，外网使用请走 HTTPS 或设置 N8N_SECURE_COOKIE=false（仅限内网）。"
-      ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
-      "sources": [
-        {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/n8n-io/n8n"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 214582,
-      "pulls": 302165651,
-      "popularityScore": 218822,
-      "publishedAt": "2026-12-18T18:01:08Z",
-      "targetId": "docker:n8n",
-      "guideSlug": "ai-connect-server"
-    },
-    {
-      "id": "rel-docker-grafana-2026-12-18",
-      "category": "docker",
-      "title": "Grafana v13.4.0 容器项目动态",
-      "updateSummary": "v13.4.0 · 业界标准的开源可观测性与服务器指标可视化大屏面板，图表美观扩展插件极",
-      "summary": "业界标准的开源可观测性与服务器指标可视化大屏面板，图表美观扩展插件极多。（78,607 Stars / 70,589,721 拉取）",
-      "keyPoints": [
-        "镜像标识：grafana/grafana-oss · 体积 335.7 MB",
-        "生态指标：78,607 Stars · 7059.0万 次拉取",
-        "避坑提醒：Grafana 容器内部以 uid 472 运行，挂载宿主机目录如无写权限会启动退出。"
-      ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
-      "sources": [
-        {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/grafana/grafana"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 78607,
-      "pulls": 70589721,
-      "popularityScore": 82531,
-      "publishedAt": "2026-12-18T17:58:18Z",
-      "targetId": "docker:grafana",
-      "guideSlug": "vps-beginner"
-    },
-    {
       "id": "rel-docker-paperless-ngx-2026-12-18",
       "category": "docker",
       "title": "Paperless-ngx v3.6.2 容器项目动态",
       "updateSummary": "v3.6.2 · 开源家庭文档电子化归档中心，自动 OCR 识别发票、合同与扫描件并支持",
-      "summary": "开源家庭文档电子化归档中心，自动 OCR 识别发票、合同与扫描件并支持全文搜索。（49,441 Stars / 43,179,619 拉取）",
+      "summary": "开源家庭文档电子化归档中心，自动 OCR 识别发票、合同与扫描件并支持全文搜索。（49,443 Stars / 43,196,241 拉取）",
       "keyPoints": [
         "镜像标识：ghcr.io/paperless-ngx/paperless-ngx · 体积 813.0 MB",
-        "生态指标：49,441 Stars · 4318.0万 次拉取",
+        "生态指标：49,443 Stars · 4319.6万 次拉取",
         "避坑提醒：中文识别需设置 PAPERLESS_OCR_LANGUAGE=chi_sim+eng。"
       ],
       "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
@@ -678,39 +874,11 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 49441,
-      "pulls": 43179619,
-      "popularityScore": 53259,
+      "stars": 49443,
+      "pulls": 43196241,
+      "popularityScore": 53261,
       "publishedAt": "2026-12-18T17:53:09Z",
       "targetId": "docker:paperless-ngx",
-      "guideSlug": "idle-device-server"
-    },
-    {
-      "id": "rel-docker-immich-2026-12-18",
-      "category": "docker",
-      "title": "Immich v3.4.3 容器项目动态",
-      "updateSummary": "v3.4.3 · 高口碑开源自建手机照片与视频自动备份相册，支持 AI 人脸识别与地图时",
-      "summary": "高口碑开源自建手机照片与视频自动备份相册，支持 AI 人脸识别与地图时间轴。（121,818 Stars / 33,731,268 拉取）",
-      "keyPoints": [
-        "镜像标识：ghcr.io/immich-app/immich-server · 体积 620.9 MB",
-        "生态指标：121,818 Stars · 3373.1万 次拉取",
-        "避坑提醒：Immich 迭代极快，升级前务必仔细阅读 Release Breaking Changes 说明。"
-      ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
-      "sources": [
-        {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/immich-app/immich"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 121818,
-      "pulls": 33731268,
-      "popularityScore": 125582,
-      "publishedAt": "2026-12-18T17:25:30Z",
-      "targetId": "docker:immich",
       "guideSlug": "idle-device-server"
     },
     {
@@ -735,8 +903,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 2610,
-      "heatLabel": "2,610 阅读",
+      "popularityScore": 5210,
+      "heatLabel": "5,210 阅读",
       "publishedAt": "2026-12-18T17:24:26+00:00"
     },
     {
@@ -744,10 +912,10 @@
       "category": "docker",
       "title": "Open WebUI v0.14.2 容器项目动态",
       "updateSummary": "v0.14.2 · 开源本地大模型与 API 对话面板，支持 Ollama 与多种 Op",
-      "summary": "开源本地大模型与 API 对话面板，支持 Ollama 与多种 OpenAI 兼容接口。（161,436 Stars / 1,207,781 拉取）",
+      "summary": "开源本地大模型与 API 对话面板，支持 Ollama 与多种 OpenAI 兼容接口。（161,454 Stars / 1,209,115 拉取）",
       "keyPoints": [
         "镜像标识：ghcr.io/open-webui/open-webui · 体积 4725.1 MB",
-        "生态指标：161,436 Stars · 120.8万 次拉取",
+        "生态指标：161,454 Stars · 120.9万 次拉取",
         "避坑提醒：首次启动注册的第一个账号默认成为管理员，部署后尽快完成初始化。"
       ],
       "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
@@ -760,40 +928,12 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 161436,
-      "pulls": 1207781,
-      "popularityScore": 164477,
+      "stars": 161454,
+      "pulls": 1209115,
+      "popularityScore": 164495,
       "publishedAt": "2026-12-18T17:17:32Z",
       "targetId": "docker:open-webui",
       "guideSlug": "ai-connect-server"
-    },
-    {
-      "id": "rel-docker-nextcloud-2026-12-18",
-      "category": "docker",
-      "title": "Nextcloud v35.0.4 容器项目动态",
-      "updateSummary": "v35.0.4 · 功能最完整的开源私有云盘与协同办公套件，支持文档编辑、日历、通讯录与",
-      "summary": "功能最完整的开源私有云盘与协同办公套件，支持文档编辑、日历、通讯录与相册同步。（37,888 Stars / 1,055,128,125 拉取）",
-      "keyPoints": [
-        "镜像标识：nextcloud · 体积 348.5 MB",
-        "生态指标：37,888 Stars · 10.6亿 次拉取",
-        "避坑提醒：生产建议搭配独立 PostgreSQL 或 MariaDB，避免 SQLite 在多端同步时锁库卡顿。"
-      ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
-      "sources": [
-        {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/nextcloud/server"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 37888,
-      "pulls": 1055128125,
-      "popularityScore": 42400,
-      "publishedAt": "2026-12-18T17:12:11Z",
-      "targetId": "docker:nextcloud",
-      "guideSlug": "idle-device-server"
     },
     {
       "id": "tg-zaihuapd-45869",
@@ -817,65 +957,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 3480,
-      "heatLabel": "3,480 阅读",
+      "popularityScore": 5770,
+      "heatLabel": "5,770 阅读",
       "publishedAt": "2026-12-18T17:04:15+00:00"
-    },
-    {
-      "id": "rel-docker-tailscale-2026-12-18",
-      "category": "docker",
-      "title": "Tailscale v1.106.7 容器项目动态",
-      "updateSummary": "v1.106.7 · 零配置异地组网容器节点，无公网 IP 也能在外安全访问家中全部 N",
-      "summary": "零配置异地组网容器节点，无公网 IP 也能在外安全访问家中全部 NAS 与子网设备。（41,098 Stars / 212,108,631 拉取）",
-      "keyPoints": [
-        "镜像标识：tailscale/tailscale · 体积 64.6 MB",
-        "生态指标：41,098 Stars · 2.1亿 次拉取",
-        "避坑提醒：宿主机需挂载 /dev/net/tun 且赋予 NET_ADMIN 权限。"
-      ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
-      "sources": [
-        {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/tailscale/tailscale"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 41098,
-      "pulls": 212108631,
-      "popularityScore": 45261,
-      "publishedAt": "2026-12-18T17:02:55Z",
-      "targetId": "docker:tailscale",
-      "guideSlug": "idle-device-server"
-    },
-    {
-      "id": "rel-docker-netdata-2026-12-18",
-      "category": "docker",
-      "title": "Netdata v2.13.1 容器项目动态",
-      "updateSummary": "v2.13.1 · 秒级粒度的实时服务器 CPU/内存/磁盘/网络性能监测仪表盘，开箱零",
-      "summary": "秒级粒度的实时服务器 CPU/内存/磁盘/网络性能监测仪表盘，开箱零配置自动出图。（81,951 Stars / 535,378,585 拉取）",
-      "keyPoints": [
-        "镜像标识：netdata/netdata · 体积 715.9 MB",
-        "生态指标：81,951 Stars · 5.4亿 次拉取",
-        "避坑提醒：19999 面板会暴露详尽进程与硬件信息，不建议直接挂在公网而不加鉴权。"
-      ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
-      "sources": [
-        {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/netdata/netdata"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 81951,
-      "pulls": 535378585,
-      "popularityScore": 86315,
-      "publishedAt": "2026-12-18T16:55:04Z",
-      "targetId": "docker:netdata",
-      "guideSlug": "vps-beginner"
     },
     {
       "id": "tg-zaihuapd-45868",
@@ -899,8 +983,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 5470,
-      "heatLabel": "5,470 阅读",
+      "popularityScore": 7450,
+      "heatLabel": "7,450 阅读",
       "publishedAt": "2026-12-18T16:29:15+00:00"
     },
     {
@@ -925,9 +1009,37 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 6490,
-      "heatLabel": "6,490 阅读",
+      "popularityScore": 8050,
+      "heatLabel": "8,050 阅读",
       "publishedAt": "2026-12-18T16:03:55+00:00"
+    },
+    {
+      "id": "rel-ios-com.capbeard.ipasource.ccch1mneyyy-dsh-go-2.1.1",
+      "category": "app",
+      "platform": "ios",
+      "title": "dsh-Go v2.1.1 发布更新",
+      "updateSummary": "v2.1.1 · 在手机上用 DeepSeek 编程助手",
+      "summary": "在手机上用 DeepSeek 编程助手（包体约 159.6 MB）",
+      "detail": "在手机上用 DeepSeek 编程助手 最新版本：v2.1.1（包体 159.6 MB） 发布渠道：GitHub Releases",
+      "keyPoints": [
+        "当前版本：v2.1.1 · 包体 159.6 MB",
+        "软件分类：效率工具",
+        "发布渠道：GitHub Releases，可前往应用页获取直链"
+      ],
+      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
+      "sources": [
+        {
+          "id": "src-ios-catalog",
+          "name": "GitHub · ccch1mneyyy/dsh-Go",
+          "url": "https://github.com/ccch1mneyyy/dsh-Go/releases"
+        }
+      ],
+      "sourceAvatar": "https://github.com/ccch1mneyyy.png?size=64",
+      "sourceType": "release",
+      "stars": 63524,
+      "popularityScore": 63524,
+      "publishedAt": "2026-12-18T16:02:48Z",
+      "targetId": "ios:com.capbeard.ipasource.ccch1mneyyy-dsh-go"
     },
     {
       "id": "tg-zaihuapd-45866",
@@ -951,8 +1063,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 7220,
-      "heatLabel": "7,220 阅读",
+      "popularityScore": 8710,
+      "heatLabel": "8,710 阅读",
       "publishedAt": "2026-12-18T15:49:51+00:00"
     },
     {
@@ -1001,8 +1113,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 8080,
-      "heatLabel": "8,080 阅读",
+      "popularityScore": 9380,
+      "heatLabel": "9,380 阅读",
       "publishedAt": "2026-12-18T15:25:15+00:00"
     },
     {
@@ -1010,10 +1122,10 @@
       "category": "docker",
       "title": "Traefik v3.8.3 容器项目动态",
       "updateSummary": "v3.8.3 · 面向容器原生的自动发现反向代理与负载均衡网关，写好标签即可自动接入路由",
-      "summary": "面向容器原生的自动发现反向代理与负载均衡网关，写好标签即可自动接入路由与证书。（66,015 Stars / 3,641,286,708 拉取）",
+      "summary": "面向容器原生的自动发现反向代理与负载均衡网关，写好标签即可自动接入路由与证书。（66,019 Stars / 3,641,467,719 拉取）",
       "keyPoints": [
         "镜像标识：traefik · 体积 2364.6 MB",
-        "生态指标：66,015 Stars · 36.4亿 次拉取",
+        "生态指标：66,019 Stars · 36.4亿 次拉取",
         "避坑提醒：Dashboard 默认无强鉴权，生产部署务必关闭 insecure 模式或加 BasicAuth。"
       ],
       "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
@@ -1026,9 +1138,9 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 66015,
-      "pulls": 3641286708,
-      "popularityScore": 70796,
+      "stars": 66019,
+      "pulls": 3641467719,
+      "popularityScore": 70800,
       "publishedAt": "2026-12-18T15:16:07Z",
       "targetId": "docker:traefik",
       "guideSlug": "vps-beginner"
@@ -1038,10 +1150,10 @@
       "category": "docker",
       "title": "wg-easy v15.5.0 容器项目动态",
       "updateSummary": "v15.5.0 · 带可视化网页管理界面的 WireGuard VPN 一键部署方案，手",
-      "summary": "带可视化网页管理界面的 WireGuard VPN 一键部署方案，手机扫码即可连回家里内网。（27,789 Stars / 10,143,418 拉取）",
+      "summary": "带可视化网页管理界面的 WireGuard VPN 一键部署方案，手机扫码即可连回家里内网。（27,789 Stars / 10,143,868 拉取）",
       "keyPoints": [
         "镜像标识：ghcr.io/wg-easy/wg-easy · 体积 46.8 MB",
-        "生态指标：27,789 Stars · 1014.3万 次拉取",
+        "生态指标：27,789 Stars · 1014.4万 次拉取",
         "避坑提醒：新版本管理密码需使用 bcrypt 哈希（PASSWORD_HASH），不再支持明文。"
       ],
       "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
@@ -1055,7 +1167,7 @@
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
       "stars": 27789,
-      "pulls": 10143418,
+      "pulls": 10143868,
       "popularityScore": 31292,
       "publishedAt": "2026-12-18T14:59:03Z",
       "targetId": "docker:wg-easy",
@@ -1066,10 +1178,10 @@
       "category": "docker",
       "title": "Memos v26.11.3 容器项目动态",
       "updateSummary": "v26.11.3 · 极简隐私优先的开源碎片化笔记与随手记工具，单 SQLite 文件即",
-      "summary": "极简隐私优先的开源碎片化笔记与随手记工具，单 SQLite 文件即可秒级启动备份。（65,182 Stars / 14,528,340 拉取）",
+      "summary": "极简隐私优先的开源碎片化笔记与随手记工具，单 SQLite 文件即可秒级启动备份。（65,181 Stars / 14,535,428 拉取）",
       "keyPoints": [
         "镜像标识：neosmemo/memos · 体积 29.8 MB",
-        "生态指标：65,182 Stars · 1452.8万 次拉取",
+        "生态指标：65,181 Stars · 1453.5万 次拉取",
         "避坑提醒：跨大版本升级（如 0.21 到新版）前务必先冷备份 memos_prod.db 数据库。"
       ],
       "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
@@ -1082,9 +1194,9 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 65182,
-      "pulls": 14528340,
-      "popularityScore": 68763,
+      "stars": 65181,
+      "pulls": 14535428,
+      "popularityScore": 68762,
       "publishedAt": "2026-12-18T14:38:58Z",
       "targetId": "docker:memos",
       "guideSlug": "vps-beginner"
@@ -1111,8 +1223,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 10100,
-      "heatLabel": "1.0万 阅读",
+      "popularityScore": 11100,
+      "heatLabel": "1.1万 阅读",
       "publishedAt": "2026-12-18T14:24:50+00:00"
     },
     {
@@ -1136,8 +1248,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 11500,
-      "heatLabel": "1.1万 阅读",
+      "popularityScore": 12500,
+      "heatLabel": "1.3万 阅读",
       "publishedAt": "2026-12-18T13:42:45+00:00"
     },
     {
@@ -1385,7 +1497,7 @@
       "category": "docker",
       "title": "Portainer CE v2.45.6 容器项目动态",
       "updateSummary": "v2.45.6 · 老牌可视化 Docker 容器与栈管理网页面板，查看日志、重启升级和",
-      "summary": "老牌可视化 Docker 容器与栈管理网页面板，查看日志、重启升级和进终端不用背命令。（39,010 Stars / 1,620,896,408 拉取）",
+      "summary": "老牌可视化 Docker 容器与栈管理网页面板，查看日志、重启升级和进终端不用背命令。（39,010 Stars / 1,621,035,031 拉取）",
       "keyPoints": [
         "镜像标识：portainer/portainer-ce · 体积 46.7 MB",
         "生态指标：39,010 Stars · 16.2亿 次拉取",
@@ -1402,39 +1514,11 @@
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
       "stars": 39010,
-      "pulls": 1620896408,
+      "pulls": 1621035031,
       "popularityScore": 43615,
       "publishedAt": "2026-12-18T13:01:21Z",
       "targetId": "docker:portainer",
       "guideSlug": "vps-beginner"
-    },
-    {
-      "id": "rel-docker-frigate-2026-12-18",
-      "category": "docker",
-      "title": "Frigate NVR v0.18.4 容器项目动态",
-      "updateSummary": "v0.18.4 · 结合本地实时 AI 目标识别（人形/车辆/宠物检测）的开源智能监控录",
-      "summary": "结合本地实时 AI 目标识别（人形/车辆/宠物检测）的开源智能监控录像服务器，深度集成 HA。（38,734 Stars / 7,469,913 拉取）",
-      "keyPoints": [
-        "镜像标识：ghcr.io/blakeblackshear/frigate · 体积 597.3 MB",
-        "生态指标：38,734 Stars · 747.0万 次拉取",
-        "避坑提醒：未配置够大的 shm_size 会导致多路高清 RTSP 摄像头流解码崩溃。"
-      ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
-      "sources": [
-        {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/blakeblackshear/frigate"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 38734,
-      "pulls": 7469913,
-      "popularityScore": 42171,
-      "publishedAt": "2026-12-18T13:00:09Z",
-      "targetId": "docker:frigate",
-      "guideSlug": "idle-device-server"
     },
     {
       "id": "tg-zaihuapd-45862",
@@ -1458,8 +1542,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 12700,
-      "heatLabel": "1.3万 阅读",
+      "popularityScore": 13500,
+      "heatLabel": "1.4万 阅读",
       "publishedAt": "2026-12-18T12:36:17+00:00"
     },
     {
@@ -1485,8 +1569,8 @@
       ],
       "sourceAvatar": "https://github.com/margbug01.png?size=64",
       "sourceType": "release",
-      "stars": 5215,
-      "popularityScore": 5215,
+      "stars": 5218,
+      "popularityScore": 5218,
       "publishedAt": "2026-12-18T12:24:58Z",
       "targetId": "ios:com.capbeard.ipasource.margbug01-mydouyin"
     },
@@ -1511,7 +1595,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 12700,
+      "popularityScore": 13400,
       "heatLabel": "1.3万 阅读",
       "publishedAt": "2026-12-18T12:10:53+00:00"
     },
@@ -1537,7 +1621,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 13700,
+      "popularityScore": 14400,
       "heatLabel": "1.4万 阅读",
       "publishedAt": "2026-12-18T11:28:37+00:00"
     },
@@ -1562,8 +1646,8 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
       "sourceType": "telegram",
-      "popularityScore": 4020,
-      "heatLabel": "4,020 阅读",
+      "popularityScore": 4220,
+      "heatLabel": "4,220 阅读",
       "publishedAt": "2026-12-18T11:00:11+00:00"
     },
     {
@@ -1612,7 +1696,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 13800,
+      "popularityScore": 14400,
       "heatLabel": "1.4万 阅读",
       "publishedAt": "2026-12-18T10:37:12+00:00"
     },
@@ -1639,8 +1723,8 @@
       ],
       "sourceAvatar": "https://github.com/twobirdsfly.png?size=64",
       "sourceType": "release",
-      "stars": 19828,
-      "popularityScore": 19828,
+      "stars": 19858,
+      "popularityScore": 19858,
       "publishedAt": "2026-12-18T10:06:04Z",
       "targetId": "ios:com.capbeard.ipasource.twobirdsfly-hentai-park"
     },
@@ -1666,7 +1750,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 14900,
+      "popularityScore": 15400,
       "heatLabel": "1.5万 阅读",
       "publishedAt": "2026-12-18T09:27:47+00:00"
     },
@@ -1725,10 +1809,10 @@
       "category": "docker",
       "title": "AList v3.70.0 容器项目动态",
       "updateSummary": "v3.70.0 · 高星开源多网盘与本地存储聚合文件列表神器，支持 WebDAV、在线播",
-      "summary": "高星开源多网盘与本地存储聚合文件列表神器，支持 WebDAV、在线播放与离线管理。（50,543 Stars / 10,886,666 拉取）",
+      "summary": "高星开源多网盘与本地存储聚合文件列表神器，支持 WebDAV、在线播放与离线管理。（50,542 Stars / 10,887,595 拉取）",
       "keyPoints": [
         "镜像标识：xhofe/alist · 体积 102.6 MB",
-        "生态指标：50,543 Stars · 1088.7万 次拉取",
+        "生态指标：50,542 Stars · 1088.8万 次拉取",
         "避坑提醒：部分第三方网盘接口频繁变动，留意账号授权 token 有效期并开启只读保护。"
       ],
       "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
@@ -1741,9 +1825,9 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 50543,
-      "pulls": 10886666,
-      "popularityScore": 54061,
+      "stars": 50542,
+      "pulls": 10887595,
+      "popularityScore": 54060,
       "publishedAt": "2026-12-18T08:42:41Z",
       "targetId": "docker:alist",
       "guideSlug": "idle-device-server"
@@ -1753,10 +1837,10 @@
       "category": "news",
       "title": "没想到过去一年多老婆一直在和闺蜜蛐蛐我，想离婚了。",
       "updateSummary": "自认为虽然是个普通人，工作和家务都尽心尽力了",
-      "summary": "V2EX 热议（104 回复 · 情感问题）：自认为虽然是个普通人，工作和家务都尽心尽力了。没想到过去一年多老婆一直在和闺蜜蛐蛐我。 以下是我发给她的信息： 我今天看了你和你闺蜜的微信聊天记录。 你说我整天只知道和 A 还有 B 瞎聊天。A，之前我就跟他聊的不多，除了去他家当面聊。B",
+      "summary": "V2EX 热议（111 回复 · 情感问题）：自认为虽然是个普通人，工作和家务都尽心尽力了。没想到过去一年多老婆一直在和闺蜜蛐蛐我。 以下是我发给她的信息： 我今天看了你和你闺蜜的微信聊天记录。 你说我整天只知道和 A 还有 B 瞎聊天。A，之前我就跟他聊的不多，除了去他家当面聊。B",
       "detail": "自认为虽然是个普通人，工作和家务都尽心尽力了。没想到过去一年多老婆一直在和闺蜜蛐蛐我。 以下是我发给她的信息： 我今天看了你和你闺蜜的微信聊天记录。 你说我整天只知道和 A 还有 B 瞎聊天。A，之前我就跟他聊的不多，除了去他家当面聊。B 是因为他在搞 XX 工作，我想着以后可能会一起干活，而且两家的孩子年龄很相近，可以一起玩。 你说我妈没有把我们兄弟俩教好。你之前说，你妈把你哥教得很好。你哥又抽烟又喝酒，做饭都是他丈母娘做。他回家也不教育浩浩，随便他用 iPad，浩浩眼睛都搞近视了。你妈把他教的再好，也没见他戒烟戒酒和做饭、用心带娃。 你还嫌我最近话多。之前我一个人做某事的时候，你嫌我不说话。话少你不爽，话多你也不爽。 你还嫌我应激。无论是当面还是背着，永远都在贬低我。你叫我怎么不应激。 我不知道这样的婚姻有什么意义，和一个自己瞧不起的人生活在一起。 我不接受当面凑合、内心鄙夷对方的婚姻。不如取消开饭店的计划，尽快办理离婚手续，彼此眼不见心不烦，过好自己的日子。",
       "keyPoints": [
-        "节点与热度：情感问题 · 累计 104 条回复",
+        "节点与热度：情感问题 · 累计 111 条回复",
         "自认为虽然是个普通人，工作和家务都尽心尽力了。没想到过去一年多老婆一直在和闺蜜蛐蛐我。 以下是我发给她的信息： 我今天看了你和你闺蜜的微信聊天记录。 你说我整天只知道和 A 还有 B 瞎聊天。"
       ],
       "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
@@ -1769,8 +1853,8 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "104 回复 · 情感问题",
-      "popularityScore": 3000,
+      "heatLabel": "111 回复 · 情感问题",
+      "popularityScore": 3175,
       "publishedAt": "2026-12-18T08:29:35.000Z"
     },
     {
@@ -1823,7 +1907,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 15600,
+      "popularityScore": 16100,
       "heatLabel": "1.6万 阅读",
       "publishedAt": "2026-12-18T08:19:59+00:00"
     },
@@ -1857,10 +1941,10 @@
       "category": "docker",
       "title": "Uptime Kuma v2.5.13 容器项目动态",
       "updateSummary": "v2.5.13 · 颜值与实用兼备的开源网站/容器在线监控面板，支持 Telegram ",
-      "summary": "颜值与实用兼备的开源网站/容器在线监控面板，支持 Telegram 等多渠道告警。（95,697 Stars / 219,497,259 拉取）",
+      "summary": "颜值与实用兼备的开源网站/容器在线监控面板，支持 Telegram 等多渠道告警。（95,699 Stars / 219,562,917 拉取）",
       "keyPoints": [
         "镜像标识：louislam/uptime-kuma · 体积 516.6 MB",
-        "生态指标：95,697 Stars · 2.2亿 次拉取",
+        "生态指标：95,699 Stars · 2.2亿 次拉取",
         "避坑提醒：不要直接将管理面板裸露公网，建议仅在内网或反代鉴权后访问。"
       ],
       "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
@@ -1873,9 +1957,9 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 95697,
-      "pulls": 219497259,
-      "popularityScore": 99868,
+      "stars": 95699,
+      "pulls": 219562917,
+      "popularityScore": 99870,
       "publishedAt": "2026-12-18T07:27:35Z",
       "targetId": "docker:uptime-kuma",
       "guideSlug": "vps-beginner"
@@ -1930,7 +2014,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 16800,
+      "popularityScore": 17200,
       "heatLabel": "1.7万 阅读",
       "publishedAt": "2026-12-18T06:52:42+00:00"
     },
@@ -1984,8 +2068,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 17200,
-      "heatLabel": "1.7万 阅读",
+      "popularityScore": 17500,
+      "heatLabel": "1.8万 阅读",
       "publishedAt": "2026-12-18T05:45:04+00:00"
     },
     {
@@ -2008,7 +2092,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 16800,
+      "popularityScore": 17200,
       "heatLabel": "1.7万 阅读",
       "publishedAt": "2026-12-18T05:03:57+00:00"
     },
@@ -2035,8 +2119,8 @@
       ],
       "sourceAvatar": "https://github.com/ImranR98.png?size=64",
       "sourceType": "release",
-      "stars": 22766,
-      "popularityScore": 22766,
+      "stars": 22770,
+      "popularityScore": 22770,
       "publishedAt": "2026-12-18T05:01:20Z",
       "targetId": "android:dev.imranr.obtainium.fdroid"
     },
@@ -2062,7 +2146,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 16000,
+      "popularityScore": 16400,
       "heatLabel": "1.6万 阅读",
       "publishedAt": "2026-12-18T05:00:04+00:00"
     },
@@ -2087,7 +2171,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 16200,
+      "popularityScore": 16500,
       "heatLabel": "1.6万 阅读",
       "publishedAt": "2026-12-18T04:20:04+00:00"
     },
@@ -2113,7 +2197,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 16100,
+      "popularityScore": 16400,
       "heatLabel": "1.6万 阅读",
       "publishedAt": "2026-12-18T04:10:26+00:00"
     },
@@ -2139,8 +2223,8 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
       "sourceType": "telegram",
-      "popularityScore": 5670,
-      "heatLabel": "5,670 阅读",
+      "popularityScore": 5780,
+      "heatLabel": "5,780 阅读",
       "publishedAt": "2026-12-18T04:09:25+00:00"
     },
     {
@@ -2249,10 +2333,10 @@
       "category": "news",
       "title": "支付宝礼品卡的道路彻底走不通了；没有 VISA 卡的咋办呀？",
       "updateSummary": "支付宝礼品卡已经严格限制美国居民了，要看所在地区的；礼品卡的道路彻底走不通了； 而且也没",
-      "summary": "V2EX 热议（81 回复 · 程序员）：支付宝礼品卡已经严格限制美国居民了，要看所在地区的；礼品卡的道路彻底走不通了； 而且也没有 VISA 卡的咋办呀？",
+      "summary": "V2EX 热议（82 回复 · 程序员）：支付宝礼品卡已经严格限制美国居民了，要看所在地区的；礼品卡的道路彻底走不通了； 而且也没有 VISA 卡的咋办呀？",
       "detail": "支付宝礼品卡已经严格限制美国居民了，要看所在地区的；礼品卡的道路彻底走不通了； 而且也没有 VISA 卡的咋办呀？",
       "keyPoints": [
-        "节点与热度：程序员 · 累计 81 条回复",
+        "节点与热度：程序员 · 累计 82 条回复",
         "支付宝礼品卡已经严格限制美国居民了，要看所在地区的；礼品卡的道路彻底走不通了； 而且也没有 VISA 卡的咋办呀？"
       ],
       "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
@@ -2265,8 +2349,8 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "81 回复 · 程序员",
-      "popularityScore": 2425,
+      "heatLabel": "82 回复 · 程序员",
+      "popularityScore": 2450,
       "publishedAt": "2026-12-18T02:32:19.000Z"
     },
     {
@@ -2404,10 +2488,10 @@
       "category": "docker",
       "title": "AnythingLLM v1.21.0 容器项目动态",
       "updateSummary": "v1.21.0 · 开箱即用的开源私有文档知识库对话应用，拖入 PDF/Word 即可结",
-      "summary": "开箱即用的开源私有文档知识库对话应用，拖入 PDF/Word 即可结合本地模型检索问答。（69,385 Stars / 5,643,714 拉取）",
+      "summary": "开箱即用的开源私有文档知识库对话应用，拖入 PDF/Word 即可结合本地模型检索问答。（69,391 Stars / 5,645,778 拉取）",
       "keyPoints": [
         "镜像标识：mintplexlabs/anythingllm · 体积 1101.9 MB",
-        "生态指标：69,385 Stars · 564.4万 次拉取",
+        "生态指标：69,391 Stars · 564.6万 次拉取",
         "避坑提醒：镜像默认非 root 用户运行，宿主挂载目录需注意 chmod/chown 权限。"
       ],
       "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
@@ -2420,9 +2504,9 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 69385,
-      "pulls": 5643714,
-      "popularityScore": 72761,
+      "stars": 69391,
+      "pulls": 5645778,
+      "popularityScore": 72767,
       "publishedAt": "2026-12-17T23:16:47Z",
       "targetId": "docker:anythingllm",
       "guideSlug": "ai-connect-server"
@@ -2432,10 +2516,10 @@
       "category": "docker",
       "title": "IT-Tools v2024.10.22-7ca5933 容器项目动态",
       "updateSummary": "v2024.10.22-7ca5933 · 极受欢迎的开源开发者百宝箱，内置 JSON ",
-      "summary": "极受欢迎的开源开发者百宝箱，内置 JSON 格式化、加解密、正则与网络小工具。（41,527 Stars / 31,157,279 拉取）",
+      "summary": "极受欢迎的开源开发者百宝箱，内置 JSON 格式化、加解密、正则与网络小工具。（41,527 Stars / 31,166,741 拉取）",
       "keyPoints": [
         "镜像标识：ghcr.io/corentinth/it-tools · 体积 21.5 MB",
-        "生态指标：41,527 Stars · 3115.7万 次拉取",
+        "生态指标：41,527 Stars · 3116.7万 次拉取",
         "避坑提醒：所有运算均在用户浏览器本地执行，不保存数据，非常适合内网备查。"
       ],
       "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
@@ -2449,39 +2533,11 @@
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
       "stars": 41527,
-      "pulls": 31157279,
+      "pulls": 31166741,
       "popularityScore": 45274,
       "publishedAt": "2026-12-17T20:11:25Z",
       "targetId": "docker:it-tools",
       "guideSlug": "vps-beginner"
-    },
-    {
-      "id": "rel-docker-jellyfin-2026-12-17",
-      "category": "docker",
-      "title": "Jellyfin v12.4 容器项目动态",
-      "updateSummary": "v12.4 · 完全免费开源的家庭影院服务端，无会员收费墙，插件生态丰富。",
-      "summary": "完全免费开源的家庭影院服务端，无会员收费墙，插件生态丰富。（60,657 Stars / 495,599,762 拉取）",
-      "keyPoints": [
-        "镜像标识：jellyfin/jellyfin · 体积 725.7 MB",
-        "生态指标：60,657 Stars · 5.0亿 次拉取",
-        "避坑提醒：国内刮削 TMDB 海报墙如超时，需给宿主环境配置网络代理或反代镜像。"
-      ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
-      "sources": [
-        {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/jellyfin/jellyfin"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 60657,
-      "pulls": 495599762,
-      "popularityScore": 65005,
-      "publishedAt": "2026-12-17T19:15:10Z",
-      "targetId": "docker:jellyfin",
-      "guideSlug": "fnos-emby-home-theater"
     },
     {
       "id": "tg-zaihuapd-45845",
@@ -2709,34 +2765,6 @@
       "publishedAt": "2026-12-17T08:21:41.000Z"
     },
     {
-      "id": "rel-ios-com.capbeard.ipasource.ccch1mneyyy-dsh-go-2.1.0",
-      "category": "app",
-      "platform": "ios",
-      "title": "dsh-Go v2.1.0 发布更新",
-      "updateSummary": "v2.1.0 · 在手机上用 DeepSeek 编程助手",
-      "summary": "在手机上用 DeepSeek 编程助手（包体约 159.6 MB）",
-      "detail": "在手机上用 DeepSeek 编程助手 最新版本：v2.1.0（包体 159.6 MB） 发布渠道：GitHub Releases",
-      "keyPoints": [
-        "当前版本：v2.1.0 · 包体 159.6 MB",
-        "软件分类：效率工具",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
-      ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
-      "sources": [
-        {
-          "id": "src-ios-catalog",
-          "name": "GitHub · ccch1mneyyy/dsh-Go",
-          "url": "https://github.com/ccch1mneyyy/dsh-Go/releases"
-        }
-      ],
-      "sourceAvatar": "https://github.com/ccch1mneyyy.png?size=64",
-      "sourceType": "release",
-      "stars": 63373,
-      "popularityScore": 63373,
-      "publishedAt": "2026-12-17T08:08:35Z",
-      "targetId": "ios:com.capbeard.ipasource.ccch1mneyyy-dsh-go"
-    },
-    {
       "id": "rss-rss-appinn-fd41402b3964",
       "category": "news",
       "title": "安娜的档案或将永久关闭：7200 万本电子书、2.4 亿篇论文、1100 TB 文件",
@@ -2783,8 +2811,8 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
       "sourceType": "telegram",
-      "popularityScore": 7470,
-      "heatLabel": "7,470 阅读",
+      "popularityScore": 7540,
+      "heatLabel": "7,540 阅读",
       "publishedAt": "2026-12-17T06:31:27+00:00"
     },
     {
@@ -2809,8 +2837,8 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
       "sourceType": "telegram",
-      "popularityScore": 6370,
-      "heatLabel": "6,370 阅读",
+      "popularityScore": 6400,
+      "heatLabel": "6,400 阅读",
       "publishedAt": "2026-12-17T05:32:52+00:00"
     },
     {
@@ -2864,8 +2892,8 @@
       ],
       "sourceAvatar": "https://github.com/lollipopkit.png?size=64",
       "sourceType": "release",
-      "stars": 9223,
-      "popularityScore": 9223,
+      "stars": 9226,
+      "popularityScore": 9226,
       "publishedAt": "2026-12-16T15:39:08Z",
       "targetId": "ios:com.lollipopkit.toolbox"
     },
@@ -2874,10 +2902,10 @@
       "category": "docker",
       "title": "mihomo v1.19.35 容器项目动态",
       "updateSummary": "v1.19.35 · 高性能代理内核，适合做家里 NAS 全屋智能分流网关。",
-      "summary": "高性能代理内核，适合做家里 NAS 全屋智能分流网关。（36,780 Stars / 2,504,084 拉取）",
+      "summary": "高性能代理内核，适合做家里 NAS 全屋智能分流网关。（36,784 Stars / 2,505,458 拉取）",
       "keyPoints": [
         "镜像标识：metacubex/mihomo · 体积 35.3 MB",
-        "生态指标：36,780 Stars · 250.4万 次拉取",
+        "生态指标：36,784 Stars · 250.5万 次拉取",
         "避坑提醒：修改路由器或 NAS 网络分流前务必留好救援通道，避免把自己锁在外面。"
       ],
       "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
@@ -2890,9 +2918,9 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 36780,
-      "pulls": 2504084,
-      "popularityScore": 39979,
+      "stars": 36784,
+      "pulls": 2505458,
+      "popularityScore": 39983,
       "publishedAt": "2026-12-16T13:57:30Z",
       "targetId": "docker:mihomo",
       "guideSlug": "ai-connect-server"
@@ -2998,8 +3026,8 @@
       ],
       "sourceAvatar": "https://github.com/StikDebug.png?size=64",
       "sourceType": "release",
-      "stars": 3583,
-      "popularityScore": 3583,
+      "stars": 3585,
+      "popularityScore": 3585,
       "publishedAt": "2026-12-16T06:07:23Z",
       "targetId": "ios:com.stik.stikdebug"
     },
@@ -3026,8 +3054,8 @@
       ],
       "sourceAvatar": "https://github.com/Sle2p.png?size=64",
       "sourceType": "release",
-      "stars": 9445,
-      "popularityScore": 9445,
+      "stars": 9446,
+      "popularityScore": 9446,
       "publishedAt": "2026-12-16T05:56:05Z",
       "targetId": "ios:app.anich"
     },
@@ -3078,8 +3106,8 @@
       ],
       "sourceAvatar": "https://github.com/Kianuni.png?size=64",
       "sourceType": "release",
-      "stars": 3677,
-      "popularityScore": 3677,
+      "stars": 3679,
+      "popularityScore": 3679,
       "publishedAt": "2026-12-16T03:08:01Z",
       "targetId": "ios:com.jbdotparty.Erosion"
     },
@@ -3132,8 +3160,8 @@
       ],
       "sourceAvatar": "https://github.com/InukaAsith.png?size=64",
       "sourceType": "release",
-      "stars": 6726,
-      "popularityScore": 6726,
+      "stars": 6732,
+      "popularityScore": 6732,
       "publishedAt": "2026-12-15T04:14:39Z",
       "targetId": "ios:com.twindesk.ios"
     },
@@ -3142,10 +3170,10 @@
       "category": "docker",
       "title": "Syncthing v2.2.0 容器项目动态",
       "updateSummary": "v2.2.0 · 开源点对点跨设备文件同步工具，电脑手机与 NAS 自动增量备份不经第三",
-      "summary": "开源点对点跨设备文件同步工具，电脑手机与 NAS 自动增量备份不经第三方。（91,818 Stars / 157,303,197 拉取）",
+      "summary": "开源点对点跨设备文件同步工具，电脑手机与 NAS 自动增量备份不经第三方。（91,825 Stars / 157,338,774 拉取）",
       "keyPoints": [
         "镜像标识：syncthing/syncthing · 体积 20.3 MB",
-        "生态指标：91,818 Stars · 1.6亿 次拉取",
+        "生态指标：91,825 Stars · 1.6亿 次拉取",
         "避坑提醒：务必在 Web 管理页设置界面账号密码后再开放远程访问。"
       ],
       "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
@@ -3158,9 +3186,9 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 91818,
-      "pulls": 157303197,
-      "popularityScore": 95916,
+      "stars": 91825,
+      "pulls": 157338774,
+      "popularityScore": 95923,
       "publishedAt": "2026-12-15T01:07:54Z",
       "targetId": "docker:syncthing",
       "guideSlug": "idle-device-server"
@@ -3188,8 +3216,8 @@
       ],
       "sourceAvatar": "https://github.com/imxieyi.png?size=64",
       "sourceType": "release",
-      "stars": 3851,
-      "popularityScore": 3851,
+      "stars": 3852,
+      "popularityScore": 3852,
       "publishedAt": "2026-12-15T00:13:32Z",
       "targetId": "ios:com.imxieyi.andarium"
     },
@@ -3216,8 +3244,8 @@
       ],
       "sourceAvatar": "https://github.com/ComicSparks.png?size=64",
       "sourceType": "release",
-      "stars": 8544,
-      "popularityScore": 8544,
+      "stars": 8545,
+      "popularityScore": 8545,
       "publishedAt": "2026-12-14T20:47:41Z",
       "targetId": "ios:opensource.pikapika"
     },
@@ -3226,10 +3254,10 @@
       "category": "docker",
       "title": "qBittorrent vrelease-5.3.1 容器项目动态",
       "updateSummary": "vrelease-5.3.1 · 经典开源全能下载工具（LinuxServer 镜像版）",
-      "summary": "经典开源全能下载工具（LinuxServer 镜像版），自带 WebUI 方便 24 小时挂机。（42,829 Stars / 351,327,612 拉取）",
+      "summary": "经典开源全能下载工具（LinuxServer 镜像版），自带 WebUI 方便 24 小时挂机。（42,836 Stars / 351,340,185 拉取）",
       "keyPoints": [
         "镜像标识：lscr.io/linuxserver/qbittorrent · 体积 97.4 MB",
-        "生态指标：42,829 Stars · 3.5亿 次拉取",
+        "生态指标：42,836 Stars · 3.5亿 次拉取",
         "避坑提醒：新版初始管理员密码为随机生成，需在容器启动日志里查看。"
       ],
       "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
@@ -3242,9 +3270,9 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 42829,
-      "pulls": 351327612,
-      "popularityScore": 47102,
+      "stars": 42836,
+      "pulls": 351340185,
+      "popularityScore": 47109,
       "publishedAt": "2026-12-14T14:27:25Z",
       "targetId": "docker:qbittorrent",
       "guideSlug": "fnos-emby-home-theater"
@@ -3254,10 +3282,10 @@
       "category": "docker",
       "title": "Nginx Proxy Manager v2.17.1 容器项目动态",
       "updateSummary": "v2.17.1 · 带可视界面的图形化反向代理工具，点点鼠标自动签发与续期 Let's ",
-      "summary": "带可视界面的图形化反向代理工具，点点鼠标自动签发与续期 Let's Encrypt 证书。（35,070 Stars / 312,587,089 拉取）",
+      "summary": "带可视界面的图形化反向代理工具，点点鼠标自动签发与续期 Let's Encrypt 证书。（35,072 Stars / 312,654,302 拉取）",
       "keyPoints": [
         "镜像标识：jc21/nginx-proxy-manager · 体积 471.6 MB",
-        "生态指标：35,070 Stars · 3.1亿 次拉取",
+        "生态指标：35,072 Stars · 3.1亿 次拉取",
         "避坑提醒：代理 Open WebUI 或 Vaultwarden 等应用时务必开启 Websockets Support。"
       ],
       "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
@@ -3270,9 +3298,9 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 35070,
-      "pulls": 312587089,
-      "popularityScore": 39317,
+      "stars": 35072,
+      "pulls": 312654302,
+      "popularityScore": 39320,
       "publishedAt": "2026-12-14T13:03:54Z",
       "targetId": "docker:nginx-proxy-manager",
       "guideSlug": "vps-beginner"
@@ -3300,38 +3328,10 @@
       ],
       "sourceAvatar": "https://github.com/LiveContainer.png?size=64",
       "sourceType": "release",
-      "stars": 15626,
-      "popularityScore": 15626,
+      "stars": 15627,
+      "popularityScore": 15627,
       "publishedAt": "2026-12-14T02:54:47Z",
       "targetId": "ios:com.kdt.livecontainer"
-    },
-    {
-      "id": "rel-docker-vaultwarden-2026-12-13",
-      "category": "docker",
-      "title": "Vaultwarden v1.37.5 容器项目动态",
-      "updateSummary": "v1.37.5 · 轻量开源私有密码库（兼容 Bitwarden 客户端），自己掌控全平",
-      "summary": "轻量开源私有密码库（兼容 Bitwarden 客户端），自己掌控全平台账号密码。（72,843 Stars / 381,210,066 拉取）",
-      "keyPoints": [
-        "镜像标识：vaultwarden/server · 体积 99.2 MB",
-        "生态指标：72,843 Stars · 3.8亿 次拉取",
-        "避坑提醒：Vaultwarden 必须经由 HTTPS 访问，局域网纯 HTTP 下浏览器插件会拒绝登录。"
-      ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
-      "sources": [
-        {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/dani-garcia/vaultwarden"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 72843,
-      "pulls": 381210066,
-      "popularityScore": 77134,
-      "publishedAt": "2026-12-13T17:19:43Z",
-      "targetId": "docker:vaultwarden",
-      "guideSlug": "vps-beginner"
     },
     {
       "id": "rel-ios-ios:com.example.kazumi-2.5.0",
@@ -3356,8 +3356,8 @@
       ],
       "sourceAvatar": "https://github.com/Predidit.png?size=64",
       "sourceType": "release",
-      "stars": 46427,
-      "popularityScore": 46427,
+      "stars": 46437,
+      "popularityScore": 46437,
       "publishedAt": "2026-12-13T11:51:25Z",
       "targetId": "ios:com.example.kazumi"
     },
@@ -3412,8 +3412,8 @@
       ],
       "sourceAvatar": "https://github.com/localsend.png?size=64",
       "sourceType": "release",
-      "stars": 104708,
-      "popularityScore": 104708,
+      "stars": 104720,
+      "popularityScore": 104720,
       "publishedAt": "2026-12-12T13:22:09Z",
       "targetId": "android:org.localsend.localsend_app"
     },
@@ -3426,7 +3426,7 @@
       "detail": "开源项目 MetaCubeX/mihomo 在 GitHub 发布新版本 v1.19.35。 可点击下方「获取」跳转详情页，或点击「原帖」查看完整 Release 说明。",
       "keyPoints": [
         "最新版本：v1.19.35",
-        "GitHub 星标：36,780 Stars",
+        "GitHub 星标：36,784 Stars",
         "来自 GitHub Releases 官方仓库动态，支持跳转核对变更说明。"
       ],
       "background": "由 GitHub Releases 配置化订阅源自动生成动态提示。",
@@ -3439,12 +3439,12 @@
       ],
       "sourceAvatar": "https://github.com/MetaCubeX.png?size=64",
       "sourceType": "release",
-      "stars": 36780,
-      "popularityScore": 36780,
+      "stars": 36784,
+      "popularityScore": 36784,
       "publishedAt": "2026-12-12T09:47:27Z",
       "targetId": "docker:mihomo",
       "guideSlug": "ai-connect-server",
-      "pulls": 2504084
+      "pulls": 2505458
     },
     {
       "id": "rel-android-android:com.github.metacubex.clash.meta-2.11.38",
@@ -3607,8 +3607,8 @@
       ],
       "sourceAvatar": "https://github.com/claration.png?size=64",
       "sourceType": "release",
-      "stars": 5427,
-      "popularityScore": 5427,
+      "stars": 5429,
+      "popularityScore": 5429,
       "publishedAt": "2026-12-09T05:49:34Z",
       "targetId": "ios:thewonderofyou.Feather"
     },
@@ -3635,8 +3635,8 @@
       ],
       "sourceAvatar": "https://github.com/team-spotube.png?size=64",
       "sourceType": "release",
-      "stars": 51414,
-      "popularityScore": 51414,
+      "stars": 51413,
+      "popularityScore": 51413,
       "publishedAt": "2026-12-08T03:28:41Z",
       "targetId": "ios:org.spotube.spotube.Spotube"
     },
@@ -3663,8 +3663,8 @@
       ],
       "sourceAvatar": "https://github.com/mornyeapp.png?size=64",
       "sourceType": "release",
-      "stars": 8693,
-      "popularityScore": 8693,
+      "stars": 8692,
+      "popularityScore": 8692,
       "publishedAt": "2026-12-05T19:55:03Z",
       "targetId": "ios:com.zarz.mornye"
     },
@@ -3673,10 +3673,10 @@
       "category": "docker",
       "title": "Caddy v2.11.9 容器项目动态",
       "updateSummary": "v2.11.9 · 原生极简配置自动签发全自动 HTTPS 证书的现代 Web 服务器与",
-      "summary": "原生极简配置自动签发全自动 HTTPS 证书的现代 Web 服务器与反向代理。（80,219 Stars / 809,389,572 拉取）",
+      "summary": "原生极简配置自动签发全自动 HTTPS 证书的现代 Web 服务器与反向代理。（80,223 Stars / 809,583,214 拉取）",
       "keyPoints": [
         "镜像标识：caddy · 体积 80.1 MB",
-        "生态指标：80,219 Stars · 8.1亿 次拉取",
+        "生态指标：80,223 Stars · 8.1亿 次拉取",
         "避坑提醒：务必持久化挂载 /data 目录保存已签发的证书，否则重启会触发 Let's Encrypt 限频。"
       ],
       "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
@@ -3689,9 +3689,9 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 80219,
-      "pulls": 809389572,
-      "popularityScore": 84673,
+      "stars": 80223,
+      "pulls": 809583214,
+      "popularityScore": 84677,
       "publishedAt": "2026-12-02T16:22:22Z",
       "targetId": "docker:caddy",
       "guideSlug": "vps-beginner"
@@ -3747,8 +3747,8 @@
       ],
       "sourceAvatar": "https://github.com/mengangs.png?size=64",
       "sourceType": "release",
-      "stars": 3481,
-      "popularityScore": 3481,
+      "stars": 3488,
+      "popularityScore": 3488,
       "publishedAt": "2026-11-23T15:22:43Z",
       "targetId": "ios:app.local.iPadn"
     },
@@ -3775,8 +3775,8 @@
       ],
       "sourceAvatar": "https://github.com/NuvioMedia.png?size=64",
       "sourceType": "release",
-      "stars": 5157,
-      "popularityScore": 5157,
+      "stars": 5160,
+      "popularityScore": 5160,
       "publishedAt": "2026-11-21T14:50:47Z",
       "targetId": "ios:com.nuvio.media"
     },
@@ -3887,8 +3887,8 @@
       ],
       "sourceAvatar": "https://github.com/open-ani.png?size=64",
       "sourceType": "release",
-      "stars": 22663,
-      "popularityScore": 22663,
+      "stars": 22665,
+      "popularityScore": 22665,
       "publishedAt": "2026-11-18T14:44:06Z",
       "targetId": "ios:org.animeko.animeko"
     },
@@ -3915,8 +3915,8 @@
       ],
       "sourceAvatar": "https://github.com/utmapp.png?size=64",
       "sourceType": "release",
-      "stars": 37388,
-      "popularityScore": 37388,
+      "stars": 37389,
+      "popularityScore": 37389,
       "publishedAt": "2026-11-18T09:03:04Z",
       "targetId": "ios:com.utmapp.UTM"
     },
@@ -3943,8 +3943,8 @@
       ],
       "sourceAvatar": "https://github.com/bggRGjQaUbCoE.png?size=64",
       "sourceType": "release",
-      "stars": 22297,
-      "popularityScore": 22297,
+      "stars": 22298,
+      "popularityScore": 22298,
       "publishedAt": "2026-11-14T08:11:53Z",
       "targetId": "ios:com.example.piliplus"
     },
@@ -3971,8 +3971,8 @@
       ],
       "sourceAvatar": "https://github.com/huami1314.png?size=64",
       "sourceType": "release",
-      "stars": 9982,
-      "popularityScore": 9982,
+      "stars": 9986,
+      "popularityScore": 9986,
       "publishedAt": "2026-11-13T16:46:05Z",
       "targetId": "ios:com.huami.gestultx"
     },
@@ -3999,8 +3999,8 @@
       ],
       "sourceAvatar": "https://github.com/TeamNewPipe.png?size=64",
       "sourceType": "release",
-      "stars": 41488,
-      "popularityScore": 41488,
+      "stars": 41491,
+      "popularityScore": 41491,
       "publishedAt": "2026-11-10T09:52:10Z",
       "targetId": "android:org.schabi.newpipe"
     },
@@ -4055,8 +4055,8 @@
       ],
       "sourceAvatar": "https://github.com/Leviidev.png?size=64",
       "sourceType": "release",
-      "stars": 3822,
-      "popularityScore": 3822,
+      "stars": 3824,
+      "popularityScore": 3824,
       "publishedAt": "2026-11-05T03:33:53Z",
       "targetId": "ios:com.husk.app"
     },
@@ -4083,8 +4083,8 @@
       ],
       "sourceAvatar": "https://github.com/willfaust.png?size=64",
       "sourceType": "release",
-      "stars": 3504,
-      "popularityScore": 3504,
+      "stars": 3507,
+      "popularityScore": 3507,
       "publishedAt": "2026-11-04T03:29:04Z",
       "targetId": "ios:com.willfaust.madeora"
     },
@@ -4139,8 +4139,8 @@
       ],
       "sourceAvatar": "https://github.com/mihonapp.png?size=64",
       "sourceType": "release",
-      "stars": 26311,
-      "popularityScore": 26311,
+      "stars": 26315,
+      "popularityScore": 26315,
       "publishedAt": "2026-10-25T21:53:00Z",
       "targetId": "android:app.mihon"
     },
@@ -4149,10 +4149,10 @@
       "category": "docker",
       "title": "NextChat v2.16.1 容器项目动态",
       "updateSummary": "v2.16.1 · 轻量跨平台开源 ChatGPT/Claude/Gemini 网页端前",
-      "summary": "轻量跨平台开源 ChatGPT/Claude/Gemini 网页端前端，单容器秒起零数据库负担。（88,971 Stars / 3,407,276 拉取）",
+      "summary": "轻量跨平台开源 ChatGPT/Claude/Gemini 网页端前端，单容器秒起零数据库负担。（88,971 Stars / 3,407,603 拉取）",
       "keyPoints": [
         "镜像标识：yidadaa/chatgpt-next-web · 体积 62.8 MB",
-        "生态指标：88,971 Stars · 340.7万 次拉取",
+        "生态指标：88,971 Stars · 340.8万 次拉取",
         "避坑提醒：公网部署必须设置环境变量 CODE 访问密码。"
       ],
       "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
@@ -4166,7 +4166,7 @@
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
       "stars": 88971,
-      "pulls": 3407276,
+      "pulls": 3407603,
       "popularityScore": 92237,
       "publishedAt": "2026-10-20T10:19:31Z",
       "targetId": "docker:nextchat",
@@ -4223,8 +4223,8 @@
       ],
       "sourceAvatar": "https://github.com/altstoreio.png?size=64",
       "sourceType": "release",
-      "stars": 15272,
-      "popularityScore": 15272,
+      "stars": 15273,
+      "popularityScore": 15273,
       "publishedAt": "2026-09-30T20:16:23Z",
       "targetId": "ios:com.rileytestut.AltStore"
     },
@@ -4317,10 +4317,10 @@
       "category": "docker",
       "title": "Flowise v3.1.4 容器项目动态",
       "updateSummary": "v3.1.4 · 拖拽式开源 AI 智能体与 LangChain 流程编排面板，几分钟搭",
-      "summary": "拖拽式开源 AI 智能体与 LangChain 流程编排面板，几分钟搭出定制问答助手。（55,623 Stars / 7,740,961 拉取）",
+      "summary": "拖拽式开源 AI 智能体与 LangChain 流程编排面板，几分钟搭出定制问答助手。（55,622 Stars / 7,742,488 拉取）",
       "keyPoints": [
         "镜像标识：flowiseai/flowise · 体积 1476.2 MB",
-        "生态指标：55,623 Stars · 774.1万 次拉取",
+        "生态指标：55,622 Stars · 774.2万 次拉取",
         "避坑提醒：公网访问必须设置登录账号密码环境变量，否则任何人都能查看流程图与密钥。"
       ],
       "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
@@ -4333,9 +4333,9 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 55623,
-      "pulls": 7740961,
-      "popularityScore": 59067,
+      "stars": 55622,
+      "pulls": 7742488,
+      "popularityScore": 59066,
       "publishedAt": "2026-08-13T12:38:19Z",
       "targetId": "docker:flowise",
       "guideSlug": "ai-connect-server"
@@ -4373,7 +4373,7 @@
       "category": "docker",
       "title": "File Browser v2.63.23 容器项目动态",
       "updateSummary": "v2.63.23 · 极简极快的开源网页版文件管理器，几秒搭建一个带用户权限与分享链接的",
-      "summary": "极简极快的开源网页版文件管理器，几秒搭建一个带用户权限与分享链接的文件站。（35,802 Stars / 207,959,184 拉取）",
+      "summary": "极简极快的开源网页版文件管理器，几秒搭建一个带用户权限与分享链接的文件站。（35,802 Stars / 208,003,996 拉取）",
       "keyPoints": [
         "镜像标识：filebrowser/filebrowser · 体积 44.6 MB",
         "生态指标：35,802 Stars · 2.1亿 次拉取",
@@ -4390,7 +4390,7 @@
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
       "stars": 35802,
-      "pulls": 207959184,
+      "pulls": 208003996,
       "popularityScore": 39961,
       "publishedAt": "2026-07-31T10:06:58Z",
       "targetId": "docker:filebrowser",
@@ -4475,8 +4475,8 @@
       ],
       "sourceAvatar": "https://github.com/gedoor.png?size=64",
       "sourceType": "release",
-      "stars": 47416,
-      "popularityScore": 47416,
+      "stars": 47415,
+      "popularityScore": 47415,
       "publishedAt": "2026-05-27T08:41:54Z",
       "targetId": "android:io.legado.app"
     },
@@ -4540,10 +4540,10 @@
       "category": "docker",
       "title": "One API v0.6.10 容器项目动态",
       "updateSummary": "v0.6.10 · 开源大模型接口管理与多渠道分发网关，把各家 AI 接口统一转成标准 ",
-      "summary": "开源大模型接口管理与多渠道分发网关，把各家 AI 接口统一转成标准 OpenAI 格式。（37,590 Stars / 1,636,194 拉取）",
+      "summary": "开源大模型接口管理与多渠道分发网关，把各家 AI 接口统一转成标准 OpenAI 格式。（37,589 Stars / 1,638,502 拉取）",
       "keyPoints": [
         "镜像标识：justsong/one-api · 体积 24.7 MB",
-        "生态指标：37,590 Stars · 163.6万 次拉取",
+        "生态指标：37,589 Stars · 163.9万 次拉取",
         "避坑提醒：初始 root 默认密码为 123456，部署上线第一步必须马上修改。"
       ],
       "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
@@ -4556,9 +4556,9 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 37590,
-      "pulls": 1636194,
-      "popularityScore": 40697,
+      "stars": 37589,
+      "pulls": 1638502,
+      "popularityScore": 40696,
       "publishedAt": "2026-01-09T03:26:43Z",
       "targetId": "docker:one-api",
       "guideSlug": "ai-connect-server"
@@ -4568,7 +4568,7 @@
       "category": "docker",
       "title": "Watchtower v1.7.1 容器项目动态",
       "updateSummary": "v1.7.1 · 全自动定时检查并平滑更新宿主机运行中 Docker 容器镜像的懒人运维",
-      "summary": "全自动定时检查并平滑更新宿主机运行中 Docker 容器镜像的懒人运维伴侣。（24,554 Stars / 8,258,375,790 拉取）",
+      "summary": "全自动定时检查并平滑更新宿主机运行中 Docker 容器镜像的懒人运维伴侣。（24,554 Stars / 8,258,392,399 拉取）",
       "keyPoints": [
         "镜像标识：containrrr/watchtower · 体积 5.4 MB",
         "生态指标：24,554 Stars · 82.6亿 次拉取",
@@ -4585,7 +4585,7 @@
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
       "stars": 24554,
-      "pulls": 8258375790,
+      "pulls": 8258392399,
       "popularityScore": 29512,
       "publishedAt": "2025-12-17T14:44:11Z",
       "targetId": "docker:watchtower",
@@ -4614,8 +4614,8 @@
       ],
       "sourceAvatar": "https://github.com/libretro.png?size=64",
       "sourceType": "release",
-      "stars": 14873,
-      "popularityScore": 14873,
+      "stars": 14874,
+      "popularityScore": 14874,
       "publishedAt": "2025-11-20T03:12:17Z",
       "targetId": "android:com.retroarch"
     },
@@ -4642,8 +4642,8 @@
       ],
       "sourceAvatar": "https://github.com/KotatsuApp.png?size=64",
       "sourceType": "release",
-      "stars": 9011,
-      "popularityScore": 9011,
+      "stars": 9012,
+      "popularityScore": 9012,
       "publishedAt": "2025-11-04T08:40:47Z",
       "targetId": "android:org.koitharu.kotatsu"
     },
@@ -4726,8 +4726,8 @@
       ],
       "sourceAvatar": "https://github.com/JunkFood02.png?size=64",
       "sourceType": "release",
-      "stars": 31737,
-      "popularityScore": 31737,
+      "stars": 31741,
+      "popularityScore": 31741,
       "publishedAt": "2024-10-16T17:00:00Z",
       "targetId": "android:com.junkfood.seal"
     }
