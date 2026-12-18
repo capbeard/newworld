@@ -20,6 +20,7 @@ export interface SiteConfig {
   repoUrl: string;
   telegramChannelUrl?: string;
   telegramFeedbackUrl?: string;
+  telegramNote?: string;
   mirrors: MirrorSource[];
   aboutText: string;
   termsSummary: string;

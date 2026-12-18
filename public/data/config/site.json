@@ -4,10 +4,11 @@
   "brandRight": "世界",
   "slogan": "推开门，就是新世界",
   "curatorName": "capbeard",
-  "appVersion": "0.4.0-stageA",
+  "appVersion": "0.4.1-stageA",
   "repoUrl": "https://github.com/capbeard/newworld",
-  "telegramChannelUrl": "https://t.me/zaihua_tech",
-  "telegramFeedbackUrl": "https://t.me/capbeard_feedback",
+  "telegramChannelUrl": "",
+  "telegramFeedbackUrl": "",
+  "telegramNote": "待站长确认",
   "mirrors": [
     {
       "id": "ghfast",

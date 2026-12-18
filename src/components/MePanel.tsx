@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Bell,
   ChevronRight,
+  Compass,
   Copy,
   Download,
   ExternalLink,
@@ -9,9 +10,11 @@ import {
   RefreshCw,
   Search,
   Shield,
+  Smartphone,
   Trash2,
   Upload,
-  X
+  X,
+  Zap
 } from 'lucide-react';
 import { fetchSiteConfig } from '@/lib/data';
 import {
@@ -26,11 +29,12 @@ import {
   removeFavorite,
   savePrefs
 } from '@/lib/storage';
-import { sanitizeHttpsUrl } from '@/lib/url';
+import { isSafeHttpsUrl, sanitizeHttpsUrl } from '@/lib/url';
 import type {
   CustomSource,
   FavoriteRecord,
   FavoriteType,
+  Platform,
   SiteConfig,
   ThemeMode,
   UserPrefs
@@ -65,6 +69,8 @@ export default function MePanel() {
 
   const [infoModal, setInfoModal] = useState<'about' | 'legal' | null>(null);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [customMirrorInput, setCustomMirrorInput] = useState('');
+  const [mirrorError, setMirrorError] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const showToast = useCallback((msg: string) => {
@@ -79,7 +85,9 @@ export default function MePanel() {
 
   const syncAll = useCallback(() => {
     setFavorites(getFavorites());
-    setPrefs(getPrefs());
+    const nextPrefs = getPrefs();
+    setPrefs(nextPrefs);
+    setCustomMirrorInput(nextPrefs.mirror.customPrefix || '');
     setCustomSources(getCustomSources());
   }, []);
 
@@ -122,6 +130,91 @@ export default function MePanel() {
     savePrefs({ theme: mode });
     showToast(mode === 'dark' ? '已切换深色模式' : mode === 'light' ? '已切换浅色模式' : '已设为跟随系统');
   };
+
+  const handlePlatformChange = (platform: Platform) => {
+    savePrefs({ platform });
+    showToast(platform === 'ios' ? '已切换为 iOS 平台' : '已切换为安卓平台');
+  };
+
+  const handleToggleMirror = () => {
+    const nextEnabled = !prefs.mirror.enabled;
+    setMirrorError(null);
+    savePrefs({
+      mirror: {
+        ...prefs.mirror,
+        enabled: nextEnabled
+      }
+    });
+    showToast(nextEnabled ? '已开启镜像下载加速' : '已切换为官方直连');
+  };
+
+  const handleSelectMirror = (mirrorId: string) => {
+    setMirrorError(null);
+    setCustomMirrorInput('');
+    savePrefs({
+      mirror: {
+        ...prefs.mirror,
+        enabled: true,
+        activeMirrorId: mirrorId,
+        customPrefix: ''
+      }
+    });
+    showToast('已切换下载镜像源');
+  };
+
+  const handleSaveCustomMirror = () => {
+    const raw = customMirrorInput.trim();
+    if (!raw) {
+      setMirrorError(null);
+      savePrefs({
+        mirror: {
+          ...prefs.mirror,
+          customPrefix: ''
+        }
+      });
+      showToast('已清空自定义镜像前缀');
+      return;
+    }
+    if (!isSafeHttpsUrl(raw)) {
+      setMirrorError('只允许 https:// 开头的镜像前缀');
+      return;
+    }
+    const normalized = raw.endsWith('/') ? raw : `${raw}/`;
+    setMirrorError(null);
+    setCustomMirrorInput(normalized);
+    savePrefs({
+      mirror: {
+        ...prefs.mirror,
+        enabled: true,
+        customPrefix: normalized
+      }
+    });
+    showToast('已保存自定义镜像前缀');
+  };
+
+  const handleResetOnboarding = (target: 'apps' | 'selfhost') => {
+    if (target === 'apps') {
+      savePrefs({
+        onboarding: {
+          ...prefs.onboarding,
+          appsIos: 'pending',
+          appsAndroid: 'pending'
+        }
+      });
+      showToast('已重置应用新手引导');
+      return;
+    }
+    savePrefs({
+      onboarding: {
+        ...prefs.onboarding,
+        selfhost: 'pending'
+      }
+    });
+    showToast('已重置私服新手引导');
+  };
+
+  const formatObStatus = (status: 'pending' | 'done' | 'skipped') =>
+    status === 'done' ? '已完成' : status === 'skipped' ? '已跳过' : '待查看';
 
   const handleOpenExport = () => {
     const payload = exportBackupJson();
@@ -168,10 +261,12 @@ export default function MePanel() {
     showToast(`当前已是最新版本 v${latest.appVersion}`);
   };
 
-  const appVersion = siteConfig?.appVersion || '0.4.0-stageA';
+  const appVersion = siteConfig?.appVersion || '0.4.1-stageA';
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig?.repoUrl);
   const safeFeedbackUrl = sanitizeHttpsUrl(siteConfig?.telegramFeedbackUrl);
   const safeChannelUrl = sanitizeHttpsUrl(siteConfig?.telegramChannelUrl);
+  const activeAppOnboardingStatus =
+    prefs.platform === 'android' ? prefs.onboarding.appsAndroid : prefs.onboarding.appsIos;
 
   return (
     <div className="space-y-3">
@@ -459,6 +554,218 @@ export default function MePanel() {
         )}
       </section>
 
+      {/* 应用平台切换（iOS / 安卓） */}
+      <section
+        className="rounded-2xl border p-3.5 space-y-2"
+        style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5">
+              <Smartphone size={14} style={{ color: 'var(--nw-muted)' }} />
+              <h2 className="text-sm font-semibold">应用平台</h2>
+            </div>
+            <p className="text-xs mt-0.5" style={{ color: 'var(--nw-muted)' }}>
+              切换「发现 → 应用动态」与「应用」页默认平台，状态随备份导出
+            </p>
+          </div>
+          <div
+            className="shrink-0 inline-flex rounded-full p-0.5 border text-xs"
+            style={{ backgroundColor: 'var(--nw-bg)', borderColor: 'var(--nw-border)' }}
+          >
+            {(
+              [
+                { id: 'ios', label: 'iOS' },
+                { id: 'android', label: '安卓' }
+              ] as const
+            ).map((opt) => {
+              const active = prefs.platform === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => handlePlatformChange(opt.id)}
+                  className="px-3 py-1 rounded-full transition-colors"
+                  style={
+                    active
+                      ? {
+                          backgroundColor: 'var(--nw-gold)',
+                          color: 'var(--nw-gold-fg)',
+                          fontWeight: 600
+                        }
+                      : { color: 'var(--nw-muted)' }
+                  }
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 镜像下载加速开关 */}
+      <section
+        className="rounded-2xl border p-3.5 space-y-2.5"
+        style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5">
+              <Zap size={14} style={{ color: 'var(--nw-muted)' }} />
+              <h2 className="text-sm font-semibold">镜像下载加速</h2>
+            </div>
+            <p className="text-xs mt-0.5" style={{ color: 'var(--nw-muted)' }}>
+              开启后 GitHub Release 下载链接走镜像前缀，关闭则直连官方
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={prefs.mirror.enabled}
+            onClick={handleToggleMirror}
+            className="shrink-0 px-3 py-1 rounded-full text-xs border transition-colors"
+            style={
+              prefs.mirror.enabled
+                ? {
+                    backgroundColor: 'var(--nw-gold)',
+                    color: 'var(--nw-gold-fg)',
+                    borderColor: 'var(--nw-gold)',
+                    fontWeight: 600
+                  }
+                : {
+                    backgroundColor: 'var(--nw-surface)',
+                    color: 'var(--nw-muted)',
+                    borderColor: 'var(--nw-border)'
+                  }
+            }
+          >
+            {prefs.mirror.enabled ? '已开启' : '已关闭'}
+          </button>
+        </div>
+
+        <div className="flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
+          {(siteConfig?.mirrors || []).map((mirror) => {
+            const active =
+              prefs.mirror.enabled &&
+              !prefs.mirror.customPrefix &&
+              prefs.mirror.activeMirrorId === mirror.id;
+            return (
+              <button
+                key={mirror.id}
+                type="button"
+                onClick={() => handleSelectMirror(mirror.id)}
+                className="shrink-0 px-2.5 py-1 rounded-full text-xs border transition-colors"
+                style={
+                  active
+                    ? {
+                        backgroundColor: 'var(--nw-gold-soft)',
+                        color: 'var(--nw-gold)',
+                        borderColor: 'var(--nw-gold-border)',
+                        fontWeight: 600
+                      }
+                    : {
+                        backgroundColor: 'var(--nw-surface)',
+                        color: 'var(--nw-muted)',
+                        borderColor: 'var(--nw-border)'
+                      }
+                }
+              >
+                {mirror.name}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-2">
+            <input
+              type="url"
+              value={customMirrorInput}
+              onChange={(e) => {
+                setCustomMirrorInput(e.target.value);
+                if (mirrorError) setMirrorError(null);
+              }}
+              placeholder="可选：自定义镜像前缀（如 https://ghfast.top/）"
+              className="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl border text-xs outline-none"
+              style={{
+                backgroundColor: 'var(--nw-bg)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            />
+            <button
+              type="button"
+              onClick={handleSaveCustomMirror}
+              className="shrink-0 px-3 py-1.5 rounded-xl border text-xs font-medium"
+              style={{
+                backgroundColor: 'var(--nw-surface)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            >
+              保存
+            </button>
+          </div>
+          {mirrorError && (
+            <p className="text-xs" style={{ color: '#f87171' }}>
+              {mirrorError}
+            </p>
+          )}
+          <p className="text-xs" style={{ color: 'var(--nw-muted)' }}>
+            镜像为第三方转发加速，重要安装包请核对官方哈希或切回直连。
+          </p>
+        </div>
+      </section>
+
+      {/* 重新查看新手引导 */}
+      <section
+        className="rounded-2xl border p-3.5 space-y-2.5"
+        style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+      >
+        <div>
+          <div className="flex items-center gap-1.5">
+            <Compass size={14} style={{ color: 'var(--nw-muted)' }} />
+            <h2 className="text-sm font-semibold">新手引导</h2>
+          </div>
+          <p className="text-xs mt-0.5" style={{ color: 'var(--nw-muted)' }}>
+            重置引导状态后，进入对应页面将重新展示首次四步引导
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-2 text-xs">
+          <button
+            type="button"
+            onClick={() => handleResetOnboarding('apps')}
+            className="px-3 py-2 rounded-xl border text-left space-y-0.5"
+            style={{
+              backgroundColor: 'var(--nw-surface)',
+              borderColor: 'var(--nw-border)',
+              color: 'var(--nw-text)'
+            }}
+          >
+            <div className="font-medium">重新查看应用引导</div>
+            <div style={{ color: 'var(--nw-muted)' }}>
+              当前：{formatObStatus(activeAppOnboardingStatus)}
+            </div>
+          </button>
+          <button
+            type="button"
+            onClick={() => handleResetOnboarding('selfhost')}
+            className="px-3 py-2 rounded-xl border text-left space-y-0.5"
+            style={{
+              backgroundColor: 'var(--nw-surface)',
+              borderColor: 'var(--nw-border)',
+              color: 'var(--nw-text)'
+            }}
+          >
+            <div className="font-medium">重新查看私服引导</div>
+            <div style={{ color: 'var(--nw-muted)' }}>
+              当前：{formatObStatus(prefs.onboarding.selfhost)}
+            </div>
+          </button>
+        </div>
+      </section>
+
       {/* 外观模式 */}
       <section
         className="rounded-2xl border p-3.5 flex items-center justify-between gap-2"
@@ -535,7 +842,7 @@ export default function MePanel() {
           <span style={{ color: 'var(--nw-muted)' }}>v{appVersion}</span>
         </button>
 
-        {(safeFeedbackUrl || safeChannelUrl) && (
+        {(safeFeedbackUrl || safeChannelUrl) ? (
           <a
             href={safeFeedbackUrl || safeChannelUrl}
             target="_blank"
@@ -546,6 +853,16 @@ export default function MePanel() {
             <span className="font-medium">Telegram 频道与反馈</span>
             <ExternalLink size={13} style={{ color: 'var(--nw-muted)' }} />
           </a>
+        ) : (
+          <div
+            className="w-full px-3.5 py-3 flex items-center justify-between gap-2"
+            style={{ borderColor: 'var(--nw-border)' }}
+          >
+            <span className="font-medium">Telegram 频道与反馈</span>
+            <span style={{ color: 'var(--nw-muted)' }}>
+              {siteConfig?.telegramNote || '待站长确认'}
+            </span>
+          </div>
         )}
 
         <button

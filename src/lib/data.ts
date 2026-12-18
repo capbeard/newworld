@@ -24,13 +24,15 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandRight: '世界',
   slogan: '推开门，就是新世界',
   curatorName: 'capbeard',
-  appVersion: '0.4.0-stageA',
+  appVersion: '0.4.1-stageA',
   repoUrl: 'https://github.com/capbeard/newworld',
-  telegramChannelUrl: 'https://t.me/zaihua_tech',
-  telegramFeedbackUrl: 'https://t.me/capbeard_feedback',
+  telegramChannelUrl: '',
+  telegramFeedbackUrl: '',
+  telegramNote: '待站长确认',
   mirrors: [
     { id: 'ghfast', name: 'GHFast 镜像', prefix: 'https://ghfast.top/' },
-    { id: 'ghproxy', name: 'GHProxy 镜像', prefix: 'https://gh-proxy.com/' }
+    { id: 'ghproxy', name: 'GHProxy 镜像', prefix: 'https://gh-proxy.com/' },
+    { id: 'bgithub', name: 'GitHub 镜像站', prefix: 'https://ghproxy.net/' }
   ],
   aboutText:
     '新世界面向小白与折腾爱好者，聚合降噪科技新闻、开源应用直链与可落地私服容器方案。',

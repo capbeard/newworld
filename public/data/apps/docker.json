@@ -87,6 +87,72 @@
       ],
       "guideSlugs": ["fnos-emby-home-theater"],
       "updatedAt": "2026-12-17T12:00:00Z"
+    },
+    {
+      "canonicalId": "docker:open-webui",
+      "id": "open-webui",
+      "name": "Open WebUI",
+      "summary": "开源本地大模型与 API 对话面板，支持 Ollama 与多种 OpenAI 兼容接口。",
+      "useCases": ["ai"],
+      "difficulty": 2,
+      "featured": false,
+      "githubRepo": "https://github.com/open-webui/open-webui",
+      "repoUrl": "https://github.com/open-webui/open-webui",
+      "dockerImage": "ghcr.io/open-webui/open-webui",
+      "isOfficialImage": false,
+      "hardware": "x86_64 / ARM64，内存 >= 1GB",
+      "compose": "services:\n  open-webui:\n    image: ghcr.io/open-webui/open-webui:main\n    container_name: open-webui\n    ports:\n      - \"3000:8080\"\n    volumes:\n      - ./data:/app/backend/data\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 Open WebUI（ghcr.io/open-webui/open-webui:main）。开始前先确认数据目录、宿主机端口 3000 是否冲突以及要对接本地 Ollama 还是外部 API。提醒我首次注册的账号即管理员，对外访问请加反代和 HTTPS。",
+      "pitfalls": [
+        "首次启动注册的第一个账号默认成为管理员，部署后尽快完成初始化。",
+        "镜像首次拉取体积较大，网络不稳时可配合镜像加速前缀。"
+      ],
+      "guideSlugs": ["ai-connect-server", "vps-beginner"],
+      "updatedAt": "2026-12-17T12:00:00Z"
+    },
+    {
+      "canonicalId": "docker:syncthing",
+      "id": "syncthing",
+      "name": "Syncthing",
+      "summary": "开源点对点跨设备文件同步工具，电脑手机与 NAS 自动增量备份不经第三方。",
+      "useCases": ["storage"],
+      "difficulty": 1,
+      "featured": false,
+      "githubRepo": "https://github.com/syncthing/syncthing",
+      "repoUrl": "https://github.com/syncthing/syncthing",
+      "dockerImage": "syncthing/syncthing",
+      "isOfficialImage": false,
+      "hardware": "任意 NAS 或 VPS，内存 >= 256MB",
+      "compose": "services:\n  syncthing:\n    image: syncthing/syncthing:latest\n    container_name: syncthing\n    ports:\n      - \"8384:8384\"\n      - \"22000:22000/tcp\"\n      - \"22000:22000/udp\"\n    volumes:\n      - ./config:/var/syncthing/config\n      - /vol1/1000/sync:/var/syncthing/sync\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 Syncthing（syncthing/syncthing:latest）。先确认同步文件夹宿主机路径与读写权限（PUID/PGID），提醒我在 8384 管理页第一时间设置登录用户名和密码，避免局域网或公网未鉴权访问。",
+      "pitfalls": [
+        "务必在 Web 管理页设置界面账号密码后再开放远程访问。",
+        "注意核对宿主机目录权限（PUID/PGID），避免容器无写入权限报错。"
+      ],
+      "guideSlugs": ["idle-device-server"],
+      "updatedAt": "2026-12-17T12:00:00Z"
+    },
+    {
+      "canonicalId": "docker:home-assistant",
+      "id": "home-assistant",
+      "name": "Home Assistant",
+      "summary": "开源全屋智能中枢，把米家等不同品牌设备统一接入本地自动化。",
+      "useCases": ["smarthome"],
+      "difficulty": 2,
+      "featured": false,
+      "githubRepo": "https://github.com/home-assistant/core",
+      "repoUrl": "https://github.com/home-assistant/core",
+      "dockerImage": "ghcr.io/home-assistant/home-assistant",
+      "isOfficialImage": false,
+      "hardware": "x86_64 / ARM64，内存 >= 1GB",
+      "compose": "services:\n  homeassistant:\n    image: ghcr.io/home-assistant/home-assistant:stable\n    container_name: homeassistant\n    network_mode: host\n    volumes:\n      - ./config:/config\n      - /etc/localtime:/etc/localtime:ro\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 Home Assistant（ghcr.io/home-assistant/home-assistant:stable）。开始前先确认宿主机 8123 端口是否空闲及配置持久化目录，使用 host 网络以便自动发现局域网智能设备，并给出访问 8123 完成初始化的步骤。",
+      "pitfalls": [
+        "局域网设备发现（mDNS/SSDP）通常需要开启 network_mode: host。",
+        "修改 configuration.yaml 后重启前先执行配置校验。"
+      ],
+      "guideSlugs": ["idle-device-server"],
+      "updatedAt": "2026-12-17T12:00:00Z"
     }
   ]
 }
