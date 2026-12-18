@@ -129,3 +129,9 @@
 - 频道摘要去重与容量提升：`sync-feed.mjs` 与 `DiscoverFeed.tsx` 剥离重复标题首句避免标题正文重合；`maxFeedItems` 提至 `200`（三类动态同步扩量至 141 条）。
 - 应用分享与软件源图标：`AppsHub.tsx` 新增 Web Share / 剪贴板降级分享按钮；`CustomSourcesPanel.tsx` 为解析后的软件源应用渲染 `iconUrl` 图标并保留首字母回退占位。
 - 我的页去刷新与 iOS HIG 过渡收口：移除「我的」页悬浮刷新按钮，仅发现/应用/私服三页保留并加宽 `<main>` `pb-36` 防遮挡；安装 `mobile-ios-design` 技能，并在 `global.css` 引入 SwiftUI 1:1 语义令牌（`--bg-primary`、`--label-primary`、`--separator` 等）与 `AppLayout.astro` 顶部安全区适配，`sw.js` 升级 `nw-cache-v21`。
+
+## 2026-12-18（Antigravity · v1.9.0 分享/操作位置/排序平台切换、应用动态去重与图标切换终版）
+- 应用卡片操作与微信分享优化：`handleShareApp` 仅向 `navigator.share` 传递 `{ title, url: 站内深链 }` 解决 iOS 微信分享扩展因安装包直链或重复 text 闪退问题，降级复制「应用名 + 版本 + 链接」；应用卡片右上角仅保留「获取」，「收藏」移至底部「分享」右侧并采用统一样式。
+- 应用页顶栏排序与平台快切：排序按钮（`按热度` / `按时间`）移至吸顶一级分类栏右侧不遮挡二级分类，「高星热门」数量行新增一键切换 `iOS / 安卓` 分段按钮。
+- 发现页应用动态去重：`sync-feed.mjs` 与 `DiscoverFeed.tsx` 移除 `应用名（iOS/安卓开源）同步新版本` 重复前缀，扩大展示应用说明并在简介较短时自动追加安装包体积。
+- 双主题应用图标切换：`UserPrefs` 新增 `appIcon`（`pro` 专业门光 / `piggy` 一家三口萌系小猪），`MePanel.tsx` 偏好设置增加可视化「修改图标」入口，`AppLayout.astro` 同步更新顶部品牌图标及 `<link rel="icon">` / `apple-touch-icon`，`sw.js` 升级至 `nw-cache-v22`。

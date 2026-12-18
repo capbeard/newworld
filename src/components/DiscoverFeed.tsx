@@ -45,7 +45,10 @@ function formatCompactCount(num?: number): string | null {
 }
 
 function formatBodySummary(raw?: string, title?: string): string {
-  let clean = String(raw || '').replace(/\s+/g, ' ').trim();
+  let clean = String(raw || '')
+    .replace(/^.+?（(?:iOS|安卓开源)）(?:同步新版本[^：:]*|保持活跃维护)[：:]\s*/u, '')
+    .replace(/\s+/g, ' ')
+    .trim();
   const cleanTitle = String(title || '').replace(/[。！？!?…:：]+$/g, '').trim();
   if (clean && cleanTitle && cleanTitle.length >= 4 && clean.startsWith(cleanTitle)) {
     const stripped = clean

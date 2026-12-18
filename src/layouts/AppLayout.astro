@@ -76,6 +76,11 @@ const navItems = [
             resolved = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
           }
           document.documentElement.setAttribute('data-theme', resolved);
+          var iconTheme = parsed && parsed.appIcon === 'piggy' ? 'piggy' : 'pro';
+          var iconUrl = iconTheme === 'piggy' ? '/icons/themes/piggy.svg' : '/icons/icon-192.png';
+          document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(function (el) {
+            el.setAttribute('href', iconTheme === 'piggy' ? iconUrl : (el.getAttribute('sizes') === '32x32' ? '/icons/favicon-32.png' : el.getAttribute('rel') === 'apple-touch-icon' ? '/icons/apple-touch-icon.png' : '/icons/icon-192.png'));
+          });
         } catch (e) {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
@@ -90,13 +95,22 @@ const navItems = [
         style="background: radial-gradient(ellipse 68% 72% at 50% -18%, var(--nw-gold-soft), transparent 72%);"
       ></div>
 
-      <!-- 顶部简洁品牌栏：纯白新 + 暖金世界 + 副标题（含安全区适配） -->
+      <!-- 顶部简洁品牌栏：图标 + 纯白新 + 暖金世界 + 副标题（含安全区适配） -->
       <header class="relative z-10 px-4 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-3">
-        <a href="/" class="min-w-0 block focus:outline-none">
-          <div class="text-[26px] font-extrabold tracking-tight leading-none">
-            <span style="color: var(--nw-text);">新</span><span style="color: var(--nw-gold);">世界</span>
+        <a href="/" class="min-w-0 flex items-center gap-3 focus:outline-none">
+          <img
+            id="nw-brand-icon"
+            src="/icons/icon-192.png"
+            alt="新世界图标"
+            class="w-10 h-10 rounded-[11px] border object-cover shrink-0 shadow-sm"
+            style="border-color: var(--nw-border); background-color: var(--nw-card);"
+          />
+          <div class="min-w-0">
+            <div class="text-[24px] font-extrabold tracking-tight leading-none">
+              <span style="color: var(--nw-text);">新</span><span style="color: var(--nw-gold);">世界</span>
+            </div>
+            <p class="text-xs mt-1 truncate" style="color: var(--nw-muted);">{subtitle}</p>
           </div>
-          <p class="text-xs mt-1.5 truncate" style="color: var(--nw-muted);">{subtitle}</p>
         </a>
       </header>
 
@@ -185,6 +199,34 @@ const navItems = [
               resolved = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
             }
             document.documentElement.setAttribute('data-theme', resolved);
+          } catch (e) {}
+        }
+
+        function syncAppIconFromStorage() {
+          try {
+            var raw = localStorage.getItem('nw:prefs:v3') || localStorage.getItem('nw:prefs:v2');
+            var parsed = raw ? JSON.parse(raw) : null;
+            var iconTheme = parsed && parsed.appIcon === 'piggy' ? 'piggy' : 'pro';
+            var brandImg = document.getElementById('nw-brand-icon');
+            if (brandImg) {
+              brandImg.setAttribute('src', iconTheme === 'piggy' ? '/icons/themes/piggy.svg' : '/icons/icon-192.png');
+            }
+            document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(function (el) {
+              if (iconTheme === 'piggy') {
+                el.setAttribute('href', '/icons/themes/piggy.svg');
+              } else {
+                var sizes = el.getAttribute('sizes');
+                var rel = el.getAttribute('rel');
+                el.setAttribute(
+                  'href',
+                  sizes === '32x32'
+                    ? '/icons/favicon-32.png'
+                    : rel === 'apple-touch-icon'
+                      ? '/icons/apple-touch-icon.png'
+                      : '/icons/icon-192.png'
+                );
+              }
+            });
           } catch (e) {}
         }
 
@@ -303,10 +345,13 @@ const navItems = [
           } catch (e) {}
         }
 
+        syncAppIconFromStorage();
         syncUpdatableBadge();
         window.addEventListener('nw:storage-change', syncThemeFromStorage);
+        window.addEventListener('nw:storage-change', syncAppIconFromStorage);
         window.addEventListener('nw:storage-change', syncUpdatableBadge);
         window.addEventListener('storage', syncThemeFromStorage);
+        window.addEventListener('storage', syncAppIconFromStorage);
         window.addEventListener('storage', syncUpdatableBadge);
 
         if ('serviceWorker' in navigator) {

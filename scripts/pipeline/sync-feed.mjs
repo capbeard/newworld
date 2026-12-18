@@ -506,13 +506,19 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
         ? `${(ch.sizeBytes / (1024 * 1024)).toFixed(1)} MB`
         : '';
 
+    const rawDesc = stripEmoji(app.summary || '').trim();
+    const richDesc =
+      sizeMb && rawDesc.length > 0 && rawDesc.length < 70
+        ? `${rawDesc}（包体约 ${sizeMb}）`
+        : rawDesc || `GitHub 高星开源 iOS 应用${sizeMb ? `，安装包体积约 ${sizeMb}` : ''}，点击下方前往应用页获取直链。`;
+
     generated.push({
       id: `rel-ios-${app.canonicalId}-${cleanVer || 'latest'}`,
       category: 'app',
       platform: 'ios',
       title: `${stripEmoji(app.name)}${cleanVer ? ` v${cleanVer}` : ''} 发布更新`,
       updateSummary: `${cleanVer ? `v${cleanVer} · ` : ''}${cleanAppSummary || 'GitHub 开源 iOS 应用新版本'}`.slice(0, 48),
-      summary: `${stripEmoji(app.name)}（iOS）同步新版本${cleanVer ? ` v${cleanVer}` : ''}：${stripEmoji(app.summary || '').slice(0, 110)}`,
+      summary: richDesc.slice(0, 140),
       keyPoints: [
         cleanVer ? `当前版本：v${cleanVer}${sizeMb ? ` · 包体 ${sizeMb}` : ''}` : 'GitHub 开源版本持续更新',
         stars > 0 ? `项目热度：${stars.toLocaleString()} Stars` : `功能摘要：${cleanAppSummary || '开源 iOS 工具'}`,
@@ -560,13 +566,19 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
         ? `${(ch.sizeBytes / (1024 * 1024)).toFixed(1)} MB`
         : '';
 
+    const rawDesc = stripEmoji(app.summary || '').trim();
+    const richDesc =
+      sizeMb && rawDesc.length > 0 && rawDesc.length < 70
+        ? `${rawDesc}（APK 体积约 ${sizeMb}）`
+        : rawDesc || `开源安卓项目持续维护更新${sizeMb ? `，APK 约 ${sizeMb}` : ''}，可前往应用页获取直链。`;
+
     generated.push({
       id: `rel-android-${app.canonicalId}-${cleanVer || String(app.updatedAt).slice(0, 10)}`,
       category: 'app',
       platform: 'android',
       title: `${stripEmoji(app.name)} ${verLabel} 同步动态`,
       updateSummary: `${verLabel} · ${cleanAppSummary || '安卓高星开源项目维护更新'}`.slice(0, 48),
-      summary: `${stripEmoji(app.name)}（安卓开源）保持活跃维护：${stripEmoji(app.summary || '').slice(0, 110)}`,
+      summary: richDesc.slice(0, 140),
       keyPoints: [
         `版本与包体：${verLabel}${sizeMb ? ` · ${sizeMb}` : ''}`,
         stars > 0
@@ -794,8 +806,13 @@ function sanitizeFeedItem(item, lookup, metricsIndex) {
   const resolvedAvatar = resolveFallbackAvatar({ ...item, category, sources: cleanSources }, lookup);
   const cleanedTitle = cleanHtmlText(String(item.title || ''));
   const rawCleanSummary = cleanHtmlText(String(item.summary || ''));
-  const cleanedSummary =
+  let cleanedSummary =
     item.sourceType === 'telegram' ? stripLeadingTitle(rawCleanSummary, cleanedTitle) : rawCleanSummary;
+  if (category === 'app') {
+    cleanedSummary = cleanedSummary
+      .replace(/^.+?（(?:iOS|安卓开源)）(?:同步新版本[^：:]*|保持活跃维护)[：:]\s*/u, '')
+      .trim();
+  }
 
   const next = {
     ...item,

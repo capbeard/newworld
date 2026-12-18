@@ -1,4 +1,5 @@
 import {
+  type AppIconTheme,
   type CustomSource,
   type CustomSourceKind,
   type ExportPayloadV3,
@@ -78,6 +79,7 @@ function detectInitialPlatform(): Platform {
 export function getDefaultPrefs(): UserPrefs {
   return {
     theme: 'dark',
+    appIcon: 'pro',
     platform: 'ios',
     onboarding: {
       appsIos: 'pending',
@@ -309,8 +311,11 @@ export function getPrefs(): UserPrefs {
     return s && isSafeHttpsUrl(s) ? s : '';
   };
 
+  const appIcon: AppIconTheme = raw.appIcon === 'piggy' ? 'piggy' : 'pro';
+
   return {
     theme,
+    appIcon,
     platform,
     onboarding: {
       appsIos: validOb(obRaw.appsIos),

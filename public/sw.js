@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nw-cache-v21';
+const CACHE_NAME = 'nw-cache-v22';
 const APP_SHELL = [
   '/',
   '/apps',
@@ -7,6 +7,7 @@ const APP_SHELL = [
   '/manifest.webmanifest',
   '/icons/favicon-32.png',
   '/icons/icon-192.png',
+  '/icons/themes/piggy.svg',
   '/data/config/site.json',
   '/data/feed/latest.json',
   '/data/apps/ios.json',

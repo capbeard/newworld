@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T11:26:43.067Z",
+  "updatedAt": "2026-12-18T12:02:09.941Z",
   "archives": [
     "2026-12",
     "2026-11",
@@ -9,6 +9,31 @@
     "2026-02"
   ],
   "items": [
+    {
+      "id": "tg-zaihuapd-45860",
+      "category": "news",
+      "title": "密码学研究者联名呼吁 Anthropic 与 OpenAI 开放模型用于漏洞研究 一批密",
+      "updateSummary": "两家公司此前称 AI 已暴露部分常用密码学的缺陷，并限制模型用于相关安全研究",
+      "summary": "两家公司此前称 AI 已暴露部分常用密码学的缺陷，并限制模型用于相关安全研究。 研究者说，攻击者可用其他模型寻找同样漏洞，限制防御方反而让攻击者占优。 cryptography-letter.ai 科技圈· 茶馆 · 投稿",
+      "keyPoints": [
+        "两家公司此前称 AI 已暴露部分常用密码学的缺陷，并限制模型用于相关安全研究。",
+        "研究者说，攻击者可用其他模型寻找同样漏洞，限制防御方反而让攻击者占优。",
+        "cryptography-letter.ai 科技圈· 茶馆 · 投稿"
+      ],
+      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45860"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
+      "sourceType": "telegram",
+      "popularityScore": 3680,
+      "heatLabel": "3,680 阅读",
+      "publishedAt": "2026-12-18T11:28:37+00:00"
+    },
     {
       "id": "rss-rss-appinn-f5d4ddfceabe",
       "category": "news",
@@ -54,8 +79,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 3760,
-      "heatLabel": "3,760 阅读",
+      "popularityScore": 6020,
+      "heatLabel": "6,020 阅读",
       "publishedAt": "2026-12-18T10:37:12+00:00"
     },
     {
@@ -135,8 +160,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 7640,
-      "heatLabel": "7,640 阅读",
+      "popularityScore": 9030,
+      "heatLabel": "9,030 阅读",
       "publishedAt": "2026-12-18T09:27:47+00:00"
     },
     {
@@ -588,9 +613,9 @@
       "category": "news",
       "title": "没想到过去一年多老婆一直在和闺蜜蛐蛐我，想离婚了。",
       "updateSummary": "自认为虽然是个普通人，工作和家务都尽心尽力了",
-      "summary": "V2EX 热议（79 回复 · 情感问题）：自认为虽然是个普通人，工作和家务都尽心尽力了。没想到过去一年多老婆一直在和闺蜜蛐蛐我。 以下是我发给她的信息： 我今天看了你和你闺蜜的微信聊天记录。 你说我整天只知道和 A 还有 B 瞎聊天。A，之前我就跟他聊的不多，除了去他家当面聊。B",
+      "summary": "V2EX 热议（80 回复 · 情感问题）：自认为虽然是个普通人，工作和家务都尽心尽力了。没想到过去一年多老婆一直在和闺蜜蛐蛐我。 以下是我发给她的信息： 我今天看了你和你闺蜜的微信聊天记录。 你说我整天只知道和 A 还有 B 瞎聊天。A，之前我就跟他聊的不多，除了去他家当面聊。B",
       "keyPoints": [
-        "节点与热度：情感问题 · 累计 79 条回复",
+        "节点与热度：情感问题 · 累计 80 条回复",
         "自认为虽然是个普通人，工作和家务都尽心尽力了。没想到过去一年多老婆一直在和闺蜜蛐蛐我。 以下是我发给她的信息： 我今天看了你和你闺蜜的微信聊天记录。 你说我整天只知道和 A 还有 B 瞎聊天。"
       ],
       "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
@@ -603,8 +628,8 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "79 回复 · 情感问题",
-      "popularityScore": 2375,
+      "heatLabel": "80 回复 · 情感问题",
+      "popularityScore": 2400,
       "publishedAt": "2026-12-18T08:29:35.000Z"
     },
     {
@@ -613,7 +638,7 @@
       "platform": "android",
       "title": "sing-box (SFA) v1.14.10 同步动态",
       "updateSummary": "v1.14.10 · sing-box 官方开源安卓客户端，通用规则核心与低内存占用兼顾",
-      "summary": "sing-box (SFA)（安卓开源）保持活跃维护：sing-box 官方开源安卓客户端，通用规则核心与低内存占用兼顾。",
+      "summary": "sing-box 官方开源安卓客户端，通用规则核心与低内存占用兼顾。（APK 体积约 35.5 MB）",
       "keyPoints": [
         "版本与包体：v1.14.10 · 35.5 MB",
         "GitHub 星标：41,041 Stars",
@@ -655,8 +680,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 9940,
-      "heatLabel": "9,940 阅读",
+      "popularityScore": 11000,
+      "heatLabel": "1.1万 阅读",
       "publishedAt": "2026-12-18T08:19:59+00:00"
     },
     {
@@ -732,8 +757,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 12300,
-      "heatLabel": "1.2万 阅读",
+      "popularityScore": 12900,
+      "heatLabel": "1.3万 阅读",
       "publishedAt": "2026-12-18T06:52:42+00:00"
     },
     {
@@ -742,7 +767,7 @@
       "platform": "android",
       "title": "Dolphin Emulator 近期仓库更新 同步动态",
       "updateSummary": "近期仓库更新 · 开源 GameCube 与 Wii 经典主机模拟器，高帧率兼容且支持",
-      "summary": "Dolphin Emulator（安卓开源）保持活跃维护：开源 GameCube 与 Wii 经典主机模拟器，高帧率兼容且支持存档随时同步。",
+      "summary": "开源 GameCube 与 Wii 经典主机模拟器，高帧率兼容且支持存档随时同步。",
       "keyPoints": [
         "版本与包体：近期仓库更新",
         "GitHub 星标：15,982 Stars",
@@ -812,8 +837,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 13300,
-      "heatLabel": "1.3万 阅读",
+      "popularityScore": 13800,
+      "heatLabel": "1.4万 阅读",
       "publishedAt": "2026-12-18T05:45:04+00:00"
     },
     {
@@ -864,8 +889,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 13400,
-      "heatLabel": "1.3万 阅读",
+      "popularityScore": 13800,
+      "heatLabel": "1.4万 阅读",
       "publishedAt": "2026-12-18T05:03:57+00:00"
     },
     {
@@ -874,7 +899,7 @@
       "platform": "android",
       "title": "Obtainium v1.7.6 同步动态",
       "updateSummary": "v1.7.6 · 直接跟踪 GitHub / GitLab 等开源仓库 Release",
-      "summary": "Obtainium（安卓开源）保持活跃维护：直接跟踪 GitHub / GitLab 等开源仓库 Release，不用等商店上架就能收应用更新提醒。",
+      "summary": "直接跟踪 GitHub / GitLab 等开源仓库 Release，不用等商店上架就能收应用更新提醒。（APK 体积约 32.8 MB）",
       "keyPoints": [
         "版本与包体：v1.7.6 · 32.8 MB",
         "GitHub 星标：22,747 Stars",
@@ -916,7 +941,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 12600,
+      "popularityScore": 13100,
       "heatLabel": "1.3万 阅读",
       "publishedAt": "2026-12-18T05:00:04+00:00"
     },
@@ -940,7 +965,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 13100,
+      "popularityScore": 13400,
       "heatLabel": "1.3万 阅读",
       "publishedAt": "2026-12-18T04:20:04+00:00"
     },
@@ -965,7 +990,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 13000,
+      "popularityScore": 13400,
       "heatLabel": "1.3万 阅读",
       "publishedAt": "2026-12-18T04:10:26+00:00"
     },
@@ -990,8 +1015,8 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
       "sourceType": "telegram",
-      "popularityScore": 4390,
-      "heatLabel": "4,390 阅读",
+      "popularityScore": 4540,
+      "heatLabel": "4,540 阅读",
       "publishedAt": "2026-12-18T04:09:25+00:00"
     },
     {
@@ -1014,8 +1039,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 13300,
-      "heatLabel": "1.3万 阅读",
+      "popularityScore": 13700,
+      "heatLabel": "1.4万 阅读",
       "publishedAt": "2026-12-18T03:24:52+00:00"
     },
     {
@@ -1023,9 +1048,9 @@
       "category": "news",
       "title": "又到周五了，大家这周末都准备干什么",
       "updateSummary": "看了贴，都这个点了， 也没人发这个帖，那就我来发个 看天气预报，明天有中雨，小孩上完少年",
-      "summary": "V2EX 热议（81 回复 · 杭州）：看了贴，都这个点了， 也没人发这个帖，那就我来发个 看天气预报，明天有中雨，小孩上完少年宫的课应该就家里蹲了，周日天晴会带闺女出去锻炼一下身体（跑跑步打打球)。 大佬们呢都说说看",
+      "summary": "V2EX 热议（82 回复 · 杭州）：看了贴，都这个点了， 也没人发这个帖，那就我来发个 看天气预报，明天有中雨，小孩上完少年宫的课应该就家里蹲了，周日天晴会带闺女出去锻炼一下身体（跑跑步打打球)。 大佬们呢都说说看",
       "keyPoints": [
-        "节点与热度：杭州 · 累计 81 条回复",
+        "节点与热度：杭州 · 累计 82 条回复",
         "看了贴，都这个点了， 也没人发这个帖，那就我来发个 看天气预报，明天有中雨，小孩上完少年宫的课应该就家里蹲了，周日天晴会带闺女出去锻炼一下身体（跑跑步打打球)。 大佬们呢都说说看"
       ],
       "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
@@ -1038,8 +1063,8 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "81 回复 · 杭州",
-      "popularityScore": 2425,
+      "heatLabel": "82 回复 · 杭州",
+      "popularityScore": 2450,
       "publishedAt": "2026-12-18T03:22:05.000Z"
     },
     {
@@ -1087,7 +1112,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 13900,
+      "popularityScore": 14200,
       "heatLabel": "1.4万 阅读",
       "publishedAt": "2026-12-18T02:54:52+00:00"
     },
@@ -1164,7 +1189,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 14000,
+      "popularityScore": 14300,
       "heatLabel": "1.4万 阅读",
       "publishedAt": "2026-12-18T02:16:44+00:00"
     },
@@ -1213,8 +1238,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 14300,
-      "heatLabel": "1.4万 阅读",
+      "popularityScore": 14600,
+      "heatLabel": "1.5万 阅读",
       "publishedAt": "2026-12-18T01:31:26+00:00"
     },
     {
@@ -1238,8 +1263,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 15200,
-      "heatLabel": "1.5万 阅读",
+      "popularityScore": 15500,
+      "heatLabel": "1.6万 阅读",
       "publishedAt": "2026-12-18T00:30:00+00:00"
     },
     {
@@ -1276,7 +1301,7 @@
       "platform": "ios",
       "title": "Dusklight v2.0.4 发布更新",
       "updateSummary": "v2.0.4 · A native port of a classic adventu",
-      "summary": "Dusklight（iOS）同步新版本 v2.0.4：A native port of a classic adventure",
+      "summary": "A native port of a classic adventure（包体约 35.4 MB）",
       "keyPoints": [
         "当前版本：v2.0.4 · 包体 35.4 MB",
         "项目热度：6,698 Stars",
@@ -1415,7 +1440,7 @@
       "platform": "ios",
       "title": "Hentai-Park v0.17.3 发布更新",
       "updateSummary": "v0.17.3 · 成人内容聚合客户端",
-      "summary": "Hentai-Park（iOS）同步新版本 v0.17.3：成人内容聚合客户端",
+      "summary": "成人内容聚合客户端（包体约 18.7 MB）",
       "keyPoints": [
         "当前版本：v0.17.3 · 包体 18.7 MB",
         "项目热度：19,426 Stars",
@@ -1485,7 +1510,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 18000,
+      "popularityScore": 18200,
       "heatLabel": "1.8万 阅读",
       "publishedAt": "2026-12-17T15:02:37+00:00"
     },
@@ -1510,7 +1535,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 18600,
+      "popularityScore": 18800,
       "heatLabel": "1.9万 阅读",
       "publishedAt": "2026-12-17T14:32:37+00:00"
     },
@@ -1520,7 +1545,7 @@
       "platform": "ios",
       "title": "MyDouyin vmobile-v0.4.2 发布更新",
       "updateSummary": "vmobile-v0.4.2 · 开源原生抖音桌面客户端 & 红果短剧电脑版（macOS",
-      "summary": "MyDouyin（iOS）同步新版本 vmobile-v0.4.2：开源原生抖音桌面客户端 & 红果短剧电脑版（macOS / Windows）｜Go + MyGo 非 Electron、",
+      "summary": "开源原生抖音桌面客户端 & 红果短剧电脑版（macOS / Windows）｜Go + MyGo 非 Electron、（包体约 18.2 MB）",
       "keyPoints": [
         "当前版本：vmobile-v0.4.2 · 包体 18.2 MB",
         "项目热度：5,115 Stars",
@@ -1562,7 +1587,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 21300,
+      "popularityScore": 21400,
       "heatLabel": "2.1万 阅读",
       "publishedAt": "2026-12-17T13:47:37+00:00"
     },
@@ -1586,7 +1611,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 18500,
+      "popularityScore": 18600,
       "heatLabel": "1.9万 阅读",
       "publishedAt": "2026-12-17T13:15:44+00:00"
     },
@@ -1611,7 +1636,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 18200,
+      "popularityScore": 18400,
       "heatLabel": "1.8万 阅读",
       "publishedAt": "2026-12-17T12:30:48+00:00"
     },
@@ -1718,7 +1743,7 @@
       "platform": "ios",
       "title": "dsh-Go v2.1.0 发布更新",
       "updateSummary": "v2.1.0 · 在手机上用 DeepSeek 编程助手",
-      "summary": "dsh-Go（iOS）同步新版本 v2.1.0：在手机上用 DeepSeek 编程助手",
+      "summary": "在手机上用 DeepSeek 编程助手（包体约 159.6 MB）",
       "keyPoints": [
         "当前版本：v2.1.0 · 包体 159.6 MB",
         "项目热度：62,009 Stars",
@@ -1784,8 +1809,8 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
       "sourceType": "telegram",
-      "popularityScore": 7150,
-      "heatLabel": "7,150 阅读",
+      "popularityScore": 7180,
+      "heatLabel": "7,180 阅读",
       "publishedAt": "2026-12-17T06:31:27+00:00"
     },
     {
@@ -1809,8 +1834,8 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
       "sourceType": "telegram",
-      "popularityScore": 6060,
-      "heatLabel": "6,060 阅读",
+      "popularityScore": 6090,
+      "heatLabel": "6,090 阅读",
       "publishedAt": "2026-12-17T05:32:52+00:00"
     },
     {
@@ -1847,7 +1872,7 @@
       "platform": "ios",
       "title": "Provenance valpha 发布更新",
       "updateSummary": "valpha · 在 iPhone 上玩老游戏机的模拟器",
-      "summary": "Provenance（iOS）同步新版本 valpha：在 iPhone 上玩老游戏机的模拟器",
+      "summary": "在 iPhone 上玩老游戏机的模拟器（包体约 1154.1 MB）",
       "keyPoints": [
         "当前版本：valpha · 包体 1154.1 MB",
         "项目热度：6,439 Stars",
@@ -1874,7 +1899,7 @@
       "platform": "android",
       "title": "PPSSPP v2.0.1 同步动态",
       "updateSummary": "v2.0.1 · 口碑极佳的开源 PSP 高清模拟器，支持 Vulkan 渲染、倍线画",
-      "summary": "PPSSPP（安卓开源）保持活跃维护：口碑极佳的开源 PSP 高清模拟器，支持 Vulkan 渲染、倍线画质与蓝牙手柄映射。",
+      "summary": "口碑极佳的开源 PSP 高清模拟器，支持 Vulkan 渲染、倍线画质与蓝牙手柄映射。",
       "keyPoints": [
         "版本与包体：v2.0.1",
         "GitHub 星标：15,312 Stars",
@@ -1901,7 +1926,7 @@
       "platform": "ios",
       "title": "ServerBox v1.0.2129 发布更新",
       "updateSummary": "v1.0.2129 · Monitor and manage Linux, Unix, ",
-      "summary": "ServerBox（iOS）同步新版本 v1.0.2129：Monitor and manage Linux, Unix, and Windows servers",
+      "summary": "Monitor and manage Linux, Unix, and Windows servers（包体约 60.5 MB）",
       "keyPoints": [
         "当前版本：v1.0.2129 · 包体 60.5 MB",
         "项目热度：9,216 Stars",
@@ -1956,7 +1981,7 @@
       "platform": "android",
       "title": "Breezy Weather v6.2.3 同步动态",
       "updateSummary": "v6.2.3 · 高颜值 Material You 开源天气应用，支持全球多数据源与桌",
-      "summary": "Breezy Weather（安卓开源）保持活跃维护：高颜值 Material You 开源天气应用，支持全球多数据源与桌面精简小组件。",
+      "summary": "高颜值 Material You 开源天气应用，支持全球多数据源与桌面精简小组件。（APK 体积约 15.1 MB）",
       "keyPoints": [
         "版本与包体：v6.2.3 · 15.1 MB",
         "GitHub 星标：12,414 Stars",
@@ -2031,7 +2056,7 @@
       "platform": "ios",
       "title": "StikDebug v3.4.0 发布更新",
       "updateSummary": "v3.4.0 · On-device JIT enabler and device t",
-      "summary": "StikDebug（iOS）同步新版本 v3.4.0：On-device JIT enabler and device toolbox.",
+      "summary": "On-device JIT enabler and device toolbox.（包体约 16.6 MB）",
       "keyPoints": [
         "当前版本：v3.4.0 · 包体 16.6 MB",
         "项目热度：3,577 Stars",
@@ -2058,7 +2083,7 @@
       "platform": "ios",
       "title": "AniCh v1.5.31 发布更新",
       "updateSummary": "v1.5.31 · 支持超分辨率的在线动漫弹幕播放器",
-      "summary": "AniCh（iOS）同步新版本 v1.5.31：支持超分辨率的在线动漫弹幕播放器",
+      "summary": "支持超分辨率的在线动漫弹幕播放器（包体约 39.7 MB）",
       "keyPoints": [
         "当前版本：v1.5.31 · 包体 39.7 MB",
         "项目热度：9,421 Stars",
@@ -2109,7 +2134,7 @@
       "platform": "ios",
       "title": "Erosion-CN v1.0.11 发布更新",
       "updateSummary": "v1.0.11 · iOS / iPadOS 系统配置与 MobileGestalt 研",
-      "summary": "Erosion-CN（iOS）同步新版本 v1.0.11：iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱",
+      "summary": "iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱（包体约 6.8 MB）",
       "keyPoints": [
         "当前版本：v1.0.11 · 包体 6.8 MB",
         "项目热度：3,617 Stars",
@@ -2151,8 +2176,8 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
       "sourceType": "telegram",
-      "popularityScore": 6920,
-      "heatLabel": "6,920 阅读",
+      "popularityScore": 6940,
+      "heatLabel": "6,940 阅读",
       "publishedAt": "2026-12-16T01:03:45+00:00"
     },
     {
@@ -2161,7 +2186,7 @@
       "platform": "ios",
       "title": "TwinDesk v3.3.5 发布更新",
       "updateSummary": "v3.3.5 · Use your iPhone and your computers",
-      "summary": "TwinDesk（iOS）同步新版本 v3.3.5：Use your iPhone and your computers as one desk",
+      "summary": "Use your iPhone and your computers as one desk（包体约 4.3 MB）",
       "keyPoints": [
         "当前版本：v3.3.5 · 包体 4.3 MB",
         "项目热度：6,694 Stars",
@@ -2216,7 +2241,7 @@
       "platform": "ios",
       "title": "Andarium v1.3 发布更新",
       "updateSummary": "v1.3 · Android on iPhone and iPad",
-      "summary": "Andarium（iOS）同步新版本 v1.3：Android on iPhone and iPad",
+      "summary": "Android on iPhone and iPad（包体约 1215.1 MB）",
       "keyPoints": [
         "当前版本：v1.3 · 包体 1215.1 MB",
         "项目热度：3,835 Stars",
@@ -2243,7 +2268,7 @@
       "platform": "ios",
       "title": "Pikapika v1.8.31 发布更新",
       "updateSummary": "v1.8.31 · Ad-free Bika manga client for iOS",
-      "summary": "Pikapika（iOS）同步新版本 v1.8.31：Ad-free Bika manga client for iOS and other platforms",
+      "summary": "Ad-free Bika manga client for iOS and other platforms（包体约 21.2 MB）",
       "keyPoints": [
         "当前版本：v1.8.31 · 包体 21.2 MB",
         "项目热度：8,544 Stars",
@@ -2326,7 +2351,7 @@
       "platform": "ios",
       "title": "LiveContainer+SideStore v3.8.15 发布更新",
       "updateSummary": "v3.8.15 · Run iOS apps without actually inst",
-      "summary": "LiveContainer+SideStore（iOS）同步新版本 v3.8.15：Run iOS apps without actually installing them!",
+      "summary": "Run iOS apps without actually installing them!（包体约 21.0 MB）",
       "keyPoints": [
         "当前版本：v3.8.15 · 包体 21.0 MB",
         "项目热度：15,601 Stars",
@@ -2381,7 +2406,7 @@
       "platform": "ios",
       "title": "Kazumi v2.5.0 发布更新",
       "updateSummary": "v2.5.0 · 基于自定义规则的番剧采集APP，支持流媒体在线观看、弹幕与实时超分辨",
-      "summary": "Kazumi（iOS）同步新版本 v2.5.0：基于自定义规则的番剧采集APP，支持流媒体在线观看、弹幕与实时超分辨率，使用 Flutter 实现。",
+      "summary": "基于自定义规则的番剧采集APP，支持流媒体在线观看、弹幕与实时超分辨率，使用 Flutter 实现。（包体约 29.2 MB）",
       "keyPoints": [
         "当前版本：v2.5.0 · 包体 29.2 MB",
         "项目热度：46,382 Stars",
@@ -2408,7 +2433,7 @@
       "platform": "android",
       "title": "Karing v1.2.28.3100 同步动态",
       "updateSummary": "v1.2.28.3100 · 支持 Clash 与 sing-box 规则兼容的轻量开源",
-      "summary": "Karing（安卓开源）保持活跃维护：支持 Clash 与 sing-box 规则兼容的轻量开源网络工具，配置迁移成本低。",
+      "summary": "支持 Clash 与 sing-box 规则兼容的轻量开源网络工具，配置迁移成本低。（APK 体积约 103.2 MB）",
       "keyPoints": [
         "版本与包体：v1.2.28.3100 · 103.2 MB",
         "GitHub 星标：16,687 Stars",
@@ -2438,7 +2463,7 @@
       "summary": "开源项目 localsend/localsend 在 GitHub 发布新版本 v1.19.1，可跳转官方 Release 页面核对变更日志。",
       "keyPoints": [
         "最新版本：v1.19.1",
-        "GitHub 星标：104,652 Stars",
+        "GitHub 星标：104,657 Stars",
         "来自 GitHub Releases 官方仓库动态，支持跳转核对变更说明。"
       ],
       "background": "由 GitHub Releases 配置化订阅源自动生成动态提示。",
@@ -2451,8 +2476,8 @@
       ],
       "sourceAvatar": "https://github.com/localsend.png?size=64",
       "sourceType": "release",
-      "stars": 104652,
-      "popularityScore": 104652,
+      "stars": 104657,
+      "popularityScore": 104657,
       "publishedAt": "2026-12-12T13:22:09Z",
       "targetId": "android:org.localsend.localsend_app"
     },
@@ -2464,7 +2489,7 @@
       "summary": "开源项目 MetaCubeX/mihomo 在 GitHub 发布新版本 v1.19.35，可跳转官方 Release 页面核对变更日志。",
       "keyPoints": [
         "最新版本：v1.19.35",
-        "GitHub 星标：36,773 Stars",
+        "GitHub 星标：36,772 Stars",
         "来自 GitHub Releases 官方仓库动态，支持跳转核对变更说明。"
       ],
       "background": "由 GitHub Releases 配置化订阅源自动生成动态提示。",
@@ -2477,8 +2502,8 @@
       ],
       "sourceAvatar": "https://github.com/MetaCubeX.png?size=64",
       "sourceType": "release",
-      "stars": 36773,
-      "popularityScore": 36773,
+      "stars": 36772,
+      "popularityScore": 36772,
       "publishedAt": "2026-12-12T09:47:27Z",
       "targetId": "docker:mihomo",
       "guideSlug": "ai-connect-server",
@@ -2490,7 +2515,7 @@
       "platform": "android",
       "title": "Clash Meta for Android v2.11.38 同步动态",
       "updateSummary": "v2.11.38 · 开源安卓代理客户端，原生支持 mihomo 规则与最新分流协议，配",
-      "summary": "Clash Meta for Android（安卓开源）保持活跃维护：开源安卓代理客户端，原生支持 mihomo 规则与最新分流协议，配置与桌面/NAS 互通。",
+      "summary": "开源安卓代理客户端，原生支持 mihomo 规则与最新分流协议，配置与桌面/NAS 互通。（APK 体积约 45.6 MB）",
       "keyPoints": [
         "版本与包体：v2.11.38 · 45.6 MB",
         "GitHub 星标：51,651 Stars",
@@ -2517,7 +2542,7 @@
       "platform": "android",
       "title": "Notesnook v3.4.15 同步动态",
       "updateSummary": "v3.4.15 · 端到端加密开源笔记工具，支持 Markdown 排版、笔记本分层与跨",
-      "summary": "Notesnook（安卓开源）保持活跃维护：端到端加密开源笔记工具，支持 Markdown 排版、笔记本分层与跨端同步。",
+      "summary": "端到端加密开源笔记工具，支持 Markdown 排版、笔记本分层与跨端同步。",
       "keyPoints": [
         "版本与包体：v3.4.15",
         "GitHub 星标：15,080 Stars",
@@ -2544,7 +2569,7 @@
       "platform": "android",
       "title": "SD Maid SE v2.3.0-rc0 同步动态",
       "updateSummary": "v2.3.0-rc0 · 专注系统残留与大文件清理的开源工具，支持 Shizuku 协同",
-      "summary": "SD Maid SE（安卓开源）保持活跃维护：专注系统残留与大文件清理的开源工具，支持 Shizuku 协同扫描，无流氓弹窗。",
+      "summary": "专注系统残留与大文件清理的开源工具，支持 Shizuku 协同扫描，无流氓弹窗。（APK 体积约 17.5 MB）",
       "keyPoints": [
         "版本与包体：v2.3.0-rc0 · 17.5 MB",
         "GitHub 星标：8,696 Stars",
@@ -2571,7 +2596,7 @@
       "platform": "android",
       "title": "Bitwarden v2026.12.0-bwpm 同步动态",
       "updateSummary": "v2026.12.0-bwpm · 开源跨平台密码管理器官方安卓客户端，可无缝连接自建 ",
-      "summary": "Bitwarden（安卓开源）保持活跃维护：开源跨平台密码管理器官方安卓客户端，可无缝连接自建 Vaultwarden 私服。",
+      "summary": "开源跨平台密码管理器官方安卓客户端，可无缝连接自建 Vaultwarden 私服。（APK 体积约 95.8 MB）",
       "keyPoints": [
         "版本与包体：v2026.12.0-bwpm · 95.8 MB",
         "GitHub 星标：9,809 Stars",
@@ -2598,7 +2623,7 @@
       "platform": "android",
       "title": "sing-box (SFA) v1.14.9 同步动态",
       "updateSummary": "v1.14.9 · sing-box 官方开源安卓客户端，通用规则核心与低内存占用兼顾。",
-      "summary": "sing-box (SFA)（安卓开源）保持活跃维护：sing-box 官方开源安卓客户端，通用规则核心与低内存占用兼顾。",
+      "summary": "sing-box 官方开源安卓客户端，通用规则核心与低内存占用兼顾。",
       "keyPoints": [
         "版本与状态：v1.14.9",
         "GitHub 星标：41,025 Stars"
@@ -2624,7 +2649,7 @@
       "platform": "ios",
       "title": "Feather v2.10.1 发布更新",
       "updateSummary": "v2.10.1 · On-device signing application",
-      "summary": "Feather（iOS）同步新版本 v2.10.1：On-device signing application",
+      "summary": "On-device signing application（包体约 13.5 MB）",
       "keyPoints": [
         "当前版本：v2.10.1 · 包体 13.5 MB",
         "项目热度：5,424 Stars",
@@ -2651,7 +2676,7 @@
       "platform": "ios",
       "title": "Spotube v6.2.0 发布更新",
       "updateSummary": "v6.2.0 · 免费听音乐的 App",
-      "summary": "Spotube（iOS）同步新版本 v6.2.0：免费听音乐的 App",
+      "summary": "免费听音乐的 App（包体约 45.5 MB）",
       "keyPoints": [
         "当前版本：v6.2.0 · 包体 45.5 MB",
         "项目热度：51,405 Stars",
@@ -2678,7 +2703,7 @@
       "platform": "ios",
       "title": "Mornye v5.5.1 发布更新",
       "updateSummary": "v5.5.1 · Hi-res music player with downloads",
-      "summary": "Mornye（iOS）同步新版本 v5.5.1：Hi-res music player with downloads",
+      "summary": "Hi-res music player with downloads（包体约 34.5 MB）",
       "keyPoints": [
         "当前版本：v5.5.1 · 包体 34.5 MB",
         "项目热度：8,679 Stars",
@@ -2733,7 +2758,7 @@
       "platform": "ios",
       "title": "iTorrent v2.3.0-1 发布更新",
       "updateSummary": "v2.3.0-1 · Torrent client for iOS",
-      "summary": "iTorrent（iOS）同步新版本 v2.3.0-1：Torrent client for iOS",
+      "summary": "Torrent client for iOS（包体约 23.9 MB）",
       "keyPoints": [
         "当前版本：v2.3.0-1 · 包体 23.9 MB",
         "项目热度：3,454 Stars",
@@ -2760,7 +2785,7 @@
       "platform": "ios",
       "title": "Aidoku v0.9.1 发布更新",
       "updateSummary": "v0.9.1 · Free and open source manga reader",
-      "summary": "Aidoku（iOS）同步新版本 v0.9.1：Free and open source manga reader for iOS and iPadOS",
+      "summary": "Free and open source manga reader for iOS and iPadOS（包体约 14.3 MB）",
       "keyPoints": [
         "当前版本：v0.9.1 · 包体 14.3 MB",
         "项目热度：4,917 Stars",
@@ -2787,7 +2812,7 @@
       "platform": "ios",
       "title": "Nuvio v1.0.1 发布更新",
       "updateSummary": "v1.0.1 · Open-source media client for your",
-      "summary": "Nuvio（iOS）同步新版本 v1.0.1：Open-source media client for your own sources",
+      "summary": "Open-source media client for your own sources（包体约 66.7 MB）",
       "keyPoints": [
         "当前版本：v1.0.1 · 包体 66.7 MB",
         "项目热度：5,154 Stars",
@@ -2814,7 +2839,7 @@
       "platform": "android",
       "title": "Joplin v3.7.24 同步动态",
       "updateSummary": "v3.7.24 · 老牌开源 Markdown 笔记工具，支持对接 WebDAV 或 N",
-      "summary": "Joplin（安卓开源）保持活跃维护：老牌开源 Markdown 笔记工具，支持对接 WebDAV 或 Nextcloud 实现私服知识库同步。",
+      "summary": "老牌开源 Markdown 笔记工具，支持对接 WebDAV 或 Nextcloud 实现私服知识库同步。",
       "keyPoints": [
         "版本与包体：v3.7.24",
         "GitHub 星标：57,682 Stars",
@@ -2841,7 +2866,7 @@
       "platform": "android",
       "title": "Hiddify v5.9.15 同步动态",
       "updateSummary": "v5.9.15 · 跨平台开源智能代理客户端，界面新手友好，内置延迟优选与一键订阅导入。",
-      "summary": "Hiddify（安卓开源）保持活跃维护：跨平台开源智能代理客户端，界面新手友好，内置延迟优选与一键订阅导入。",
+      "summary": "跨平台开源智能代理客户端，界面新手友好，内置延迟优选与一键订阅导入。（APK 体积约 64.1 MB）",
       "keyPoints": [
         "版本与包体：v5.9.15 · 64.1 MB",
         "GitHub 星标：35,172 Stars",
@@ -2868,7 +2893,7 @@
       "platform": "android",
       "title": "Mindustry v160.8 同步动态",
       "updateSummary": "v160.8 · 高星开源工厂自动化与塔防沙盒游戏，支持局域网联机与跨平台存档。",
-      "summary": "Mindustry（安卓开源）保持活跃维护：高星开源工厂自动化与塔防沙盒游戏，支持局域网联机与跨平台存档。",
+      "summary": "高星开源工厂自动化与塔防沙盒游戏，支持局域网联机与跨平台存档。",
       "keyPoints": [
         "版本与包体：v160.8",
         "GitHub 星标：30,162 Stars",
@@ -2895,7 +2920,7 @@
       "platform": "ios",
       "title": "Animeko v6.4.1 发布更新",
       "updateSummary": "v6.4.1 · 一站式弹幕追番平台",
-      "summary": "Animeko（iOS）同步新版本 v6.4.1：一站式弹幕追番平台",
+      "summary": "一站式弹幕追番平台（包体约 46.4 MB）",
       "keyPoints": [
         "当前版本：v6.4.1 · 包体 46.4 MB",
         "项目热度：22,649 Stars",
@@ -2922,7 +2947,7 @@
       "platform": "ios",
       "title": "UTM v5.0.9-2 发布更新",
       "updateSummary": "v5.0.9-2 · Virtual machines for iOS",
-      "summary": "UTM（iOS）同步新版本 v5.0.9-2：Virtual machines for iOS",
+      "summary": "Virtual machines for iOS（包体约 143.7 MB）",
       "keyPoints": [
         "当前版本：v5.0.9-2 · 包体 143.7 MB",
         "项目热度：37,384 Stars",
@@ -2949,7 +2974,7 @@
       "platform": "ios",
       "title": "PiliPlus v2.2.1 发布更新",
       "updateSummary": "v2.2.1 · 使用Flutter开发的BiliBili第三方客户端",
-      "summary": "PiliPlus（iOS）同步新版本 v2.2.1：使用Flutter开发的BiliBili第三方客户端",
+      "summary": "使用Flutter开发的BiliBili第三方客户端（包体约 23.9 MB）",
       "keyPoints": [
         "当前版本：v2.2.1 · 包体 23.9 MB",
         "项目热度：22,278 Stars",
@@ -2976,7 +3001,7 @@
       "platform": "ios",
       "title": "GestaltX v1.1.1 发布更新",
       "updateSummary": "v1.1.1 · 改手机地区和机型标识的工具",
-      "summary": "GestaltX（iOS）同步新版本 v1.1.1：改手机地区和机型标识的工具",
+      "summary": "改手机地区和机型标识的工具（包体约 6.5 MB）",
       "keyPoints": [
         "当前版本：v1.1.1 · 包体 6.5 MB",
         "项目热度：9,959 Stars",
@@ -3003,7 +3028,7 @@
       "platform": "android",
       "title": "NewPipe v0.29.3 同步动态",
       "updateSummary": "v0.29.3 · 轻量级开源视频前端，支持后台播放、画中画及本地订阅，无需登录账号。",
-      "summary": "NewPipe（安卓开源）保持活跃维护：轻量级开源视频前端，支持后台播放、画中画及本地订阅，无需登录账号。",
+      "summary": "轻量级开源视频前端，支持后台播放、画中画及本地订阅，无需登录账号。（APK 体积约 16.2 MB）",
       "keyPoints": [
         "版本与包体：v0.29.3 · 16.2 MB",
         "GitHub 星标：41,482 Stars",
@@ -3030,7 +3055,7 @@
       "platform": "android",
       "title": "CloudStream v4.9.1 同步动态",
       "updateSummary": "v4.9.1 · 开源插件化安卓影音前端框架，支持扩展源聚合检索、字幕加载与局域网投屏",
-      "summary": "CloudStream（安卓开源）保持活跃维护：开源插件化安卓影音前端框架，支持扩展源聚合检索、字幕加载与局域网投屏。",
+      "summary": "开源插件化安卓影音前端框架，支持扩展源聚合检索、字幕加载与局域网投屏。（APK 体积约 72.5 MB）",
       "keyPoints": [
         "版本与包体：v4.9.1 · 72.5 MB",
         "GitHub 星标：11,661 Stars",
@@ -3057,7 +3082,7 @@
       "platform": "ios",
       "title": "Husk v3.4 发布更新",
       "updateSummary": "v3.4 · Android app launcher for iOS",
-      "summary": "Husk（iOS）同步新版本 v3.4：Android app launcher for iOS",
+      "summary": "Android app launcher for iOS（包体约 135.7 MB）",
       "keyPoints": [
         "当前版本：v3.4 · 包体 135.7 MB",
         "项目热度：3,811 Stars",
@@ -3084,7 +3109,7 @@
       "platform": "ios",
       "title": "Madeira v0.2.0 发布更新",
       "updateSummary": "v0.2.0 · Windows PC games on your iPhone",
-      "summary": "Madeira（iOS）同步新版本 v0.2.0：Windows PC games on your iPhone",
+      "summary": "Windows PC games on your iPhone（包体约 177.8 MB）",
       "keyPoints": [
         "当前版本：v0.2.0 · 包体 177.8 MB",
         "项目热度：3,500 Stars",
@@ -3111,7 +3136,7 @@
       "platform": "android",
       "title": "v2rayNG v2.3.15 同步动态",
       "updateSummary": "v2.3.15 · 安卓端高星开源 Xray-core 客户端，支持多协议配置导入与分应",
-      "summary": "v2rayNG（安卓开源）保持活跃维护：安卓端高星开源 Xray-core 客户端，支持多协议配置导入与分应用代理分流。",
+      "summary": "安卓端高星开源 Xray-core 客户端，支持多协议配置导入与分应用代理分流。（APK 体积约 31.0 MB）",
       "keyPoints": [
         "版本与包体：v2.3.15 · 31.0 MB",
         "GitHub 星标：67,979 Stars",
@@ -3138,7 +3163,7 @@
       "platform": "android",
       "title": "Mihon v0.21.3 同步动态",
       "updateSummary": "v0.21.3 · Tachiyomi 正统开源继任漫画阅读器，阅读器体验干净顺滑，支持",
-      "summary": "Mihon（安卓开源）保持活跃维护：Tachiyomi 正统开源继任漫画阅读器，阅读器体验干净顺滑，支持自建漫画源扩展。",
+      "summary": "Tachiyomi 正统开源继任漫画阅读器，阅读器体验干净顺滑，支持自建漫画源扩展。（APK 体积约 26.5 MB）",
       "keyPoints": [
         "版本与包体：v0.21.3 · 26.5 MB",
         "GitHub 星标：26,294 Stars",
@@ -3193,7 +3218,7 @@
       "platform": "ios",
       "title": "Asspp v4.2.0 发布更新",
       "updateSummary": "v4.2.0 · The ultimate multi-region App Stor",
-      "summary": "Asspp（iOS）同步新版本 v4.2.0：The ultimate multi-region App Store manager",
+      "summary": "The ultimate multi-region App Store manager（包体约 15.7 MB）",
       "keyPoints": [
         "当前版本：v4.2.0 · 包体 15.7 MB",
         "项目热度：6,136 Stars",
@@ -3220,7 +3245,7 @@
       "platform": "ios",
       "title": "AltStore v2.3.1 发布更新",
       "updateSummary": "v2.3.1 · Sideload non-notarized apps with A",
-      "summary": "AltStore（iOS）同步新版本 v2.3.1：Sideload non-notarized apps with AltServer.",
+      "summary": "Sideload non-notarized apps with AltServer.（包体约 38.7 MB）",
       "keyPoints": [
         "当前版本：v2.3.1 · 包体 38.7 MB",
         "项目热度：15,263 Stars",
@@ -3247,7 +3272,7 @@
       "platform": "android",
       "title": "Material Files v1.7.5 同步动态",
       "updateSummary": "v1.7.5 · 遵循 Material Design 的开源文件管理器，原生支持 F",
-      "summary": "Material Files（安卓开源）保持活跃维护：遵循 Material Design 的开源文件管理器，原生支持 FTP / SFTP / SMB 与压缩包浏览。",
+      "summary": "遵循 Material Design 的开源文件管理器，原生支持 FTP / SFTP / SMB 与压缩包浏览。（APK 体积约 10.4 MB）",
       "keyPoints": [
         "版本与包体：v1.7.5 · 10.4 MB",
         "GitHub 星标：9,806 Stars",
@@ -3274,7 +3299,7 @@
       "platform": "android",
       "title": "Aegis Authenticator v3.4.3 同步动态",
       "updateSummary": "v3.4.3 · 安全开源的两步验证令牌管理工具，支持加密自动备份与从其他验证器一键迁",
-      "summary": "Aegis Authenticator（安卓开源）保持活跃维护：安全开源的两步验证令牌管理工具，支持加密自动备份与从其他验证器一键迁移。",
+      "summary": "安全开源的两步验证令牌管理工具，支持加密自动备份与从其他验证器一键迁移。（APK 体积约 6.6 MB）",
       "keyPoints": [
         "版本与包体：v3.4.3 · 6.6 MB",
         "GitHub 星标：13,851 Stars",
@@ -3301,7 +3326,7 @@
       "platform": "android",
       "title": "App Manager v4.1.1 同步动态",
       "updateSummary": "v4.1.1 · 全能开源安卓应用包与权限审计工具，可导出 APK、检查组件详情与备份",
-      "summary": "App Manager（安卓开源）保持活跃维护：全能开源安卓应用包与权限审计工具，可导出 APK、检查组件详情与备份数据。",
+      "summary": "全能开源安卓应用包与权限审计工具，可导出 APK、检查组件详情与备份数据。（APK 体积约 27.0 MB）",
       "keyPoints": [
         "版本与包体：v4.1.1 · 27.0 MB",
         "GitHub 星标：9,982 Stars",
@@ -3356,7 +3381,7 @@
       "platform": "android",
       "title": "KOReader v2026.07.1 同步动态",
       "updateSummary": "v2026.07.1 · 面向墨水屏与大屏安卓设备优化的开源文档阅读器，PDF 重排与排",
-      "summary": "KOReader（安卓开源）保持活跃维护：面向墨水屏与大屏安卓设备优化的开源文档阅读器，PDF 重排与排版能力强。",
+      "summary": "面向墨水屏与大屏安卓设备优化的开源文档阅读器，PDF 重排与排版能力强。（APK 体积约 27.7 MB）",
       "keyPoints": [
         "版本与包体：v2026.07.1 · 27.7 MB",
         "GitHub 星标：31,870 Stars",
@@ -3411,7 +3436,7 @@
       "platform": "ios",
       "title": "EhPanda v2.8.1 发布更新",
       "updateSummary": "v2.8.1 · An unofficial E-Hentai App for iOS",
-      "summary": "EhPanda（iOS）同步新版本 v2.8.1：An unofficial E-Hentai App for iOS built with SwiftUI & TCA",
+      "summary": "An unofficial E-Hentai App for iOS built with SwiftUI & TCA（包体约 7.0 MB）",
       "keyPoints": [
         "当前版本：v2.8.1 · 包体 7.0 MB",
         "项目热度：4,124 Stars",
@@ -3438,7 +3463,7 @@
       "platform": "ios",
       "title": "yidaRule v1.4.4 发布更新",
       "updateSummary": "v1.4.4 · 益达规则配套 App",
-      "summary": "yidaRule（iOS）同步新版本 v1.4.4：益达规则配套 App",
+      "summary": "益达规则配套 App（包体约 35.6 MB）",
       "keyPoints": [
         "当前版本：v1.4.4 · 包体 35.6 MB",
         "项目热度：3,824 Stars",
@@ -3465,7 +3490,7 @@
       "platform": "android",
       "title": "Legado 阅读 近期仓库更新 同步动态",
       "updateSummary": "近期仓库更新 · 知名开源自定义书源小说阅读器，支持规则导入、本地 TXT/EPUB",
-      "summary": "Legado 阅读（安卓开源）保持活跃维护：知名开源自定义书源小说阅读器，支持规则导入、本地 TXT/EPUB 与朗读。",
+      "summary": "知名开源自定义书源小说阅读器，支持规则导入、本地 TXT/EPUB 与朗读。",
       "keyPoints": [
         "版本与包体：近期仓库更新",
         "GitHub 星标：47,414 Stars",
@@ -3519,7 +3544,7 @@
       "platform": "android",
       "title": "NekoBox for Android v1.4.2 同步动态",
       "updateSummary": "v1.4.2 · 基于 sing-box 内核的通用开源代理工具，支持多种现代传输协议",
-      "summary": "NekoBox for Android（安卓开源）保持活跃维护：基于 sing-box 内核的通用开源代理工具，支持多种现代传输协议与路由规则。",
+      "summary": "基于 sing-box 内核的通用开源代理工具，支持多种现代传输协议与路由规则。（APK 体积约 14.5 MB）",
       "keyPoints": [
         "版本与包体：v1.4.2 · 14.5 MB",
         "GitHub 星标：23,732 Stars",
@@ -3602,7 +3627,7 @@
       "platform": "android",
       "title": "RetroArch v1.22.2 同步动态",
       "updateSummary": "v1.22.2 · 老牌开源多机种复古游戏前端，一份软件搞定 FC/GBA/PSP 等经",
-      "summary": "RetroArch（安卓开源）保持活跃维护：老牌开源多机种复古游戏前端，一份软件搞定 FC/GBA/PSP 等经典模拟器核心。",
+      "summary": "老牌开源多机种复古游戏前端，一份软件搞定 FC/GBA/PSP 等经典模拟器核心。",
       "keyPoints": [
         "版本与包体：v1.22.2",
         "GitHub 星标：14,870 Stars",
@@ -3629,7 +3654,7 @@
       "platform": "android",
       "title": "Kotatsu 近期仓库更新 同步动态",
       "updateSummary": "近期仓库更新 · 自带开源多站点目录的漫画阅读器，支持离线缓存、夜间配色与多设备进度同",
-      "summary": "Kotatsu（安卓开源）保持活跃维护：自带开源多站点目录的漫画阅读器，支持离线缓存、夜间配色与多设备进度同步。",
+      "summary": "自带开源多站点目录的漫画阅读器，支持离线缓存、夜间配色与多设备进度同步。",
       "keyPoints": [
         "版本与包体：近期仓库更新",
         "GitHub 星标：9,009 Stars",
@@ -3656,7 +3681,7 @@
       "platform": "android",
       "title": "Shizuku v13.6.0 同步动态",
       "updateSummary": "v13.6.0 · 通过无线调试向其他工具提供高权限系统 API 的开源基础设施，无需",
-      "summary": "Shizuku（安卓开源）保持活跃维护：通过无线调试向其他工具提供高权限系统 API 的开源基础设施，无需 Root 即可使用。",
+      "summary": "通过无线调试向其他工具提供高权限系统 API 的开源基础设施，无需 Root 即可使用。（APK 体积约 2.5 MB）",
       "keyPoints": [
         "版本与包体：v13.6.0 · 2.5 MB",
         "GitHub 星标：37,057 Stars",
@@ -3683,7 +3708,7 @@
       "platform": "android",
       "title": "Termux v0.118.3 同步动态",
       "updateSummary": "v0.118.3 · 安卓最强开源 Linux 终端与软件包环境，直接运行 SSH、Py",
-      "summary": "Termux（安卓开源）保持活跃维护：安卓最强开源 Linux 终端与软件包环境，直接运行 SSH、Python 与 Git 工具链。",
+      "summary": "安卓最强开源 Linux 终端与软件包环境，直接运行 SSH、Python 与 Git 工具链。（APK 体积约 33.5 MB）",
       "keyPoints": [
         "版本与包体：v0.118.3 · 33.5 MB",
         "GitHub 星标：67,308 Stars",
@@ -3710,7 +3735,7 @@
       "platform": "android",
       "title": "Seal v1.13.1 同步动态",
       "updateSummary": "v1.13.1 · 基于 yt-dlp 的开源 Material You 视频与音频下载",
-      "summary": "Seal（安卓开源）保持活跃维护：基于 yt-dlp 的开源 Material You 视频与音频下载器，支持字幕与自定义参数。",
+      "summary": "基于 yt-dlp 的开源 Material You 视频与音频下载器，支持字幕与自定义参数。（APK 体积约 41.1 MB）",
       "keyPoints": [
         "版本与包体：v1.13.1 · 41.1 MB",
         "GitHub 星标：31,728 Stars",

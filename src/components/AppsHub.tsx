@@ -331,22 +331,19 @@ export default function AppsHub() {
   const handleShareApp = async (app: AppEntry) => {
     const primary = app.channels[0];
     const ver = primary?.version || app.latestVersion;
-    const rawUrl = sanitizeHttpsUrl(primary?.url);
-    const resolvedUrl = rawUrl
-      ? applyMirrorUrl(rawUrl, prefs, siteConfig).url
-      : `${window.location.origin}/apps?app=${encodeURIComponent(app.canonicalId)}`;
+    const sharePageUrl = `${window.location.origin}/apps?app=${encodeURIComponent(app.canonicalId)}`;
     const shareTitle = `${app.name}${ver ? ` v${ver}` : ''}`;
-    const shareText = `${shareTitle}：${resolvedUrl}`;
+    const shareText = `${shareTitle}：${sharePageUrl}`;
 
     if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
       try {
-        await navigator.share({ title: shareTitle, text: shareText, url: resolvedUrl });
+        await navigator.share({ title: shareTitle, url: sharePageUrl });
         return;
       } catch (err) {
         if (err instanceof Error && err.name === 'AbortError') return;
       }
     }
-    await copyText(shareText, '已复制应用分享文案与直链');
+    await copyText(shareText, '已复制应用分享链接');
   };
 
   const handleToggleGhFav = (hit: GitHubRepoHit) => {
@@ -480,32 +477,7 @@ export default function AppsHub() {
             </div>
           </div>
 
-          <div className="shrink-0 flex items-center gap-1.5">
-            <button
-              type="button"
-              aria-label={isFav ? '取消收藏应用' : '收藏应用'}
-              onClick={(e) => handleToggleFav(e, app)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-medium transition-colors ${
-                popId === app.canonicalId ? 'nw-pop' : ''
-              }`}
-              style={
-                isFav
-                  ? {
-                      backgroundColor: 'var(--nw-gold-soft)',
-                      borderColor: 'var(--nw-gold-border)',
-                      color: 'var(--nw-gold)'
-                    }
-                  : {
-                      backgroundColor: 'var(--nw-surface)',
-                      borderColor: 'var(--nw-border)',
-                      color: 'var(--nw-muted)'
-                    }
-              }
-            >
-              <Bookmark size={12} fill={isFav ? 'currentColor' : 'none'} />
-              <span>{isFav ? '已收藏' : '收藏'}</span>
-            </button>
-
+          <div className="shrink-0">
             <button
               type="button"
               onClick={() => setActiveApp(app)}
@@ -534,9 +506,9 @@ export default function AppsHub() {
               : ''}
           </span>
 
-          <div className="shrink-0 flex items-center gap-2">
+          <div className="shrink-0 flex items-center gap-1.5">
             {typeof app.stars === 'number' && app.stars > 0 && (
-              <span className="nw-num">{app.stars.toLocaleString()} 星标</span>
+              <span className="nw-num mr-0.5">{app.stars.toLocaleString()} 星标</span>
             )}
             <button
               type="button"
@@ -551,6 +523,30 @@ export default function AppsHub() {
             >
               <Share2 size={11} />
               <span>分享</span>
+            </button>
+            <button
+              type="button"
+              aria-label={isFav ? '取消收藏应用' : '收藏应用'}
+              onClick={(e) => handleToggleFav(e, app)}
+              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-medium transition-colors ${
+                popId === app.canonicalId ? 'nw-pop' : ''
+              }`}
+              style={
+                isFav
+                  ? {
+                      backgroundColor: 'var(--nw-gold-soft)',
+                      borderColor: 'var(--nw-gold-border)',
+                      color: 'var(--nw-gold)'
+                    }
+                  : {
+                      backgroundColor: 'var(--nw-surface)',
+                      borderColor: 'var(--nw-border)',
+                      color: 'var(--nw-text)'
+                    }
+              }
+            >
+              <Bookmark size={11} fill={isFav ? 'currentColor' : 'none'} />
+              <span>{isFav ? '已收藏' : '收藏'}</span>
             </button>
           </div>
         </div>
@@ -608,6 +604,22 @@ export default function AppsHub() {
             );
           })}
         </div>
+
+        {activeTab === 'trending' && (
+          <button
+            type="button"
+            aria-label="切换应用排序方式"
+            onClick={() => setSortBy((s) => (s === 'stars' ? 'updated' : 'stars'))}
+            className="shrink-0 px-2.5 py-1 rounded-full border text-xs font-medium transition-colors"
+            style={{
+              backgroundColor: 'var(--nw-surface)',
+              borderColor: 'var(--nw-border)',
+              color: 'var(--nw-text)'
+            }}
+          >
+            {sortBy === 'updated' ? '按时间' : '按热度'}
+          </button>
+        )}
       </div>
 
       {/* 站内搜索 + GitHub 公开搜索栏 */}
@@ -828,54 +840,39 @@ export default function AppsHub() {
         </div>
       )}
 
-      {/* 分类快速筛选与排序切换（高星热门） */}
+      {/* 二级分类快速筛选（高星热门，无右侧排序遮挡） */}
       {activeTab === 'trending' && (
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex-1 flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
-            {(['all', 'media', 'tool', 'proxy', 'game', 'other'] as const)
-              .filter((c) => c === 'all' || categoryCounts[c] > 0)
-              .map((cat) => {
-                const active = selectedCategory === cat;
-                const label = cat === 'all' ? '全部分类' : APP_CATEGORY_META[cat].label;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat)}
-                    className="shrink-0 px-2.5 py-1 rounded-full border text-xs transition-colors"
-                    style={
-                      active
-                        ? {
-                            backgroundColor: 'var(--nw-gold-soft)',
-                            borderColor: 'var(--nw-gold-border)',
-                            color: 'var(--nw-gold)',
-                            fontWeight: 600
-                          }
-                        : {
-                            backgroundColor: 'var(--nw-card)',
-                            borderColor: 'var(--nw-border)',
-                            color: 'var(--nw-muted)'
-                          }
-                    }
-                  >
-                    {label} ({categoryCounts[cat]})
-                  </button>
-                );
-              })}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setSortBy((s) => (s === 'stars' ? 'updated' : 'stars'))}
-            className="shrink-0 px-2.5 py-1 rounded-full border text-xs font-medium"
-            style={{
-              backgroundColor: 'var(--nw-surface)',
-              borderColor: 'var(--nw-border)',
-              color: 'var(--nw-text)'
-            }}
-          >
-            {sortBy === 'updated' ? '最近更新' : '默认排序'}
-          </button>
+        <div className="flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
+          {(['all', 'media', 'tool', 'proxy', 'game', 'other'] as const)
+            .filter((c) => c === 'all' || categoryCounts[c] > 0)
+            .map((cat) => {
+              const active = selectedCategory === cat;
+              const label = cat === 'all' ? '全部分类' : APP_CATEGORY_META[cat].label;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className="shrink-0 px-2.5 py-1 rounded-full border text-xs transition-colors"
+                  style={
+                    active
+                      ? {
+                          backgroundColor: 'var(--nw-gold-soft)',
+                          borderColor: 'var(--nw-gold-border)',
+                          color: 'var(--nw-gold)',
+                          fontWeight: 600
+                        }
+                      : {
+                          backgroundColor: 'var(--nw-card)',
+                          borderColor: 'var(--nw-border)',
+                          color: 'var(--nw-muted)'
+                        }
+                  }
+                >
+                  {label} ({categoryCounts[cat]})
+                </button>
+              );
+            })}
         </div>
       )}
 
@@ -923,11 +920,48 @@ export default function AppsHub() {
       {/* Tab 1: 高星热门 */}
       {!loading && !error && activeTab === 'trending' && (
         <div className="space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-1 text-xs" style={{ color: 'var(--nw-muted)' }}>
+          <div className="flex items-center justify-between gap-2 text-xs" style={{ color: 'var(--nw-muted)' }}>
             <span>
-              共 {trendingApps.length} 款（按星标与最近更新排列）
+              共 {trendingApps.length} 款（{sortBy === 'updated' ? '最近更新优先' : '高星热度优先'}）
             </span>
-            <span>{platform === 'android' ? '安卓平台（开源热榜 + 自填源）' : 'iOS 平台'}</span>
+            <div
+              role="group"
+              aria-label="快速切换应用平台"
+              className="inline-flex rounded-full p-0.5 border shrink-0"
+              style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+            >
+              {(
+                [
+                  { id: 'ios', label: 'iOS' },
+                  { id: 'android', label: '安卓' }
+                ] as const
+              ).map((opt) => {
+                const active = platform === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => {
+                      if (platform === opt.id) return;
+                      savePrefs({ platform: opt.id });
+                      showToast(opt.id === 'ios' ? '已切换至 iOS 应用' : '已切换至安卓应用');
+                    }}
+                    className="px-2.5 py-0.5 rounded-full text-[11px] transition-colors"
+                    style={
+                      active
+                        ? {
+                            backgroundColor: 'var(--nw-gold)',
+                            color: 'var(--nw-gold-fg)',
+                            fontWeight: 600
+                          }
+                        : { color: 'var(--nw-muted)' }
+                    }
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {trendingApps.length === 0 ? (

@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T11:26:43.062Z",
+  "updatedAt": "2026-12-18T12:02:09.935Z",
   "month": "2026-12",
   "items": [
     {
@@ -277,7 +277,7 @@
       "category": "app",
       "platform": "android",
       "title": "Obtainium v1.7.6 同步动态",
-      "summary": "Obtainium（安卓开源）保持活跃维护：直接跟踪 GitHub / GitLab 等开源仓库 Release，不用等商店上架就能收应用更新提醒。",
+      "summary": "直接跟踪 GitHub / GitLab 等开源仓库 Release，不用等商店上架就能收应用更新提醒。",
       "keyPoints": [
         "版本与状态：v1.7.6",
         "GitHub 星标：22,743 Stars"
@@ -427,7 +427,7 @@
       "category": "app",
       "platform": "ios",
       "title": "AnimeFlow v2.8.1 发布更新",
-      "summary": "AnimeFlow（iOS）同步新版本 v2.8.1：跨平台动漫视频播放器，支持多数据源、实时 4K 超分辨率与弹幕",
+      "summary": "跨平台动漫视频播放器，支持多数据源、实时 4K 超分辨率与弹幕",
       "keyPoints": [
         "最新版本：v2.8.1",
         "应用说明：跨平台动漫视频播放器，支持多数据源、实时 4K 超分辨率与弹幕"
@@ -479,7 +479,7 @@
       "category": "app",
       "platform": "ios",
       "title": "小浣熊阅读 v0.1.26 发布更新",
-      "summary": "小浣熊阅读（iOS）同步新版本 v0.1.26：搜书快一点，读书舒服一点",
+      "summary": "搜书快一点，读书舒服一点",
       "keyPoints": [
         "最新版本：v0.1.26",
         "应用说明：搜书快一点，读书舒服一点"
@@ -505,7 +505,7 @@
       "category": "app",
       "platform": "ios",
       "title": "Jellume v1.26.2 发布更新",
-      "summary": "Jellume（iOS）同步新版本 v1.26.2：Jellyfin 和 Emby 媒体库客户端",
+      "summary": "Jellyfin 和 Emby 媒体库客户端",
       "keyPoints": [
         "最新版本：v1.26.2",
         "应用说明：Jellyfin 和 Emby 媒体库客户端"
@@ -708,7 +708,7 @@
       "category": "app",
       "platform": "android",
       "title": "Dolphin Emulator 近期仓库更新 同步动态",
-      "summary": "Dolphin Emulator（安卓开源）保持活跃维护：开源 GameCube 与 Wii 经典主机模拟器，高帧率兼容且支持存档随时同步。",
+      "summary": "开源 GameCube 与 Wii 经典主机模拟器，高帧率兼容且支持存档随时同步。",
       "keyPoints": [
         "版本与状态：近期仓库更新",
         "GitHub 星标：15,982 Stars"
@@ -734,7 +734,7 @@
       "category": "app",
       "platform": "ios",
       "title": "APP v3.2.2 发布更新",
-      "summary": "APP（iOS）同步新版本 v3.2.2：iOS 应用下载与签名工具",
+      "summary": "iOS 应用下载与签名工具",
       "keyPoints": [
         "最新版本：v3.2.2",
         "应用说明：iOS 应用下载与签名工具"
@@ -784,7 +784,7 @@
       "category": "app",
       "platform": "ios",
       "title": "BitChord v1.3 发布更新",
-      "summary": "BitChord（iOS）同步新版本 v1.3：Open-source YouTube Music client for iPhone and iPad",
+      "summary": "Open-source YouTube Music client for iPhone and iPad",
       "keyPoints": [
         "最新版本：v1.3",
         "应用说明：Open-source YouTube Music client for iPhone and iPad"
@@ -857,7 +857,7 @@
       "category": "app",
       "platform": "ios",
       "title": "azusa-player v2026.12.17 发布更新",
-      "summary": "azusa-player（iOS）同步新版本 v2026.12.17：听 B 站音乐的播放器",
+      "summary": "听 B 站音乐的播放器",
       "keyPoints": [
         "最新版本：v2026.12.17",
         "应用说明：听 B 站音乐的播放器"
@@ -908,7 +908,7 @@
       "category": "app",
       "platform": "ios",
       "title": "NeoFreeBird v12.53 发布更新",
-      "summary": "NeoFreeBird（iOS）同步新版本 v12.53：Modified Twitter with classic branding and QoL tweaks",
+      "summary": "Modified Twitter with classic branding and QoL tweaks",
       "keyPoints": [
         "最新版本：v12.53",
         "应用说明：Modified Twitter with classic branding and QoL tweaks"
@@ -961,7 +961,7 @@
       "category": "app",
       "platform": "ios",
       "title": "Getipa v1.3.3 发布更新",
-      "summary": "Getipa（iOS）同步新版本 v1.3.3：Getipa — iOS IPA 商店客户端：浏览 GitHub Release 中的 IPA，一键转入 LCSign",
+      "summary": "Getipa — iOS IPA 商店客户端：浏览 GitHub Release 中的 IPA，一键转入 LCSign",
       "keyPoints": [
         "最新版本：v1.3.3",
         "应用说明：Getipa — iOS IPA 商店客户端：浏览 GitHub Release 中的 IPA，一键转入 LCSign"
@@ -985,7 +985,7 @@
       "category": "app",
       "platform": "ios",
       "title": "Opaline v1.13.0 发布更新",
-      "summary": "Opaline（iOS）同步新版本 v1.13.0：YouTube client for iOS 12+",
+      "summary": "YouTube client for iOS 12+",
       "keyPoints": [
         "最新版本：v1.13.0",
         "应用说明：YouTube client for iOS 12+"
@@ -1035,7 +1035,7 @@
       "category": "app",
       "platform": "ios",
       "title": "BiliSail v1.3.3 发布更新",
-      "summary": "BiliSail（iOS）同步新版本 v1.3.3：专注观看体验的跨平台 BiliBili 第三方客户端",
+      "summary": "专注观看体验的跨平台 BiliBili 第三方客户端",
       "keyPoints": [
         "最新版本：v1.3.3",
         "应用说明：专注观看体验的跨平台 BiliBili 第三方客户端"
@@ -1061,7 +1061,7 @@
       "category": "app",
       "platform": "android",
       "title": "Tailscale Android v1.106.7-t6e0a772fa-gcadacfb78 同步动态",
-      "summary": "Tailscale Android（安卓开源）保持活跃维护：零公网 IP 打洞组网工具，手机出门在外也能直接加密访问家里飞牛 NAS 与 Emby。",
+      "summary": "零公网 IP 打洞组网工具，手机出门在外也能直接加密访问家里飞牛 NAS 与 Emby。",
       "keyPoints": [
         "版本与状态：v1.106.7-t6e0a772fa-gcadacfb78",
         "GitHub 星标：3,079 Stars"
@@ -1403,7 +1403,7 @@
       "platform": "ios",
       "title": "VeneraNext v1.20.1 发布更新",
       "updateSummary": "v1.20.1 · 跨平台漫画阅读器",
-      "summary": "VeneraNext（iOS）同步新版本 v1.20.1：跨平台漫画阅读器",
+      "summary": "跨平台漫画阅读器（包体约 21.1 MB）",
       "keyPoints": [
         "当前版本：v1.20.1 · 包体 21.1 MB",
         "项目热度：2,937 Stars",
@@ -1500,7 +1500,7 @@
       "category": "app",
       "platform": "android",
       "title": "Shattered Pixel Dungeon v4.0.4 同步动态",
-      "summary": "Shattered Pixel Dungeon（安卓开源）保持活跃维护：经典开源像素风 Roguelike 地牢冒险游戏，单局节奏明快、零内购纯策略。",
+      "summary": "经典开源像素风 Roguelike 地牢冒险游戏，单局节奏明快、零内购纯策略。",
       "keyPoints": [
         "版本与状态：v4.0.4",
         "GitHub 星标：6,978 Stars"
@@ -1527,7 +1527,7 @@
       "platform": "ios",
       "title": "Provenance valpha 发布更新",
       "updateSummary": "valpha · 在 iPhone 上玩老游戏机的模拟器",
-      "summary": "Provenance（iOS）同步新版本 valpha：在 iPhone 上玩老游戏机的模拟器",
+      "summary": "在 iPhone 上玩老游戏机的模拟器",
       "keyPoints": [
         "当前版本：valpha · 包体 1154.1 MB",
         "项目热度：6,439 Stars",
@@ -1553,7 +1553,7 @@
       "category": "app",
       "platform": "android",
       "title": "PPSSPP v2.0.1 同步动态",
-      "summary": "PPSSPP（安卓开源）保持活跃维护：口碑极佳的开源 PSP 高清模拟器，支持 Vulkan 渲染、倍线画质与蓝牙手柄映射。",
+      "summary": "口碑极佳的开源 PSP 高清模拟器，支持 Vulkan 渲染、倍线画质与蓝牙手柄映射。",
       "keyPoints": [
         "版本与状态：v2.0.1",
         "GitHub 星标：15,312 Stars"
@@ -1579,7 +1579,7 @@
       "category": "app",
       "platform": "android",
       "title": "Breezy Weather v6.2.3 同步动态",
-      "summary": "Breezy Weather（安卓开源）保持活跃维护：高颜值 Material You 开源天气应用，支持全球多数据源与桌面精简小组件。",
+      "summary": "高颜值 Material You 开源天气应用，支持全球多数据源与桌面精简小组件。",
       "keyPoints": [
         "版本与状态：v6.2.3",
         "GitHub 星标：12,414 Stars"
@@ -1606,7 +1606,7 @@
       "platform": "ios",
       "title": "OpenUU v0.12.3 发布更新",
       "updateSummary": "v0.12.3 · 开源小工具，详情看项目主页",
-      "summary": "OpenUU（iOS）同步新版本 v0.12.3：开源小工具，详情看项目主页",
+      "summary": "开源小工具，详情看项目主页（包体约 12.5 MB）",
       "keyPoints": [
         "当前版本：v0.12.3 · 包体 12.5 MB",
         "项目热度：3,113 Stars",
@@ -1632,7 +1632,7 @@
       "category": "app",
       "platform": "android",
       "title": "Ente Auth vente-cli-v0.4.9 同步动态",
-      "summary": "Ente Auth（安卓开源）保持活跃维护：端到端加密且支持离线使用的开源 2FA 验证器，换手机时不必再逐个扫码重绑。",
+      "summary": "端到端加密且支持离线使用的开源 2FA 验证器，换手机时不必再逐个扫码重绑。",
       "keyPoints": [
         "版本与状态：vente-cli-v0.4.9",
         "开源项目直链发布，可在应用页查看历史或一键跳转 Release"
@@ -1771,10 +1771,10 @@
       "category": "docker",
       "title": "emby/embyserver 容器镜像同步更新",
       "updateSummary": "官方镜像同步构建 · 累计拉取 2.7亿",
-      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建（当前累计拉取 267,967,489 次）。",
+      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建（当前累计拉取 267,968,433 次）。",
       "keyPoints": [
         "镜像标识：emby/embyserver",
-        "累计拉取：267,967,489 次 · 5,053 Stars",
+        "累计拉取：267,968,433 次 · 5,053 Stars",
         "建议结合只读目录挂载与反代安全使用，前往私服可复制 Compose。"
       ],
       "background": "由 Docker Hub 配置化订阅源监测镜像更新动态。",
@@ -1788,7 +1788,7 @@
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
       "stars": 5053,
-      "pulls": 267967489,
+      "pulls": 267968433,
       "popularityScore": 9267,
       "publishedAt": "2026-12-15T21:34:47.290966Z",
       "targetId": "docker:emby",
@@ -1799,7 +1799,7 @@
       "category": "app",
       "platform": "android",
       "title": "Syncthing-Fork v2.2.0.2 同步动态",
-      "summary": "Syncthing-Fork（安卓开源）保持活跃维护：安卓端开源点对点文件同步客户端，支持按 Wi-Fi 与充电条件自动增量备份照片到 NAS。",
+      "summary": "安卓端开源点对点文件同步客户端，支持按 Wi-Fi 与充电条件自动增量备份照片到 NAS。",
       "keyPoints": [
         "版本与状态：v2.2.0.2",
         "开源项目直链发布，可在应用页查看历史或一键跳转 Release"
@@ -1823,7 +1823,7 @@
       "category": "app",
       "platform": "android",
       "title": "VLC for Android 近期仓库更新 同步动态",
-      "summary": "VLC for Android（安卓开源）保持活跃维护：全能开源本地与局域网视频播放器，通吃 SMB/WebDAV 与各类高清编码格式。",
+      "summary": "全能开源本地与局域网视频播放器，通吃 SMB/WebDAV 与各类高清编码格式。",
       "keyPoints": [
         "版本与状态：近期仓库更新",
         "GitHub 星标：4,222 Stars"
@@ -1894,7 +1894,7 @@
       "platform": "ios",
       "title": "TwinDesk v3.3.5 发布更新",
       "updateSummary": "v3.3.5 · Use your iPhone and your computers",
-      "summary": "TwinDesk（iOS）同步新版本 v3.3.5：Use your iPhone and your computers as one desk",
+      "summary": "Use your iPhone and your computers as one desk",
       "keyPoints": [
         "当前版本：v3.3.5 · 包体 4.3 MB",
         "项目热度：6,694 Stars",
@@ -1943,7 +1943,7 @@
       "platform": "ios",
       "title": "Breeze v3.1.4 发布更新",
       "updateSummary": "v3.1.4 · 使用 Flutter 开发的插件化漫画阅读器",
-      "summary": "Breeze（iOS）同步新版本 v3.1.4：使用 Flutter 开发的插件化漫画阅读器",
+      "summary": "使用 Flutter 开发的插件化漫画阅读器（包体约 27.8 MB）",
       "keyPoints": [
         "当前版本：v3.1.4 · 包体 27.8 MB",
         "项目热度：3,397 Stars",
@@ -1992,7 +1992,7 @@
       "platform": "android",
       "title": "KeePassDX v4.6.2 同步动态",
       "updateSummary": "v4.6.2 · 完全离线的开源 KeePass 数据库客户端，支持生物识别解锁与本地",
-      "summary": "KeePassDX（安卓开源）保持活跃维护：完全离线的开源 KeePass 数据库客户端，支持生物识别解锁与本地密钥文件。",
+      "summary": "完全离线的开源 KeePass 数据库客户端，支持生物识别解锁与本地密钥文件。（APK 体积约 15.6 MB）",
       "keyPoints": [
         "版本与包体：v4.6.2 · 15.6 MB",
         "GitHub 星标：7,938 Stars",
@@ -2073,7 +2073,7 @@
       "platform": "ios",
       "title": "文析助手 v2.6.0+260 发布更新",
       "updateSummary": "v2.6.0+260 · 解析网盘链接、不用开会员的工具",
-      "summary": "文析助手（iOS）同步新版本 v2.6.0+260：解析网盘链接、不用开会员的工具",
+      "summary": "解析网盘链接、不用开会员的工具（包体约 38.5 MB）",
       "keyPoints": [
         "当前版本：v2.6.0+260 · 包体 38.5 MB",
         "项目热度：2,908 Stars",

@@ -249,9 +249,11 @@ export interface CustomSource {
 
 export type ThemeMode = 'dark' | 'light' | 'system';
 export type OnboardingStatus = 'pending' | 'done' | 'skipped';
+export type AppIconTheme = 'pro' | 'piggy';
 
 export interface UserPrefs {
   theme: ThemeMode;
+  appIcon?: AppIconTheme;
   platform: Platform;
   onboarding: {
     appsIos: OnboardingStatus;

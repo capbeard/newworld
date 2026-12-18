@@ -44,6 +44,7 @@ import {
 } from '@/lib/storage';
 import { isSafeHttpsUrl, sanitizeHttpsUrl } from '@/lib/url';
 import type {
+  AppIconTheme,
   CustomSource,
   FavoriteRecord,
   FeedItem,
@@ -475,7 +476,7 @@ export default function MePanel() {
     showToast(`当前已是最新版本 v${latest.appVersion}`);
   };
 
-  const appVersion = siteConfig?.appVersion || '1.8.0';
+  const appVersion = siteConfig?.appVersion || '1.9.0';
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig?.repoUrl);
   const safeGroupUrl = sanitizeHttpsUrl(
     siteConfig?.telegramGroupUrl || siteConfig?.telegramFeedbackUrl
@@ -1111,6 +1112,70 @@ export default function MePanel() {
                           }
                         >
                           {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* 应用图标切换（专业门光 vs 一家三口萌系小猪） */}
+                <div
+                  className="pt-3 border-t space-y-2.5"
+                  style={{ borderColor: 'var(--nw-border)' }}
+                >
+                  <div>
+                    <div className="text-sm font-semibold">修改图标</div>
+                    <div style={{ color: 'var(--nw-muted)' }}>切换顶部品牌标识与桌面快捷图标风格</div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    {(
+                      [
+                        {
+                          id: 'pro',
+                          label: '专业门光',
+                          desc: '集装箱玻璃方框',
+                          src: '/icons/icon-192.png'
+                        },
+                        {
+                          id: 'piggy',
+                          label: '一家三口小猪',
+                          desc: '治愈萌系风格',
+                          src: '/icons/themes/piggy.svg'
+                        }
+                      ] as const
+                    ).map((opt) => {
+                      const active = (prefs.appIcon || 'pro') === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => {
+                            savePrefs({ appIcon: opt.id as AppIconTheme });
+                            showToast(`已切换为「${opt.label}」图标`);
+                          }}
+                          className="flex items-center gap-2.5 p-2.5 rounded-2xl border text-left transition-colors"
+                          style={{
+                            backgroundColor: active ? 'var(--nw-gold-soft)' : 'var(--nw-surface)',
+                            borderColor: active ? 'var(--nw-gold-border)' : 'var(--nw-border)'
+                          }}
+                        >
+                          <img
+                            src={opt.src}
+                            alt={opt.label}
+                            className="w-10 h-10 rounded-xl border object-cover shrink-0"
+                            style={{ borderColor: 'var(--nw-border)' }}
+                          />
+                          <div className="min-w-0">
+                            <div
+                              className="font-semibold truncate"
+                              style={{ color: active ? 'var(--nw-gold)' : 'var(--nw-text)' }}
+                            >
+                              {opt.label}
+                            </div>
+                            <div className="text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
+                              {opt.desc}
+                            </div>
+                          </div>
                         </button>
                       );
                     })}
