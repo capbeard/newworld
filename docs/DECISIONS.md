@@ -96,3 +96,7 @@
 - 来源图标本地化与安全白名单：`public/icons/sources/` 内置 14 个经 48px 压缩优化的来源图标，全面替代大体积/外链不稳的远程 favicon（如 584 KB 级外链图），并通过 `sanitizeAvatarSrc` 仅放行 `/icons/...` 同源路径与 `https://`；`sync-feed.mjs` 停止写入冗余字段 `channelAvatar`。
 - React 岛分包与 `/me` 按需加载：`AppsHub` 拆分出 `apps/AppDetailModal`、`apps/CustomSourcesPanel`、`apps/EnhancementsPanel` 及 `OnboardingModal` 懒加载并延迟获取 `enhancements.json`；`MePanel` 拆分 `me/MeModals` 懒加载并改为仅在存在对应收藏时拉取 `ios`/`android`/`docker` 目录（打开动态回顾抽屉时才按需拉取 `latest.json`）；`SelfhostHub` 懒加载 `CuratedServicesSection` 与 `OnboardingModal`。
 - 数据去重与链接巡检：`public/data/projects/docker.json` 从源码移除，通过静态路由 `src/pages/data/projects/docker.json.ts` 与 `public/data/apps/docker.json` 同源生成；新增 `scripts/pipeline/check-links.mjs`（`npm run pipeline:check`）执行 HEAD + Range GET 可用性检查；预埋可选 `GEMINI_API_KEY` 摘要润色钩子，未配 Key 时零阻塞跳过；`sw.js` 升级 `nw-cache-v15`。
+
+## 2026-12-18 HTML 清洗加固与 Cloudflare Web Analytics 接入定稿（v1.3.1）
+- 信息流摘要双重清洗：`sync-feed.mjs` 将原先「先剥标签再解 `&lt;`」的顺序反转为先两轮实体解码再剥除 `<script>`/`<style>`、HTML 标签与尾端截断标签残片，同时清洗主列表、月度归档并重新生成受污染的 `updateSummary`；前端 `src/lib/data.ts` 增加 `cleanPlainText` 兜底清洗，`sw.js` 升级 `nw-cache-v16`。
+- Cloudflare Web Analytics 统计 Beacon 注入槽：`AppLayout.astro` 统一支持 `PUBLIC_CF_BEACON_TOKEN` 环境变量及 `public/data/config/site.json` 中 `analytics.cfBeaconToken`（十六进制格式校验），命中有效 Token 时在 `</body>` 前自动注入 `https://static.cloudflareinsights.com/beacon.min.js`（`data-cf-beacon`）；仓库内保留空字符串不写入假 Token。

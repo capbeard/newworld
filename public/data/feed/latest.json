@@ -1,12 +1,357 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T07:39:20.317Z",
+  "updatedAt": "2026-12-18T08:22:14.130Z",
   "archives": [
     "2026-12",
     "2026-11",
     "2026-10"
   ],
   "items": [
+    {
+      "id": "rss-rss-oschina-38aced6afb88",
+      "category": "news",
+      "title": "qData 开源主数据平台（qData-mdm） v1.0.5 发布：新增自动调度配置方式，完善模型管理与申请操",
+      "updateSummary": "qData 开源主数据平台 v1.0.5 正式发布",
+      "summary": "qData 开源主数据平台 v1.0.5 正式发布。 本次更新涉及数据接入、模型管理及主数据管理三大模块，重点优化任务调度配置，完善模型修改限制，并精简申请页面操作指引，进一步提升平台日常管理的便捷性。 开源地址： https://gitee.com/qiantongtech/q",
+      "keyPoints": [
+        "qData 开源主数据平台 v1.0.5 正式发布。 本次更新涉及数据接入、模型管理及主数据管理三大模块，重点优化任务调度配置，完善模型修改限制，并精简申请页面操作指引，进一步提升",
+        "来自 开源中国 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-oschina",
+          "name": "开源中国",
+          "url": "https://www.oschina.net/news/504392"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/oschina.png",
+      "sourceType": "rss",
+      "popularityScore": 1000,
+      "publishedAt": "2026-12-18T08:14:46.000Z"
+    },
+    {
+      "id": "rss-rss-oschina-a90792959652",
+      "category": "news",
+      "title": "VirtualBox 前开发者正考虑创建 fork 分支，以避免它“消亡”",
+      "updateSummary": "\"我们为过去二十年里做出来的东西感到自豪，不想看着它消失",
+      "summary": "\"我们为过去二十年里做出来的东西感到自豪，不想看着它消失。\" 说这句话的人是 Alexander Eichner，一名前 VirtualBox 开发者。12 月 17 日，他把这段话发在了 VirtualBox 官方仓库的 issue #1053 下面。 这条 issue 就是上",
+      "keyPoints": [
+        "\"我们为过去二十年里做出来的东西感到自豪，不想看着它消失。\" 说这句话的人是 Alexander Eichner，一名前 VirtualBox 开发者。12 月 17 日，他把这段",
+        "来自 开源中国 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-oschina",
+          "name": "开源中国",
+          "url": "https://www.oschina.net/news/504391/virtualbox-fork-likely"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/oschina.png",
+      "sourceType": "rss",
+      "popularityScore": 880,
+      "publishedAt": "2026-12-18T08:05:06.000Z"
+    },
+    {
+      "id": "rss-rss-appinn-4701a83610ce",
+      "category": "news",
+      "title": "10 月埋雷，12 月安全更新失败，微软建议用户重装系统[Windows 11]",
+      "updateSummary": "青小蛙表示也是第一次听微软说，建议重装系统的",
+      "summary": "青小蛙表示也是第一次听微软说，建议重装系统的。 12 月 16 日，微软更新了 Windows 11 已知问题公告，确认今年 10 月份的一次系统更新，导致部分用户无法安装 12 月份的安全更新，甚至",
+      "keyPoints": [
+        "青小蛙表示也是第一次听微软说，建议重装系统的。 12 月 16 日，微软更新了 Windows 11 已知问题公告，确认今年 10 月份的一次系统更新，导致部分用户无法安装 12",
+        "来自 小众软件 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-appinn",
+          "name": "小众软件",
+          "url": "https://www.appinn.com/windows-11-update-error-0x800f081f/"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/appinn.png",
+      "sourceType": "rss",
+      "popularityScore": 1000,
+      "publishedAt": "2026-12-18T08:02:19.000Z"
+    },
+    {
+      "id": "rss-rss-landian-2be4e5430ac3",
+      "category": "news",
+      "title": "编程软件OpenCode桌面版放弃Electron 基于Rust重构大幅度提高性能",
+      "updateSummary": "#软件资讯 开源 AI 编程工具 OpenCode 桌面版放弃 Electron，使用 Rust",
+      "summary": "#软件资讯 开源 AI 编程工具 OpenCode 桌面版放弃 Electron，使用 Rust 语言重构并大幅度提高性能。开发团队称部分特性性能提高 100 倍 (例如前端界面的首次绘制时间)，内存占用也大幅度下降。100 倍性能提升多少有些夸张，不过换成 Rust 后整个包袱",
+      "keyPoints": [
+        "#软件资讯 开源 AI 编程工具 OpenCode 桌面版放弃 Electron，使用 Rust 语言重构并大幅度提高性能。开发团队称部分特性性能提高 100 倍 (例如前端界面的",
+        "来自 蓝点网 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156158.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 1000,
+      "publishedAt": "2026-12-18T08:00:00.000Z"
+    },
+    {
+      "id": "rss-rss-ithome-cba86e29df47",
+      "category": "news",
+      "title": "上汽奥迪 E7X 旗舰 quattro 冰火庆典版上市，限时价 36.0888 万元",
+      "updateSummary": "IT之家 12 月 18 日消息，上汽奥迪今日宣布推出奥迪 E7X 旗舰 quattro 冰火庆",
+      "summary": "IT之家 12 月 18 日消息，上汽奥迪今日宣布推出奥迪 E7X 旗舰 quattro 冰火庆典版，限时臻享价 36.0888 万元。先锋 quattro 车型同步开放冰火庆典限定涂装，涂装指导价 9000 元，限时选装价 1088 元。 官方同步推出限时尊享权益，包括价值 8",
+      "keyPoints": [
+        "IT之家 12 月 18 日消息，上汽奥迪今日宣布推出奥迪 E7X 旗舰 quattro 冰火庆典版，限时臻享价 36.0888 万元。先锋 quattro 车型同步开放冰火庆典限",
+        "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/142.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "rss",
+      "popularityScore": 1000,
+      "publishedAt": "2026-12-18T07:59:11.000Z"
+    },
+    {
+      "id": "rss-rss-ithome-acb82c0eefdd",
+      "category": "news",
+      "title": "奕境 X9 两个月累计交付破万台：满配华为乾崑全栈智能，27.98 万元起",
+      "updateSummary": "IT之家 12 月 18 日消息，奕境汽车今日宣布，自 10 月 18 日批量交付起， 奕境 X",
+      "summary": "IT之家 12 月 18 日消息，奕境汽车今日宣布，自 10 月 18 日批量交付起， 奕境 X9 累计交付破 10000 台 。 连续两月霸榜 30-40 万增程大型 SUV NO.1 连续两月荣获 30 万以上增程全品类车型 NO.3 据IT之家此前报道，9 月 24 日，",
+      "keyPoints": [
+        "IT之家 12 月 18 日消息，奕境汽车今日宣布，自 10 月 18 日批量交付起， 奕境 X9 累计交付破 10000 台 。 连续两月霸榜 30-40 万增程大型 SUV N",
+        "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/140.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "rss",
+      "popularityScore": 880,
+      "publishedAt": "2026-12-18T07:59:00.000Z"
+    },
+    {
+      "id": "rss-rss-ithome-bb5cf406aa84",
+      "category": "news",
+      "title": "Counterpoint 调查：当购机预算增加时，60% 中国受访消费者仍会全款支付，高于其他受访市场",
+      "updateSummary": "IT之家 12 月 18 日消息，Counterpoint Research 于 12 月 11",
+      "summary": "IT之家 12 月 18 日消息，Counterpoint Research 于 12 月 11 日发布的 智能手机消费者调查 结果显示，面对心仪机型涨价，中国受访消费者考虑购买二手手机的比例低于其他受访市场；若下一部手机的购机预算增加，中国受访消费者表现出更强的全款支付偏好。",
+      "keyPoints": [
+        "IT之家 12 月 18 日消息，Counterpoint Research 于 12 月 11 日发布的 智能手机消费者调查 结果显示，面对心仪机型涨价，中国受访消费者考虑购买二",
+        "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/128.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "rss",
+      "popularityScore": 760,
+      "publishedAt": "2026-12-18T07:54:42.000Z"
+    },
+    {
+      "id": "rss-rss-ithome-89319733837f",
+      "category": "news",
+      "title": "索尼便携式高解析度 USB 解码耳放 UAB-C200 上市，199 元",
+      "updateSummary": "IT之家 12 月 18 日消息，Sony（索尼）今日启动了便携式 USB 解码耳机放大器 UA",
+      "summary": "IT之家 12 月 18 日消息，Sony（索尼）今日启动了便携式 USB 解码耳机放大器 UAB-C200 的国行销售。这款“小尾巴”解析度达 PCM 32bit / 384kHz， 定价 199 元人民币 。 索尼表示，UAB-C200 由 Walkman 第三代“金砖”工程",
+      "keyPoints": [
+        "IT之家 12 月 18 日消息，Sony（索尼）今日启动了便携式 USB 解码耳机放大器 UAB-C200 的国行销售。这款“小尾巴”解析度达 PCM 32bit / 384kH",
+        "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/127.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "rss",
+      "popularityScore": 640,
+      "publishedAt": "2026-12-18T07:54:11.000Z"
+    },
+    {
+      "id": "rss-rss-ithome-d6c5143d931f",
+      "category": "news",
+      "title": "美国 425 亿美元宽带计划陷争议：民主党议员质疑政府偏袒马斯克 SpaceX、要求商务部 1 月 4 日前答复",
+      "updateSummary": "IT之家 12 月 18 日消息，据路透社，美国 13 名民主党参议员当地时间 12 月 17",
+      "summary": "IT之家 12 月 18 日消息，据路透社，美国 13 名民主党参议员当地时间 12 月 17 日致信美国商务部长霍华德・卢特尼克及国家电信和信息管理局（NTIA）局长阿丽埃尔・罗斯，质疑美国政府一项总额 425 亿美元 （IT之家注：现汇率约合 2,853.03 亿元人民币）",
+      "keyPoints": [
+        "IT之家 12 月 18 日消息，据路透社，美国 13 名民主党参议员当地时间 12 月 17 日致信美国商务部长霍华德・卢特尼克及国家电信和信息管理局（NTIA）局长阿丽埃尔・罗",
+        "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/121.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "rss",
+      "popularityScore": 520,
+      "publishedAt": "2026-12-18T07:53:05.000Z"
+    },
+    {
+      "id": "rss-rss-v2ex-a973871bfbc9",
+      "category": "news",
+      "title": "[Google Gemini] 时至今日，有没有封号风险低的在 Magpie 里接 Google AI 订阅的方",
+      "updateSummary": "如题",
+      "summary": "如题。 po 目前主力是用 Pi+magpie 接 Claude & GPT 订阅。因为 Pi 登陆 Google AI 账号用的是额外赠送的额度，实在是不很够用，agy cli 又实在难用且切换 client 会打断工作流，po 非常非常非常想把 Google AI 的订阅接进",
+      "keyPoints": [
+        "如题。 po 目前主力是用 Pi+magpie 接 Claude & GPT 订阅。因为 Pi 登陆 Google AI 账号用的是额外赠送的额度，实在是不很够用，agy cli",
+        "来自 V2EX 技术社区 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-v2ex",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265735#reply0"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "rss",
+      "popularityScore": 1000,
+      "publishedAt": "2026-12-18T07:52:54.000Z"
+    },
+    {
+      "id": "rss-rss-solidot-95d3dbadb960",
+      "category": "news",
+      "title": "加州警方破获价值逾 2 亿美元的英伟达芯片盗窃案",
+      "updateSummary": "在南加州发生的一起涉及一辆大型半挂卡车的高速公路追捕行动中，警方查获了价值约 2 亿美元的被盗英",
+      "summary": "在南加州发生的一起涉及一辆大型半挂卡车的高速公路追捕行动中，警方查获了价值约 2 亿美元的被盗英伟达计算芯片。警方还发现了第二辆被盗卡车，有两人遭到逮捕。警方正在判断这起盗窃案是否属于一起更大规模犯罪计划的一部分，以及是否还有其他人涉案。被捕的两名嫌疑人分别是 25 岁的 Amr",
+      "keyPoints": [
+        "在南加州发生的一起涉及一辆大型半挂卡车的高速公路追捕行动中，警方查获了价值约 2 亿美元的被盗英伟达计算芯片。警方还发现了第二辆被盗卡车，有两人遭到逮捕。警方正在判断这起盗窃案是否",
+        "来自 Solidot 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-solidot",
+          "name": "Solidot",
+          "url": "https://www.solidot.org/story?sid=86204"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/solidot.png",
+      "sourceType": "rss",
+      "popularityScore": 1000,
+      "publishedAt": "2026-12-18T07:51:10.000Z"
+    },
+    {
+      "id": "rss-rss-v2ex-0792fcec62d8",
+      "category": "news",
+      "title": "[程序员] 问下有没有好的 AI 测试方案",
+      "updateSummary": "我们是做 toC 的产品，平时上线需要回归不同版本、不同机型，还要切不同的账号，一套流程下来非常",
+      "summary": "我们是做 toC 的产品，平时上线需要回归不同版本、不同机型，还要切不同的账号，一套流程下来非常繁琐，现在有没有什么好的方案代替部分人工验证？",
+      "keyPoints": [
+        "我们是做 toC 的产品，平时上线需要回归不同版本、不同机型，还要切不同的账号，一套流程下来非常繁琐，现在有没有什么好的方案代替部分人工验证？",
+        "来自 V2EX 技术社区 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-v2ex",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265733#reply0"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "rss",
+      "popularityScore": 880,
+      "publishedAt": "2026-12-18T07:47:58.000Z"
+    },
+    {
+      "id": "rss-rss-v2ex-ae261c082155",
+      "category": "news",
+      "title": "[分享创造] 做了个卡牌游戏：职场甩锅大乱斗",
+      "updateSummary": "请忽视美术，先验证一下玩法，要是行再上引擎和美术",
+      "summary": "请忽视美术，先验证一下玩法，要是行再上引擎和美术。 https://notmyjob.wabi-craft.com/ 应该算是卡牌还是桌游呢？感觉有了 AI，比打印出来做实体验证玩法还要方便？",
+      "keyPoints": [
+        "请忽视美术，先验证一下玩法，要是行再上引擎和美术。 https://notmyjob.wabi-craft.com/ 应该算是卡牌还是桌游呢？感觉有了 AI，比打印出来做实体验证玩",
+        "来自 V2EX 技术社区 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-v2ex",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265731#reply0"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "rss",
+      "popularityScore": 760,
+      "publishedAt": "2026-12-18T07:42:10.000Z"
+    },
+    {
+      "id": "rss-rss-oschina-61dc037abe9f",
+      "category": "news",
+      "title": "开源AI终端 uniTerm v2.2 发布：新增数据库 JDBC 插件，支持任意数据库类型扩展",
+      "updateSummary": "uniTerm 是一款轻量级一站式开源终端软件",
+      "summary": "uniTerm 是一款轻量级一站式开源终端软件。整合终端、文件传输、远程桌面、数据库客户端、容器等 5 大类协议于一身，覆盖 30+ 种协议与 50+ 种数据库，安装包仅 20MB；内置可自主执行的 AI Agent，能规划并执行多轮 Shell 命令。 v2.2 最重要的更新：",
+      "keyPoints": [
+        "uniTerm 是一款轻量级一站式开源终端软件。整合终端、文件传输、远程桌面、数据库客户端、容器等 5 大类协议于一身，覆盖 30+ 种协议与 50+ 种数据库，安装包仅 20MB",
+        "来自 开源中国 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-oschina",
+          "name": "开源中国",
+          "url": "https://www.oschina.net/news/504390"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/oschina.png",
+      "sourceType": "rss",
+      "popularityScore": 760,
+      "publishedAt": "2026-12-18T07:42:01.000Z"
+    },
+    {
+      "id": "rss-rss-oschina-d3f110209707",
+      "category": "news",
+      "title": "苹果收紧 Apple 账户限制：新增 90 天换区等待期、中国大陆需绑定 +86 手机号",
+      "updateSummary": "12 月 17 日，苹果更新了《更改 Apple 账户国家或地区》的支持页面内容",
+      "summary": "12 月 17 日，苹果更新了《更改 Apple 账户国家或地区》的支持页面内容。里面关于中国大陆的两条新规则让“换区”这件事的性质变了。 第一条从改动当天起生效：要把 Apple 账户改到中国大陆，账户必须关联一个 +86 电话号码，验证码会发到那个号码。改完之后，必须等 90",
+      "keyPoints": [
+        "12 月 17 日，苹果更新了《更改 Apple 账户国家或地区》的支持页面内容。里面关于中国大陆的两条新规则让“换区”这件事的性质变了。 第一条从改动当天起生效：要把 Apple",
+        "来自 开源中国 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-oschina",
+          "name": "开源中国",
+          "url": "https://www.oschina.net/news/504389"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/oschina.png",
+      "sourceType": "rss",
+      "popularityScore": 640,
+      "publishedAt": "2026-12-18T07:41:04.000Z"
+    },
     {
       "id": "rss-rss-v2ex-3c4f815bd634",
       "category": "news",
@@ -27,11 +372,11 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "rss",
-      "popularityScore": 1000,
+      "popularityScore": 640,
       "publishedAt": "2026-12-18T07:38:44.000Z"
     },
     {
-      "id": "rss-rss-v2ex-a8d924dc98cb",
+      "id": "rss-rss-v2ex-9349bdd85ec2",
       "category": "news",
       "title": "[程序员] 独立开大坑之上架",
       "updateSummary": "国内市场建议各位在开发第一个 demo 的时候就立刻申请软著，现在申请软著的速度真的非常慢，申请",
@@ -45,12 +390,12 @@
         {
           "id": "rss-v2ex",
           "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265728#reply1"
+          "url": "https://www.v2ex.com/t/1265728#reply17"
         }
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "rss",
-      "popularityScore": 880,
+      "popularityScore": 520,
       "publishedAt": "2026-12-18T07:36:44.000Z"
     },
     {
@@ -80,10 +425,10 @@
       "id": "rss-rss-ithome-03e18fd8a302",
       "category": "news",
       "title": "46mm 教育优惠 2398 元：苹果 Apple Watch Series 12 国补京东直降",
-      "updateSummary": "<p data-vmark=\"2ea8\">苹果 Apple Watch Series 12 开售",
-      "summary": "<p data-vmark=\"2ea8\">苹果 Apple Watch Series 12 开售于 2026 年 9 月，铝金属 GPS 款定价如下：</p><ul class=\" list-paddingleft-2\"><li><p data-vmark=\"d420\">42mm",
+      "updateSummary": "苹果 Apple Watch Series 12 开售于 2026 年 9 月，铝金属 GPS 款定价如",
+      "summary": "苹果 Apple Watch Series 12 开售于 2026 年 9 月，铝金属 GPS 款定价如下： 42mm",
       "keyPoints": [
-        "<p data-vmark=\"2ea8\">苹果 Apple Watch Series 12 开售于 2026 年 9 月，铝金属 GPS 款定价如下：</p><ul class=\"",
+        "苹果 Apple Watch Series 12 开售于 2026 年 9 月，铝金属 GPS 款定价如下：",
         "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
       ],
       "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
@@ -126,10 +471,10 @@
       "id": "rss-rss-ithome-e27a28e9c97f",
       "category": "news",
       "title": "今年我国人均快递使用量将超过 145 件，总量将突破 2000 亿件再创新高",
-      "updateSummary": "<p data-vmark=\"1939\">IT之家 12 月 18 日消息，今天，国家邮政局举行",
-      "summary": "<p data-vmark=\"1939\">IT之家 12 月 18 日消息，今天，国家邮政局举行新闻发布会，发布前 11 个月邮政行业主要指标数据。今年以来我国邮政行业继续保持稳定增长。</p><p class=\"text_align-justify\" data-vmark=\"1",
+      "updateSummary": "IT之家 12 月 18 日消息，今天，国家邮政局举行新闻发布会，发布前 11 个月邮政行业主要指标数据",
+      "summary": "IT之家 12 月 18 日消息，今天，国家邮政局举行新闻发布会，发布前 11 个月邮政行业主要指标数据。今年以来我国邮政行业继续保持稳定增长。",
       "keyPoints": [
-        "<p data-vmark=\"1939\">IT之家 12 月 18 日消息，今天，国家邮政局举行新闻发布会，发布前 11 个月邮政行业主要指标数据。今年以来我国邮政行业继续保持稳定",
+        "IT之家 12 月 18 日消息，今天，国家邮政局举行新闻发布会，发布前 11 个月邮政行业主要指标数据。今年以来我国邮政行业继续保持稳定",
         "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
       ],
       "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
@@ -165,17 +510,17 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1000,
+      "popularityScore": 880,
       "publishedAt": "2026-12-18T07:30:00.000Z"
     },
     {
       "id": "rss-rss-ithome-1208c928910e",
       "category": "news",
       "title": "我国已建成世界上规模最大的寄递物流网络：前 11 个月业务量突破 2000 亿件，同比增长 3.0%",
-      "updateSummary": "<p data-vmark=\"a6f0\">IT之家 12 月 18 日消息，国家邮政局今日公布",
-      "summary": "<p data-vmark=\"a6f0\">IT之家 12 月 18 日消息，国家邮政局今日公布 2026 年 1-11 月邮政行业运行情况，IT之家整理如下：</p><p data-vmark=\"ec4f\">1—11 月，邮政行业业务收入（不包括邮政储蓄银行直接营业收入）累计完成",
+      "updateSummary": "IT之家 12 月 18 日消息，国家邮政局今日公布 2026 年 1-11 月邮政行业运行情况，IT之",
+      "summary": "IT之家 12 月 18 日消息，国家邮政局今日公布 2026 年 1-11 月邮政行业运行情况，IT之家整理如下： 1—11 月，邮政行业业务收入（不包括邮政储蓄银行直接营业收入）累计完成",
       "keyPoints": [
-        "<p data-vmark=\"a6f0\">IT之家 12 月 18 日消息，国家邮政局今日公布 2026 年 1-11 月邮政行业运行情况，IT之家整理如下：</p><p data",
+        "IT之家 12 月 18 日消息，国家邮政局今日公布 2026 年 1-11 月邮政行业运行情况，IT之家整理如下：",
         "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
       ],
       "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
@@ -195,10 +540,10 @@
       "id": "rss-rss-ithome-ed9cb954d721",
       "category": "news",
       "title": "思特威车载 CMOS 图像传感器累计出货量突破 1 亿颗，部分产品实现全流程国产化",
-      "updateSummary": "<p data-vmark=\"d3c8\">IT之家 12 月 18 日消息，思特威昨日宣布，截至",
-      "summary": "<p data-vmark=\"d3c8\">IT之家 12 月 18 日消息，思特威昨日宣布，截至 2026 年第四季度，<strong>思特威车载 CIS</strong>（IT之家注：CMOS 图像传感器）<strong>累计出货量正式突破 1 亿颗</strong>。</p>",
+      "updateSummary": "IT之家 12 月 18 日消息，思特威昨日宣布，截至 2026 年第四季度， 思特威车载 CIS （I",
+      "summary": "IT之家 12 月 18 日消息，思特威昨日宣布，截至 2026 年第四季度， 思特威车载 CIS （IT之家注：CMOS 图像传感器） 累计出货量正式突破 1 亿颗 。",
       "keyPoints": [
-        "<p data-vmark=\"d3c8\">IT之家 12 月 18 日消息，思特威昨日宣布，截至 2026 年第四季度，<strong>思特威车载 CIS</strong>（IT之",
+        "IT之家 12 月 18 日消息，思特威昨日宣布，截至 2026 年第四季度， 思特威车载 CIS （IT之",
         "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
       ],
       "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
@@ -218,10 +563,10 @@
       "id": "rss-rss-ithome-4f8ff9c3788b",
       "category": "news",
       "title": "华为“阔家族”出货量曝光：Pura X View 阔直板上市百天破 200 万台，大小阔折叠累计约 360 万台",
-      "updateSummary": "<p data-vmark=\"b7f7\">IT之家 12 月 18 日消息，@数码闲聊站 分享了",
-      "summary": "<p data-vmark=\"b7f7\">IT之家 12 月 18 日消息，@数码闲聊站 分享了截至 12 月 18 日华为“阔家族”的 sell in 出货量：<strong>Pura X View 阔直板</strong>上市 100 天，出货量突破 200 万台；<stro",
+      "updateSummary": "IT之家 12 月 18 日消息，@数码闲聊站 分享了截至 12 月 18 日华为“阔家族”的 sell",
+      "summary": "IT之家 12 月 18 日消息，@数码闲聊站 分享了截至 12 月 18 日华为“阔家族”的 sell in 出货量： Pura X View 阔直板 上市 100 天，出货量突破 200 万台；",
       "keyPoints": [
-        "<p data-vmark=\"b7f7\">IT之家 12 月 18 日消息，@数码闲聊站 分享了截至 12 月 18 日华为“阔家族”的 sell in 出货量：<strong>P",
+        "IT之家 12 月 18 日消息，@数码闲聊站 分享了截至 12 月 18 日华为“阔家族”的 sell in 出货量： P",
         "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
       ],
       "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
@@ -303,8 +648,31 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "popularityScore": 1000,
+      "popularityScore": 520,
       "publishedAt": "2026-12-18T06:54:42.000Z"
+    },
+    {
+      "id": "rss-rss-sspai-6fa364a0d6ab",
+      "category": "news",
+      "title": "受够了在隐私和手感之间做选择，我自己做了款 iOS 输入法：Lokey",
+      "updateSummary": "Lokey 是一款主打离线输入的 iOS 中文输入法，在尽可能还原原生键盘手感的同时，支持自定义",
+      "summary": "Lokey 是一款主打离线输入的 iOS 中文输入法，在尽可能还原原生键盘手感的同时，支持自定义词库、本地纠错和多种拼音输入方案。",
+      "keyPoints": [
+        "Lokey 是一款主打离线输入的 iOS 中文输入法，在尽可能还原原生键盘手感的同时，支持自定义词库、本地纠错和多种拼音输入方案。",
+        "来自 少数派 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-sspai",
+          "name": "少数派",
+          "url": "https://sspai.com/post/119798"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "rss",
+      "popularityScore": 1000,
+      "publishedAt": "2026-12-18T06:53:18.000Z"
     },
     {
       "id": "tg-zaihuapd-45856",
@@ -327,7 +695,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 4840,
+      "popularityScore": 6870,
       "publishedAt": "2026-12-18T06:52:42+00:00"
     },
     {
@@ -350,7 +718,7 @@
       ],
       "sourceAvatar": "/icons/sources/solidot.png",
       "sourceType": "rss",
-      "popularityScore": 1000,
+      "popularityScore": 880,
       "publishedAt": "2026-12-18T06:42:20.000Z"
     },
     {
@@ -442,7 +810,7 @@
       ],
       "sourceAvatar": "/icons/sources/solidot.png",
       "sourceType": "rss",
-      "popularityScore": 880,
+      "popularityScore": 760,
       "publishedAt": "2026-12-18T06:04:08.000Z"
     },
     {
@@ -488,7 +856,7 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 880,
+      "popularityScore": 760,
       "publishedAt": "2026-12-18T06:00:00.000Z"
     },
     {
@@ -518,10 +886,10 @@
       "id": "rss-rss-ithome-495a97be0a1f",
       "category": "news",
       "title": "《仁王 3》追加 DLC 第二弹“天草大乱”上线，完整版明年 1 月 28 日发售",
-      "updateSummary": "<p data-vmark=\"e4df\">IT之家 12 月 18 日消息，黑暗动作 RPG《仁",
-      "summary": "<p data-vmark=\"e4df\">IT之家 12 月 18 日消息，黑暗动作 RPG《仁王 3》昨日上线了以日本“岛原-天草之乱”为历史原型的追加 DLC 第二弹“天草大乱”。<strong>该作包含本体和两部 DLC 的完整版将于 2027 年 1 月 28 日发售</",
+      "updateSummary": "IT之家 12 月 18 日消息，黑暗动作 RPG《仁王 3》昨日上线了以日本“岛原-天草之乱”为历史原",
+      "summary": "IT之家 12 月 18 日消息，黑暗动作 RPG《仁王 3》昨日上线了以日本“岛原-天草之乱”为历史原型的追加 DLC 第二弹“天草大乱”。 该作包含本体和两部 DLC 的完整版将于 2027 年 1 月 28 日发售",
       "keyPoints": [
-        "<p data-vmark=\"e4df\">IT之家 12 月 18 日消息，黑暗动作 RPG《仁王 3》昨日上线了以日本“岛原-天草之乱”为历史原型的追加 DLC 第二弹“天草大乱",
+        "IT之家 12 月 18 日消息，黑暗动作 RPG《仁王 3》昨日上线了以日本“岛原-天草之乱”为历史原型的追加 DLC 第二弹“天草大乱",
         "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
       ],
       "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
@@ -557,17 +925,17 @@
       ],
       "sourceAvatar": "/icons/sources/solidot.png",
       "sourceType": "rss",
-      "popularityScore": 760,
+      "popularityScore": 640,
       "publishedAt": "2026-12-18T05:54:23.000Z"
     },
     {
       "id": "rss-rss-ithome-562fba82b36d",
       "category": "news",
       "title": "“软件工程师”要成历史了？微软 Copilot AI 负责人称内部正酝酿新职称",
-      "updateSummary": "<p data-vmark=\"9a6b\">IT之家 12 月 18 日消息，科技媒体 Windo",
-      "summary": "<p data-vmark=\"9a6b\">IT之家 12 月 18 日消息，科技媒体 Windows Latest 今天（12 月 18 日）发布博文，报道称微软 Copilot 负责人查尔斯 · 拉曼纳（Charles Lamanna）表示，<strong>AI 已彻底改变了软",
+      "updateSummary": "IT之家 12 月 18 日消息，科技媒体 Windows Latest 今天（12 月 18 日）发布",
+      "summary": "IT之家 12 月 18 日消息，科技媒体 Windows Latest 今天（12 月 18 日）发布博文，报道称微软 Copilot 负责人查尔斯 · 拉曼纳（Charles Lamanna）表示， AI 已彻底改变了软",
       "keyPoints": [
-        "<p data-vmark=\"9a6b\">IT之家 12 月 18 日消息，科技媒体 Windows Latest 今天（12 月 18 日）发布博文，报道称微软 Copilot",
+        "IT之家 12 月 18 日消息，科技媒体 Windows Latest 今天（12 月 18 日）发布博文，报道称微软 Copilot",
         "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
       ],
       "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
@@ -587,10 +955,10 @@
       "id": "rss-rss-ithome-234cfa05e855",
       "category": "news",
       "title": "上周还宣称“将租用 CES 史上最大展位”：消息称追觅突发退出 CES 2027，主办方被迫紧急重排",
-      "updateSummary": "<p data-vmark=\"df94\">IT之家 12 月 18 日消息，据外媒 The Ve",
-      "summary": "<p data-vmark=\"df94\">IT之家 12 月 18 日消息，据外媒 The Verge 报道，追觅（Dreame）原计划参加 2027 年国际消费电子展（CES 2027），并曾表示将租用 CES 历史上规模最大的展位。不过，<strong>该公司近日却突然宣布调",
+      "updateSummary": "IT之家 12 月 18 日消息，据外媒 The Verge 报道，追觅（Dreame）原计划参加 20",
+      "summary": "IT之家 12 月 18 日消息，据外媒 The Verge 报道，追觅（Dreame）原计划参加 2027 年国际消费电子展（CES 2027），并曾表示将租用 CES 历史上规模最大的展位。不过， 该公司近日却突然宣布调",
       "keyPoints": [
-        "<p data-vmark=\"df94\">IT之家 12 月 18 日消息，据外媒 The Verge 报道，追觅（Dreame）原计划参加 2027 年国际消费电子展（CES 2",
+        "IT之家 12 月 18 日消息，据外媒 The Verge 报道，追觅（Dreame）原计划参加 2027 年国际消费电子展（CES 2",
         "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
       ],
       "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
@@ -627,17 +995,17 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 7930,
+      "popularityScore": 9320,
       "publishedAt": "2026-12-18T05:45:04+00:00"
     },
     {
       "id": "rss-rss-ithome-184ac7c0fb35",
       "category": "news",
       "title": "告别 Electron：开源 AI 编程工具 OpenCode 桌面版转投 Rust 技术栈，性能最高提升 10",
-      "updateSummary": "<p data-vmark=\"8308\">IT之家 12 月 18 日消息，开源 AI 编程工具",
-      "summary": "<p data-vmark=\"8308\">IT之家 12 月 18 日消息，开源 AI 编程工具 OpenCode 昨日（12 月 17 日）在 X 平台发布推文，宣布自 2.6.0 版本开始，<strong>桌面端正式告别 Electron，转投 Rust 技术栈。</stro",
+      "updateSummary": "IT之家 12 月 18 日消息，开源 AI 编程工具 OpenCode 昨日（12 月 17 日）在 ",
+      "summary": "IT之家 12 月 18 日消息，开源 AI 编程工具 OpenCode 昨日（12 月 17 日）在 X 平台发布推文，宣布自 2.6.0 版本开始， 桌面端正式告别 Electron，转投 Rust 技术栈。",
       "keyPoints": [
-        "<p data-vmark=\"8308\">IT之家 12 月 18 日消息，开源 AI 编程工具 OpenCode 昨日（12 月 17 日）在 X 平台发布推文，宣布自 2.6.",
+        "IT之家 12 月 18 日消息，开源 AI 编程工具 OpenCode 昨日（12 月 17 日）在 X 平台发布推文，宣布自 2.6.",
         "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
       ],
       "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
@@ -657,10 +1025,10 @@
       "id": "rss-rss-ithome-7247c816504c",
       "category": "news",
       "title": "特斯拉高管朱晓彤减持 32970 股，套现超 1200 万美元",
-      "updateSummary": "<p data-vmark=\"f8fa\">IT之家 12 月 18 日消息，当地时间 12 月",
-      "summary": "<p data-vmark=\"f8fa\">IT之家 12 月 18 日消息，当地时间 12 月 16 日，特斯拉汽车业务高级副总裁朱晓彤向美国 SEC 提交 Form 4 高管持股变动披露文件。文件显示，其在 12 月 14 日完成一笔期权行权与股票卖出组合交易。</p><p d",
+      "updateSummary": "IT之家 12 月 18 日消息，当地时间 12 月 16 日，特斯拉汽车业务高级副总裁朱晓彤向美国 S",
+      "summary": "IT之家 12 月 18 日消息，当地时间 12 月 16 日，特斯拉汽车业务高级副总裁朱晓彤向美国 SEC 提交 Form 4 高管持股变动披露文件。文件显示，其在 12 月 14 日完成一笔期权行权与股票卖出组合交易。",
       "keyPoints": [
-        "<p data-vmark=\"f8fa\">IT之家 12 月 18 日消息，当地时间 12 月 16 日，特斯拉汽车业务高级副总裁朱晓彤向美国 SEC 提交 Form 4 高管持股",
+        "IT之家 12 月 18 日消息，当地时间 12 月 16 日，特斯拉汽车业务高级副总裁朱晓彤向美国 SEC 提交 Form 4 高管持股",
         "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
       ],
       "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
@@ -763,16 +1131,16 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 760,
+      "popularityScore": 640,
       "publishedAt": "2026-12-18T05:30:00.000Z"
     },
     {
       "id": "rss-rss-ithome-9ac53ee0ab4f",
       "category": "news",
       "title": "角色只有一条命：《魔兽世界》“无限”专家模式 2027 年 2 月 4 日上线",
-      "summary": "<p data-vmark=\"ed1f\">IT之家 12 月 18 日消息，《魔兽世界》官方当地时间 17 日宣布，《魔兽世界》：“无限”专家（硬核）模式将于太平洋标准时间 2027 年 2 月 4 日 15:00 上线。</p><p data-vmark=\"2e9c\" styl",
+      "summary": "IT之家 12 月 18 日消息，《魔兽世界》官方当地时间 17 日宣布，《魔兽世界》：“无限”专家（硬核）模式将于太平洋标准时间 2027 年 2 月 4 日 15:00 上线。",
       "keyPoints": [
-        "<p data-vmark=\"ed1f\">IT之家 12 月 18 日消息，《魔兽世界》官方当地时间 17 日宣布，《魔兽世界》：“无限”专家（硬核）模式将于太平洋标准时间 202",
+        "IT之家 12 月 18 日消息，《魔兽世界》官方当地时间 17 日宣布，《魔兽世界》：“无限”专家（硬核）模式将于太平洋标准时间 202",
         "来自 IT之家 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
       ],
       "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
@@ -786,7 +1154,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-18T05:29:05.000Z",
-      "updateSummary": "<p data-vmark=\"ed1f\">IT之家 12 月 18 日消息，《魔兽世界》官方当地时间 1"
+      "updateSummary": "IT之家 12 月 18 日消息，《魔兽世界》官方当地时间 17 日宣布，《魔兽世界》：“无限”专家（硬"
     },
     {
       "id": "rss-rss-v2ex-764adc4d27e9",
@@ -833,183 +1201,6 @@
       "updateSummary": "有必要申请不让 Claude 留存数据吗"
     },
     {
-      "id": "rss-rss-ithome-7f3da76335d4",
-      "category": "news",
-      "title": "努比亚 Z90 手机渲染图曝光：第五代骁龙 8 至尊版芯片、7100mAh 电池",
-      "summary": "<p data-vmark=\"1bc6\">IT之家 12 月 18 日消息，科技媒体 GSMArena 今天（12 月 18 日）发布博文，分享了一张宣传图片，展示了努比亚 Z90，<strong>宣传口号为“纤薄设计，持久续航”，并透露该手机将于 2027 年 1 月 14 日",
-      "keyPoints": [
-        "<p data-vmark=\"1bc6\">IT之家 12 月 18 日消息，科技媒体 GSMArena 今天（12 月 18 日）发布博文，分享了一张宣传图片，展示了努比亚 Z90",
-        "来自 IT之家 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
-      ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/043/984.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "publishedAt": "2026-12-18T05:22:10.000Z",
-      "updateSummary": "<p data-vmark=\"1bc6\">IT之家 12 月 18 日消息，科技媒体 GSMArena"
-    },
-    {
-      "id": "rss-rss-v2ex-7a2411b69903",
-      "category": "news",
-      "title": "[分享创造] 浏览器已经能跑很多 AI 模型了，做了一个浏览器端 AI 模型导航站",
-      "summary": "最近在研究浏览器端 AI，发现随着 WebGPU、WebAssembly、Transformers.js、ONNX Runtime Web 等技术的发展，越来越多的 AI 任务已经可以直接在浏览器中完成，不一定非要调用服务端的 AI API。 不过这方面的资料比较分散，想了解某个",
-      "keyPoints": [
-        "最近在研究浏览器端 AI，发现随着 WebGPU、WebAssembly、Transformers.js、ONNX Runtime Web 等技术的发展，越来越多的 AI 任务已经",
-        "来自 V2EX 技术社区 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
-      ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265689#reply0"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "rss",
-      "publishedAt": "2026-12-18T05:17:48.000Z",
-      "updateSummary": "最近在研究浏览器端 AI，发现随着 WebGPU、WebAssembly、Transformers.js"
-    },
-    {
-      "id": "rss-rss-ithome-f8a35e1e1445",
-      "category": "news",
-      "title": "Bose 宣布国行召回部分 S1 Pro / Pro+ 便携式蓝牙扬声器系统电池组",
-      "summary": "<p data-vmark=\"2fb2\">IT之家 12 月 18 日消息，Bose（博士）今日宣布在国行范围内<strong>针对 S1 Pro / Pro+ 便携式蓝牙扬声器系统的部分锂离子电池组进行主动召回</strong>。这项召回此前<a href=\"https://w",
-      "keyPoints": [
-        "<p data-vmark=\"2fb2\">IT之家 12 月 18 日消息，Bose（博士）今日宣布在国行范围内<strong>针对 S1 Pro / Pro+ 便携式蓝牙扬声器系",
-        "来自 IT之家 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
-      ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/043/982.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "publishedAt": "2026-12-18T05:17:11.000Z",
-      "updateSummary": "<p data-vmark=\"2fb2\">IT之家 12 月 18 日消息，Bose（博士）今日宣布在国"
-    },
-    {
-      "id": "rss-rss-gcores-4ae32ad1af91",
-      "category": "news",
-      "title": "《索尼克赛车 交叉世界》“蓓优妮塔活动”今日开始",
-      "summary": "世嘉宣布，热销中的《索尼克赛车 交叉世界》“蓓优妮塔活动”已于今日（12月18日）开始。“蓓优妮塔”已于此前的“赛季2” 免费更新第1弹参战竞速角逐。玩家于活动期间收集活动点数，可获得联动活动限定的特别版游戏内道具。 此外，《索尼克赛车 交叉世界》与《Bayonetta》的组合包",
-      "keyPoints": [
-        "世嘉宣布，热销中的《索尼克赛车 交叉世界》“蓓优妮塔活动”已于今日（12月18日）开始。“蓓优妮塔”已于此前的“赛季2” 免费更新第1弹参战竞速角逐。玩家于活动期间收集活动点数，可",
-        "来自 机核 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
-      ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
-      "sources": [
-        {
-          "id": "rss-gcores",
-          "name": "机核",
-          "url": "https://www.gcores.com/articles/223692"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/gcores.png",
-      "sourceType": "rss",
-      "publishedAt": "2026-12-18T05:15:23.000Z",
-      "updateSummary": "世嘉宣布，热销中的《索尼克赛车 交叉世界》“蓓优妮塔活动”已于今日（12月18日）开始"
-    },
-    {
-      "id": "rss-rss-ithome-d52c087af3e6",
-      "category": "news",
-      "title": "Grok AI 迎来“下饺子”式更新：马斯克剧透三连发，4.8 下周登场",
-      "summary": "<p data-vmark=\"2ffa\">IT之家 12 月 18 日消息，全球首富埃隆 · 马斯克（Elon Musk）今天（12 月 18 日）在 X 平台发布推文，称参数规模在 1.7 万亿模型目前正处于强化学习阶段，将于下周以 Grok 4.8 的名义发布。</p><p",
-      "keyPoints": [
-        "<p data-vmark=\"2ffa\">IT之家 12 月 18 日消息，全球首富埃隆 · 马斯克（Elon Musk）今天（12 月 18 日）在 X 平台发布推文，称参数规模",
-        "来自 IT之家 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
-      ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/043/981.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "publishedAt": "2026-12-18T05:10:06.000Z",
-      "updateSummary": "<p data-vmark=\"2ffa\">IT之家 12 月 18 日消息，全球首富埃隆 · 马斯克（E"
-    },
-    {
-      "id": "rss-rss-gcores-9f79ad5390e6",
-      "category": "news",
-      "title": "《全面战争：战锤40000》最新视频及《全面战争：中世纪3》新资讯公开",
-      "summary": "世嘉宣布，《全面战争》系列年末展示与分享直播回放现已于Creative Assembly官方Bilibili公开。本次直播涵盖《全面战争：战锤40000》、《全面战争：战锤3》，和《全面战争：中世纪3》的最新进展，以及与核心技术总监Roberto Geroli的问答环节。 <内嵌",
-      "keyPoints": [
-        "世嘉宣布，《全面战争》系列年末展示与分享直播回放现已于Creative Assembly官方Bilibili公开。本次直播涵盖《全面战争：战锤40000》、《全面战争：战锤3》，和",
-        "来自 机核 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
-      ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
-      "sources": [
-        {
-          "id": "rss-gcores",
-          "name": "机核",
-          "url": "https://www.gcores.com/articles/223691"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/gcores.png",
-      "sourceType": "rss",
-      "publishedAt": "2026-12-18T05:08:01.000Z",
-      "updateSummary": "世嘉宣布，《全面战争》系列年末展示与分享直播回放现已于Creative Assembly官方Bilibi"
-    },
-    {
-      "id": "rss-rss-ithome-8570d726e29b",
-      "category": "news",
-      "title": "4 台国产最大直径海底隧道盾构机下线：世界最长海底公路盾构隧道双向掘进、海中对接，国内首例",
-      "summary": "<p data-vmark=\"1484\">IT之家 12 月 18 日消息，据央视新闻报道，今天（12 月 18 日），<strong><span class=\"color-00269a\">4 台开挖直径 16.27 米的国产超大直径盾构机</span></strong>在湖南长",
-      "keyPoints": [
-        "<p data-vmark=\"1484\">IT之家 12 月 18 日消息，据央视新闻报道，今天（12 月 18 日），<strong><span class=\"color-002",
-        "来自 IT之家 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
-      ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/043/979.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "publishedAt": "2026-12-18T05:05:46.000Z",
-      "updateSummary": "<p data-vmark=\"1484\">IT之家 12 月 18 日消息，据央视新闻报道，今天（12"
-    },
-    {
-      "id": "tg-zaihuapd-45854",
-      "category": "news",
-      "title": "Bilibili 2026 年度报告发布 B站搜索： 年度报告 链接入口： 链接 科技圈",
-      "updateSummary": "Bilibili 2026 年度报告发布 B站搜索： 年度报告 链接入口： 链接 科技圈 · 茶",
-      "summary": "Bilibili 2026 年度报告发布 B站搜索： 年度报告 链接入口： 链接 科技圈 · 茶馆 · 投稿",
-      "keyPoints": [
-        "Bilibili 2026 年度报告发布 B站搜索： 年度报告 链接入口： 链接 科技圈 · 茶馆 · 投稿",
-        "原文已保留外部来源跳转，可在底部点击前往原帖核对上下文。"
-      ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45854"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "sourceType": "telegram",
-      "popularityScore": 9240,
-      "publishedAt": "2026-12-18T05:03:57+00:00"
-    },
-    {
       "id": "rel-docker-grafana-2026-12-18",
       "category": "docker",
       "title": "Grafana v13.4.0 容器项目动态",
@@ -1035,28 +1226,6 @@
       "publishedAt": "2026-12-18T05:02:43Z",
       "targetId": "docker:grafana",
       "guideSlug": "vps-beginner"
-    },
-    {
-      "id": "rss-rss-v2ex-2e77bd5353b9",
-      "category": "news",
-      "title": "[独立开发者 ] 数字/LLM 产品 waffo/Paddle 收款，有啥好办法对付&#34;用(完)了 cre",
-      "summary": "客单价本来就小，credits 也便宜。 但是 waffo/Paddle 每单的手续费最少要 4 元($0.5), 怎么把赔了夫人又折手续费 这种情况降到最低呢？",
-      "keyPoints": [
-        "客单价本来就小，credits 也便宜。 但是 waffo/Paddle 每单的手续费最少要 4 元($0.5), 怎么把赔了夫人又折手续费 这种情况降到最低呢？",
-        "来自 V2EX 技术社区 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
-      ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265686#reply0"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "rss",
-      "publishedAt": "2026-12-18T05:00:57.000Z",
-      "updateSummary": "客单价本来就小，credits 也便宜"
     },
     {
       "id": "rel-docker-n8n-2026-12-18",
@@ -1111,164 +1280,6 @@
       "publishedAt": "2026-12-18T05:00:07Z",
       "targetId": "docker:dify",
       "guideSlug": "ai-connect-server"
-    },
-    {
-      "id": "tg-zaihuapd-45853",
-      "category": "news",
-      "title": "设备商高管称英伟达掌握大型 AI 芯片订单的最终分配权 援引设备制造商高管的说法报道称，",
-      "updateSummary": "这些服务器厂商把英伟达芯片装进自家产品，再直接卖给客户",
-      "summary": "设备商高管称英伟达掌握大型 AI 芯片订单的最终分配权 援引设备制造商高管的说法报道称，云厂商能买到多少英伟达芯片，由英伟达与戴尔、超微等服务器厂商共同商定，大型订单的最终决定权在英伟达手中。这些服务器厂商把英伟达芯片装进自家产品，再直接卖给客户。英伟达 CEO 黄仁勋一直紧盯着",
-      "keyPoints": [
-        "设备商高管称英伟达掌握大型 AI 芯片订单的最终分配权 援引设备制造商高管的说法报道称，云厂商能买到多少英伟达芯片，由英伟达与戴尔、超微等服务器厂商共同商定，大型订单的最终决定权在",
-        "这些服务器厂商把英伟达芯片装进自家产品，再直接卖给客户。",
-        "英伟达 CEO 黄仁勋一直紧盯着芯片在众多云客户之间的分配。"
-      ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45853"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "sourceType": "telegram",
-      "popularityScore": 8880,
-      "publishedAt": "2026-12-18T05:00:04+00:00"
-    },
-    {
-      "id": "rss-rss-landian-735b0f7e3e95",
-      "category": "news",
-      "title": "Windows 11更新安装到99%后失败 微软建议用户通过恢复功能重装系统",
-      "updateSummary": "#系统资讯 微软确认部分 Windows 11 安装 12 月更新失败，下载失败或安装到 99%",
-      "summary": "#系统资讯 微软确认部分 Windows 11 安装 12 月更新失败，下载失败或安装到 99% 时出现 0x800f081f 错误代码。微软已经通过系统更新提供缓解方案，但如果缓解方案无效，微软建议用户重装系统。用户可以使用系统内置的立即重新安装当前版本的 Windows，应用",
-      "keyPoints": [
-        "#系统资讯 微软确认部分 Windows 11 安装 12 月更新失败，下载失败或安装到 99% 时出现 0x800f081f 错误代码。微软已经通过系统更新提供缓解方案，但如果缓",
-        "来自 蓝点网 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-landian",
-          "name": "蓝点网",
-          "url": "https://www.landian.news/archives/156152.html"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/landian.png",
-      "sourceType": "rss",
-      "popularityScore": 640,
-      "publishedAt": "2026-12-18T05:00:00.000Z"
-    },
-    {
-      "id": "rss-rss-ithome-8d36cc8ec781",
-      "category": "news",
-      "title": "技嘉展示 Z990 AERO WOOD 主板：延续侘寂美学，配备木纹饰板、皮质拉环",
-      "summary": "<p data-vmark=\"03d1\" style=\"text-align: justify;\">IT之家 12 月 18 日消息，技嘉 (GIGABYTE) 今日对英特尔 Z990 芯片组主板 Z990 AERO WOOD 进行了预热。该型号<strong>延续了 AERO",
-      "keyPoints": [
-        "<p data-vmark=\"03d1\" style=\"text-align: justify;\">IT之家 12 月 18 日消息，技嘉 (GIGABYTE) 今日对英特尔 Z9",
-        "来自 IT之家 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
-      ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/043/978.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "publishedAt": "2026-12-18T04:59:37.000Z",
-      "updateSummary": "<p data-vmark=\"03d1\" style=\"text-align: justify;\">IT"
-    },
-    {
-      "id": "rss-rss-v2ex-ddf4f0bb8097",
-      "category": "news",
-      "title": "[奇思妙想] 神奇了，这两人虽然长度对不上，但是形状差不多能合到一块",
-      "summary": "V2EX 技术社区最新科技动态：[奇思妙想] 神奇了，这两人虽然长度对不上，但是形状差不多能合到一块",
-      "keyPoints": [
-        "[奇思妙想] 神奇了，这两人虽然长度对不上，但是形状差不多能合到一块",
-        "来自 V2EX 技术社区 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
-      ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265684#reply0"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "rss",
-      "publishedAt": "2026-12-18T04:59:06.000Z",
-      "updateSummary": "V2EX 技术社区最新科技动态：[奇思妙想] 神奇了，这两人虽然长度对不上，但是形状差不多能合到一块"
-    },
-    {
-      "id": "rss-rss-v2ex-fa9e72329d4c",
-      "category": "news",
-      "title": "[程序员] CVP red team 红队 Claude 和 Blue Team",
-      "summary": "通过我们的美国公司，我们获得了 Red Team 的访问权限，这为我们提供了 75 个会员席位 如果您需要 Red Team 的 CVP，请通过 Telegram 联系我们：@optimusprick 价格为每个席位 1150u（剩余 34 个席位） Defence Access",
-      "keyPoints": [
-        "通过我们的美国公司，我们获得了 Red Team 的访问权限，这为我们提供了 75 个会员席位 如果您需要 Red Team 的 CVP，请通过 Telegram 联系我们：@op",
-        "来自 V2EX 技术社区 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
-      ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265682#reply1"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "rss",
-      "publishedAt": "2026-12-18T04:55:46.000Z",
-      "updateSummary": "通过我们的美国公司，我们获得了 Red Team 的访问权限，这为我们提供了 75 个会员席位 如果您需"
-    },
-    {
-      "id": "hn-50947153",
-      "category": "news",
-      "title": "您所在城市的黑客新闻社区",
-      "updateSummary": "HN 高赞热议（203 赞 · 51 评论）：The Hacker News community in",
-      "summary": "Hacker News 热门讨论（203 赞 · 51 条评论）：您所在城市的黑客新闻社区。英文原标题：The Hacker News community in your city。",
-      "keyPoints": [
-        "社区热度：203 分，累计 51 条英文开发者讨论",
-        "英文原标题：The Hacker News community in your city"
-      ],
-      "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
-      "sources": [
-        {
-          "id": "src-hn",
-          "name": "Hacker News 精选",
-          "url": "https://meet.hn"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/hn.svg",
-      "sourceType": "hn",
-      "popularityScore": 2285,
-      "publishedAt": "2026-12-18T04:55:30.000Z"
-    },
-    {
-      "id": "rss-rss-ithome-b8dd9ea9f823",
-      "category": "news",
-      "title": "微软必应新招数阻止谷歌换默认搜索引擎：你向用户弹窗，我上面再盖一层弹窗",
-      "summary": "<p data-vmark=\"936f\">IT之家 12 月 18 日消息，据外媒 The Register 今日报道，一名谷歌员工在 Chromium 项目中提交了一份缺陷报告。当 Chrome 浏览器询问用户是否要将默认搜索引擎改回谷歌时，<strong>微软必应壁纸（Bin",
-      "keyPoints": [
-        "<p data-vmark=\"936f\">IT之家 12 月 18 日消息，据外媒 The Register 今日报道，一名谷歌员工在 Chromium 项目中提交了一份缺陷报告。",
-        "来自 IT之家 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
-      ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/043/977.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "publishedAt": "2026-12-18T04:44:11.000Z",
-      "updateSummary": "<p data-vmark=\"936f\">IT之家 12 月 18 日消息，据外媒 The Regist"
     },
     {
       "id": "rel-docker-home-assistant-2026-12-18",
@@ -1850,8 +1861,8 @@
       ],
       "sourceAvatar": "https://github.com/localsend.png?size=64",
       "sourceType": "release",
-      "stars": 104614,
-      "popularityScore": 104614,
+      "stars": 104618,
+      "popularityScore": 104618,
       "publishedAt": "2026-12-12T13:22:09Z",
       "targetId": "android:org.localsend.localsend_app"
     },

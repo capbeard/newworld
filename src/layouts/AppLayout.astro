@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import siteConfigJson from '../../public/data/config/site.json';
 
 interface Props {
   title?: string;
@@ -20,6 +21,11 @@ const {
 const siteBase = Astro.site || new URL('https://newworld.example.com');
 const absoluteOgImage = new URL(ogImage, siteBase).toString();
 const canonicalUrl = new URL(Astro.url.pathname, siteBase).toString();
+
+const rawBeaconToken = String(
+  import.meta.env.PUBLIC_CF_BEACON_TOKEN || siteConfigJson.analytics?.cfBeaconToken || ''
+).trim();
+const cfBeaconToken = /^[a-f0-9]{16,64}$/i.test(rawBeaconToken) ? rawBeaconToken : '';
 
 const navItems = [
   { id: 'discover', label: '发现', href: '/' },
@@ -232,5 +238,12 @@ const navItems = [
         }
       })();
     </script>
+    {cfBeaconToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}
+      ></script>
+    )}
   </body>
 </html>

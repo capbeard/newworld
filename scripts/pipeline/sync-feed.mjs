@@ -75,25 +75,53 @@ function githubOrgAvatar(ownerRepo, fallbackUrl) {
   return fallbackUrl || '/icons/sources/github.png';
 }
 
-function decodeHtmlEntities(str) {
-  return stripEmoji(
-    String(str || '')
-      .replace(/<br\s*\/?>/gi, ' ')
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/&amp;/g, '&')
-      .replace(/&lt;/g, '<')
-      .replace(/&gt;/g, '>')
-      .replace(/&quot;/g, '"')
-      .replace(/&#39;/g, "'")
-      .replace(/&#x27;/g, "'")
-      .replace(/&nbsp;/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim()
-  );
+function decodeEntitiesOnly(str) {
+  let text = String(str || '');
+  for (let pass = 0; pass < 2; pass += 1) {
+    text = text
+      .replace(/&#(\d+);/g, (_, dec) => {
+        const code = Number.parseInt(dec, 10);
+        return Number.isFinite(code) && code > 0 && code <= 0x10ffff
+          ? String.fromCodePoint(code)
+          : ' ';
+      })
+      .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => {
+        const code = Number.parseInt(hex, 16);
+        return Number.isFinite(code) && code > 0 && code <= 0x10ffff
+          ? String.fromCodePoint(code)
+          : ' ';
+      })
+      .replace(/&amp;/gi, '&')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&quot;/gi, '"')
+      .replace(/&apos;/gi, "'")
+      .replace(/&nbsp;/gi, ' ');
+  }
+  return text;
+}
+
+function cleanHtmlText(str) {
+  let text = decodeEntitiesOnly(str);
+  text = text
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<\/(p|div|li|h[1-6]|blockquote|section|article)>/gi, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/<[a-zA-Z!/][^>]*$/g, '')
+    .replace(/&#[xX]?[0-9a-fA-F]*$/g, '');
+  text = decodeEntitiesOnly(text)
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/<[a-zA-Z!/][^>]*$/g, '')
+    .replace(/&#[xX]?[0-9a-fA-F]*$/g, '')
+    .replace(/(?:查看全文|阅读原文|Read more)\s*$/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return stripEmoji(text);
 }
 
 function normalizeSafeUrl(rawUrl) {
-  let u = decodeHtmlEntities(rawUrl).trim();
+  let u = stripEmoji(decodeEntitiesOnly(rawUrl).replace(/\s+/g, ' ').trim());
   if (u.startsWith('http://www.ruanyifeng.com/')) {
     u = u.replace(/^http:\/\//i, 'https://');
   }
@@ -128,17 +156,18 @@ function formatCompactStat(num) {
   return num.toLocaleString();
 }
 
-function buildUpdateSummary(item) {
-  if (typeof item.updateSummary === 'string' && item.updateSummary.trim().length >= 8) {
-    return stripEmoji(item.updateSummary).slice(0, 56);
+function buildUpdateSummary(item, rawUpdateSummary) {
+  const rawDirty = /<[a-z!/]|&lt;|&#/i.test(String(rawUpdateSummary || ''));
+  if (!rawDirty && typeof item.updateSummary === 'string' && item.updateSummary.trim().length >= 8) {
+    return cleanHtmlText(item.updateSummary).slice(0, 56);
   }
-  const cleanSummary = stripEmoji(String(item.summary || '')).replace(/\s+/g, ' ').trim();
-  const cleanTitle = stripEmoji(String(item.title || '')).trim();
+  const cleanSummary = cleanHtmlText(String(item.summary || ''));
+  const cleanTitle = cleanHtmlText(String(item.title || ''));
   const firstClause = cleanSummary.split(/[。！？!?\n]/)[0]?.trim() || cleanSummary;
   if (firstClause && firstClause !== cleanTitle) {
     return firstClause.slice(0, 52);
   }
-  const kp = Array.isArray(item.keyPoints) && item.keyPoints[0] ? stripEmoji(item.keyPoints[0]) : '';
+  const kp = Array.isArray(item.keyPoints) && item.keyPoints[0] ? cleanHtmlText(item.keyPoints[0]) : '';
   return (kp || cleanSummary || cleanTitle).slice(0, 52);
 }
 
@@ -199,7 +228,7 @@ function parseTelegramChannelHtml(html, channel, adKeywords, limit = 20, minView
 
     const postPath = postMatch[1];
     const postUrl = `https://t.me/${postPath}`;
-    const plain = decodeHtmlEntities(textMatch[1]);
+    const plain = cleanHtmlText(textMatch[1]);
     if (plain.length < 24) continue;
     if (hasBlockedKeyword(plain, adKeywords)) continue;
 
@@ -261,9 +290,9 @@ function parseRssFeedXml(xml, feedCfg, excludeKeywords, limit = 5, maxAgeHours =
       block.match(/<updated[^>]*>([\s\S]*?)<\/updated>/i)?.[1] ||
       '';
 
-    const title = decodeHtmlEntities(rawTitle).slice(0, 56);
+    const title = cleanHtmlText(rawTitle).slice(0, 56);
     const url = normalizeSafeUrl(rawLink.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1'));
-    const plain = decodeHtmlEntities(rawDesc);
+    const plain = cleanHtmlText(rawDesc);
     if (!title || !url) continue;
     if (hasBlockedKeyword(`${title} ${plain}`, excludeKeywords)) continue;
 
@@ -409,9 +438,9 @@ async function fetchProductHuntItems(phCfg, excludeKeywords) {
       block.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i)?.[1] ||
       '';
 
-    const origTitle = decodeHtmlEntities(rawTitle).slice(0, 64);
+    const origTitle = cleanHtmlText(rawTitle).slice(0, 64);
     const url = normalizeSafeUrl(rawLink);
-    const plainDesc = decodeHtmlEntities(rawDesc).replace(/\s*Discussion\s*\|\s*Link\s*$/i, '').trim();
+    const plainDesc = cleanHtmlText(rawDesc).replace(/\s*Discussion\s*\|\s*Link\s*$/i, '').trim();
     if (!origTitle || !url) continue;
     if (hasBlockedKeyword(`${origTitle} ${plainDesc}`, excludeKeywords)) continue;
 
@@ -745,21 +774,24 @@ function sanitizeFeedItem(item, lookup, metricsIndex) {
   const next = {
     ...item,
     category,
-    title: stripEmoji(String(item.title || '')),
-    summary: stripEmoji(String(item.summary || '')),
-    ...(item.detail ? { detail: stripEmoji(String(item.detail)) } : {}),
+    title: cleanHtmlText(String(item.title || '')),
+    summary: cleanHtmlText(String(item.summary || '')),
+    ...(item.detail ? { detail: cleanHtmlText(String(item.detail)) } : {}),
     ...(Array.isArray(item.keyPoints)
-      ? { keyPoints: item.keyPoints.map((k) => stripEmoji(String(k))).filter(Boolean) }
+      ? { keyPoints: item.keyPoints.map((k) => cleanHtmlText(String(k))).filter(Boolean) }
       : {}),
-    ...(item.background ? { background: stripEmoji(String(item.background)) } : {}),
+    ...(item.background ? { background: cleanHtmlText(String(item.background)) } : {}),
     sources: cleanSources
   };
+  if (typeof item.updateSummary === 'string' && item.updateSummary.trim()) {
+    next.updateSummary = cleanHtmlText(item.updateSummary);
+  }
   if (platform) next.platform = platform;
   else delete next.platform;
   if (typeof stars === 'number' && stars > 0) next.stars = stars;
   if (typeof pulls === 'number' && pulls > 0) next.pulls = pulls;
   if (typeof popularityScore === 'number' && popularityScore > 0) next.popularityScore = popularityScore;
-  next.updateSummary = buildUpdateSummary(next);
+  next.updateSummary = buildUpdateSummary(next, item.updateSummary);
   delete next.channelAvatar;
   if (isValidAvatar(resolvedAvatar)) {
     next.sourceAvatar = resolvedAvatar;

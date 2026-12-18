@@ -26,7 +26,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandRight: '世界',
   slogan: '推开门，就是新世界',
   curatorName: 'capbeard',
-  appVersion: '1.3.0',
+  appVersion: '1.3.1',
   repoUrl: 'https://github.com/capbeard/newworld',
   telegramChannelUrl: '',
   telegramFeedbackUrl: '',
@@ -137,8 +137,44 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   termsSummary:
     '本站仅提供公开开源项目索引、资讯摘要与外链跳转，不托管安装包或影视资源本体。',
   privacySummary:
-    '本站为纯静态前端架构，你的收藏、软件源与偏好仅保存在当前浏览器的 localStorage 中。'
+    '本站为纯静态前端架构，你的收藏、软件源与偏好仅保存在当前浏览器的 localStorage 中。',
+  analytics: { cfBeaconToken: '' }
 };
+
+function cleanPlainText(input: unknown): string {
+  if (typeof input !== 'string') return '';
+  let text = input;
+  for (let pass = 0; pass < 2; pass += 1) {
+    text = text
+      .replace(/&#(\d+);/g, (_, dec: string) => {
+        const code = Number.parseInt(dec, 10);
+        return Number.isFinite(code) && code > 0 && code <= 0x10ffff
+          ? String.fromCodePoint(code)
+          : ' ';
+      })
+      .replace(/&#x([0-9a-fA-F]+);/g, (_, hex: string) => {
+        const code = Number.parseInt(hex, 16);
+        return Number.isFinite(code) && code > 0 && code <= 0x10ffff
+          ? String.fromCodePoint(code)
+          : ' ';
+      })
+      .replace(/&amp;/gi, '&')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&quot;/gi, '"')
+      .replace(/&apos;/gi, "'")
+      .replace(/&nbsp;/gi, ' ');
+  }
+  return text
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<\/(p|div|li|h[1-6]|blockquote|section|article)>/gi, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/<[a-zA-Z!/][^>]*$/g, '')
+    .replace(/&#[xX]?[0-9a-fA-F]*$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 /** Base URL for runtime JSON datasets. */
 export function getDataBaseUrl(): string {
@@ -290,17 +326,20 @@ function normalizeFeedItem(raw: Record<string, unknown>): FeedItem {
     id: String(raw.id ?? ''),
     category,
     platform,
-    title: String(raw.title ?? ''),
+    title: cleanPlainText(raw.title),
     updateSummary:
-      typeof raw.updateSummary === 'string' && raw.updateSummary.trim()
-        ? raw.updateSummary.trim()
+      typeof raw.updateSummary === 'string' && cleanPlainText(raw.updateSummary)
+        ? cleanPlainText(raw.updateSummary)
         : undefined,
-    summary: String(raw.summary ?? ''),
-    detail: typeof raw.detail === 'string' ? raw.detail : undefined,
+    summary: cleanPlainText(raw.summary),
+    detail: typeof raw.detail === 'string' ? cleanPlainText(raw.detail) : undefined,
     keyPoints: Array.isArray(raw.keyPoints)
-      ? raw.keyPoints.filter((k): k is string => typeof k === 'string' && Boolean(k.trim()))
+      ? raw.keyPoints
+          .filter((k): k is string => typeof k === 'string')
+          .map((k) => cleanPlainText(k))
+          .filter(Boolean)
       : undefined,
-    background: typeof raw.background === 'string' ? raw.background : undefined,
+    background: typeof raw.background === 'string' ? cleanPlainText(raw.background) : undefined,
     sources,
     sourceAvatar: resolvedAvatar,
     channelAvatar: resolvedAvatar,
