@@ -8,6 +8,7 @@ import {
   fetchGitHubMetrics,
   fetchJsonSafe,
   fetchTextSafe,
+  polishFeedWithGeminiIfConfigured,
   readJsonSafe,
   stripEmoji,
   translateEnToZhSafe,
@@ -18,40 +19,49 @@ function shortUrlHash(url) {
   return createHash('sha1').update(String(url || '')).digest('hex').slice(0, 12);
 }
 
-function isValidHttpsAvatar(url) {
+function isValidHttpsUrl(url) {
   return typeof url === 'string' && url.trim().startsWith('https://');
+}
+
+function isValidAvatar(url) {
+  if (typeof url !== 'string') return false;
+  const trimmed = url.trim();
+  if (trimmed.startsWith('/icons/sources/') && !trimmed.includes('..') && !/\s/.test(trimmed)) {
+    return true;
+  }
+  return trimmed.startsWith('https://');
 }
 
 function validateSourceAvatars(cfg) {
   const missing = [];
   for (const ch of cfg.telegramChannels || []) {
-    if (ch.enabled && !isValidHttpsAvatar(ch.avatarUrl)) {
+    if (ch.enabled && !isValidAvatar(ch.avatarUrl)) {
       missing.push(`telegramChannels:${ch.id || ch.handle}`);
     }
   }
   for (const rss of cfg.rssFeeds || []) {
-    if (rss.enabled && !isValidHttpsAvatar(rss.avatarUrl)) {
+    if (rss.enabled && !isValidAvatar(rss.avatarUrl)) {
       missing.push(`rssFeeds:${rss.id || rss.name}`);
     }
   }
   for (const gh of cfg.githubReleaseFeeds || []) {
-    if (gh.enabled && !isValidHttpsAvatar(gh.avatarUrl)) {
+    if (gh.enabled && !isValidAvatar(gh.avatarUrl)) {
       missing.push(`githubReleaseFeeds:${gh.id || gh.ownerRepo}`);
     }
   }
   for (const hub of cfg.dockerHubFeeds || []) {
-    if (hub.enabled && !isValidHttpsAvatar(hub.avatarUrl)) {
+    if (hub.enabled && !isValidAvatar(hub.avatarUrl)) {
       missing.push(`dockerHubFeeds:${hub.id || hub.dockerHubRepo}`);
     }
   }
-  if (cfg.hnConfig?.enabled && !isValidHttpsAvatar(cfg.hnConfig.avatarUrl)) {
+  if (cfg.hnConfig?.enabled && !isValidAvatar(cfg.hnConfig.avatarUrl)) {
     missing.push('hnConfig');
   }
-  if (cfg.productHuntConfig?.enabled && !isValidHttpsAvatar(cfg.productHuntConfig.avatarUrl)) {
+  if (cfg.productHuntConfig?.enabled && !isValidAvatar(cfg.productHuntConfig.avatarUrl)) {
     missing.push('productHuntConfig');
   }
   if (missing.length > 0) {
-    throw new Error(`[sync-feed] Enabled sources missing required https:// avatarUrl: ${missing.join(', ')}`);
+    throw new Error(`[sync-feed] Enabled sources missing required avatarUrl (/icons/sources/ or https://): ${missing.join(', ')}`);
   }
 }
 
@@ -62,7 +72,7 @@ function githubOrgAvatar(ownerRepo, fallbackUrl) {
       return `https://github.com/${owner}.png?size=64`;
     }
   }
-  return fallbackUrl || 'https://github.githubassets.com/favicons/favicon.png';
+  return fallbackUrl || '/icons/sources/github.png';
 }
 
 function decodeHtmlEntities(str) {
@@ -161,11 +171,11 @@ function summarizePostText(rawText) {
 function extractTelegramAvatar(html, fallbackAvatar) {
   if (html) {
     const ogMatch = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i);
-    if (isValidHttpsAvatar(ogMatch?.[1])) return ogMatch[1].trim();
+    if (isValidHttpsUrl(ogMatch?.[1])) return ogMatch[1].trim();
     const photoMatch = html.match(/tgme_page_photo_image[^>]*>\s*<img[^>]+src="([^"]+)"/i);
-    if (isValidHttpsAvatar(photoMatch?.[1])) return photoMatch[1].trim();
+    if (isValidHttpsUrl(photoMatch?.[1])) return photoMatch[1].trim();
   }
-  return isValidHttpsAvatar(fallbackAvatar) ? fallbackAvatar.trim() : undefined;
+  return isValidAvatar(fallbackAvatar) ? fallbackAvatar.trim() : undefined;
 }
 
 function parseTelegramChannelHtml(html, channel, adKeywords, limit = 20, minViews = 2500) {
@@ -211,7 +221,7 @@ function parseTelegramChannelHtml(html, channel, adKeywords, limit = 20, minView
           url: postUrl
         }
       ],
-      ...(resolvedAvatar ? { sourceAvatar: resolvedAvatar, channelAvatar: resolvedAvatar } : {}),
+      ...(resolvedAvatar ? { sourceAvatar: resolvedAvatar } : {}),
       sourceType: 'telegram',
       popularityScore: views || minViews,
       publishedAt
@@ -225,7 +235,7 @@ function parseRssFeedXml(xml, feedCfg, excludeKeywords, limit = 5, maxAgeHours =
   if (!xml) return [];
   const matches = xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [];
   const parsed = [];
-  const avatar = isValidHttpsAvatar(feedCfg.avatarUrl) ? feedCfg.avatarUrl.trim() : undefined;
+  const avatar = isValidAvatar(feedCfg.avatarUrl) ? feedCfg.avatarUrl.trim() : undefined;
   const nowMs = Date.now();
   const maxAgeMs = maxAgeHours * 3600 * 1000;
 
@@ -299,9 +309,9 @@ async function fetchHackerNewsItems(hnCfg, thresholds) {
       ? hnCfg.minScore
       : 100;
   const minComments = typeof thresholds?.hnMinComments === 'number' ? thresholds.hnMinComments : 25;
-  const avatar = isValidHttpsAvatar(hnCfg.avatarUrl)
+  const avatar = isValidAvatar(hnCfg.avatarUrl)
     ? hnCfg.avatarUrl.trim()
-    : 'https://news.ycombinator.com/y18.svg';
+    : '/icons/sources/hn.svg';
 
   const candidates = ids.slice(0, 30);
   const rawStories = [];
@@ -372,9 +382,9 @@ async function fetchProductHuntItems(phCfg, excludeKeywords) {
   if (!xml) return [];
 
   const limit = typeof phCfg.limit === 'number' ? phCfg.limit : 8;
-  const avatar = isValidHttpsAvatar(phCfg.avatarUrl)
+  const avatar = isValidAvatar(phCfg.avatarUrl)
     ? phCfg.avatarUrl.trim()
-    : 'https://ph-static.imgix.net/ph-favicon-brand-500.ico';
+    : '/icons/sources/ph.png';
   const matches = xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [];
   const candidates = [];
 
@@ -594,7 +604,7 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
           ...(repoUrl && repoUrl.startsWith('https://') ? { url: repoUrl } : {})
         }
       ],
-      sourceAvatar: defaultAvatars?.dockerHub || 'https://github.com/docker.png?size=64',
+      sourceAvatar: defaultAvatars?.dockerHub || '/icons/sources/docker.png',
       sourceType: 'dockerhub',
       ...(stars > 0 ? { stars } : {}),
       ...(pulls > 0 ? { pulls } : {}),
@@ -614,34 +624,34 @@ function buildAvatarLookup(cfg, liveTgAvatars) {
 
   for (const ch of cfg.telegramChannels || []) {
     const av = liveTgAvatars.get(ch.id) || ch.avatarUrl;
-    if (isValidHttpsAvatar(av)) {
+    if (isValidAvatar(av)) {
       if (ch.id) bySourceId.set(ch.id, av);
       if (ch.name) bySourceName.set(ch.name, av);
     }
   }
   for (const rss of cfg.rssFeeds || []) {
-    if (isValidHttpsAvatar(rss.avatarUrl)) {
+    if (isValidAvatar(rss.avatarUrl)) {
       if (rss.id) bySourceId.set(rss.id, rss.avatarUrl);
       if (rss.name) bySourceName.set(rss.name, rss.avatarUrl);
     }
   }
   for (const gh of cfg.githubReleaseFeeds || []) {
-    const av = isValidHttpsAvatar(gh.avatarUrl) ? gh.avatarUrl : githubOrgAvatar(gh.ownerRepo, cfg.defaultAvatars?.github);
+    const av = isValidAvatar(gh.avatarUrl) ? gh.avatarUrl : githubOrgAvatar(gh.ownerRepo, cfg.defaultAvatars?.github);
     if (gh.id) bySourceId.set(gh.id, av);
     if (gh.name) bySourceName.set(gh.name, av);
   }
   for (const hub of cfg.dockerHubFeeds || []) {
-    const av = isValidHttpsAvatar(hub.avatarUrl) ? hub.avatarUrl : cfg.defaultAvatars?.dockerHub;
-    if (isValidHttpsAvatar(av)) {
+    const av = isValidAvatar(hub.avatarUrl) ? hub.avatarUrl : cfg.defaultAvatars?.dockerHub;
+    if (isValidAvatar(av)) {
       if (hub.id) bySourceId.set(hub.id, av);
       if (hub.name) bySourceName.set(hub.name, av);
     }
   }
-  if (isValidHttpsAvatar(cfg.hnConfig?.avatarUrl)) {
+  if (isValidAvatar(cfg.hnConfig?.avatarUrl)) {
     bySourceId.set('src-hn', cfg.hnConfig.avatarUrl);
     bySourceName.set('Hacker News 精选', cfg.hnConfig.avatarUrl);
   }
-  if (isValidHttpsAvatar(cfg.productHuntConfig?.avatarUrl)) {
+  if (isValidAvatar(cfg.productHuntConfig?.avatarUrl)) {
     bySourceId.set('src-ph', cfg.productHuntConfig.avatarUrl);
     bySourceName.set('Product Hunt 精选', cfg.productHuntConfig.avatarUrl);
   }
@@ -650,10 +660,20 @@ function buildAvatarLookup(cfg, liveTgAvatars) {
 }
 
 function resolveFallbackAvatar(item, lookup) {
-  const existing = item.sourceAvatar || item.channelAvatar;
-  if (isValidHttpsAvatar(existing)) return existing.trim();
-
+  // Configured local /icons/sources/* icons always supersede legacy remote favicons
   const src = item.sources?.[0];
+  if (src?.id && lookup.bySourceId.has(src.id)) {
+    const configured = lookup.bySourceId.get(src.id);
+    if (configured.startsWith('/icons/')) return configured;
+  }
+  if (src?.name && lookup.bySourceName.has(src.name)) {
+    const configured = lookup.bySourceName.get(src.name);
+    if (configured.startsWith('/icons/')) return configured;
+  }
+
+  const existing = item.sourceAvatar || item.channelAvatar;
+  if (isValidAvatar(existing)) return existing.trim();
+
   if (src?.id && lookup.bySourceId.has(src.id)) {
     return lookup.bySourceId.get(src.id);
   }
@@ -669,18 +689,18 @@ function resolveFallbackAvatar(item, lookup) {
     if (src?.name?.includes('Obtainium')) return 'https://github.com/ImranR98.png?size=64';
     if (src?.name?.includes('MetaCubeX')) return 'https://github.com/MetaCubeX.png?size=64';
     if (src?.name?.includes('LocalSend')) return 'https://github.com/localsend.png?size=64';
-    return lookup.defaultAvatars.github || 'https://github.githubassets.com/favicons/favicon.png';
+    return lookup.defaultAvatars.github || '/icons/sources/github.png';
   }
   if (item.sourceType === 'dockerhub' || item.category === 'docker') {
-    return lookup.defaultAvatars.dockerHub || 'https://github.com/docker.png?size=64';
+    return lookup.defaultAvatars.dockerHub || '/icons/sources/docker.png';
   }
   if (item.sourceType === 'hn') {
-    return lookup.defaultAvatars.hn || 'https://news.ycombinator.com/y18.svg';
+    return lookup.defaultAvatars.hn || '/icons/sources/hn.svg';
   }
   if (item.sourceType === 'ph') {
-    return lookup.defaultAvatars.productHunt || 'https://ph-static.imgix.net/ph-favicon-brand-500.ico';
+    return lookup.defaultAvatars.productHunt || '/icons/sources/ph.png';
   }
-  return lookup.defaultAvatars.github || 'https://github.githubassets.com/favicons/favicon.png';
+  return lookup.defaultAvatars.github || '/icons/sources/github.png';
 }
 
 function resolveStrictCategory(rawItem) {
@@ -740,9 +760,9 @@ function sanitizeFeedItem(item, lookup, metricsIndex) {
   if (typeof pulls === 'number' && pulls > 0) next.pulls = pulls;
   if (typeof popularityScore === 'number' && popularityScore > 0) next.popularityScore = popularityScore;
   next.updateSummary = buildUpdateSummary(next);
-  if (isValidHttpsAvatar(resolvedAvatar)) {
+  delete next.channelAvatar;
+  if (isValidAvatar(resolvedAvatar)) {
     next.sourceAvatar = resolvedAvatar;
-    if (next.sourceType === 'telegram') next.channelAvatar = resolvedAvatar;
   }
   return next;
 }
@@ -805,7 +825,7 @@ async function main() {
     const chMinViews = typeof ch.minViews === 'number' ? ch.minViews : tgMinViews;
     const html = await fetchTextSafe(`https://t.me/s/${ch.handle}`);
     const { items, avatar } = parseTelegramChannelHtml(html, ch, adKeywords, chLimit, chMinViews);
-    if (isValidHttpsAvatar(avatar)) liveTgAvatars.set(ch.id, avatar);
+    if (isValidAvatar(avatar)) liveTgAvatars.set(ch.id, avatar);
     liveNews.push(...items);
   }
 
@@ -850,7 +870,7 @@ async function main() {
         keyPoints: [`最新版本：v${cleanVersionNumber(info.latestVersion)}`, '来自 GitHub Releases 官方仓库动态。'],
         background: '由 GitHub Releases 配置化订阅源自动生成动态提示。',
         sources: [{ id: gh.id, name: gh.name, url: info.releaseUrl }],
-        sourceAvatar: isValidHttpsAvatar(gh.avatarUrl)
+        sourceAvatar: isValidAvatar(gh.avatarUrl)
           ? gh.avatarUrl
           : githubOrgAvatar(gh.ownerRepo, cfg.defaultAvatars?.github),
         sourceType: 'release',
@@ -879,9 +899,9 @@ async function main() {
         keyPoints: [`累计拉取：${pulls.toLocaleString()} 次`, '建议结合只读目录挂载与反代安全使用。'],
         background: '由 Docker Hub 配置化订阅源监测镜像更新动态。',
         sources: [{ id: hub.id, name: hub.name, url: `https://hub.docker.com/r/${hub.dockerHubRepo}` }],
-        sourceAvatar: isValidHttpsAvatar(hub.avatarUrl)
+        sourceAvatar: isValidAvatar(hub.avatarUrl)
           ? hub.avatarUrl
-          : cfg.defaultAvatars?.dockerHub || 'https://github.com/docker.png?size=64',
+          : cfg.defaultAvatars?.dockerHub || '/icons/sources/docker.png',
         sourceType: 'dockerhub',
         ...(stars > 0 ? { stars } : {}),
         ...(pulls > 0 ? { pulls } : {}),
@@ -894,6 +914,11 @@ async function main() {
   }
 
   liveNews.push(...buildCatalogReleaseItems(iosData, androidData, dockerData, cfg.defaultAvatars, thresholds));
+
+  const aiPolishedCount = await polishFeedWithGeminiIfConfigured(liveNews);
+  if (aiPolishedCount > 0) {
+    console.log(`[sync-feed] Gemini polished ${aiPolishedCount} items`);
+  }
 
   const avatarLookup = buildAvatarLookup(cfg, liveTgAvatars);
 

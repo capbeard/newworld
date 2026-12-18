@@ -18,7 +18,7 @@ import type {
   UseCaseId
 } from '@/types/contract';
 import { classifyAppCategory } from './classify';
-import { sanitizeHttpsUrl } from './url';
+import { sanitizeAvatarSrc, sanitizeHttpsUrl } from './url';
 
 const DEFAULT_SITE_CONFIG: SiteConfig = {
   version: 3,
@@ -26,7 +26,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandRight: '世界',
   slogan: '推开门，就是新世界',
   curatorName: 'capbeard',
-  appVersion: '1.2.3',
+  appVersion: '1.3.0',
   repoUrl: 'https://github.com/capbeard/newworld',
   telegramChannelUrl: '',
   telegramFeedbackUrl: '',
@@ -278,7 +278,7 @@ function normalizeFeedItem(raw: Record<string, unknown>): FeedItem {
         : 'ios'
       : undefined;
 
-  const resolvedAvatar = sanitizeHttpsUrl(
+  const resolvedAvatar = sanitizeAvatarSrc(
     typeof raw.sourceAvatar === 'string' && raw.sourceAvatar
       ? raw.sourceAvatar
       : typeof raw.channelAvatar === 'string'

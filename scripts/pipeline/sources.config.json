@@ -12,10 +12,10 @@
     ]
   },
   "defaultAvatars": {
-    "github": "https://github.githubassets.com/favicons/favicon.png",
-    "dockerHub": "https://github.com/docker.png?size=64",
-    "hn": "https://news.ycombinator.com/y18.svg",
-    "productHunt": "https://ph-static.imgix.net/ph-favicon-brand-500.ico"
+    "github": "/icons/sources/github.png",
+    "dockerHub": "/icons/sources/docker.png",
+    "hn": "/icons/sources/hn.svg",
+    "productHunt": "/icons/sources/ph.png"
   },
   "popularityThresholds": {
     "tgMinViews": 2500,
@@ -44,13 +44,13 @@
     "enabled": true,
     "limit": 10,
     "minScore": 100,
-    "avatarUrl": "https://news.ycombinator.com/y18.svg"
+    "avatarUrl": "/icons/sources/hn.svg"
   },
   "productHuntConfig": {
     "enabled": true,
     "limit": 8,
     "url": "https://www.producthunt.com/feed",
-    "avatarUrl": "https://ph-static.imgix.net/ph-favicon-brand-500.ico"
+    "avatarUrl": "/icons/sources/ph.png"
   },
   "adKeywords": [
     "推广",
@@ -92,70 +92,70 @@
       "id": "rss-sspai",
       "name": "少数派",
       "url": "https://sspai.com/feed",
-      "avatarUrl": "https://cdn-static.sspai.com/favicon/sspai.ico",
+      "avatarUrl": "/icons/sources/sspai.png",
       "enabled": true
     },
     {
       "id": "rss-ifanr",
       "name": "爱范儿",
       "url": "https://www.ifanr.com/feed",
-      "avatarUrl": "https://www.ifanr.com/favicon.ico",
+      "avatarUrl": "/icons/sources/ifanr.png",
       "enabled": true
     },
     {
       "id": "rss-v2ex",
       "name": "V2EX 技术社区",
       "url": "https://www.v2ex.com/index.xml",
-      "avatarUrl": "https://www.v2ex.com/static/icon-192.png",
+      "avatarUrl": "/icons/sources/v2ex.png",
       "enabled": true
     },
     {
       "id": "rss-ithome",
       "name": "IT之家",
       "url": "https://www.ithome.com/rss/",
-      "avatarUrl": "https://www.ithome.com/favicon.ico",
+      "avatarUrl": "/icons/sources/ithome.png",
       "enabled": true
     },
     {
       "id": "rss-ruanyf",
       "name": "阮一峰的网络日志",
       "url": "https://www.ruanyifeng.com/blog/atom.xml",
-      "avatarUrl": "https://www.ruanyifeng.com/favicon.ico",
+      "avatarUrl": "/icons/sources/ruanyf.png",
       "enabled": true
     },
     {
       "id": "rss-appinn",
       "name": "小众软件",
       "url": "https://www.appinn.com/feed/",
-      "avatarUrl": "https://www.appinn.com/favicon.ico",
+      "avatarUrl": "/icons/sources/appinn.png",
       "enabled": true
     },
     {
       "id": "rss-solidot",
       "name": "Solidot",
       "url": "https://www.solidot.org/index.rss",
-      "avatarUrl": "https://www.solidot.org/favicon.ico",
+      "avatarUrl": "/icons/sources/solidot.png",
       "enabled": true
     },
     {
       "id": "rss-gcores",
       "name": "机核",
       "url": "https://www.gcores.com/rss",
-      "avatarUrl": "https://www.gcores.com/favicon.ico",
+      "avatarUrl": "/icons/sources/gcores.png",
       "enabled": true
     },
     {
       "id": "rss-landian",
       "name": "蓝点网",
       "url": "https://www.landiannews.com/feed",
-      "avatarUrl": "https://www.landiannews.com/favicon.ico",
+      "avatarUrl": "/icons/sources/landian.png",
       "enabled": true
     },
     {
       "id": "rss-oschina",
       "name": "开源中国",
       "url": "https://www.oschina.net/news/rss",
-      "avatarUrl": "https://www.oschina.net/favicon.ico",
+      "avatarUrl": "/icons/sources/oschina.png",
       "enabled": true
     }
   ],
@@ -186,7 +186,7 @@
       "id": "hub-emby",
       "name": "Docker Hub · emby/embyserver",
       "dockerHubRepo": "emby/embyserver",
-      "avatarUrl": "https://github.com/docker.png?size=64",
+      "avatarUrl": "/icons/sources/docker.png",
       "targetId": "docker:emby",
       "guideSlug": "fnos-emby-home-theater",
       "enabled": true
@@ -195,7 +195,7 @@
       "id": "hub-lucky",
       "name": "Docker Hub · gdy666/lucky",
       "dockerHubRepo": "gdy666/lucky",
-      "avatarUrl": "https://github.com/docker.png?size=64",
+      "avatarUrl": "/icons/sources/docker.png",
       "targetId": "docker:lucky",
       "guideSlug": "fnos-emby-home-theater",
       "enabled": true

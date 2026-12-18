@@ -90,3 +90,9 @@
 - 应用/Docker 热门三级排序：进入「应用动态」「Docker 动态」时，按「用户已收藏/关注置顶 → 热门度（GitHub 星标 / Docker Hub 拉取双榜分）降序 → 发布时间降序」排列；「全部 / 科技新闻」维持「已收藏置顶 → 发布时间降序 → 热度降序」。
 - 卡片单行更新总结与按需懒加载：发现页卡片展示单行截断 `updateSummary`（详情保留完整摘要、要点、背景与联动卡）；发现页首屏仅加载 `latest.json` 与 `site.json`，联动目标全量目录延迟至用户打开详情抽屉时按需加载，减轻首屏 ~305KB 预拉取。
 - 热门热度阈值过滤：`sources.config.json` 新增 `popularityThresholds`（TG `tgMinViews: 2500`、HN `hnMinScore: 100` / `hnMinComments: 25`、RSS `96h` 时效及低价值/促销/招聘杂讯屏蔽、应用最低 50 星 / Docker 10 万拉取或 5 千星），只收热门、受众广内容并避免新闻流淹没应用/Docker 动态。
+
+## 2026-12-18 性能优化与工程重构定稿（v1.3.0）
+- 暂缓全局 UI 改版，优先落实零视觉变更的性能与工程收敛：保持原有深色/浅色视觉令牌、文案、卡片与导航结构 100% 不变。
+- 来源图标本地化与安全白名单：`public/icons/sources/` 内置 14 个经 48px 压缩优化的来源图标，全面替代大体积/外链不稳的远程 favicon（如 584 KB 级外链图），并通过 `sanitizeAvatarSrc` 仅放行 `/icons/...` 同源路径与 `https://`；`sync-feed.mjs` 停止写入冗余字段 `channelAvatar`。
+- React 岛分包与 `/me` 按需加载：`AppsHub` 拆分出 `apps/AppDetailModal`、`apps/CustomSourcesPanel`、`apps/EnhancementsPanel` 及 `OnboardingModal` 懒加载并延迟获取 `enhancements.json`；`MePanel` 拆分 `me/MeModals` 懒加载并改为仅在存在对应收藏时拉取 `ios`/`android`/`docker` 目录（打开动态回顾抽屉时才按需拉取 `latest.json`）；`SelfhostHub` 懒加载 `CuratedServicesSection` 与 `OnboardingModal`。
+- 数据去重与链接巡检：`public/data/projects/docker.json` 从源码移除，通过静态路由 `src/pages/data/projects/docker.json.ts` 与 `public/data/apps/docker.json` 同源生成；新增 `scripts/pipeline/check-links.mjs`（`npm run pipeline:check`）执行 HEAD + Range GET 可用性检查；预埋可选 `GEMINI_API_KEY` 摘要润色钩子，未配 Key 时零阻塞跳过；`sw.js` 升级 `nw-cache-v15`。

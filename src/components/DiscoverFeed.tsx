@@ -27,7 +27,7 @@ import {
   toggleFavorite
 } from '@/lib/storage';
 import { formatRelativeTime } from '@/lib/time';
-import { sanitizeHttpsUrl, sanitizeSafeHref } from '@/lib/url';
+import { sanitizeAvatarSrc, sanitizeHttpsUrl, sanitizeSafeHref } from '@/lib/url';
 import {
   FEED_CATEGORY_META,
   type AppEntry,
@@ -753,7 +753,7 @@ export default function DiscoverFeed() {
             const extraSources = item.sources.length > 1 ? ` · +${item.sources.length - 1} 源` : '';
             const safeImg = sanitizeHttpsUrl(item.imageUrl);
             const showImg = Boolean(safeImg && !hiddenImages[item.id]);
-            const safeAvatar = sanitizeHttpsUrl(item.sourceAvatar || item.channelAvatar);
+            const safeAvatar = sanitizeAvatarSrc(item.sourceAvatar || item.channelAvatar);
             const avatarKey = `avatar-${item.id}`;
             const showAvatar = Boolean(safeAvatar && !hiddenImages[avatarKey]);
 
@@ -1095,7 +1095,7 @@ export default function DiscoverFeed() {
                     <div className="divide-y" style={{ borderColor: 'var(--nw-border)' }}>
                       {activeItem.sources.map((src, idx) => {
                         const safeLink = sanitizeSafeHref(src.url);
-                        const drawerAvatar = sanitizeHttpsUrl(
+                        const drawerAvatar = sanitizeAvatarSrc(
                           activeItem.sourceAvatar || activeItem.channelAvatar
                         );
                         const drawerAvatarKey = `avatar-${activeItem.id}`;

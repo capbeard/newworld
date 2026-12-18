@@ -33,3 +33,19 @@ export function sanitizeSafeHref(
   }
   return undefined;
 }
+
+/** Allow local static source icon paths under /icons/ or strict https: external URLs. */
+export function sanitizeAvatarSrc(raw?: string): string | undefined {
+  if (typeof raw !== 'string') return undefined;
+  const trimmed = raw.trim();
+  if (!trimmed) return undefined;
+  if (
+    trimmed.startsWith('/icons/') &&
+    !trimmed.startsWith('//') &&
+    !trimmed.includes('..') &&
+    !/\s/.test(trimmed)
+  ) {
+    return trimmed;
+  }
+  return isSafeHttpsUrl(trimmed) ? trimmed : undefined;
+}

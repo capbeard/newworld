@@ -17,7 +17,6 @@ async function main() {
   }
 
   const targetAppsDocker = path.join(DATA_DIR, 'apps', 'docker.json');
-  const targetProjectsDocker = path.join(DATA_DIR, 'projects', 'docker.json');
   const existing = await readJsonSafe(targetAppsDocker, { items: [] });
   const prevMap = new Map(
     (Array.isArray(existing?.items) ? existing.items : []).map((item) => [
@@ -115,10 +114,7 @@ async function main() {
     items: nextItems
   };
 
-  await Promise.all([
-    writeJsonPretty(targetAppsDocker, payload),
-    writeJsonPretty(targetProjectsDocker, payload)
-  ]);
+  await writeJsonPretty(targetAppsDocker, payload);
 
   console.log(
     `[sync-docker] wrote ${nextItems.length} containers (GitHub stars synced: ${ghSynced}, Docker Hub pulls synced: ${hubSynced})`

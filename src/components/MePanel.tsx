@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bell,
   ChevronRight,
@@ -14,7 +14,6 @@ import {
   Smartphone,
   Trash2,
   Upload,
-  X,
   Zap
 } from 'lucide-react';
 import {
@@ -50,6 +49,19 @@ import type {
   UserPrefs
 } from '@/types/contract';
 
+const ReviewFavoriteModal = lazy(() =>
+  import('./me/MeModals').then((m) => ({ default: m.ReviewFavoriteModal }))
+);
+const ExportBackupModal = lazy(() =>
+  import('./me/MeModals').then((m) => ({ default: m.ExportBackupModal }))
+);
+const ImportBackupModal = lazy(() =>
+  import('./me/MeModals').then((m) => ({ default: m.ImportBackupModal }))
+);
+const InfoLegalModal = lazy(() =>
+  import('./me/MeModals').then((m) => ({ default: m.InfoLegalModal }))
+);
+
 const FAVORITE_TYPE_LABELS: Record<'all' | FavoriteType, string> = {
   all: '全部',
   feed: '动态',
@@ -58,13 +70,6 @@ const FAVORITE_TYPE_LABELS: Record<'all' | FavoriteType, string> = {
   guide: '教程',
   enhancement: '增强'
 };
-
-function formatShortDate(iso?: string): string {
-  if (!iso) return '';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '';
-  return d.toISOString().slice(0, 10);
-}
 
 export default function MePanel() {
   const [siteConfig, setSiteConfig] = useState<SiteConfig | null>(null);
@@ -97,6 +102,8 @@ export default function MePanel() {
   const [tgOverrideError, setTgOverrideError] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
+  const loadedCatalogsRef = useRef({ ios: false, android: false, docker: false, feed: false });
+
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
   }, []);
@@ -119,34 +126,6 @@ export default function MePanel() {
   useEffect(() => {
     syncAll();
     void fetchSiteConfig().then(setSiteConfig);
-    void Promise.all([
-      fetchIosApps().catch(() => null),
-      fetchAndroidApps().catch(() => null),
-      fetchDockerProjects().catch(() => null),
-      fetchFeedLatest().catch(() => null)
-    ]).then(([iosRes, androidRes, dockerRes, feedRes]) => {
-      const map: Record<string, { version?: string; href: string }> = {};
-      for (const app of [...(iosRes?.items || []), ...(androidRes?.items || [])]) {
-        map[app.canonicalId] = {
-          version: app.latestVersion || app.channels[0]?.version,
-          href: `/apps?app=${encodeURIComponent(app.canonicalId)}`
-        };
-      }
-      for (const proj of dockerRes?.items || []) {
-        map[proj.canonicalId] = {
-          version: proj.latestVersion,
-          href: `/selfhost?project=${encodeURIComponent(proj.canonicalId)}`
-        };
-      }
-      setLatestMap(map);
-
-      const fMap: Record<string, FeedItem> = {};
-      for (const item of feedRes?.items || []) {
-        fMap[item.id] = item;
-        if (item.targetId) fMap[item.targetId] = item;
-      }
-      setFeedMap(fMap);
-    });
     const onChange = () => syncAll();
     window.addEventListener(STORAGE_CHANGE_EVENT, onChange);
     window.addEventListener('storage', onChange);
@@ -155,6 +134,74 @@ export default function MePanel() {
       window.removeEventListener('storage', onChange);
     };
   }, [syncAll]);
+
+  useEffect(() => {
+    if (favorites.length === 0) return;
+    const needIos =
+      !loadedCatalogsRef.current.ios &&
+      favorites.some(
+        (f) =>
+          (f.type === 'app' && !f.canonicalId.startsWith('android:')) ||
+          (f.snapshot.targetId?.startsWith('ios:') ?? false)
+      );
+    const needAndroid =
+      !loadedCatalogsRef.current.android &&
+      favorites.some(
+        (f) =>
+          (f.type === 'app' && f.canonicalId.startsWith('android:')) ||
+          (f.snapshot.targetId?.startsWith('android:') ?? false)
+      );
+    const needDocker =
+      !loadedCatalogsRef.current.docker &&
+      favorites.some(
+        (f) => f.type === 'docker' || (f.snapshot.targetId?.startsWith('docker:') ?? false)
+      );
+
+    if (!needIos && !needAndroid && !needDocker) return;
+    if (needIos) loadedCatalogsRef.current.ios = true;
+    if (needAndroid) loadedCatalogsRef.current.android = true;
+    if (needDocker) loadedCatalogsRef.current.docker = true;
+
+    void Promise.all([
+      needIos ? fetchIosApps().catch(() => null) : Promise.resolve(null),
+      needAndroid ? fetchAndroidApps().catch(() => null) : Promise.resolve(null),
+      needDocker ? fetchDockerProjects().catch(() => null) : Promise.resolve(null)
+    ]).then(([iosRes, androidRes, dockerRes]) => {
+      const updates: Record<string, { version?: string; href: string }> = {};
+      for (const app of [...(iosRes?.items || []), ...(androidRes?.items || [])]) {
+        updates[app.canonicalId] = {
+          version: app.latestVersion || app.channels[0]?.version,
+          href: `/apps?app=${encodeURIComponent(app.canonicalId)}`
+        };
+      }
+      for (const proj of dockerRes?.items || []) {
+        updates[proj.canonicalId] = {
+          version: proj.latestVersion,
+          href: `/selfhost?project=${encodeURIComponent(proj.canonicalId)}`
+        };
+      }
+      if (Object.keys(updates).length > 0) {
+        setLatestMap((prev) => ({ ...prev, ...updates }));
+      }
+    });
+  }, [favorites]);
+
+  useEffect(() => {
+    if (!reviewFav) return;
+    if (loadedCatalogsRef.current.feed) return;
+    if (reviewFav.type !== 'feed' && !reviewFav.snapshot.feedId) return;
+    loadedCatalogsRef.current.feed = true;
+    void fetchFeedLatest()
+      .then((feedRes) => {
+        const fMap: Record<string, FeedItem> = {};
+        for (const item of feedRes.items || []) {
+          fMap[item.id] = item;
+          if (item.targetId) fMap[item.targetId] = item;
+        }
+        setFeedMap(fMap);
+      })
+      .catch(() => {});
+  }, [reviewFav]);
 
   const filteredFavorites = useMemo(() => {
     const q = favQuery.trim().toLowerCase();
@@ -346,7 +393,7 @@ export default function MePanel() {
     showToast(`当前已是最新版本 v${latest.appVersion}`);
   };
 
-  const appVersion = siteConfig?.appVersion || '1.2.3';
+  const appVersion = siteConfig?.appVersion || '1.3.0';
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig?.repoUrl);
   const safeGroupUrl = sanitizeHttpsUrl(
     siteConfig?.telegramGroupUrl || siteConfig?.telegramFeedbackUrl
@@ -1218,362 +1265,52 @@ export default function MePanel() {
 
       {/* 收藏详情回顾抽屉 */}
       {reviewFav && (
-        <div
-          className="fixed inset-0 z-40 bg-black/60 flex items-end justify-center"
-          onClick={() => setReviewFav(null)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={reviewFav.snapshot.title}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[480px] max-h-[82dvh] rounded-t-2xl border-t p-4 overflow-y-auto space-y-3 shadow-2xl"
-            style={{
-              backgroundColor: 'var(--nw-sheet-bg)',
-              borderColor: 'var(--nw-border)',
-              color: 'var(--nw-text)',
-              paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
-            }}
-          >
-            <div
-              className="flex items-start justify-between gap-2 pb-2 border-b"
-              style={{ borderColor: 'var(--nw-border)' }}
-            >
-              <h3 className="text-sm font-semibold leading-snug">{reviewFav.snapshot.title}</h3>
-              <button
-                type="button"
-                aria-label="关闭详情回顾"
-                onClick={() => setReviewFav(null)}
-                className="shrink-0 p-1 rounded-lg border"
-                style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
-              >
-                <X size={15} />
-              </button>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2 text-xs" style={{ color: 'var(--nw-muted)' }}>
-              <span>{FAVORITE_TYPE_LABELS[reviewFav.type] || '收藏'}</span>
-              {(reviewFav.snapshot.sourceName || resolvedReviewFeed?.sources[0]?.name) && (
-                <span>
-                  · 来源：{reviewFav.snapshot.sourceName || resolvedReviewFeed?.sources[0]?.name}
-                </span>
-              )}
-              {(reviewFav.snapshot.publishedAt || resolvedReviewFeed?.publishedAt) && (
-                <span>
-                  · {formatShortDate(reviewFav.snapshot.publishedAt || resolvedReviewFeed?.publishedAt)}
-                </span>
-              )}
-            </div>
-
-            {(reviewFav.snapshot.summary || resolvedReviewFeed?.summary) && (
-              <p className="text-xs leading-relaxed">
-                {reviewFav.snapshot.summary || resolvedReviewFeed?.summary}
-              </p>
-            )}
-
-            {((reviewFav.snapshot.keyPoints && reviewFav.snapshot.keyPoints.length > 0) ||
-              (resolvedReviewFeed?.keyPoints && resolvedReviewFeed.keyPoints.length > 0)) && (
-              <div
-                className="p-3 rounded-xl border space-y-1.5 text-xs"
-                style={{
-                  backgroundColor: 'var(--nw-surface)',
-                  borderColor: 'var(--nw-border)'
-                }}
-              >
-                <div className="font-semibold">核心要点</div>
-                <ul className="list-disc pl-4 space-y-1" style={{ color: 'var(--nw-muted)' }}>
-                  {(
-                    (reviewFav.snapshot.keyPoints && reviewFav.snapshot.keyPoints.length > 0
-                      ? reviewFav.snapshot.keyPoints
-                      : resolvedReviewFeed?.keyPoints) || []
-                  ).map((pt, i) => (
-                    <li key={i} className="leading-relaxed">
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {(reviewFav.snapshot.background ||
-              resolvedReviewFeed?.background ||
-              resolvedReviewFeed?.detail) && (
-              <div
-                className="p-3 rounded-xl border space-y-1 text-xs leading-relaxed"
-                style={{
-                  backgroundColor: 'var(--nw-bg)',
-                  borderColor: 'var(--nw-border)'
-                }}
-              >
-                <div className="font-semibold">背景说明</div>
-                <p style={{ color: 'var(--nw-muted)' }}>
-                  {reviewFav.snapshot.background ||
-                    resolvedReviewFeed?.background ||
-                    resolvedReviewFeed?.detail}
-                </p>
-              </div>
-            )}
-
-            <div className="flex flex-wrap gap-2 pt-1 text-xs">
-              {latestMap[reviewFav.canonicalId] && (
-                <a
-                  href={latestMap[reviewFav.canonicalId].href}
-                  className="flex-1 py-2.5 rounded-xl text-center font-semibold"
-                  style={{
-                    backgroundColor: 'var(--nw-gold)',
-                    color: 'var(--nw-gold-fg)'
-                  }}
-                >
-                  前往对应页面查看
-                </a>
-              )}
-              {sanitizeHttpsUrl(
-                reviewFav.snapshot.url || resolvedReviewFeed?.sources[0]?.url
-              ) && (
-                <a
-                  href={
-                    sanitizeHttpsUrl(
-                      reviewFav.snapshot.url || resolvedReviewFeed?.sources[0]?.url
-                    )!
-                  }
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-1 py-2.5 rounded-xl border font-medium"
-                  style={{
-                    backgroundColor: 'var(--nw-surface)',
-                    borderColor: 'var(--nw-border)',
-                    color: 'var(--nw-text)'
-                  }}
-                >
-                  <span>前往原链接</span>
-                  <ExternalLink size={12} />
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
+        <Suspense fallback={null}>
+          <ReviewFavoriteModal
+            fav={reviewFav}
+            resolvedFeed={resolvedReviewFeed}
+            latestHref={latestMap[reviewFav.canonicalId]?.href}
+            onClose={() => setReviewFav(null)}
+          />
+        </Suspense>
       )}
 
       {/* 导出 JSON 抽屉 */}
       {exportModalJson && (
-        <div
-          className="fixed inset-0 z-40 bg-black/60 flex items-end justify-center"
-          onClick={() => setExportModalJson(null)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="导出备份"
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[480px] max-h-[82dvh] rounded-t-2xl border-t p-4 overflow-y-auto space-y-3 shadow-2xl"
-            style={{
-              backgroundColor: 'var(--nw-sheet-bg)',
-              borderColor: 'var(--nw-border)',
-              paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
-            }}
-          >
-            <div
-              className="flex items-center justify-between pb-2 border-b"
-              style={{ borderColor: 'var(--nw-border)' }}
-            >
-              <h3 className="text-sm font-semibold">导出备份（version: 3）</h3>
-              <button
-                type="button"
-                onClick={() => setExportModalJson(null)}
-                className="p-1 rounded-lg border"
-                style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
-              >
-                <X size={15} />
-              </button>
-            </div>
-            <pre
-              className="p-3 rounded-xl border font-mono text-xs overflow-x-auto max-h-60"
-              style={{
-                backgroundColor: 'var(--nw-bg)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-muted)'
-              }}
-            >
-              {exportModalJson}
-            </pre>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => void copyText(exportModalJson, '已复制完整备份 JSON')}
-                className="py-2 rounded-xl border text-xs font-medium"
-                style={{
-                  backgroundColor: 'var(--nw-surface)',
-                  borderColor: 'var(--nw-border)',
-                  color: 'var(--nw-text)'
-                }}
-              >
-                一键复制
-              </button>
-              <button
-                type="button"
-                onClick={handleDownloadExport}
-                className="py-2 rounded-xl text-xs font-semibold"
-                style={{ backgroundColor: 'var(--nw-gold)', color: 'var(--nw-gold-fg)' }}
-              >
-                下载 .json 文件
-              </button>
-            </div>
-          </div>
-        </div>
+        <Suspense fallback={null}>
+          <ExportBackupModal
+            exportJson={exportModalJson}
+            onClose={() => setExportModalJson(null)}
+            onCopy={(text, msg) => void copyText(text, msg)}
+            onDownload={handleDownloadExport}
+          />
+        </Suspense>
       )}
 
       {/* 导入 JSON 抽屉 */}
       {importModalOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-black/60 flex items-end justify-center"
-          onClick={() => setImportModalOpen(false)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="导入恢复"
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[480px] max-h-[82dvh] rounded-t-2xl border-t p-4 overflow-y-auto space-y-3 shadow-2xl"
-            style={{
-              backgroundColor: 'var(--nw-sheet-bg)',
-              borderColor: 'var(--nw-border)',
-              paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
-            }}
-          >
-            <div
-              className="flex items-center justify-between pb-2 border-b"
-              style={{ borderColor: 'var(--nw-border)' }}
-            >
-              <h3 className="text-sm font-semibold">导入恢复（JSON）</h3>
-              <button
-                type="button"
-                onClick={() => setImportModalOpen(false)}
-                className="p-1 rounded-lg border"
-                style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
-              >
-                <X size={15} />
-              </button>
-            </div>
-            <p className="text-xs" style={{ color: 'var(--nw-muted)' }}>
-              兼容 version 1 / 2 / 3 备份文件；自动校验 https:// 协议并忽略未知字段。
-            </p>
-            <label
-              className="block w-full py-2 px-3 rounded-xl border text-xs text-center cursor-pointer"
-              style={{
-                backgroundColor: 'var(--nw-surface)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-text)'
-              }}
-            >
-              选择本地 .json 文件
-              <input
-                type="file"
-                accept="application/json,.json"
-                onChange={handleFileImport}
-                className="hidden"
-              />
-            </label>
-            <textarea
-              rows={5}
-              value={importText}
-              onChange={(e) => setImportText(e.target.value)}
-              placeholder='粘贴备份 JSON，例如 {"version":3,"favorites":[],"customSources":[]}'
-              className="w-full p-2.5 rounded-xl border font-mono text-xs outline-none"
-              style={{
-                backgroundColor: 'var(--nw-bg)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-text)'
-              }}
-            />
-            {importFeedback && (
-              <div
-                className="p-2.5 rounded-xl border text-xs space-y-1"
-                style={{
-                  backgroundColor: 'var(--nw-surface)',
-                  borderColor: 'var(--nw-border)'
-                }}
-              >
-                <div className={importFeedback.ok ? 'text-emerald-400' : 'text-red-400'}>
-                  {importFeedback.message}
-                </div>
-                {importFeedback.warnings.map((w, i) => (
-                  <div key={i} style={{ color: 'var(--nw-muted)' }}>
-                    {w}
-                  </div>
-                ))}
-              </div>
-            )}
-            <button
-              type="button"
-              onClick={handleConfirmImport}
-              className="w-full py-2.5 rounded-xl text-xs font-semibold"
-              style={{ backgroundColor: 'var(--nw-gold)', color: 'var(--nw-gold-fg)' }}
-            >
-              校验并恢复数据
-            </button>
-          </div>
-        </div>
+        <Suspense fallback={null}>
+          <ImportBackupModal
+            importText={importText}
+            importFeedback={importFeedback}
+            onChangeText={setImportText}
+            onFileChange={handleFileImport}
+            onConfirm={handleConfirmImport}
+            onClose={() => setImportModalOpen(false)}
+          />
+        </Suspense>
       )}
 
       {/* 关于 / 协议抽屉 */}
       {infoModal && (
-        <div
-          className="fixed inset-0 z-40 bg-black/60 flex items-end justify-center"
-          onClick={() => setInfoModal(null)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={infoModal === 'about' ? '关于新世界' : '用户协议与隐私说明'}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[480px] max-h-[80dvh] rounded-t-2xl border-t p-4 overflow-y-auto space-y-3 shadow-2xl"
-            style={{
-              backgroundColor: 'var(--nw-sheet-bg)',
-              borderColor: 'var(--nw-border)',
-              paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
-            }}
-          >
-            <div
-              className="flex items-center justify-between pb-2 border-b"
-              style={{ borderColor: 'var(--nw-border)' }}
-            >
-              <h3 className="text-sm font-semibold">
-                {infoModal === 'about' ? '关于新世界' : '用户协议与隐私说明'}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setInfoModal(null)}
-                className="p-1 rounded-lg border"
-                style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
-              >
-                <X size={15} />
-              </button>
-            </div>
-            {infoModal === 'about' ? (
-              <div className="space-y-2 text-xs leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
-                <p style={{ color: 'var(--nw-text)' }} className="font-medium">
-                  新世界 v{appVersion} · {siteConfig?.slogan || '推开门，就是新世界'}
-                </p>
-                <p>{siteConfig?.aboutText}</p>
-              </div>
-            ) : (
-              <div className="space-y-3 text-xs leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
-                <div>
-                  <div className="font-semibold mb-1" style={{ color: 'var(--nw-text)' }}>
-                    用户协议
-                  </div>
-                  <p>{siteConfig?.termsSummary}</p>
-                </div>
-                <div>
-                  <div className="font-semibold mb-1" style={{ color: 'var(--nw-text)' }}>
-                    隐私说明
-                  </div>
-                  <p>{siteConfig?.privacySummary}</p>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
+        <Suspense fallback={null}>
+          <InfoLegalModal
+            mode={infoModal}
+            appVersion={appVersion}
+            siteConfig={siteConfig}
+            onClose={() => setInfoModal(null)}
+          />
+        </Suspense>
       )}
 
       {toastMsg && (

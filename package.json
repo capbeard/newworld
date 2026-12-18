@@ -13,6 +13,7 @@
     "pipeline:android": "node scripts/pipeline/sync-android.mjs",
     "pipeline:feed": "node scripts/pipeline/sync-feed.mjs",
     "pipeline:notify": "node scripts/pipeline/notify-telegram.mjs",
+    "pipeline:check": "node scripts/pipeline/check-links.mjs",
     "pipeline:sync": "node scripts/pipeline/run-all.mjs"
   },
   "dependencies": {

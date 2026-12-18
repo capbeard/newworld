@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T06:20:54.899Z",
+  "updatedAt": "2026-12-18T07:39:20.310Z",
   "month": "2026-12",
   "items": [
     {
@@ -84,6 +84,190 @@
       "updateSummary": "自动化媒体库整理与重命名管家，联动下载器与 Emby 实现影视入库闭环"
     },
     {
+      "id": "rss-rss-gcores-5e7662aae79b",
+      "category": "news",
+      "title": "你是说《无人深空》的制作组要发行《分手厨房》的最新作？",
+      "updateSummary": "屏幕另一边的朋友，你好",
+      "summary": "屏幕另一边的朋友，你好！又到了「引擎打游戏」的时间啦。在这里，我会用一两千字简单聊聊我尝试过的各式各样的游戏。今天要讲的是————（咚咚咚咚 敲鼓声） 《分手厨房》制作组的最新作，《 怪镇奇旅》！ 和我一起玩过初代《分手厨房》的女孩确实已经离我而去了，而那早已经是10年之前的事情",
+      "keyPoints": [
+        "屏幕另一边的朋友，你好！又到了「引擎打游戏」的时间啦。在这里，我会用一两千字简单聊聊我尝试过的各式各样的游戏。今天要讲的是————（咚咚咚咚 敲鼓声） 《分手厨房》制作组的最新作，",
+        "来自 机核 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-gcores",
+          "name": "机核",
+          "url": "https://www.gcores.com/articles/223688"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/gcores.png",
+      "sourceType": "rss",
+      "popularityScore": 760,
+      "publishedAt": "2026-12-18T04:26:47.000Z"
+    },
+    {
+      "id": "rss-rss-ithome-51660cb7d713",
+      "category": "news",
+      "title": "直面奔驰大 G：奥迪硬派 SUV 拟于 2030 年前后在美投产，与大众 Scout 共享平台",
+      "summary": "<p data-vmark=\"1c5b\">IT之家 12 月 18 日消息，奥迪要推出一款真正能与奔驰 G 级一较高下的硬派 SUV 了。当地时间 17 日，奥迪确认新车正针对北美消费者的喜好进行开发，计划在美国本土生产。</p><p data-vmark=\"c53d\">新车将<",
+      "keyPoints": [
+        "<p data-vmark=\"1c5b\">IT之家 12 月 18 日消息，奥迪要推出一款真正能与奔驰 G 级一较高下的硬派 SUV 了。当地时间 17 日，奥迪确认新车正针对北美",
+        "来自 IT之家 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
+      ],
+      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
+      "sources": [
+        {
+          "id": "rss-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/043/975.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "rss",
+      "publishedAt": "2026-12-18T04:25:13.000Z",
+      "updateSummary": "<p data-vmark=\"1c5b\">IT之家 12 月 18 日消息，奥迪要推出一款真正能与奔驰"
+    },
+    {
+      "id": "rss-rss-ithome-273504972411",
+      "category": "news",
+      "title": "曝 2027 年 TOP6 全员上阔直板，有望带来双层 OLED、原生背屏、万级大电池等",
+      "summary": "<p data-vmark=\"7173\">IT之家 12 月 18 日消息，自从阔直板这一手机形态被华为带火后，2027 年有望迎来全行业跟进。</p><p data-vmark=\"cc6c\">博主 @数码闲聊站 今日爆料，<strong>2027 年 TOP6 全员上阔直板</",
+      "keyPoints": [
+        "<p data-vmark=\"7173\">IT之家 12 月 18 日消息，自从阔直板这一手机形态被华为带火后，2027 年有望迎来全行业跟进。</p><p data-vmark=",
+        "来自 IT之家 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
+      ],
+      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
+      "sources": [
+        {
+          "id": "rss-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/043/974.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "rss",
+      "publishedAt": "2026-12-18T04:24:45.000Z",
+      "updateSummary": "<p data-vmark=\"7173\">IT之家 12 月 18 日消息，自从阔直板这一手机形态被华为"
+    },
+    {
+      "id": "tg-zaihuapd-45852",
+      "category": "news",
+      "title": "工信部要求加快推进人工智能赋能反诈治理，实现涉诈资源智能化监测处置 工业和信息化部 12",
+      "updateSummary": "工信部有关负责人称，要加强电话卡入网风控和渠道管理，清理涉诈高风险网络账号，推进 App、云服务",
+      "summary": "工信部要求加快推进人工智能赋能反诈治理，实现涉诈资源智能化监测处置 工业和信息化部 12 月 17 日召开信息通信行业电信网络诈骗前端治理工作会议，提出加快推进人工智能赋能反诈治理，精准监测识别处置各类涉诈资源。工信部有关负责人称，要加强电话卡入网风控和渠道管理，清理涉诈高风险网",
+      "keyPoints": [
+        "工信部要求加快推进人工智能赋能反诈治理，实现涉诈资源智能化监测处置 工业和信息化部 12 月 17 日召开信息通信行业电信网络诈骗前端治理工作会议，提出加快推进人工智能赋能反诈治理",
+        "工信部有关负责人称，要加强电话卡入网风控和渠道管理，清理涉诈高风险网络账号，推进 App、云服务监管，并加大执法和考核问责力度。",
+        "新华网 科技圈 · 茶馆 · 投稿"
+      ],
+      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45852"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
+      "sourceType": "telegram",
+      "popularityScore": 9920,
+      "publishedAt": "2026-12-18T04:20:04+00:00"
+    },
+    {
+      "id": "rss-rss-ithome-d80876c358c2",
+      "category": "news",
+      "title": "ChatGPT 智能体 Dots 登陆苹果 Apple Watch",
+      "summary": "<p data-vmark=\"a3ab\">IT之家 12 月 18 日消息，今年 9 月，OpenAI 推出新型常驻 AI 智能体 Dots，可全天候为用户工作。本月早些时候，Dots 向全球 ChatGPT Plus 订阅用户开放，个人 AI 智能体的最低使用成本也从每月 20",
+      "keyPoints": [
+        "<p data-vmark=\"a3ab\">IT之家 12 月 18 日消息，今年 9 月，OpenAI 推出新型常驻 AI 智能体 Dots，可全天候为用户工作。本月早些时候，Do",
+        "来自 IT之家 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
+      ],
+      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
+      "sources": [
+        {
+          "id": "rss-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/043/973.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "rss",
+      "publishedAt": "2026-12-18T04:11:31.000Z",
+      "updateSummary": "<p data-vmark=\"a3ab\">IT之家 12 月 18 日消息，今年 9 月，OpenAI"
+    },
+    {
+      "id": "rss-rss-oschina-7b6c9398e7c3",
+      "category": "news",
+      "title": "Go 1.28 构建速度将提升 20%",
+      "updateSummary": "Go 1.28 近日公开了发布说明，里面出现了一句在以往版本中不会出现的话：make Go fa",
+      "summary": "Go 1.28 近日公开了发布说明，里面出现了一句在以往版本中不会出现的话：make Go faster, leaner, safer, and easier to use for humans and agents alike。最后那个词是 agents。 一个语音编译器团队在",
+      "keyPoints": [
+        "Go 1.28 近日公开了发布说明，里面出现了一句在以往版本中不会出现的话：make Go faster, leaner, safer, and easier to use for",
+        "来自 开源中国 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-oschina",
+          "name": "开源中国",
+          "url": "https://www.oschina.net/news/504386/golang-1-28-release-notes"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/oschina.png",
+      "sourceType": "rss",
+      "popularityScore": 880,
+      "publishedAt": "2026-12-18T04:10:54.000Z"
+    },
+    {
+      "id": "tg-zaihuapd-45851",
+      "category": "news",
+      "title": "ChatGPT 推出 Apple Watch 应用，dots 可在手表上查看消息、发送消",
+      "updateSummary": "已安装 iPhone 版的用户更新应用,可把 dots 快捷入口添加为表盘复杂功能",
+      "summary": "ChatGPT 推出 Apple Watch 应用，dots 可在手表上查看消息、发送消息和拨打电话 ChatGPT 官方称 Apple Watch 版 ChatGPT 应用开始推送,用户可在手表上查看 dots 的消息、发送消息或呼叫 dots。已安装 iPhone 版的用户更",
+      "keyPoints": [
+        "ChatGPT 推出 Apple Watch 应用，dots 可在手表上查看消息、发送消息和拨打电话 ChatGPT 官方称 Apple Watch 版 ChatGPT 应用开始推",
+        "已安装 iPhone 版的用户更新应用,可把 dots 快捷入口添加为表盘复杂功能。",
+        "官方还称,dots 可协助处理 iPhone 上的提醒事项和闹钟,在 Mac 上也更易调出。"
+      ],
+      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45851"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
+      "sourceType": "telegram",
+      "popularityScore": 10000,
+      "publishedAt": "2026-12-18T04:10:26+00:00"
+    },
+    {
+      "id": "tg-me888888888888-10505",
+      "category": "news",
+      "title": "▎苹果收紧账户换区 据IT之家消息称，苹果今日更新了 Apple 支持页面，Apple",
+      "updateSummary": "从 2027 年 1 月 21 日起，Apple 账户从国区更改为其他地区后，必须等待 90 天",
+      "summary": "▎苹果收紧账户换区 据IT之家消息称，苹果今日更新了 Apple 支持页面，Apple 账户切换至国区需要绑定 +86 手机号码并通过短信验证码验证，成功切换后必须等待 90 天才能再次更改地区，官方支持人员也无法缩短或跳过等待期。从 2027 年 1 月 21 日起，Apple",
+      "keyPoints": [
+        "▎苹果收紧账户换区 据IT之家消息称，苹果今日更新了 Apple 支持页面，Apple 账户切换至国区需要绑定 +86 手机号码并通过短信验证码验证，成功切换后必须等待 90 天才",
+        "从 2027 年 1 月 21 日起，Apple 账户从国区更改为其他地区后，必须等待 90 天才能再次切换回国区，等待期间仍可将地区更改为其他国家或地区。",
+        "如果账户持有人是“家人共享”组织者，其更改地区触发的 90 天等待期适用于整个群组的所有成员。"
+      ],
+      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
+      "sources": [
+        {
+          "id": "tg-xsbb",
+          "name": "小声逼逼",
+          "url": "https://t.me/me888888888888/10505"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
+      "sourceType": "telegram",
+      "popularityScore": 3340,
+      "publishedAt": "2026-12-18T04:09:25+00:00"
+    },
+    {
       "id": "rel-ios-ios:com.ligg.animeflow-2.8.1",
       "category": "app",
       "platform": "ios",
@@ -108,6 +292,75 @@
       "stars": 835,
       "popularityScore": 835,
       "updateSummary": "AnimeFlow（iOS）同步新版本 v2.8.1：跨平台动漫视频播放器，支持多数据源、实时 4K 超"
+    },
+    {
+      "id": "rss-rss-gcores-bc1c9574fe34",
+      "category": "news",
+      "title": "芬兰选手 Tommi Hallman 勇夺 FIA 电竞全球拉力巡回赛总决赛冠军",
+      "updateSummary": "505 Games 与 Supernova Games Studios 携手国际汽车联合会（Fé",
+      "summary": "505 Games 与 Supernova Games Studios 携手国际汽车联合会（Fédération Internationale de l'Automobile，简称 FIA），共同庆祝来自芬兰的 Tommi Hallman 荣膺 FIA 电竞全球拉力巡回赛（FIA",
+      "keyPoints": [
+        "505 Games 与 Supernova Games Studios 携手国际汽车联合会（Fédération Internationale de l'Automobile，简称",
+        "来自 机核 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-gcores",
+          "name": "机核",
+          "url": "https://www.gcores.com/articles/223686"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/gcores.png",
+      "sourceType": "rss",
+      "popularityScore": 640,
+      "publishedAt": "2026-12-18T04:03:40.000Z"
+    },
+    {
+      "id": "rss-rss-gcores-9ae6ef813626",
+      "category": "news",
+      "title": "《赤痕：绯红誓约》公布最新开发者日志，背景故事与角色设定大公开",
+      "updateSummary": "今天，505 Games 与 ArtPlay 正式公布了全新开发者日志系列视频 「ArtPlay",
+      "summary": "今天，505 Games 与 ArtPlay 正式公布了全新开发者日志系列视频 「ArtPlay Presents」 ，该系列将聚焦于即将推出的哥特风格动作角色扮演游戏《赤痕：绯红誓约（Bloodstained: The Scarlet Engagement）》。 <内嵌内容，请",
+      "keyPoints": [
+        "今天，505 Games 与 ArtPlay 正式公布了全新开发者日志系列视频 「ArtPlay Presents」 ，该系列将聚焦于即将推出的哥特风格动作角色扮演游戏《赤痕：绯红",
+        "来自 机核 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-gcores",
+          "name": "机核",
+          "url": "https://www.gcores.com/articles/223669"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/gcores.png",
+      "sourceType": "rss",
+      "popularityScore": 520,
+      "publishedAt": "2026-12-18T04:02:07.000Z"
+    },
+    {
+      "id": "rss-rss-landian-cfe0a97c7cff",
+      "category": "news",
+      "title": "苹果调整中国大陆账户换区规则：转入国区后90天内不得再次换区",
+      "updateSummary": "#行业资讯 苹果调整 Apple Account 中国大陆换区规则：外区账号转入国区后 90 天",
+      "summary": "#行业资讯 苹果调整 Apple Account 中国大陆换区规则：外区账号转入国区后 90 天内不得再次换区。此次调整不影响部分用户注册多个区域的账号，在 Apple App Store 里切换账号下载应用。换区指的是苹果账号里的区域 (例如国区的云上贵州版)，外区账号转入国区",
+      "keyPoints": [
+        "#行业资讯 苹果调整 Apple Account 中国大陆换区规则：外区账号转入国区后 90 天内不得再次换区。此次调整不影响部分用户注册多个区域的账号，在 Apple App S",
+        "来自 蓝点网 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156151.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 520,
+      "publishedAt": "2026-12-18T04:00:00.000Z"
     },
     {
       "id": "rel-docker-music-assistant-2026-12-18",
@@ -215,15 +468,109 @@
       "updateSummary": "高性能开源分布式物联网 MQTT 消息服务器，带美观中文管理台与实时客户端监控"
     },
     {
+      "id": "rss-rss-landian-c6d93804265c",
+      "category": "news",
+      "title": "欧盟宣布接受阿里速卖通(AliExpress)整改方案 此前阿里被罚款5.5亿欧元",
+      "updateSummary": "#行业资讯 欧盟宣布接受阿里速卖通提交的整改方案，此前速卖通因违反数字服务法案，被欧盟罚款 5.",
+      "summary": "#行业资讯 欧盟宣布接受阿里速卖通提交的整改方案，此前速卖通因违反数字服务法案，被欧盟罚款 5.5 亿欧元约合人民币 42.48 亿元。根据整改措施，速卖通将投入充足的人力资源识别平台上的违法商品、执行商家处罚政策、防止违规商家反复上架违规商品。速卖通还将接受独立的外部审计，并根",
+      "keyPoints": [
+        "#行业资讯 欧盟宣布接受阿里速卖通提交的整改方案，此前速卖通因违反数字服务法案，被欧盟罚款 5.5 亿欧元约合人民币 42.48 亿元。根据整改措施，速卖通将投入充足的人力资源识别",
+        "来自 蓝点网 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156150.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 520,
+      "publishedAt": "2026-12-18T03:30:00.000Z"
+    },
+    {
+      "id": "tg-zaihuapd-45850",
+      "category": "news",
+      "title": "Anthropic 公开 Claude Conjectures 生物学猜想目录，提供最高",
+      "updateSummary": "资助面向学术或非营利机构研究者，每个项目获 12 万美元现金和 10 万美元 Claude 额度",
+      "summary": "Anthropic 公开 Claude Conjectures 生物学猜想目录，提供最高 1 亿美元资助 Anthropic 公开了 Claude Conjectures 目录，收录数百条由 Claude 智能体分析公开基因组数据得出、尚未经实验证实的生物学猜想，并提供最高 1",
+      "keyPoints": [
+        "Anthropic 公开 Claude Conjectures 生物学猜想目录，提供最高 1 亿美元资助 Anthropic 公开了 Claude Conjectures 目录，收",
+        "资助面向学术或非营利机构研究者，每个项目获 12 万美元现金和 10 万美元 Claude 额度，每条猜想资助一项，1 月第一周起审核。",
+        "AnthropicAI 科技圈 · 茶馆 · 投稿"
+      ],
+      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45850"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
+      "sourceType": "telegram",
+      "popularityScore": 10800,
+      "publishedAt": "2026-12-18T03:24:52+00:00"
+    },
+    {
+      "id": "rss-rss-ifanr-933fb6313fcc",
+      "category": "news",
+      "title": "2026 年度单词：AI 时代，我们更需要「能动性」",
+      "updateSummary": "Use agents. Have agency. #欢迎关注爱范儿官方微信公众号：爱范儿（微信号",
+      "summary": "Use agents. Have agency. #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "keyPoints": [
+        "Use agents. Have agency. #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+        "来自 爱范儿 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-ifanr",
+          "name": "爱范儿",
+          "url": "https://www.ifanr.com/1701933?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ifanr.png",
+      "sourceType": "rss",
+      "popularityScore": 1000,
+      "publishedAt": "2026-12-18T03:07:10.000Z"
+    },
+    {
+      "id": "rss-rss-ifanr-1eed7befbd81",
+      "category": "news",
+      "title": "页问 Tabbit 深度体验：好看的皮囊，实用的全能 AI 工作台",
+      "updateSummary": "一个既懂你审美，又懂你需求的 AI 工作台 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：if",
+      "summary": "一个既懂你审美，又懂你需求的 AI 工作台 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "keyPoints": [
+        "一个既懂你审美，又懂你需求的 AI 工作台 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+        "来自 爱范儿 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-ifanr",
+          "name": "爱范儿",
+          "url": "https://www.ifanr.com/1702137?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ifanr.png",
+      "sourceType": "rss",
+      "popularityScore": 880,
+      "publishedAt": "2026-12-18T03:00:11.000Z"
+    },
+    {
       "id": "rss-rss-oschina-e79e59e4661e",
       "category": "news",
       "title": "2026 年，还在用 CMS 建站的开发者有多少拥抱 AI？",
+      "updateSummary": "State of CMS 2026 是一份关于建站工具的调查，组织者是挪威的网页设计师 Bern",
       "summary": "State of CMS 2026 是一份关于建站工具的调查，组织者是挪威的网页设计师 Bernt Roalkvam。调查问卷于 11 月 2 日上线，截至 12 月 2 日结束，任何人只要在建站、维护站点都能填。最后收到 291 份回答。数据已经以 CC BY 4.0 发布，原",
       "keyPoints": [
         "State of CMS 2026 是一份关于建站工具的调查，组织者是挪威的网页设计师 Bernt Roalkvam。调查问卷于 11 月 2 日上线，截至 12 月 2 日结束，",
-        "来自 开源中国 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
+        "来自 开源中国 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
       ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
           "id": "rss-oschina",
@@ -231,10 +578,32 @@
           "url": "https://www.oschina.net/news/504383/survey-finds-92-of-web-developers-now-use-ai"
         }
       ],
-      "sourceAvatar": "https://www.oschina.net/favicon.ico",
+      "sourceAvatar": "/icons/sources/oschina.png",
+      "sourceType": "rss",
+      "popularityScore": 760,
+      "publishedAt": "2026-12-18T03:00:00.000Z"
+    },
+    {
+      "id": "rss-rss-landian-0b049d3927b2",
+      "category": "news",
+      "title": "自托管相册服务Immich发布3.4.3安全更新 上传特制文件可能触发远程代码执行",
+      "summary": "#软件资讯 开源自托管照片库应用 Immich 发布 3.4.3 安全更新修复远程代码执行漏洞。Immich 也使用 ExifTool 读取照片和视频的元数据，漏洞位于 ExifTool 组件中。攻击者可以上传特制恶意照片触发漏洞，严重时可以远程代码执行。不过如果用户部署的实例仅",
+      "keyPoints": [
+        "#软件资讯 开源自托管照片库应用 Immich 发布 3.4.3 安全更新修复远程代码执行漏洞。Immich 也使用 ExifTool 读取照片和视频的元数据，漏洞位于 ExifT",
+        "来自 蓝点网 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
+      ],
+      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156149.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-18T03:00:00.000Z",
-      "updateSummary": "State of CMS 2026 是一份关于建站工具的调查，组织者是挪威的网页设计师 Bernt Ro"
+      "updateSummary": "#软件资讯 开源自托管照片库应用 Immich 发布 3.4.3 安全更新修复远程代码执行漏洞"
     },
     {
       "id": "tg-zaihuapd-45849",
@@ -256,9 +625,8 @@
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "channelAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 10300,
+      "popularityScore": 11600,
       "publishedAt": "2026-12-18T02:54:52+00:00"
     },
     {
@@ -306,7 +674,7 @@
           "url": "https://sspai.com/post/120946"
         }
       ],
-      "sourceAvatar": "https://cdn-static.sspai.com/favicon/sspai.ico",
+      "sourceAvatar": "/icons/sources/sspai.png",
       "sourceType": "rss",
       "popularityScore": 1000,
       "publishedAt": "2026-12-18T02:48:49.000Z"
@@ -328,7 +696,7 @@
           "url": "https://www.landian.news/archives/156148.html"
         }
       ],
-      "sourceAvatar": "https://www.landiannews.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-18T02:30:00.000Z",
       "updateSummary": "#手机数码 每 20 台新出售的智能手机里，就有 1 台使用回收并翻新的内存和存储芯片"
@@ -351,7 +719,7 @@
           "url": "https://www.gcores.com/articles/223677"
         }
       ],
-      "sourceAvatar": "https://www.gcores.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/gcores.png",
       "sourceType": "rss",
       "popularityScore": 520,
       "publishedAt": "2026-12-18T02:28:53.000Z"
@@ -376,9 +744,8 @@
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "channelAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 10700,
+      "popularityScore": 11900,
       "publishedAt": "2026-12-18T02:16:44+00:00"
     },
     {
@@ -398,7 +765,7 @@
           "url": "https://www.landian.news/archives/156147.html"
         }
       ],
-      "sourceAvatar": "https://www.landiannews.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-18T02:00:00.000Z",
       "updateSummary": "#网站应用 百度宣布关停文心智能体平台，该平台将在 12 月 31 日 0 时起关停，所有智能体和工作流"
@@ -450,9 +817,8 @@
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "channelAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 11300,
+      "popularityScore": 12300,
       "publishedAt": "2026-12-18T01:31:26+00:00"
     },
     {
@@ -472,7 +838,7 @@
           "url": "https://www.landian.news/archives/156146.html"
         }
       ],
-      "sourceAvatar": "https://www.landiannews.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-18T01:30:00.000Z",
       "updateSummary": "#人工智能 A 社推出 Claude 快捷登录功能，方便 Claude 用户快捷登录其他网站或应用，但."
@@ -481,12 +847,13 @@
       "id": "rss-rss-oschina-87ccbed9ca30",
       "category": "news",
       "title": "Jync v2.7.5 · IoTDB 接入、ETL 工作流与 CDC 加固",
+      "updateSummary": "Jync v2.7.5 · IoTDB 接入、ETL 工作流与 CDC 加固 本版概要 本版新增",
       "summary": "Jync v2.7.5 · IoTDB 接入、ETL 工作流与 CDC 加固 本版概要 本版新增 IoTDB 源库与 ETL 目标、ETL 工作流 API 节点，并加固 MySQL / PG / 金仓 / 达梦 CDC。 新增 Apache IoTDB 源与 ETL 目标：支持",
       "keyPoints": [
         "Jync v2.7.5 · IoTDB 接入、ETL 工作流与 CDC 加固 本版概要 本版新增 IoTDB 源库与 ETL 目标、ETL 工作流 API 节点，并加固 MySQL",
-        "来自 开源中国 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
+        "来自 开源中国 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
       ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
           "id": "rss-oschina",
@@ -494,10 +861,10 @@
           "url": "https://www.oschina.net/news/504379"
         }
       ],
-      "sourceAvatar": "https://www.oschina.net/favicon.ico",
+      "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "publishedAt": "2026-12-18T01:26:24.000Z",
-      "updateSummary": "Jync v2.7.5 · IoTDB 接入、ETL 工作流与 CDC 加固 本版概要 本版新增 IoT"
+      "popularityScore": 640,
+      "publishedAt": "2026-12-18T01:26:24.000Z"
     },
     {
       "id": "rel-android-android:org.dolphinemu.dolphinemu-2026-12-18",
@@ -542,7 +909,7 @@
           "url": "https://www.landian.news/archives/156145.html"
         }
       ],
-      "sourceAvatar": "https://www.landiannews.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-18T01:00:00.000Z",
       "updateSummary": "#行业资讯 谷歌搜索继续加强反 AI 和反爬虫滥用：未登录用户只能查看关键词搜索结果前 3 页"
@@ -577,10 +944,10 @@
       "id": "hn-50945279",
       "category": "news",
       "title": "数学灾难追踪器",
-      "updateSummary": "HN 高赞热议（118 赞 · 87 评论）：Mathocalypse Tracker",
-      "summary": "Hacker News 热门讨论（118 赞 · 87 条评论）：数学灾难追踪器。英文原标题：Mathocalypse Tracker。",
+      "updateSummary": "HN 高赞热议（131 赞 · 93 评论）：Mathocalypse Tracker",
+      "summary": "Hacker News 热门讨论（131 赞 · 93 条评论）：数学灾难追踪器。英文原标题：Mathocalypse Tracker。",
       "keyPoints": [
-        "社区热度：118 分，累计 87 条英文开发者讨论",
+        "社区热度：131 分，累计 93 条英文开发者讨论",
         "英文原标题：Mathocalypse Tracker"
       ],
       "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
@@ -591,9 +958,9 @@
           "url": "https://defensesindepth.bio/mathocalypse-tracker/"
         }
       ],
-      "sourceAvatar": "https://news.ycombinator.com/y18.svg",
+      "sourceAvatar": "/icons/sources/hn.svg",
       "sourceType": "hn",
-      "popularityScore": 1615,
+      "popularityScore": 1775,
       "publishedAt": "2026-12-18T00:33:39.000Z"
     },
     {
@@ -616,9 +983,8 @@
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "channelAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 12300,
+      "popularityScore": 13300,
       "publishedAt": "2026-12-18T00:30:00+00:00"
     },
     {
@@ -638,7 +1004,7 @@
           "url": "https://www.landian.news/archives/156144.html"
         }
       ],
-      "sourceAvatar": "https://www.landiannews.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-18T00:30:00.000Z",
       "updateSummary": "#软件资讯 经过用户反馈后谷歌改变计划，Gmail 邮箱保留第三方地址发送邮件功能"
@@ -687,7 +1053,7 @@
           "url": "https://www.ruanyifeng.com/blog/2026/12/weekly-issue-424.html"
         }
       ],
-      "sourceAvatar": "https://www.ruanyifeng.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/ruanyf.png",
       "sourceType": "rss",
       "popularityScore": 1000,
       "publishedAt": "2026-12-18T00:12:18.000Z"
@@ -713,7 +1079,6 @@
       "sourceType": "telegram",
       "publishedAt": "2026-12-18T00:00:00Z",
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "channelAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "updateSummary": "Cloudflare 近期对免费套餐的 Static Assets 静态资源配额继续保持不限带宽策略"
     },
     {
@@ -738,17 +1103,16 @@
       "publishedAt": "2026-12-17T22:30:00Z",
       "guideSlug": "ios-signing-methods",
       "sourceAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
-      "channelAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
       "updateSummary": "近期 iOS 侧载圈反馈企业共享证书与低价超售证书掉签周期明显缩短"
     },
     {
       "id": "hn-50942394",
       "category": "news",
       "title": "Keycloak身份验证绕过/帐户接管漏洞",
-      "updateSummary": "HN 高赞热议（331 赞 · 99 评论）：Keycloak authentication bypas",
-      "summary": "Hacker News 热门讨论（331 赞 · 99 条评论）：Keycloak身份验证绕过/帐户接管漏洞。英文原标题：Keycloak authentication bypass/account takeover vulnerability。",
+      "updateSummary": "HN 高赞热议（347 赞 · 101 评论）：Keycloak authentication bypa",
+      "summary": "Hacker News 热门讨论（347 赞 · 101 条评论）：Keycloak身份验证绕过/帐户接管漏洞。英文原标题：Keycloak authentication bypass/account takeover vulnerability。",
       "keyPoints": [
-        "社区热度：331 分，累计 99 条英文开发者讨论",
+        "社区热度：347 分，累计 101 条英文开发者讨论",
         "英文原标题：Keycloak authentication bypass/account takeover vulnerability"
       ],
       "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
@@ -759,19 +1123,19 @@
           "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227"
         }
       ],
-      "sourceAvatar": "https://news.ycombinator.com/y18.svg",
+      "sourceAvatar": "/icons/sources/hn.svg",
       "sourceType": "hn",
-      "popularityScore": 3805,
+      "popularityScore": 3975,
       "publishedAt": "2026-12-17T20:44:55.000Z"
     },
     {
       "id": "hn-50942178",
       "category": "news",
       "title": "Magnolia，在欧洲运营的免费后量子 CA",
-      "updateSummary": "HN 高赞热议（236 赞 · 35 评论）：Magnolia, a free post-quantum",
-      "summary": "Hacker News 热门讨论（236 赞 · 35 条评论）：Magnolia，在欧洲运营的免费后量子 CA。英文原标题：Magnolia, a free post-quantum CA operated in Europe。",
+      "updateSummary": "HN 高赞热议（267 赞 · 39 评论）：Magnolia, a free post-quantum",
+      "summary": "Hacker News 热门讨论（267 赞 · 39 条评论）：Magnolia，在欧洲运营的免费后量子 CA。英文原标题：Magnolia, a free post-quantum CA operated in Europe。",
       "keyPoints": [
-        "社区热度：236 分，累计 35 条英文开发者讨论",
+        "社区热度：267 分，累计 39 条英文开发者讨论",
         "英文原标题：Magnolia, a free post-quantum CA operated in Europe"
       ],
       "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
@@ -782,9 +1146,9 @@
           "url": "https://blog.magnolia-ca.eu/hello/"
         }
       ],
-      "sourceAvatar": "https://news.ycombinator.com/y18.svg",
+      "sourceAvatar": "/icons/sources/hn.svg",
       "sourceType": "hn",
-      "popularityScore": 2535,
+      "popularityScore": 2865,
       "publishedAt": "2026-12-17T20:30:57.000Z"
     },
     {
@@ -868,10 +1232,10 @@
       "id": "hn-50940325",
       "category": "news",
       "title": "Mistral 5 Nano 和闪存",
-      "updateSummary": "HN 高赞热议（1188 赞 · 317 评论）：Mistral 5 Nano and Flash",
-      "summary": "Hacker News 热门讨论（1188 赞 · 317 条评论）：Mistral 5 Nano 和闪存。英文原标题：Mistral 5 Nano and Flash。",
+      "updateSummary": "HN 高赞热议（1245 赞 · 332 评论）：Mistral 5 Nano and Flash",
+      "summary": "Hacker News 热门讨论（1245 赞 · 332 条评论）：Mistral 5 Nano 和闪存。英文原标题：Mistral 5 Nano and Flash。",
       "keyPoints": [
-        "社区热度：1188 分，累计 317 条英文开发者讨论",
+        "社区热度：1245 分，累计 332 条英文开发者讨论",
         "英文原标题：Mistral 5 Nano and Flash"
       ],
       "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
@@ -882,9 +1246,9 @@
           "url": "https://mistral.ai/news/mistral-5/"
         }
       ],
-      "sourceAvatar": "https://news.ycombinator.com/y18.svg",
+      "sourceAvatar": "/icons/sources/hn.svg",
       "sourceType": "hn",
-      "popularityScore": 13465,
+      "popularityScore": 14110,
       "publishedAt": "2026-12-17T18:33:57.000Z"
     },
     {
@@ -918,10 +1282,10 @@
       "id": "hn-50939439",
       "category": "news",
       "title": "1密码自动填充泄露的姓名、电子邮件和部分卡号",
-      "updateSummary": "HN 高赞热议（410 赞 · 203 评论）：1Password autofill leaked na",
-      "summary": "Hacker News 热门讨论（410 赞 · 203 条评论）：1密码自动填充泄露的姓名、电子邮件和部分卡号。英文原标题：1Password autofill leaked name, email and partial card numbers。",
+      "updateSummary": "HN 高赞热议（438 赞 · 213 评论）：1Password autofill leaked na",
+      "summary": "Hacker News 热门讨论（438 赞 · 213 条评论）：1密码自动填充泄露的姓名、电子邮件和部分卡号。英文原标题：1Password autofill leaked name, email and partial card numbers。",
       "keyPoints": [
-        "社区热度：410 分，累计 203 条英文开发者讨论",
+        "社区热度：438 分，累计 213 条英文开发者讨论",
         "英文原标题：1Password autofill leaked name, email and partial card numbers"
       ],
       "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
@@ -932,9 +1296,9 @@
           "url": "https://www.terra.security/blog/1leak-1password-autofill-leak"
         }
       ],
-      "sourceAvatar": "https://news.ycombinator.com/y18.svg",
+      "sourceAvatar": "/icons/sources/hn.svg",
       "sourceType": "hn",
-      "popularityScore": 5115,
+      "popularityScore": 5445,
       "publishedAt": "2026-12-17T17:43:42.000Z"
     },
     {
@@ -956,7 +1320,7 @@
       ],
       "sourceType": "hn",
       "publishedAt": "2026-12-17T17:05:34.000Z",
-      "sourceAvatar": "https://news.ycombinator.com/y18.svg",
+      "sourceAvatar": "/icons/sources/hn.svg",
       "updateSummary": "Hacker News 热门讨论（548 赞 · 319 条评论）：克劳德猜想"
     },
     {
@@ -1027,9 +1391,9 @@
           "url": "https://www.solidot.org/story?sid=86198"
         }
       ],
-      "sourceAvatar": "https://www.solidot.org/favicon.ico",
+      "sourceAvatar": "/icons/sources/solidot.png",
       "sourceType": "rss",
-      "popularityScore": 880,
+      "popularityScore": 640,
       "publishedAt": "2026-12-17T15:31:01.000Z"
     },
     {
@@ -1052,19 +1416,18 @@
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "channelAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 16300,
+      "popularityScore": 16800,
       "publishedAt": "2026-12-17T15:02:37+00:00"
     },
     {
       "id": "hn-50936753",
       "category": "news",
       "title": "再见 Electron：Rune 上的本机桌面和 Web",
-      "updateSummary": "HN 高赞热议（888 赞 · 516 评论）：Goodbye Electron: Native des",
-      "summary": "Hacker News 热门讨论（888 赞 · 516 条评论）：再见 Electron：Rune 上的本机桌面和 Web。英文原标题：Goodbye Electron: Native desktop and web on Rune。",
+      "updateSummary": "HN 高赞热议（901 赞 · 522 评论）：Goodbye Electron: Native des",
+      "summary": "Hacker News 热门讨论（901 赞 · 522 条评论）：再见 Electron：Rune 上的本机桌面和 Web。英文原标题：Goodbye Electron: Native desktop and web on Rune。",
       "keyPoints": [
-        "社区热度：888 分，累计 516 条英文开发者讨论",
+        "社区热度：901 分，累计 522 条英文开发者讨论",
         "英文原标题：Goodbye Electron: Native desktop and web on Rune"
       ],
       "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
@@ -1075,9 +1438,9 @@
           "url": "https://opencode.ai/changelog/v2.6.0"
         }
       ],
-      "sourceAvatar": "https://news.ycombinator.com/y18.svg",
+      "sourceAvatar": "/icons/sources/hn.svg",
       "sourceType": "hn",
-      "popularityScore": 11460,
+      "popularityScore": 11620,
       "publishedAt": "2026-12-17T15:01:06.000Z"
     },
     {
@@ -1152,19 +1515,18 @@
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "channelAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 17000,
+      "popularityScore": 17600,
       "publishedAt": "2026-12-17T14:32:37+00:00"
     },
     {
       "id": "hn-50936183",
       "category": "news",
       "title": "C-22法案的通过是一代人的错误",
-      "updateSummary": "HN 高赞热议（1412 赞 · 393 评论）：Bill C-22's passage is a ge",
-      "summary": "Hacker News 热门讨论（1412 赞 · 393 条评论）：C-22法案的通过是一代人的错误。英文原标题：Bill C-22's passage is a generational mistake。",
+      "updateSummary": "HN 高赞热议（1446 赞 · 397 评论）：Bill C-22's passage is a ge",
+      "summary": "Hacker News 热门讨论（1446 赞 · 397 条评论）：C-22法案的通过是一代人的错误。英文原标题：Bill C-22's passage is a generational mistake。",
       "keyPoints": [
-        "社区热度：1412 分，累计 393 条英文开发者讨论",
+        "社区热度：1446 分，累计 397 条英文开发者讨论",
         "英文原标题：Bill C-22's passage is a generational mistake"
       ],
       "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
@@ -1175,9 +1537,9 @@
           "url": "https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake"
         }
       ],
-      "sourceAvatar": "https://news.ycombinator.com/y18.svg",
+      "sourceAvatar": "/icons/sources/hn.svg",
       "sourceType": "hn",
-      "popularityScore": 16085,
+      "popularityScore": 16445,
       "publishedAt": "2026-12-17T14:24:52.000Z"
     },
     {
@@ -1200,9 +1562,8 @@
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "channelAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 19700,
+      "popularityScore": 20300,
       "publishedAt": "2026-12-17T13:47:37+00:00"
     },
     {
@@ -1252,9 +1613,8 @@
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "channelAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 17300,
+      "popularityScore": 17700,
       "publishedAt": "2026-12-17T13:15:44+00:00"
     },
     {
@@ -1277,9 +1637,8 @@
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "channelAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 17100,
+      "popularityScore": 17500,
       "publishedAt": "2026-12-17T12:30:48+00:00"
     },
     {
@@ -1300,7 +1659,7 @@
           "url": "https://www.ifanr.com/1701692?utm_source=rss&utm_medium=rss&utm_campaign"
         }
       ],
-      "sourceAvatar": "https://www.ifanr.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
       "popularityScore": 760,
       "publishedAt": "2026-12-17T12:21:36.000Z"
@@ -1323,7 +1682,7 @@
           "url": "https://www.ifanr.com/1701882?utm_source=rss&utm_medium=rss&utm_campaign"
         }
       ],
-      "sourceAvatar": "https://www.ifanr.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
       "popularityScore": 640,
       "publishedAt": "2026-12-17T12:21:05.000Z"
@@ -1348,9 +1707,8 @@
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "channelAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 16300,
+      "popularityScore": 16700,
       "publishedAt": "2026-12-17T12:16:40+00:00"
     },
     {
@@ -1371,9 +1729,9 @@
           "url": "https://www.solidot.org/story?sid=86197"
         }
       ],
-      "sourceAvatar": "https://www.solidot.org/favicon.ico",
+      "sourceAvatar": "/icons/sources/solidot.png",
       "sourceType": "rss",
-      "popularityScore": 760,
+      "popularityScore": 520,
       "publishedAt": "2026-12-17T11:28:14.000Z"
     },
     {
@@ -1394,7 +1752,7 @@
           "url": "https://www.ifanr.com/1702267?utm_source=rss&utm_medium=rss&utm_campaign"
         }
       ],
-      "sourceAvatar": "https://www.ifanr.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
       "popularityScore": 520,
       "publishedAt": "2026-12-17T10:29:01.000Z"
@@ -1419,9 +1777,8 @@
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "channelAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 17200,
+      "popularityScore": 17500,
       "publishedAt": "2026-12-17T10:04:41+00:00"
     },
     {
@@ -1444,9 +1801,8 @@
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "channelAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 16900,
+      "popularityScore": 17200,
       "publishedAt": "2026-12-17T09:29:41+00:00"
     },
     {
@@ -1467,7 +1823,7 @@
           "url": "https://www.appinn.com/immich-3-4-3-rce-security-update/"
         }
       ],
-      "sourceAvatar": "https://www.appinn.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
       "popularityScore": 1000,
       "publishedAt": "2026-12-17T09:22:56.000Z"
@@ -1490,7 +1846,7 @@
           "url": "https://sspai.com/post/99910"
         }
       ],
-      "sourceAvatar": "https://cdn-static.sspai.com/favicon/sspai.ico",
+      "sourceAvatar": "/icons/sources/sspai.png",
       "sourceType": "rss",
       "popularityScore": 880,
       "publishedAt": "2026-12-17T09:18:05.000Z"
@@ -1513,7 +1869,7 @@
           "url": "https://www.solidot.org/story?sid=86196"
         }
       ],
-      "sourceAvatar": "https://www.solidot.org/favicon.ico",
+      "sourceAvatar": "/icons/sources/solidot.png",
       "sourceType": "rss",
       "popularityScore": 640,
       "publishedAt": "2026-12-17T09:05:45.000Z"
@@ -1538,7 +1894,6 @@
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "channelAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
       "popularityScore": 16800,
       "publishedAt": "2026-12-17T08:59:41+00:00"
@@ -1547,12 +1902,13 @@
       "id": "rss-rss-oschina-5599cc453588",
       "category": "news",
       "title": "全双工实时交互系统 MOSS-Live 1.1 上线",
+      "updateSummary": "语音 AI 的老规矩是轮流说话：你说完，它再说；它说的时候你得等",
       "summary": "语音 AI 的老规矩是轮流说话：你说完，它再说；它说的时候你得等。这套模式在技术上有个名字叫半双工，电话对讲机都是这么工作的。 MOSS-Live 想改掉的就是这条规矩。12 月 17 日，模思智能把 MOSS-Live 升级到了 1.1 版，距离 1.0 发布刚好一个月。 先解",
       "keyPoints": [
         "语音 AI 的老规矩是轮流说话：你说完，它再说；它说的时候你得等。这套模式在技术上有个名字叫半双工，电话对讲机都是这么工作的。 MOSS-Live 想改掉的就是这条规矩。12 月",
-        "来自 开源中国 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
+        "来自 开源中国 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
       ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
           "id": "rss-oschina",
@@ -1560,10 +1916,10 @@
           "url": "https://www.oschina.net/news/504373"
         }
       ],
-      "sourceAvatar": "https://www.oschina.net/favicon.ico",
+      "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "publishedAt": "2026-12-17T08:58:50.000Z",
-      "updateSummary": "语音 AI 的老规矩是轮流说话：你说完，它再说；它说的时候你得等"
+      "popularityScore": 520,
+      "publishedAt": "2026-12-17T08:58:50.000Z"
     },
     {
       "id": "rss-rss-solidot-047e41949066",
@@ -1583,7 +1939,7 @@
           "url": "https://www.solidot.org/story?sid=86195"
         }
       ],
-      "sourceAvatar": "https://www.solidot.org/favicon.ico",
+      "sourceAvatar": "/icons/sources/solidot.png",
       "sourceType": "rss",
       "popularityScore": 520,
       "publishedAt": "2026-12-17T08:46:55.000Z"
@@ -1606,11 +1962,10 @@
           "url": "https://t.me/zaihuapd/45835"
         }
       ],
-      "channelAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "sourceType": "telegram",
       "publishedAt": "2026-12-17T08:26:41+00:00",
       "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "updateSummary": "​ 全球碳计划预测中国今年碳排放下降 0.9%，或为 2016 年以来首次 ​全球碳计划预测，2026 "
+      "updateSummary": "​ 全球碳计划预测中国今年碳排放下降 0.9%，或为 2016 年以来首次 ​全球碳计划预测，2026"
     },
     {
       "id": "rss-rss-appinn-88fe5b801ec3",
@@ -1630,7 +1985,7 @@
           "url": "https://www.appinn.com/typora-2-0-beta-5-download/"
         }
       ],
-      "sourceAvatar": "https://www.appinn.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
       "popularityScore": 880,
       "publishedAt": "2026-12-17T08:21:41.000Z"
@@ -1652,7 +2007,7 @@
           "url": "https://www.oschina.net/news/504371"
         }
       ],
-      "sourceAvatar": "https://www.oschina.net/favicon.ico",
+      "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-17T08:20:21.000Z",
       "updateSummary": "Termexo 是一款采用 MIT 许可证的跨平台 AI 编程终端工作台"
@@ -1674,7 +2029,7 @@
           "url": "https://www.solidot.org/story?sid=86194"
         }
       ],
-      "sourceAvatar": "https://www.solidot.org/favicon.ico",
+      "sourceAvatar": "/icons/sources/solidot.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-17T08:14:10.000Z",
       "updateSummary": "研究人员测序了在法国发掘出的六具古代人类遗骸的基因组，意外发现其中一位女性有西伯利亚的血统"
@@ -1723,7 +2078,7 @@
           "url": "https://www.oschina.net/news/504370/cline-joining-replit"
         }
       ],
-      "sourceAvatar": "https://www.oschina.net/favicon.ico",
+      "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-17T07:55:29.000Z",
       "updateSummary": "人均 650 万美元"
@@ -1745,7 +2100,7 @@
           "url": "https://www.solidot.org/story?sid=86193"
         }
       ],
-      "sourceAvatar": "https://www.solidot.org/favicon.ico",
+      "sourceAvatar": "/icons/sources/solidot.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-17T07:49:08.000Z",
       "updateSummary": "全球碳计划预测，中国今年的化石来源二氧化碳排放量将下降 0.9% 至 123 亿公吨"
@@ -1767,7 +2122,7 @@
           "url": "https://www.solidot.org/story?sid=86192"
         }
       ],
-      "sourceAvatar": "https://www.solidot.org/favicon.ico",
+      "sourceAvatar": "/icons/sources/solidot.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-17T07:30:50.000Z",
       "updateSummary": "电视评测网站 RTINGS 发现 LG、海信和 TCL 的固件中包含 RTINGS 相关内容，引发了电视"
@@ -1790,7 +2145,7 @@
           "url": "https://www.producthunt.com/products/google"
         }
       ],
-      "sourceAvatar": "https://ph-static.imgix.net/ph-favicon-brand-500.ico",
+      "sourceAvatar": "/icons/sources/ph.png",
       "sourceType": "ph",
       "popularityScore": 800,
       "publishedAt": "2026-12-17T07:15:33.000Z"
@@ -1812,7 +2167,7 @@
           "url": "https://www.oschina.net/news/504369/meta-is-ripping-books-apart-to-scan-them"
         }
       ],
-      "sourceAvatar": "https://www.oschina.net/favicon.ico",
+      "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-17T06:59:27.000Z",
       "updateSummary": "一台裁纸刀，一把扫描仪，一本书"
@@ -1835,7 +2190,7 @@
           "url": "https://www.appinn.com/the-end-of-annas-archive/"
         }
       ],
-      "sourceAvatar": "https://www.appinn.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
       "popularityScore": 760,
       "publishedAt": "2026-12-17T06:53:09.000Z"
@@ -1857,7 +2212,7 @@
           "url": "https://www.oschina.net/news/504368"
         }
       ],
-      "sourceAvatar": "https://www.oschina.net/favicon.ico",
+      "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-17T06:45:27.000Z",
       "updateSummary": "ApiGo（apigo.cn） 是一款基于 AI 技术的企业级低代码 API 开发与治理平台"
@@ -1866,10 +2221,10 @@
       "id": "hn-50931799",
       "category": "news",
       "title": "Gmail 第三方帐户的“发送方式”功能将保留",
-      "updateSummary": "HN 高赞热议（201 赞 · 92 评论）：Gmail \"Send as\" for third-par",
-      "summary": "Hacker News 热门讨论（201 赞 · 92 条评论）：Gmail 第三方帐户的“发送方式”功能将保留。英文原标题：Gmail \"Send as\" for third-party accounts is staying。",
+      "updateSummary": "HN 高赞热议（246 赞 · 100 评论）：Gmail \"Send as\" for third-pa",
+      "summary": "Hacker News 热门讨论（246 赞 · 100 条评论）：Gmail 第三方帐户的“发送方式”功能将保留。英文原标题：Gmail \"Send as\" for third-party accounts is staying。",
       "keyPoints": [
-        "社区热度：201 分，累计 92 条英文开发者讨论",
+        "社区热度：246 分，累计 100 条英文开发者讨论",
         "英文原标题：Gmail \"Send as\" for third-party accounts is staying"
       ],
       "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
@@ -1880,9 +2235,9 @@
           "url": "https://support.google.com/mail/answer/17101213?hl=en"
         }
       ],
-      "sourceAvatar": "https://news.ycombinator.com/y18.svg",
+      "sourceAvatar": "/icons/sources/hn.svg",
       "sourceType": "hn",
-      "popularityScore": 2470,
+      "popularityScore": 2960,
       "publishedAt": "2026-12-17T06:42:36.000Z"
     },
     {
@@ -1902,7 +2257,7 @@
           "url": "https://www.solidot.org/story?sid=86191"
         }
       ],
-      "sourceAvatar": "https://www.solidot.org/favicon.ico",
+      "sourceAvatar": "/icons/sources/solidot.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-17T06:41:06.000Z",
       "updateSummary": "一个半月前，Google 负责教育的高管 Chris Phillips 表示搜索和 AI 高度集成，无法"
@@ -1924,7 +2279,7 @@
           "url": "https://www.oschina.net/news/504367"
         }
       ],
-      "sourceAvatar": "https://www.oschina.net/favicon.ico",
+      "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-17T06:36:18.000Z",
       "updateSummary": "FolderDiff 是一款 Windows 文件夹快照与差异对比工具，用于识别新增、减少、修改和移动/"
@@ -1949,9 +2304,8 @@
         }
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
-      "channelAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
       "sourceType": "telegram",
-      "popularityScore": 6910,
+      "popularityScore": 6980,
       "publishedAt": "2026-12-17T06:31:27+00:00"
     },
     {
@@ -1971,7 +2325,7 @@
           "url": "https://www.oschina.net/news/504366"
         }
       ],
-      "sourceAvatar": "https://www.oschina.net/favicon.ico",
+      "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-17T06:18:57.000Z",
       "updateSummary": "qData 开源版 2.0.0 正式发布，这是它开源以来最大的一次版本更新"
@@ -1994,7 +2348,7 @@
           "url": "https://sspai.com/post/120090"
         }
       ],
-      "sourceAvatar": "https://cdn-static.sspai.com/favicon/sspai.ico",
+      "sourceAvatar": "/icons/sources/sspai.png",
       "sourceType": "rss",
       "popularityScore": 760,
       "publishedAt": "2026-12-17T06:16:18.000Z"
@@ -2016,7 +2370,7 @@
           "url": "https://www.ifanr.com/1702191?utm_source=rss&utm_medium=rss&utm_campaign"
         }
       ],
-      "sourceAvatar": "https://www.ifanr.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-17T06:16:15.000Z",
       "updateSummary": "真·抢显卡 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上"
@@ -2038,7 +2392,7 @@
           "url": "https://www.solidot.org/story?sid=86190"
         }
       ],
-      "sourceAvatar": "https://www.solidot.org/favicon.ico",
+      "sourceAvatar": "/icons/sources/solidot.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-17T06:04:35.000Z",
       "updateSummary": "一项新研究表明，2024 年全球火灾产生的二氧化碳（CO2）排放引发了地球大气 CO2 出现此前已有记录"
@@ -2063,9 +2417,8 @@
         }
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
-      "channelAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
       "sourceType": "telegram",
-      "popularityScore": 5910,
+      "popularityScore": 5960,
       "publishedAt": "2026-12-17T05:32:52+00:00"
     },
     {
@@ -2085,7 +2438,7 @@
           "url": "https://www.solidot.org/story?sid=86189"
         }
       ],
-      "sourceAvatar": "https://www.solidot.org/favicon.ico",
+      "sourceAvatar": "/icons/sources/solidot.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-17T05:13:33.000Z",
       "updateSummary": "影子图书馆安娜的档案的运营者在服务器疑被执法部门扣押之后宣布终止运营"
@@ -2134,7 +2487,7 @@
           "url": "https://thijs.net/posts/epstein-files-unshredded"
         }
       ],
-      "sourceAvatar": "https://news.ycombinator.com/y18.svg",
+      "sourceAvatar": "/icons/sources/hn.svg",
       "sourceType": "hn",
       "popularityScore": 6680,
       "publishedAt": "2026-12-17T04:44:07.000Z"
@@ -2157,7 +2510,7 @@
           "url": "https://sspai.com/post/120850"
         }
       ],
-      "sourceAvatar": "https://cdn-static.sspai.com/favicon/sspai.ico",
+      "sourceAvatar": "/icons/sources/sspai.png",
       "sourceType": "rss",
       "popularityScore": 640,
       "publishedAt": "2026-12-17T04:24:13.000Z"
@@ -2180,7 +2533,7 @@
           "url": "https://sspai.com/post/120537"
         }
       ],
-      "sourceAvatar": "https://cdn-static.sspai.com/favicon/sspai.ico",
+      "sourceAvatar": "/icons/sources/sspai.png",
       "sourceType": "rss",
       "popularityScore": 520,
       "publishedAt": "2026-12-17T03:30:39.000Z"
@@ -2202,10 +2555,33 @@
           "url": "https://www.ifanr.com/1702040?utm_source=rss&utm_medium=rss&utm_campaign"
         }
       ],
-      "sourceAvatar": "https://www.ifanr.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-17T03:00:46.000Z",
       "updateSummary": "拆掉「数据围墙」，具身智能才算走出手工作坊 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr）"
+    },
+    {
+      "id": "ph-1a5068ec6cb3",
+      "category": "news",
+      "title": "爱马仕手机",
+      "updateSummary": "<p> 适用于 iOS 和 Android 的官方 Hermes Agent 应用程序</p>",
+      "summary": "Product Hunt 每日新品精选：<p> 适用于 iOS 和 Android 的官方 Hermes Agent 应用程序</p> <p> <a href=\"https://www.producthunt.com/products/hermes-4?utm_campaign=",
+      "keyPoints": [
+        "产品名称：Hermes Mobile",
+        "一句话介绍：<p> 适用于 iOS 和 Android 的官方 Hermes Agent 应用程序</p> <p> <a href=\"https://www.producthunt.com/products/he"
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取靠前热门产品并补充中文速览。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/hermes-4"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ph.png",
+      "sourceType": "ph",
+      "popularityScore": 700,
+      "publishedAt": "2026-12-17T02:43:15.000Z"
     },
     {
       "id": "rss-rss-ifanr-00b8d9f52282",
@@ -2224,7 +2600,7 @@
           "url": "https://www.ifanr.com/1702117?utm_source=rss&utm_medium=rss&utm_campaign"
         }
       ],
-      "sourceAvatar": "https://www.ifanr.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-17T02:34:06.000Z",
       "updateSummary": "归根结底，都是前人把路走窄了 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容"
@@ -2247,7 +2623,7 @@
           "url": "https://www.producthunt.com/products/metergraph"
         }
       ],
-      "sourceAvatar": "https://ph-static.imgix.net/ph-favicon-brand-500.ico",
+      "sourceAvatar": "/icons/sources/ph.png",
       "sourceType": "ph",
       "popularityScore": 900,
       "publishedAt": "2026-12-17T01:31:27.000Z"
@@ -2269,7 +2645,7 @@
           "url": "https://sspai.com/post/120876"
         }
       ],
-      "sourceAvatar": "https://cdn-static.sspai.com/favicon/sspai.ico",
+      "sourceAvatar": "/icons/sources/sspai.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-17T00:40:09.000Z",
       "updateSummary": "字节跳动发布新款模型、微软推出多款小型 AI 模型等"
@@ -2317,7 +2693,7 @@
           "url": "https://www.ifanr.com/1702057?utm_source=rss&utm_medium=rss&utm_campaign"
         }
       ],
-      "sourceAvatar": "https://www.ifanr.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-17T00:00:36.000Z",
       "updateSummary": "· 新国标充电宝卖到四五百元、民航局回应将预留过渡期 · 蔡浩宇创业后的首款 AI 游戏《群星低语》将停"
@@ -2352,10 +2728,10 @@
       "id": "hn-50924121",
       "category": "news",
       "title": "网友",
-      "updateSummary": "HN 高赞热议（2412 赞 · 490 评论）：Internet Friends",
-      "summary": "Hacker News 热门讨论（2412 赞 · 490 条评论）：网友。英文原标题：Internet Friends。",
+      "updateSummary": "HN 高赞热议（2552 赞 · 534 评论）：Internet Friends",
+      "summary": "Hacker News 热门讨论（2552 赞 · 534 条评论）：网友。英文原标题：Internet Friends。",
       "keyPoints": [
-        "社区热度：2412 分，累计 490 条英文开发者讨论",
+        "社区热度：2552 分，累计 534 条英文开发者讨论",
         "英文原标题：Internet Friends"
       ],
       "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
@@ -2366,10 +2742,33 @@
           "url": "https://xkcd.com/3338/"
         }
       ],
-      "sourceAvatar": "https://news.ycombinator.com/y18.svg",
+      "sourceAvatar": "/icons/sources/hn.svg",
       "sourceType": "hn",
-      "popularityScore": 26570,
+      "popularityScore": 28190,
       "publishedAt": "2026-12-16T18:53:47.000Z"
+    },
+    {
+      "id": "ph-d762dcf582a9",
+      "category": "news",
+      "title": "焦糖-2",
+      "updateSummary": "<p> 一个听起来非常人性化的免费开源语音模型</p> <p> <a href=\"https:/",
+      "summary": "Product Hunt 每日新品精选：<p> 一个听起来非常人性化的免费开源语音模型</p> <p> <a href=\"https://www.producthunt.com/products/caramel-2-3?utm_campaign=producthunt-atom-",
+      "keyPoints": [
+        "产品名称：Caramel-2",
+        "一句话介绍：<p> 一个听起来非常人性化的免费开源语音模型</p> <p> <a href=\"https://www.producthunt.com/products/caramel-2-3?utm_campai"
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取靠前热门产品并补充中文速览。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/caramel-2-3"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ph.png",
+      "sourceType": "ph",
+      "popularityScore": 1100,
+      "publishedAt": "2026-12-16T17:50:12.000Z"
     },
     {
       "id": "ph-aHR0cHM6Ly93d3-7",
@@ -2390,7 +2789,7 @@
       ],
       "sourceType": "ph",
       "publishedAt": "2026-12-16T17:16:09.000Z",
-      "sourceAvatar": "https://ph-static.imgix.net/ph-favicon-brand-500.ico",
+      "sourceAvatar": "/icons/sources/ph.png",
       "updateSummary": "Product Hunt 每日新品精选：<p> 配置和连接本地 AI 推理</p> <p> <a hre"
     },
     {
@@ -2412,7 +2811,7 @@
       ],
       "sourceType": "ph",
       "publishedAt": "2026-12-16T16:40:35.000Z",
-      "sourceAvatar": "https://ph-static.imgix.net/ph-favicon-brand-500.ico",
+      "sourceAvatar": "/icons/sources/ph.png",
       "updateSummary": "Product Hunt 每日新品精选：<p> 一个可以用句子重塑的电子邮件客户端</p> <p> <a"
     },
     {
@@ -2433,7 +2832,7 @@
           "url": "https://www.producthunt.com/products/mailspring"
         }
       ],
-      "sourceAvatar": "https://ph-static.imgix.net/ph-favicon-brand-500.ico",
+      "sourceAvatar": "/icons/sources/ph.png",
       "sourceType": "ph",
       "popularityScore": 700,
       "publishedAt": "2026-12-16T16:40:35.000Z"
@@ -2456,7 +2855,7 @@
           "url": "https://www.producthunt.com/products/zplayer"
         }
       ],
-      "sourceAvatar": "https://ph-static.imgix.net/ph-favicon-brand-500.ico",
+      "sourceAvatar": "/icons/sources/ph.png",
       "sourceType": "ph",
       "popularityScore": 600,
       "publishedAt": "2026-12-16T15:28:29.000Z"
@@ -2506,8 +2905,31 @@
       ],
       "sourceType": "ph",
       "publishedAt": "2026-12-16T12:45:34.000Z",
-      "sourceAvatar": "https://ph-static.imgix.net/ph-favicon-brand-500.ico",
-      "updateSummary": "Product Hunt 每日新品精选：<p> 更快的多模式决策，在 AA 决策指数中并列第一</p> "
+      "sourceAvatar": "/icons/sources/ph.png",
+      "updateSummary": "Product Hunt 每日新品精选：<p> 更快的多模式决策，在 AA 决策指数中并列第一</p>"
+    },
+    {
+      "id": "ph-eb66c34e41d9",
+      "category": "news",
+      "title": "双子座的决定2",
+      "updateSummary": "<p> 更快的多模式决策，在 AA 决策指数中并列第一</p> <p> <a href=\"htt",
+      "summary": "Product Hunt 每日新品精选：<p> 更快的多模式决策，在 AA 决策指数中并列第一</p> <p> <a href=\"https://www.producthunt.com/products/gemini-6?utm_campaign=producthunt-atom",
+      "keyPoints": [
+        "产品名称：Gemini Decision 2",
+        "一句话介绍：<p> 更快的多模式决策，在 AA 决策指数中并列第一</p> <p> <a href=\"https://www.producthunt.com/products/gemini-6?utm_campa"
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取靠前热门产品并补充中文速览。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/gemini-6"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ph.png",
+      "sourceType": "ph",
+      "popularityScore": 900,
+      "publishedAt": "2026-12-16T12:45:34.000Z"
     },
     {
       "id": "ph-cfcf1e69e955",
@@ -2527,9 +2949,9 @@
           "url": "https://www.producthunt.com/products/asa-calendar"
         }
       ],
-      "sourceAvatar": "https://ph-static.imgix.net/ph-favicon-brand-500.ico",
+      "sourceAvatar": "/icons/sources/ph.png",
       "sourceType": "ph",
-      "popularityScore": 1100,
+      "popularityScore": 500,
       "publishedAt": "2026-12-16T10:11:37.000Z"
     },
     {
@@ -2574,7 +2996,7 @@
           "url": "https://www.appinn.com/maghue-macbook-magsafe-led-light/"
         }
       ],
-      "sourceAvatar": "https://www.appinn.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
       "popularityScore": 640,
       "publishedAt": "2026-12-16T08:19:39.000Z"
@@ -2596,7 +3018,7 @@
           "url": "https://www.producthunt.com/products/dune-4"
         }
       ],
-      "sourceAvatar": "https://ph-static.imgix.net/ph-favicon-brand-500.ico",
+      "sourceAvatar": "/icons/sources/ph.png",
       "sourceType": "ph",
       "publishedAt": "2026-12-16T07:36:15.000Z",
       "updateSummary": "Product Hunt 每日新品精选：<p> AI 戒指，知道你需要什么"
@@ -2618,7 +3040,7 @@
           "url": "https://sspai.com/prime/story/post-quantum-migration-under-the-hood"
         }
       ],
-      "sourceAvatar": "https://cdn-static.sspai.com/favicon/sspai.ico",
+      "sourceAvatar": "/icons/sources/sspai.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-16T07:23:01.000Z",
       "updateSummary": "在此前的《向后量子密码学的提前迁移》中，我们介绍了最近AI在数学研究上的进展，如何打乱了密码学界原本为应"
@@ -2641,7 +3063,7 @@
           "url": "https://www.appinn.com/iphone-backup-for-qnap/"
         }
       ],
-      "sourceAvatar": "https://www.appinn.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
       "popularityScore": 520,
       "publishedAt": "2026-12-16T07:04:29.000Z"
@@ -2663,7 +3085,7 @@
           "url": "https://sspai.com/post/94969"
         }
       ],
-      "sourceAvatar": "https://cdn-static.sspai.com/favicon/sspai.ico",
+      "sourceAvatar": "/icons/sources/sspai.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-16T06:47:30.000Z",
       "updateSummary": "希望每一个忙碌的人，都能在这碗朴素的味道中找到一丝慰藉，找到属于自己的幸福滋味"
@@ -2687,7 +3109,7 @@
       ],
       "sourceType": "ph",
       "publishedAt": "2026-12-16T06:34:33.000Z",
-      "sourceAvatar": "https://ph-static.imgix.net/ph-favicon-brand-500.ico",
+      "sourceAvatar": "/icons/sources/ph.png",
       "updateSummary": "Product Hunt 每日新品精选：<p> 在社交对话中寻找您的下一个客户</p> <p> <a h"
     },
     {
@@ -2707,10 +3129,33 @@
           "url": "https://www.appinn.com/sculta/"
         }
       ],
-      "sourceAvatar": "https://www.appinn.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-16T04:32:56.000Z",
       "updateSummary": "想玩 3D 打印，没有 3D 打印机"
+    },
+    {
+      "id": "ph-087d9dbf30f8",
+      "category": "news",
+      "title": "沃奇",
+      "updateSummary": "<p> 将对话转化为 Claude 或 Codex 的任务 </p> <p> <a href=\"",
+      "summary": "Product Hunt 每日新品精选：<p> 将对话转化为 Claude 或 Codex 的任务 </p> <p> <a href=\"https://www.producthunt.com/products/vocci?utm_campaign=producthunt-atom",
+      "keyPoints": [
+        "产品名称：Vocci",
+        "一句话介绍：<p> 将对话转化为 Claude 或 Codex 的任务 </p> <p> <a href=\"https://www.producthunt.com/products/vocci?utm_campa"
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取靠前热门产品并补充中文速览。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/vocci"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ph.png",
+      "sourceType": "ph",
+      "popularityScore": 800,
+      "publishedAt": "2026-12-16T03:22:52.000Z"
     },
     {
       "id": "rss-rss-sspai-4172076ff70f",
@@ -2729,7 +3174,7 @@
           "url": "https://sspai.com/post/118379"
         }
       ],
-      "sourceAvatar": "https://cdn-static.sspai.com/favicon/sspai.ico",
+      "sourceAvatar": "/icons/sources/sspai.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-16T03:08:23.000Z",
       "updateSummary": "用任何 AI 工具之前，先弄清自己的数据从哪来、到哪去，我认为比先学什么技巧都更有长期价值"
@@ -2754,9 +3199,8 @@
         }
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
-      "channelAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
       "sourceType": "telegram",
-      "popularityScore": 6850,
+      "popularityScore": 6870,
       "publishedAt": "2026-12-16T01:03:45+00:00"
     },
     {
@@ -2778,7 +3222,6 @@
         }
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
-      "channelAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
       "sourceType": "telegram",
       "publishedAt": "2026-12-15T23:01:36+00:00",
       "updateSummary": "▎ Bundlehunt 临时加码了 BundleHunt 临时活动加码，就这两天，俺旁光一扫，这波折扣"
@@ -2788,9 +3231,9 @@
       "category": "docker",
       "title": "emby/embyserver 容器镜像同步更新",
       "updateSummary": "官方镜像同步构建 · 累计拉取 2.7亿",
-      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建（当前累计拉取 267,956,077 次）。",
+      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建（当前累计拉取 267,958,721 次）。",
       "keyPoints": [
-        "累计拉取：267,956,077 次",
+        "累计拉取：267,958,721 次",
         "建议结合只读目录挂载与反代安全使用。"
       ],
       "background": "由 Docker Hub 配置化订阅源监测镜像更新动态。",
@@ -2801,10 +3244,10 @@
           "url": "https://hub.docker.com/r/emby/embyserver"
         }
       ],
-      "sourceAvatar": "https://github.com/docker.png?size=64",
+      "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
       "stars": 5053,
-      "pulls": 267956077,
+      "pulls": 267958721,
       "popularityScore": 9267,
       "publishedAt": "2026-12-15T21:34:47.290966Z",
       "targetId": "docker:emby",
@@ -2827,7 +3270,7 @@
           "url": "https://www.producthunt.com/products/ateve"
         }
       ],
-      "sourceAvatar": "https://ph-static.imgix.net/ph-favicon-brand-500.ico",
+      "sourceAvatar": "/icons/sources/ph.png",
       "sourceType": "ph",
       "publishedAt": "2026-12-15T14:12:03.000Z",
       "updateSummary": "Product Hunt 每日新品精选：<p> 为 AI 代理构建的搜索，成本仅为 Exa 的一小部分<"
@@ -2899,7 +3342,7 @@
           "url": "https://www.appinn.com/totk-pc-recomp-0-5-3/"
         }
       ],
-      "sourceAvatar": "https://www.appinn.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-15T07:15:42.000Z",
       "updateSummary": "《塞尔达传说：王国之泪》PC 原生重编译项目 TotK PC Recomp 今天发布了 v0.5.3 版"
@@ -2921,7 +3364,7 @@
           "url": "https://www.appinn.com/strata-0-2-31/"
         }
       ],
-      "sourceAvatar": "https://www.appinn.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-15T07:01:11.000Z",
       "updateSummary": "本地大模型运行工具 Strata 发布了 0.2.31 版本，主要完善了上一版本引入的 Qwen4-35"
@@ -2971,8 +3414,31 @@
       ],
       "sourceType": "ph",
       "publishedAt": "2026-12-14T06:30:40.000Z",
-      "sourceAvatar": "https://ph-static.imgix.net/ph-favicon-brand-500.ico",
+      "sourceAvatar": "/icons/sources/ph.png",
       "updateSummary": "Product Hunt 每日新品精选：<p> OpenSearch 的成本只有 1/10"
+    },
+    {
+      "id": "ph-f37d2367e7b9",
+      "category": "news",
+      "title": "Infono for OpenSearch",
+      "updateSummary": "<p> OpenSearch 的成本只有 1/10。相同的 API，没有 Lucene </p>",
+      "summary": "Product Hunt 每日新品精选：<p> OpenSearch 的成本只有 1/10。相同的 API，没有 Lucene </p> <p> <a href=\"https://www.producthunt.com/products/infino-ai?utm_campaig",
+      "keyPoints": [
+        "产品名称：Infino for OpenSearch",
+        "一句话介绍：<p> OpenSearch 的成本只有 1/10。相同的 API，没有 Lucene </p> <p> <a href=\"https://www.producthunt.com/products/i"
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取靠前热门产品并补充中文速览。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/infino-ai"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ph.png",
+      "sourceType": "ph",
+      "popularityScore": 1200,
+      "publishedAt": "2026-12-14T06:30:40.000Z"
     },
     {
       "id": "rss-rss-appinn-ab3552bc9961",
@@ -2991,7 +3457,7 @@
           "url": "https://www.appinn.com/tailremote/"
         }
       ],
-      "sourceAvatar": "https://www.appinn.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-14T04:17:18.000Z",
       "updateSummary": "TailRemote 是一款基于 Tailscale 网络的免费、开源远程桌面工具，支持 Windows"
@@ -3013,7 +3479,7 @@
           "url": "https://www.appinn.com/lizhi-2612122/"
         }
       ],
-      "sourceAvatar": "https://www.appinn.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-14T03:09:13.000Z",
       "updateSummary": "数码荔枝双 12 年终特惠现已开启，本次活动精选了数十款软件，涵盖桌面整理、系统美化、文件预览和搜索等实"
@@ -3035,7 +3501,7 @@
           "url": "https://www.producthunt.com/products/keyplar"
         }
       ],
-      "sourceAvatar": "https://ph-static.imgix.net/ph-favicon-brand-500.ico",
+      "sourceAvatar": "/icons/sources/ph.png",
       "sourceType": "ph",
       "publishedAt": "2026-12-13T15:14:41.000Z",
       "updateSummary": "Product Hunt 每日新品精选：<p> Stripe 的许可证密钥、下载和客户门户 </p> <"
@@ -3112,8 +3578,8 @@
       ],
       "sourceAvatar": "https://github.com/MetaCubeX.png?size=64",
       "sourceType": "release",
-      "stars": 36763,
-      "popularityScore": 36763,
+      "stars": 36766,
+      "popularityScore": 36766,
       "publishedAt": "2026-12-12T09:47:27Z",
       "targetId": "docker:mihomo",
       "guideSlug": "ai-connect-server",
@@ -3123,12 +3589,13 @@
       "id": "ph-88b3aa71cb95",
       "category": "news",
       "title": "氛围好友",
+      "updateSummary": "<p> 监视您的人工智能的桌面机器人</p> <p> <a href=\"https://www.",
       "summary": "Product Hunt 每日新品精选：<p> 监视您的人工智能的桌面机器人</p> <p> <a href=\"https://www.producthunt.com/products/vibe-buddy?utm_campaign=producthunt-atom-posts-",
       "keyPoints": [
         "产品名称：Vibe Buddy",
         "一句话介绍：<p> 监视您的人工智能的桌面机器人</p> <p> <a href=\"https://www.producthunt.com/products/vibe-buddy?utm_campaign=pro"
       ],
-      "background": "由 Product Hunt 每日榜单自动提取并补充中文速览，点击底部前往产品原帖。",
+      "background": "由 Product Hunt 每日榜单自动提取靠前热门产品并补充中文速览。",
       "sources": [
         {
           "id": "src-ph",
@@ -3136,10 +3603,10 @@
           "url": "https://www.producthunt.com/products/vibe-buddy"
         }
       ],
-      "sourceAvatar": "https://ph-static.imgix.net/ph-favicon-brand-500.ico",
+      "sourceAvatar": "/icons/sources/ph.png",
       "sourceType": "ph",
-      "publishedAt": "2026-12-12T00:51:14.000Z",
-      "updateSummary": "Product Hunt 每日新品精选：<p> 监视您的人工智能的桌面机器人</p> <p> <a hr"
+      "popularityScore": 1000,
+      "publishedAt": "2026-12-12T00:51:14.000Z"
     },
     {
       "id": "ph-aHR0cHM6Ly93d3-6",
@@ -3160,7 +3627,7 @@
       ],
       "sourceType": "ph",
       "publishedAt": "2026-12-11T03:48:42.000Z",
-      "sourceAvatar": "https://ph-static.imgix.net/ph-favicon-brand-500.ico",
+      "sourceAvatar": "/icons/sources/ph.png",
       "updateSummary": "Product Hunt 每日新品精选：<p> 适用于 DAW、Synth V 和 Suno Cover"
     },
     {
@@ -3181,7 +3648,7 @@
           "url": "https://www.producthunt.com/products/madiroom-studio"
         }
       ],
-      "sourceAvatar": "https://ph-static.imgix.net/ph-favicon-brand-500.ico",
+      "sourceAvatar": "/icons/sources/ph.png",
       "sourceType": "ph",
       "popularityScore": 1000,
       "publishedAt": "2026-12-11T03:48:42.000Z"
@@ -3203,7 +3670,7 @@
           "url": "https://www.ruanyifeng.com/blog/2026/12/weekly-issue-423.html"
         }
       ],
-      "sourceAvatar": "https://www.ruanyifeng.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/ruanyf.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-10T23:55:00.000Z",
       "updateSummary": "这里记录每周值得分享的科技内容，周五发布"
@@ -3226,7 +3693,7 @@
           "url": "https://www.producthunt.com/products/perfai-security-for-vibe-coded-apps"
         }
       ],
-      "sourceAvatar": "https://ph-static.imgix.net/ph-favicon-brand-500.ico",
+      "sourceAvatar": "/icons/sources/ph.png",
       "sourceType": "ph",
       "popularityScore": 500,
       "publishedAt": "2026-12-10T17:02:46.000Z"
@@ -3235,12 +3702,13 @@
       "id": "ph-4065662586d2",
       "category": "news",
       "title": "铅垂线",
+      "updateSummary": "<p> 在连接 MCP 服务器之前了解其实际功能</p> <p> <a href=\"https:",
       "summary": "Product Hunt 每日新品精选：<p> 在连接 MCP 服务器之前了解其实际功能</p> <p> <a href=\"https://www.producthunt.com/products/plumbline?utm_campaign=producthunt-atom-p",
       "keyPoints": [
         "产品名称：Plumbline",
         "一句话介绍：<p> 在连接 MCP 服务器之前了解其实际功能</p> <p> <a href=\"https://www.producthunt.com/products/plumbline?utm_campaig"
       ],
-      "background": "由 Product Hunt 每日榜单自动提取并补充中文速览，点击底部前往产品原帖。",
+      "background": "由 Product Hunt 每日榜单自动提取靠前热门产品并补充中文速览。",
       "sources": [
         {
           "id": "src-ph",
@@ -3248,10 +3716,10 @@
           "url": "https://www.producthunt.com/products/plumbline"
         }
       ],
-      "sourceAvatar": "https://ph-static.imgix.net/ph-favicon-brand-500.ico",
+      "sourceAvatar": "/icons/sources/ph.png",
       "sourceType": "ph",
-      "publishedAt": "2026-12-10T05:29:49.000Z",
-      "updateSummary": "Product Hunt 每日新品精选：<p> 在连接 MCP 服务器之前了解其实际功能</p> <p>"
+      "popularityScore": 600,
+      "publishedAt": "2026-12-10T05:29:49.000Z"
     },
     {
       "id": "ph-8c5b2cfee48d",
@@ -3271,7 +3739,7 @@
           "url": "https://www.producthunt.com/products/layer-4"
         }
       ],
-      "sourceAvatar": "https://ph-static.imgix.net/ph-favicon-brand-500.ico",
+      "sourceAvatar": "/icons/sources/ph.png",
       "sourceType": "ph",
       "popularityScore": 1200,
       "publishedAt": "2026-12-07T15:37:19.000Z"
@@ -3293,7 +3761,7 @@
           "url": "https://www.ruanyifeng.com/blog/2026/12/weekly-issue-422.html"
         }
       ],
-      "sourceAvatar": "https://www.ruanyifeng.com/favicon.ico",
+      "sourceAvatar": "/icons/sources/ruanyf.png",
       "sourceType": "rss",
       "publishedAt": "2026-12-04T00:08:05.000Z",
       "updateSummary": "这里记录每周值得分享的科技内容，周五发布"

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bookmark,
   BookOpen,
@@ -16,14 +16,15 @@ import {
   Sparkles,
   X
 } from 'lucide-react';
-import CuratedServicesSection from './CuratedServicesSection';
-import OnboardingModal from './OnboardingModal';
 import {
   fetchDockerProjects,
   fetchSelfhostRoadmap,
   fetchSiteConfig,
   sortDockerByDualRank
 } from '@/lib/data';
+
+const CuratedServicesSection = lazy(() => import('./CuratedServicesSection'));
+const OnboardingModal = lazy(() => import('./OnboardingModal'));
 import { searchGitHubRepos, type GitHubRepoHit } from '@/lib/githubSearch';
 import {
   STORAGE_CHANGE_EVENT,
@@ -802,7 +803,9 @@ export default function SelfhostHub({ guidesMap }: Props) {
             </section>
           ))}
 
-          <CuratedServicesSection services={siteConfig?.curatedServices} placement="selfhost" />
+          <Suspense fallback={null}>
+            <CuratedServicesSection services={siteConfig?.curatedServices} placement="selfhost" />
+          </Suspense>
         </div>
       )}
 
@@ -1144,17 +1147,19 @@ export default function SelfhostHub({ guidesMap }: Props) {
       )}
 
       {hydrated && prefs.onboarding.selfhost === 'pending' && (
-        <OnboardingModal
-          flow="selfhost"
-          siteConfig={siteConfig}
-          onFinish={() => {
-            savePrefs({ onboarding: { ...prefs.onboarding, selfhost: 'done' } });
-            setActiveTab('dual');
-          }}
-          onSkip={() => {
-            savePrefs({ onboarding: { ...prefs.onboarding, selfhost: 'skipped' } });
-          }}
-        />
+        <Suspense fallback={null}>
+          <OnboardingModal
+            flow="selfhost"
+            siteConfig={siteConfig}
+            onFinish={() => {
+              savePrefs({ onboarding: { ...prefs.onboarding, selfhost: 'done' } });
+              setActiveTab('dual');
+            }}
+            onSkip={() => {
+              savePrefs({ onboarding: { ...prefs.onboarding, selfhost: 'skipped' } });
+            }}
+          />
+        </Suspense>
       )}
 
       {toastMsg && (
