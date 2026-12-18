@@ -23,7 +23,10 @@ const absoluteOgImage = new URL(ogImage, siteBase).toString();
 const canonicalUrl = new URL(Astro.url.pathname, siteBase).toString();
 
 const rawBeaconToken = String(
-  import.meta.env.PUBLIC_CF_BEACON_TOKEN || siteConfigJson.analytics?.cfBeaconToken || ''
+  import.meta.env.PUBLIC_CF_BEACON_TOKEN ||
+    siteConfigJson.analytics?.cfBeaconToken ||
+    siteConfigJson.cfBeaconToken ||
+    ''
 ).trim();
 const cfBeaconToken = /^[a-f0-9]{16,64}$/i.test(rawBeaconToken) ? rawBeaconToken : '';
 

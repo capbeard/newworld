@@ -63,6 +63,7 @@ export interface SiteConfig {
   };
   curatedServices?: CuratedServiceItem[];
   presetSources?: PresetSourceItem[];
+  cfBeaconToken?: string;
   analytics?: {
     cfBeaconToken?: string;
   };
