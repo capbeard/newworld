@@ -1,12 +1,13 @@
 # STATE — 新世界当前状态
 
-更新：2026-12-18 15:25 +07（Antigravity · v1.3.1 修复卡片 HTML 标签残留并接入 Cloudflare Web Analytics 统计钩子）
+更新：2026-12-18 16:05 +07（Antigravity · v1.4.0 我的页重构 + 发现页软件热榜重构 + Apple 风格全局 UI 改版完工）
 
 - 线上：https://newworld.finn199502.workers.dev（隔离CF账号 Workers Static Assets，不绑主域名）
-- 仓库：capbeard/newworld main（版本 `1.3.1`；`ENABLE_PIPELINE=true` 定时管线已开启，Secrets 已接入）
-- 本轮完成清单（v1.3.1 修复验收 2 项遗留问题）：
-  1. **彻底清除信息流摘要 HTML 标签与数字实体**：`scripts/pipeline/sync-feed.mjs` 重写 `decodeEntitiesOnly` + `cleanHtmlText`（先解两遍 `&lt;`/`&gt;`/`&amp;`/`&#34;`/`&#x...;` 等转义字符再清除完整标签与截断残片，并将脏 `updateSummary` 从清洗后正文重新提取），同步清洗主 `latest.json` 与全部历史归档 `286` 条条目（0 残留）；`src/lib/data.ts` 新增 `cleanPlainText` 前端兜底清洗，防止历史缓存或外部源再露出 `<p data-vmark=...>` 等原始标签。
-  2. **接入 Cloudflare Web Analytics 统计 Beacon 注入槽**：`src/types/contract.ts` 与 `public/data/config/site.json` 已填入站长提供的真实 `cfBeaconToken`（同时兼容顶层 `cfBeaconToken` 与 `analytics.cfBeaconToken`），`src/layouts/AppLayout.astro` 在构建期按 `PUBLIC_CF_BEACON_TOKEN || analytics.cfBeaconToken || cfBeaconToken` 二选一单次注入 `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=...>`（不重复输出）；`sw.js` 升级至 `nw-cache-v16`。
+- 仓库：capbeard/newworld main（版本 `1.4.0`；`ENABLE_PIPELINE=true` 定时管线已开启，Secrets 已接入）
+- 本轮完成清单（v1.4.0 三大重构）：
+  1. **我的页统计与分层折叠重构**：顶部移除「当前版本」，改为两格可点击统计卡片「已收藏」与「可更新应用」（将收藏中 `downloadedVersion` 与应用/容器最新目录版本号实时比对，点击可更新应用自动展开收藏并定位筛选「待更新」）；「我的收藏」默认折叠仅显示总量与各组计数，展开后支持搜索、「全部 / 待更新」切换及内部按「动态 / 应用 / 容器」独立分组折叠；「我的软件源」改造成默认折叠统计卡（`已添加 N 个`），展开可直接快速粘贴添加、复制与删除软件源。
+  2. **发现页取消「全部」与全面转向软件热榜**：筛选栏只保留「科技新闻」「应用动态」「Docker 动态」三类（默认首屏展示「科技新闻」）；管线 `sync-feed.mjs` 与 `sources.config.json` 停用并从主列表清理纯科技新闻站/TG 频道（在花/小声逼逼/IT之家/爱范儿/机核/蓝点网等），接入并均衡编排「小众软件热榜」「吾爱破解今日热榜（每 4 小时降频且仅取标题+外链、过滤违规词、不搬正文）」「V2EX 技术社区（过滤生活/招聘水区）」「GitHub 今日热榜」「少数派热门」「小众软件推荐」「Hacker News 精选」「Product Hunt 精选」，每条保留来源头像、热度标签 `heatLabel`、单行总结与原帖外链；「应用动态 / Docker 动态」保留收藏置顶 + 热门排序。
+  3. **Apple 风格全局 UI 统一改版**：`src/styles/global.css` 与 `src/layouts/AppLayout.astro` 定义统一深浅色 Apple HIG 设计令牌（系统字体栈、毛玻璃悬浮底栏与吸顶筛选条、20px 细腻描边与内高光卡片 `.nw-card`、大标题视觉层级、底部抽屉 `.nw-sheet` 与拖拽手势条），发现 / 应用 / 私服 / 我的四页全面统一且保持 390px 零溢出与原有功能结构不变，保留 `cfBeaconToken` 单次注入与 `nw-cache-v17`。
 - 待办：
-  1. Cloudflare 部署生效后，Muse 线上实测 `beacon.min.js` 加载与访问上报，及 390px 复验 v1.3.1 信息流无 HTML 标签残留
+  1. Muse 线上 390px 复验 v1.4.0 我的页顶部统计与待更新跳转、收藏/软件源折叠、发现页无「全部」且全软件热榜、四页视觉统一与 `beacon.min.js` 上报
 - 分工：Antigravity 负责前端与开源管线；Muse 负责线上验收与运维发布；站长拍板

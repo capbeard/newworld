@@ -26,7 +26,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandRight: '世界',
   slogan: '推开门，就是新世界',
   curatorName: 'capbeard',
-  appVersion: '1.3.1',
+  appVersion: '1.4.0',
   repoUrl: 'https://github.com/capbeard/newworld',
   telegramChannelUrl: '',
   telegramFeedbackUrl: '',
@@ -295,11 +295,18 @@ function normalizeFeedItem(raw: Record<string, unknown>): FeedItem {
     raw.sourceType === 'hn' ||
     raw.sourceType === 'ph' ||
     raw.sourceType === 'release' ||
-    raw.sourceType === 'dockerhub'
+    raw.sourceType === 'dockerhub' ||
+    raw.sourceType === 'hotrank'
       ? raw.sourceType
       : undefined;
 
-  if (sourceType === 'telegram' || sourceType === 'rss' || sourceType === 'hn' || sourceType === 'ph') {
+  if (
+    sourceType === 'telegram' ||
+    sourceType === 'rss' ||
+    sourceType === 'hn' ||
+    sourceType === 'ph' ||
+    sourceType === 'hotrank'
+  ) {
     category = 'news';
   } else if (targetId?.startsWith('docker:') || sourceType === 'dockerhub') {
     category = 'docker';
@@ -344,6 +351,10 @@ function normalizeFeedItem(raw: Record<string, unknown>): FeedItem {
     sourceAvatar: resolvedAvatar,
     channelAvatar: resolvedAvatar,
     sourceType,
+    heatLabel:
+      typeof raw.heatLabel === 'string' && cleanPlainText(raw.heatLabel)
+        ? cleanPlainText(raw.heatLabel)
+        : undefined,
     stars: typeof raw.stars === 'number' ? raw.stars : undefined,
     pulls: typeof raw.pulls === 'number' ? raw.pulls : undefined,
     popularityScore: typeof raw.popularityScore === 'number' ? raw.popularityScore : undefined,

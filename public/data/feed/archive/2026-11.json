@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T08:22:14.128Z",
+  "updatedAt": "2026-12-18T09:00:06.412Z",
   "month": "2026-11",
   "items": [
     {
@@ -8,9 +8,9 @@
       "category": "docker",
       "title": "gdy666/lucky 容器镜像同步更新",
       "updateSummary": "官方镜像同步构建 · 累计拉取 349.9万",
-      "summary": "Docker Hub 仓库 gdy666/lucky 推送了最新镜像构建（当前累计拉取 3,499,354 次）。",
+      "summary": "Docker Hub 仓库 gdy666/lucky 推送了最新镜像构建（当前累计拉取 3,499,498 次）。",
       "keyPoints": [
-        "累计拉取：3,499,354 次",
+        "累计拉取：3,499,498 次",
         "建议结合只读目录挂载与反代安全使用。"
       ],
       "background": "由 Docker Hub 配置化订阅源监测镜像更新动态。",
@@ -24,7 +24,7 @@
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
       "stars": 8481,
-      "pulls": 3499354,
+      "pulls": 3499498,
       "popularityScore": 11753,
       "publishedAt": "2026-11-12T13:58:12.683886Z",
       "targetId": "docker:lucky",

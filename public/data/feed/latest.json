@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T08:22:14.130Z",
+  "updatedAt": "2026-12-18T09:00:06.415Z",
   "archives": [
     "2026-12",
     "2026-11",
@@ -8,50 +8,419 @@
   ],
   "items": [
     {
-      "id": "rss-rss-oschina-38aced6afb88",
+      "id": "gh-trend-mattpocock-skills",
       "category": "news",
-      "title": "qData 开源主数据平台（qData-mdm） v1.0.5 发布：新增自动调度配置方式，完善模型管理与申请操",
-      "updateSummary": "qData 开源主数据平台 v1.0.5 正式发布",
-      "summary": "qData 开源主数据平台 v1.0.5 正式发布。 本次更新涉及数据接入、模型管理及主数据管理三大模块，重点优化任务调度配置，完善模型修改限制，并精简申请页面操作指引，进一步提升平台日常管理的便捷性。 开源地址： https://gitee.com/qiantongtech/q",
+      "title": "mattpocock/skills (Shell)",
+      "updateSummary": "今日 +1,347 星 · 总 35.1万 · 真正工程师的技能。直接来自我的 .agents 目录。",
+      "summary": "GitHub 今日热榜 #2（今日 +1,347 星 · 总 35.1万）：真正工程师的技能。直接来自我的 .agents 目录。",
       "keyPoints": [
-        "qData 开源主数据平台 v1.0.5 正式发布。 本次更新涉及数据接入、模型管理及主数据管理三大模块，重点优化任务调度配置，完善模型修改限制，并精简申请页面操作指引，进一步提升",
-        "来自 开源中国 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+        "趋势表现：今日新增 1,347 星标，累计 351,315 星标",
+        "项目简介：Skills for Real Engineers. Straight from my .agents directory."
       ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "background": "每日抓取 GitHub Trending 开源榜单，筛选值得关注的新锐工具与效率软件。",
       "sources": [
         {
-          "id": "rss-oschina",
-          "name": "开源中国",
-          "url": "https://www.oschina.net/news/504392"
+          "id": "src-gh-trending",
+          "name": "GitHub 今日热榜",
+          "url": "https://github.com/mattpocock/skills"
         }
       ],
-      "sourceAvatar": "/icons/sources/oschina.png",
-      "sourceType": "rss",
-      "popularityScore": 1000,
-      "publishedAt": "2026-12-18T08:14:46.000Z"
+      "sourceAvatar": "/icons/sources/github.png",
+      "sourceType": "hotrank",
+      "heatLabel": "今日 +1,347 星 · 总 35.1万",
+      "stars": 351315,
+      "popularityScore": 62072,
+      "publishedAt": "2026-12-18T08:59:59.426Z"
     },
     {
-      "id": "rss-rss-oschina-a90792959652",
+      "id": "gh-trend-obra-superpowers",
       "category": "news",
-      "title": "VirtualBox 前开发者正考虑创建 fork 分支，以避免它“消亡”",
-      "updateSummary": "\"我们为过去二十年里做出来的东西感到自豪，不想看着它消失",
-      "summary": "\"我们为过去二十年里做出来的东西感到自豪，不想看着它消失。\" 说这句话的人是 Alexander Eichner，一名前 VirtualBox 开发者。12 月 17 日，他把这段话发在了 VirtualBox 官方仓库的 issue #1053 下面。 这条 issue 就是上",
+      "title": "obra/superpowers (Shell)",
+      "updateSummary": "今日 +571 星 · 总 34.0万 · 有效的代理技能框架和软件开发方法。",
+      "summary": "GitHub 今日热榜 #11（今日 +571 星 · 总 34.0万）：有效的代理技能框架和软件开发方法。",
       "keyPoints": [
-        "\"我们为过去二十年里做出来的东西感到自豪，不想看着它消失。\" 说这句话的人是 Alexander Eichner，一名前 VirtualBox 开发者。12 月 17 日，他把这段",
-        "来自 开源中国 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+        "趋势表现：今日新增 571 星标，累计 340,035 星标",
+        "项目简介：An agentic skills framework & software development methodology that works."
+      ],
+      "background": "每日抓取 GitHub Trending 开源榜单，筛选值得关注的新锐工具与效率软件。",
+      "sources": [
+        {
+          "id": "src-gh-trending",
+          "name": "GitHub 今日热榜",
+          "url": "https://github.com/obra/superpowers"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/github.png",
+      "sourceType": "hotrank",
+      "heatLabel": "今日 +571 星 · 总 34.0万",
+      "stars": 340035,
+      "popularityScore": 45424,
+      "publishedAt": "2026-12-18T08:59:59.426Z"
+    },
+    {
+      "id": "gh-trend-shanraisshan-claude-code-best-practice",
+      "category": "news",
+      "title": "shanraisshan/claude-code-best-practice (HTML)",
+      "updateSummary": "今日 +1,265 星 · 总 7.3万 · 从氛围编码到代理工程 - 实践使克劳德变得完美",
+      "summary": "GitHub 今日热榜 #3（今日 +1,265 星 · 总 7.3万）：从氛围编码到代理工程 - 实践使克劳德变得完美",
+      "keyPoints": [
+        "趋势表现：今日新增 1,265 星标，累计 72,931 星标",
+        "项目简介：from vibe coding to agentic engineering - practice makes claude perfect"
+      ],
+      "background": "每日抓取 GitHub Trending 开源榜单，筛选值得关注的新锐工具与效率软件。",
+      "sources": [
+        {
+          "id": "src-gh-trending",
+          "name": "GitHub 今日热榜",
+          "url": "https://github.com/shanraisshan/claude-code-best-practice"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/github.png",
+      "sourceType": "hotrank",
+      "heatLabel": "今日 +1,265 星 · 总 7.3万",
+      "stars": 72931,
+      "popularityScore": 32593,
+      "publishedAt": "2026-12-18T08:59:59.426Z"
+    },
+    {
+      "id": "gh-trend-bittersecurity-decepticon",
+      "category": "news",
+      "title": "BitterSecurity/Decepticon (Python)",
+      "updateSummary": "今日 +1,419 星 · 总 2.0万 · 红队自主黑客代理",
+      "summary": "GitHub 今日热榜 #10（今日 +1,419 星 · 总 2.0万）：红队自主黑客代理",
+      "keyPoints": [
+        "趋势表现：今日新增 1,419 星标，累计 19,536 星标",
+        "项目简介：Autonomous Hacking Agent for Red Team"
+      ],
+      "background": "每日抓取 GitHub Trending 开源榜单，筛选值得关注的新锐工具与效率软件。",
+      "sources": [
+        {
+          "id": "src-gh-trending",
+          "name": "GitHub 今日热榜",
+          "url": "https://github.com/BitterSecurity/Decepticon"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/github.png",
+      "sourceType": "hotrank",
+      "heatLabel": "今日 +1,419 星 · 总 2.0万",
+      "stars": 19536,
+      "popularityScore": 30334,
+      "publishedAt": "2026-12-18T08:59:59.426Z"
+    },
+    {
+      "id": "gh-trend-openai-plugins",
+      "category": "news",
+      "title": "openai/plugins (JavaScript)",
+      "updateSummary": "今日 +1,248 星 · 总 1.2万 · OpenAI 插件",
+      "summary": "GitHub 今日热榜 #1（今日 +1,248 星 · 总 1.2万）：OpenAI 插件",
+      "keyPoints": [
+        "趋势表现：今日新增 1,248 星标，累计 11,685 星标",
+        "项目简介：OpenAI Plugins"
+      ],
+      "background": "每日抓取 GitHub Trending 开源榜单，筛选值得关注的新锐工具与效率软件。",
+      "sources": [
+        {
+          "id": "src-gh-trending",
+          "name": "GitHub 今日热榜",
+          "url": "https://github.com/openai/plugins"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/github.png",
+      "sourceType": "hotrank",
+      "heatLabel": "今日 +1,248 星 · 总 1.2万",
+      "stars": 11685,
+      "popularityScore": 26129,
+      "publishedAt": "2026-12-18T08:59:59.426Z"
+    },
+    {
+      "id": "gh-trend-danieldaeschle-rusty-teams",
+      "category": "news",
+      "title": "danieldaeschle/rusty-teams (Rust)",
+      "updateSummary": "今日 +670 星 · 总 3,160 · 快速、原生的 Microsoft Teams 聊天客户端。",
+      "summary": "GitHub 今日热榜 #5（今日 +670 星 · 总 3,160）：快速、原生的 Microsoft Teams 聊天客户端。",
+      "keyPoints": [
+        "趋势表现：今日新增 670 星标，累计 3,160 星标",
+        "项目简介：A fast, native Microsoft Teams chat client."
+      ],
+      "background": "每日抓取 GitHub Trending 开源榜单，筛选值得关注的新锐工具与效率软件。",
+      "sources": [
+        {
+          "id": "src-gh-trending",
+          "name": "GitHub 今日热榜",
+          "url": "https://github.com/danieldaeschle/rusty-teams"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/github.png",
+      "sourceType": "hotrank",
+      "heatLabel": "今日 +670 星 · 总 3,160",
+      "stars": 3160,
+      "popularityScore": 13716,
+      "publishedAt": "2026-12-18T08:59:59.426Z"
+    },
+    {
+      "id": "gh-trend-gofiber-fiber",
+      "category": "news",
+      "title": "gofiber/fiber (Go)",
+      "updateSummary": "今日 +385 星 · 总 4.1万 · Express 启发用 Go 编写的 Web 框架",
+      "summary": "GitHub 今日热榜 #6（今日 +385 星 · 总 4.1万）：Express 启发用 Go 编写的 Web 框架",
+      "keyPoints": [
+        "趋势表现：今日新增 385 星标，累计 41,060 星标",
+        "项目简介：Express inspired web framework written in Go"
+      ],
+      "background": "每日抓取 GitHub Trending 开源榜单，筛选值得关注的新锐工具与效率软件。",
+      "sources": [
+        {
+          "id": "src-gh-trending",
+          "name": "GitHub 今日热榜",
+          "url": "https://github.com/gofiber/fiber"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/github.png",
+      "sourceType": "hotrank",
+      "heatLabel": "今日 +385 星 · 总 4.1万",
+      "stars": 41060,
+      "popularityScore": 11806,
+      "publishedAt": "2026-12-18T08:59:59.426Z"
+    },
+    {
+      "id": "pojie52-27df92d49527",
+      "category": "news",
+      "title": "图片PDF扫描件批量矫正倾斜工具",
+      "updateSummary": "吾爱破解今日热榜第 1 位 · 作者 Lss666888 · 仅作标题跳转",
+      "summary": "吾爱破解今日热榜（第 1 位 · 作者 Lss666888）：图片PDF扫描件批量矫正倾斜工具。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
+      "keyPoints": [
+        "热榜排名：今日第 1 位（发帖人：Lss666888）",
+        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
+      ],
+      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #1",
+      "popularityScore": 3050,
+      "publishedAt": "2026-12-18T08:59:24.681Z"
+    },
+    {
+      "id": "pojie52-9ddb5e93e8a4",
+      "category": "news",
+      "title": "手机打印 v2.6.0",
+      "updateSummary": "吾爱破解今日热榜第 2 位 · 作者 ymwm · 仅作标题跳转",
+      "summary": "吾爱破解今日热榜（第 2 位 · 作者 ymwm）：手机打印 v2.6.0。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
+      "keyPoints": [
+        "热榜排名：今日第 2 位（发帖人：ymwm）",
+        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
+      ],
+      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #2",
+      "popularityScore": 2900,
+      "publishedAt": "2026-12-18T08:59:24.681Z"
+    },
+    {
+      "id": "pojie52-25c5241e16d0",
+      "category": "news",
+      "title": "PDF 密码移除工具 v1.3.0",
+      "updateSummary": "吾爱破解今日热榜第 3 位 · 作者 TunnyCheung · 仅作标题跳转",
+      "summary": "吾爱破解今日热榜（第 3 位 · 作者 TunnyCheung）：PDF 密码移除工具 v1.3.0。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
+      "keyPoints": [
+        "热榜排名：今日第 3 位（发帖人：TunnyCheung）",
+        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
+      ],
+      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #3",
+      "popularityScore": 2750,
+      "publishedAt": "2026-12-18T08:59:24.681Z"
+    },
+    {
+      "id": "pojie52-078cbfaeefcc",
+      "category": "news",
+      "title": "视频号下载器V1.03",
+      "updateSummary": "吾爱破解今日热榜第 4 位 · 作者 zlufeng · 仅作标题跳转",
+      "summary": "吾爱破解今日热榜（第 4 位 · 作者 zlufeng）：视频号下载器V1.03。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
+      "keyPoints": [
+        "热榜排名：今日第 4 位（发帖人：zlufeng）",
+        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
+      ],
+      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #4",
+      "popularityScore": 2600,
+      "publishedAt": "2026-12-18T08:59:24.681Z"
+    },
+    {
+      "id": "pojie52-0a457b09ad99",
+      "category": "news",
+      "title": "柠檬刷题 — 本地离线题库软件",
+      "updateSummary": "吾爱破解今日热榜第 6 位 · 作者 qiaofei · 仅作标题跳转",
+      "summary": "吾爱破解今日热榜（第 6 位 · 作者 qiaofei）：柠檬刷题 — 本地离线题库软件。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
+      "keyPoints": [
+        "热榜排名：今日第 6 位（发帖人：qiaofei）",
+        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
+      ],
+      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #6",
+      "popularityScore": 2300,
+      "publishedAt": "2026-12-18T08:59:24.681Z"
+    },
+    {
+      "id": "pojie52-b90499cf00d4",
+      "category": "news",
+      "title": "【2026-12-15更新】【免越狱】iOS任意版本号APP下载v8.5",
+      "updateSummary": "吾爱破解今日热榜第 7 位 · 作者 Time丨Brand · 仅作标题跳转",
+      "summary": "吾爱破解今日热榜（第 7 位 · 作者 Time丨Brand）：【2026-12-15更新】【免越狱】iOS任意版本号APP下载v8.5。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
+      "keyPoints": [
+        "热榜排名：今日第 7 位（发帖人：Time丨Brand）",
+        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
+      ],
+      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #7",
+      "popularityScore": 2150,
+      "publishedAt": "2026-12-18T08:59:24.681Z"
+    },
+    {
+      "id": "pojie52-6d7631779834",
+      "category": "news",
+      "title": "电脑接力打印：手机扫码把 PDF / 图片发到电脑打印",
+      "updateSummary": "吾爱破解今日热榜第 8 位 · 作者 打酱油的笨小孩 · 仅作标题跳转",
+      "summary": "吾爱破解今日热榜（第 8 位 · 作者 打酱油的笨小孩）：电脑接力打印：手机扫码把 PDF / 图片发到电脑打印。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
+      "keyPoints": [
+        "热榜排名：今日第 8 位（发帖人：打酱油的笨小孩）",
+        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
+      ],
+      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #8",
+      "popularityScore": 2000,
+      "publishedAt": "2026-12-18T08:59:24.681Z"
+    },
+    {
+      "id": "rss-rss-appinn-1a0f9b51d069",
+      "category": "news",
+      "title": "本周赛博领鸡蛋（12.18~12.24）：《沙石镇时光》《The Dark Meadow》",
+      "updateSummary": "本周赛博领鸡蛋 Epic 送出 2 款游戏：电脑端可领取《沙石镇时光 / My Time at",
+      "summary": "本周赛博领鸡蛋 Epic 送出 2 款游戏：电脑端可领取《沙石镇时光 / My Time at Sandrock》；手机端可领取《The Dark Meadow》。 《沙石镇时光 / My Time",
+      "keyPoints": [
+        "本周赛博领鸡蛋 Epic 送出 2 款游戏：电脑端可领取《沙石镇时光 / My Time at Sandrock》；手机端可领取《The Dark Meadow》。 《沙石镇时光",
+        "来自 小众软件推荐 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
       ],
       "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
-          "id": "rss-oschina",
-          "name": "开源中国",
-          "url": "https://www.oschina.net/news/504391/virtualbox-fork-likely"
+          "id": "rss-appinn",
+          "name": "小众软件推荐",
+          "url": "https://www.appinn.com/eggs-261218/"
         }
       ],
-      "sourceAvatar": "/icons/sources/oschina.png",
+      "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
-      "popularityScore": 880,
-      "publishedAt": "2026-12-18T08:05:06.000Z"
+      "heatLabel": "软件精选",
+      "popularityScore": 1000,
+      "publishedAt": "2026-12-18T08:43:47.000Z"
+    },
+    {
+      "id": "appinn-hot-98347",
+      "category": "news",
+      "title": "因为陈述了123取消免费用户下载权限这件事，我们的B站视频被 123 投诉删掉了。",
+      "updateSummary": "小众软件社区热议（19 条讨论 · 340 次浏览）",
+      "summary": "小众软件社区本周热议话题「因为陈述了123取消免费用户下载权限这件事，我们的B站视频被 123 投诉删掉了。」，共 19 条讨论、340 次浏览。",
+      "keyPoints": [
+        "社区热度：340 次浏览，15 赞，19 条回复",
+        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
+      ],
+      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
+      "sources": [
+        {
+          "id": "src-appinn-hot",
+          "name": "小众软件热榜",
+          "url": "https://meta.appinn.net/t/topic/98347"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/appinn.png",
+      "sourceType": "hotrank",
+      "heatLabel": "340 浏览 · 15 赞",
+      "popularityScore": 1075,
+      "publishedAt": "2026-12-18T08:33:33.673Z"
+    },
+    {
+      "id": "appinn-hot-98342",
+      "category": "news",
+      "title": "有大佬能搞一个软件与系统之间的转存的中间层吗？",
+      "updateSummary": "小众软件社区热议（51 条讨论 · 589 次浏览）",
+      "summary": "小众软件社区本周热议话题「有大佬能搞一个软件与系统之间的转存的中间层吗？」，共 51 条讨论、589 次浏览。",
+      "keyPoints": [
+        "社区热度：589 次浏览，4 赞，51 条回复",
+        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
+      ],
+      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
+      "sources": [
+        {
+          "id": "src-appinn-hot",
+          "name": "小众软件热榜",
+          "url": "https://meta.appinn.net/t/topic/98342"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/appinn.png",
+      "sourceType": "hotrank",
+      "heatLabel": "589 浏览 · 4 赞",
+      "popularityScore": 1474,
+      "publishedAt": "2026-12-18T08:26:14.858Z"
     },
     {
       "id": "rss-rss-appinn-4701a83610ce",
@@ -61,1144 +430,45 @@
       "summary": "青小蛙表示也是第一次听微软说，建议重装系统的。 12 月 16 日，微软更新了 Windows 11 已知问题公告，确认今年 10 月份的一次系统更新，导致部分用户无法安装 12 月份的安全更新，甚至",
       "keyPoints": [
         "青小蛙表示也是第一次听微软说，建议重装系统的。 12 月 16 日，微软更新了 Windows 11 已知问题公告，确认今年 10 月份的一次系统更新，导致部分用户无法安装 12",
-        "来自 小众软件 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+        "来自 小众软件推荐 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
       ],
       "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
           "id": "rss-appinn",
-          "name": "小众软件",
+          "name": "小众软件推荐",
           "url": "https://www.appinn.com/windows-11-update-error-0x800f081f/"
         }
       ],
       "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
-      "popularityScore": 1000,
+      "heatLabel": "软件精选",
+      "popularityScore": 880,
       "publishedAt": "2026-12-18T08:02:19.000Z"
     },
     {
-      "id": "rss-rss-landian-2be4e5430ac3",
+      "id": "appinn-hot-98548",
       "category": "news",
-      "title": "编程软件OpenCode桌面版放弃Electron 基于Rust重构大幅度提高性能",
-      "updateSummary": "#软件资讯 开源 AI 编程工具 OpenCode 桌面版放弃 Electron，使用 Rust",
-      "summary": "#软件资讯 开源 AI 编程工具 OpenCode 桌面版放弃 Electron，使用 Rust 语言重构并大幅度提高性能。开发团队称部分特性性能提高 100 倍 (例如前端界面的首次绘制时间)，内存占用也大幅度下降。100 倍性能提升多少有些夸张，不过换成 Rust 后整个包袱",
+      "title": "28 年后，《仙剑奇侠传 98 柔情版》迎来第三方高清重制版，免费下载，手机也能玩",
+      "updateSummary": "小众软件社区热议（39 条讨论 · 830 次浏览）",
+      "summary": "小众软件社区本周热议话题「28 年后，《仙剑奇侠传 98 柔情版》迎来第三方高清重制版，免费下载，手机也能玩」，共 39 条讨论、830 次浏览。",
       "keyPoints": [
-        "#软件资讯 开源 AI 编程工具 OpenCode 桌面版放弃 Electron，使用 Rust 语言重构并大幅度提高性能。开发团队称部分特性性能提高 100 倍 (例如前端界面的",
-        "来自 蓝点网 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+        "社区热度：830 次浏览，4 赞，39 条回复",
+        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
       ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
       "sources": [
         {
-          "id": "rss-landian",
-          "name": "蓝点网",
-          "url": "https://www.landian.news/archives/156158.html"
+          "id": "src-appinn-hot",
+          "name": "小众软件热榜",
+          "url": "https://meta.appinn.net/t/topic/98548"
         }
       ],
-      "sourceAvatar": "/icons/sources/landian.png",
-      "sourceType": "rss",
-      "popularityScore": 1000,
-      "publishedAt": "2026-12-18T08:00:00.000Z"
-    },
-    {
-      "id": "rss-rss-ithome-cba86e29df47",
-      "category": "news",
-      "title": "上汽奥迪 E7X 旗舰 quattro 冰火庆典版上市，限时价 36.0888 万元",
-      "updateSummary": "IT之家 12 月 18 日消息，上汽奥迪今日宣布推出奥迪 E7X 旗舰 quattro 冰火庆",
-      "summary": "IT之家 12 月 18 日消息，上汽奥迪今日宣布推出奥迪 E7X 旗舰 quattro 冰火庆典版，限时臻享价 36.0888 万元。先锋 quattro 车型同步开放冰火庆典限定涂装，涂装指导价 9000 元，限时选装价 1088 元。 官方同步推出限时尊享权益，包括价值 8",
-      "keyPoints": [
-        "IT之家 12 月 18 日消息，上汽奥迪今日宣布推出奥迪 E7X 旗舰 quattro 冰火庆典版，限时臻享价 36.0888 万元。先锋 quattro 车型同步开放冰火庆典限",
-        "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/142.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 1000,
-      "publishedAt": "2026-12-18T07:59:11.000Z"
-    },
-    {
-      "id": "rss-rss-ithome-acb82c0eefdd",
-      "category": "news",
-      "title": "奕境 X9 两个月累计交付破万台：满配华为乾崑全栈智能，27.98 万元起",
-      "updateSummary": "IT之家 12 月 18 日消息，奕境汽车今日宣布，自 10 月 18 日批量交付起， 奕境 X",
-      "summary": "IT之家 12 月 18 日消息，奕境汽车今日宣布，自 10 月 18 日批量交付起， 奕境 X9 累计交付破 10000 台 。 连续两月霸榜 30-40 万增程大型 SUV NO.1 连续两月荣获 30 万以上增程全品类车型 NO.3 据IT之家此前报道，9 月 24 日，",
-      "keyPoints": [
-        "IT之家 12 月 18 日消息，奕境汽车今日宣布，自 10 月 18 日批量交付起， 奕境 X9 累计交付破 10000 台 。 连续两月霸榜 30-40 万增程大型 SUV N",
-        "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/140.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 880,
-      "publishedAt": "2026-12-18T07:59:00.000Z"
-    },
-    {
-      "id": "rss-rss-ithome-bb5cf406aa84",
-      "category": "news",
-      "title": "Counterpoint 调查：当购机预算增加时，60% 中国受访消费者仍会全款支付，高于其他受访市场",
-      "updateSummary": "IT之家 12 月 18 日消息，Counterpoint Research 于 12 月 11",
-      "summary": "IT之家 12 月 18 日消息，Counterpoint Research 于 12 月 11 日发布的 智能手机消费者调查 结果显示，面对心仪机型涨价，中国受访消费者考虑购买二手手机的比例低于其他受访市场；若下一部手机的购机预算增加，中国受访消费者表现出更强的全款支付偏好。",
-      "keyPoints": [
-        "IT之家 12 月 18 日消息，Counterpoint Research 于 12 月 11 日发布的 智能手机消费者调查 结果显示，面对心仪机型涨价，中国受访消费者考虑购买二",
-        "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/128.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 760,
-      "publishedAt": "2026-12-18T07:54:42.000Z"
-    },
-    {
-      "id": "rss-rss-ithome-89319733837f",
-      "category": "news",
-      "title": "索尼便携式高解析度 USB 解码耳放 UAB-C200 上市，199 元",
-      "updateSummary": "IT之家 12 月 18 日消息，Sony（索尼）今日启动了便携式 USB 解码耳机放大器 UA",
-      "summary": "IT之家 12 月 18 日消息，Sony（索尼）今日启动了便携式 USB 解码耳机放大器 UAB-C200 的国行销售。这款“小尾巴”解析度达 PCM 32bit / 384kHz， 定价 199 元人民币 。 索尼表示，UAB-C200 由 Walkman 第三代“金砖”工程",
-      "keyPoints": [
-        "IT之家 12 月 18 日消息，Sony（索尼）今日启动了便携式 USB 解码耳机放大器 UAB-C200 的国行销售。这款“小尾巴”解析度达 PCM 32bit / 384kH",
-        "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/127.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 640,
-      "publishedAt": "2026-12-18T07:54:11.000Z"
-    },
-    {
-      "id": "rss-rss-ithome-d6c5143d931f",
-      "category": "news",
-      "title": "美国 425 亿美元宽带计划陷争议：民主党议员质疑政府偏袒马斯克 SpaceX、要求商务部 1 月 4 日前答复",
-      "updateSummary": "IT之家 12 月 18 日消息，据路透社，美国 13 名民主党参议员当地时间 12 月 17",
-      "summary": "IT之家 12 月 18 日消息，据路透社，美国 13 名民主党参议员当地时间 12 月 17 日致信美国商务部长霍华德・卢特尼克及国家电信和信息管理局（NTIA）局长阿丽埃尔・罗斯，质疑美国政府一项总额 425 亿美元 （IT之家注：现汇率约合 2,853.03 亿元人民币）",
-      "keyPoints": [
-        "IT之家 12 月 18 日消息，据路透社，美国 13 名民主党参议员当地时间 12 月 17 日致信美国商务部长霍华德・卢特尼克及国家电信和信息管理局（NTIA）局长阿丽埃尔・罗",
-        "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/121.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 520,
-      "publishedAt": "2026-12-18T07:53:05.000Z"
-    },
-    {
-      "id": "rss-rss-v2ex-a973871bfbc9",
-      "category": "news",
-      "title": "[Google Gemini] 时至今日，有没有封号风险低的在 Magpie 里接 Google AI 订阅的方",
-      "updateSummary": "如题",
-      "summary": "如题。 po 目前主力是用 Pi+magpie 接 Claude & GPT 订阅。因为 Pi 登陆 Google AI 账号用的是额外赠送的额度，实在是不很够用，agy cli 又实在难用且切换 client 会打断工作流，po 非常非常非常想把 Google AI 的订阅接进",
-      "keyPoints": [
-        "如题。 po 目前主力是用 Pi+magpie 接 Claude & GPT 订阅。因为 Pi 登陆 Google AI 账号用的是额外赠送的额度，实在是不很够用，agy cli",
-        "来自 V2EX 技术社区 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265735#reply0"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "rss",
-      "popularityScore": 1000,
-      "publishedAt": "2026-12-18T07:52:54.000Z"
-    },
-    {
-      "id": "rss-rss-solidot-95d3dbadb960",
-      "category": "news",
-      "title": "加州警方破获价值逾 2 亿美元的英伟达芯片盗窃案",
-      "updateSummary": "在南加州发生的一起涉及一辆大型半挂卡车的高速公路追捕行动中，警方查获了价值约 2 亿美元的被盗英",
-      "summary": "在南加州发生的一起涉及一辆大型半挂卡车的高速公路追捕行动中，警方查获了价值约 2 亿美元的被盗英伟达计算芯片。警方还发现了第二辆被盗卡车，有两人遭到逮捕。警方正在判断这起盗窃案是否属于一起更大规模犯罪计划的一部分，以及是否还有其他人涉案。被捕的两名嫌疑人分别是 25 岁的 Amr",
-      "keyPoints": [
-        "在南加州发生的一起涉及一辆大型半挂卡车的高速公路追捕行动中，警方查获了价值约 2 亿美元的被盗英伟达计算芯片。警方还发现了第二辆被盗卡车，有两人遭到逮捕。警方正在判断这起盗窃案是否",
-        "来自 Solidot 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-solidot",
-          "name": "Solidot",
-          "url": "https://www.solidot.org/story?sid=86204"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/solidot.png",
-      "sourceType": "rss",
-      "popularityScore": 1000,
-      "publishedAt": "2026-12-18T07:51:10.000Z"
-    },
-    {
-      "id": "rss-rss-v2ex-0792fcec62d8",
-      "category": "news",
-      "title": "[程序员] 问下有没有好的 AI 测试方案",
-      "updateSummary": "我们是做 toC 的产品，平时上线需要回归不同版本、不同机型，还要切不同的账号，一套流程下来非常",
-      "summary": "我们是做 toC 的产品，平时上线需要回归不同版本、不同机型，还要切不同的账号，一套流程下来非常繁琐，现在有没有什么好的方案代替部分人工验证？",
-      "keyPoints": [
-        "我们是做 toC 的产品，平时上线需要回归不同版本、不同机型，还要切不同的账号，一套流程下来非常繁琐，现在有没有什么好的方案代替部分人工验证？",
-        "来自 V2EX 技术社区 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265733#reply0"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "rss",
-      "popularityScore": 880,
-      "publishedAt": "2026-12-18T07:47:58.000Z"
-    },
-    {
-      "id": "rss-rss-v2ex-ae261c082155",
-      "category": "news",
-      "title": "[分享创造] 做了个卡牌游戏：职场甩锅大乱斗",
-      "updateSummary": "请忽视美术，先验证一下玩法，要是行再上引擎和美术",
-      "summary": "请忽视美术，先验证一下玩法，要是行再上引擎和美术。 https://notmyjob.wabi-craft.com/ 应该算是卡牌还是桌游呢？感觉有了 AI，比打印出来做实体验证玩法还要方便？",
-      "keyPoints": [
-        "请忽视美术，先验证一下玩法，要是行再上引擎和美术。 https://notmyjob.wabi-craft.com/ 应该算是卡牌还是桌游呢？感觉有了 AI，比打印出来做实体验证玩",
-        "来自 V2EX 技术社区 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265731#reply0"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "rss",
-      "popularityScore": 760,
-      "publishedAt": "2026-12-18T07:42:10.000Z"
-    },
-    {
-      "id": "rss-rss-oschina-61dc037abe9f",
-      "category": "news",
-      "title": "开源AI终端 uniTerm v2.2 发布：新增数据库 JDBC 插件，支持任意数据库类型扩展",
-      "updateSummary": "uniTerm 是一款轻量级一站式开源终端软件",
-      "summary": "uniTerm 是一款轻量级一站式开源终端软件。整合终端、文件传输、远程桌面、数据库客户端、容器等 5 大类协议于一身，覆盖 30+ 种协议与 50+ 种数据库，安装包仅 20MB；内置可自主执行的 AI Agent，能规划并执行多轮 Shell 命令。 v2.2 最重要的更新：",
-      "keyPoints": [
-        "uniTerm 是一款轻量级一站式开源终端软件。整合终端、文件传输、远程桌面、数据库客户端、容器等 5 大类协议于一身，覆盖 30+ 种协议与 50+ 种数据库，安装包仅 20MB",
-        "来自 开源中国 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-oschina",
-          "name": "开源中国",
-          "url": "https://www.oschina.net/news/504390"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/oschina.png",
-      "sourceType": "rss",
-      "popularityScore": 760,
-      "publishedAt": "2026-12-18T07:42:01.000Z"
-    },
-    {
-      "id": "rss-rss-oschina-d3f110209707",
-      "category": "news",
-      "title": "苹果收紧 Apple 账户限制：新增 90 天换区等待期、中国大陆需绑定 +86 手机号",
-      "updateSummary": "12 月 17 日，苹果更新了《更改 Apple 账户国家或地区》的支持页面内容",
-      "summary": "12 月 17 日，苹果更新了《更改 Apple 账户国家或地区》的支持页面内容。里面关于中国大陆的两条新规则让“换区”这件事的性质变了。 第一条从改动当天起生效：要把 Apple 账户改到中国大陆，账户必须关联一个 +86 电话号码，验证码会发到那个号码。改完之后，必须等 90",
-      "keyPoints": [
-        "12 月 17 日，苹果更新了《更改 Apple 账户国家或地区》的支持页面内容。里面关于中国大陆的两条新规则让“换区”这件事的性质变了。 第一条从改动当天起生效：要把 Apple",
-        "来自 开源中国 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-oschina",
-          "name": "开源中国",
-          "url": "https://www.oschina.net/news/504389"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/oschina.png",
-      "sourceType": "rss",
-      "popularityScore": 640,
-      "publishedAt": "2026-12-18T07:41:04.000Z"
-    },
-    {
-      "id": "rss-rss-v2ex-3c4f815bd634",
-      "category": "news",
-      "title": "[区块链] Web3 钱包项目招募中，多个职位开放，期待你的加入！",
-      "updateSummary": "web3 公司在招岗位： 产品经理（远程）： 管理产品战略与核心定位，负责核心钱包功能与链路设计",
-      "summary": "web3 公司在招岗位： 产品经理（远程）： 管理产品战略与核心定位，负责核心钱包功能与链路设计，负责 MVP 落地与持续迭代，建立整体数据与决策系统，有 海外钱包、稳定币、跨境支付 相关产品经验。 海外市场经理（远程）： 市场战略与 GTM，品牌建设与公关，用户增长与社群运营，",
-      "keyPoints": [
-        "web3 公司在招岗位： 产品经理（远程）： 管理产品战略与核心定位，负责核心钱包功能与链路设计，负责 MVP 落地与持续迭代，建立整体数据与决策系统，有 海外钱包、稳定币、跨境支",
-        "来自 V2EX 技术社区 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265730#reply0"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "rss",
-      "popularityScore": 640,
-      "publishedAt": "2026-12-18T07:38:44.000Z"
-    },
-    {
-      "id": "rss-rss-v2ex-9349bdd85ec2",
-      "category": "news",
-      "title": "[程序员] 独立开大坑之上架",
-      "updateSummary": "国内市场建议各位在开发第一个 demo 的时候就立刻申请软著，现在申请软著的速度真的非常慢，申请",
-      "summary": "国内市场建议各位在开发第一个 demo 的时候就立刻申请软著，现在申请软著的速度真的非常慢，申请到了软件也开发测试到位了。申请不到就只能花 600 元搞这个《APP 软著认证电子版权》了。 Google Play 需要花 25 美元进行开发者认证，填写的地址必须要使用水电/信用卡",
-      "keyPoints": [
-        "国内市场建议各位在开发第一个 demo 的时候就立刻申请软著，现在申请软著的速度真的非常慢，申请到了软件也开发测试到位了。申请不到就只能花 600 元搞这个《APP 软著认证电子版",
-        "来自 V2EX 技术社区 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265728#reply17"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "rss",
-      "popularityScore": 520,
-      "publishedAt": "2026-12-18T07:36:44.000Z"
-    },
-    {
-      "id": "rss-rss-v2ex-23408ee8e508",
-      "category": "news",
-      "title": "[程序员] 终于把 GPT 驯服了",
-      "updateSummary": "V2EX 技术社区热门科技动态：[程序员] 终于把 GPT 驯服了",
-      "summary": "V2EX 技术社区热门科技动态：[程序员] 终于把 GPT 驯服了",
-      "keyPoints": [
-        "[程序员] 终于把 GPT 驯服了",
-        "来自 V2EX 技术社区 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265727#reply0"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "rss",
-      "popularityScore": 760,
-      "publishedAt": "2026-12-18T07:36:02.000Z"
-    },
-    {
-      "id": "rss-rss-ithome-03e18fd8a302",
-      "category": "news",
-      "title": "46mm 教育优惠 2398 元：苹果 Apple Watch Series 12 国补京东直降",
-      "updateSummary": "苹果 Apple Watch Series 12 开售于 2026 年 9 月，铝金属 GPS 款定价如",
-      "summary": "苹果 Apple Watch Series 12 开售于 2026 年 9 月，铝金属 GPS 款定价如下： 42mm",
-      "keyPoints": [
-        "苹果 Apple Watch Series 12 开售于 2026 年 9 月，铝金属 GPS 款定价如下：",
-        "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/069.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 1000,
-      "publishedAt": "2026-12-18T07:33:12.000Z"
-    },
-    {
-      "id": "rss-rss-v2ex-8df06170f400",
-      "category": "news",
-      "title": "[grok] Grok 4.8 终于要来了！",
-      "updateSummary": "1.7T 版 Grok 4.8 下周发布，1.8T/3.6T 版改用循环层架构 截止到今天，距离",
-      "summary": "1.7T 版 Grok 4.8 下周发布，1.8T/3.6T 版改用循环层架构 截止到今天，距离 grok 4.7 发布已经过去 3 个月了！如果再不发新模型，grok build 都没法用了！",
-      "keyPoints": [
-        "1.7T 版 Grok 4.8 下周发布，1.8T/3.6T 版改用循环层架构 截止到今天，距离 grok 4.7 发布已经过去 3 个月了！如果再不发新模型，grok build",
-        "来自 V2EX 技术社区 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265726#reply0"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "rss",
-      "popularityScore": 640,
-      "publishedAt": "2026-12-18T07:32:35.000Z"
-    },
-    {
-      "id": "rss-rss-ithome-e27a28e9c97f",
-      "category": "news",
-      "title": "今年我国人均快递使用量将超过 145 件，总量将突破 2000 亿件再创新高",
-      "updateSummary": "IT之家 12 月 18 日消息，今天，国家邮政局举行新闻发布会，发布前 11 个月邮政行业主要指标数据",
-      "summary": "IT之家 12 月 18 日消息，今天，国家邮政局举行新闻发布会，发布前 11 个月邮政行业主要指标数据。今年以来我国邮政行业继续保持稳定增长。",
-      "keyPoints": [
-        "IT之家 12 月 18 日消息，今天，国家邮政局举行新闻发布会，发布前 11 个月邮政行业主要指标数据。今年以来我国邮政行业继续保持稳定",
-        "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/065.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 880,
-      "publishedAt": "2026-12-18T07:31:00.000Z"
-    },
-    {
-      "id": "rss-rss-landian-7df1eb3b5ff9",
-      "category": "news",
-      "title": "服务器提供商DMIT将全面下线154.x IP段 如用户未主动更换也将被强制更换",
-      "updateSummary": "#云计算 服务器提供商 DMIT 宣布清退所有 154.x IP 段，用户最好提前自行更换 IP",
-      "summary": "#云计算 服务器提供商 DMIT 宣布清退所有 154.x IP 段，用户最好提前自行更换 IP，否则系统将为用户切换 IP。众所周知切换 IP 地址是个大事件，网站解析、业务连接、防火墙和白名单配置等都需要调整。如果用户没有主动调整，DMIT 就会在某个时候直接切换成新 IP。",
-      "keyPoints": [
-        "#云计算 服务器提供商 DMIT 宣布清退所有 154.x IP 段，用户最好提前自行更换 IP，否则系统将为用户切换 IP。众所周知切换 IP 地址是个大事件，网站解析、业务连接",
-        "来自 蓝点网 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-landian",
-          "name": "蓝点网",
-          "url": "https://www.landian.news/archives/156157.html"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/landian.png",
-      "sourceType": "rss",
-      "popularityScore": 880,
-      "publishedAt": "2026-12-18T07:30:00.000Z"
-    },
-    {
-      "id": "rss-rss-ithome-1208c928910e",
-      "category": "news",
-      "title": "我国已建成世界上规模最大的寄递物流网络：前 11 个月业务量突破 2000 亿件，同比增长 3.0%",
-      "updateSummary": "IT之家 12 月 18 日消息，国家邮政局今日公布 2026 年 1-11 月邮政行业运行情况，IT之",
-      "summary": "IT之家 12 月 18 日消息，国家邮政局今日公布 2026 年 1-11 月邮政行业运行情况，IT之家整理如下： 1—11 月，邮政行业业务收入（不包括邮政储蓄银行直接营业收入）累计完成",
-      "keyPoints": [
-        "IT之家 12 月 18 日消息，国家邮政局今日公布 2026 年 1-11 月邮政行业运行情况，IT之家整理如下：",
-        "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/050.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 760,
-      "publishedAt": "2026-12-18T07:22:00.000Z"
-    },
-    {
-      "id": "rss-rss-ithome-ed9cb954d721",
-      "category": "news",
-      "title": "思特威车载 CMOS 图像传感器累计出货量突破 1 亿颗，部分产品实现全流程国产化",
-      "updateSummary": "IT之家 12 月 18 日消息，思特威昨日宣布，截至 2026 年第四季度， 思特威车载 CIS （I",
-      "summary": "IT之家 12 月 18 日消息，思特威昨日宣布，截至 2026 年第四季度， 思特威车载 CIS （IT之家注：CMOS 图像传感器） 累计出货量正式突破 1 亿颗 。",
-      "keyPoints": [
-        "IT之家 12 月 18 日消息，思特威昨日宣布，截至 2026 年第四季度， 思特威车载 CIS （IT之",
-        "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/049.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 640,
-      "publishedAt": "2026-12-18T07:21:56.000Z"
-    },
-    {
-      "id": "rss-rss-ithome-4f8ff9c3788b",
-      "category": "news",
-      "title": "华为“阔家族”出货量曝光：Pura X View 阔直板上市百天破 200 万台，大小阔折叠累计约 360 万台",
-      "updateSummary": "IT之家 12 月 18 日消息，@数码闲聊站 分享了截至 12 月 18 日华为“阔家族”的 sell",
-      "summary": "IT之家 12 月 18 日消息，@数码闲聊站 分享了截至 12 月 18 日华为“阔家族”的 sell in 出货量： Pura X View 阔直板 上市 100 天，出货量突破 200 万台；",
-      "keyPoints": [
-        "IT之家 12 月 18 日消息，@数码闲聊站 分享了截至 12 月 18 日华为“阔家族”的 sell in 出货量： P",
-        "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/046.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 520,
-      "publishedAt": "2026-12-18T07:21:27.000Z"
-    },
-    {
-      "id": "rss-rss-v2ex-8613dbda113b",
-      "category": "news",
-      "title": "[分享创造] Linux 上的键盘流双栏文件管理器 ATBCmder",
-      "updateSummary": "各位 V 站的朋友们好",
-      "summary": "各位 V 站的朋友们好！ 之前我发布过一个 macOS 上的双面板文件管理工具: ATBCmder 很多朋友通过试用，提出非常多的完善意见；经过多版迭代，他已经成为我日常一个离不开的工具； 现在，ATBCmder 来到 Linux 平台了； 我知道 Linux 桌面端的用户很少，",
-      "keyPoints": [
-        "各位 V 站的朋友们好！ 之前我发布过一个 macOS 上的双面板文件管理工具: ATBCmder 很多朋友通过试用，提出非常多的完善意见；经过多版迭代，他已经成为我日常一个离不开",
-        "来自 V2EX 技术社区 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265722#reply0"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "rss",
-      "popularityScore": 520,
-      "publishedAt": "2026-12-18T07:21:01.000Z"
-    },
-    {
-      "id": "rss-rss-gcores-4eecf21e719a",
-      "category": "news",
-      "title": "《零秒：时光的归途》全新终局模式“ZERO次元”正式上线",
-      "updateSummary": "Flyway Games今日宣布，旗下时间操控动作Roguelike游戏《零秒：时光的归途》推出",
-      "summary": "Flyway Games今日宣布，旗下时间操控动作Roguelike游戏《零秒：时光的归途》推出全新免费更新，新增终局模式“ZERO次元”。在该模式中，玩家将从零开始重新打造装备配置，深入不断动荡的时间线展开探索，并在30分钟倒计时结束前完成挑战。游戏现已登陆PC（Steam）平",
-      "keyPoints": [
-        "Flyway Games今日宣布，旗下时间操控动作Roguelike游戏《零秒：时光的归途》推出全新免费更新，新增终局模式“ZERO次元”。在该模式中，玩家将从零开始重新打造装备配",
-        "来自 机核 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-gcores",
-          "name": "机核",
-          "url": "https://www.gcores.com/articles/223700"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/gcores.png",
-      "sourceType": "rss",
-      "popularityScore": 1000,
-      "publishedAt": "2026-12-18T07:00:00.000Z"
-    },
-    {
-      "id": "rss-rss-oschina-a68464415060",
-      "category": "news",
-      "title": "Mojo 编程语言 v1.3.0 发布，主打 GPU 编程、高性能计算和 AI 推理",
-      "updateSummary": "今年 8 月，Mojo 正式发布 1.0 稳定版",
-      "summary": "今年 8 月，Mojo 正式发布 1.0 稳定版。这门曾被宣传为\"Python 的超集，C 的速度\"的编程语言，在 AI 时代明确了自己的定位： GPU 编程、高性能计算和 AI 推理 —— 这些 Python 靠 C 扩展才能触及的领域。 近日，Mojo 编程语言发布了 v1.",
-      "keyPoints": [
-        "今年 8 月，Mojo 正式发布 1.0 稳定版。这门曾被宣传为\"Python 的超集，C 的速度\"的编程语言，在 AI 时代明确了自己的定位： GPU 编程、高性能计算和 AI",
-        "来自 开源中国 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-oschina",
-          "name": "开源中国",
-          "url": "https://www.oschina.net/news/504388/mojolang-1-3-0"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/oschina.png",
-      "sourceType": "rss",
-      "popularityScore": 520,
-      "publishedAt": "2026-12-18T06:54:42.000Z"
-    },
-    {
-      "id": "rss-rss-sspai-6fa364a0d6ab",
-      "category": "news",
-      "title": "受够了在隐私和手感之间做选择，我自己做了款 iOS 输入法：Lokey",
-      "updateSummary": "Lokey 是一款主打离线输入的 iOS 中文输入法，在尽可能还原原生键盘手感的同时，支持自定义",
-      "summary": "Lokey 是一款主打离线输入的 iOS 中文输入法，在尽可能还原原生键盘手感的同时，支持自定义词库、本地纠错和多种拼音输入方案。",
-      "keyPoints": [
-        "Lokey 是一款主打离线输入的 iOS 中文输入法，在尽可能还原原生键盘手感的同时，支持自定义词库、本地纠错和多种拼音输入方案。",
-        "来自 少数派 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-sspai",
-          "name": "少数派",
-          "url": "https://sspai.com/post/119798"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/sspai.png",
-      "sourceType": "rss",
-      "popularityScore": 1000,
-      "publishedAt": "2026-12-18T06:53:18.000Z"
-    },
-    {
-      "id": "tg-zaihuapd-45856",
-      "category": "news",
-      "title": "未成年网民突破1.93亿",
-      "updateSummary": "《第5次全国未成年人互联网使用情况调查报告》发布 我国未成年网民规模不断扩大，2022年未成年网",
-      "summary": "未成年网民突破1.93亿！《第5次全国未成年人互联网使用情况调查报告》发布 我国未成年网民规模不断扩大，2022年未成年网民规模已突破1.93亿。2018-2022年，未成年人互联网普及率从93.7%增长到97.2%，基本达到饱和状态。",
-      "keyPoints": [
-        "未成年网民突破1.93亿！",
-        "《第5次全国未成年人互联网使用情况调查报告》发布 我国未成年网民规模不断扩大，2022年未成年网民规模已突破1.93亿。",
-        "2018-2022年，未成年人互联网普及率从93.7%增长到97.2%，基本达到饱和状态。"
-      ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45856"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "sourceType": "telegram",
-      "popularityScore": 6870,
-      "publishedAt": "2026-12-18T06:52:42+00:00"
-    },
-    {
-      "id": "rss-rss-solidot-b8f2e68569c0",
-      "category": "news",
-      "title": "Google 开始限制向非登陆用户展示搜索结果",
-      "updateSummary": "Google 开始对未登陆的桌面用户限制展示搜索结果，未登陆用户只能查看搜索结果的前三页，如果想",
-      "summary": "Google 开始对未登陆的桌面用户限制展示搜索结果，未登陆用户只能查看搜索结果的前三页，如果想要查看更多结果则需要登陆以验证是不是人类。此举被认为是遏制 Web 抓取行为。Google 的限制针对的是搜索结果的页数，而不是搜索结果数，直接点击第四页就会弹出登陆要求。无论是隐私模",
-      "keyPoints": [
-        "Google 开始对未登陆的桌面用户限制展示搜索结果，未登陆用户只能查看搜索结果的前三页，如果想要查看更多结果则需要登陆以验证是不是人类。此举被认为是遏制 Web 抓取行为。Goo",
-        "来自 Solidot 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-solidot",
-          "name": "Solidot",
-          "url": "https://www.solidot.org/story?sid=86202"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/solidot.png",
-      "sourceType": "rss",
-      "popularityScore": 880,
-      "publishedAt": "2026-12-18T06:42:20.000Z"
-    },
-    {
-      "id": "rss-rss-gcores-f34dfbf01402",
-      "category": "news",
-      "title": "《人类守护者》实装「穿越计划」8.0更新",
-      "updateSummary": "芬兰独立游戏工作室 Channel37 今日宣布，旗下单人生存建造冒险游戏《人类守护者》正式推出",
-      "summary": "芬兰独立游戏工作室 Channel37 今日宣布，旗下单人生存建造冒险游戏《人类守护者》正式推出 8.0 版本更新「穿越计划」。算上此前惊喜推出的 3.5 和 5.5 版本，这已是游戏进入抢先体验以来的第十次大型内容更新。自 2025 年 11 月上线以来，Steam 玩家累计游",
-      "keyPoints": [
-        "芬兰独立游戏工作室 Channel37 今日宣布，旗下单人生存建造冒险游戏《人类守护者》正式推出 8.0 版本更新「穿越计划」。算上此前惊喜推出的 3.5 和 5.5 版本，这已是",
-        "来自 机核 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-gcores",
-          "name": "机核",
-          "url": "https://www.gcores.com/articles/223695"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/gcores.png",
-      "sourceType": "rss",
-      "popularityScore": 880,
-      "publishedAt": "2026-12-18T06:32:00.000Z"
-    },
-    {
-      "id": "rss-rss-v2ex-88b5cd9c8efc",
-      "category": "news",
-      "title": "[分享创造] 做了一个 chrome 扩展，适合喜欢怀旧的人",
-      "updateSummary": "可以直接查看某个网站/网页的历史存档 https://chromewebstore.google",
-      "summary": "可以直接查看某个网站/网页的历史存档 https://chromewebstore.google.com/detail/magic-helper/ioghillafjpeldhkfkhkldobbnnopjli 还可以截图 我自己用起来真方便。 我在想，要是谁用了我这个插件，然后",
-      "keyPoints": [
-        "可以直接查看某个网站/网页的历史存档 https://chromewebstore.google.com/detail/magic-helper/ioghillafjpeldhkf",
-        "来自 V2EX 技术社区 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265701#reply0"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "rss",
-      "popularityScore": 1000,
-      "publishedAt": "2026-12-18T06:19:47.000Z"
-    },
-    {
-      "id": "rss-rss-v2ex-8c16236be53c",
-      "category": "news",
-      "title": "[游戏] Puzzle Block Torture - 一个超级上头的网页小游戏",
-      "updateSummary": "Puzzle Block Torture 这个小游戏真上头，上班摸鱼很合适",
-      "summary": "Puzzle Block Torture 这个小游戏真上头，上班摸鱼很合适",
-      "keyPoints": [
-        "Puzzle Block Torture 这个小游戏真上头，上班摸鱼很合适",
-        "来自 V2EX 技术社区 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265700#reply0"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "rss",
-      "popularityScore": 880,
-      "publishedAt": "2026-12-18T06:18:31.000Z"
-    },
-    {
-      "id": "rss-rss-solidot-cc49f013b1a7",
-      "category": "news",
-      "title": "英国手语新增 100 个 AI 相关词汇",
-      "updateSummary": "英国手语新增 100 个 AI 相关词汇和短语，其中包括 Deepfake,、AI slop、m",
-      "summary": "英国手语新增 100 个 AI 相关词汇和短语，其中包括 Deepfake,、AI slop、machine learning、AI psychosis、disinformation、guardrails、data bias 和 anthropomorphism。此前英国手语使用",
-      "keyPoints": [
-        "英国手语新增 100 个 AI 相关词汇和短语，其中包括 Deepfake,、AI slop、machine learning、AI psychosis、disinformatio",
-        "来自 Solidot 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-solidot",
-          "name": "Solidot",
-          "url": "https://www.solidot.org/story?sid=86201"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/solidot.png",
-      "sourceType": "rss",
-      "popularityScore": 760,
-      "publishedAt": "2026-12-18T06:04:08.000Z"
-    },
-    {
-      "id": "rss-rss-v2ex-e1e7d6c2d2ac",
-      "category": "news",
-      "title": "[分享发现] 今天发现一段提示词，AI 嘲讽自己的，挺耐人寻味的。",
-      "updateSummary": "Based on everything you know about me, roast and",
-      "summary": "Based on everything you know about me, roast and don't hold back. Say it in Chinese slung just like this, but add way more Chinese swear wor",
-      "keyPoints": [
-        "Based on everything you know about me, roast and don't hold back. Say it in Chinese slung",
-        "来自 V2EX 技术社区 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265697#reply1"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "rss",
-      "popularityScore": 760,
-      "publishedAt": "2026-12-18T06:02:24.000Z"
-    },
-    {
-      "id": "rss-rss-landian-6c6fe54944d6",
-      "category": "news",
-      "title": "32GB服务器DDR5内存现货价格较高点下跌38% 但消费级桌面内存无明显变化",
-      "updateSummary": "#硬件设备 数据显示服务器使用的 32GB DDR5 RDIMM 内存条现货价格明显回落，较高点",
-      "summary": "#硬件设备 数据显示服务器使用的 32GB DDR5 RDIMM 内存条现货价格明显回落，较高点下跌 38%，周跌约 12.8%。集邦咨询提供的价格表显示，截至 12 月 7 日数据，该规格内存条平均报价 1,300 多美元，此前高点价格达 2,200 美元。但消费级台式机内存条",
-      "keyPoints": [
-        "#硬件设备 数据显示服务器使用的 32GB DDR5 RDIMM 内存条现货价格明显回落，较高点下跌 38%，周跌约 12.8%。集邦咨询提供的价格表显示，截至 12 月 7 日数",
-        "来自 蓝点网 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-landian",
-          "name": "蓝点网",
-          "url": "https://www.landian.news/archives/156154.html"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/landian.png",
-      "sourceType": "rss",
-      "popularityScore": 760,
-      "publishedAt": "2026-12-18T06:00:00.000Z"
-    },
-    {
-      "id": "rss-rss-v2ex-2cd836d5fcab",
-      "category": "news",
-      "title": "[分享创造] [开源] Pith：做了个把本地 PDF、截图和 Obsidian 笔记整理成纯 Markdown",
-      "updateSummary": "之前受 Karpathy 的 LLM Wiki 思路启发，写了早期 CLI 版的 pith-wi",
-      "summary": "之前受 Karpathy 的 LLM Wiki 思路启发，写了早期 CLI 版的 pith-wiki 用来整理硬盘里攒了多年的各种资料。 给到身边一些朋友用了，但因为是命令行版本，所以很多人不会安装 Node。也许又是一个自嗨的产品，既然做了还是想打磨好。所以重构了一个新的客户端",
-      "keyPoints": [
-        "之前受 Karpathy 的 LLM Wiki 思路启发，写了早期 CLI 版的 pith-wiki 用来整理硬盘里攒了多年的各种资料。 给到身边一些朋友用了，但因为是命令行版本，",
-        "来自 V2EX 技术社区 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265696#reply0"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "rss",
-      "popularityScore": 640,
-      "publishedAt": "2026-12-18T05:56:08.000Z"
-    },
-    {
-      "id": "rss-rss-ithome-495a97be0a1f",
-      "category": "news",
-      "title": "《仁王 3》追加 DLC 第二弹“天草大乱”上线，完整版明年 1 月 28 日发售",
-      "updateSummary": "IT之家 12 月 18 日消息，黑暗动作 RPG《仁王 3》昨日上线了以日本“岛原-天草之乱”为历史原",
-      "summary": "IT之家 12 月 18 日消息，黑暗动作 RPG《仁王 3》昨日上线了以日本“岛原-天草之乱”为历史原型的追加 DLC 第二弹“天草大乱”。 该作包含本体和两部 DLC 的完整版将于 2027 年 1 月 28 日发售",
-      "keyPoints": [
-        "IT之家 12 月 18 日消息，黑暗动作 RPG《仁王 3》昨日上线了以日本“岛原-天草之乱”为历史原型的追加 DLC 第二弹“天草大乱",
-        "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/043/991.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 1000,
-      "publishedAt": "2026-12-18T05:55:27.000Z"
-    },
-    {
-      "id": "rss-rss-solidot-d44e4e8ef206",
-      "category": "news",
-      "title": "男子从电竞酒店盗窃逾 70 根内存条",
-      "updateSummary": "湖北宜城警方破获了一起盗窃电竞酒店电脑内存条案件",
-      "summary": "湖北宜城警方破获了一起盗窃电竞酒店电脑内存条案件。因为 AI 热导致内存短缺，目前市场上内存价格几乎称得上天价。报道称，宜城市公安局龙头派出所接到辖区某电竞酒店负责人报警，称店内多台电脑内存条被盗。接警后，民警立即赶赴现场核查。通过调取酒店后台记录，民警发现自 10 月 18 日",
-      "keyPoints": [
-        "湖北宜城警方破获了一起盗窃电竞酒店电脑内存条案件。因为 AI 热导致内存短缺，目前市场上内存价格几乎称得上天价。报道称，宜城市公安局龙头派出所接到辖区某电竞酒店负责人报警，称店内多",
-        "来自 Solidot 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-solidot",
-          "name": "Solidot",
-          "url": "https://www.solidot.org/story?sid=86200"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/solidot.png",
-      "sourceType": "rss",
-      "popularityScore": 640,
-      "publishedAt": "2026-12-18T05:54:23.000Z"
-    },
-    {
-      "id": "rss-rss-ithome-562fba82b36d",
-      "category": "news",
-      "title": "“软件工程师”要成历史了？微软 Copilot AI 负责人称内部正酝酿新职称",
-      "updateSummary": "IT之家 12 月 18 日消息，科技媒体 Windows Latest 今天（12 月 18 日）发布",
-      "summary": "IT之家 12 月 18 日消息，科技媒体 Windows Latest 今天（12 月 18 日）发布博文，报道称微软 Copilot 负责人查尔斯 · 拉曼纳（Charles Lamanna）表示， AI 已彻底改变了软",
-      "keyPoints": [
-        "IT之家 12 月 18 日消息，科技媒体 Windows Latest 今天（12 月 18 日）发布博文，报道称微软 Copilot",
-        "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/043/990.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 880,
-      "publishedAt": "2026-12-18T05:50:30.000Z"
-    },
-    {
-      "id": "rss-rss-ithome-234cfa05e855",
-      "category": "news",
-      "title": "上周还宣称“将租用 CES 史上最大展位”：消息称追觅突发退出 CES 2027，主办方被迫紧急重排",
-      "updateSummary": "IT之家 12 月 18 日消息，据外媒 The Verge 报道，追觅（Dreame）原计划参加 20",
-      "summary": "IT之家 12 月 18 日消息，据外媒 The Verge 报道，追觅（Dreame）原计划参加 2027 年国际消费电子展（CES 2027），并曾表示将租用 CES 历史上规模最大的展位。不过， 该公司近日却突然宣布调",
-      "keyPoints": [
-        "IT之家 12 月 18 日消息，据外媒 The Verge 报道，追觅（Dreame）原计划参加 2027 年国际消费电子展（CES 2",
-        "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/043/989.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 760,
-      "publishedAt": "2026-12-18T05:47:15.000Z"
-    },
-    {
-      "id": "tg-zaihuapd-45855",
-      "category": "news",
-      "title": "荷兰计划 2030 至 2032 年起发行不再标注性别的新版身份证 荷兰国务秘书范德堡（",
-      "updateSummary": "护照因国际协定仍保留性别栏，个人基础登记系统（BRP）也继续记录性别",
-      "summary": "荷兰计划 2030 至 2032 年起发行不再标注性别的新版身份证 荷兰国务秘书范德堡（Eric van der Burg，VVD）在致众议院的信中称，新版身份证将在 2030 至 2032 年间推出，不再标注性别，理由是性别信息对确认身份并非必要。护照因国际协定仍保留性别栏，个",
-      "keyPoints": [
-        "荷兰计划 2030 至 2032 年起发行不再标注性别的新版身份证 荷兰国务秘书范德堡（Eric van der Burg，VVD）在致众议院的信中称，新版身份证将在 2030 至",
-        "护照因国际协定仍保留性别栏，个人基础登记系统（BRP）也继续记录性别。",
-        "2020 年和 2024 年的类似方案没有落实。"
-      ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45855"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "sourceType": "telegram",
-      "popularityScore": 9320,
-      "publishedAt": "2026-12-18T05:45:04+00:00"
-    },
-    {
-      "id": "rss-rss-ithome-184ac7c0fb35",
-      "category": "news",
-      "title": "告别 Electron：开源 AI 编程工具 OpenCode 桌面版转投 Rust 技术栈，性能最高提升 10",
-      "updateSummary": "IT之家 12 月 18 日消息，开源 AI 编程工具 OpenCode 昨日（12 月 17 日）在 ",
-      "summary": "IT之家 12 月 18 日消息，开源 AI 编程工具 OpenCode 昨日（12 月 17 日）在 X 平台发布推文，宣布自 2.6.0 版本开始， 桌面端正式告别 Electron，转投 Rust 技术栈。",
-      "keyPoints": [
-        "IT之家 12 月 18 日消息，开源 AI 编程工具 OpenCode 昨日（12 月 17 日）在 X 平台发布推文，宣布自 2.6.",
-        "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/043/988.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 640,
-      "publishedAt": "2026-12-18T05:38:23.000Z"
-    },
-    {
-      "id": "rss-rss-ithome-7247c816504c",
-      "category": "news",
-      "title": "特斯拉高管朱晓彤减持 32970 股，套现超 1200 万美元",
-      "updateSummary": "IT之家 12 月 18 日消息，当地时间 12 月 16 日，特斯拉汽车业务高级副总裁朱晓彤向美国 S",
-      "summary": "IT之家 12 月 18 日消息，当地时间 12 月 16 日，特斯拉汽车业务高级副总裁朱晓彤向美国 SEC 提交 Form 4 高管持股变动披露文件。文件显示，其在 12 月 14 日完成一笔期权行权与股票卖出组合交易。",
-      "keyPoints": [
-        "IT之家 12 月 18 日消息，当地时间 12 月 16 日，特斯拉汽车业务高级副总裁朱晓彤向美国 SEC 提交 Form 4 高管持股",
-        "来自 IT之家 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/043/987.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 520,
-      "publishedAt": "2026-12-18T05:37:01.000Z"
-    },
-    {
-      "id": "rss-rss-gcores-e394773f3689",
-      "category": "news",
-      "title": "《魔界战记DISGAEA 7》全新DLC、《Nintendo Switch 2 Edition》、Steam版免",
-      "summary": "日本一宣布，史上最凶SRPG《DISGAEA 7》已于2026年12月17日（周四）开始发布全新DLC、Nintendo Switch 2 Edition，以及Steam版免费更新与DLC。 【日本一的人气角色参战！新DLC加入全新剧情】 《DISGAEA 7》新DLC已于今日1",
-      "keyPoints": [
-        "日本一宣布，史上最凶SRPG《DISGAEA 7》已于2026年12月17日（周四）开始发布全新DLC、Nintendo Switch 2 Edition，以及Steam版免费更新",
-        "来自 机核 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
-      ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
-      "sources": [
-        {
-          "id": "rss-gcores",
-          "name": "机核",
-          "url": "https://www.gcores.com/articles/223693"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/gcores.png",
-      "sourceType": "rss",
-      "publishedAt": "2026-12-18T05:36:42.000Z",
-      "updateSummary": "日本一宣布，史上最凶SRPG《DISGAEA 7》已于2026年12月17日（周四）开始发布全新DLC、"
-    },
-    {
-      "id": "rss-rss-v2ex-e7dd0f28bd88",
-      "category": "news",
-      "title": "[分享创造] 野心勃勃的计划，我要做一个全新的移动端操作系统，做华为也没做到的事。",
-      "updateSummary": "https://github.com/619dev/velox-os 写代码的是 gpt 6.3",
-      "summary": "https://github.com/619dev/velox-os 写代码的是 gpt 6.3 astra 欢迎大佬们多提意见",
-      "keyPoints": [
-        "https://github.com/619dev/velox-os 写代码的是 gpt 6.3 astra 欢迎大佬们多提意见",
-        "来自 V2EX 技术社区 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265693#reply23"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "rss",
-      "popularityScore": 520,
-      "publishedAt": "2026-12-18T05:36:15.000Z"
-    },
-    {
-      "id": "rss-rss-v2ex-67e312b98b9f",
-      "category": "news",
-      "title": "[分享发现] xkcd：网友们",
-      "summary": "Internet Friends https://xkcd.com/3338/ 看进去了，又看空虚了",
-      "keyPoints": [
-        "Internet Friends https://xkcd.com/3338/ 看进去了，又看空虚了",
-        "来自 V2EX 技术社区 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
-      ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265692#reply0"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "rss",
-      "publishedAt": "2026-12-18T05:31:50.000Z",
-      "updateSummary": "Internet Friends https://xkcd.com/3338/ 看进去了，又看空虚了"
-    },
-    {
-      "id": "rss-rss-landian-a63663973dc1",
-      "category": "news",
-      "title": "[已修复] 安全实验室披露以色列间谍软件开发商利用微信零点击漏洞发起攻击",
-      "updateSummary": "#安全资讯 公民实验室披露微信零点击漏洞，以色列间谍软件开发商开发完整攻击链用于间谍行动",
-      "summary": "#安全资讯 公民实验室披露微信零点击漏洞，以色列间谍软件开发商开发完整攻击链用于间谍行动。目前漏洞已经完成修复，所以公民实验室才会发布详细的技术报告。此次事件涉及微信服务器 2 个漏洞和微信安卓版 4 个漏洞，攻击者只需要向目标发送好友申请即可。即使用户未同意好友申请也会被触发漏",
-      "keyPoints": [
-        "#安全资讯 公民实验室披露微信零点击漏洞，以色列间谍软件开发商开发完整攻击链用于间谍行动。目前漏洞已经完成修复，所以公民实验室才会发布详细的技术报告。此次事件涉及微信服务器 2 个",
-        "来自 蓝点网 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-landian",
-          "name": "蓝点网",
-          "url": "https://www.landian.news/archives/156153.html"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/landian.png",
-      "sourceType": "rss",
-      "popularityScore": 640,
-      "publishedAt": "2026-12-18T05:30:00.000Z"
-    },
-    {
-      "id": "rss-rss-ithome-9ac53ee0ab4f",
-      "category": "news",
-      "title": "角色只有一条命：《魔兽世界》“无限”专家模式 2027 年 2 月 4 日上线",
-      "summary": "IT之家 12 月 18 日消息，《魔兽世界》官方当地时间 17 日宣布，《魔兽世界》：“无限”专家（硬核）模式将于太平洋标准时间 2027 年 2 月 4 日 15:00 上线。",
-      "keyPoints": [
-        "IT之家 12 月 18 日消息，《魔兽世界》官方当地时间 17 日宣布，《魔兽世界》：“无限”专家（硬核）模式将于太平洋标准时间 202",
-        "来自 IT之家 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
-      ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
-      "sources": [
-        {
-          "id": "rss-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/043/985.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "publishedAt": "2026-12-18T05:29:05.000Z",
-      "updateSummary": "IT之家 12 月 18 日消息，《魔兽世界》官方当地时间 17 日宣布，《魔兽世界》：“无限”专家（硬"
-    },
-    {
-      "id": "rss-rss-v2ex-764adc4d27e9",
-      "category": "news",
-      "title": "[Apple] Apple tv 看 F1 直播，怎么设置呀",
-      "summary": "我用了梯子还是显示该地区不可用呀，佬有没有办法教教我呀",
-      "keyPoints": [
-        "我用了梯子还是显示该地区不可用呀，佬有没有办法教教我呀",
-        "来自 V2EX 技术社区 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
-      ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265691#reply2"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "rss",
-      "publishedAt": "2026-12-18T05:26:14.000Z",
-      "updateSummary": "我用了梯子还是显示该地区不可用呀，佬有没有办法教教我呀"
-    },
-    {
-      "id": "rss-rss-v2ex-9e16fc50e38f",
-      "category": "news",
-      "title": "[Claude] Claude KYB 过后有两个新项目可以申请",
-      "summary": "有必要申请不让 Claude 留存数据吗",
-      "keyPoints": [
-        "有必要申请不让 Claude 留存数据吗",
-        "来自 V2EX 技术社区 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
-      ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
-      "sources": [
-        {
-          "id": "rss-v2ex",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265690#reply1"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "rss",
-      "publishedAt": "2026-12-18T05:24:51.000Z",
-      "updateSummary": "有必要申请不让 Claude 留存数据吗"
+      "sourceAvatar": "/icons/sources/appinn.png",
+      "sourceType": "hotrank",
+      "heatLabel": "830 浏览 · 4 赞",
+      "popularityScore": 1535,
+      "publishedAt": "2026-12-18T05:21:08.012Z"
     },
     {
       "id": "rel-docker-grafana-2026-12-18",
@@ -1282,6 +552,30 @@
       "guideSlug": "ai-connect-server"
     },
     {
+      "id": "hn-50947153",
+      "category": "news",
+      "title": "您所在城市的黑客新闻社区",
+      "updateSummary": "HN 高赞热议（300 赞 · 79 评论）：The Hacker News community in",
+      "summary": "Hacker News 热门讨论（300 赞 · 79 条评论）：您所在城市的黑客新闻社区。英文原标题：The Hacker News community in your city。",
+      "keyPoints": [
+        "社区热度：300 分，累计 79 条英文开发者讨论",
+        "英文原标题：The Hacker News community in your city"
+      ],
+      "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
+      "sources": [
+        {
+          "id": "src-hn",
+          "name": "Hacker News 精选",
+          "url": "https://meet.hn"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/hn.svg",
+      "sourceType": "hn",
+      "heatLabel": "300 赞 · 79 评",
+      "popularityScore": 3395,
+      "publishedAt": "2026-12-18T04:55:30.000Z"
+    },
+    {
       "id": "rel-docker-home-assistant-2026-12-18",
       "category": "docker",
       "title": "Home Assistant v2026.12.2 容器项目动态",
@@ -1307,6 +601,30 @@
       "publishedAt": "2026-12-18T04:41:31Z",
       "targetId": "docker:home-assistant",
       "guideSlug": "idle-device-server"
+    },
+    {
+      "id": "v2ex-hot-1265649",
+      "category": "news",
+      "title": "又到周五了，大家这周末都准备干什么",
+      "updateSummary": "看了贴，都这个点了， 也没人发这个帖，那就我来发个 看天气预报，明天有中雨，小孩上完少年宫的课应该就",
+      "summary": "V2EX 热议（64 回复 · 杭州）：看了贴，都这个点了， 也没人发这个帖，那就我来发个 看天气预报，明天有中雨，小孩上完少年宫的课应该就家里蹲了，周日天晴会带闺女出去锻炼一下身体（跑跑步打打球)。 大佬们呢都说说看",
+      "keyPoints": [
+        "节点与热度：杭州 · 累计 64 条回复",
+        "看了贴，都这个点了， 也没人发这个帖，那就我来发个 看天气预报，明天有中雨，小孩上完少年宫的课应该就家里蹲了，周日天晴会带闺女出去锻炼一下身体（跑跑步打打球)。 大佬们呢都说说看"
+      ],
+      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265649"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "64 回复 · 杭州",
+      "popularityScore": 2000,
+      "publishedAt": "2026-12-18T03:22:05.000Z"
     },
     {
       "id": "rel-docker-ollama-2026-12-18",
@@ -1336,6 +654,54 @@
       "guideSlug": "ai-connect-server"
     },
     {
+      "id": "v2ex-hot-1265642",
+      "category": "news",
+      "title": "早上跟同事讨论了手机上的云服务的问题. 大伙都开云服务了吗?",
+      "updateSummary": "想知道有多少大佬开云服务了",
+      "summary": "V2EX 热议（64 回复 · iCloud）：想知道有多少大佬开云服务了? 还是说自建的 NAS? 上午摸鱼跟同事讨论了云服务有必要吗. 买 1T 的手机东西都存手机里就好了. 不要需要云服务,云服务太贵了. 苹果的云服务 2T 68 1 个月 1 年 816 分给家人 1T 一个人算",
+      "keyPoints": [
+        "节点与热度：iCloud · 累计 64 条回复",
+        "想知道有多少大佬开云服务了? 还是说自建的 NAS? 上午摸鱼跟同事讨论了云服务有必要吗. 买 1T 的手机东西都存手机里就好了. 不要需要云服务,云服务太贵了. 苹果的云服务 2T 68 1"
+      ],
+      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265642"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "64 回复 · iCloud",
+      "popularityScore": 2000,
+      "publishedAt": "2026-12-18T02:57:17.000Z"
+    },
+    {
+      "id": "v2ex-hot-1265626",
+      "category": "news",
+      "title": "支付宝礼品卡的道路彻底走不通了；没有 VISA 卡的咋办呀？",
+      "updateSummary": "支付宝礼品卡已经严格限制美国居民了，要看所在地区的；礼品卡的道路彻底走不通了； 而且也没有 VISA",
+      "summary": "V2EX 热议（64 回复 · 程序员）：支付宝礼品卡已经严格限制美国居民了，要看所在地区的；礼品卡的道路彻底走不通了； 而且也没有 VISA 卡的咋办呀？",
+      "keyPoints": [
+        "节点与热度：程序员 · 累计 64 条回复",
+        "支付宝礼品卡已经严格限制美国居民了，要看所在地区的；礼品卡的道路彻底走不通了； 而且也没有 VISA 卡的咋办呀？"
+      ],
+      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265626"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "64 回复 · 程序员",
+      "popularityScore": 2000,
+      "publishedAt": "2026-12-18T02:32:19.000Z"
+    },
+    {
       "id": "rel-docker-memos-2026-12-18",
       "category": "docker",
       "title": "Memos v26.11.3 容器项目动态",
@@ -1361,6 +727,54 @@
       "publishedAt": "2026-12-18T02:19:37Z",
       "targetId": "docker:memos",
       "guideSlug": "vps-beginner"
+    },
+    {
+      "id": "v2ex-hot-1265609",
+      "category": "news",
+      "title": "一觉醒来，全公司的账号全部被封.....",
+      "updateSummary": "https://i.imgur.com/t0c82kB.png",
+      "summary": "V2EX 热议（93 回复 · Claude）：https://i.imgur.com/t0c82kB.png",
+      "keyPoints": [
+        "节点与热度：Claude · 累计 93 条回复",
+        "https://i.imgur.com/t0c82kB.png"
+      ],
+      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265609"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "93 回复 · Claude",
+      "popularityScore": 2725,
+      "publishedAt": "2026-12-18T01:50:37.000Z"
+    },
+    {
+      "id": "appinn-hot-99003",
+      "category": "news",
+      "title": "【开发者自荐】看电视·长辈版（TvBox 适老化改造版 / watch-tv）",
+      "updateSummary": "小众软件社区热议（22 条讨论 · 834 次浏览）",
+      "summary": "小众软件社区本周热议话题「【开发者自荐】看电视·长辈版（TvBox 适老化改造版 / watch-tv）」，共 22 条讨论、834 次浏览。",
+      "keyPoints": [
+        "社区热度：834 次浏览，13 赞，22 条回复",
+        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
+      ],
+      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
+      "sources": [
+        {
+          "id": "src-appinn-hot",
+          "name": "小众软件热榜",
+          "url": "https://meta.appinn.net/t/topic/99003"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/appinn.png",
+      "sourceType": "hotrank",
+      "heatLabel": "834 浏览 · 13 赞",
+      "popularityScore": 1554,
+      "publishedAt": "2026-12-18T01:46:35.075Z"
     },
     {
       "id": "rel-docker-open-webui-2026-12-18",
@@ -1551,6 +965,30 @@
       "guideSlug": "ai-connect-server"
     },
     {
+      "id": "hn-50942394",
+      "category": "news",
+      "title": "Keycloak身份验证绕过/帐户接管漏洞",
+      "updateSummary": "HN 高赞热议（368 赞 · 108 评论）：Keycloak authentication bypa",
+      "summary": "Hacker News 热门讨论（368 赞 · 108 条评论）：Keycloak身份验证绕过/帐户接管漏洞。英文原标题：Keycloak authentication bypass/account takeover vulnerability。",
+      "keyPoints": [
+        "社区热度：368 分，累计 108 条英文开发者讨论",
+        "英文原标题：Keycloak authentication bypass/account takeover vulnerability"
+      ],
+      "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
+      "sources": [
+        {
+          "id": "src-hn",
+          "name": "Hacker News 精选",
+          "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/hn.svg",
+      "sourceType": "hn",
+      "heatLabel": "368 赞 · 108 评",
+      "popularityScore": 4220,
+      "publishedAt": "2026-12-17T20:44:55.000Z"
+    },
+    {
       "id": "rel-docker-jellyfin-2026-12-17",
       "category": "docker",
       "title": "Jellyfin v12.4 容器项目动态",
@@ -1576,6 +1014,78 @@
       "publishedAt": "2026-12-17T19:15:10Z",
       "targetId": "docker:jellyfin",
       "guideSlug": "fnos-emby-home-theater"
+    },
+    {
+      "id": "ph-11beaee417e0",
+      "category": "news",
+      "title": "布里拉拍摄",
+      "updateSummary": "利用您企业的单个视频构建网站",
+      "summary": "Product Hunt 每日新品精选：利用您企业的单个视频构建网站",
+      "keyPoints": [
+        "产品名称：Snap by Brila",
+        "一句话介绍：利用您企业的单个视频构建网站"
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取靠前热门产品并补充中文速览。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/snap-by-brila"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ph.png",
+      "sourceType": "ph",
+      "heatLabel": "今日榜单 #3",
+      "popularityScore": 1000,
+      "publishedAt": "2026-12-17T19:11:12.000Z"
+    },
+    {
+      "id": "hn-50940325",
+      "category": "news",
+      "title": "Mistral 5 Nano 和闪存",
+      "updateSummary": "HN 高赞热议（1329 赞 · 336 评论）：Mistral 5 Nano and Flash",
+      "summary": "Hacker News 热门讨论（1329 赞 · 336 条评论）：Mistral 5 Nano 和闪存。英文原标题：Mistral 5 Nano and Flash。",
+      "keyPoints": [
+        "社区热度：1329 分，累计 336 条英文开发者讨论",
+        "英文原标题：Mistral 5 Nano and Flash"
+      ],
+      "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
+      "sources": [
+        {
+          "id": "src-hn",
+          "name": "Hacker News 精选",
+          "url": "https://mistral.ai/news/mistral-5/"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/hn.svg",
+      "sourceType": "hn",
+      "heatLabel": "1329 赞 · 336 评",
+      "popularityScore": 14970,
+      "publishedAt": "2026-12-17T18:33:57.000Z"
+    },
+    {
+      "id": "ph-3eaf2c7d6d05",
+      "category": "news",
+      "title": "纳米公司",
+      "updateSummary": "构建、启动和运营您的在线业务的人工智能代理",
+      "summary": "Product Hunt 每日新品精选：构建、启动和运营您的在线业务的人工智能代理",
+      "keyPoints": [
+        "产品名称：NanoCorp",
+        "一句话介绍：构建、启动和运营您的在线业务的人工智能代理"
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取靠前热门产品并补充中文速览。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/nanocorp"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ph.png",
+      "sourceType": "ph",
+      "heatLabel": "今日榜单 #5",
+      "popularityScore": 800,
+      "publishedAt": "2026-12-17T18:31:26.000Z"
     },
     {
       "id": "rel-ios-com.capbeard.ipasource.twobirdsfly-hentai-park-0.17.3",
@@ -1631,6 +1141,150 @@
       "guideSlug": "vps-beginner"
     },
     {
+      "id": "hn-50936753",
+      "category": "news",
+      "title": "再见 Electron：Rune 上的本机桌面和 Web",
+      "updateSummary": "HN 高赞热议（917 赞 · 536 评论）：Goodbye Electron: Native des",
+      "summary": "Hacker News 热门讨论（917 赞 · 536 条评论）：再见 Electron：Rune 上的本机桌面和 Web。英文原标题：Goodbye Electron: Native desktop and web on Rune。",
+      "keyPoints": [
+        "社区热度：917 分，累计 536 条英文开发者讨论",
+        "英文原标题：Goodbye Electron: Native desktop and web on Rune"
+      ],
+      "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
+      "sources": [
+        {
+          "id": "src-hn",
+          "name": "Hacker News 精选",
+          "url": "https://opencode.ai/changelog/v2.6.0"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/hn.svg",
+      "sourceType": "hn",
+      "heatLabel": "917 赞 · 536 评",
+      "popularityScore": 11850,
+      "publishedAt": "2026-12-17T15:01:06.000Z"
+    },
+    {
+      "id": "hn-50936183",
+      "category": "news",
+      "title": "C-22法案的通过是一代人的错误",
+      "updateSummary": "HN 高赞热议（1476 赞 · 409 评论）：Bill C-22's passage is a ge",
+      "summary": "Hacker News 热门讨论（1476 赞 · 409 条评论）：C-22法案的通过是一代人的错误。英文原标题：Bill C-22's passage is a generational mistake。",
+      "keyPoints": [
+        "社区热度：1476 分，累计 409 条英文开发者讨论",
+        "英文原标题：Bill C-22's passage is a generational mistake"
+      ],
+      "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
+      "sources": [
+        {
+          "id": "src-hn",
+          "name": "Hacker News 精选",
+          "url": "https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/hn.svg",
+      "sourceType": "hn",
+      "heatLabel": "1476 赞 · 409 评",
+      "popularityScore": 16805,
+      "publishedAt": "2026-12-17T14:24:52.000Z"
+    },
+    {
+      "id": "ph-e4bd478f4726",
+      "category": "news",
+      "title": "流入人工智能",
+      "updateSummary": "将人工智能引入每个文本字段以实现上下文感知输出",
+      "summary": "Product Hunt 每日新品精选：将人工智能引入每个文本字段以实现上下文感知输出",
+      "keyPoints": [
+        "产品名称：Inflow AI",
+        "一句话介绍：将人工智能引入每个文本字段以实现上下文感知输出"
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取靠前热门产品并补充中文速览。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/meridian-16"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ph.png",
+      "sourceType": "ph",
+      "heatLabel": "今日榜单 #2",
+      "popularityScore": 1100,
+      "publishedAt": "2026-12-17T13:48:13.000Z"
+    },
+    {
+      "id": "v2ex-hot-1265537",
+      "category": "news",
+      "title": "个人微信自动收款，终于跑通了！",
+      "updateSummary": "我因为拖欠银行的贷款，征信受损，无法注册公司，可是挣钱还债得先开一家公司，想开公司就得先把银行的钱还",
+      "summary": "V2EX 热议（92 回复 · 程序员）：我因为拖欠银行的贷款，征信受损，无法注册公司，可是挣钱还债得先开一家公司，想开公司就得先把银行的钱还了……这就陷了死循环。 AI 时代来临后，开发网站变的非常容易，只要你有一个点子，三天就能让网站上线，我也开发了好几个网站，但这些网站都面临",
+      "keyPoints": [
+        "节点与热度：程序员 · 累计 92 条回复",
+        "我因为拖欠银行的贷款，征信受损，无法注册公司，可是挣钱还债得先开一家公司，想开公司就得先把银行的钱还了……这就陷了死循环。 AI 时代来临后，开发网站变的非常容易，只要你有一个点子，三天就能让"
+      ],
+      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265537"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "92 回复 · 程序员",
+      "popularityScore": 2700,
+      "publishedAt": "2026-12-17T11:21:00.000Z"
+    },
+    {
+      "id": "rss-rss-appinn-826f5b815842",
+      "category": "news",
+      "title": "自建相册 Immich 紧急安全更新：上传图片可能触发远程代码执行漏洞",
+      "updateSummary": "2026 年 12 月 16 日，开源、自托管照片管理工具 Immich 发布了 v3.4.3",
+      "summary": "2026 年 12 月 16 日，开源、自托管照片管理工具 Immich 发布了 v3.4.3 版本，修复了一个严重的远程代码执行（RCE）漏洞。开发者在更新公告中明确敦促用户尽快升级。 如果你在 N",
+      "keyPoints": [
+        "2026 年 12 月 16 日，开源、自托管照片管理工具 Immich 发布了 v3.4.3 版本，修复了一个严重的远程代码执行（RCE）漏洞。开发者在更新公告中明确敦促用户尽快",
+        "来自 小众软件推荐 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-appinn",
+          "name": "小众软件推荐",
+          "url": "https://www.appinn.com/immich-3-4-3-rce-security-update/"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/appinn.png",
+      "sourceType": "rss",
+      "heatLabel": "软件精选",
+      "popularityScore": 760,
+      "publishedAt": "2026-12-17T09:22:56.000Z"
+    },
+    {
+      "id": "rss-rss-appinn-88fe5b801ec3",
+      "category": "news",
+      "title": "Typora 2.0 Beta 开放下载，未来还将支持 iOS 和 Android",
+      "updateSummary": "知名的所见即所得 Markdown 编辑器 Typora 意外开放 2.0 测试版下载，目前版本",
+      "summary": "知名的所见即所得 Markdown 编辑器 Typora 意外开放 2.0 测试版下载，目前版本为 v2.0.0-beta5，支持 Windows、macOS 和 Linux。@Appinn 在新版下",
+      "keyPoints": [
+        "知名的所见即所得 Markdown 编辑器 Typora 意外开放 2.0 测试版下载，目前版本为 v2.0.0-beta5，支持 Windows、macOS 和 Linux。@A",
+        "来自 小众软件推荐 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-appinn",
+          "name": "小众软件推荐",
+          "url": "https://www.appinn.com/typora-2-0-beta-5-download/"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/appinn.png",
+      "sourceType": "rss",
+      "heatLabel": "软件精选",
+      "popularityScore": 640,
+      "publishedAt": "2026-12-17T08:21:41.000Z"
+    },
+    {
       "id": "rel-ios-com.capbeard.ipasource.ccch1mneyyy-dsh-go-2.1.0",
       "category": "app",
       "platform": "ios",
@@ -1655,6 +1309,102 @@
       "popularityScore": 62009,
       "publishedAt": "2026-12-17T08:08:35Z",
       "targetId": "ios:com.capbeard.ipasource.ccch1mneyyy-dsh-go"
+    },
+    {
+      "id": "appinn-hot-98899",
+      "category": "news",
+      "title": "又来分享一个 Awesome 软件清单 Awesome GPUI",
+      "updateSummary": "小众软件社区热议（16 条讨论 · 312 次浏览）",
+      "summary": "小众软件社区本周热议话题「又来分享一个 Awesome 软件清单 Awesome GPUI」，共 16 条讨论、312 次浏览。",
+      "keyPoints": [
+        "社区热度：312 次浏览，15 赞，16 条回复",
+        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
+      ],
+      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
+      "sources": [
+        {
+          "id": "src-appinn-hot",
+          "name": "小众软件热榜",
+          "url": "https://meta.appinn.net/t/topic/98899"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/appinn.png",
+      "sourceType": "hotrank",
+      "heatLabel": "312 浏览 · 15 赞",
+      "popularityScore": 1002,
+      "publishedAt": "2026-12-17T07:45:10.939Z"
+    },
+    {
+      "id": "rss-rss-appinn-fd41402b3964",
+      "category": "news",
+      "title": "安娜的档案或将永久关闭：7200 万本电子书、2.4 亿篇论文、1100 TB 文件",
+      "updateSummary": "2026 年 12 月 16 日，全球最大的影子图书馆之一「安娜的档案」（Anna’s Arch",
+      "summary": "2026 年 12 月 16 日，全球最大的影子图书馆之一「安娜的档案」（Anna’s Archive），在他们目前仍掌握的多个域名下，同时发布了一则告别公告：The end of Ann",
+      "keyPoints": [
+        "2026 年 12 月 16 日，全球最大的影子图书馆之一「安娜的档案」（Anna’s Archive），在他们目前仍掌握的多个域名下，同时发布了一则告别公告：The end of",
+        "来自 小众软件推荐 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-appinn",
+          "name": "小众软件推荐",
+          "url": "https://www.appinn.com/the-end-of-annas-archive/"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/appinn.png",
+      "sourceType": "rss",
+      "heatLabel": "软件精选",
+      "popularityScore": 520,
+      "publishedAt": "2026-12-17T06:53:09.000Z"
+    },
+    {
+      "id": "hn-50931799",
+      "category": "news",
+      "title": "Gmail 第三方帐户的“发送方式”功能将保留",
+      "updateSummary": "HN 高赞热议（280 赞 · 125 评论）：Gmail \"Send as\" for third-pa",
+      "summary": "Hacker News 热门讨论（280 赞 · 125 条评论）：Gmail 第三方帐户的“发送方式”功能将保留。英文原标题：Gmail \"Send as\" for third-party accounts is staying。",
+      "keyPoints": [
+        "社区热度：280 分，累计 125 条英文开发者讨论",
+        "英文原标题：Gmail \"Send as\" for third-party accounts is staying"
+      ],
+      "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
+      "sources": [
+        {
+          "id": "src-hn",
+          "name": "Hacker News 精选",
+          "url": "https://support.google.com/mail/answer/17101213?hl=en"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/hn.svg",
+      "sourceType": "hn",
+      "heatLabel": "280 赞 · 125 评",
+      "popularityScore": 3425,
+      "publishedAt": "2026-12-17T06:42:36.000Z"
+    },
+    {
+      "id": "hn-50924121",
+      "category": "news",
+      "title": "网友",
+      "updateSummary": "HN 高赞热议（2729 赞 · 553 评论）：Internet Friends",
+      "summary": "Hacker News 热门讨论（2729 赞 · 553 条评论）：网友。英文原标题：Internet Friends。",
+      "keyPoints": [
+        "社区热度：2729 分，累计 553 条英文开发者讨论",
+        "英文原标题：Internet Friends"
+      ],
+      "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
+      "sources": [
+        {
+          "id": "src-hn",
+          "name": "Hacker News 精选",
+          "url": "https://xkcd.com/3338/"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/hn.svg",
+      "sourceType": "hn",
+      "heatLabel": "2729 赞 · 553 评",
+      "popularityScore": 30055,
+      "publishedAt": "2026-12-16T18:53:47.000Z"
     },
     {
       "id": "rel-ios-ios:com.lollipopkit.toolbox-1.0.2129",
@@ -1683,6 +1433,30 @@
       "targetId": "ios:com.lollipopkit.toolbox"
     },
     {
+      "id": "appinn-hot-98492",
+      "category": "news",
+      "title": "Portable Markdown：一种新的开放文档格式，让 Markdown 拥有 PDF 的排版能力、Word 的编辑能力",
+      "updateSummary": "小众软件社区热议（21 条讨论 · 697 次浏览）",
+      "summary": "小众软件社区本周热议话题「Portable Markdown：一种新的开放文档格式，让 Markdown 拥有 PDF 的排版能力、Word 的编辑能力」，共 21 条讨论、697 次浏览。",
+      "keyPoints": [
+        "社区热度：697 次浏览，9 赞，21 条回复",
+        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
+      ],
+      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
+      "sources": [
+        {
+          "id": "src-appinn-hot",
+          "name": "小众软件热榜",
+          "url": "https://meta.appinn.net/t/topic/98492"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/appinn.png",
+      "sourceType": "hotrank",
+      "heatLabel": "697 浏览 · 9 赞",
+      "popularityScore": 1282,
+      "publishedAt": "2026-12-16T12:16:40.206Z"
+    },
+    {
       "id": "rel-ios-ios:app.anich-1.5.31",
       "category": "app",
       "platform": "ios",
@@ -1707,6 +1481,54 @@
       "popularityScore": 9421,
       "publishedAt": "2026-12-16T05:56:05Z",
       "targetId": "ios:app.anich"
+    },
+    {
+      "id": "ph-5d4dce78c696",
+      "category": "news",
+      "title": "B8网格",
+      "updateSummary": "并行 AI 编码代理的源代码控制",
+      "summary": "Product Hunt 每日新品精选：并行 AI 编码代理的源代码控制",
+      "keyPoints": [
+        "产品名称：B8Grid",
+        "一句话介绍：并行 AI 编码代理的源代码控制"
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取靠前热门产品并补充中文速览。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/b8grid"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ph.png",
+      "sourceType": "ph",
+      "heatLabel": "今日榜单 #6",
+      "popularityScore": 700,
+      "publishedAt": "2026-12-16T04:57:09.000Z"
+    },
+    {
+      "id": "appinn-hot-98491",
+      "category": "news",
+      "title": "Typora替代者-Markdown软件吃灰大集合",
+      "updateSummary": "小众软件社区热议（12 条讨论 · 485 次浏览）",
+      "summary": "小众软件社区本周热议话题「Typora替代者-Markdown软件吃灰大集合」，共 12 条讨论、485 次浏览。",
+      "keyPoints": [
+        "社区热度：485 次浏览，9 赞，12 条回复",
+        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
+      ],
+      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
+      "sources": [
+        {
+          "id": "src-appinn-hot",
+          "name": "小众软件热榜",
+          "url": "https://meta.appinn.net/t/topic/98491"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/appinn.png",
+      "sourceType": "hotrank",
+      "heatLabel": "485 浏览 · 9 赞",
+      "popularityScore": 935,
+      "publishedAt": "2026-12-16T04:14:59.442Z"
     },
     {
       "id": "rel-docker-syncthing-2026-12-15",
@@ -1762,6 +1584,30 @@
       "targetId": "ios:opensource.pikapika"
     },
     {
+      "id": "sspai-hot-120675",
+      "category": "news",
+      "title": "派评 | 近期值得关注的 App",
+      "updateSummary": "少数派热门软件评测与效率技巧（17 赞 · 6 评）",
+      "summary": "少数派高赞精选文章「派评 | 近期值得关注的 App」（17 赞 · 6 评）。",
+      "keyPoints": [
+        "互动热度：17 赞 · 6 条评论",
+        "来自少数派热门榜单精选效率软件与实用技巧。"
+      ],
+      "background": "取自少数派热门榜单，聚焦正版工具评测与工作流实践。",
+      "sources": [
+        {
+          "id": "src-sspai-hot",
+          "name": "少数派热门",
+          "url": "https://sspai.com/post/120675"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "hotrank",
+      "heatLabel": "17 赞 · 6 评",
+      "popularityScore": 715,
+      "publishedAt": "2026-12-14T09:40:50.000Z"
+    },
+    {
       "id": "rel-ios-ios:com.kdt.livecontainer-3.8.15",
       "category": "app",
       "platform": "ios",
@@ -1786,6 +1632,30 @@
       "popularityScore": 15601,
       "publishedAt": "2026-12-14T02:54:47Z",
       "targetId": "ios:com.kdt.livecontainer"
+    },
+    {
+      "id": "sspai-hot-120610",
+      "category": "news",
+      "title": "不靠摆拍留住氛围，vivo S70 旗舰版用「光」重塑人像质感",
+      "updateSummary": "常年与王家卫合作的摄影指导杜可风，在接受《FilmandDigitalTimes》采访时，把灯光比作",
+      "summary": "少数派热门（13 赞 · 4 评）：常年与王家卫合作的摄影指导杜可风，在接受《FilmandDigitalTimes》采访时，把灯光比作空间里的「风水」，他认为光线是最容易操控的元素，可以用来营造舒适感，而演员一旦因此和空间有了默契，动 ...",
+      "keyPoints": [
+        "互动热度：13 赞 · 4 条评论",
+        "常年与王家卫合作的摄影指导杜可风，在接受《FilmandDigitalTimes》采访时，把灯光比作空间里的「风水」，他认为光线是最容易操控的元素，可以用来营造舒适感，而演员一旦因此和空间有了"
+      ],
+      "background": "取自少数派热门榜单，聚焦正版工具评测与工作流实践。",
+      "sources": [
+        {
+          "id": "src-sspai-hot",
+          "name": "少数派热门",
+          "url": "https://sspai.com/post/120610"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "hotrank",
+      "heatLabel": "13 赞 · 4 评",
+      "popularityScore": 535,
+      "publishedAt": "2026-12-14T02:00:14.000Z"
     },
     {
       "id": "rel-docker-vaultwarden-2026-12-13",
@@ -1813,6 +1683,30 @@
       "publishedAt": "2026-12-13T17:19:43Z",
       "targetId": "docker:vaultwarden",
       "guideSlug": "vps-beginner"
+    },
+    {
+      "id": "appinn-hot-98329",
+      "category": "news",
+      "title": "[白嫖] 0 元拿下一年 .cv 顶级根域名（ola.cv），免信用卡实测可用且可托管 CF",
+      "updateSummary": "小众软件社区热议（22 条讨论 · 1249 次浏览）",
+      "summary": "小众软件社区本周热议话题「[白嫖] 0 元拿下一年 .cv 顶级根域名（ola.cv），免信用卡实测可用且可托管 CF」，共 22 条讨论、1249 次浏览。",
+      "keyPoints": [
+        "社区热度：1,249 次浏览，5 赞，22 条回复",
+        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
+      ],
+      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
+      "sources": [
+        {
+          "id": "src-appinn-hot",
+          "name": "小众软件热榜",
+          "url": "https://meta.appinn.net/t/topic/98329"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/appinn.png",
+      "sourceType": "hotrank",
+      "heatLabel": "1,249 浏览 · 5 赞",
+      "popularityScore": 1729,
+      "publishedAt": "2026-12-13T13:22:50.624Z"
     },
     {
       "id": "rel-ios-ios:com.example.kazumi-2.5.0",
@@ -1861,8 +1755,8 @@
       ],
       "sourceAvatar": "https://github.com/localsend.png?size=64",
       "sourceType": "release",
-      "stars": 104618,
-      "popularityScore": 104618,
+      "stars": 104622,
+      "popularityScore": 104622,
       "publishedAt": "2026-12-12T13:22:09Z",
       "targetId": "android:org.localsend.localsend_app"
     },
@@ -1893,6 +1787,54 @@
       "targetId": "android:com.github.metacubex.clash.meta"
     },
     {
+      "id": "sspai-hot-120420",
+      "category": "news",
+      "title": "本周看什么 | 最近值得一看的 11 部作品",
+      "updateSummary": "TL;DR近期佳作推荐：[韩剧]第二个信号、[电影]目击者约瑟芬、[电影]悲惨世界、[英剧]斯特莱克",
+      "summary": "少数派热门（20 赞 · 7 评）：TL;DR近期佳作推荐：[韩剧]第二个信号、[电影]目击者约瑟芬、[电影]悲惨世界、[英剧]斯特莱克探案集：奔跑的坟墓、[美剧]伦敦只有谋杀、[英剧]账单全包、[电影]蚊子杯：最后一役、[电影]荒 ...",
+      "keyPoints": [
+        "互动热度：20 赞 · 7 条评论",
+        "TL;DR近期佳作推荐：[韩剧]第二个信号、[电影]目击者约瑟芬、[电影]悲惨世界、[英剧]斯特莱克探案集：奔跑的坟墓、[美剧]伦敦只有谋杀、[英剧]账单全包、[电影]蚊子杯：最后一役、[电影"
+      ],
+      "background": "取自少数派热门榜单，聚焦正版工具评测与工作流实践。",
+      "sources": [
+        {
+          "id": "src-sspai-hot",
+          "name": "少数派热门",
+          "url": "https://sspai.com/post/120420"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "hotrank",
+      "heatLabel": "20 赞 · 7 评",
+      "popularityScore": 840,
+      "publishedAt": "2026-12-11T10:43:13.000Z"
+    },
+    {
+      "id": "sspai-hot-120297",
+      "category": "news",
+      "title": "2026 全球主流 AI 大模型实测盘点",
+      "updateSummary": "从模型能力、订阅价格到用量额度，今年国内和海外大模型都在卷什么？",
+      "summary": "少数派热门（107 赞 · 30 评）：从模型能力、订阅价格到用量额度，今年国内和海外大模型都在卷什么？",
+      "keyPoints": [
+        "互动热度：107 赞 · 30 条评论",
+        "从模型能力、订阅价格到用量额度，今年国内和海外大模型都在卷什么？"
+      ],
+      "background": "取自少数派热门榜单，聚焦正版工具评测与工作流实践。",
+      "sources": [
+        {
+          "id": "src-sspai-hot",
+          "name": "少数派热门",
+          "url": "https://sspai.com/post/120297"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "hotrank",
+      "heatLabel": "107 赞 · 30 评",
+      "popularityScore": 4345,
+      "publishedAt": "2026-12-11T04:45:20.000Z"
+    },
+    {
       "id": "rel-android-android:io.nekohasekai.sfa-1.14.9",
       "category": "app",
       "platform": "android",
@@ -1917,6 +1859,54 @@
       "popularityScore": 41025,
       "publishedAt": "2026-12-11T00:53:01Z",
       "targetId": "android:io.nekohasekai.sfa"
+    },
+    {
+      "id": "sspai-hot-120244",
+      "category": "news",
+      "title": "大公司怎么用 Mac？聊聊我们在 Apple at Work 看到的新玩法",
+      "updateSummary": "在近期举行的一场AppleatWork活动上，咖啡品牌三顿半向我们讲起了一件看似简单的事：在品牌发起",
+      "summary": "少数派热门（36 赞 · 5 评）：在近期举行的一场AppleatWork活动上，咖啡品牌三顿半向我们讲起了一件看似简单的事：在品牌发起的回收咖啡空罐的长期计划「返航计划」中，如何数清从用户手中回收上来的咖啡空罐。不过，三顿半的咖啡空罐 ...",
+      "keyPoints": [
+        "互动热度：36 赞 · 5 条评论",
+        "在近期举行的一场AppleatWork活动上，咖啡品牌三顿半向我们讲起了一件看似简单的事：在品牌发起的回收咖啡空罐的长期计划「返航计划」中，如何数清从用户手中回收上来的咖啡空罐。不过，三顿半的"
+      ],
+      "background": "取自少数派热门榜单，聚焦正版工具评测与工作流实践。",
+      "sources": [
+        {
+          "id": "src-sspai-hot",
+          "name": "少数派热门",
+          "url": "https://sspai.com/post/120244"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "hotrank",
+      "heatLabel": "36 赞 · 5 评",
+      "popularityScore": 1360,
+      "publishedAt": "2026-12-09T09:30:00.000Z"
+    },
+    {
+      "id": "sspai-hot-120224",
+      "category": "news",
+      "title": "当一套操作系统走上大众晚会，看鸿蒙一亿数字背后的人与事",
+      "updateSummary": "12月5日晚，由中央广播电视总台联合广东省人民政府打造的2026鸿蒙星光盛典在深圳湾体育中心「春茧」",
+      "summary": "少数派热门（13 赞 · 7 评）：12月5日晚，由中央广播电视总台联合广东省人民政府打造的2026鸿蒙星光盛典在深圳湾体育中心「春茧」落幕。操作系统向来是藏在屏幕背后、晦涩枯燥的底层工程，把这样一件事连续两年搬上大众文艺晚会的舞台，本 ...",
+      "keyPoints": [
+        "互动热度：13 赞 · 7 条评论",
+        "12月5日晚，由中央广播电视总台联合广东省人民政府打造的2026鸿蒙星光盛典在深圳湾体育中心「春茧」落幕。操作系统向来是藏在屏幕背后、晦涩枯燥的底层工程，把这样一件事连续两年搬上大众文艺晚会的"
+      ],
+      "background": "取自少数派热门榜单，聚焦正版工具评测与工作流实践。",
+      "sources": [
+        {
+          "id": "src-sspai-hot",
+          "name": "少数派热门",
+          "url": "https://sspai.com/post/120224"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "hotrank",
+      "heatLabel": "13 赞 · 7 评",
+      "popularityScore": 595,
+      "publishedAt": "2026-12-09T07:00:00.000Z"
     },
     {
       "id": "rel-ios-org.spotube.spotube.Spotube-6.2.0",
@@ -1945,6 +1935,30 @@
       "targetId": "ios:org.spotube.spotube.Spotube"
     },
     {
+      "id": "sspai-hot-120162",
+      "category": "news",
+      "title": "我的 2026 年度好物",
+      "updateSummary": "完美的商品并不存在。",
+      "summary": "少数派热门（51 赞 · 62 评）：完美的商品并不存在。",
+      "keyPoints": [
+        "互动热度：51 赞 · 62 条评论",
+        "完美的商品并不存在。"
+      ],
+      "background": "取自少数派热门榜单，聚焦正版工具评测与工作流实践。",
+      "sources": [
+        {
+          "id": "src-sspai-hot",
+          "name": "少数派热门",
+          "url": "https://sspai.com/post/120162"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "hotrank",
+      "heatLabel": "51 赞 · 62 评",
+      "popularityScore": 3025,
+      "publishedAt": "2026-12-07T13:19:19.000Z"
+    },
+    {
       "id": "rel-ios-ios:com.zarz.mornye-5.5.1",
       "category": "app",
       "platform": "ios",
@@ -1969,6 +1983,30 @@
       "popularityScore": 8679,
       "publishedAt": "2026-12-05T19:55:03Z",
       "targetId": "ios:com.zarz.mornye"
+    },
+    {
+      "id": "ph-66a483f6593c",
+      "category": "news",
+      "title": "欣托拉",
+      "updateSummary": "与可以看到您屏幕的人工智能进行 Facetime 交谈",
+      "summary": "Product Hunt 每日新品精选：与可以看到您屏幕的人工智能进行 Facetime 交谈",
+      "keyPoints": [
+        "产品名称：Hintora",
+        "一句话介绍：与可以看到您屏幕的人工智能进行 Facetime 交谈"
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取靠前热门产品并补充中文速览。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/hintora"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ph.png",
+      "sourceType": "ph",
+      "heatLabel": "今日榜单 #1",
+      "popularityScore": 1200,
+      "publishedAt": "2026-12-03T05:42:35.000Z"
     },
     {
       "id": "rel-docker-caddy-2026-12-02",
@@ -2126,6 +2164,30 @@
       "popularityScore": 37384,
       "publishedAt": "2026-11-18T09:03:04Z",
       "targetId": "ios:com.utmapp.UTM"
+    },
+    {
+      "id": "ph-dd799f6b25fc",
+      "category": "news",
+      "title": "科普斯特",
+      "updateSummary": "GPT Live 采访您，GPT-6.3 Astra 编辑您的视频",
+      "summary": "Product Hunt 每日新品精选：GPT Live 采访您，GPT-6.3 Astra 编辑您的视频",
+      "keyPoints": [
+        "产品名称：Copostr",
+        "一句话介绍：GPT Live 采访您，GPT-6.3 Astra 编辑您的视频"
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取靠前热门产品并补充中文速览。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/copostr"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ph.png",
+      "sourceType": "ph",
+      "heatLabel": "今日榜单 #4",
+      "popularityScore": 900,
+      "publishedAt": "2026-11-16T19:38:58.000Z"
     },
     {
       "id": "rel-ios-ios:com.example.piliplus-2.2.1",

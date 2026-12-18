@@ -1,13 +1,16 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bell,
+  ChevronDown,
   ChevronRight,
+  ChevronUp,
   Compass,
   Copy,
   Download,
   ExternalLink,
   Info,
   MessageSquare,
+  Plus,
   RefreshCw,
   Search,
   Shield,
@@ -27,6 +30,7 @@ import { compareVersions } from '@/lib/mirror';
 import { formatRelativeTime } from '@/lib/time';
 import {
   STORAGE_CHANGE_EVENT,
+  addCustomSource,
   exportBackupJson,
   getCustomSources,
   getDefaultPrefs,
@@ -41,7 +45,6 @@ import { isSafeHttpsUrl, sanitizeHttpsUrl } from '@/lib/url';
 import type {
   CustomSource,
   FavoriteRecord,
-  FavoriteType,
   FeedItem,
   Platform,
   SiteConfig,
@@ -62,15 +65,6 @@ const InfoLegalModal = lazy(() =>
   import('./me/MeModals').then((m) => ({ default: m.InfoLegalModal }))
 );
 
-const FAVORITE_TYPE_LABELS: Record<'all' | FavoriteType, string> = {
-  all: '全部',
-  feed: '动态',
-  app: '应用',
-  docker: '容器',
-  guide: '教程',
-  enhancement: '增强'
-};
-
 export default function MePanel() {
   const [siteConfig, setSiteConfig] = useState<SiteConfig | null>(null);
   const [latestMap, setLatestMap] = useState<
@@ -81,8 +75,18 @@ export default function MePanel() {
   const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
   const [customSources, setCustomSources] = useState<CustomSource[]>([]);
 
+  const [favSectionOpen, setFavSectionOpen] = useState(false);
+  const [onlyUpdatable, setOnlyUpdatable] = useState(false);
+  const [openFavGroups, setOpenFavGroups] = useState<Record<string, boolean>>({
+    feed: true,
+    app: true,
+    docker: true,
+    other: true
+  });
+  const [sourcesOpen, setSourcesOpen] = useState(false);
+  const [newSourceUrl, setNewSourceUrl] = useState('');
+  const [newSourceError, setNewSourceError] = useState<string | null>(null);
   const [favQuery, setFavQuery] = useState('');
-  const [favTypeFilter, setFavTypeFilter] = useState<'all' | FavoriteType>('all');
   const [reviewFav, setReviewFav] = useState<FavoriteRecord | null>(null);
 
   const [exportModalJson, setExportModalJson] = useState<string | null>(null);
@@ -102,6 +106,7 @@ export default function MePanel() {
   const [tgOverrideError, setTgOverrideError] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
+  const favSectionRef = useRef<HTMLElement | null>(null);
   const loadedCatalogsRef = useRef({ ios: false, android: false, docker: false, feed: false });
 
   const showToast = useCallback((msg: string) => {
@@ -203,21 +208,90 @@ export default function MePanel() {
       .catch(() => {});
   }, [reviewFav]);
 
+  const isFavUpdatable = useCallback(
+    (fav: FavoriteRecord): boolean => {
+      const latestInfo =
+        latestMap[fav.canonicalId] ||
+        (fav.snapshot.targetId ? latestMap[fav.snapshot.targetId] : undefined);
+      if (!fav.downloadedVersion || !latestInfo?.version) return false;
+      return compareVersions(fav.downloadedVersion, latestInfo.version) === 'update';
+    },
+    [latestMap]
+  );
+
+  const updatableCount = useMemo(
+    () => favorites.filter((f) => isFavUpdatable(f)).length,
+    [favorites, isFavUpdatable]
+  );
+
+  const favoriteGroupCounts = useMemo(() => {
+    const counts = { feed: 0, app: 0, docker: 0, other: 0 };
+    for (const item of favorites) {
+      if (item.type === 'feed' || item.snapshot.feedId) counts.feed += 1;
+      else if (item.type === 'app') counts.app += 1;
+      else if (item.type === 'docker') counts.docker += 1;
+      else counts.other += 1;
+    }
+    return counts;
+  }, [favorites]);
+
   const filteredFavorites = useMemo(() => {
     const q = favQuery.trim().toLowerCase();
     return favorites.filter((item) => {
-      if (favTypeFilter === 'feed') {
-        if (item.type !== 'feed' && !item.snapshot.feedId) return false;
-      } else if (favTypeFilter !== 'all' && item.type !== favTypeFilter) {
-        return false;
-      }
+      if (onlyUpdatable && !isFavUpdatable(item)) return false;
       if (!q) return true;
       return (
         item.snapshot.title.toLowerCase().includes(q) ||
         item.snapshot.summary.toLowerCase().includes(q)
       );
     });
-  }, [favorites, favQuery, favTypeFilter]);
+  }, [favorites, favQuery, onlyUpdatable, isFavUpdatable]);
+
+  const groupedFavorites = useMemo(() => {
+    const groups: Array<{
+      key: 'feed' | 'app' | 'docker' | 'other';
+      label: string;
+      items: FavoriteRecord[];
+    }> = [
+      { key: 'feed', label: '动态', items: [] },
+      { key: 'app', label: '应用', items: [] },
+      { key: 'docker', label: '容器', items: [] },
+      { key: 'other', label: '教程 / 其他', items: [] }
+    ];
+    for (const item of filteredFavorites) {
+      if (item.type === 'feed' || item.snapshot.feedId) groups[0].items.push(item);
+      else if (item.type === 'app') groups[1].items.push(item);
+      else if (item.type === 'docker') groups[2].items.push(item);
+      else groups[3].items.push(item);
+    }
+    return groups.filter((g) => g.key !== 'other' || g.items.length > 0);
+  }, [filteredFavorites]);
+
+  const jumpToFavorites = (updatableOnly: boolean) => {
+    setFavSectionOpen(true);
+    setOnlyUpdatable(updatableOnly);
+    setOpenFavGroups({ feed: true, app: true, docker: true, other: true });
+    setTimeout(() => {
+      favSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 40);
+  };
+
+  const handleQuickAddSource = (e: React.SyntheticEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const trimmed = newSourceUrl.trim();
+    if (!trimmed) {
+      setNewSourceError('请先粘贴软件源或频道链接');
+      return;
+    }
+    const res = addCustomSource(trimmed, { platform: prefs.platform });
+    if (!res.ok) {
+      setNewSourceError(res.error);
+      return;
+    }
+    setNewSourceError(null);
+    setNewSourceUrl('');
+    showToast(`已添加软件源：${res.source.name}`);
+  };
 
   const copyText = async (text: string, msg: string) => {
     try {
@@ -393,7 +467,7 @@ export default function MePanel() {
     showToast(`当前已是最新版本 v${latest.appVersion}`);
   };
 
-  const appVersion = siteConfig?.appVersion || '1.3.1';
+  const appVersion = siteConfig?.appVersion || '1.4.0';
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig?.repoUrl);
   const safeGroupUrl = sanitizeHttpsUrl(
     siteConfig?.telegramGroupUrl || siteConfig?.telegramFeedbackUrl
@@ -421,228 +495,370 @@ export default function MePanel() {
     : undefined;
 
   return (
-    <div className="space-y-3">
-      {/* 1. 顶部 3 格概览 */}
-      <section className="grid grid-cols-3 gap-2 text-center">
-        <div
-          className="rounded-2xl border p-2.5"
-          style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+    <div className="space-y-3.5">
+      {/* 1. 顶部 2 格交互统计：已收藏数量 + 可更新应用数量（取消当前版本） */}
+      <section className="grid grid-cols-2 gap-2.5">
+        <button
+          type="button"
+          onClick={() => jumpToFavorites(false)}
+          className="nw-card nw-card-press border p-3.5 text-left space-y-1"
         >
-          <div className="text-base font-semibold">{favorites.length}</div>
-          <div className="text-xs" style={{ color: 'var(--nw-muted)' }}>
-            我的收藏
+          <div className="text-xs font-medium" style={{ color: 'var(--nw-muted)' }}>
+            已收藏
           </div>
-        </div>
-        <div
-          className="rounded-2xl border p-2.5"
-          style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+          <div className="text-2xl font-bold nw-num leading-none" style={{ color: 'var(--nw-text)' }}>
+            {favorites.length}
+          </div>
+          <div className="text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
+            点击展开收藏夹明细
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => jumpToFavorites(true)}
+          className="nw-card nw-card-press border p-3.5 text-left space-y-1"
+          style={{
+            borderColor: updatableCount > 0 ? 'var(--nw-gold-border)' : 'var(--nw-border)'
+          }}
         >
-          <div className="text-base font-semibold">{customSources.length}</div>
-          <div className="text-xs" style={{ color: 'var(--nw-muted)' }}>
-            自填软件源
+          <div className="text-xs font-medium" style={{ color: 'var(--nw-muted)' }}>
+            可更新应用
           </div>
-        </div>
-        <div
-          className="rounded-2xl border p-2.5"
-          style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
-        >
-          <div className="text-base font-semibold truncate">{appVersion.split('-')[0]}</div>
-          <div className="text-xs" style={{ color: 'var(--nw-muted)' }}>
-            当前版本
+          <div
+            className="text-2xl font-bold nw-num leading-none"
+            style={{ color: updatableCount > 0 ? 'var(--nw-gold)' : 'var(--nw-text)' }}
+          >
+            {updatableCount}
           </div>
-        </div>
+          <div className="text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
+            {updatableCount > 0 ? '点击筛选待更新条目' : '已下载版本均已比对'}
+          </div>
+        </button>
       </section>
 
-      {/* 2. 我的收藏（高频：含动态筛选、详情回顾与版本对比） */}
+      {/* 2. 我的收藏（默认折叠只显示统计，点击展开，内按动态/应用/容器分组折叠） */}
       <section
-        className="rounded-2xl border p-3.5 space-y-2.5"
-        style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+        ref={favSectionRef}
+        className="nw-card border p-4 space-y-3 scroll-mt-4"
       >
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-sm font-semibold">我的收藏</h2>
-          <div className="relative w-36">
-            <Search
-              size={13}
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
-              style={{ color: 'var(--nw-muted)' }}
-            />
-            <input
-              type="search"
-              value={favQuery}
-              onChange={(e) => setFavQuery(e.target.value)}
-              placeholder="搜索收藏..."
-              className="w-full pl-7 pr-2.5 py-1 rounded-lg border text-xs outline-none"
-              style={{
-                backgroundColor: 'var(--nw-bg)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-text)'
-              }}
-            />
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
-          {(['all', 'feed', 'app', 'docker', 'guide'] as const).map((t) => {
-            const active = favTypeFilter === t;
-            return (
-              <button
-                key={t}
-                type="button"
-                onClick={() => setFavTypeFilter(t)}
-                className="shrink-0 px-2.5 py-1 rounded-full text-xs transition-colors"
-                style={
-                  active
-                    ? {
-                        backgroundColor: 'var(--nw-gold)',
-                        color: 'var(--nw-gold-fg)',
-                        fontWeight: 600
-                      }
-                    : {
-                        backgroundColor: 'var(--nw-pill)',
-                        color: 'var(--nw-muted)'
-                      }
-                }
+        <button
+          type="button"
+          aria-expanded={favSectionOpen}
+          onClick={() => setFavSectionOpen((prev) => !prev)}
+          className="w-full flex items-center justify-between gap-2 text-left"
+        >
+          <div className="min-w-0 space-y-0.5">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h2 className="text-sm font-semibold">我的收藏</h2>
+              <span
+                className="px-2 py-0.5 rounded-full border text-xs nw-num"
+                style={{
+                  backgroundColor: 'var(--nw-surface)',
+                  borderColor: 'var(--nw-border)',
+                  color: 'var(--nw-muted)'
+                }}
               >
-                {FAVORITE_TYPE_LABELS[t]}
-              </button>
-            );
-          })}
-        </div>
-
-        {filteredFavorites.length === 0 ? (
-          <div className="py-4 text-center space-y-1 text-xs" style={{ color: 'var(--nw-muted)' }}>
-            <p className="font-medium" style={{ color: 'var(--nw-text)' }}>
-              {favTypeFilter === 'feed' ? '还没有收藏动态条目' : '还没有收藏任何条目'}
-            </p>
-            <p>去「发现」「应用」或「私服」点亮星标或下载应用，即可保存到本地并回顾详情。</p>
-          </div>
-        ) : (
-          <div className="divide-y" style={{ borderColor: 'var(--nw-border)' }}>
-            {filteredFavorites.map((fav) => {
-              const safeUrl = sanitizeHttpsUrl(fav.snapshot.url);
-              const latestInfo =
-                latestMap[fav.canonicalId] ||
-                (fav.snapshot.targetId ? latestMap[fav.snapshot.targetId] : undefined);
-              const verStatus = compareVersions(fav.downloadedVersion, latestInfo?.version);
-              const linkedFeed =
-                feedMap[fav.snapshot.feedId || fav.id] || feedMap[fav.canonicalId];
-              const canReview =
-                fav.type === 'feed' ||
-                Boolean(fav.snapshot.feedId) ||
-                Boolean(fav.snapshot.summary) ||
-                Boolean(linkedFeed);
-
-              return (
-                <div
-                  key={fav.canonicalId}
-                  className="py-2.5 flex items-start justify-between gap-2 text-xs"
-                  style={{ borderColor: 'var(--nw-border)' }}
+                {favorites.length} 项
+              </span>
+              {updatableCount > 0 && (
+                <span
+                  className="px-2 py-0.5 rounded-full border text-xs font-medium nw-num"
+                  style={{
+                    backgroundColor: 'var(--nw-gold-soft)',
+                    borderColor: 'var(--nw-gold-border)',
+                    color: 'var(--nw-gold)'
+                  }}
                 >
-                  <div className="min-w-0 space-y-1 flex-1">
-                    <div className="flex items-center gap-1.5 flex-wrap">
+                  {updatableCount} 个可更新
+                </span>
+              )}
+            </div>
+            <p className="text-xs nw-num" style={{ color: 'var(--nw-muted)' }}>
+              动态 {favoriteGroupCounts.feed} · 应用 {favoriteGroupCounts.app} · 容器 {favoriteGroupCounts.docker}
+            </p>
+          </div>
+          <span
+            className="shrink-0 p-1.5 rounded-full"
+            style={{ backgroundColor: 'var(--nw-pill)', color: 'var(--nw-muted)' }}
+          >
+            {favSectionOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+          </span>
+        </button>
+
+        {favSectionOpen && (
+          <div className="pt-2.5 border-t space-y-3" style={{ borderColor: 'var(--nw-border)' }}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setOnlyUpdatable(false)}
+                  className="px-2.5 py-1 rounded-full text-xs transition-colors"
+                  style={
+                    !onlyUpdatable
+                      ? {
+                          backgroundColor: 'var(--nw-gold)',
+                          color: 'var(--nw-gold-fg)',
+                          fontWeight: 600
+                        }
+                      : {
+                          backgroundColor: 'var(--nw-pill)',
+                          color: 'var(--nw-muted)'
+                        }
+                  }
+                >
+                  全部（{favorites.length}）
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setOnlyUpdatable(true)}
+                  className="px-2.5 py-1 rounded-full text-xs transition-colors nw-num"
+                  style={
+                    onlyUpdatable
+                      ? {
+                          backgroundColor: 'var(--nw-gold)',
+                          color: 'var(--nw-gold-fg)',
+                          fontWeight: 600
+                        }
+                      : {
+                          backgroundColor: 'var(--nw-pill)',
+                          color: 'var(--nw-muted)'
+                        }
+                  }
+                >
+                  待更新（{updatableCount}）
+                </button>
+              </div>
+
+              <div className="relative flex-1 min-w-[140px]">
+                <Search
+                  size={13}
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  style={{ color: 'var(--nw-muted)' }}
+                />
+                <input
+                  type="search"
+                  value={favQuery}
+                  onChange={(e) => setFavQuery(e.target.value)}
+                  placeholder="搜索收藏..."
+                  className="w-full pl-7 pr-2.5 py-1.5 rounded-xl border text-xs outline-none"
+                  style={{
+                    backgroundColor: 'var(--nw-bg)',
+                    borderColor: 'var(--nw-border)',
+                    color: 'var(--nw-text)'
+                  }}
+                />
+              </div>
+            </div>
+
+            {filteredFavorites.length === 0 ? (
+              <div className="py-4 text-center space-y-1 text-xs" style={{ color: 'var(--nw-muted)' }}>
+                <p className="font-medium" style={{ color: 'var(--nw-text)' }}>
+                  {onlyUpdatable ? '当前没有检测到待更新应用' : '还没有匹配的收藏条目'}
+                </p>
+                <p>
+                  {onlyUpdatable
+                    ? '所有已记录下载版本的条目均已是目录最新版本，或尚未通过下载入藏记录版本号。'
+                    : '去「发现」「应用」或「私服」点亮星标或下载应用，即可保存到本地。'}
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {groupedFavorites.map((grp) => {
+                  const isOpen = Boolean(openFavGroups[grp.key]);
+                  const grpUpdatable = grp.items.filter((x) => isFavUpdatable(x)).length;
+                  return (
+                    <div
+                      key={grp.key}
+                      className="rounded-2xl border overflow-hidden"
+                      style={{ backgroundColor: 'var(--nw-surface)', borderColor: 'var(--nw-border)' }}
+                    >
                       <button
                         type="button"
-                        onClick={() => canReview && setReviewFav(fav)}
-                        className="font-medium leading-snug text-left hover:underline underline-offset-4"
+                        aria-expanded={isOpen}
+                        onClick={() =>
+                          setOpenFavGroups((prev) => ({
+                            ...prev,
+                            [grp.key]: !prev[grp.key]
+                          }))
+                        }
+                        className="w-full px-3 py-2.5 flex items-center justify-between gap-2 text-left text-xs"
                       >
-                        {fav.snapshot.title}
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="font-semibold">{grp.label}</span>
+                          <span style={{ color: 'var(--nw-muted)' }} className="nw-num">
+                            {grp.items.length} 条
+                          </span>
+                          {grpUpdatable > 0 && (
+                            <span
+                              className="px-1.5 py-0.5 rounded-full text-[11px] font-medium nw-num"
+                              style={{
+                                backgroundColor: 'var(--nw-gold-soft)',
+                                color: 'var(--nw-gold)'
+                              }}
+                            >
+                              {grpUpdatable} 可更新
+                            </span>
+                          )}
+                        </div>
+                        {isOpen ? (
+                          <ChevronUp size={14} style={{ color: 'var(--nw-muted)' }} />
+                        ) : (
+                          <ChevronDown size={14} style={{ color: 'var(--nw-muted)' }} />
+                        )}
                       </button>
-                      {verStatus === 'update' && latestInfo?.version && (
-                        <a
-                          href={latestInfo.href}
-                          className="px-1.5 py-0.5 rounded-full border text-xs font-medium"
+
+                      {isOpen && grp.items.length > 0 && (
+                        <div
+                          className="px-3 divide-y border-t"
                           style={{
-                            backgroundColor: 'var(--nw-gold-soft)',
-                            borderColor: 'var(--nw-gold-border)',
-                            color: 'var(--nw-gold)'
+                            backgroundColor: 'var(--nw-card)',
+                            borderColor: 'var(--nw-border)'
                           }}
                         >
-                          有新版 v{latestInfo.version}
-                        </a>
+                          {grp.items.map((fav) => {
+                            const safeUrl = sanitizeHttpsUrl(fav.snapshot.url);
+                            const latestInfo =
+                              latestMap[fav.canonicalId] ||
+                              (fav.snapshot.targetId ? latestMap[fav.snapshot.targetId] : undefined);
+                            const verStatus = compareVersions(fav.downloadedVersion, latestInfo?.version);
+                            const linkedFeed =
+                              feedMap[fav.snapshot.feedId || fav.id] || feedMap[fav.canonicalId];
+                            const canReview =
+                              fav.type === 'feed' ||
+                              Boolean(fav.snapshot.feedId) ||
+                              Boolean(fav.snapshot.summary) ||
+                              Boolean(linkedFeed);
+
+                            return (
+                              <div
+                                key={fav.canonicalId}
+                                className="py-2.5 flex items-start justify-between gap-2 text-xs"
+                                style={{ borderColor: 'var(--nw-border)' }}
+                              >
+                                <div className="min-w-0 space-y-1 flex-1">
+                                  <div className="flex items-center gap-1.5 flex-wrap">
+                                    <button
+                                      type="button"
+                                      onClick={() => canReview && setReviewFav(fav)}
+                                      className="font-medium leading-snug text-left hover:underline underline-offset-4"
+                                    >
+                                      {fav.snapshot.title}
+                                    </button>
+                                    {verStatus === 'update' && latestInfo?.version && (
+                                      <a
+                                        href={latestInfo.href}
+                                        className="px-1.5 py-0.5 rounded-full border text-xs font-medium"
+                                        style={{
+                                          backgroundColor: 'var(--nw-gold-soft)',
+                                          borderColor: 'var(--nw-gold-border)',
+                                          color: 'var(--nw-gold)'
+                                        }}
+                                      >
+                                        有新版 v{latestInfo.version}
+                                      </a>
+                                    )}
+                                    {verStatus === 'current' && fav.downloadedVersion && (
+                                      <span
+                                        className="px-1.5 py-0.5 rounded-full border text-xs"
+                                        style={{
+                                          backgroundColor: 'var(--nw-surface)',
+                                          borderColor: 'var(--nw-border)',
+                                          color: 'var(--nw-muted)'
+                                        }}
+                                      >
+                                        已是最新
+                                      </span>
+                                    )}
+                                  </div>
+                                  <div
+                                    className="flex flex-wrap items-center gap-2"
+                                    style={{ color: 'var(--nw-muted)' }}
+                                  >
+                                    {fav.downloadedVersion ? (
+                                      <span>
+                                        已下载 v{fav.downloadedVersion}
+                                        {fav.downloadedAt
+                                          ? `（${formatRelativeTime(fav.downloadedAt)}）`
+                                          : ''}
+                                      </span>
+                                    ) : (
+                                      <span>离线快照已保存</span>
+                                    )}
+                                    {canReview && (
+                                      <button
+                                        type="button"
+                                        onClick={() => setReviewFav(fav)}
+                                        className="underline underline-offset-4"
+                                        style={{ color: 'var(--nw-text)' }}
+                                      >
+                                        回顾详情
+                                      </button>
+                                    )}
+                                    {latestInfo && (
+                                      <a
+                                        href={latestInfo.href}
+                                        className="underline underline-offset-4"
+                                        style={{ color: 'var(--nw-text)' }}
+                                      >
+                                        站内查看
+                                      </a>
+                                    )}
+                                    {safeUrl && (
+                                      <a
+                                        href={safeUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-0.5 underline underline-offset-4"
+                                        style={{ color: 'var(--nw-text)' }}
+                                      >
+                                        <span>原链接</span>
+                                        <ExternalLink size={11} />
+                                      </a>
+                                    )}
+                                  </div>
+                                </div>
+                                <button
+                                  type="button"
+                                  aria-label={`移除 ${fav.snapshot.title}`}
+                                  onClick={() => {
+                                    removeFavorite(fav.type, fav.id);
+                                    showToast('已移除收藏');
+                                  }}
+                                  className="shrink-0 p-1.5 rounded-lg border"
+                                  style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+                                >
+                                  <Trash2 size={13} />
+                                </button>
+                              </div>
+                            );
+                          })}
+                        </div>
                       )}
-                      {verStatus === 'current' && fav.downloadedVersion && (
-                        <span
-                          className="px-1.5 py-0.5 rounded-full border text-xs"
+
+                      {isOpen && grp.items.length === 0 && (
+                        <div
+                          className="px-3 py-2.5 text-xs border-t"
                           style={{
-                            backgroundColor: 'var(--nw-surface)',
+                            backgroundColor: 'var(--nw-card)',
                             borderColor: 'var(--nw-border)',
                             color: 'var(--nw-muted)'
                           }}
                         >
-                          已是最新
-                        </span>
+                          暂无{grp.label}收藏
+                        </div>
                       )}
                     </div>
-                    <div
-                      className="flex flex-wrap items-center gap-2"
-                      style={{ color: 'var(--nw-muted)' }}
-                    >
-                      <span>{FAVORITE_TYPE_LABELS[fav.type] || '收藏'}</span>
-                      {fav.downloadedVersion ? (
-                        <span>
-                          · 已下载 v{fav.downloadedVersion}
-                          {fav.downloadedAt ? `（${formatRelativeTime(fav.downloadedAt)}）` : ''}
-                        </span>
-                      ) : (
-                        <span>· 离线快照已保存</span>
-                      )}
-                      {canReview && (
-                        <button
-                          type="button"
-                          onClick={() => setReviewFav(fav)}
-                          className="underline underline-offset-4"
-                          style={{ color: 'var(--nw-text)' }}
-                        >
-                          回顾详情
-                        </button>
-                      )}
-                      {latestInfo && (
-                        <a
-                          href={latestInfo.href}
-                          className="underline underline-offset-4"
-                          style={{ color: 'var(--nw-text)' }}
-                        >
-                          站内查看
-                        </a>
-                      )}
-                      {safeUrl && (
-                        <a
-                          href={safeUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-0.5 underline underline-offset-4"
-                          style={{ color: 'var(--nw-text)' }}
-                        >
-                          <span>原链接</span>
-                          <ExternalLink size={11} />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    aria-label={`移除 ${fav.snapshot.title}`}
-                    onClick={() => {
-                      removeFavorite(fav.type, fav.id);
-                      showToast('已移除收藏');
-                    }}
-                    className="shrink-0 p-1.5 rounded-lg border"
-                    style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
-                  >
-                    <Trash2 size={13} />
-                  </button>
-                </div>
-              );
-            })}
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
       </section>
 
       {/* 3. 应用平台切换（全局影响发现与软件源） */}
-      <section
-        className="rounded-2xl border p-3.5 space-y-2"
-        style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
-      >
+      <section className="nw-card border p-4 space-y-2">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
@@ -689,10 +905,7 @@ export default function MePanel() {
       </section>
 
       {/* 4. 镜像下载加速开关 */}
-      <section
-        className="rounded-2xl border p-3.5 space-y-2.5"
-        style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
-      >
+      <section className="nw-card border p-4 space-y-2.5">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
@@ -802,62 +1015,151 @@ export default function MePanel() {
         </div>
       </section>
 
-      {/* 5. 我的自填源速览 */}
-      <section
-        className="rounded-2xl border p-3.5 space-y-2"
-        style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
-      >
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-sm font-semibold">我的软件源（{customSources.length}）</h2>
-          <a
-            href="/apps"
-            className="text-xs underline underline-offset-4"
-            style={{ color: 'var(--nw-muted)' }}
-          >
-            去「应用」管理
-          </a>
-        </div>
-        {customSources.length === 0 ? (
-          <p className="text-xs" style={{ color: 'var(--nw-muted)' }}>
-            尚未添加自定义源，可在「应用 → 我的软件源」勾选推荐公开源或手动粘贴。
-          </p>
-        ) : (
-          <div className="divide-y" style={{ borderColor: 'var(--nw-border)' }}>
-            {customSources.map((src) => (
-              <div
-                key={src.id}
-                className="py-2 flex items-center justify-between gap-2 text-xs"
-                style={{ borderColor: 'var(--nw-border)' }}
+      {/* 5. 我的软件源（统计卡，默认折叠，点击展开查看/配置/删除） */}
+      <section className="nw-card border p-4 space-y-3">
+        <button
+          type="button"
+          aria-expanded={sourcesOpen}
+          onClick={() => setSourcesOpen((prev) => !prev)}
+          className="w-full flex items-center justify-between gap-2 text-left"
+        >
+          <div className="min-w-0 space-y-0.5">
+            <div className="flex items-center gap-2">
+              <h2 className="text-sm font-semibold">我的软件源</h2>
+              <span
+                className="px-2 py-0.5 rounded-full border text-xs nw-num"
+                style={{
+                  backgroundColor: 'var(--nw-surface)',
+                  borderColor: 'var(--nw-border)',
+                  color: 'var(--nw-muted)'
+                }}
               >
-                <div className="min-w-0">
-                  <div className="font-medium truncate">{src.name}</div>
-                  <div className="truncate" style={{ color: 'var(--nw-muted)' }}>
-                    {src.url}
+                已添加 {customSources.length} 个
+              </span>
+            </div>
+            <p className="text-xs" style={{ color: 'var(--nw-muted)' }}>
+              点击展开查看、快速配置或管理已添加的软件源
+            </p>
+          </div>
+          <span
+            className="shrink-0 p-1.5 rounded-full"
+            style={{ backgroundColor: 'var(--nw-pill)', color: 'var(--nw-muted)' }}
+          >
+            {sourcesOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+          </span>
+        </button>
+
+        {sourcesOpen && (
+          <div className="pt-2.5 border-t space-y-3" style={{ borderColor: 'var(--nw-border)' }}>
+            <form noValidate onSubmit={handleQuickAddSource} className="flex items-center gap-2">
+              <input
+                type="url"
+                inputMode="url"
+                value={newSourceUrl}
+                onChange={(e) => {
+                  setNewSourceUrl(e.target.value);
+                  if (newSourceError) setNewSourceError(null);
+                }}
+                placeholder="粘贴 https:// AltSource JSON / F-Droid 或 t.me/ 频道"
+                className="flex-1 min-w-0 px-3 py-1.5 rounded-xl border text-xs outline-none"
+                style={{
+                  backgroundColor: 'var(--nw-bg)',
+                  borderColor: 'var(--nw-border)',
+                  color: 'var(--nw-text)'
+                }}
+              />
+              <button
+                type="submit"
+                className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-medium"
+                style={{
+                  backgroundColor: 'var(--nw-surface)',
+                  borderColor: 'var(--nw-border)',
+                  color: 'var(--nw-text)'
+                }}
+              >
+                <Plus size={13} />
+                <span>添加</span>
+              </button>
+            </form>
+            {newSourceError && (
+              <p className="text-xs" style={{ color: '#f87171' }}>
+                {newSourceError}
+              </p>
+            )}
+
+            {customSources.length === 0 ? (
+              <p className="text-xs" style={{ color: 'var(--nw-muted)' }}>
+                尚未添加自定义源，可直接在上方粘贴地址添加，或去「应用 → 我的软件源」勾选推荐公开源。
+              </p>
+            ) : (
+              <div className="divide-y" style={{ borderColor: 'var(--nw-border)' }}>
+                {customSources.map((src) => (
+                  <div
+                    key={src.id}
+                    className="py-2 flex items-center justify-between gap-2 text-xs"
+                    style={{ borderColor: 'var(--nw-border)' }}
+                  >
+                    <div className="min-w-0 space-y-0.5 flex-1">
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-medium truncate">{src.name}</span>
+                        <span
+                          className="shrink-0 px-1.5 py-0.5 rounded-full border text-[11px]"
+                          style={{
+                            backgroundColor: 'var(--nw-surface)',
+                            borderColor: 'var(--nw-border)',
+                            color: 'var(--nw-muted)'
+                          }}
+                        >
+                          {src.platform === 'android' ? '安卓' : 'iOS'} · {src.kind}
+                        </span>
+                      </div>
+                      <div className="truncate" style={{ color: 'var(--nw-muted)' }}>
+                        {src.url}
+                      </div>
+                    </div>
+                    <div className="shrink-0 flex items-center gap-1">
+                      <button
+                        type="button"
+                        aria-label="复制源地址"
+                        onClick={() => void copyText(src.url, '已复制源地址')}
+                        className="p-1.5 rounded-lg border"
+                        style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+                      >
+                        <Copy size={12} />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="删除源"
+                        onClick={() => {
+                          removeCustomSource(src.id);
+                          showToast('已删除软件源');
+                        }}
+                        className="p-1.5 rounded-lg border"
+                        style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+                      >
+                        <Trash2 size={12} />
+                      </button>
+                    </div>
                   </div>
-                </div>
-                <button
-                  type="button"
-                  aria-label="删除源"
-                  onClick={() => {
-                    removeCustomSource(src.id);
-                    showToast('已删除软件源');
-                  }}
-                  className="shrink-0 p-1.5 rounded-lg border"
-                  style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
-                >
-                  <Trash2 size={12} />
-                </button>
+                ))}
               </div>
-            ))}
+            )}
+
+            <div className="flex justify-end">
+              <a
+                href="/apps"
+                className="text-xs underline underline-offset-4"
+                style={{ color: 'var(--nw-muted)' }}
+              >
+                前往「应用 → 我的软件源」管理或勾选公开预设 &rsaquo;
+              </a>
+            </div>
           </div>
         )}
       </section>
 
       {/* 6. Telegram 更新提醒 */}
-      <section
-        className="rounded-2xl border p-3.5 space-y-2.5"
-        style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
-      >
+      <section className="nw-card border p-4 space-y-2.5">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
@@ -944,10 +1246,7 @@ export default function MePanel() {
       </section>
 
       {/* 7. 重新查看新手引导 */}
-      <section
-        className="rounded-2xl border p-3.5 space-y-2.5"
-        style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
-      >
+      <section className="nw-card border p-4 space-y-2.5">
         <div>
           <div className="flex items-center gap-1.5">
             <Compass size={14} style={{ color: 'var(--nw-muted)' }} />
@@ -1000,10 +1299,7 @@ export default function MePanel() {
       </section>
 
       {/* 8. 备份与恢复（换机/清缓存低频使用） */}
-      <section
-        className="rounded-2xl border p-3.5 space-y-2.5"
-        style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
-      >
+      <section className="nw-card border p-4 space-y-2.5">
         <div>
           <h2 className="text-sm font-semibold">备份与恢复</h2>
           <p className="text-xs mt-0.5" style={{ color: 'var(--nw-muted)' }}>
@@ -1044,10 +1340,7 @@ export default function MePanel() {
       </section>
 
       {/* 9. 外观模式（顶部已有快捷按钮） */}
-      <section
-        className="rounded-2xl border p-3.5 flex items-center justify-between gap-2"
-        style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
-      >
+      <section className="nw-card border p-4 flex items-center justify-between gap-2">
         <h2 className="text-sm font-semibold">外观模式</h2>
         <div
           className="inline-flex rounded-full p-0.5 border text-xs"
@@ -1085,10 +1378,7 @@ export default function MePanel() {
       </section>
 
       {/* 10. 自定义 Telegram 频道（留空默认官方，填写覆盖） */}
-      <section
-        className="rounded-2xl border p-3.5 space-y-2.5"
-        style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
-      >
+      <section className="nw-card border p-4 space-y-2.5">
         <div>
           <h2 className="text-sm font-semibold">自定义 Telegram 频道</h2>
           <p className="text-xs mt-0.5" style={{ color: 'var(--nw-muted)' }}>
@@ -1150,11 +1440,8 @@ export default function MePanel() {
 
       {/* 11. 标准 App 入口：加入群组 / 官方频道 / 关于 / 检查更新 / 协议隐私 / 开源仓库 */}
       <section
-        className="rounded-2xl border divide-y text-xs"
-        style={{
-          backgroundColor: 'var(--nw-card)',
-          borderColor: 'var(--nw-border)'
-        }}
+        className="nw-card border divide-y text-xs overflow-hidden"
+        style={{ borderColor: 'var(--nw-border)' }}
       >
         {safeGroupUrl ? (
           <a
@@ -1316,9 +1603,8 @@ export default function MePanel() {
       {toastMsg && (
         <div
           role="status"
-          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-3.5 py-1.5 rounded-full text-xs font-medium border shadow-lg whitespace-nowrap"
+          className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 nw-glass px-4 py-2 rounded-full text-xs font-medium border whitespace-nowrap"
           style={{
-            backgroundColor: 'var(--nw-surface)',
             borderColor: 'var(--nw-gold-border)',
             color: 'var(--nw-text)'
           }}

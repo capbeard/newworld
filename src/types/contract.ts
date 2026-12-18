@@ -91,7 +91,8 @@ export interface FeedItem {
   sources: FeedSource[];
   sourceAvatar?: string;
   channelAvatar?: string;
-  sourceType?: 'telegram' | 'rss' | 'hn' | 'ph' | 'release' | 'dockerhub';
+  sourceType?: 'telegram' | 'rss' | 'hn' | 'ph' | 'release' | 'dockerhub' | 'hotrank';
+  heatLabel?: string;
   stars?: number;
   pulls?: number;
   popularityScore?: number;

@@ -75,14 +75,13 @@ export default function AppDetailModal({
         aria-modal="true"
         aria-label={`获取 ${app.name}`}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[480px] max-h-[84dvh] rounded-t-2xl border-t p-4 overflow-y-auto space-y-3 shadow-2xl"
+        className="w-full max-w-[480px] max-h-[84dvh] nw-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
         style={{
-          backgroundColor: 'var(--nw-sheet-bg)',
-          borderColor: 'var(--nw-border)',
           color: 'var(--nw-text)',
           paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
         }}
       >
+        <div className="nw-sheet-handle" />
         <div
           className="flex items-start justify-between gap-2 pb-2.5 border-b"
           style={{ borderColor: 'var(--nw-border)' }}

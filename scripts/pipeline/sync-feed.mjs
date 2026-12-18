@@ -54,6 +54,11 @@ function validateSourceAvatars(cfg) {
       missing.push(`dockerHubFeeds:${hub.id || hub.dockerHubRepo}`);
     }
   }
+  for (const [key, hr] of Object.entries(cfg.hotRankSources || {})) {
+    if (hr?.enabled && !isValidAvatar(hr.avatarUrl)) {
+      missing.push(`hotRankSources:${key}`);
+    }
+  }
   if (cfg.hnConfig?.enabled && !isValidAvatar(cfg.hnConfig.avatarUrl)) {
     missing.push('hnConfig');
   }
@@ -319,6 +324,7 @@ function parseRssFeedXml(xml, feedCfg, excludeKeywords, limit = 5, maxAgeHours =
       sources: [{ id: feedCfg.id, name: feedCfg.name, url }],
       ...(avatar ? { sourceAvatar: avatar } : {}),
       sourceType: 'rss',
+      heatLabel: feedCfg.heatLabel || '软件精选',
       popularityScore: Math.max(100, 1000 - parsed.length * 120),
       publishedAt
     });
@@ -398,11 +404,299 @@ async function fetchHackerNewsItems(hnCfg, thresholds) {
         ],
         sourceAvatar: avatar,
         sourceType: 'hn',
+        heatLabel: `${score} 赞 · ${comments} 评`,
         popularityScore: score * 10 + comments * 5,
         publishedAt
       };
     })
   );
+}
+
+async function fetchAppinnHotItems(hrCfg, excludeKeywords) {
+  if (!hrCfg?.enabled) return [];
+  const data = await fetchJsonSafe(hrCfg.url || 'https://meta.appinn.net/top.json?period=weekly');
+  const topics = data?.topic_list?.topics;
+  if (!Array.isArray(topics)) return [];
+
+  const limit = typeof hrCfg.limit === 'number' ? hrCfg.limit : 12;
+  const avatar = isValidAvatar(hrCfg.avatarUrl) ? hrCfg.avatarUrl.trim() : '/icons/sources/appinn.png';
+  const results = [];
+
+  for (const t of topics) {
+    if (results.length >= limit) break;
+    if (!t || t.pinned || !t.id || !t.title) continue;
+    const title = cleanHtmlText(t.title).slice(0, 64);
+    if (!title || hasBlockedKeyword(title, excludeKeywords)) continue;
+
+    const url = `https://meta.appinn.net/t/${t.slug || 'topic'}/${t.id}`;
+    const views = Number(t.views || 0);
+    const likes = Number(t.like_count || 0);
+    const replies = Math.max(0, Number(t.posts_count || 1) - 1);
+    const excerpt = cleanHtmlText(t.excerpt || '');
+    const heatLabel = `${formatCompactStat(views) || views} 浏览 · ${likes} 赞`;
+    const updateSummary = (
+      excerpt && excerpt !== title ? excerpt : `小众软件社区热议（${replies} 条讨论 · ${views} 次浏览）`
+    ).slice(0, 50);
+
+    results.push({
+      id: `appinn-hot-${t.id}`,
+      category: 'news',
+      title,
+      updateSummary,
+      summary: excerpt
+        ? `小众软件热榜讨论（${heatLabel}）：${excerpt.slice(0, 120)}`
+        : `小众软件社区本周热议话题「${title}」，共 ${replies} 条讨论、${views} 次浏览。`,
+      keyPoints: [
+        `社区热度：${views.toLocaleString()} 次浏览，${likes} 赞，${replies} 条回复`,
+        '来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。'
+      ],
+      background: '聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。',
+      sources: [{ id: 'src-appinn-hot', name: hrCfg.name || '小众软件热榜', url }],
+      sourceAvatar: avatar,
+      sourceType: 'hotrank',
+      heatLabel,
+      popularityScore: views + likes * 30 + replies * 15,
+      publishedAt: t.bumped_at || t.created_at || new Date().toISOString()
+    });
+  }
+  return results;
+}
+
+async function fetchPojie52HotItems(hrCfg, excludeKeywords, existingItems) {
+  if (!hrCfg?.enabled) return [];
+  const minIntervalHours = typeof hrCfg.minIntervalHours === 'number' ? hrCfg.minIntervalHours : 4;
+  const cached = (existingItems || []).filter((x) => String(x?.id || '').startsWith('pojie52-'));
+  const latestCachedTs = cached.reduce(
+    (max, it) => Math.max(max, Date.parse(it.publishedAt || '') || 0),
+    0
+  );
+  if (cached.length >= 3 && latestCachedTs > 0 && Date.now() - latestCachedTs < minIntervalHours * 3600 * 1000) {
+    console.log(`[sync-feed] 52pojie cooldown active (<${minIntervalHours}h), reusing ${cached.length} items`);
+    return cached;
+  }
+
+  const data = await fetchJsonSafe(hrCfg.url || 'https://uapis.cn/api/v1/misc/hotboard?type=52pojie');
+  const list = data?.list;
+  if (!Array.isArray(list)) return cached;
+
+  const limit = typeof hrCfg.limit === 'number' ? hrCfg.limit : 10;
+  const avatar = isValidAvatar(hrCfg.avatarUrl) ? hrCfg.avatarUrl.trim() : '/icons/sources/52pojie.svg';
+  const fallbackUrl = normalizeSafeUrl(hrCfg.fallbackPageUrl || 'https://www.52pojie.cn/forum.php?mod=guide&view=hot');
+  const nowIso = new Date().toISOString();
+  const results = [];
+
+  for (const row of list) {
+    if (results.length >= limit) break;
+    const title = cleanHtmlText(row?.title || '').slice(0, 64);
+    if (!title || hasBlockedKeyword(title, excludeKeywords)) continue;
+
+    const rank = Number(row?.index || results.length + 1);
+    const author = cleanHtmlText(row?.extra?.author || '');
+    const rawUrl = normalizeSafeUrl(row?.url || '');
+    const url = rawUrl || fallbackUrl;
+    if (!url) continue;
+
+    const heatLabel = `热榜 #${rank}`;
+    results.push({
+      id: `pojie52-${shortUrlHash(title)}`,
+      category: 'news',
+      title,
+      updateSummary: `吾爱破解今日热榜第 ${rank} 位${author ? ` · 作者 ${author}` : ''} · 仅作标题跳转`,
+      summary: `吾爱破解今日热榜（第 ${rank} 位${author ? ` · 作者 ${author}` : ''}）：${title}。本站仅保留标题与外链跳转，不抓取搬运原帖正文。`,
+      keyPoints: [
+        `热榜排名：今日第 ${rank} 位${author ? `（发帖人：${author}）` : ''}`,
+        '仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。'
+      ],
+      background: '已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。',
+      sources: [{ id: 'src-52pojie', name: hrCfg.name || '吾爱破解今日热榜', url }],
+      sourceAvatar: avatar,
+      sourceType: 'hotrank',
+      heatLabel,
+      popularityScore: Math.max(400, 3200 - rank * 150),
+      publishedAt: nowIso
+    });
+  }
+  return results;
+}
+
+async function fetchV2exHotItems(hrCfg, excludeKeywords) {
+  if (!hrCfg?.enabled) return [];
+  const list = await fetchJsonSafe(hrCfg.url || 'https://www.v2ex.com/api/topics/hot.json');
+  if (!Array.isArray(list)) return [];
+
+  const limit = typeof hrCfg.limit === 'number' ? hrCfg.limit : 12;
+  const excludeNodes = new Set(Array.isArray(hrCfg.excludeNodes) ? hrCfg.excludeNodes : []);
+  const avatar = isValidAvatar(hrCfg.avatarUrl) ? hrCfg.avatarUrl.trim() : '/icons/sources/v2ex.png';
+  const results = [];
+
+  for (const t of list) {
+    if (results.length >= limit) break;
+    if (!t || !t.id || !t.title) continue;
+    const nodeTitle = cleanHtmlText(t.node?.title || t.node?.name || '');
+    if (nodeTitle && excludeNodes.has(nodeTitle)) continue;
+
+    const title = cleanHtmlText(t.title).slice(0, 64);
+    const plainContent = cleanHtmlText(t.content || t.content_rendered || '');
+    if (!title || hasBlockedKeyword(`${title} ${plainContent}`, excludeKeywords)) continue;
+
+    const url = normalizeSafeUrl(t.url || `https://www.v2ex.com/t/${t.id}`);
+    if (!url) continue;
+
+    const replies = Number(t.replies || 0);
+    const heatLabel = `${replies} 回复${nodeTitle ? ` · ${nodeTitle}` : ''}`;
+    const firstSentence = plainContent.split(/[。！？!?\n]/)[0]?.trim() || '';
+    const updateSummary = (
+      firstSentence && firstSentence !== title ? firstSentence : `V2EX「${nodeTitle || '技术'}」热议：${replies} 条开发者回复`
+    ).slice(0, 50);
+
+    results.push({
+      id: `v2ex-hot-${t.id}`,
+      category: 'news',
+      title,
+      updateSummary,
+      summary: plainContent
+        ? `V2EX 热议（${heatLabel}）：${plainContent.slice(0, 120)}`
+        : `V2EX 今日热门话题「${title}」（${heatLabel}），点击前往原帖查看开发者讨论。`,
+      keyPoints: [
+        `节点与热度：${nodeTitle || '技术讨论'} · 累计 ${replies} 条回复`,
+        plainContent ? plainContent.slice(0, 96) : '来自 V2EX 今日全站热门榜精选技术讨论。'
+      ],
+      background: '已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。',
+      sources: [{ id: 'src-v2ex-hot', name: hrCfg.name || 'V2EX 技术社区', url }],
+      sourceAvatar: avatar,
+      sourceType: 'hotrank',
+      heatLabel,
+      popularityScore: replies * 25 + 400,
+      publishedAt:
+        typeof t.created === 'number'
+          ? new Date(t.created * 1000).toISOString()
+          : new Date().toISOString()
+    });
+  }
+  return results;
+}
+
+async function fetchGitHubTrendingItems(hrCfg, excludeKeywords) {
+  if (!hrCfg?.enabled) return [];
+  const html = await fetchTextSafe(hrCfg.url || 'https://github.com/trending?since=daily');
+  if (!html) return [];
+
+  const limit = typeof hrCfg.limit === 'number' ? hrCfg.limit : 12;
+  const blocks = html.match(/<article class="Box-row"[\s\S]*?<\/article>/g) || [];
+  const candidates = [];
+
+  for (const block of blocks) {
+    if (candidates.length >= limit) break;
+    const ownerRepo = (block.match(/<h2[^>]*>[\s\S]*?href="\/([^"]+)"/i)?.[1] || '').trim();
+    if (!ownerRepo || !ownerRepo.includes('/')) continue;
+
+    const desc = cleanHtmlText(block.match(/<p class="col-9[^>]*>([\s\S]*?)<\/p>/i)?.[1] || '');
+    const lang = cleanHtmlText(block.match(/<span[^>]*itemprop="programmingLanguage"[^>]*>([\s\S]*?)<\/span>/i)?.[1] || '');
+    const todayRaw = (block.match(/([\d,]+)\s+stars\s+today/i)?.[1] || '0').replace(/,/g, '');
+    const totalRaw = (block.match(/href="\/[^"]+\/stargazers"[^>]*>[\s\S]*?([\d,]+)\s*<\/a>/i)?.[1] || '0').replace(/,/g, '');
+    const todayStars = Number.parseInt(todayRaw, 10) || 0;
+    const totalStars = Number.parseInt(totalRaw, 10) || 0;
+
+    if (hasBlockedKeyword(`${ownerRepo} ${desc}`, excludeKeywords)) continue;
+    candidates.push({ ownerRepo, desc, lang, todayStars, totalStars, rank: candidates.length + 1 });
+  }
+
+  const nowIso = new Date().toISOString();
+  return Promise.all(
+    candidates.map(async (c) => {
+      const zhDesc = c.desc ? (await translateEnToZhSafe(c.desc)) || c.desc : '';
+      const heatLabel = `今日 +${c.todayStars.toLocaleString()} 星${c.totalStars > 0 ? ` · 总 ${formatCompactStat(c.totalStars) || c.totalStars}` : ''}`;
+      const owner = c.ownerRepo.split('/')[0];
+
+      return {
+        id: `gh-trend-${c.ownerRepo.replace(/[^a-zA-Z0-9_-]+/g, '-').toLowerCase()}`,
+        category: 'news',
+        title: `${c.ownerRepo}${c.lang ? ` (${c.lang})` : ''}`,
+        updateSummary: zhDesc
+          ? `${heatLabel} · ${zhDesc}`.slice(0, 52)
+          : `GitHub 今日趋势 #${c.rank}（${heatLabel}）`.slice(0, 52),
+        summary: zhDesc
+          ? `GitHub 今日热榜 #${c.rank}（${heatLabel}）：${zhDesc}`
+          : `开源项目 ${c.ownerRepo} 登上 GitHub 今日趋势第 ${c.rank} 名（${heatLabel}）。`,
+        keyPoints: [
+          `趋势表现：今日新增 ${c.todayStars.toLocaleString()} 星标${c.totalStars > 0 ? `，累计 ${c.totalStars.toLocaleString()} 星标` : ''}`,
+          c.desc ? `项目简介：${c.desc}` : '点击底部前往 GitHub 仓库查看源码与 Release。'
+        ],
+        background: '每日抓取 GitHub Trending 开源榜单，筛选值得关注的新锐工具与效率软件。',
+        sources: [
+          {
+            id: 'src-gh-trending',
+            name: hrCfg.name || 'GitHub 今日热榜',
+            url: `https://github.com/${c.ownerRepo}`
+          }
+        ],
+        sourceAvatar: `https://github.com/${owner}.png?size=64`,
+        sourceType: 'hotrank',
+        heatLabel,
+        stars: c.totalStars || undefined,
+        popularityScore: c.todayStars * 20 + Math.round(c.totalStars / 10),
+        publishedAt: nowIso
+      };
+    })
+  );
+}
+
+async function fetchSspaiHotItems(hrCfg, excludeKeywords) {
+  if (!hrCfg?.enabled) return [];
+  const data = await fetchJsonSafe(
+    hrCfg.url ||
+      'https://sspai.com/api/v1/article/tag/page/get?limit=15&offset=0&tag=%E7%83%AD%E9%97%A8%E6%96%87%E7%AB%A0&released=false'
+  );
+  const rows = data?.data;
+  if (!Array.isArray(rows)) return [];
+
+  const limit = typeof hrCfg.limit === 'number' ? hrCfg.limit : 8;
+  const avatar = isValidAvatar(hrCfg.avatarUrl) ? hrCfg.avatarUrl.trim() : '/icons/sources/sspai.png';
+  const results = [];
+
+  for (const row of rows) {
+    if (results.length >= limit) break;
+    if (!row || !row.id || !row.title) continue;
+    const title = cleanHtmlText(row.title).slice(0, 64);
+    let summaryText = cleanHtmlText(row.summary || '')
+      .replace(/^>?\s*下载少数派客户端[^\n>]*?(?:实用、好用的正版软件，少数派为你呈现)?\s*/g, '')
+      .replace(/^>?\s*实用、好用的正版软件，少数派为你呈现\s*/g, '')
+      .trim();
+    if (!title || hasBlockedKeyword(`${title} ${summaryText}`, excludeKeywords)) continue;
+
+    const likes = Number(row.like_count || 0);
+    const comments = Number(row.comment_count || 0);
+    const heatLabel = `${likes} 赞 · ${comments} 评`;
+    const url = `https://sspai.com/post/${row.id}`;
+    const publishedAt =
+      typeof row.released_time === 'number' && row.released_time > 0
+        ? new Date(row.released_time * 1000).toISOString()
+        : new Date().toISOString();
+
+    results.push({
+      id: `sspai-hot-${row.id}`,
+      category: 'news',
+      title,
+      updateSummary: (summaryText && summaryText.length >= 10
+        ? summaryText
+        : `少数派热门软件评测与效率技巧（${heatLabel}）`).slice(0, 50),
+      summary: summaryText
+        ? `少数派热门（${heatLabel}）：${summaryText.slice(0, 120)}`
+        : `少数派高赞精选文章「${title}」（${heatLabel}）。`,
+      keyPoints: [
+        `互动热度：${likes} 赞 · ${comments} 条评论`,
+        summaryText ? summaryText.slice(0, 96) : '来自少数派热门榜单精选效率软件与实用技巧。'
+      ],
+      background: '取自少数派热门榜单，聚焦正版工具评测与工作流实践。',
+      sources: [{ id: 'src-sspai-hot', name: hrCfg.name || '少数派热门', url }],
+      sourceAvatar: avatar,
+      sourceType: 'hotrank',
+      heatLabel,
+      popularityScore: likes * 35 + comments * 20,
+      publishedAt
+    });
+  }
+  return results;
 }
 
 async function fetchProductHuntItems(phCfg, excludeKeywords) {
@@ -472,6 +766,7 @@ async function fetchProductHuntItems(phCfg, excludeKeywords) {
         sources: [{ id: 'src-ph', name: 'Product Hunt 精选', url: c.url }],
         sourceAvatar: avatar,
         sourceType: 'ph',
+        heatLabel: `今日榜单 #${c.rank + 1}`,
         popularityScore: Math.max(200, 1200 - c.rank * 100),
         publishedAt: c.publishedAt
       };
@@ -676,6 +971,11 @@ function buildAvatarLookup(cfg, liveTgAvatars) {
       if (hub.name) bySourceName.set(hub.name, av);
     }
   }
+  for (const hr of Object.values(cfg.hotRankSources || {})) {
+    if (isValidAvatar(hr?.avatarUrl)) {
+      if (hr.name) bySourceName.set(hr.name, hr.avatarUrl);
+    }
+  }
   if (isValidAvatar(cfg.hnConfig?.avatarUrl)) {
     bySourceId.set('src-hn', cfg.hnConfig.avatarUrl);
     bySourceName.set('Hacker News 精选', cfg.hnConfig.avatarUrl);
@@ -729,13 +1029,22 @@ function resolveFallbackAvatar(item, lookup) {
   if (item.sourceType === 'ph') {
     return lookup.defaultAvatars.productHunt || '/icons/sources/ph.png';
   }
+  if (src?.id === 'src-52pojie') {
+    return lookup.defaultAvatars.pojie52 || '/icons/sources/52pojie.svg';
+  }
   return lookup.defaultAvatars.github || '/icons/sources/github.png';
 }
 
 function resolveStrictCategory(rawItem) {
   const srcType = rawItem.sourceType;
   const tid = rawItem.targetId || rawItem.appId || '';
-  if (srcType === 'telegram' || srcType === 'rss' || srcType === 'hn' || srcType === 'ph') {
+  if (
+    srcType === 'telegram' ||
+    srcType === 'rss' ||
+    srcType === 'hn' ||
+    srcType === 'ph' ||
+    srcType === 'hotrank'
+  ) {
     return { category: 'news', platform: undefined };
   }
   if (tid.startsWith('docker:') || srcType === 'dockerhub' || rawItem.category === 'docker') {
@@ -785,6 +1094,9 @@ function sanitizeFeedItem(item, lookup, metricsIndex) {
   };
   if (typeof item.updateSummary === 'string' && item.updateSummary.trim()) {
     next.updateSummary = cleanHtmlText(item.updateSummary);
+  }
+  if (typeof item.heatLabel === 'string' && item.heatLabel.trim()) {
+    next.heatLabel = cleanHtmlText(item.heatLabel);
   }
   if (platform) next.platform = platform;
   else delete next.platform;
@@ -877,12 +1189,27 @@ async function main() {
     for (const g of parsedGroups) liveNews.push(...g);
   }
 
-  // 3. Hacker News & Product Hunt curated popular summaries
-  const [hnItems, phItems] = await Promise.all([
-    fetchHackerNewsItems(cfg.hnConfig, thresholds),
-    fetchProductHuntItems(cfg.productHuntConfig, allExcludeKeywords)
-  ]);
-  liveNews.push(...hnItems, ...phItems);
+  // 3. Software hot rankings (小众软件热榜, 吾爱破解今日热榜, V2EX, GitHub Trending, 少数派热门, HN, PH)
+  const hr = cfg.hotRankSources || {};
+  const [appinnHotItems, pojie52HotItems, v2exHotItems, ghTrendItems, sspaiHotItems, hnItems, phItems] =
+    await Promise.all([
+      fetchAppinnHotItems(hr.appinnHot, allExcludeKeywords),
+      fetchPojie52HotItems(hr.pojie52Hot, allExcludeKeywords, existingItems),
+      fetchV2exHotItems(hr.v2exHot, allExcludeKeywords),
+      fetchGitHubTrendingItems(hr.githubTrending, allExcludeKeywords),
+      fetchSspaiHotItems(hr.sspaiHot, allExcludeKeywords),
+      fetchHackerNewsItems(cfg.hnConfig, thresholds),
+      fetchProductHuntItems(cfg.productHuntConfig, allExcludeKeywords)
+    ]);
+  liveNews.push(
+    ...appinnHotItems,
+    ...pojie52HotItems,
+    ...v2exHotItems,
+    ...ghTrendItems,
+    ...sspaiHotItems,
+    ...hnItems,
+    ...phItems
+  );
 
   // 4. Configured release/dockerhub feeds + popular catalog updates
   const metricsIndex = buildMetricsIndex(iosData, androidData, dockerData);
@@ -954,36 +1281,71 @@ async function main() {
 
   const avatarLookup = buildAvatarLookup(cfg, liveTgAvatars);
 
-  // Merge, backfill avatars & metrics, enforce strict categories, filter stale noisy items
+  // Merge, backfill avatars & metrics, enforce strict categories, filter stale/retired sources
+  const enabledRssIds = new Set((cfg.rssFeeds || []).filter((r) => r.enabled).map((r) => r.id));
+  const enabledTgIds = new Set((cfg.telegramChannels || []).filter((c) => c.enabled).map((c) => c.id));
+  const activeNewsSourceIds = new Set([
+    'src-appinn-hot',
+    'src-52pojie',
+    'src-v2ex-hot',
+    'src-gh-trending',
+    'src-sspai-hot',
+    'src-hn',
+    'src-ph',
+    ...enabledRssIds,
+    ...enabledTgIds
+  ]);
+
   const combined = [...liveNews, ...existingItems];
   const deduped = [];
   const seenKeys = new Set();
+  const sharedFallbackUrls = new Set(['https://www.52pojie.cn/forum.php?mod=guide&view=hot']);
 
   for (const rawItem of combined) {
     const item = sanitizeFeedItem(rawItem, avatarLookup, metricsIndex);
     if (!item || !item.id || !item.title) continue;
     if (hasBlockedKeyword(`${item.title} ${item.summary}`, allExcludeKeywords)) continue;
     const urlKey = item.sources?.[0]?.url || '';
+    const uniqueUrlKey = urlKey && !sharedFallbackUrls.has(urlKey) ? urlKey : '';
     const titleKey = item.title.trim().toLowerCase();
-    if (seenKeys.has(item.id) || (urlKey && seenKeys.has(urlKey)) || seenKeys.has(titleKey)) {
+    if (
+      seenKeys.has(item.id) ||
+      (uniqueUrlKey && seenKeys.has(uniqueUrlKey)) ||
+      seenKeys.has(titleKey)
+    ) {
       continue;
     }
     seenKeys.add(item.id);
-    if (urlKey) seenKeys.add(urlKey);
+    if (uniqueUrlKey) seenKeys.add(uniqueUrlKey);
     seenKeys.add(titleKey);
     deduped.push(item);
   }
 
-  // Ensure latest.json keeps all three categories well-represented without news drowning out app/docker updates
+  // Ensure latest.json keeps all three categories balanced; purge retired pure-news sources from main feed
   const appBucket = deduped
     .filter((x) => x.category === 'app')
     .sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0) || String(b.publishedAt).localeCompare(String(a.publishedAt)));
   const dockerBucket = deduped
     .filter((x) => x.category === 'docker')
     .sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0) || String(b.publishedAt).localeCompare(String(a.publishedAt)));
-  const newsBucket = deduped
-    .filter((x) => x.category === 'news')
-    .sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)) || (b.popularityScore || 0) - (a.popularityScore || 0));
+  const newsPool = deduped.filter(
+    (x) => x.category === 'news' && activeNewsSourceIds.has(x.sources?.[0]?.id || '')
+  );
+
+  // Interleave software hot-ranking sources so initial 20 items show diverse platforms
+  const newsBySrc = new Map();
+  for (const x of newsPool) {
+    const sid = x.sources?.[0]?.id || 'other';
+    if (!newsBySrc.has(sid)) newsBySrc.set(sid, []);
+    newsBySrc.get(sid).push(x);
+  }
+  for (const list of newsBySrc.values()) {
+    list.sort(
+      (a, b) =>
+        (b.popularityScore || 0) - (a.popularityScore || 0) ||
+        String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''))
+    );
+  }
 
   const pickedApps = [
     ...appBucket.filter((x) => (x.platform || 'ios') === 'ios').slice(0, 15),
@@ -991,7 +1353,27 @@ async function main() {
   ];
   const pickedDocker = dockerBucket.slice(0, 18);
   const pickedIds = new Set([...pickedApps, ...pickedDocker].map((x) => x.id));
-  const pickedNews = newsBucket.filter((x) => !pickedIds.has(x.id)).slice(0, Math.max(0, maxFeedItems - pickedApps.length - pickedDocker.length));
+  const newsQuota = Math.max(0, maxFeedItems - pickedApps.length - pickedDocker.length);
+  const pickedNews = [];
+  const srcQueues = [...newsBySrc.values()];
+  const cursors = srcQueues.map(() => 0);
+  while (pickedNews.length < newsQuota) {
+    let addedInRound = false;
+    for (let qi = 0; qi < srcQueues.length; qi += 1) {
+      const queue = srcQueues[qi];
+      while (cursors[qi] < queue.length && pickedIds.has(queue[cursors[qi]].id)) {
+        cursors[qi] += 1;
+      }
+      if (cursors[qi] < queue.length && pickedNews.length < newsQuota) {
+        const candidate = queue[cursors[qi]];
+        cursors[qi] += 1;
+        pickedIds.add(candidate.id);
+        pickedNews.push(candidate);
+        addedInRound = true;
+      }
+    }
+    if (!addedInRound) break;
+  }
 
   const latestItems = [...pickedNews, ...pickedApps, ...pickedDocker]
     .sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')))

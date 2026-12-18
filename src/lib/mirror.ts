@@ -117,5 +117,5 @@ export function compareVersions(
     if (lv > dv) return 'update';
     if (lv < dv) return 'current';
   }
-  return 'current';
+  return d.replace(/^v/i, '') !== l.replace(/^v/i, '') ? 'update' : 'current';
 }

@@ -15,13 +15,14 @@
     "github": "/icons/sources/github.png",
     "dockerHub": "/icons/sources/docker.png",
     "hn": "/icons/sources/hn.svg",
-    "productHunt": "/icons/sources/ph.png"
+    "productHunt": "/icons/sources/ph.png",
+    "pojie52": "/icons/sources/52pojie.svg"
   },
   "popularityThresholds": {
     "tgMinViews": 2500,
     "hnMinScore": 100,
     "hnMinComments": 25,
-    "rssMaxAgeHours": 96,
+    "rssMaxAgeHours": 168,
     "rssPerFeedPopularCap": 5,
     "rssExcludeKeywords": [
       "早报",
@@ -40,15 +41,66 @@
     "appMinStars": 50,
     "dockerMinPulls": 100000
   },
+  "hotRankSources": {
+    "appinnHot": {
+      "enabled": true,
+      "name": "小众软件热榜",
+      "url": "https://meta.appinn.net/top.json?period=weekly",
+      "limit": 12,
+      "avatarUrl": "/icons/sources/appinn.png"
+    },
+    "pojie52Hot": {
+      "enabled": true,
+      "name": "吾爱破解今日热榜",
+      "url": "https://uapis.cn/api/v1/misc/hotboard?type=52pojie",
+      "fallbackPageUrl": "https://www.52pojie.cn/forum.php?mod=guide&view=hot",
+      "limit": 10,
+      "minIntervalHours": 4,
+      "avatarUrl": "/icons/sources/52pojie.svg"
+    },
+    "v2exHot": {
+      "enabled": true,
+      "name": "V2EX 技术社区",
+      "url": "https://www.v2ex.com/api/topics/hot.json",
+      "limit": 12,
+      "excludeNodes": [
+        "问与答",
+        "酷工作",
+        "二手交易",
+        "职场话题",
+        "生活",
+        "水深火热",
+        "推广",
+        "奇思妙想",
+        "买买买",
+        "情感"
+      ],
+      "avatarUrl": "/icons/sources/v2ex.png"
+    },
+    "githubTrending": {
+      "enabled": true,
+      "name": "GitHub 今日热榜",
+      "url": "https://github.com/trending?since=daily",
+      "limit": 12,
+      "avatarUrl": "/icons/sources/github.png"
+    },
+    "sspaiHot": {
+      "enabled": true,
+      "name": "少数派热门",
+      "url": "https://sspai.com/api/v1/article/tag/page/get?limit=15&offset=0&tag=%E7%83%AD%E9%97%A8%E6%96%87%E7%AB%A0&released=false",
+      "limit": 8,
+      "avatarUrl": "/icons/sources/sspai.png"
+    }
+  },
   "hnConfig": {
     "enabled": true,
-    "limit": 10,
+    "limit": 8,
     "minScore": 100,
     "avatarUrl": "/icons/sources/hn.svg"
   },
   "productHuntConfig": {
     "enabled": true,
-    "limit": 8,
+    "limit": 6,
     "url": "https://www.producthunt.com/feed",
     "avatarUrl": "/icons/sources/ph.png"
   },
@@ -67,7 +119,15 @@
     "淘宝口令",
     "京东红包",
     "带货",
-    "恰饭"
+    "恰饭",
+    "破解版",
+    "注册机",
+    "激活码",
+    "会员解锁",
+    "VIP解锁",
+    "去授权",
+    "白嫖会员",
+    "内购破解"
   ],
   "telegramChannels": [
     {
@@ -75,16 +135,16 @@
       "handle": "zaihuapd",
       "name": "在花科技圈",
       "avatarUrl": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
-      "enabled": true,
-      "note": "在花科技圈公开频道，站长确认"
+      "enabled": false,
+      "note": "纯科技新闻频道已按 v1.4.0 策略停用，聚焦软件热榜"
     },
     {
       "id": "tg-xsbb",
       "handle": "me888888888888",
       "name": "小声逼逼",
       "avatarUrl": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
-      "enabled": true,
-      "note": "小声逼逼公开频道"
+      "enabled": false,
+      "note": "纯科技新闻频道已按 v1.4.0 策略停用，聚焦软件热榜"
     }
   ],
   "rssFeeds": [
@@ -93,70 +153,71 @@
       "name": "少数派",
       "url": "https://sspai.com/feed",
       "avatarUrl": "/icons/sources/sspai.png",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "rss-ifanr",
       "name": "爱范儿",
       "url": "https://www.ifanr.com/feed",
       "avatarUrl": "/icons/sources/ifanr.png",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "rss-v2ex",
       "name": "V2EX 技术社区",
       "url": "https://www.v2ex.com/index.xml",
       "avatarUrl": "/icons/sources/v2ex.png",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "rss-ithome",
       "name": "IT之家",
       "url": "https://www.ithome.com/rss/",
       "avatarUrl": "/icons/sources/ithome.png",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "rss-ruanyf",
       "name": "阮一峰的网络日志",
       "url": "https://www.ruanyifeng.com/blog/atom.xml",
       "avatarUrl": "/icons/sources/ruanyf.png",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "rss-appinn",
-      "name": "小众软件",
+      "name": "小众软件推荐",
       "url": "https://www.appinn.com/feed/",
       "avatarUrl": "/icons/sources/appinn.png",
-      "enabled": true
+      "enabled": true,
+      "limit": 5
     },
     {
       "id": "rss-solidot",
       "name": "Solidot",
       "url": "https://www.solidot.org/index.rss",
       "avatarUrl": "/icons/sources/solidot.png",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "rss-gcores",
       "name": "机核",
       "url": "https://www.gcores.com/rss",
       "avatarUrl": "/icons/sources/gcores.png",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "rss-landian",
       "name": "蓝点网",
       "url": "https://www.landiannews.com/feed",
       "avatarUrl": "/icons/sources/landian.png",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "rss-oschina",
       "name": "开源中国",
       "url": "https://www.oschina.net/news/rss",
       "avatarUrl": "/icons/sources/oschina.png",
-      "enabled": true
+      "enabled": false
     }
   ],
   "githubReleaseFeeds": [

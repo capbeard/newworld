@@ -178,14 +178,13 @@ export default function OnboardingModal({ flow, siteConfig, onFinish, onSkip }: 
         aria-modal="true"
         aria-label={FLOW_TITLES[flow]}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[480px] max-h-[86dvh] rounded-t-2xl sm:rounded-2xl border p-4 overflow-y-auto space-y-3.5 shadow-2xl"
+        className="w-full max-w-[480px] max-h-[86dvh] nw-sheet sm:rounded-[24px] border p-4 pt-3 overflow-y-auto space-y-3.5"
         style={{
-          backgroundColor: 'var(--nw-sheet-bg)',
-          borderColor: 'var(--nw-border)',
           color: 'var(--nw-text)',
           paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
         }}
       >
+        <div className="nw-sheet-handle sm:hidden" />
         {/* 顶栏 */}
         <div
           className="flex items-center justify-between gap-2 pb-2.5 border-b"

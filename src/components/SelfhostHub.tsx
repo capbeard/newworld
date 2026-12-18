@@ -321,11 +321,8 @@ export default function SelfhostHub({ guidesMap }: Props) {
     <div className="space-y-3">
       {/* 吸顶横向分类标签栏 */}
       <div
-        className="sticky top-0 z-20 -mx-3.5 px-3.5 py-2 border-b backdrop-blur-md space-y-2"
-        style={{
-          backgroundColor: 'var(--nw-nav-bg)',
-          borderColor: 'var(--nw-border)'
-        }}
+        className="nw-glass sticky top-0 z-20 -mx-4 px-4 py-2.5 border-b space-y-2"
+        style={{ borderColor: 'var(--nw-border)' }}
       >
         <div className="flex items-center gap-2">
           <div className="flex-1 flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
@@ -860,8 +857,7 @@ export default function SelfhostHub({ guidesMap }: Props) {
             return (
               <article
                 key={project.canonicalId}
-                className="rounded-2xl border p-3.5 space-y-2.5"
-                style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+                className="nw-card border p-4 space-y-2.5"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div
@@ -1165,9 +1161,8 @@ export default function SelfhostHub({ guidesMap }: Props) {
       {toastMsg && (
         <div
           role="status"
-          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-3.5 py-1.5 rounded-full text-xs font-medium border shadow-lg whitespace-nowrap"
+          className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 nw-glass px-4 py-2 rounded-full text-xs font-medium border whitespace-nowrap"
           style={{
-            backgroundColor: 'var(--nw-surface)',
             borderColor: 'var(--nw-gold-border)',
             color: 'var(--nw-text)'
           }}

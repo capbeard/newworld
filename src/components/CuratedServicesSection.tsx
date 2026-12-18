@@ -26,8 +26,7 @@ export default function CuratedServicesSection({ services = [], placement }: Pro
           return (
             <article
               key={svc.id}
-              className="rounded-2xl border p-3.5 space-y-2 text-xs"
-              style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+              className="nw-card border p-4 space-y-2 text-xs"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="font-semibold text-sm leading-snug">{svc.name}</div>

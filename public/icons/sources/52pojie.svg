@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <rect width="48" height="48" rx="12" fill="#1E293B"/>
+  <rect x="2" y="2" width="44" height="44" rx="10" fill="none" stroke="#F5C04F" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="24" y="30" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif" font-size="18" font-weight="800" fill="#F5C04F">52</text>
+</svg>

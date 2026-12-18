@@ -100,3 +100,8 @@
 ## 2026-12-18 HTML 清洗加固与 Cloudflare Web Analytics 接入定稿（v1.3.1）
 - 信息流摘要双重清洗：`sync-feed.mjs` 将原先「先剥标签再解 `&lt;`」的顺序反转为先两轮实体解码再剥除 `<script>`/`<style>`、HTML 标签与尾端截断标签残片，同时清洗主列表、月度归档并重新生成受污染的 `updateSummary`；前端 `src/lib/data.ts` 增加 `cleanPlainText` 兜底清洗，`sw.js` 升级 `nw-cache-v16`。
 - Cloudflare Web Analytics 统计 Beacon 注入槽：`AppLayout.astro` 统一支持 `PUBLIC_CF_BEACON_TOKEN` 环境变量及 `public/data/config/site.json` 中 `analytics.cfBeaconToken`（十六进制格式校验），命中有效 Token 时在 `</body>` 前自动注入 `https://static.cloudflareinsights.com/beacon.min.js`（`data-cf-beacon`）；仓库内保留空字符串不写入假 Token。
+
+## 2026-12-18 我的页统计折叠、发现页软件热榜与 Apple 风格 UI 改版定稿（v1.4.0）
+- 我的页信息架构调整：取消顶部「当前版本」展示，改为「已收藏」与「可更新应用」（对比 `downloadedVersion` 与应用/容器最新版本号），点击「可更新应用」一键展开并过滤至待更新收藏；「我的收藏」与「我的软件源」均改为默认折叠的统计卡片，收藏内再按「动态 / 应用 / 容器」独立分组折叠。
+- 发现页聚焦软件生态热榜：移除「全部」分类，仅保留「科技新闻」「应用动态」「Docker 动态」三类（默认首屏「科技新闻」）；「科技新闻」停用纯综合科技媒体与 TG 资讯流，改为「小众软件热榜」「吾爱破解今日热榜（4 小时降频、仅标题+外链、违规词过滤、不搬正文）」「V2EX 技术社区（过滤水区）」「GitHub 今日热榜」「少数派热门」「小众软件推荐」「HN / PH 精选」等高互动软件热榜，并写入 `heatLabel` 热度字段展示；「应用动态 / Docker 动态」保留收藏置顶 + 热门排序。
+- Apple 风格全局 UI 统一：四页共享 `global.css` 与 `AppLayout.astro` 的 Apple HIG 令牌（大标题头部、悬浮毛玻璃四 Tab 导航、细腻描边 `20px` 圆角卡片 `.nw-card`、毛玻璃吸顶栏、`.nw-sheet` 抽屉与拖拽条），严守暖金克制与 390px 零溢出。

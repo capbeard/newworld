@@ -40,8 +40,7 @@ import {
 
 const FEED_PAGE_SIZE = 20;
 
-const FILTER_TABS: Array<{ id: 'all' | FeedCategory; label: string }> = [
-  { id: 'all', label: '全部' },
+const FILTER_TABS: Array<{ id: FeedCategory; label: string }> = [
   { id: 'news', label: '科技新闻' },
   { id: 'app', label: '应用动态' },
   { id: 'docker', label: 'Docker 动态' }
@@ -75,7 +74,7 @@ export default function DiscoverFeed() {
   const [loadingArchive, setLoadingArchive] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const [selectedCategory, setSelectedCategory] = useState<'all' | FeedCategory>('all');
+  const [selectedCategory, setSelectedCategory] = useState<FeedCategory>('news');
   const [visibleCount, setVisibleCount] = useState<number>(FEED_PAGE_SIZE);
   const [refreshNote, setRefreshNote] = useState<string | null>(null);
   const prevItemIdsRef = useRef<Set<string>>(new Set());
@@ -227,12 +226,6 @@ export default function DiscoverFeed() {
 
   const orderedItems = useMemo(() => {
     const filtered = items.filter((item) => {
-      if (selectedCategory === 'all') {
-        if (item.category === 'app') {
-          return (item.platform || 'ios') === activePlatform;
-        }
-        return true;
-      }
       if (item.category !== selectedCategory) return false;
       if (selectedCategory === 'app') {
         return (item.platform || 'ios') === activePlatform;
@@ -272,7 +265,7 @@ export default function DiscoverFeed() {
         if (popDiff !== 0) return popDiff;
         return String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''));
       }
-      // 全部 / 科技新闻：时间降序，时间相同时按热度降序
+      // 科技新闻（软件热榜）：发布时间降序，同日按热度降序
       const timeDiff = String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''));
       if (timeDiff !== 0) return timeDiff;
       return getPopularity(b) - getPopularity(a);
@@ -617,10 +610,13 @@ export default function DiscoverFeed() {
   };
 
   return (
-    <div className="space-y-3">
-      {/* 顶部分类筛选栏（三类 + 全部）+ 刷新 */}
-      <div className="flex items-center gap-2">
-        <div className="flex-1 flex items-center gap-2 overflow-x-auto nw-scroll-hide py-0.5">
+    <div className="space-y-3.5">
+      {/* 顶部分类筛选栏（三类，取消全部）+ 刷新 */}
+      <div
+        className="nw-glass sticky top-0 z-20 -mx-4 px-4 py-2.5 border-b flex items-center gap-2"
+        style={{ borderColor: 'var(--nw-border)' }}
+      >
+        <div className="flex-1 flex items-center gap-2 overflow-x-auto nw-scroll-hide">
           {FILTER_TABS.map((opt) => {
             const selected = opt.id === selectedCategory;
             return (
@@ -628,7 +624,7 @@ export default function DiscoverFeed() {
                 key={opt.id}
                 type="button"
                 onClick={() => setSelectedCategory(opt.id)}
-                className="shrink-0 px-3.5 py-1.5 rounded-full text-xs transition-colors"
+                className="shrink-0 px-3.5 py-1.5 rounded-full text-xs transition-all active:scale-95"
                 style={
                   selected
                     ? {
@@ -654,7 +650,7 @@ export default function DiscoverFeed() {
           onClick={() => void loadFeed(true)}
           disabled={refreshing}
           aria-label="刷新信息流"
-          className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-xs transition-colors disabled:opacity-60"
+          className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full border text-xs font-medium transition-transform active:scale-95 disabled:opacity-60"
           style={{
             backgroundColor: 'var(--nw-card)',
             borderColor: 'var(--nw-border)',
@@ -761,9 +757,8 @@ export default function DiscoverFeed() {
               <article
                 key={item.id}
                 onClick={() => setActiveItem(item)}
-                className="rounded-2xl border p-3.5 space-y-2.5 cursor-pointer transition-colors"
+                className="nw-card nw-card-press border p-4 space-y-2.5 cursor-pointer"
                 style={{
-                  backgroundColor: 'var(--nw-card)',
                   borderColor: isPinned ? 'var(--nw-gold-border)' : 'var(--nw-border)'
                 }}
               >
@@ -898,8 +893,9 @@ export default function DiscoverFeed() {
                   className="flex items-center justify-between gap-2 pt-1 text-xs"
                   style={{ color: 'var(--nw-muted)' }}
                 >
-                  <span className="truncate">
+                  <span className="truncate nw-num">
                     {formatRelativeTime(item.publishedAt)} · {formatShortDate(item.publishedAt)}
+                    {item.heatLabel ? ` · ${item.heatLabel}` : ''}
                     {item.category === 'app' && formatCompactCount(item.stars)
                       ? ` · ${formatCompactCount(item.stars)} 星`
                       : ''}
@@ -980,14 +976,13 @@ export default function DiscoverFeed() {
             aria-modal="true"
             aria-label={activeItem.title}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[480px] max-h-[84dvh] rounded-t-2xl border-t p-4 overflow-y-auto space-y-3.5 shadow-2xl"
+            className="w-full max-w-[480px] max-h-[84dvh] nw-sheet border-t p-4 pt-3 overflow-y-auto space-y-3.5"
             style={{
-              backgroundColor: 'var(--nw-sheet-bg)',
-              borderColor: 'var(--nw-border)',
               color: 'var(--nw-text)',
               paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
             }}
           >
+            <div className="nw-sheet-handle" />
             <div
               className="flex items-start justify-between gap-2 pb-2.5 border-b"
               style={{ borderColor: 'var(--nw-border)' }}
@@ -1200,9 +1195,8 @@ export default function DiscoverFeed() {
       {toastMsg && (
         <div
           role="status"
-          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-3.5 py-1.5 rounded-full text-xs font-medium border shadow-lg whitespace-nowrap"
+          className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 nw-glass px-4 py-2 rounded-full text-xs font-medium border whitespace-nowrap"
           style={{
-            backgroundColor: 'var(--nw-surface)',
             borderColor: 'var(--nw-gold-border)',
             color: 'var(--nw-text)'
           }}

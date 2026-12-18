@@ -44,14 +44,13 @@ export function ReviewFavoriteModal({ fav, resolvedFeed, latestHref, onClose }: 
         aria-modal="true"
         aria-label={fav.snapshot.title}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[480px] max-h-[82dvh] rounded-t-2xl border-t p-4 overflow-y-auto space-y-3 shadow-2xl"
+        className="w-full max-w-[480px] max-h-[82dvh] nw-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
         style={{
-          backgroundColor: 'var(--nw-sheet-bg)',
-          borderColor: 'var(--nw-border)',
           color: 'var(--nw-text)',
           paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
         }}
       >
+        <div className="nw-sheet-handle" />
         <div
           className="flex items-start justify-between gap-2 pb-2 border-b"
           style={{ borderColor: 'var(--nw-border)' }}
@@ -169,13 +168,12 @@ export function ExportBackupModal({ exportJson, onClose, onCopy, onDownload }: E
         aria-modal="true"
         aria-label="导出备份"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[480px] max-h-[82dvh] rounded-t-2xl border-t p-4 overflow-y-auto space-y-3 shadow-2xl"
+        className="w-full max-w-[480px] max-h-[82dvh] nw-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
         style={{
-          backgroundColor: 'var(--nw-sheet-bg)',
-          borderColor: 'var(--nw-border)',
           paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
         }}
       >
+        <div className="nw-sheet-handle" />
         <div
           className="flex items-center justify-between pb-2 border-b"
           style={{ borderColor: 'var(--nw-border)' }}
@@ -254,13 +252,12 @@ export function ImportBackupModal({
         aria-modal="true"
         aria-label="导入恢复"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[480px] max-h-[82dvh] rounded-t-2xl border-t p-4 overflow-y-auto space-y-3 shadow-2xl"
+        className="w-full max-w-[480px] max-h-[82dvh] nw-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
         style={{
-          backgroundColor: 'var(--nw-sheet-bg)',
-          borderColor: 'var(--nw-border)',
           paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
         }}
       >
+        <div className="nw-sheet-handle" />
         <div
           className="flex items-center justify-between pb-2 border-b"
           style={{ borderColor: 'var(--nw-border)' }}
@@ -355,13 +352,12 @@ export function InfoLegalModal({ mode, appVersion, siteConfig, onClose }: InfoMo
         aria-modal="true"
         aria-label={mode === 'about' ? '关于新世界' : '用户协议与隐私说明'}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[480px] max-h-[80dvh] rounded-t-2xl border-t p-4 overflow-y-auto space-y-3 shadow-2xl"
+        className="w-full max-w-[480px] max-h-[80dvh] nw-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
         style={{
-          backgroundColor: 'var(--nw-sheet-bg)',
-          borderColor: 'var(--nw-border)',
           paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
         }}
       >
+        <div className="nw-sheet-handle" />
         <div
           className="flex items-center justify-between pb-2 border-b"
           style={{ borderColor: 'var(--nw-border)' }}
