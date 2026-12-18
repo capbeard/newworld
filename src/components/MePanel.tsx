@@ -110,7 +110,6 @@ export default function MePanel() {
 
   const [infoModal, setInfoModal] = useState<'about' | 'legal' | null>(null);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
-  const [refreshingAll, setRefreshingAll] = useState(false);
   const [customMirrorInput, setCustomMirrorInput] = useState('');
   const [mirrorError, setMirrorError] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -430,54 +429,6 @@ export default function MePanel() {
   const formatObStatus = (status: 'pending' | 'done' | 'skipped') =>
     status === 'done' ? '已完成' : status === 'skipped' ? '已跳过' : '待查看';
 
-  const handleRefreshAll = async () => {
-    setRefreshingAll(true);
-    try {
-      const [latestSite, iosRes, androidRes, dockerRes] = await Promise.all([
-        fetchSiteConfig().catch(() => null),
-        favorites.some(
-          (f) =>
-            (f.type === 'app' && !f.canonicalId.startsWith('android:')) ||
-            (f.snapshot.targetId?.startsWith('ios:') ?? false)
-        )
-          ? fetchIosApps(true).catch(() => null)
-          : Promise.resolve(null),
-        favorites.some(
-          (f) =>
-            (f.type === 'app' && f.canonicalId.startsWith('android:')) ||
-            (f.snapshot.targetId?.startsWith('android:') ?? false)
-        )
-          ? fetchAndroidApps(true).catch(() => null)
-          : Promise.resolve(null),
-        favorites.some(
-          (f) => f.type === 'docker' || (f.snapshot.targetId?.startsWith('docker:') ?? false)
-        )
-          ? fetchDockerProjects(true).catch(() => null)
-          : Promise.resolve(null)
-      ]);
-      if (latestSite) setSiteConfig(latestSite);
-      const updates: Record<string, { version?: string; href: string }> = {};
-      for (const app of [...(iosRes?.items || []), ...(androidRes?.items || [])]) {
-        updates[app.canonicalId] = {
-          version: app.latestVersion || app.channels[0]?.version,
-          href: `/apps?app=${encodeURIComponent(app.canonicalId)}`
-        };
-      }
-      for (const proj of dockerRes?.items || []) {
-        updates[proj.canonicalId] = {
-          version: proj.latestVersion,
-          href: `/selfhost?project=${encodeURIComponent(proj.canonicalId)}`
-        };
-      }
-      if (Object.keys(updates).length > 0) {
-        setLatestMap((prev) => ({ ...prev, ...updates }));
-      }
-      showToast('已刷新本地收藏与最新目录对比');
-    } finally {
-      setRefreshingAll(false);
-    }
-  };
-
   const handleOpenExport = () => {
     setActiveSubmenu(null);
     const payload = exportBackupJson();
@@ -524,7 +475,7 @@ export default function MePanel() {
     showToast(`当前已是最新版本 v${latest.appVersion}`);
   };
 
-  const appVersion = siteConfig?.appVersion || '1.7.0';
+  const appVersion = siteConfig?.appVersion || '1.8.0';
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig?.repoUrl);
   const safeGroupUrl = sanitizeHttpsUrl(
     siteConfig?.telegramGroupUrl || siteConfig?.telegramFeedbackUrl
@@ -1630,22 +1581,6 @@ export default function MePanel() {
           />
         </Suspense>
       )}
-
-      {/* 右下角圆形悬浮刷新按钮 */}
-      <button
-        type="button"
-        onClick={() => void handleRefreshAll()}
-        disabled={refreshingAll}
-        aria-label="刷新我的数据"
-        title="刷新本地收藏与最新目录对比"
-        className="fixed right-[max(1rem,calc(50%-224px))] bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-30 w-11 h-11 rounded-full nw-glass border flex items-center justify-center shadow-lg transition-transform active:scale-95 disabled:opacity-60"
-        style={{
-          borderColor: 'var(--nw-border)',
-          color: refreshingAll ? 'var(--nw-gold)' : 'var(--nw-text)'
-        }}
-      >
-        <RefreshCw size={17} className={refreshingAll ? 'animate-spin' : ''} />
-      </button>
 
       {toastMsg && (
         <div

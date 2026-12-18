@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { detectCustomSourceKind, fetchAndParseAltSource } from '@/lib/altsource';
 import { addCustomSource, removeCustomSource } from '@/lib/storage';
+import { sanitizeHttpsUrl } from '@/lib/url';
 import {
   APP_CATEGORY_META,
   type AppEntry,
@@ -51,6 +52,7 @@ export default function CustomSourcesPanel({
   const [sourceInput, setSourceInput] = useState('');
   const [sourceError, setSourceError] = useState<string | null>(null);
   const [addingSource, setAddingSource] = useState(false);
+  const [failedIcons, setFailedIcons] = useState<Record<string, boolean>>({});
   const autoLoadedIdsRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
@@ -351,47 +353,80 @@ export default function CustomSourcesPanel({
 
                     {st?.expanded && st.apps && st.apps.length > 0 && (
                       <div className="space-y-2">
-                        {st.apps.map((parsedApp) => (
-                          <div
-                            key={parsedApp.canonicalId}
-                            className="rounded-xl border p-2.5 flex items-center justify-between gap-2 text-xs"
-                            style={{
-                              backgroundColor: 'var(--nw-surface)',
-                              borderColor: 'var(--nw-border)'
-                            }}
-                          >
-                            <div className="min-w-0 space-y-0.5">
-                              <div className="flex items-center gap-1.5 flex-wrap">
-                                <span className="font-semibold truncate">{parsedApp.name}</span>
-                                <span
-                                  className="px-1.5 py-0.5 rounded-full border text-xs"
-                                  style={{
-                                    backgroundColor: APP_CATEGORY_META[parsedApp.category].bg,
-                                    color: APP_CATEGORY_META[parsedApp.category].fg,
-                                    borderColor: APP_CATEGORY_META[parsedApp.category].border
-                                  }}
-                                >
-                                  {APP_CATEGORY_META[parsedApp.category].label}
-                                </span>
-                              </div>
-                              <div className="truncate" style={{ color: 'var(--nw-muted)' }}>
-                                {parsedApp.latestVersion ? `v${parsedApp.latestVersion} · ` : ''}
-                                {parsedApp.summary}
-                              </div>
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => onSelectApp(parsedApp)}
-                              className="shrink-0 px-3 py-1 rounded-full text-xs font-semibold"
+                        {st.apps.map((parsedApp) => {
+                          const safeIcon = sanitizeHttpsUrl(parsedApp.iconUrl);
+                          const showIcon = Boolean(safeIcon && !failedIcons[parsedApp.canonicalId]);
+                          return (
+                            <div
+                              key={parsedApp.canonicalId}
+                              className="rounded-xl border p-2.5 flex items-center justify-between gap-2.5 text-xs"
                               style={{
-                                backgroundColor: 'var(--nw-gold)',
-                                color: 'var(--nw-gold-fg)'
+                                backgroundColor: 'var(--nw-surface)',
+                                borderColor: 'var(--nw-border)'
                               }}
                             >
-                              获取
-                            </button>
-                          </div>
-                        ))}
+                              <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                                {showIcon ? (
+                                  <img
+                                    src={safeIcon}
+                                    alt={parsedApp.name}
+                                    loading="lazy"
+                                    referrerPolicy="no-referrer"
+                                    onError={() =>
+                                      setFailedIcons((prev) => ({
+                                        ...prev,
+                                        [parsedApp.canonicalId]: true
+                                      }))
+                                    }
+                                    className="w-9 h-9 rounded-xl border object-cover shrink-0"
+                                    style={{ borderColor: 'var(--nw-border)' }}
+                                  />
+                                ) : (
+                                  <div
+                                    className="w-9 h-9 rounded-xl border flex items-center justify-center text-xs font-bold shrink-0"
+                                    style={{
+                                      backgroundColor: 'var(--nw-card)',
+                                      borderColor: 'var(--nw-border)',
+                                      color: 'var(--nw-text)'
+                                    }}
+                                  >
+                                    {parsedApp.name.slice(0, 1).toUpperCase()}
+                                  </div>
+                                )}
+                                <div className="min-w-0 space-y-0.5 flex-1">
+                                  <div className="flex items-center gap-1.5 flex-wrap">
+                                    <span className="font-semibold truncate">{parsedApp.name}</span>
+                                    <span
+                                      className="px-1.5 py-0.5 rounded-full border text-xs"
+                                      style={{
+                                        backgroundColor: APP_CATEGORY_META[parsedApp.category].bg,
+                                        color: APP_CATEGORY_META[parsedApp.category].fg,
+                                        borderColor: APP_CATEGORY_META[parsedApp.category].border
+                                      }}
+                                    >
+                                      {APP_CATEGORY_META[parsedApp.category].label}
+                                    </span>
+                                  </div>
+                                  <div className="truncate" style={{ color: 'var(--nw-muted)' }}>
+                                    {parsedApp.latestVersion ? `v${parsedApp.latestVersion} · ` : ''}
+                                    {parsedApp.summary}
+                                  </div>
+                                </div>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => onSelectApp(parsedApp)}
+                                className="shrink-0 px-3 py-1 rounded-full text-xs font-semibold"
+                                style={{
+                                  backgroundColor: 'var(--nw-gold)',
+                                  color: 'var(--nw-gold-fg)'
+                                }}
+                              >
+                                获取
+                              </button>
+                            </div>
+                          );
+                        })}
                       </div>
                     )}
                   </div>

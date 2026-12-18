@@ -1,0 +1,34 @@
+{
+  "version": 3,
+  "updatedAt": "2026-12-18T11:26:43.066Z",
+  "month": "2026-09",
+  "items": [
+    {
+      "id": "rel-android-android:com.looker.droidify-0.7.8",
+      "category": "app",
+      "platform": "android",
+      "title": "Droid-ify v0.7.8 同步动态",
+      "updateSummary": "v0.7.8 · 采用现代 Material 3 界面的 F-Droid 第三方开源客",
+      "summary": "Droid-ify（安卓开源）保持活跃维护：采用现代 Material 3 界面的 F-Droid 第三方开源客户端，索引刷新速度更快。",
+      "keyPoints": [
+        "版本与包体：v0.7.8 · 5.7 MB",
+        "GitHub 星标：7,929 Stars",
+        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+      ],
+      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
+      "sources": [
+        {
+          "id": "src-android-catalog",
+          "name": "GitHub · Droid-ify/client",
+          "url": "https://github.com/Droid-ify/client/releases/tag/v0.7.8"
+        }
+      ],
+      "sourceAvatar": "https://github.com/Droid-ify.png?size=64",
+      "sourceType": "release",
+      "stars": 7929,
+      "popularityScore": 7929,
+      "publishedAt": "2026-09-12T18:59:36Z",
+      "targetId": "android:com.looker.droidify"
+    }
+  ]
+}

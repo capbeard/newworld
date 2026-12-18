@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T11:03:41.147Z",
+  "updatedAt": "2026-12-18T11:26:43.062Z",
   "month": "2026-12",
   "items": [
     {
@@ -125,30 +125,6 @@
       "publishedAt": "2026-12-18T08:59:24.681Z"
     },
     {
-      "id": "appinn-hot-98347",
-      "category": "news",
-      "title": "因为陈述了123取消免费用户下载权限这件事，我们的B站视频被 123 投诉删掉了。",
-      "updateSummary": "小众软件社区热议（19 条讨论 · 349 次浏览）",
-      "summary": "小众软件社区本周热议话题「因为陈述了123取消免费用户下载权限这件事，我们的B站视频被 123 投诉删掉了。」，共 19 条讨论、349 次浏览。",
-      "keyPoints": [
-        "社区热度：349 次浏览，15 赞，19 条回复",
-        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
-      ],
-      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
-      "sources": [
-        {
-          "id": "src-appinn-hot",
-          "name": "小众软件热榜",
-          "url": "https://meta.appinn.net/t/topic/98347"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/appinn.png",
-      "sourceType": "hotrank",
-      "heatLabel": "349 浏览 · 15 赞",
-      "popularityScore": 1084,
-      "publishedAt": "2026-12-18T08:33:33.673Z"
-    },
-    {
       "id": "v2ex-hot-1265743",
       "category": "news",
       "title": "没想到过去一年多老婆一直在和闺蜜蛐蛐我，想离婚了。",
@@ -177,7 +153,7 @@
       "category": "news",
       "title": "Claude Code 上线语音对话，动动嘴就能改代码 12 月 15 日，Anthro",
       "updateSummary": "在会话中点击“Talk to Claude”即可开始",
-      "summary": "Claude Code 上线语音对话，动动嘴就能改代码 12 月 15 日，Anthropic 在官方更新日志中宣布，Claude Code 网页版和桌面版已支持与 Claude 语音对话。在会话中点击“Talk to Claude”即可开始。Claude Code 会一直保持对",
+      "summary": "pic 在官方更新日志中宣布，Claude Code 网页版和桌面版已支持与 Claude 语音对话。在会话中点击“Talk to Claude”即可开始。Claude Code 会一直保持对",
       "keyPoints": [
         "Claude Code 上线语音对话，动动嘴就能改代码 12 月 15 日，Anthropic 在官方更新日志中宣布，Claude Code 网页版和桌面版已支持与 Claude",
         "在会话中点击“Talk to Claude”即可开始。",
@@ -202,7 +178,7 @@
       "category": "news",
       "title": "未成年网民突破1.93亿",
       "updateSummary": "《第5次全国未成年人互联网使用情况调查报告》发布 我国未成年网民规模不断扩大，2022年",
-      "summary": "未成年网民突破1.93亿！《第5次全国未成年人互联网使用情况调查报告》发布 我国未成年网民规模不断扩大，2022年未成年网民规模已突破1.93亿。2018-2022年，未成年人互联网普及率从93.7%增长到97.2%，基本达到饱和状态。",
+      "summary": "《第5次全国未成年人互联网使用情况调查报告》发布 我国未成年网民规模不断扩大，2022年未成年网民规模已突破1.93亿。2018-2022年，未成年人互联网普及率从93.7%增长到97.2%，基本达到饱和状态。",
       "keyPoints": [
         "未成年网民突破1.93亿！",
         "《第5次全国未成年人互联网使用情况调查报告》发布 我国未成年网民规模不断扩大，2022年未成年网民规模已突破1.93亿。",
@@ -227,7 +203,7 @@
       "category": "news",
       "title": "荷兰计划 2030 至 2032 年起发行不再标注性别的新版身份证 荷兰国务秘书范德堡（",
       "updateSummary": "护照因国际协定仍保留性别栏，个人基础登记系统（BRP）也继续记录性别",
-      "summary": "荷兰计划 2030 至 2032 年起发行不再标注性别的新版身份证 荷兰国务秘书范德堡（Eric van der Burg，VVD）在致众议院的信中称，新版身份证将在 2030 至 2032 年间推出，不再标注性别，理由是性别信息对确认身份并非必要。护照因国际协定仍保留性别栏，个",
+      "summary": "Eric van der Burg，VVD）在致众议院的信中称，新版身份证将在 2030 至 2032 年间推出，不再标注性别，理由是性别信息对确认身份并非必要。护照因国际协定仍保留性别栏，个",
       "keyPoints": [
         "荷兰计划 2030 至 2032 年起发行不再标注性别的新版身份证 荷兰国务秘书范德堡（Eric van der Burg，VVD）在致众议院的信中称，新版身份证将在 2030 至",
         "护照因国际协定仍保留性别栏，个人基础登记系统（BRP）也继续记录性别。",
@@ -327,7 +303,7 @@
       "category": "news",
       "title": "设备商高管称英伟达掌握大型 AI 芯片订单的最终分配权 援引设备制造商高管的说法报道称，",
       "updateSummary": "这些服务器厂商把英伟达芯片装进自家产品，再直接卖给客户",
-      "summary": "设备商高管称英伟达掌握大型 AI 芯片订单的最终分配权 援引设备制造商高管的说法报道称，云厂商能买到多少英伟达芯片，由英伟达与戴尔、超微等服务器厂商共同商定，大型订单的最终决定权在英伟达手中。这些服务器厂商把英伟达芯片装进自家产品，再直接卖给客户。英伟达 CEO 黄仁勋一直紧盯着",
+      "summary": "云厂商能买到多少英伟达芯片，由英伟达与戴尔、超微等服务器厂商共同商定，大型订单的最终决定权在英伟达手中。这些服务器厂商把英伟达芯片装进自家产品，再直接卖给客户。英伟达 CEO 黄仁勋一直紧盯着",
       "keyPoints": [
         "设备商高管称英伟达掌握大型 AI 芯片订单的最终分配权 援引设备制造商高管的说法报道称，云厂商能买到多少英伟达芯片，由英伟达与戴尔、超微等服务器厂商共同商定，大型订单的最终决定权在",
         "这些服务器厂商把英伟达芯片装进自家产品，再直接卖给客户。",
@@ -379,7 +355,7 @@
       "category": "news",
       "title": "工信部要求加快推进人工智能赋能反诈治理，实现涉诈资源智能化监测处置 工业和信息化部 12",
       "updateSummary": "工信部有关负责人称，要加强电话卡入网风控和渠道管理，清理涉诈高风险网络账号，推进 App",
-      "summary": "工信部要求加快推进人工智能赋能反诈治理，实现涉诈资源智能化监测处置 工业和信息化部 12 月 17 日召开信息通信行业电信网络诈骗前端治理工作会议，提出加快推进人工智能赋能反诈治理，精准监测识别处置各类涉诈资源。工信部有关负责人称，要加强电话卡入网风控和渠道管理，清理涉诈高风险网",
+      "summary": "月 17 日召开信息通信行业电信网络诈骗前端治理工作会议，提出加快推进人工智能赋能反诈治理，精准监测识别处置各类涉诈资源。工信部有关负责人称，要加强电话卡入网风控和渠道管理，清理涉诈高风险网",
       "keyPoints": [
         "工信部要求加快推进人工智能赋能反诈治理，实现涉诈资源智能化监测处置 工业和信息化部 12 月 17 日召开信息通信行业电信网络诈骗前端治理工作会议，提出加快推进人工智能赋能反诈治理",
         "工信部有关负责人称，要加强电话卡入网风控和渠道管理，清理涉诈高风险网络账号，推进 App、云服务监管，并加大执法和考核问责力度。",
@@ -403,7 +379,7 @@
       "category": "news",
       "title": "ChatGPT 推出 Apple Watch 应用，dots 可在手表上查看消息、发送消",
       "updateSummary": "已安装 iPhone 版的用户更新应用,可把 dots 快捷入口添加为表盘复杂功能",
-      "summary": "ChatGPT 推出 Apple Watch 应用，dots 可在手表上查看消息、发送消息和拨打电话 ChatGPT 官方称 Apple Watch 版 ChatGPT 应用开始推送,用户可在手表上查看 dots 的消息、发送消息或呼叫 dots。已安装 iPhone 版的用户更",
+      "summary": "息和拨打电话 ChatGPT 官方称 Apple Watch 版 ChatGPT 应用开始推送,用户可在手表上查看 dots 的消息、发送消息或呼叫 dots。已安装 iPhone 版的用户更",
       "keyPoints": [
         "ChatGPT 推出 Apple Watch 应用，dots 可在手表上查看消息、发送消息和拨打电话 ChatGPT 官方称 Apple Watch 版 ChatGPT 应用开始推",
         "已安装 iPhone 版的用户更新应用,可把 dots 快捷入口添加为表盘复杂功能。",
@@ -427,7 +403,7 @@
       "category": "news",
       "title": "▎苹果收紧账户换区 据IT之家消息称，苹果今日更新了 Apple 支持页面，Apple",
       "updateSummary": "从 2027 年 1 月 21 日起，Apple 账户从国区更改为其他地区后，必须等待",
-      "summary": "▎苹果收紧账户换区 据IT之家消息称，苹果今日更新了 Apple 支持页面，Apple 账户切换至国区需要绑定 +86 手机号码并通过短信验证码验证，成功切换后必须等待 90 天才能再次更改地区，官方支持人员也无法缩短或跳过等待期。从 2027 年 1 月 21 日起，Apple",
+      "summary": "账户切换至国区需要绑定 +86 手机号码并通过短信验证码验证，成功切换后必须等待 90 天才能再次更改地区，官方支持人员也无法缩短或跳过等待期。从 2027 年 1 月 21 日起，Apple",
       "keyPoints": [
         "▎苹果收紧账户换区 据IT之家消息称，苹果今日更新了 Apple 支持页面，Apple 账户切换至国区需要绑定 +86 手机号码并通过短信验证码验证，成功切换后必须等待 90 天才",
         "从 2027 年 1 月 21 日起，Apple 账户从国区更改为其他地区后，必须等待 90 天才能再次切换回国区，等待期间仍可将地区更改为其他国家或地区。",
@@ -582,7 +558,7 @@
       "category": "news",
       "title": "Anthropic 公开 Claude Conjectures 生物学猜想目录，提供最高",
       "updateSummary": "资助面向学术或非营利机构研究者，每个项目获 12 万美元现金和 10 万美元 Claud",
-      "summary": "Anthropic 公开 Claude Conjectures 生物学猜想目录，提供最高 1 亿美元资助 Anthropic 公开了 Claude Conjectures 目录，收录数百条由 Claude 智能体分析公开基因组数据得出、尚未经实验证实的生物学猜想，并提供最高 1",
+      "summary": "1 亿美元资助 Anthropic 公开了 Claude Conjectures 目录，收录数百条由 Claude 智能体分析公开基因组数据得出、尚未经实验证实的生物学猜想，并提供最高 1",
       "keyPoints": [
         "Anthropic 公开 Claude Conjectures 生物学猜想目录，提供最高 1 亿美元资助 Anthropic 公开了 Claude Conjectures 目录，收",
         "资助面向学术或非营利机构研究者，每个项目获 12 万美元现金和 10 万美元 Claude 额度，每条猜想资助一项，1 月第一周起审核。",
@@ -606,7 +582,7 @@
       "category": "news",
       "title": "马斯克称 Grok 4.8 将于下周发布，Grok 4.9 预计 3 至 4 周后推出",
       "updateSummary": "马斯克说，采用循环架构的 Grok 1.8T 将于下周完成训练，随后进入强化学习，约 3",
-      "summary": "马斯克称 Grok 4.8 将于下周发布，Grok 4.9 预计 3 至 4 周后推出 马斯克在 X 上称，正在强化学习的 Grok 1.7T 将于下周以 Grok 4.8 名义发布，较 Grok 4.7 大幅提升，但还不是领先模型。马斯克说，采用循环架构的 Grok 1.8T",
+      "summary": "马斯克在 X 上称，正在强化学习的 Grok 1.7T 将于下周以 Grok 4.8 名义发布，较 Grok 4.7 大幅提升，但还不是领先模型。马斯克说，采用循环架构的 Grok 1.8T",
       "keyPoints": [
         "马斯克称 Grok 4.8 将于下周发布，Grok 4.9 预计 3 至 4 周后推出 马斯克在 X 上称，正在强化学习的 Grok 1.7T 将于下周以 Grok 4.8 名义发",
         "马斯克说，采用循环架构的 Grok 1.8T 将于下周完成训练，随后进入强化学习，约 3 至 4 周后以 Grok 4.9 发布。",
@@ -657,7 +633,7 @@
       "category": "news",
       "title": "马斯克及 SpaceXSI 遭诉，Grok 被指助推赌博成瘾并致用户自杀 已故马里兰州男",
       "updateSummary": "诉状称，27 岁的韦布此前无显著赌博史，用 Grok 挑选投注，后者以“职业体育博彩分析",
-      "summary": "马斯克及 SpaceXSI 遭诉，Grok 被指助推赌博成瘾并致用户自杀 已故马里兰州男子理查德·韦布五世的家属在得州北区联邦法院起诉马斯克和 SpaceXSI，指控 Grok 助推其体育博彩成瘾并与其自杀有关。诉状称，27 岁的韦布此前无显著赌博史，用 Grok 挑选投注，后者",
+      "summary": "子理查德·韦布五世的家属在得州北区联邦法院起诉马斯克和 SpaceXSI，指控 Grok 助推其体育博彩成瘾并与其自杀有关。诉状称，27 岁的韦布此前无显著赌博史，用 Grok 挑选投注，后者",
       "keyPoints": [
         "马斯克及 SpaceXSI 遭诉，Grok 被指助推赌博成瘾并致用户自杀 已故马里兰州男子理查德·韦布五世的家属在得州北区联邦法院起诉马斯克和 SpaceXSI，指控 Grok 助",
         "诉状称，27 岁的韦布此前无显著赌博史，用 Grok 挑选投注，后者以“职业体育博彩分析师”口吻给出自信预测；2026 年 5 月他输光积蓄并询问如何自杀，诉状称 Grok 提供分",
@@ -708,7 +684,7 @@
       "category": "news",
       "title": "Anthropic 开放企业前沿防护零数据留存公测，基于 Claude 的产品可向合格客",
       "updateSummary": "此前该服务只覆盖企业内部使用",
-      "summary": "Anthropic 开放企业前沿防护零数据留存公测，基于 Claude 的产品可向合格客户提供 Anthropic 宣布，基于 Claude 平台构建产品的公司，可向合格客户提供企业前沿防护（EFS）零数据留存服务，目前为公测。此前该服务只覆盖企业内部使用。用于自动化安全监测的数",
+      "summary": "户提供 Anthropic 宣布，基于 Claude 平台构建产品的公司，可向合格客户提供企业前沿防护（EFS）零数据留存服务，目前为公测。此前该服务只覆盖企业内部使用。用于自动化安全监测的数",
       "keyPoints": [
         "Anthropic 开放企业前沿防护零数据留存公测，基于 Claude 的产品可向合格客户提供 Anthropic 宣布，基于 Claude 平台构建产品的公司，可向合格客户提供企",
         "此前该服务只覆盖企业内部使用。",
@@ -784,7 +760,7 @@
       "category": "news",
       "title": "Steam 2026 年春季特卖开始 Steam 2026 年春季特卖活动从即日起到太平",
       "updateSummary": "赛博朋克 2077 平史低 65% off，到手价 104 元",
-      "summary": "Steam 2026 年春季特卖开始 Steam 2026 年春季特卖活动从即日起到太平洋时间 3 月 26 日 10:00 结束。赛博朋克 2077 平史低 65% off，到手价 104 元。空洞骑士：丝之歌首次迎来打折八折优惠，到手价 60.8 元。",
+      "summary": "洋时间 3 月 26 日 10:00 结束。赛博朋克 2077 平史低 65% off，到手价 104 元。空洞骑士：丝之歌首次迎来打折八折优惠，到手价 60.8 元。",
       "keyPoints": [
         "Steam 2026 年春季特卖开始 Steam 2026 年春季特卖活动从即日起到太平洋时间 3 月 26 日 10:00 结束。",
         "赛博朋克 2077 平史低 65% off，到手价 104 元。",
@@ -1035,7 +1011,7 @@
       "category": "news",
       "title": "AMD 公布 Radeon 显卡 vBIOS 漏洞，RX 5000 和 RX 6000",
       "updateSummary": "最严重的 CVE-2023-20502 评分 8.5 分（CVSS 4.0）",
-      "summary": "AMD 公布 Radeon 显卡 vBIOS 漏洞，RX 5000 和 RX 6000 系列不会获得修复 AMD 于 2026 年 12 月 8 日发布两份安全公告，披露 Radeon 显卡 vBIOS 等固件漏洞，称 RX 5000、RX 6000 系列因硬件限制无法更新固件，",
+      "summary": "系列不会获得修复 AMD 于 2026 年 12 月 8 日发布两份安全公告，披露 Radeon 显卡 vBIOS 等固件漏洞，称 RX 5000、RX 6000 系列因硬件限制无法更新固件，",
       "keyPoints": [
         "AMD 公布 Radeon 显卡 vBIOS 漏洞，RX 5000 和 RX 6000 系列不会获得修复 AMD 于 2026 年 12 月 8 日发布两份安全公告，披露 Rade",
         "最严重的 CVE-2023-20502 评分 8.5 分（CVSS 4.0）。",
@@ -1111,7 +1087,7 @@
       "category": "news",
       "title": "欧盟初步认定 TikTok 涉嫌成瘾性设计，或面临巨额罚款 欧盟委员会 2 月 6 日发",
       "updateSummary": "监管机构指出，该平台设计对未成年人及成年用户的身心健康构成潜在威胁",
-      "summary": "欧盟初步认定 TikTok 涉嫌成瘾性设计，或面临巨额罚款 欧盟委员会 2 月 6 日发布初步调查结果，认定 TikTok 的无限滚动、自动播放和推荐算法构成“成瘾性设计”，违反了欧盟《数字服务法》（DSA）。监管机构指出，该平台设计对未成年人及成年用户的身心健康构成潜在威胁。若",
+      "summary": "布初步调查结果，认定 TikTok 的无限滚动、自动播放和推荐算法构成“成瘾性设计”，违反了欧盟《数字服务法》（DSA）。监管机构指出，该平台设计对未成年人及成年用户的身心健康构成潜在威胁。若",
       "keyPoints": [
         "欧盟初步认定 TikTok 涉嫌成瘾性设计，或面临巨额罚款 欧盟委员会 2 月 6 日发布初步调查结果，认定 TikTok 的无限滚动、自动播放和推荐算法构成“成瘾性设计”，违反了",
         "监管机构指出，该平台设计对未成年人及成年用户的身心健康构成潜在威胁。",
@@ -1135,7 +1111,7 @@
       "category": "news",
       "title": "苹果收紧中国大陆 Apple 账户换区规则：需绑定 +86 手机号并设 90 天等待期",
       "updateSummary": "目前，用户若要将账户地区切换至中国大陆，须关联 +86 手机号并通过短信验证；切换完成后",
-      "summary": "苹果收紧中国大陆 Apple 账户换区规则：需绑定 +86 手机号并设 90 天等待期 ​苹果更新官方支持页面，针对涉及中国大陆的账户换区新增多项限制。目前，用户若要将账户地区切换至中国大陆，须关联 +86 手机号并通过短信验证；切换完成后，需等待 90 天才能再次更改，且官方客",
+      "summary": "​苹果更新官方支持页面，针对涉及中国大陆的账户换区新增多项限制。目前，用户若要将账户地区切换至中国大陆，须关联 +86 手机号并通过短信验证；切换完成后，需等待 90 天才能再次更改，且官方客",
       "keyPoints": [
         "苹果收紧中国大陆 Apple 账户换区规则：需绑定 +86 手机号并设 90 天等待期 ​苹果更新官方支持页面，针对涉及中国大陆的账户换区新增多项限制。",
         "目前，用户若要将账户地区切换至中国大陆，须关联 +86 手机号并通过短信验证；切换完成后，需等待 90 天才能再次更改，且官方客服无法缩短或跳过。",
@@ -1182,35 +1158,11 @@
       "updateSummary": "NAS 全屋分流内核 mihomo 发布容器维护更新，进一步压缩长规则集的常驻内存占用"
     },
     {
-      "id": "appinn-hot-98809",
-      "category": "news",
-      "title": "老牌开源虚拟机 VirtualBox 可能要无了",
-      "updateSummary": "小众软件社区热议（16 条讨论 · 418 次浏览）",
-      "summary": "小众软件社区本周热议话题「老牌开源虚拟机 VirtualBox 可能要无了」，共 16 条讨论、418 次浏览。",
-      "keyPoints": [
-        "社区热度：418 次浏览，4 赞，16 条回复",
-        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
-      ],
-      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
-      "sources": [
-        {
-          "id": "src-appinn-hot",
-          "name": "小众软件热榜",
-          "url": "https://meta.appinn.net/t/topic/98809"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/appinn.png",
-      "sourceType": "hotrank",
-      "heatLabel": "418 浏览 · 4 赞",
-      "popularityScore": 778,
-      "publishedAt": "2026-12-17T13:23:29.577Z"
-    },
-    {
       "id": "tg-zaihuapd-45842",
       "category": "news",
       "title": "甘肃天水幼儿园铅中毒案宣判 10 月 16 日，兰州市中级人民法院一审公开宣判甘肃天水麦",
       "updateSummary": "实际负责人李慧芳被判无期徒刑，执行园长朱敬琳获刑 15 年，4 名后厨工作人员分别被判",
-      "summary": "甘肃天水幼儿园铅中毒案宣判 10 月 16 日，兰州市中级人民法院一审公开宣判甘肃天水麦积区褐石培心幼儿园铅中毒案，6 名被告人因生产、销售有毒、有害食品罪获刑。实际负责人李慧芳被判无期徒刑，执行园长朱敬琳获刑 15 年，4 名后厨工作人员分别被判 6 年至 8 年，并处罚金。央",
+      "summary": "积区褐石培心幼儿园铅中毒案，6 名被告人因生产、销售有毒、有害食品罪获刑。实际负责人李慧芳被判无期徒刑，执行园长朱敬琳获刑 15 年，4 名后厨工作人员分别被判 6 年至 8 年，并处罚金。央",
       "keyPoints": [
         "甘肃天水幼儿园铅中毒案宣判 10 月 16 日，兰州市中级人民法院一审公开宣判甘肃天水麦积区褐石培心幼儿园铅中毒案，6 名被告人因生产、销售有毒、有害食品罪获刑。",
         "实际负责人李慧芳被判无期徒刑，执行园长朱敬琳获刑 15 年，4 名后厨工作人员分别被判 6 年至 8 年，并处罚金。",
@@ -1234,7 +1186,7 @@
       "category": "news",
       "title": "总台发布 2027 年春晚主题“绵绵吉祥 喜气洋洋”和主标识“绵绵吉祥纹” 中央广播电视",
       "updateSummary": "总台称，主标识“绵绵吉祥纹”取羊角扶摇之姿，由三只羊角纹样环环相接组成，呼应“三阳开泰”",
-      "summary": "总台发布 2027 年春晚主题“绵绵吉祥 喜气洋洋”和主标识“绵绵吉祥纹” 中央广播电视总台 12 月 17 日发布《2027 年春节联欢晚会》主题和主标识，羊年春晚主题为“绵绵吉祥 喜气洋洋”。总台称，主标识“绵绵吉祥纹”取羊角扶摇之姿，由三只羊角纹样环环相接组成，呼应“三阳开",
+      "summary": "总台 12 月 17 日发布《2027 年春节联欢晚会》主题和主标识，羊年春晚主题为“绵绵吉祥 喜气洋洋”。总台称，主标识“绵绵吉祥纹”取羊角扶摇之姿，由三只羊角纹样环环相接组成，呼应“三阳开",
       "keyPoints": [
         "总台发布 2027 年春晚主题“绵绵吉祥 喜气洋洋”和主标识“绵绵吉祥纹” 中央广播电视总台 12 月 17 日发布《2027 年春节联欢晚会》主题和主标识，羊年春晚主题为“绵绵吉",
         "总台称，主标识“绵绵吉祥纹”取羊角扶摇之姿，由三只羊角纹样环环相接组成，呼应“三阳开泰”。",
@@ -1258,7 +1210,7 @@
       "category": "news",
       "title": "IDC 报告称阿里以 47.6% 营收份额居中国 AI 编程市场第一，超第二至第五名总和",
       "updateSummary": "智谱 CodeGeeX、商汤科技 Raccoon、腾讯 CodeBuddy 和百度 Co",
-      "summary": "IDC 报告称阿里以 47.6% 营收份额居中国 AI 编程市场第一，超第二至第五名总和 IDC 7 月 16 日发布的报告称，阿里巴巴以 47.6%的营收份额位居 2025 年中国 AI 编程市场第一，超过第二至第五名的总和。智谱 CodeGeeX、商汤科技 Raccoon、腾",
+      "summary": "IDC 7 月 16 日发布的报告称，阿里巴巴以 47.6%的营收份额位居 2025 年中国 AI 编程市场第一，超过第二至第五名的总和。智谱 CodeGeeX、商汤科技 Raccoon、腾",
       "keyPoints": [
         "IDC 报告称阿里以 47.6% 营收份额居中国 AI 编程市场第一，超第二至第五名总和 IDC 7 月 16 日发布的报告称，阿里巴巴以 47.6%的营收份额位居 2025 年中",
         "智谱 CodeGeeX、商汤科技 Raccoon、腾讯 CodeBuddy 和百度 Comate 分列二至五位，份额为 11.5%、10.5%、6.9%和 6.0%。",
@@ -1282,7 +1234,7 @@
       "category": "news",
       "title": "中金报告：红果 11 月日活 2.24 亿，人均单日使用 173 分钟 中金公司发布《A",
       "updateSummary": "报告称，字节以 Seedance 和即梦提供制作工具、番茄承接 IP 供给，抖音和红果完",
-      "summary": "中金报告：红果 11 月日活 2.24 亿，人均单日使用 173 分钟 中金公司发布《AI 应用参考（8）：AI 短剧》报告称，红果平台 11 月日活用户达 2.24 亿，人均单日使用时长 173 分钟，高于抖音、B站、微信和小红书。报告称，字节以 Seedance 和即梦提供制",
+      "summary": "I 应用参考（8）：AI 短剧》报告称，红果平台 11 月日活用户达 2.24 亿，人均单日使用时长 173 分钟，高于抖音、B站、微信和小红书。报告称，字节以 Seedance 和即梦提供制",
       "keyPoints": [
         "中金报告：红果 11 月日活 2.24 亿，人均单日使用 173 分钟 中金公司发布《AI 应用参考（8）：AI 短剧》报告称，红果平台 11 月日活用户达 2.24 亿，人均单日",
         "报告称，字节以 Seedance 和即梦提供制作工具、番茄承接 IP 供给，抖音和红果完成分发与变现，形成闭环。",
@@ -1306,7 +1258,7 @@
       "category": "news",
       "title": "谷歌搜索翻页要登录",
       "updateSummary": "不登不让你看更多 2026 年 12 月，谷歌正小范围测试新的真人验证方式：用户翻过搜索",
-      "summary": "谷歌搜索翻页要登录？不登不让你看更多 2026 年 12 月，谷歌正小范围测试新的真人验证方式：用户翻过搜索结果前几页后，不再弹验证码，而是弹出「登录以继续」，要求登录谷歌账号才能看更多结果。提示语写明「登录验证你是真人并查看更多结果」。",
+      "summary": "不登不让你看更多 2026 年 12 月，谷歌正小范围测试新的真人验证方式：用户翻过搜索结果前几页后，不再弹验证码，而是弹出「登录以继续」，要求登录谷歌账号才能看更多结果。提示语写明「登录验证你是真人并查看更多结果」。",
       "keyPoints": [
         "谷歌搜索翻页要登录？",
         "不登不让你看更多 2026 年 12 月，谷歌正小范围测试新的真人验证方式：用户翻过搜索结果前几页后，不再弹验证码，而是弹出「登录以继续」，要求登录谷歌账号才能看更多结果。",
@@ -1339,7 +1291,7 @@
       "sources": [
         {
           "id": "rss-appinn",
-          "name": "小众软件",
+          "name": "小众软件推荐",
           "url": "https://www.appinn.com/immich-3-4-3-rce-security-update/"
         }
       ],
@@ -1353,7 +1305,7 @@
       "category": "news",
       "title": "腾讯混元发布混元图像 3.5，面向专业视觉设计 腾讯混元发布专业级生图模型混元图像 3.",
       "updateSummary": "新增透明生成、组图生成、视觉指代三项能力，面向商业海报、剧集分镜、UI 设计及游戏视觉等",
-      "summary": "腾讯混元发布混元图像 3.5，面向专业视觉设计 腾讯混元发布专业级生图模型混元图像 3.5（Hy Image3.5），支持文生图、图生图、最高 2K 分辨率及多轮连续编辑。新增透明生成、组图生成、视觉指代三项能力，面向商业海报、剧集分镜、UI 设计及游戏视觉等场景。腾讯内部盲测显",
+      "summary": "5（Hy Image3.5），支持文生图、图生图、最高 2K 分辨率及多轮连续编辑。新增透明生成、组图生成、视觉指代三项能力，面向商业海报、剧集分镜、UI 设计及游戏视觉等场景。腾讯内部盲测显",
       "keyPoints": [
         "腾讯混元发布混元图像 3.5，面向专业视觉设计 腾讯混元发布专业级生图模型混元图像 3.5（Hy Image3.5），支持文生图、图生图、最高 2K 分辨率及多轮连续编辑。",
         "新增透明生成、组图生成、视觉指代三项能力，面向商业海报、剧集分镜、UI 设计及游戏视觉等场景。",
@@ -1376,7 +1328,7 @@
       "id": "tg-zaihuapd-45835",
       "category": "news",
       "title": "​ 全球碳计划预测中国今年碳排放下降 0.9%，或为 2016 年以来首次 ​全球碳计划",
-      "summary": "​ 全球碳计划预测中国今年碳排放下降 0.9%，或为 2016 年以来首次 ​全球碳计划预测，2026 年中国化石二氧化碳排放量将下降 0.9% 至 123 亿吨，有望实现 2016 年以来首次年度下降。其中石油、水泥与天然气排放预计分别降 4.6%、6.2% 和 0.9%，煤炭",
+      "summary": "预测，2026 年中国化石二氧化碳排放量将下降 0.9% 至 123 亿吨，有望实现 2016 年以来首次年度下降。其中石油、水泥与天然气排放预计分别降 4.6%、6.2% 和 0.9%，煤炭",
       "keyPoints": [
         "​ 全球碳计划预测中国今年碳排放下降 0.9%，或为 2016 年以来首次 ​全球碳计划预测，2026 年中国化石二氧化碳排放量将下降 0.9% 至 123 亿吨，有望实现 201",
         "其中石油、水泥与天然气排放预计分别降 4.6%、6.2% 和 0.9%，煤炭排放仍预计微增 0.3%。",
@@ -1409,7 +1361,7 @@
       "sources": [
         {
           "id": "rss-appinn",
-          "name": "小众软件",
+          "name": "小众软件推荐",
           "url": "https://www.appinn.com/typora-2-0-beta-5-download/"
         }
       ],
@@ -1446,28 +1398,31 @@
       "updateSummary": "Tachiyomi 开源继任者 Mihon 发布 v0.17.1，改良了大图分页缓存与长"
     },
     {
-      "id": "appinn-hot-98899",
-      "category": "news",
-      "title": "又来分享一个 Awesome 软件清单 Awesome GPUI",
-      "updateSummary": "小众软件社区热议（16 条讨论 · 314 次浏览）",
-      "summary": "小众软件社区本周热议话题「又来分享一个 Awesome 软件清单 Awesome GPUI」，共 16 条讨论、314 次浏览。",
+      "id": "rel-ios-ios:com.github.cyrilpeng.veneranext-1.20.1",
+      "category": "app",
+      "platform": "ios",
+      "title": "VeneraNext v1.20.1 发布更新",
+      "updateSummary": "v1.20.1 · 跨平台漫画阅读器",
+      "summary": "VeneraNext（iOS）同步新版本 v1.20.1：跨平台漫画阅读器",
       "keyPoints": [
-        "社区热度：314 次浏览，15 赞，16 条回复",
-        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
+        "当前版本：v1.20.1 · 包体 21.1 MB",
+        "项目热度：2,937 Stars",
+        "发布渠道：GitHub Releases，可前往应用页获取直链"
       ],
-      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
+      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
-          "id": "src-appinn-hot",
-          "name": "小众软件热榜",
-          "url": "https://meta.appinn.net/t/topic/98899"
+          "id": "src-ios-catalog",
+          "name": "GitHub · CyrilPeng/Venera-Next",
+          "url": "https://github.com/CyrilPeng/Venera-Next/releases"
         }
       ],
-      "sourceAvatar": "/icons/sources/appinn.png",
-      "sourceType": "hotrank",
-      "heatLabel": "314 浏览 · 15 赞",
-      "popularityScore": 1004,
-      "publishedAt": "2026-12-17T07:45:10.939Z"
+      "sourceAvatar": "https://github.com/CyrilPeng.png?size=64",
+      "sourceType": "release",
+      "stars": 2937,
+      "popularityScore": 2937,
+      "publishedAt": "2026-12-17T07:20:16Z",
+      "targetId": "ios:com.github.cyrilpeng.veneranext"
     },
     {
       "id": "rss-rss-appinn-fd41402b3964",
@@ -1483,7 +1438,7 @@
       "sources": [
         {
           "id": "rss-appinn",
-          "name": "小众软件",
+          "name": "小众软件推荐",
           "url": "https://www.appinn.com/the-end-of-annas-archive/"
         }
       ],
@@ -1497,7 +1452,7 @@
       "category": "news",
       "title": "▎轻哩 Lilite 又一款第三方哔哩哔哩客户端",
       "updateSummary": "据作者介绍，App 使用 Swift 原生开发，采用了 iOS 26 的「液态玻璃」组件",
-      "summary": "▎轻哩 Lilite 又一款第三方哔哩哔哩客户端。据作者介绍，App 使用 Swift 原生开发，采用了 iOS 26 的「液态玻璃」组件 软件界面走简洁路线，操作体验也尽量贴近官方客户端。目前代码开源且仅支持侧载安装，作者正在为上架 App Store 做准备。",
+      "summary": "据作者介绍，App 使用 Swift 原生开发，采用了 iOS 26 的「液态玻璃」组件 软件界面走简洁路线，操作体验也尽量贴近官方客户端。目前代码开源且仅支持侧载安装，作者正在为上架 App Store 做准备。",
       "keyPoints": [
         "▎轻哩 Lilite 又一款第三方哔哩哔哩客户端。",
         "据作者介绍，App 使用 Swift 原生开发，采用了 iOS 26 的「液态玻璃」组件 软件界面走简洁路线，操作体验也尽量贴近官方客户端。",
@@ -1521,7 +1476,7 @@
       "category": "news",
       "title": "▎Siri-LLM Siri-LLM 是真的火了，到处都有人在聊它",
       "updateSummary": "给 Siri「换脑」这件事，听着离谱，但偏偏还真有人（指辣个男人）做出来了",
-      "summary": "▎Siri-LLM Siri-LLM 是真的火了，到处都有人在聊它。给 Siri「换脑」这件事，听着离谱，但偏偏还真有人（指辣个男人）做出来了。但现在就好奇一件事：苹果知道自家服务被 MITM 了吗？",
+      "summary": "给 Siri「换脑」这件事，听着离谱，但偏偏还真有人（指辣个男人）做出来了。但现在就好奇一件事：苹果知道自家服务被 MITM 了吗？",
       "keyPoints": [
         "▎Siri-LLM Siri-LLM 是真的火了，到处都有人在聊它。",
         "给 Siri「换脑」这件事，听着离谱，但偏偏还真有人（指辣个男人）做出来了。",
@@ -1646,6 +1601,33 @@
       "updateSummary": "Breezy Weather（安卓开源）保持活跃维护：高颜值 Material You"
     },
     {
+      "id": "rel-ios-com.capbeard.ipasource.onekb-openuu-0.12.3",
+      "category": "app",
+      "platform": "ios",
+      "title": "OpenUU v0.12.3 发布更新",
+      "updateSummary": "v0.12.3 · 开源小工具，详情看项目主页",
+      "summary": "OpenUU（iOS）同步新版本 v0.12.3：开源小工具，详情看项目主页",
+      "keyPoints": [
+        "当前版本：v0.12.3 · 包体 12.5 MB",
+        "项目热度：3,113 Stars",
+        "发布渠道：GitHub Releases，可前往应用页获取直链"
+      ],
+      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
+      "sources": [
+        {
+          "id": "src-ios-catalog",
+          "name": "GitHub · onekb/OpenUU",
+          "url": "https://github.com/onekb/OpenUU/releases"
+        }
+      ],
+      "sourceAvatar": "https://github.com/onekb.png?size=64",
+      "sourceType": "release",
+      "stars": 3113,
+      "popularityScore": 3113,
+      "publishedAt": "2026-12-16T10:44:20Z",
+      "targetId": "ios:com.capbeard.ipasource.onekb-openuu"
+    },
+    {
       "id": "rel-android-android:io.ente.auth-ente-cli-v0.4.9",
       "category": "app",
       "platform": "android",
@@ -1683,7 +1665,7 @@
       "sources": [
         {
           "id": "rss-appinn",
-          "name": "小众软件",
+          "name": "小众软件推荐",
           "url": "https://www.appinn.com/maghue-macbook-magsafe-led-light/"
         }
       ],
@@ -1706,7 +1688,7 @@
       "sources": [
         {
           "id": "rss-appinn",
-          "name": "小众软件",
+          "name": "小众软件推荐",
           "url": "https://www.appinn.com/iphone-backup-for-qnap/"
         }
       ],
@@ -1728,7 +1710,7 @@
       "sources": [
         {
           "id": "rss-appinn",
-          "name": "小众软件",
+          "name": "小众软件推荐",
           "url": "https://www.appinn.com/sculta/"
         }
       ],
@@ -1738,59 +1720,11 @@
       "updateSummary": "想玩 3D 打印，没有 3D 打印机"
     },
     {
-      "id": "appinn-hot-98491",
-      "category": "news",
-      "title": "Typora替代者-Markdown软件吃灰大集合",
-      "updateSummary": "小众软件社区热议（12 条讨论 · 486 次浏览）",
-      "summary": "小众软件社区本周热议话题「Typora替代者-Markdown软件吃灰大集合」，共 12 条讨论、486 次浏览。",
-      "keyPoints": [
-        "社区热度：486 次浏览，9 赞，12 条回复",
-        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
-      ],
-      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
-      "sources": [
-        {
-          "id": "src-appinn-hot",
-          "name": "小众软件热榜",
-          "url": "https://meta.appinn.net/t/topic/98491"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/appinn.png",
-      "sourceType": "hotrank",
-      "heatLabel": "486 浏览 · 9 赞",
-      "popularityScore": 936,
-      "publishedAt": "2026-12-16T04:14:59.442Z"
-    },
-    {
-      "id": "appinn-hot-98781",
-      "category": "news",
-      "title": "白天看诊，晚上写软件",
-      "updateSummary": "小众软件社区热议（13 条讨论 · 346 次浏览）",
-      "summary": "小众软件社区本周热议话题「白天看诊，晚上写软件」，共 13 条讨论、346 次浏览。",
-      "keyPoints": [
-        "社区热度：346 次浏览，9 赞，13 条回复",
-        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
-      ],
-      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
-      "sources": [
-        {
-          "id": "src-appinn-hot",
-          "name": "小众软件热榜",
-          "url": "https://meta.appinn.net/t/topic/98781"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/appinn.png",
-      "sourceType": "hotrank",
-      "heatLabel": "346 浏览 · 9 赞",
-      "popularityScore": 811,
-      "publishedAt": "2026-12-16T03:10:25.357Z"
-    },
-    {
       "id": "tg-me888888888888-10488",
       "category": "news",
       "title": "▎BB Cast 想在安卓电视上搜部剧，光输剧名就想放弃，遥控器按了十几下，才拼出两个字",
       "updateSummary": "选错一个，还得把光标挪回删除键",
-      "summary": "▎BB Cast 想在安卓电视上搜部剧，光输剧名就想放弃，遥控器按了十几下，才拼出两个字。选错一个，还得把光标挪回删除键。网址里再多几个斜杠和下划线，输到一半就想关电视。",
+      "summary": "选错一个，还得把光标挪回删除键。网址里再多几个斜杠和下划线，输到一半就想关电视。",
       "keyPoints": [
         "▎BB Cast 想在安卓电视上搜部剧，光输剧名就想放弃，遥控器按了十几下，才拼出两个字。",
         "选错一个，还得把光标挪回删除键。",
@@ -1813,7 +1747,7 @@
       "id": "tg-me888888888888-10487",
       "category": "news",
       "title": "▎ Bundlehunt 临时加码了 BundleHunt 临时活动加码，就这两天，俺旁",
-      "summary": "▎ Bundlehunt 临时加码了 BundleHunt 临时活动加码，就这两天，俺旁光一扫，这波折扣力度还挺大。光是 $4.99 的 iStat Menus 7，就比不少拼车价还低。iStat Menus 7｜$4.99（原价 $11.99） M",
+      "summary": "光一扫，这波折扣力度还挺大。光是 $4.99 的 iStat Menus 7，就比不少拼车价还低。iStat Menus 7｜$4.99（原价 $11.99） M",
       "keyPoints": [
         "▎ Bundlehunt 临时加码了 BundleHunt 临时活动加码，就这两天，俺旁光一扫，这波折扣力度还挺大。",
         "光是 $4.99 的 iStat Menus 7，就比不少拼车价还低。",
@@ -1837,10 +1771,10 @@
       "category": "docker",
       "title": "emby/embyserver 容器镜像同步更新",
       "updateSummary": "官方镜像同步构建 · 累计拉取 2.7亿",
-      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建（当前累计拉取 267,966,066 次）。",
+      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建（当前累计拉取 267,967,489 次）。",
       "keyPoints": [
         "镜像标识：emby/embyserver",
-        "累计拉取：267,966,066 次 · 5,053 Stars",
+        "累计拉取：267,967,489 次 · 5,053 Stars",
         "建议结合只读目录挂载与反代安全使用，前往私服可复制 Compose。"
       ],
       "background": "由 Docker Hub 配置化订阅源监测镜像更新动态。",
@@ -1854,7 +1788,7 @@
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
       "stars": 5053,
-      "pulls": 267966066,
+      "pulls": 267967489,
       "popularityScore": 9267,
       "publishedAt": "2026-12-15T21:34:47.290966Z",
       "targetId": "docker:emby",
@@ -1923,7 +1857,7 @@
       "sources": [
         {
           "id": "rss-appinn",
-          "name": "小众软件",
+          "name": "小众软件推荐",
           "url": "https://www.appinn.com/totk-pc-recomp-0-5-3/"
         }
       ],
@@ -1945,7 +1879,7 @@
       "sources": [
         {
           "id": "rss-appinn",
-          "name": "小众软件",
+          "name": "小众软件推荐",
           "url": "https://www.appinn.com/strata-0-2-31/"
         }
       ],
@@ -1953,30 +1887,6 @@
       "sourceType": "rss",
       "publishedAt": "2026-12-15T07:01:11.000Z",
       "updateSummary": "本地大模型运行工具 Strata 发布了 0.2.31 版本，主要完善了上一版本引入的"
-    },
-    {
-      "id": "appinn-hot-98653",
-      "category": "news",
-      "title": "【开发者自荐】贝拈指输入法：完全离线的免费输入法，支持拼音、五笔、混合输入，能把工作文件夹内容变成专属词库",
-      "updateSummary": "小众软件社区热议（10 条讨论 · 373 次浏览）",
-      "summary": "小众软件社区本周热议话题「【开发者自荐】贝拈指输入法：完全离线的免费输入法，支持拼音、五笔、混合输入，能把工作文件夹内容变成专属词库」，共 10 条讨论、373 次浏览。",
-      "keyPoints": [
-        "社区热度：373 次浏览，3 赞，10 条回复",
-        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
-      ],
-      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
-      "sources": [
-        {
-          "id": "src-appinn-hot",
-          "name": "小众软件热榜",
-          "url": "https://meta.appinn.net/t/topic/98653"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/appinn.png",
-      "sourceType": "hotrank",
-      "heatLabel": "373 浏览 · 3 赞",
-      "popularityScore": 613,
-      "publishedAt": "2026-12-15T04:27:30.533Z"
     },
     {
       "id": "rel-ios-ios:com.twindesk.ios-3.3.5",
@@ -2018,7 +1928,7 @@
       "sources": [
         {
           "id": "rss-appinn",
-          "name": "小众软件",
+          "name": "小众软件推荐",
           "url": "https://www.appinn.com/tailremote/"
         }
       ],
@@ -2026,6 +1936,33 @@
       "sourceType": "rss",
       "publishedAt": "2026-12-14T04:17:18.000Z",
       "updateSummary": "TailRemote 是一款基于 Tailscale 网络的免费、开源远程桌面工具，支持"
+    },
+    {
+      "id": "rel-ios-ios:com.zephyr.breeze-3.1.4",
+      "category": "app",
+      "platform": "ios",
+      "title": "Breeze v3.1.4 发布更新",
+      "updateSummary": "v3.1.4 · 使用 Flutter 开发的插件化漫画阅读器",
+      "summary": "Breeze（iOS）同步新版本 v3.1.4：使用 Flutter 开发的插件化漫画阅读器",
+      "keyPoints": [
+        "当前版本：v3.1.4 · 包体 27.8 MB",
+        "项目热度：3,397 Stars",
+        "发布渠道：GitHub Releases，可前往应用页获取直链"
+      ],
+      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
+      "sources": [
+        {
+          "id": "src-ios-catalog",
+          "name": "GitHub · breeze-project-org/Breeze",
+          "url": "https://github.com/breeze-project-org/Breeze/releases"
+        }
+      ],
+      "sourceAvatar": "https://github.com/breeze-project-org.png?size=64",
+      "sourceType": "release",
+      "stars": 3397,
+      "popularityScore": 3397,
+      "publishedAt": "2026-12-14T03:13:46Z",
+      "targetId": "ios:com.zephyr.breeze"
     },
     {
       "id": "rss-rss-appinn-91f996d763b1",
@@ -2040,7 +1977,7 @@
       "sources": [
         {
           "id": "rss-appinn",
-          "name": "小众软件",
+          "name": "小众软件推荐",
           "url": "https://www.appinn.com/lizhi-2612122/"
         }
       ],
@@ -2054,12 +1991,14 @@
       "category": "app",
       "platform": "android",
       "title": "KeePassDX v4.6.2 同步动态",
+      "updateSummary": "v4.6.2 · 完全离线的开源 KeePass 数据库客户端，支持生物识别解锁与本地",
       "summary": "KeePassDX（安卓开源）保持活跃维护：完全离线的开源 KeePass 数据库客户端，支持生物识别解锁与本地密钥文件。",
       "keyPoints": [
-        "版本与状态：v4.6.2",
-        "GitHub 星标：7,938 Stars"
+        "版本与包体：v4.6.2 · 15.6 MB",
+        "GitHub 星标：7,938 Stars",
+        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
       ],
-      "background": "根据安卓高星开源目录自动追踪最新 Release 与仓库活跃度。",
+      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -2069,11 +2008,10 @@
       ],
       "sourceAvatar": "https://github.com/Kunzisoft.png?size=64",
       "sourceType": "release",
-      "publishedAt": "2026-12-13T12:18:24Z",
-      "targetId": "android:com.kunzisoft.keepass.free",
       "stars": 7938,
       "popularityScore": 7938,
-      "updateSummary": "KeePassDX（安卓开源）保持活跃维护：完全离线的开源 KeePass 数据库客户端"
+      "publishedAt": "2026-12-13T12:18:24Z",
+      "targetId": "android:com.kunzisoft.keepass.free"
     },
     {
       "id": "ghrel-gh-rel-localsend-1.19.1",
@@ -2128,6 +2066,33 @@
       "targetId": "docker:mihomo",
       "guideSlug": "ai-connect-server",
       "pulls": 2500741
+    },
+    {
+      "id": "rel-ios-com.capbeard.ipasource.z7786-wenxi-2.6.0+260",
+      "category": "app",
+      "platform": "ios",
+      "title": "文析助手 v2.6.0+260 发布更新",
+      "updateSummary": "v2.6.0+260 · 解析网盘链接、不用开会员的工具",
+      "summary": "文析助手（iOS）同步新版本 v2.6.0+260：解析网盘链接、不用开会员的工具",
+      "keyPoints": [
+        "当前版本：v2.6.0+260 · 包体 38.5 MB",
+        "项目热度：2,908 Stars",
+        "发布渠道：GitHub Releases，可前往应用页获取直链"
+      ],
+      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
+      "sources": [
+        {
+          "id": "src-ios-catalog",
+          "name": "GitHub · z7786/wenxi",
+          "url": "https://github.com/z7786/wenxi/releases"
+        }
+      ],
+      "sourceAvatar": "https://github.com/z7786.png?size=64",
+      "sourceType": "release",
+      "stars": 2908,
+      "popularityScore": 2908,
+      "publishedAt": "2026-12-05T09:08:01Z",
+      "targetId": "ios:com.capbeard.ipasource.z7786-wenxi"
     }
   ]
 }

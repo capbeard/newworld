@@ -15,13 +15,21 @@ html[data-theme="dark"] {
   --nw-gold-soft: rgba(245, 192, 79, 0.14);
   --nw-gold-border: rgba(245, 192, 79, 0.34);
   --nw-gold-fg: #090b10;
-  --nw-nav-bg: rgba(14, 17, 25, 0.78);
-  --nw-glass-bg: rgba(16, 19, 28, 0.76);
+  --nw-nav-bg: rgba(14, 17, 25, 0.86);
+  --nw-glass-bg: rgba(16, 19, 28, 0.88);
   --nw-sheet-bg: #151924;
   --nw-card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
   --nw-card-shadow: 0 4px 20px rgba(0, 0, 0, 0.24);
   --nw-glass-shadow: 0 10px 32px rgba(0, 0, 0, 0.42);
   --nw-hero: linear-gradient(135deg, #141c31 0%, #131723 56%, rgba(245, 192, 79, 0.14) 100%);
+  /* iOS HIG 语义化 Design Token 映射（PWA -> SwiftUI 1:1 过渡） */
+  --bg-primary: var(--nw-bg);
+  --bg-secondary: var(--nw-card);
+  --bg-tertiary: var(--nw-surface);
+  --label-primary: var(--nw-text);
+  --label-secondary: var(--nw-muted);
+  --separator: var(--nw-border);
+  --accent-gold: var(--nw-gold);
 }
 
 html[data-theme="light"] {
@@ -38,13 +46,25 @@ html[data-theme="light"] {
   --nw-gold-soft: rgba(184, 134, 45, 0.12);
   --nw-gold-border: rgba(184, 134, 45, 0.32);
   --nw-gold-fg: #ffffff;
-  --nw-nav-bg: rgba(255, 255, 255, 0.8);
-  --nw-glass-bg: rgba(255, 255, 255, 0.78);
+  --nw-nav-bg: rgba(255, 255, 255, 0.88);
+  --nw-glass-bg: rgba(255, 255, 255, 0.9);
   --nw-sheet-bg: #ffffff;
   --nw-card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8);
   --nw-card-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
   --nw-glass-shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
   --nw-hero: linear-gradient(135deg, #eef2ff 0%, #f8fafc 56%, rgba(184, 134, 45, 0.14) 100%);
+  --bg-primary: var(--nw-bg);
+  --bg-secondary: var(--nw-card);
+  --bg-tertiary: var(--nw-surface);
+  --label-primary: var(--nw-text);
+  --label-secondary: var(--nw-muted);
+  --separator: var(--nw-border);
+  --accent-gold: var(--nw-gold);
+}
+
+button,
+a {
+  touch-action: manipulation;
 }
 
 html,

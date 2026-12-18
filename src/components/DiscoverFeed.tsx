@@ -23,7 +23,6 @@ const FILTER_TABS: Array<{ id: FeedCategory; label: string }> = [
 const NEWS_SOURCE_ORDER = [
   '在花科技圈',
   '小声逼逼',
-  '小众软件热榜',
   '小众软件推荐',
   '吾爱破解今日热榜',
   'V2EX 技术社区'
@@ -45,8 +44,16 @@ function formatCompactCount(num?: number): string | null {
   return num.toLocaleString();
 }
 
-function formatBodySummary(raw?: string): string {
-  const clean = String(raw || '').replace(/\s+/g, ' ').trim();
+function formatBodySummary(raw?: string, title?: string): string {
+  let clean = String(raw || '').replace(/\s+/g, ' ').trim();
+  const cleanTitle = String(title || '').replace(/[。！？!?…:：]+$/g, '').trim();
+  if (clean && cleanTitle && cleanTitle.length >= 4 && clean.startsWith(cleanTitle)) {
+    const stripped = clean
+      .slice(cleanTitle.length)
+      .replace(/^[。！？!?:：，,;；\s…\-—]+/, '')
+      .trim();
+    if (stripped.length >= 16) clean = stripped;
+  }
   if (!clean) return '';
   return clean.length > 120 ? `${clean.slice(0, 118)}…` : clean;
 }
@@ -525,7 +532,7 @@ export default function DiscoverFeed() {
             const avatarKey = `avatar-${item.id}`;
             const showAvatar = Boolean(safeAvatar && !hiddenImages[avatarKey]);
             const targetLink = getTargetHref(item);
-            const bodySummary = formatBodySummary(item.summary || item.updateSummary);
+            const bodySummary = formatBodySummary(item.summary || item.updateSummary, item.title);
             const followState =
               item.category === 'app' || item.category === 'docker'
                 ? getItemFollowState(item, followLookup)

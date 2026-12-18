@@ -129,7 +129,13 @@ function parseAltStoreApps(raw: Record<string, unknown>, sourceLabel: string): A
       platform: 'ios',
       name,
       bundleId,
-      iconUrl: sanitizeHttpsUrl(typeof obj.iconURL === 'string' ? obj.iconURL : undefined),
+      iconUrl: sanitizeHttpsUrl(
+        typeof obj.iconURL === 'string'
+          ? obj.iconURL
+          : typeof obj.iconUrl === 'string'
+            ? obj.iconUrl
+            : undefined
+      ),
       summary: summary.slice(0, 90),
       category: classifyAppCategory(name, summary, obj.category),
       featured: false,

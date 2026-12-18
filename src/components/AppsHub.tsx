@@ -5,6 +5,7 @@ import {
   RefreshCw,
   RotateCcw,
   Search,
+  Share2,
   ShieldCheck,
   X
 } from 'lucide-react';
@@ -327,6 +328,27 @@ export default function AppsHub() {
     showToast(saved ? '已加入收藏夹（含离线快照）' : '已取消收藏');
   };
 
+  const handleShareApp = async (app: AppEntry) => {
+    const primary = app.channels[0];
+    const ver = primary?.version || app.latestVersion;
+    const rawUrl = sanitizeHttpsUrl(primary?.url);
+    const resolvedUrl = rawUrl
+      ? applyMirrorUrl(rawUrl, prefs, siteConfig).url
+      : `${window.location.origin}/apps?app=${encodeURIComponent(app.canonicalId)}`;
+    const shareTitle = `${app.name}${ver ? ` v${ver}` : ''}`;
+    const shareText = `${shareTitle}：${resolvedUrl}`;
+
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: shareTitle, text: shareText, url: resolvedUrl });
+        return;
+      } catch (err) {
+        if (err instanceof Error && err.name === 'AbortError') return;
+      }
+    }
+    await copyText(shareText, '已复制应用分享文案与直链');
+  };
+
   const handleToggleGhFav = (hit: GitHubRepoHit) => {
     const cid = `${platform}:gh:${hit.fullName}`;
     const saved = toggleFavorite({
@@ -392,12 +414,13 @@ export default function AppsHub() {
               <img
                 src={safeIcon}
                 alt={app.name}
+                loading="lazy"
                 referrerPolicy="no-referrer"
                 onError={() =>
                   setFailedIcons((prev) => ({ ...prev, [app.canonicalId]: true }))
                 }
                 className="w-10 h-10 rounded-xl border object-cover shrink-0"
-                style={{ borderColor: 'var(--nw-border)' }}
+                style={{ borderColor: 'var(--nw-border)', backgroundColor: 'var(--nw-surface)' }}
               />
             ) : (
               <div
@@ -511,9 +534,25 @@ export default function AppsHub() {
               : ''}
           </span>
 
-          {typeof app.stars === 'number' && app.stars > 0 && (
-            <span className="nw-num shrink-0">{app.stars.toLocaleString()} 星标</span>
-          )}
+          <div className="shrink-0 flex items-center gap-2">
+            {typeof app.stars === 'number' && app.stars > 0 && (
+              <span className="nw-num">{app.stars.toLocaleString()} 星标</span>
+            )}
+            <button
+              type="button"
+              aria-label={`分享 ${app.name}`}
+              onClick={() => void handleShareApp(app)}
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-medium transition-colors"
+              style={{
+                backgroundColor: 'var(--nw-surface)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            >
+              <Share2 size={11} />
+              <span>分享</span>
+            </button>
+          </div>
         </div>
       </article>
     );

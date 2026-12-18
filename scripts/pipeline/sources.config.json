@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "maxFeedItems": 100,
-  "tgLimitPerChannel": 20,
-  "rssLimitPerFeed": 10,
+  "maxFeedItems": 200,
+  "tgLimitPerChannel": 25,
+  "rssLimitPerFeed": 20,
   "iosUpstreamUrl": "https://raw.githubusercontent.com/capbeard/ipa-source/main/lcsign.json",
   "iosExtraSources": {
     "altGalleryUrl": "https://raw.githubusercontent.com/bebound/AltGallery/master/all-apps.json",
@@ -19,7 +19,7 @@
   "popularityThresholds": {
     "tgMinViews": 2500,
     "rssMaxAgeHours": 168,
-    "rssPerFeedPopularCap": 8,
+    "rssPerFeedPopularCap": 20,
     "rssExcludeKeywords": [
       "早报",
       "晚报",
@@ -38,19 +38,12 @@
     "dockerMinPulls": 100000
   },
   "hotRankSources": {
-    "appinnHot": {
-      "enabled": true,
-      "name": "小众软件热榜",
-      "url": "https://meta.appinn.net/top.json?period=weekly",
-      "limit": 14,
-      "avatarUrl": "/icons/sources/appinn.png"
-    },
     "pojie52Hot": {
       "enabled": true,
       "name": "吾爱破解今日热榜",
       "url": "https://uapis.cn/api/v1/misc/hotboard?type=52pojie",
       "fallbackPageUrl": "https://www.52pojie.cn/forum.php?mod=guide&view=hot",
-      "limit": 12,
+      "limit": 20,
       "minIntervalHours": 4,
       "avatarUrl": "/icons/sources/52pojie.svg"
     },
@@ -58,7 +51,7 @@
       "enabled": true,
       "name": "V2EX 技术社区",
       "url": "https://www.v2ex.com/api/topics/hot.json",
-      "limit": 14,
+      "limit": 25,
       "excludeNodes": [
         "问与答",
         "酷工作",
@@ -106,8 +99,8 @@
       "name": "在花科技圈",
       "avatarUrl": "https://cdn1.telesco.pe/file/GkTtXmbju2vQJuX4WH--oSDkaUqg_E4q3gs2170EXwb7keeZPSOJWsP-nGZM4lH1JPVloIXoceDYvShGp0CB0oa9u6gplieoY0myoUGZ6pOsp4ThQQmGvjiVv238kSqRdTVvexyml21iwYf-S_xwPIO39RssABpV2ZEMu91CzSeIRR5kaVQkvZ7Li6X1du_m6GzNpq90f_hJKadiVM40zam0uzMdgwlW1OKxjfOSPlcuNpqwyYdPjKcv4KBKqs-KGfGVU79a4kGHLSyojljqyZeekSEywrYuIGPivUKdp-QP_iBXJSm00DTNP24fI910bQgAtvc1levu1p40u5hzfQ.jpg",
       "enabled": true,
-      "limit": 10,
-      "note": "v1.6.0 恢复频道动态，与软件热榜并存并按同源打散限流"
+      "limit": 25,
+      "note": "v1.8.0 提升抓取上限并去除标题正文重合"
     },
     {
       "id": "tg-xsbb",
@@ -115,8 +108,8 @@
       "name": "小声逼逼",
       "avatarUrl": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
       "enabled": true,
-      "limit": 10,
-      "note": "v1.6.0 恢复频道动态，与软件热榜并存并按同源打散限流"
+      "limit": 25,
+      "note": "v1.8.0 提升抓取上限并与热榜/推荐源并存"
     }
   ],
   "rssFeeds": [
@@ -126,7 +119,7 @@
       "url": "https://www.appinn.com/feed/",
       "avatarUrl": "/icons/sources/appinn.png",
       "enabled": true,
-      "limit": 5
+      "limit": 20
     }
   ],
   "githubReleaseFeeds": [

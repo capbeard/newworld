@@ -123,3 +123,9 @@
 - 发现页二级筛选与收藏置顶：科技新闻新增横向来源筛选胶囊；应用/Docker 动态按已下载/已收藏优先置顶再排序，并放宽卡片摘要至 80–120 字统一行高、应用/Docker 卡片直显 2–3 条版本要点，原帖仅保留作溯源外链。
 - 软件源自动展开与脚本仓库扩容：`CustomSourcesPanel` 自动加载并默认展开已添加的 JSON 软件源，未添加时提供 `/me?submenu=sources` 快捷跳转与公开预设勾选；`enhancements.json` 扩容至 16 个开源合规脚本仓库。
 - 全站悬浮刷新统一与我的页精简：四页统一使用右下角圆形悬浮刷新按钮（FAB）；我的页移除「Telegram 官方频道」入口及自定义频道配置，「Telegram 提醒与频道」改名为「提醒更新」，`sw.js` 升级至 `nw-cache-v20`。
+
+## 2026-12-18（Antigravity · v1.8.0 资讯去热榜与去重、分享、图标及 iOS HIG 语义令牌收口）
+- 移除「小众软件热榜」：删除 `appinnHot` 配置与抓取，主列表与月度归档同步清零 `src-appinn-hot`，保留「小众软件推荐」并统一归档名称，科技新闻收敛为「在花科技圈 / 小声逼逼 / 小众软件推荐 / 吾爱破解今日热榜 / V2EX 技术社区」五源。
+- 频道摘要去重与容量提升：`sync-feed.mjs` 与 `DiscoverFeed.tsx` 剥离重复标题首句避免标题正文重合；`maxFeedItems` 提至 `200`（三类动态同步扩量至 141 条）。
+- 应用分享与软件源图标：`AppsHub.tsx` 新增 Web Share / 剪贴板降级分享按钮；`CustomSourcesPanel.tsx` 为解析后的软件源应用渲染 `iconUrl` 图标并保留首字母回退占位。
+- 我的页去刷新与 iOS HIG 过渡收口：移除「我的」页悬浮刷新按钮，仅发现/应用/私服三页保留并加宽 `<main>` `pb-36` 防遮挡；安装 `mobile-ios-design` 技能，并在 `global.css` 引入 SwiftUI 1:1 语义令牌（`--bg-primary`、`--label-primary`、`--separator` 等）与 `AppLayout.astro` 顶部安全区适配，`sw.js` 升级 `nw-cache-v21`。

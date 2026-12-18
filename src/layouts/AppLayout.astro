@@ -90,8 +90,8 @@ const navItems = [
         style="background: radial-gradient(ellipse 68% 72% at 50% -18%, var(--nw-gold-soft), transparent 72%);"
       ></div>
 
-      <!-- 顶部简洁品牌栏：纯白新 + 暖金世界 + 副标题（不重复底栏页面名，不含冗余深浅切换） -->
-      <header class="relative z-10 px-4 pt-5 pb-3">
+      <!-- 顶部简洁品牌栏：纯白新 + 暖金世界 + 副标题（含安全区适配） -->
+      <header class="relative z-10 px-4 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-3">
         <a href="/" class="min-w-0 block focus:outline-none">
           <div class="text-[26px] font-extrabold tracking-tight leading-none">
             <span style="color: var(--nw-text);">新</span><span style="color: var(--nw-gold);">世界</span>
@@ -100,8 +100,8 @@ const navItems = [
         </a>
       </header>
 
-      <!-- 主内容区域（留出底部悬浮毛玻璃 TabBar 间距，不设 z-index） -->
-      <main class="flex-1 px-4 pt-1 pb-28">
+      <!-- 主内容区域（留出底部悬浮刷新 FAB + 毛玻璃 TabBar 间距，不遮挡底部卡片） -->
+      <main class="flex-1 px-4 pt-1 pb-36">
         <slot />
       </main>
 

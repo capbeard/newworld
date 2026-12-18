@@ -1,17 +1,44 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T11:03:41.150Z",
+  "updatedAt": "2026-12-18T11:26:43.064Z",
   "month": "2026-11",
   "items": [
+    {
+      "id": "rel-ios-ios:app.local.iPadn-2.3.5",
+      "category": "app",
+      "platform": "ios",
+      "title": "iPadn v2.3.5 发布更新",
+      "updateSummary": "v2.3.5 · 下载 App Store 的历史版本与已下架应用",
+      "summary": "iPadn（iOS）同步新版本 v2.3.5：下载 App Store 的历史版本与已下架应用",
+      "keyPoints": [
+        "当前版本：v2.3.5 · 包体 47.7 MB",
+        "项目热度：3,444 Stars",
+        "发布渠道：GitHub Releases，可前往应用页获取直链"
+      ],
+      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
+      "sources": [
+        {
+          "id": "src-ios-catalog",
+          "name": "GitHub · mengangs/ipadn",
+          "url": "https://github.com/mengangs/ipadn/releases"
+        }
+      ],
+      "sourceAvatar": "https://github.com/mengangs.png?size=64",
+      "sourceType": "release",
+      "stars": 3444,
+      "popularityScore": 3444,
+      "publishedAt": "2026-11-23T15:22:43Z",
+      "targetId": "ios:app.local.iPadn"
+    },
     {
       "id": "dhub-hub-lucky-2026-11-12",
       "category": "docker",
       "title": "gdy666/lucky 容器镜像同步更新",
       "updateSummary": "官方镜像同步构建 · 累计拉取 350.0万",
-      "summary": "Docker Hub 仓库 gdy666/lucky 推送了最新镜像构建（当前累计拉取 3,500,029 次）。",
+      "summary": "Docker Hub 仓库 gdy666/lucky 推送了最新镜像构建（当前累计拉取 3,500,113 次）。",
       "keyPoints": [
         "镜像标识：gdy666/lucky",
-        "累计拉取：3,500,029 次 · 8,482 Stars",
+        "累计拉取：3,500,113 次 · 8,482 Stars",
         "建议结合只读目录挂载与反代安全使用，前往私服可复制 Compose。"
       ],
       "background": "由 Docker Hub 配置化订阅源监测镜像更新动态。",
@@ -25,7 +52,7 @@
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
       "stars": 8482,
-      "pulls": 3500029,
+      "pulls": 3500113,
       "popularityScore": 11754,
       "publishedAt": "2026-11-12T13:58:12.683886Z",
       "targetId": "docker:lucky",
