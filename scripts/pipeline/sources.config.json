@@ -14,16 +14,12 @@
   "defaultAvatars": {
     "github": "/icons/sources/github.png",
     "dockerHub": "/icons/sources/docker.png",
-    "hn": "/icons/sources/hn.svg",
-    "productHunt": "/icons/sources/ph.png",
     "pojie52": "/icons/sources/52pojie.svg"
   },
   "popularityThresholds": {
     "tgMinViews": 2500,
-    "hnMinScore": 100,
-    "hnMinComments": 25,
     "rssMaxAgeHours": 168,
-    "rssPerFeedPopularCap": 5,
+    "rssPerFeedPopularCap": 8,
     "rssExcludeKeywords": [
       "早报",
       "晚报",
@@ -46,7 +42,7 @@
       "enabled": true,
       "name": "小众软件热榜",
       "url": "https://meta.appinn.net/top.json?period=weekly",
-      "limit": 12,
+      "limit": 14,
       "avatarUrl": "/icons/sources/appinn.png"
     },
     "pojie52Hot": {
@@ -54,7 +50,7 @@
       "name": "吾爱破解今日热榜",
       "url": "https://uapis.cn/api/v1/misc/hotboard?type=52pojie",
       "fallbackPageUrl": "https://www.52pojie.cn/forum.php?mod=guide&view=hot",
-      "limit": 10,
+      "limit": 12,
       "minIntervalHours": 4,
       "avatarUrl": "/icons/sources/52pojie.svg"
     },
@@ -62,7 +58,7 @@
       "enabled": true,
       "name": "V2EX 技术社区",
       "url": "https://www.v2ex.com/api/topics/hot.json",
-      "limit": 12,
+      "limit": 14,
       "excludeNodes": [
         "问与答",
         "酷工作",
@@ -76,33 +72,7 @@
         "情感"
       ],
       "avatarUrl": "/icons/sources/v2ex.png"
-    },
-    "githubTrending": {
-      "enabled": true,
-      "name": "GitHub 今日热榜",
-      "url": "https://github.com/trending?since=daily",
-      "limit": 12,
-      "avatarUrl": "/icons/sources/github.png"
-    },
-    "sspaiHot": {
-      "enabled": true,
-      "name": "少数派热门",
-      "url": "https://sspai.com/api/v1/article/tag/page/get?limit=15&offset=0&tag=%E7%83%AD%E9%97%A8%E6%96%87%E7%AB%A0&released=false",
-      "limit": 8,
-      "avatarUrl": "/icons/sources/sspai.png"
     }
-  },
-  "hnConfig": {
-    "enabled": false,
-    "limit": 8,
-    "minScore": 100,
-    "avatarUrl": "/icons/sources/hn.svg"
-  },
-  "productHuntConfig": {
-    "enabled": false,
-    "limit": 6,
-    "url": "https://www.producthunt.com/feed",
-    "avatarUrl": "/icons/sources/ph.png"
   },
   "adKeywords": [
     "推广",

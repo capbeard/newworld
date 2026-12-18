@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
   ChevronDown,
@@ -51,6 +51,7 @@ export default function CustomSourcesPanel({
   const [sourceInput, setSourceInput] = useState('');
   const [sourceError, setSourceError] = useState<string | null>(null);
   const [addingSource, setAddingSource] = useState(false);
+  const autoLoadedIdsRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     if (customSources.length === 0) {
@@ -66,7 +67,7 @@ export default function CustomSourcesPanel({
     return new Set(customSources.map((s) => s.url));
   }, [customSources]);
 
-  const loadCustomJsonSource = async (src: CustomSource) => {
+  const loadCustomJsonSource = useCallback(async (src: CustomSource) => {
     setSourceStates((prev) => ({
       ...prev,
       [src.id]: { ...prev[src.id], loading: true, expanded: true, errorMsg: undefined }
@@ -93,7 +94,16 @@ export default function CustomSourcesPanel({
       }
     }));
     return 0;
-  };
+  }, [platform]);
+
+  useEffect(() => {
+    for (const src of customSources) {
+      if (src.kind === 'telegram') continue;
+      if (autoLoadedIdsRef.current.has(src.id)) continue;
+      autoLoadedIdsRef.current.add(src.id);
+      void loadCustomJsonSource(src);
+    }
+  }, [customSources, loadCustomJsonSource]);
 
   const handleAddCheckedPresets = async () => {
     const checked = presetList.filter(
@@ -157,7 +167,26 @@ export default function CustomSourcesPanel({
 
   return (
     <div className="space-y-3">
-      {customSources.length > 0 && (
+      {customSources.length === 0 ? (
+        <div
+          className="rounded-2xl border p-4 space-y-2 text-xs"
+          style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm font-semibold">暂未添加自定义软件源</span>
+            <a
+              href="/me?submenu=sources"
+              className="shrink-0 font-medium underline underline-offset-4"
+              style={{ color: 'var(--nw-gold)' }}
+            >
+              去「我的」管理源 &rsaquo;
+            </a>
+          </div>
+          <p style={{ color: 'var(--nw-muted)' }}>
+            可直接勾选下方推荐公开源一键添加并自动展开，或跳转到「我的 → 软件源」统一管理。
+          </p>
+        </div>
+      ) : (
         <div className="space-y-2.5">
           {customSources.map((src) => {
             const isTg = src.kind === 'telegram';

@@ -26,7 +26,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandRight: '世界',
   slogan: '推开门，就是新世界',
   curatorName: 'capbeard',
-  appVersion: '1.6.0',
+  appVersion: '1.7.0',
   repoUrl: 'https://github.com/capbeard/newworld',
   telegramChannelUrl: '',
   telegramFeedbackUrl: '',
@@ -163,7 +163,7 @@ function cleanPlainText(input: unknown): string {
       .replace(/&gt;/gi, '>')
       .replace(/&quot;/gi, '"')
       .replace(/&apos;/gi, "'")
-      .replace(/&nbsp;/gi, ' ');
+      .replace(/&(?:nbsp|thinsp|ensp|emsp);/gi, ' ');
   }
   return text
     .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')

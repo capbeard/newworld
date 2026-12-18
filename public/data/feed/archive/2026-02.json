@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T10:08:54.919Z",
+  "updatedAt": "2026-12-18T11:03:41.154Z",
   "month": "2026-02",
   "items": [
     {
@@ -8,11 +8,12 @@
       "category": "app",
       "platform": "android",
       "title": "NekoBox for Android v1.4.2 同步动态",
-      "updateSummary": "v1.4.2 · 基于 sing-box 内核的通用开源代理工具，支持多种现代传输协",
+      "updateSummary": "v1.4.2 · 基于 sing-box 内核的通用开源代理工具，支持多种现代传输协议",
       "summary": "NekoBox for Android（安卓开源）保持活跃维护：基于 sing-box 内核的通用开源代理工具，支持多种现代传输协议与路由规则。",
       "keyPoints": [
-        "版本与状态：v1.4.2",
-        "GitHub 星标：23,732 Stars"
+        "版本与包体：v1.4.2 · 14.5 MB",
+        "GitHub 星标：23,732 Stars",
+        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
       ],
       "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [

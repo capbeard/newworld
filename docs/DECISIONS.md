@@ -117,3 +117,9 @@
 - 功能增强聚焦脚本仓库：取消「网络聚合脚本」分类与标签页，仅保留「脚本仓库」；新增 `author` 展示与按脚本名称/作者/代理工具搜索筛选。
 - 私服入门路线首次引导化：取消「入门路线」常驻 Tab 与「新手先看」横幅，改为首次访问弹出 5 步 `RoadmapGuideSheet` 引导，跳过不再弹，在「我的 → 偏好设置 → 新手引导」可重置重看。
 - 可更新红点提醒与 TG Bot 推送：`AppLayout.astro` 底栏「我的」Tab 新增 `#nw-me-badge` 红点徽章（可更新 `> 0` 时显示并指向 `/me?filter=updatable` 直达「我的收藏 → 待更新」）；`scripts/pipeline/notify-telegram.mjs` 支持按 `TELEGRAM_SUBSCRIBED_IDS` 过滤推送收藏应用新版并附带深链，`sw.js` 升级 `nw-cache-v19`。
+
+## 2026-12-18（Antigravity · v1.7.0 来源精简、信息密度提升、16 款脚本仓库与四页悬浮刷新统一）
+- 科技新闻来源定版精简：删除 GitHub 趋势（`githubTrending`）、少数派热门（`sspaiHot`）、Hacker News（`hnConfig`）与 Product Hunt（`productHuntConfig`）及对应抓取代码，主信息流与归档仅保留「在花科技圈」「小声逼逼」「小众软件热榜」「小众软件推荐」「吾爱破解今日热榜」「V2EX 技术社区」。
+- 发现页二级筛选与收藏置顶：科技新闻新增横向来源筛选胶囊；应用/Docker 动态按已下载/已收藏优先置顶再排序，并放宽卡片摘要至 80–120 字统一行高、应用/Docker 卡片直显 2–3 条版本要点，原帖仅保留作溯源外链。
+- 软件源自动展开与脚本仓库扩容：`CustomSourcesPanel` 自动加载并默认展开已添加的 JSON 软件源，未添加时提供 `/me?submenu=sources` 快捷跳转与公开预设勾选；`enhancements.json` 扩容至 16 个开源合规脚本仓库。
+- 全站悬浮刷新统一与我的页精简：四页统一使用右下角圆形悬浮刷新按钮（FAB）；我的页移除「Telegram 官方频道」入口及自定义频道配置，「Telegram 提醒与频道」改名为「提醒更新」，`sw.js` 升级至 `nw-cache-v20`。

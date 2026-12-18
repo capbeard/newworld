@@ -11,7 +11,6 @@ import {
   polishFeedWithGeminiIfConfigured,
   readJsonSafe,
   stripEmoji,
-  translateEnToZhSafe,
   writeJsonPretty
 } from './lib.mjs';
 
@@ -59,12 +58,6 @@ function validateSourceAvatars(cfg) {
       missing.push(`hotRankSources:${key}`);
     }
   }
-  if (cfg.hnConfig?.enabled && !isValidAvatar(cfg.hnConfig.avatarUrl)) {
-    missing.push('hnConfig');
-  }
-  if (cfg.productHuntConfig?.enabled && !isValidAvatar(cfg.productHuntConfig.avatarUrl)) {
-    missing.push('productHuntConfig');
-  }
   if (missing.length > 0) {
     throw new Error(`[sync-feed] Enabled sources missing required avatarUrl (/icons/sources/ or https://): ${missing.join(', ')}`);
   }
@@ -101,7 +94,7 @@ function decodeEntitiesOnly(str) {
       .replace(/&gt;/gi, '>')
       .replace(/&quot;/gi, '"')
       .replace(/&apos;/gi, "'")
-      .replace(/&nbsp;/gi, ' ');
+      .replace(/&(?:nbsp|thinsp|ensp|emsp);/gi, ' ');
   }
   return text;
 }
@@ -185,9 +178,11 @@ function summarizePostText(rawText) {
 
   const first = sentences[0] || clean.slice(0, 48);
   const title = first.replace(/[。！？!?]+$/, '').slice(0, 44) || '频道动态速览';
-  const summary = sentences.slice(0, 3).join('').slice(0, 140) || clean.slice(0, 140);
+  const joined = sentences.slice(0, 4).join(' ').trim();
+  const summary =
+    (joined.length >= 80 ? joined : clean).slice(0, 140) || '来自关注科技频道的最新动态摘要。';
   const updateSource = (sentences[1] || sentences[0] || clean).replace(/[。！？!?]+$/, '');
-  const updateSummary = updateSource.slice(0, 48) || '来自关注频道的热门科技动态';
+  const updateSummary = updateSource.slice(0, 56) || '来自关注频道的热门科技动态';
   const keyPoints = sentences.slice(0, 3).map((s) => s.slice(0, 90));
   if (keyPoints.length < 2) {
     keyPoints.push('原文已保留外部来源跳转，可在底部点击前往原帖核对上下文。');
@@ -196,7 +191,7 @@ function summarizePostText(rawText) {
   return {
     title,
     updateSummary,
-    summary: summary || '来自关注科技频道的最新动态摘要。',
+    summary,
     keyPoints,
     background: '由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。'
   };
@@ -334,86 +329,6 @@ function parseRssFeedXml(xml, feedCfg, excludeKeywords, limit = 5, maxAgeHours =
     });
   }
   return parsed;
-}
-
-async function fetchHackerNewsItems(hnCfg, thresholds) {
-  if (!hnCfg?.enabled) return [];
-  const ids = await fetchJsonSafe('https://hacker-news.firebaseio.com/v0/topstories.json');
-  if (!Array.isArray(ids) || ids.length === 0) return [];
-
-  const limit = typeof hnCfg.limit === 'number' ? hnCfg.limit : 10;
-  const minScore = typeof thresholds?.hnMinScore === 'number'
-    ? thresholds.hnMinScore
-    : typeof hnCfg.minScore === 'number'
-      ? hnCfg.minScore
-      : 100;
-  const minComments = typeof thresholds?.hnMinComments === 'number' ? thresholds.hnMinComments : 25;
-  const avatar = isValidAvatar(hnCfg.avatarUrl)
-    ? hnCfg.avatarUrl.trim()
-    : '/icons/sources/hn.svg';
-
-  const candidates = ids.slice(0, 30);
-  const rawStories = [];
-
-  for (let i = 0; i < candidates.length; i += 8) {
-    const chunk = candidates.slice(i, i + 8);
-    const loaded = await Promise.all(
-      chunk.map((id) => fetchJsonSafe(`https://hacker-news.firebaseio.com/v0/item/${id}.json`, {}, 6000))
-    );
-    for (const s of loaded) {
-      if (
-        s &&
-        s.type === 'story' &&
-        typeof s.title === 'string' &&
-        Number(s.score || 0) >= minScore &&
-        Number(s.descendants || 0) >= minComments
-      ) {
-        const targetUrl =
-          typeof s.url === 'string' && s.url.startsWith('https://')
-            ? s.url
-            : `https://news.ycombinator.com/item?id=${s.id}`;
-        rawStories.push({ ...s, targetUrl });
-      }
-    }
-    if (rawStories.length >= limit) break;
-  }
-
-  const picked = rawStories.slice(0, limit);
-  return Promise.all(
-    picked.map(async (s) => {
-      const zhTitle = (await translateEnToZhSafe(s.title)) || stripEmoji(s.title);
-      const cleanOrig = stripEmoji(s.title);
-      const publishedAt =
-        typeof s.time === 'number' ? new Date(s.time * 1000).toISOString() : new Date().toISOString();
-      const score = Number(s.score || 0);
-      const comments = Number(s.descendants || 0);
-
-      return {
-        id: `hn-${s.id}`,
-        category: 'news',
-        title: zhTitle.slice(0, 60),
-        updateSummary: `HN 高赞热议（${score} 赞 · ${comments} 评论）：${cleanOrig}`.slice(0, 52),
-        summary: `Hacker News 热门讨论（${score} 赞 · ${comments} 条评论）：${zhTitle}。英文原标题：${cleanOrig}。`,
-        keyPoints: [
-          `社区热度：${score} 分，累计 ${comments} 条英文开发者讨论`,
-          `英文原标题：${cleanOrig}`
-        ],
-        background: '已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。',
-        sources: [
-          {
-            id: 'src-hn',
-            name: 'Hacker News 精选',
-            url: s.targetUrl
-          }
-        ],
-        sourceAvatar: avatar,
-        sourceType: 'hn',
-        heatLabel: `${score} 赞 · ${comments} 评`,
-        popularityScore: score * 10 + comments * 5,
-        publishedAt
-      };
-    })
-  );
 }
 
 async function fetchAppinnHotItems(hrCfg, excludeKeywords) {
@@ -580,204 +495,6 @@ async function fetchV2exHotItems(hrCfg, excludeKeywords) {
   return results;
 }
 
-async function fetchGitHubTrendingItems(hrCfg, excludeKeywords) {
-  if (!hrCfg?.enabled) return [];
-  const html = await fetchTextSafe(hrCfg.url || 'https://github.com/trending?since=daily');
-  if (!html) return [];
-
-  const limit = typeof hrCfg.limit === 'number' ? hrCfg.limit : 12;
-  const blocks = html.match(/<article class="Box-row"[\s\S]*?<\/article>/g) || [];
-  const candidates = [];
-
-  for (const block of blocks) {
-    if (candidates.length >= limit) break;
-    const ownerRepo = (block.match(/<h2[^>]*>[\s\S]*?href="\/([^"]+)"/i)?.[1] || '').trim();
-    if (!ownerRepo || !ownerRepo.includes('/')) continue;
-
-    const desc = cleanHtmlText(block.match(/<p class="col-9[^>]*>([\s\S]*?)<\/p>/i)?.[1] || '');
-    const lang = cleanHtmlText(block.match(/<span[^>]*itemprop="programmingLanguage"[^>]*>([\s\S]*?)<\/span>/i)?.[1] || '');
-    const todayRaw = (block.match(/([\d,]+)\s+stars\s+today/i)?.[1] || '0').replace(/,/g, '');
-    const totalRaw = (block.match(/href="\/[^"]+\/stargazers"[^>]*>[\s\S]*?([\d,]+)\s*<\/a>/i)?.[1] || '0').replace(/,/g, '');
-    const todayStars = Number.parseInt(todayRaw, 10) || 0;
-    const totalStars = Number.parseInt(totalRaw, 10) || 0;
-
-    if (hasBlockedKeyword(`${ownerRepo} ${desc}`, excludeKeywords)) continue;
-    candidates.push({ ownerRepo, desc, lang, todayStars, totalStars, rank: candidates.length + 1 });
-  }
-
-  const nowIso = new Date().toISOString();
-  return Promise.all(
-    candidates.map(async (c) => {
-      const zhDesc = c.desc ? (await translateEnToZhSafe(c.desc)) || c.desc : '';
-      const heatLabel = `今日 +${c.todayStars.toLocaleString()} 星${c.totalStars > 0 ? ` · 总 ${formatCompactStat(c.totalStars) || c.totalStars}` : ''}`;
-      const owner = c.ownerRepo.split('/')[0];
-
-      return {
-        id: `gh-trend-${c.ownerRepo.replace(/[^a-zA-Z0-9_-]+/g, '-').toLowerCase()}`,
-        category: 'news',
-        title: `${c.ownerRepo}${c.lang ? ` (${c.lang})` : ''}`,
-        updateSummary: zhDesc
-          ? `${heatLabel} · ${zhDesc}`.slice(0, 52)
-          : `GitHub 今日趋势 #${c.rank}（${heatLabel}）`.slice(0, 52),
-        summary: zhDesc
-          ? `GitHub 今日热榜 #${c.rank}（${heatLabel}）：${zhDesc}`
-          : `开源项目 ${c.ownerRepo} 登上 GitHub 今日趋势第 ${c.rank} 名（${heatLabel}）。`,
-        keyPoints: [
-          `趋势表现：今日新增 ${c.todayStars.toLocaleString()} 星标${c.totalStars > 0 ? `，累计 ${c.totalStars.toLocaleString()} 星标` : ''}`,
-          c.desc ? `项目简介：${c.desc}` : '点击底部前往 GitHub 仓库查看源码与 Release。'
-        ],
-        background: '每日抓取 GitHub Trending 开源榜单，筛选值得关注的新锐工具与效率软件。',
-        sources: [
-          {
-            id: 'src-gh-trending',
-            name: hrCfg.name || 'GitHub 今日热榜',
-            url: `https://github.com/${c.ownerRepo}`
-          }
-        ],
-        sourceAvatar: `https://github.com/${owner}.png?size=64`,
-        sourceType: 'hotrank',
-        heatLabel,
-        stars: c.totalStars || undefined,
-        popularityScore: c.todayStars * 20 + Math.round(c.totalStars / 10),
-        publishedAt: nowIso
-      };
-    })
-  );
-}
-
-async function fetchSspaiHotItems(hrCfg, excludeKeywords) {
-  if (!hrCfg?.enabled) return [];
-  const data = await fetchJsonSafe(
-    hrCfg.url ||
-      'https://sspai.com/api/v1/article/tag/page/get?limit=15&offset=0&tag=%E7%83%AD%E9%97%A8%E6%96%87%E7%AB%A0&released=false'
-  );
-  const rows = data?.data;
-  if (!Array.isArray(rows)) return [];
-
-  const limit = typeof hrCfg.limit === 'number' ? hrCfg.limit : 8;
-  const avatar = isValidAvatar(hrCfg.avatarUrl) ? hrCfg.avatarUrl.trim() : '/icons/sources/sspai.png';
-  const results = [];
-
-  for (const row of rows) {
-    if (results.length >= limit) break;
-    if (!row || !row.id || !row.title) continue;
-    const title = cleanHtmlText(row.title).slice(0, 64);
-    let summaryText = cleanHtmlText(row.summary || '')
-      .replace(/^>?\s*下载少数派客户端[^\n>]*?(?:实用、好用的正版软件，少数派为你呈现)?\s*/g, '')
-      .replace(/^>?\s*实用、好用的正版软件，少数派为你呈现\s*/g, '')
-      .trim();
-    if (!title || hasBlockedKeyword(`${title} ${summaryText}`, excludeKeywords)) continue;
-
-    const likes = Number(row.like_count || 0);
-    const comments = Number(row.comment_count || 0);
-    const heatLabel = `${likes} 赞 · ${comments} 评`;
-    const url = `https://sspai.com/post/${row.id}`;
-    const publishedAt =
-      typeof row.released_time === 'number' && row.released_time > 0
-        ? new Date(row.released_time * 1000).toISOString()
-        : new Date().toISOString();
-
-    results.push({
-      id: `sspai-hot-${row.id}`,
-      category: 'news',
-      title,
-      updateSummary: (summaryText && summaryText.length >= 10
-        ? summaryText
-        : `少数派热门软件评测与效率技巧（${heatLabel}）`).slice(0, 50),
-      summary: summaryText
-        ? `少数派热门（${heatLabel}）：${summaryText.slice(0, 120)}`
-        : `少数派高赞精选文章「${title}」（${heatLabel}）。`,
-      keyPoints: [
-        `互动热度：${likes} 赞 · ${comments} 条评论`,
-        summaryText ? summaryText.slice(0, 96) : '来自少数派热门榜单精选效率软件与实用技巧。'
-      ],
-      background: '取自少数派热门榜单，聚焦正版工具评测与工作流实践。',
-      sources: [{ id: 'src-sspai-hot', name: hrCfg.name || '少数派热门', url }],
-      sourceAvatar: avatar,
-      sourceType: 'hotrank',
-      heatLabel,
-      popularityScore: likes * 35 + comments * 20,
-      publishedAt
-    });
-  }
-  return results;
-}
-
-async function fetchProductHuntItems(phCfg, excludeKeywords) {
-  if (!phCfg?.enabled) return [];
-  const xml = await fetchTextSafe(phCfg.url || 'https://www.producthunt.com/feed');
-  if (!xml) return [];
-
-  const limit = typeof phCfg.limit === 'number' ? phCfg.limit : 8;
-  const avatar = isValidAvatar(phCfg.avatarUrl)
-    ? phCfg.avatarUrl.trim()
-    : '/icons/sources/ph.png';
-  const matches = xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [];
-  const candidates = [];
-
-  for (const block of matches) {
-    if (candidates.length >= limit) break;
-    const rawTitle = (block.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '').replace(
-      /<!\[CDATA\[([\s\S]*?)\]\]>/g,
-      '$1'
-    );
-    const rawLink =
-      block.match(/<link[^>]+href=["']([^"']+)["']/i)?.[1] ||
-      block.match(/<link[^>]*>([\s\S]*?)<\/link>/i)?.[1] ||
-      '';
-    const rawDesc = (
-      block.match(/<content[^>]*>([\s\S]*?)<\/content>/i)?.[1] ||
-      block.match(/<description[^>]*>([\s\S]*?)<\/description>/i)?.[1] ||
-      ''
-    ).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
-    const rawDate =
-      block.match(/<published[^>]*>([\s\S]*?)<\/published>/i)?.[1] ||
-      block.match(/<updated[^>]*>([\s\S]*?)<\/updated>/i)?.[1] ||
-      block.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i)?.[1] ||
-      '';
-
-    const origTitle = cleanHtmlText(rawTitle).slice(0, 64);
-    const url = normalizeSafeUrl(rawLink);
-    const plainDesc = cleanHtmlText(rawDesc).replace(/\s*Discussion\s*\|\s*Link\s*$/i, '').trim();
-    if (!origTitle || !url) continue;
-    if (hasBlockedKeyword(`${origTitle} ${plainDesc}`, excludeKeywords)) continue;
-
-    const parsedDate = rawDate ? new Date(rawDate) : new Date();
-    const publishedAt = Number.isNaN(parsedDate.getTime())
-      ? new Date().toISOString()
-      : parsedDate.toISOString();
-
-    candidates.push({ origTitle, plainDesc, url, publishedAt, rank: candidates.length });
-  }
-
-  return Promise.all(
-    candidates.map(async (c) => {
-      const zhTitle = (await translateEnToZhSafe(c.origTitle)) || c.origTitle;
-      const zhDesc = c.plainDesc ? (await translateEnToZhSafe(c.plainDesc)) || c.plainDesc : '';
-      return {
-        id: `ph-${shortUrlHash(c.url)}`,
-        category: 'news',
-        title: `${zhTitle.slice(0, 56)}`,
-        updateSummary: zhDesc ? zhDesc.slice(0, 48) : `Product Hunt 当日热门新品：${c.origTitle}`.slice(0, 48),
-        summary: zhDesc
-          ? `Product Hunt 每日新品精选：${zhDesc.slice(0, 120)}`
-          : `Product Hunt 每日热门新品：${c.origTitle}，点击前往产品主页了解详情。`,
-        keyPoints: [
-          `产品名称：${c.origTitle}`,
-          zhDesc ? `一句话介绍：${zhDesc.slice(0, 100)}` : '来自 Product Hunt 每日新工具榜单推荐。'
-        ],
-        background: '由 Product Hunt 每日榜单自动提取靠前热门产品并补充中文速览。',
-        sources: [{ id: 'src-ph', name: 'Product Hunt 精选', url: c.url }],
-        sourceAvatar: avatar,
-        sourceType: 'ph',
-        heatLabel: `今日榜单 #${c.rank + 1}`,
-        popularityScore: Math.max(200, 1200 - c.rank * 100),
-        publishedAt: c.publishedAt
-      };
-    })
-  );
-}
-
 function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvatars, thresholds) {
   const generated = [];
   const appMinStars = typeof thresholds?.appMinStars === 'number' ? thresholds.appMinStars : 50;
@@ -805,16 +522,22 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
     const stars = typeof app.stars === 'number' ? app.stars : 0;
     const cleanAppSummary = stripEmoji(app.summary || '').slice(0, 34);
 
+    const sizeMb =
+      typeof ch?.sizeBytes === 'number' && ch.sizeBytes > 0
+        ? `${(ch.sizeBytes / (1024 * 1024)).toFixed(1)} MB`
+        : '';
+
     generated.push({
       id: `rel-ios-${app.canonicalId}-${cleanVer || 'latest'}`,
       category: 'app',
       platform: 'ios',
       title: `${stripEmoji(app.name)}${cleanVer ? ` v${cleanVer}` : ''} 发布更新`,
-      updateSummary: `${cleanVer ? `v${cleanVer} · ` : ''}${cleanAppSummary || 'GitHub 开源 iOS 应用新版本'}`.slice(0, 42),
-      summary: `${stripEmoji(app.name)}（iOS）同步新版本${cleanVer ? ` v${cleanVer}` : ''}：${stripEmoji(app.summary || '').slice(0, 95)}`,
+      updateSummary: `${cleanVer ? `v${cleanVer} · ` : ''}${cleanAppSummary || 'GitHub 开源 iOS 应用新版本'}`.slice(0, 48),
+      summary: `${stripEmoji(app.name)}（iOS）同步新版本${cleanVer ? ` v${cleanVer}` : ''}：${stripEmoji(app.summary || '').slice(0, 110)}`,
       keyPoints: [
-        cleanVer ? `最新版本：v${cleanVer}` : 'GitHub 开源版本持续更新',
-        stars > 0 ? `GitHub 热度：${stars.toLocaleString()} Stars` : `应用说明：${cleanAppSummary}`
+        cleanVer ? `当前版本：v${cleanVer}${sizeMb ? ` · 包体 ${sizeMb}` : ''}` : 'GitHub 开源版本持续更新',
+        stars > 0 ? `项目热度：${stars.toLocaleString()} Stars` : `功能摘要：${cleanAppSummary || '开源 iOS 工具'}`,
+        ch?.label ? `发布渠道：${ch.label}，可前往应用页获取直链` : '支持进入应用页核对更新记录与下载直链'
       ],
       background: '按高星热度与发布时间自动追踪热门开源 iOS 应用动态。',
       sources: [
@@ -853,18 +576,24 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
     const stars = typeof app.stars === 'number' ? app.stars : 0;
     const cleanAppSummary = stripEmoji(app.summary || '').slice(0, 34);
 
+    const sizeMb =
+      typeof ch?.sizeBytes === 'number' && ch.sizeBytes > 0
+        ? `${(ch.sizeBytes / (1024 * 1024)).toFixed(1)} MB`
+        : '';
+
     generated.push({
       id: `rel-android-${app.canonicalId}-${cleanVer || String(app.updatedAt).slice(0, 10)}`,
       category: 'app',
       platform: 'android',
       title: `${stripEmoji(app.name)} ${verLabel} 同步动态`,
-      updateSummary: `${verLabel} · ${cleanAppSummary || '安卓高星开源项目维护更新'}`.slice(0, 42),
-      summary: `${stripEmoji(app.name)}（安卓开源）保持活跃维护：${stripEmoji(app.summary || '').slice(0, 95)}`,
+      updateSummary: `${verLabel} · ${cleanAppSummary || '安卓高星开源项目维护更新'}`.slice(0, 48),
+      summary: `${stripEmoji(app.name)}（安卓开源）保持活跃维护：${stripEmoji(app.summary || '').slice(0, 110)}`,
       keyPoints: [
-        `版本与状态：${verLabel}`,
+        `版本与包体：${verLabel}${sizeMb ? ` · ${sizeMb}` : ''}`,
         stars > 0
           ? `GitHub 星标：${stars.toLocaleString()} Stars`
-          : '开源项目直链发布，可在应用页查看历史或一键跳转 Release'
+          : '开源项目直链发布，可在应用页查看历史更新',
+        ch?.label ? `渠道来源：${ch.label}，支持跳转应用页下载` : '点击下方前往应用页获取 APK 直链'
       ],
       background: '按高星热度阈值与最近发布自动追踪安卓高星开源应用。',
       sources: [
@@ -907,14 +636,22 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
     const popScore = Math.round(dockerScore(d));
     const cleanDockerSummary = stripEmoji(d.summary || '');
 
+    const imgSizeMb =
+      typeof d.imageSizeBytes === 'number' && d.imageSizeBytes > 0
+        ? `${(d.imageSizeBytes / (1024 * 1024)).toFixed(1)} MB`
+        : '';
+
     generated.push({
       id: `rel-docker-${d.id}-${String(d.updatedAt).slice(0, 10)}`,
       category: 'docker',
       title: `${stripEmoji(d.name)}${verStr} 容器项目动态`,
-      updateSummary: `${verStr ? `${verStr.trim()} · ` : ''}${cleanDockerSummary}`.slice(0, 42),
+      updateSummary: `${verStr ? `${verStr.trim()} · ` : ''}${cleanDockerSummary}`.slice(0, 48),
       summary: `${stripEmoji(d.summary)}（${stars > 0 ? `${stars.toLocaleString()} Stars` : '开源容器'}${pulls > 0 ? ` / ${pulls.toLocaleString()} 拉取` : ''}）`,
       keyPoints: [
-        `镜像标识：${d.dockerImage || d.name}`,
+        `镜像标识：${d.dockerImage || d.name}${imgSizeMb ? ` · 体积 ${imgSizeMb}` : ''}`,
+        stars > 0 || pulls > 0
+          ? `生态指标：${stars > 0 ? `${stars.toLocaleString()} Stars` : ''}${stars > 0 && pulls > 0 ? ' · ' : ''}${pulls > 0 ? `${formatCompactStat(pulls) || pulls} 次拉取` : ''}`
+          : '持续同步 Docker Hub 最新镜像标签',
         Array.isArray(d.pitfalls) && d.pitfalls[0]
           ? `避坑提醒：${stripEmoji(d.pitfalls[0])}`
           : '可在下方联动私服容器卡一键复制 AI 部署提示词或 Compose。'
@@ -974,14 +711,6 @@ function buildAvatarLookup(cfg, liveTgAvatars) {
     if (isValidAvatar(hr?.avatarUrl)) {
       if (hr.name) bySourceName.set(hr.name, hr.avatarUrl);
     }
-  }
-  if (isValidAvatar(cfg.hnConfig?.avatarUrl)) {
-    bySourceId.set('src-hn', cfg.hnConfig.avatarUrl);
-    bySourceName.set('Hacker News 精选', cfg.hnConfig.avatarUrl);
-  }
-  if (isValidAvatar(cfg.productHuntConfig?.avatarUrl)) {
-    bySourceId.set('src-ph', cfg.productHuntConfig.avatarUrl);
-    bySourceName.set('Product Hunt 精选', cfg.productHuntConfig.avatarUrl);
   }
 
   return { bySourceId, bySourceName, defaultAvatars: cfg.defaultAvatars || {} };
@@ -1188,27 +917,14 @@ async function main() {
     for (const g of parsedGroups) liveNews.push(...g);
   }
 
-  // 3. Software hot rankings (小众软件热榜, 吾爱破解今日热榜, V2EX, GitHub Trending, 少数派热门, HN, PH)
+  // 3. Software hot rankings (小众软件热榜, 吾爱破解今日热榜, V2EX 技术社区)
   const hr = cfg.hotRankSources || {};
-  const [appinnHotItems, pojie52HotItems, v2exHotItems, ghTrendItems, sspaiHotItems, hnItems, phItems] =
-    await Promise.all([
-      fetchAppinnHotItems(hr.appinnHot, allExcludeKeywords),
-      fetchPojie52HotItems(hr.pojie52Hot, allExcludeKeywords, existingItems),
-      fetchV2exHotItems(hr.v2exHot, allExcludeKeywords),
-      fetchGitHubTrendingItems(hr.githubTrending, allExcludeKeywords),
-      fetchSspaiHotItems(hr.sspaiHot, allExcludeKeywords),
-      fetchHackerNewsItems(cfg.hnConfig, thresholds),
-      fetchProductHuntItems(cfg.productHuntConfig, allExcludeKeywords)
-    ]);
-  liveNews.push(
-    ...appinnHotItems,
-    ...pojie52HotItems,
-    ...v2exHotItems,
-    ...ghTrendItems,
-    ...sspaiHotItems,
-    ...hnItems,
-    ...phItems
-  );
+  const [appinnHotItems, pojie52HotItems, v2exHotItems] = await Promise.all([
+    fetchAppinnHotItems(hr.appinnHot, allExcludeKeywords),
+    fetchPojie52HotItems(hr.pojie52Hot, allExcludeKeywords, existingItems),
+    fetchV2exHotItems(hr.v2exHot, allExcludeKeywords)
+  ]);
+  liveNews.push(...appinnHotItems, ...pojie52HotItems, ...v2exHotItems);
 
   // 4. Configured release/dockerhub feeds + popular catalog updates
   const metricsIndex = buildMetricsIndex(iosData, androidData, dockerData);
@@ -1225,7 +941,13 @@ async function main() {
         title: `${gh.ownerRepo.split('/')[1]} v${cleanVersionNumber(info.latestVersion)} 发布更新`,
         updateSummary: `v${cleanVersionNumber(info.latestVersion)} 正式发布，点击查看变更日志或一键获取`,
         summary: `开源项目 ${gh.ownerRepo} 在 GitHub 发布新版本 v${cleanVersionNumber(info.latestVersion)}，可跳转官方 Release 页面核对变更日志。`,
-        keyPoints: [`最新版本：v${cleanVersionNumber(info.latestVersion)}`, '来自 GitHub Releases 官方仓库动态。'],
+        keyPoints: [
+          `最新版本：v${cleanVersionNumber(info.latestVersion)}`,
+          ...(typeof info.stars === 'number' || stat?.stars
+            ? [`GitHub 星标：${(info.stars ?? stat?.stars ?? 0).toLocaleString()} Stars`]
+            : []),
+          '来自 GitHub Releases 官方仓库动态，支持跳转核对变更说明。'
+        ],
         background: '由 GitHub Releases 配置化订阅源自动生成动态提示。',
         sources: [{ id: gh.id, name: gh.name, url: info.releaseUrl }],
         sourceAvatar: isValidAvatar(gh.avatarUrl)
@@ -1254,7 +976,11 @@ async function main() {
         title: `${hub.dockerHubRepo} 容器镜像同步更新`,
         updateSummary: `官方镜像同步构建 · 累计拉取 ${formatCompactStat(pulls) || '活跃'}`,
         summary: `Docker Hub 仓库 ${hub.dockerHubRepo} 推送了最新镜像构建（当前累计拉取 ${pulls.toLocaleString()} 次）。`,
-        keyPoints: [`累计拉取：${pulls.toLocaleString()} 次`, '建议结合只读目录挂载与反代安全使用。'],
+        keyPoints: [
+          `镜像标识：${hub.dockerHubRepo}`,
+          `累计拉取：${pulls.toLocaleString()} 次${stars > 0 ? ` · ${stars.toLocaleString()} Stars` : ''}`,
+          '建议结合只读目录挂载与反代安全使用，前往私服可复制 Compose。'
+        ],
         background: '由 Docker Hub 配置化订阅源监测镜像更新动态。',
         sources: [{ id: hub.id, name: hub.name, url: `https://hub.docker.com/r/${hub.dockerHubRepo}` }],
         sourceAvatar: isValidAvatar(hub.avatarUrl)
@@ -1287,10 +1013,6 @@ async function main() {
     'src-appinn-hot',
     'src-52pojie',
     'src-v2ex-hot',
-    'src-gh-trending',
-    'src-sspai-hot',
-    'src-hn',
-    'src-ph',
     ...enabledRssIds,
     ...enabledTgIds
   ]);
@@ -1379,7 +1101,9 @@ async function main() {
     .slice(0, maxFeedItems);
 
   const latestIdSet = new Set(latestItems.map((x) => x.id));
-  const overflowItems = deduped.filter((x) => !latestIdSet.has(x.id));
+  const overflowItems = deduped.filter(
+    (x) => !latestIdSet.has(x.id) && (x.category !== 'news' || activeNewsSourceIds.has(x.sources?.[0]?.id || ''))
+  );
 
   const archivesSet = new Set(Array.isArray(existingFeed?.archives) ? existingFeed.archives : []);
   const byMonthOverflow = new Map();
@@ -1398,7 +1122,12 @@ async function main() {
     const prevMap = new Map();
     for (const raw of prevArch.items || []) {
       const cleaned = sanitizeFeedItem(raw, avatarLookup, metricsIndex);
-      if (cleaned?.id) prevMap.set(cleaned.id, cleaned);
+      if (
+        cleaned?.id &&
+        (cleaned.category !== 'news' || activeNewsSourceIds.has(cleaned.sources?.[0]?.id || ''))
+      ) {
+        prevMap.set(cleaned.id, cleaned);
+      }
     }
     for (const it of incoming) {
       if (it?.id) prevMap.set(it.id, it);

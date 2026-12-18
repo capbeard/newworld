@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronRight, ExternalLink, RefreshCw, RotateCcw } from 'lucide-react';
 import { fetchFeedArchive, fetchFeedLatest } from '@/lib/data';
-import { STORAGE_CHANGE_EVENT, getDefaultPrefs, getPrefs } from '@/lib/storage';
+import { STORAGE_CHANGE_EVENT, getDefaultPrefs, getFavorites, getPrefs } from '@/lib/storage';
 import { formatRelativeTime } from '@/lib/time';
 import { sanitizeAvatarSrc, sanitizeHttpsUrl, sanitizeSafeHref } from '@/lib/url';
 import {
   FEED_CATEGORY_META,
+  type FavoriteRecord,
   type FeedCategory,
   type FeedItem,
   type UserPrefs
@@ -17,6 +18,15 @@ const FILTER_TABS: Array<{ id: FeedCategory; label: string }> = [
   { id: 'news', label: '科技新闻' },
   { id: 'app', label: '应用动态' },
   { id: 'docker', label: 'Docker 动态' }
+];
+
+const NEWS_SOURCE_ORDER = [
+  '在花科技圈',
+  '小声逼逼',
+  '小众软件热榜',
+  '小众软件推荐',
+  '吾爱破解今日热榜',
+  'V2EX 技术社区'
 ];
 
 type SortMode = 'time' | 'heat';
@@ -35,10 +45,48 @@ function formatCompactCount(num?: number): string | null {
   return num.toLocaleString();
 }
 
-function formatBriefSummary(raw?: string): string {
+function formatBodySummary(raw?: string): string {
   const clean = String(raw || '').replace(/\s+/g, ' ').trim();
   if (!clean) return '';
-  return clean.length > 44 ? `${clean.slice(0, 42)}…` : clean;
+  return clean.length > 120 ? `${clean.slice(0, 118)}…` : clean;
+}
+
+function buildFollowLookup(favs: FavoriteRecord[]): Map<string, { downloaded: boolean }> {
+  const map = new Map<string, { downloaded: boolean }>();
+  for (const f of favs) {
+    const downloaded = Boolean(f.downloadedVersion?.trim());
+    const keys = [f.canonicalId, f.id, f.snapshot.targetId].filter(
+      (k): k is string => Boolean(k && typeof k === 'string')
+    );
+    for (const k of keys) {
+      const prev = map.get(k);
+      if (!prev || (!prev.downloaded && downloaded)) {
+        map.set(k, { downloaded });
+      }
+      const stripped = k.replace(/^(ios|android|docker):/, '');
+      if (stripped !== k) {
+        const prevStripped = map.get(stripped);
+        if (!prevStripped || (!prevStripped.downloaded && downloaded)) {
+          map.set(stripped, { downloaded });
+        }
+      }
+    }
+  }
+  return map;
+}
+
+function getItemFollowState(
+  item: FeedItem,
+  followLookup: Map<string, { downloaded: boolean }>
+): { downloaded: boolean } | null {
+  const candidates = [item.targetId, item.appId].filter(
+    (k): k is string => Boolean(k && typeof k === 'string')
+  );
+  for (const c of candidates) {
+    const hit = followLookup.get(c) || followLookup.get(c.replace(/^(ios|android|docker):/, ''));
+    if (hit) return hit;
+  }
+  return null;
 }
 
 function getSourceBucketKey(item: FeedItem): string {
@@ -76,6 +124,7 @@ function spreadSameSource(sorted: FeedItem[], maxConsecutive = 2): FeedItem[] {
 
 export default function DiscoverFeed() {
   const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
+  const [favorites, setFavorites] = useState<FavoriteRecord[]>([]);
   const [items, setItems] = useState<FeedItem[]>([]);
   const [feedUpdatedAt, setFeedUpdatedAt] = useState<string>('');
   const [archives, setArchives] = useState<string[]>([]);
@@ -86,6 +135,7 @@ export default function DiscoverFeed() {
   const [error, setError] = useState<string | null>(null);
 
   const [selectedCategory, setSelectedCategory] = useState<FeedCategory>('news');
+  const [selectedNewsSource, setSelectedNewsSource] = useState<string>('all');
   const [sortMode, setSortMode] = useState<SortMode>('time');
   const [visibleCount, setVisibleCount] = useState<number>(FEED_PAGE_SIZE);
   const prevItemIdsRef = useRef<Set<string>>(new Set());
@@ -105,6 +155,7 @@ export default function DiscoverFeed() {
 
   const syncLocalState = useCallback(() => {
     setPrefs(getPrefs());
+    setFavorites(getFavorites());
   }, []);
 
   useEffect(() => {
@@ -160,9 +211,37 @@ export default function DiscoverFeed() {
   const activePlatform: 'ios' | 'android' =
     prefs.platform === 'android' ? 'android' : 'ios';
 
+  const followLookup = useMemo(() => buildFollowLookup(favorites), [favorites]);
+
+  const newsSourceOptions = useMemo(() => {
+    const names = new Set<string>();
+    for (const item of items) {
+      if (item.category !== 'news') continue;
+      const srcName = item.sources?.[0]?.name?.trim();
+      if (srcName) names.add(srcName);
+    }
+    return [...names].sort((a, b) => {
+      const ia = NEWS_SOURCE_ORDER.indexOf(a);
+      const ib = NEWS_SOURCE_ORDER.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b);
+    });
+  }, [items]);
+
+  useEffect(() => {
+    if (selectedNewsSource !== 'all' && newsSourceOptions.length > 0 && !newsSourceOptions.includes(selectedNewsSource)) {
+      setSelectedNewsSource('all');
+    }
+  }, [selectedNewsSource, newsSourceOptions]);
+
   const orderedItems = useMemo(() => {
     const filtered = items.filter((item) => {
       if (item.category !== selectedCategory) return false;
+      if (selectedCategory === 'news' && selectedNewsSource !== 'all') {
+        return (item.sources?.[0]?.name?.trim() || '') === selectedNewsSource;
+      }
       if (selectedCategory === 'app') {
         return (item.platform || 'ios') === activePlatform;
       }
@@ -184,7 +263,7 @@ export default function DiscoverFeed() {
       return item.popularityScore ?? 0;
     };
 
-    const sorted = [...filtered].sort((a, b) => {
+    const compareBase = (a: FeedItem, b: FeedItem): number => {
       if (sortMode === 'heat') {
         const heatDiff = getHeatScore(b) - getHeatScore(a);
         if (heatDiff !== 0) return heatDiff;
@@ -193,10 +272,29 @@ export default function DiscoverFeed() {
       const timeDiff = String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''));
       if (timeDiff !== 0) return timeDiff;
       return getHeatScore(b) - getHeatScore(a);
-    });
+    };
 
+    if (selectedCategory === 'app' || selectedCategory === 'docker') {
+      const followed: FeedItem[] = [];
+      const others: FeedItem[] = [];
+      for (const it of filtered) {
+        if (getItemFollowState(it, followLookup)) followed.push(it);
+        else others.push(it);
+      }
+      followed.sort((a, b) => {
+        const fa = getItemFollowState(a, followLookup);
+        const fb = getItemFollowState(b, followLookup);
+        const dlDiff = Number(Boolean(fb?.downloaded)) - Number(Boolean(fa?.downloaded));
+        if (dlDiff !== 0) return dlDiff;
+        return compareBase(a, b);
+      });
+      others.sort(compareBase);
+      return [...spreadSameSource(followed, 2), ...spreadSameSource(others, 2)];
+    }
+
+    const sorted = [...filtered].sort(compareBase);
     return spreadSameSource(sorted, 2);
-  }, [items, selectedCategory, activePlatform, sortMode]);
+  }, [items, selectedCategory, selectedNewsSource, activePlatform, sortMode, followLookup]);
 
   const nextArchiveMonth = useMemo(() => {
     return archives.find((m) => !loadedArchives.includes(m));
@@ -224,7 +322,7 @@ export default function DiscoverFeed() {
 
   useEffect(() => {
     setVisibleCount(FEED_PAGE_SIZE);
-  }, [selectedCategory, activePlatform, sortMode]);
+  }, [selectedCategory, selectedNewsSource, activePlatform, sortMode]);
 
   const displayedItems = useMemo(
     () => orderedItems.slice(0, visibleCount),
@@ -277,9 +375,9 @@ export default function DiscoverFeed() {
 
   return (
     <div className="space-y-3.5">
-      {/* 吸顶三分类筛选栏 + 单按钮排序切换（与 /apps 一致） */}
+      {/* 吸顶三分类筛选栏 + 单按钮排序切换 + 科技新闻二级来源筛选 */}
       <div
-        className="nw-glass sticky top-0 z-20 -mx-4 px-4 py-2.5 border-b"
+        className="nw-glass sticky top-0 z-20 -mx-4 px-4 py-2.5 border-b space-y-2"
         style={{ borderColor: 'var(--nw-border)' }}
       >
         <div className="flex items-center justify-between gap-2">
@@ -326,6 +424,43 @@ export default function DiscoverFeed() {
             {sortMode === 'time' ? '按时间' : '按热度'}
           </button>
         </div>
+
+        {selectedCategory === 'news' && newsSourceOptions.length > 0 && (
+          <div
+            className="flex items-center gap-1.5 overflow-x-auto nw-scroll-hide"
+            aria-label="科技新闻来源筛选"
+          >
+            {(
+              [{ id: 'all', label: '全部来源' }, ...newsSourceOptions.map((n) => ({ id: n, label: n }))]
+            ).map((srcOpt) => {
+              const active = selectedNewsSource === srcOpt.id;
+              return (
+                <button
+                  key={srcOpt.id}
+                  type="button"
+                  onClick={() => setSelectedNewsSource(srcOpt.id)}
+                  className="shrink-0 px-2.5 py-1 rounded-full border text-[11px] transition-colors"
+                  style={
+                    active
+                      ? {
+                          backgroundColor: 'var(--nw-gold-soft)',
+                          borderColor: 'var(--nw-gold-border)',
+                          color: 'var(--nw-gold)',
+                          fontWeight: 600
+                        }
+                      : {
+                          backgroundColor: 'var(--nw-card)',
+                          borderColor: 'var(--nw-border)',
+                          color: 'var(--nw-muted)'
+                        }
+                  }
+                >
+                  {srcOpt.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* 加载骨架屏 */}
@@ -390,7 +525,15 @@ export default function DiscoverFeed() {
             const avatarKey = `avatar-${item.id}`;
             const showAvatar = Boolean(safeAvatar && !hiddenImages[avatarKey]);
             const targetLink = getTargetHref(item);
-            const briefSummary = formatBriefSummary(item.updateSummary || item.summary);
+            const bodySummary = formatBodySummary(item.summary || item.updateSummary);
+            const followState =
+              item.category === 'app' || item.category === 'docker'
+                ? getItemFollowState(item, followLookup)
+                : null;
+            const versionPoints =
+              item.category === 'app' || item.category === 'docker'
+                ? (item.keyPoints || []).filter(Boolean).slice(0, 3)
+                : [];
             const heatBadge =
               item.heatLabel ||
               (item.category === 'app' && formatCompactCount(item.stars)
@@ -402,7 +545,7 @@ export default function DiscoverFeed() {
                     : '');
 
             return (
-              <article key={item.id} className="nw-card border p-4 space-y-2.5">
+              <article key={item.id} className="nw-card border p-4 flex flex-col gap-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 min-w-0 flex-1">
                     <span
@@ -415,6 +558,19 @@ export default function DiscoverFeed() {
                     >
                       {meta.label}
                     </span>
+
+                    {followState && (
+                      <span
+                        className="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border"
+                        style={{
+                          backgroundColor: 'var(--nw-gold-soft)',
+                          borderColor: 'var(--nw-gold-border)',
+                          color: 'var(--nw-gold)'
+                        }}
+                      >
+                        {followState.downloaded ? '已下载' : '已收藏'}
+                      </span>
+                    )}
 
                     {showAvatar ? (
                       <img
@@ -479,15 +635,35 @@ export default function DiscoverFeed() {
                   </div>
                 )}
 
-                <div className="space-y-1">
-                  <h2 className="text-sm font-semibold leading-snug">{item.title}</h2>
-                  {briefSummary && (
+                <div className="space-y-2 flex-1">
+                  <h2 className="text-sm font-semibold leading-snug line-clamp-2">{item.title}</h2>
+                  {bodySummary && (
                     <p
-                      className="text-xs leading-relaxed"
+                      className="text-xs leading-relaxed line-clamp-4 min-h-[3.25rem]"
                       style={{ color: 'var(--nw-muted)' }}
                     >
-                      {briefSummary}
+                      {bodySummary}
                     </p>
+                  )}
+                  {versionPoints.length > 0 && (
+                    <ul
+                      className="rounded-xl border px-3 py-2 space-y-1 text-xs"
+                      style={{
+                        backgroundColor: 'var(--nw-surface)',
+                        borderColor: 'var(--nw-border)',
+                        color: 'var(--nw-muted)'
+                      }}
+                    >
+                      {versionPoints.map((kp, idx) => (
+                        <li key={idx} className="flex items-start gap-1.5 leading-snug">
+                          <span
+                            className="mt-1.5 w-1 h-1 rounded-full shrink-0"
+                            style={{ backgroundColor: 'var(--nw-gold)' }}
+                          />
+                          <span className="line-clamp-1">{kp}</span>
+                        </li>
+                      ))}
+                    </ul>
                   )}
                 </div>
 

@@ -110,10 +110,9 @@ export default function MePanel() {
 
   const [infoModal, setInfoModal] = useState<'about' | 'legal' | null>(null);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [refreshingAll, setRefreshingAll] = useState(false);
   const [customMirrorInput, setCustomMirrorInput] = useState('');
   const [mirrorError, setMirrorError] = useState<string | null>(null);
-  const [customChannelInput, setCustomChannelInput] = useState('');
-  const [tgOverrideError, setTgOverrideError] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const favSectionRef = useRef<HTMLElement | null>(null);
@@ -134,7 +133,6 @@ export default function MePanel() {
     const nextPrefs = getPrefs();
     setPrefs(nextPrefs);
     setCustomMirrorInput(nextPrefs.mirror.customPrefix || '');
-    setCustomChannelInput(nextPrefs.telegramOverride?.channelUrl || '');
     setCustomSources(getCustomSources());
   }, []);
 
@@ -146,6 +144,10 @@ export default function MePanel() {
         setFavSectionOpen(true);
         setOnlyUpdatable(true);
         setOpenFavGroups({ feed: true, app: true, docker: true, other: true });
+      }
+      const sub = params.get('submenu');
+      if (sub === 'prefs' || sub === 'sources' || sub === 'telegram' || sub === 'backup') {
+        setActiveSubmenu(sub);
       }
     } catch {
       // Ignore URLSearchParams errors
@@ -428,32 +430,52 @@ export default function MePanel() {
   const formatObStatus = (status: 'pending' | 'done' | 'skipped') =>
     status === 'done' ? '已完成' : status === 'skipped' ? '已跳过' : '待查看';
 
-  const handleSaveCustomChannel = () => {
-    const ch = customChannelInput.trim();
-    if (ch && !isSafeHttpsUrl(ch)) {
-      setTgOverrideError('自定义频道仅允许 https:// 开头的安全地址');
-      return;
+  const handleRefreshAll = async () => {
+    setRefreshingAll(true);
+    try {
+      const [latestSite, iosRes, androidRes, dockerRes] = await Promise.all([
+        fetchSiteConfig().catch(() => null),
+        favorites.some(
+          (f) =>
+            (f.type === 'app' && !f.canonicalId.startsWith('android:')) ||
+            (f.snapshot.targetId?.startsWith('ios:') ?? false)
+        )
+          ? fetchIosApps(true).catch(() => null)
+          : Promise.resolve(null),
+        favorites.some(
+          (f) =>
+            (f.type === 'app' && f.canonicalId.startsWith('android:')) ||
+            (f.snapshot.targetId?.startsWith('android:') ?? false)
+        )
+          ? fetchAndroidApps(true).catch(() => null)
+          : Promise.resolve(null),
+        favorites.some(
+          (f) => f.type === 'docker' || (f.snapshot.targetId?.startsWith('docker:') ?? false)
+        )
+          ? fetchDockerProjects(true).catch(() => null)
+          : Promise.resolve(null)
+      ]);
+      if (latestSite) setSiteConfig(latestSite);
+      const updates: Record<string, { version?: string; href: string }> = {};
+      for (const app of [...(iosRes?.items || []), ...(androidRes?.items || [])]) {
+        updates[app.canonicalId] = {
+          version: app.latestVersion || app.channels[0]?.version,
+          href: `/apps?app=${encodeURIComponent(app.canonicalId)}`
+        };
+      }
+      for (const proj of dockerRes?.items || []) {
+        updates[proj.canonicalId] = {
+          version: proj.latestVersion,
+          href: `/selfhost?project=${encodeURIComponent(proj.canonicalId)}`
+        };
+      }
+      if (Object.keys(updates).length > 0) {
+        setLatestMap((prev) => ({ ...prev, ...updates }));
+      }
+      showToast('已刷新本地收藏与最新目录对比');
+    } finally {
+      setRefreshingAll(false);
     }
-    setTgOverrideError(null);
-    savePrefs({
-      telegramOverride: {
-        channelUrl: ch,
-        feedbackUrl: ''
-      }
-    });
-    showToast(ch ? '已保存自定义 Telegram 频道' : '已恢复官方默认频道');
-  };
-
-  const handleResetCustomChannel = () => {
-    setTgOverrideError(null);
-    setCustomChannelInput('');
-    savePrefs({
-      telegramOverride: {
-        channelUrl: '',
-        feedbackUrl: ''
-      }
-    });
-    showToast('已恢复官方默认频道');
   };
 
   const handleOpenExport = () => {
@@ -502,14 +524,11 @@ export default function MePanel() {
     showToast(`当前已是最新版本 v${latest.appVersion}`);
   };
 
-  const appVersion = siteConfig?.appVersion || '1.6.0';
+  const appVersion = siteConfig?.appVersion || '1.7.0';
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig?.repoUrl);
   const safeGroupUrl = sanitizeHttpsUrl(
     siteConfig?.telegramGroupUrl || siteConfig?.telegramFeedbackUrl
   );
-  const officialChannelUrl = sanitizeHttpsUrl(siteConfig?.telegramChannelUrl);
-  const customChannelUrl = sanitizeHttpsUrl(prefs.telegramOverride?.channelUrl);
-  const effectiveChannelUrl = customChannelUrl || officialChannelUrl;
 
   const botHandle = (siteConfig?.telegramBotUsername || '')
     .replace(/^@/, '')
@@ -949,7 +968,7 @@ export default function MePanel() {
         >
           <span className="inline-flex items-center gap-2.5 min-w-0">
             <Bell size={15} style={{ color: 'var(--nw-muted)' }} className="shrink-0" />
-            <span className="font-medium text-sm">Telegram 提醒与频道</span>
+            <span className="font-medium text-sm">提醒更新</span>
           </span>
           <span className="inline-flex items-center gap-1.5 shrink-0" style={{ color: 'var(--nw-muted)' }}>
             <span>{prefs.botRemindersEnabled ? '已绑定' : '未绑定'}</span>
@@ -974,7 +993,7 @@ export default function MePanel() {
         </button>
       </section>
 
-      {/* 4. 标准 App 入口：加入群组 / 官方频道 / 关于 / 检查更新 / 协议隐私 / 开源仓库 */}
+      {/* 4. 标准 App 入口：加入群组 / 关于 / 检查更新 / 协议隐私 / 开源仓库 */}
       <section
         className="nw-card border divide-y text-xs overflow-hidden"
         style={{ borderColor: 'var(--nw-border)' }}
@@ -1003,32 +1022,6 @@ export default function MePanel() {
               <span>加入 Telegram 群组</span>
             </span>
             <span style={{ color: 'var(--nw-muted)' }}>待站长填地址</span>
-          </div>
-        )}
-
-        {effectiveChannelUrl ? (
-          <a
-            href={effectiveChannelUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full px-4 py-3 flex items-center justify-between gap-2"
-            style={{ borderColor: 'var(--nw-border)' }}
-          >
-            <span className="font-medium">Telegram 官方频道</span>
-            <span className="inline-flex items-center gap-1.5" style={{ color: 'var(--nw-muted)' }}>
-              <span>{customChannelUrl ? '自定义覆盖' : '官方默认'}</span>
-              <ExternalLink size={13} />
-            </span>
-          </a>
-        ) : (
-          <div
-            className="w-full px-4 py-3 flex items-center justify-between gap-2"
-            style={{ borderColor: 'var(--nw-border)' }}
-          >
-            <span className="font-medium">Telegram 官方频道</span>
-            <span style={{ color: 'var(--nw-muted)' }}>
-              {siteConfig?.telegramNote || '待站长确认'}
-            </span>
           </div>
         )}
 
@@ -1116,7 +1109,7 @@ export default function MePanel() {
                   : activeSubmenu === 'sources'
                     ? `我的软件源（${customSources.length}）`
                     : activeSubmenu === 'telegram'
-                      ? 'Telegram 提醒与频道'
+                      ? '提醒更新'
                       : '备份与恢复'}
               </h3>
               <button
@@ -1542,60 +1535,6 @@ export default function MePanel() {
                     )}
                   </div>
                 </div>
-
-                <div
-                  className="pt-3 border-t space-y-2"
-                  style={{ borderColor: 'var(--nw-border)' }}
-                >
-                  <div className="text-sm font-semibold">自定义 Telegram 频道</div>
-                  <p style={{ color: 'var(--nw-muted)' }}>
-                    留空默认使用官方频道（{officialChannelUrl || siteConfig?.telegramNote || '待站长确认'}）
-                  </p>
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="url"
-                      value={customChannelInput}
-                      onChange={(e) => {
-                        setCustomChannelInput(e.target.value);
-                        if (tgOverrideError) setTgOverrideError(null);
-                      }}
-                      placeholder="https://t.me/your_channel"
-                      className="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl border outline-none"
-                      style={{
-                        backgroundColor: 'var(--nw-bg)',
-                        borderColor: 'var(--nw-border)',
-                        color: 'var(--nw-text)'
-                      }}
-                    />
-                    <button
-                      type="button"
-                      onClick={handleSaveCustomChannel}
-                      className="shrink-0 px-3 py-1.5 rounded-xl border font-medium"
-                      style={{
-                        backgroundColor: 'var(--nw-surface)',
-                        borderColor: 'var(--nw-border)',
-                        color: 'var(--nw-text)'
-                      }}
-                    >
-                      保存
-                    </button>
-                    {customChannelUrl && (
-                      <button
-                        type="button"
-                        onClick={handleResetCustomChannel}
-                        className="shrink-0 px-2.5 py-1.5 rounded-xl border"
-                        style={{
-                          backgroundColor: 'var(--nw-bg)',
-                          borderColor: 'var(--nw-border)',
-                          color: 'var(--nw-muted)'
-                        }}
-                      >
-                        默认
-                      </button>
-                    )}
-                  </div>
-                  {tgOverrideError && <p style={{ color: '#f87171' }}>{tgOverrideError}</p>}
-                </div>
               </div>
             )}
 
@@ -1691,6 +1630,22 @@ export default function MePanel() {
           />
         </Suspense>
       )}
+
+      {/* 右下角圆形悬浮刷新按钮 */}
+      <button
+        type="button"
+        onClick={() => void handleRefreshAll()}
+        disabled={refreshingAll}
+        aria-label="刷新我的数据"
+        title="刷新本地收藏与最新目录对比"
+        className="fixed right-[max(1rem,calc(50%-224px))] bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-30 w-11 h-11 rounded-full nw-glass border flex items-center justify-center shadow-lg transition-transform active:scale-95 disabled:opacity-60"
+        style={{
+          borderColor: 'var(--nw-border)',
+          color: refreshingAll ? 'var(--nw-gold)' : 'var(--nw-text)'
+        }}
+      >
+        <RefreshCw size={17} className={refreshingAll ? 'animate-spin' : ''} />
+      </button>
 
       {toastMsg && (
         <div

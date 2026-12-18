@@ -569,21 +569,6 @@ export default function AppsHub() {
             );
           })}
         </div>
-
-        <button
-          type="button"
-          onClick={() => void loadData(true, platform)}
-          disabled={refreshing}
-          aria-label="刷新应用列表"
-          className="shrink-0 p-1.5 rounded-full border disabled:opacity-60"
-          style={{
-            backgroundColor: 'var(--nw-card)',
-            borderColor: 'var(--nw-border)',
-            color: 'var(--nw-muted)'
-          }}
-        >
-          <RefreshCw size={13} className={refreshing ? 'animate-spin' : ''} />
-        </button>
       </div>
 
       {/* 站内搜索 + GitHub 公开搜索栏 */}
@@ -1020,6 +1005,22 @@ export default function AppsHub() {
           />
         </Suspense>
       )}
+
+      {/* 右下角圆形悬浮刷新按钮 */}
+      <button
+        type="button"
+        onClick={() => void loadData(true, platform)}
+        disabled={refreshing}
+        aria-label="刷新应用列表"
+        title="刷新应用列表"
+        className="fixed right-[max(1rem,calc(50%-224px))] bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-30 w-11 h-11 rounded-full nw-glass border flex items-center justify-center shadow-lg transition-transform active:scale-95 disabled:opacity-60"
+        style={{
+          borderColor: 'var(--nw-border)',
+          color: refreshing ? 'var(--nw-gold)' : 'var(--nw-text)'
+        }}
+      >
+        <RefreshCw size={17} className={refreshing ? 'animate-spin' : ''} />
+      </button>
 
       {toastMsg && (
         <div
