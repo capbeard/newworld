@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronRight,
   Copy,
@@ -38,6 +38,8 @@ import {
   type UserPrefs
 } from '@/types/contract';
 
+const FEED_PAGE_SIZE = 20;
+
 const FILTER_TABS: Array<{ id: 'all' | FeedCategory; label: string }> = [
   { id: 'all', label: '全部' },
   { id: 'news', label: '科技新闻' },
@@ -67,6 +69,10 @@ export default function DiscoverFeed() {
   const [error, setError] = useState<string | null>(null);
 
   const [selectedCategory, setSelectedCategory] = useState<'all' | FeedCategory>('all');
+  const [visibleCount, setVisibleCount] = useState<number>(FEED_PAGE_SIZE);
+  const [refreshNote, setRefreshNote] = useState<string | null>(null);
+  const prevItemIdsRef = useRef<Set<string>>(new Set());
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const [favoriteKeys, setFavoriteKeys] = useState<Set<string>>(() => new Set());
   const [popId, setPopId] = useState<string | null>(null);
   const [activeItem, setActiveItem] = useState<FeedItem | null>(null);
@@ -117,11 +123,19 @@ export default function DiscoverFeed() {
           fetchAndroidApps(bypassCache).catch(() => null),
           fetchDockerProjects(bypassCache).catch(() => null)
         ]);
+        const prevIds = prevItemIdsRef.current;
+        const addedCount =
+          bypassCache && prevIds.size > 0
+            ? data.items.filter((x) => !prevIds.has(x.id)).length
+            : 0;
+
         setSiteConfig(cfg);
         setItems(data.items);
+        prevItemIdsRef.current = new Set(data.items.map((x) => x.id));
         setFeedUpdatedAt(data.updatedAt || new Date().toISOString());
         setArchives(data.archives);
         setLoadedArchives([]);
+        setVisibleCount(FEED_PAGE_SIZE);
 
         const nextApps: Record<string, AppEntry> = {};
         for (const a of [...(iosRes?.items || []), ...(androidRes?.items || [])]) {
@@ -136,7 +150,10 @@ export default function DiscoverFeed() {
         setDockerById(nextDocker);
 
         if (bypassCache) {
-          showToast('已刷新最新信息流');
+          const msg =
+            addedCount > 0 ? `已刷新，新增 ${addedCount} 条动态` : '已是最新，暂无新增动态';
+          setRefreshNote(msg);
+          showToast(msg);
         }
       } catch (err) {
         setError(err instanceof Error ? err.message : '加载信息流失败');
@@ -233,7 +250,7 @@ export default function DiscoverFeed() {
     return archives.find((m) => !loadedArchives.includes(m));
   }, [archives, loadedArchives]);
 
-  const handleLoadArchive = async () => {
+  const handleLoadArchive = useCallback(async () => {
     if (!nextArchiveMonth || loadingArchive) return;
     setLoadingArchive(true);
     try {
@@ -241,15 +258,56 @@ export default function DiscoverFeed() {
       setItems((prev) => {
         const seen = new Set(prev.map((x) => x.id));
         const extra = res.items.filter((x) => !seen.has(x.id));
+        for (const x of extra) prevItemIdsRef.current.add(x.id);
         return [...prev, ...extra];
       });
       setLoadedArchives((prev) => [...prev, nextArchiveMonth]);
+      setVisibleCount((prev) => prev + FEED_PAGE_SIZE);
     } catch (err) {
       showToast(err instanceof Error ? err.message : '加载归档失败');
     } finally {
       setLoadingArchive(false);
     }
-  };
+  }, [nextArchiveMonth, loadingArchive, showToast]);
+
+  useEffect(() => {
+    setVisibleCount(FEED_PAGE_SIZE);
+  }, [selectedCategory, activePlatform]);
+
+  const displayedItems = useMemo(
+    () => orderedItems.list.slice(0, visibleCount),
+    [orderedItems.list, visibleCount]
+  );
+  const hasMoreLocal = visibleCount < orderedItems.list.length;
+
+  useEffect(() => {
+    const el = loadMoreRef.current;
+    if (!el || loading || error) return;
+    if (!hasMoreLocal && !nextArchiveMonth) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting) return;
+        if (visibleCount < orderedItems.list.length) {
+          setVisibleCount((prev) => prev + FEED_PAGE_SIZE);
+        } else if (nextArchiveMonth && !loadingArchive) {
+          void handleLoadArchive();
+        }
+      },
+      { rootMargin: '240px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [
+    loading,
+    error,
+    hasMoreLocal,
+    nextArchiveMonth,
+    visibleCount,
+    orderedItems.list.length,
+    loadingArchive,
+    handleLoadArchive
+  ]);
 
   const getTargetHref = (item: FeedItem): { href: string; label: string } | null => {
     const tid = item.targetId || item.appId;
@@ -509,14 +567,15 @@ export default function DiscoverFeed() {
         </button>
       </div>
 
-      {!loading && !error && (feedUpdatedAt || orderedItems.pinnedCount > 0) && (
+      {!loading && !error && (feedUpdatedAt || orderedItems.pinnedCount > 0 || refreshNote) && (
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs" style={{ color: 'var(--nw-muted)' }}>
           {feedUpdatedAt ? (
             <span>
               数据更新：{formatRelativeTime(feedUpdatedAt)}（{formatShortDate(feedUpdatedAt)}）
+              {refreshNote ? ` · ${refreshNote}` : ''}
             </span>
           ) : (
-            <span />
+            <span>{refreshNote || ''}</span>
           )}
           {orderedItems.pinnedCount > 0 && (
             <span>已优先置顶 {orderedItems.pinnedCount} 条收藏动态</span>
@@ -586,7 +645,7 @@ export default function DiscoverFeed() {
       {/* 信息流卡片列表 */}
       {!loading && !error && orderedItems.list.length > 0 && (
         <div className="space-y-2.5">
-          {orderedItems.list.map((item) => {
+          {displayedItems.map((item) => {
             const meta = FEED_CATEGORY_META[item.category] || FEED_CATEGORY_META.news;
             const isFav = isItemFav(item);
             const primarySource = item.sources[0];
@@ -747,21 +806,40 @@ export default function DiscoverFeed() {
             );
           })}
 
-          {nextArchiveMonth && (
-            <button
-              type="button"
-              onClick={() => void handleLoadArchive()}
-              disabled={loadingArchive}
-              className="w-full py-2.5 rounded-2xl border text-xs font-medium disabled:opacity-60"
-              style={{
-                backgroundColor: 'var(--nw-card)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-muted)'
-              }}
-            >
-              {loadingArchive ? '正在加载归档...' : `加载更早月份（${nextArchiveMonth}）`}
-            </button>
-          )}
+          <div ref={loadMoreRef} className="pt-1">
+            {hasMoreLocal ? (
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + FEED_PAGE_SIZE)}
+                className="w-full py-2.5 rounded-2xl border text-xs font-medium"
+                style={{
+                  backgroundColor: 'var(--nw-card)',
+                  borderColor: 'var(--nw-border)',
+                  color: 'var(--nw-muted)'
+                }}
+              >
+                加载更多动态（已展示 {displayedItems.length} / {orderedItems.list.length} 条）
+              </button>
+            ) : nextArchiveMonth ? (
+              <button
+                type="button"
+                onClick={() => void handleLoadArchive()}
+                disabled={loadingArchive}
+                className="w-full py-2.5 rounded-2xl border text-xs font-medium disabled:opacity-60"
+                style={{
+                  backgroundColor: 'var(--nw-card)',
+                  borderColor: 'var(--nw-border)',
+                  color: 'var(--nw-muted)'
+                }}
+              >
+                {loadingArchive ? '正在加载归档...' : `下拉或点击加载更早归档（${nextArchiveMonth}）`}
+              </button>
+            ) : (
+              <p className="text-center py-2 text-xs" style={{ color: 'var(--nw-muted)' }}>
+                已展示全部 {orderedItems.list.length} 条动态
+              </p>
+            )}
+          </div>
         </div>
       )}
 

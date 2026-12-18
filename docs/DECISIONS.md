@@ -65,3 +65,10 @@
 - 配套服务参考与 IPA 脱钩：`svc-proxy-ios` 从应用「精选」移入「功能增强」底部；功能增强分「代理脚本仓库 / 网络聚合」两类且仅收签到自动化、去广告、网络优化
 - 我的页频率重排与反馈降门槛：按高频到低频重排卡片（概览 → 收藏含「动态」筛选与详情回顾 → 平台 → 镜像 → 软件源 → 提醒 → 引导 → 备份 → 外观 → 自定义频道 → 标准入口），反馈改为「加入 Telegram 群组」按钮并保留仅频道自定义覆盖
 - 软件源公开预设：仅预置公开 GitHub 开源源（`capbeard lcsign.json`、`AltGallery`），严禁写入任何私有 `100.x` 地址
+
+## 2026-12-18 内容扩充定稿（v1.2.0）
+- 信息流每日扩源与分层归档：`sources.config.json` 启用 10 个科技 RSS 源、TG 双公开频道（`zaihuapd` / `me888888888888` 上限提至 15 条/频道）、Hacker News Top Stories 与 Product Hunt 精选中文速览，以及基于 iOS/安卓/Docker 全目录最新版本动态；`latest.json` 上限 80 条（确保日更 50+），超出自动按月沉淀至 `public/data/feed/archive/YYYY-MM.json`。
+- 三端列表分页懒加载与无限滚动：发现页、应用页、私服页统一采用首屏 20 条分页渲染 + `IntersectionObserver` 无限滚动触底加载（发现页滚到底自动衔接历史月份归档），保留手动「加载更多」兜底按钮；发现页手动刷新对比前后条目 ID，提示「新增 N 条动态」或「已是最新，暂无新增动态」。
+- 应用目录百款扩充与零认证防限流：iOS 目录合并 `lcsign.json` 与 `AltGallery` 开源 GitHub 直链应用扩展至 100+ 款（保持 LCSign 不自动标官方），安卓目录扩展至 55+ 款开源高星应用（严格 `featured: false`），管线使用 GitHub Search 批量仓库查询（8 仓库/次）同步真实星标与更新时间，兼顾无 Token 本地运行与 Actions 高频调度。
+- 私服 50+ 六类补齐：`docker.json` 扩展至 58 款开源容器，保证 `media`/`proxy`/`ai`/`storage`/`smarthome`/`ops` 六大用途每类均不少于 9 款，全员维持真实星标、Docker Hub 拉取量与官方镜像徽章。
+- 每小时自动化调度与故障告警：`.github/workflows/sync-data.yml` 调整为每小时 `15 * * * *` 执行，保留无 diff 跳过提交守卫，新增 `if: failure()` Telegram 告警步骤（`alert-failure.mjs`）推送异常至站长官方频道 `t.me/newworld_app`。

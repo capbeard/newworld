@@ -62,6 +62,8 @@ import {
 
 type AppsTab = 'trending' | 'curated' | 'sources' | 'enhancements';
 
+const APPS_PAGE_SIZE = 20;
+
 const CHANNEL_KIND_LABELS: Record<Channel['kind'], string> = {
   official: '官方发布',
   altsource: 'AltSource / 订阅源',
@@ -107,6 +109,8 @@ export default function AppsHub() {
   const [activeTab, setActiveTab] = useState<AppsTab>('trending');
   const [selectedCategory, setSelectedCategory] = useState<'all' | AppCategory>('all');
   const [sortBy, setSortBy] = useState<'stars' | 'updated'>('stars');
+  const [visibleCount, setVisibleCount] = useState<number>(APPS_PAGE_SIZE);
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const [enhGroup, setEnhGroup] = useState<'all' | EnhancementGroup>('all');
   const [selectedPresets, setSelectedPresets] = useState<Record<string, boolean>>({});
   const [addingPresets, setAddingPresets] = useState(false);
@@ -322,6 +326,38 @@ export default function AppsHub() {
     const sorted = sortBy === 'updated' ? sortAppsByUpdatedAt(base) : base;
     return sorted.filter(matchesCategoryAndSearch);
   }, [apps, sortBy, matchesCategoryAndSearch]);
+
+  useEffect(() => {
+    setVisibleCount(APPS_PAGE_SIZE);
+  }, [activeTab, platform, selectedCategory, sortBy, debouncedQuery]);
+
+  const activeAppList = activeTab === 'curated' ? curatedApps : trendingApps;
+  const displayedTrendingApps = useMemo(
+    () => trendingApps.slice(0, visibleCount),
+    [trendingApps, visibleCount]
+  );
+  const displayedCuratedApps = useMemo(
+    () => curatedApps.slice(0, visibleCount),
+    [curatedApps, visibleCount]
+  );
+  const hasMoreApps =
+    (activeTab === 'trending' || activeTab === 'curated') &&
+    visibleCount < activeAppList.length;
+
+  useEffect(() => {
+    const el = loadMoreRef.current;
+    if (!el || loading || error || !hasMoreApps) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((prev) => prev + APPS_PAGE_SIZE);
+        }
+      },
+      { rootMargin: '240px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [loading, error, hasMoreApps]);
 
   const visibleEnhancements = useMemo(() => {
     if (enhGroup === 'all') return enhancements;
@@ -1058,7 +1094,29 @@ export default function AppsHub() {
               )}
             </div>
           ) : (
-            trendingApps.map(renderAppCard)
+            <>
+              {displayedTrendingApps.map(renderAppCard)}
+              <div ref={loadMoreRef} className="pt-1">
+                {visibleCount < trendingApps.length ? (
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => prev + APPS_PAGE_SIZE)}
+                    className="w-full py-2.5 rounded-2xl border text-xs font-medium"
+                    style={{
+                      backgroundColor: 'var(--nw-card)',
+                      borderColor: 'var(--nw-border)',
+                      color: 'var(--nw-muted)'
+                    }}
+                  >
+                    加载更多应用（已展示 {displayedTrendingApps.length} / {trendingApps.length} 款）
+                  </button>
+                ) : (
+                  <p className="text-center py-2 text-xs" style={{ color: 'var(--nw-muted)' }}>
+                    已展示全部 {trendingApps.length} 款应用
+                  </p>
+                )}
+              </div>
+            </>
           )}
         </div>
       )}
@@ -1081,7 +1139,29 @@ export default function AppsHub() {
               暂无匹配精选应用，可查看「高星热门」或搜索 GitHub。
             </div>
           ) : (
-            curatedApps.map(renderAppCard)
+            <>
+              {displayedCuratedApps.map(renderAppCard)}
+              <div ref={loadMoreRef} className="pt-1">
+                {visibleCount < curatedApps.length ? (
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => prev + APPS_PAGE_SIZE)}
+                    className="w-full py-2.5 rounded-2xl border text-xs font-medium"
+                    style={{
+                      backgroundColor: 'var(--nw-card)',
+                      borderColor: 'var(--nw-border)',
+                      color: 'var(--nw-muted)'
+                    }}
+                  >
+                    加载更多精选应用（已展示 {displayedCuratedApps.length} / {curatedApps.length} 款）
+                  </button>
+                ) : (
+                  <p className="text-center py-2 text-xs" style={{ color: 'var(--nw-muted)' }}>
+                    已展示全部 {curatedApps.length} 款精选应用
+                  </p>
+                )}
+              </div>
+            </>
           )}
         </div>
       )}

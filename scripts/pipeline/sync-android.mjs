@@ -2,8 +2,12 @@ import path from 'node:path';
 import {
   DATA_DIR,
   PIPELINE_DIR,
-  fetchGitHubMetrics,
+  classifyAppCategoryNode,
+  fetchGitHubBatchRepos,
+  fetchGitHubLatestReleaseOnly,
   readJsonSafe,
+  sleep,
+  stripEmoji,
   writeJsonPretty
 } from './lib.mjs';
 
@@ -20,39 +24,64 @@ async function main() {
   );
 
   const nowIso = new Date().toISOString();
+  const repoList = cfg.android.map((s) => s.githubOwnerRepo).filter(Boolean);
+  const ghBatch = await fetchGitHubBatchRepos(repoList, 8);
+
+  // When running with GITHUB_TOKEN in CI, enrich all .apk direct release links.
+  // Locally without token, enrich items missing a version up to 16 calls to avoid 60/hr limit.
+  const hasToken = Boolean(process.env.GITHUB_TOKEN);
+  let releaseCalls = 0;
+  const maxLocalReleaseCalls = 16;
+
   const nextItems = [];
-  let syncedCount = 0;
+  let starsSynced = 0;
+  let apkSynced = 0;
 
   for (const spec of cfg.android) {
     const prev = prevMap.get(spec.canonicalId) || {};
     const prevChannel = Array.isArray(prev.channels) ? prev.channels[0] : null;
-    const gh = await fetchGitHubMetrics(spec.githubOwnerRepo, 'apk');
-    if (gh && typeof gh.stars === 'number') syncedCount += 1;
+    const ghRepo = ghBatch.get(String(spec.githubOwnerRepo || '').toLowerCase());
+
+    let rel = null;
+    const needRelease = hasToken || (!prev.latestVersion && releaseCalls < maxLocalReleaseCalls);
+    if (spec.githubOwnerRepo && needRelease) {
+      rel = await fetchGitHubLatestReleaseOnly(spec.githubOwnerRepo, 'apk');
+      releaseCalls += 1;
+      if (hasToken && releaseCalls % 8 === 0) await sleep(200);
+    }
+
+    const stars = typeof ghRepo?.stars === 'number'
+      ? ghRepo.stars
+      : typeof prev.stars === 'number'
+        ? prev.stars
+        : undefined;
+    if (typeof stars === 'number') starsSynced += 1;
 
     const url =
-      gh?.assetUrl ||
-      gh?.releaseUrl ||
+      rel?.assetUrl ||
+      rel?.releaseUrl ||
       prevChannel?.url ||
       `https://github.com/${spec.githubOwnerRepo}/releases`;
     const isApk = /\.apk($|\?)/i.test(url);
-    const version = gh?.latestVersion || prev.latestVersion || prevChannel?.version;
-    const updatedAt = gh?.updatedAt || prev.updatedAt || nowIso;
+    if (isApk) apkSynced += 1;
+
+    const version = rel?.latestVersion || prev.latestVersion || prevChannel?.version;
+    const updatedAt = rel?.updatedAt || ghRepo?.pushedAt || prev.versionDate || prev.updatedAt || nowIso;
+    const cleanName = stripEmoji(spec.name);
+    const cleanSummary = stripEmoji(spec.summary);
 
     nextItems.push({
       canonicalId: spec.canonicalId,
       platform: 'android',
-      name: spec.name,
+      name: cleanName,
       bundleId: spec.bundleId,
-      summary: spec.summary,
-      category: spec.category,
+      summary: cleanSummary,
+      category: classifyAppCategoryNode(cleanName, cleanSummary, spec.category),
       // Android side strictly has no editorial picks or official endorsement
       featured: false,
       isOfficial: true,
-      ...(typeof gh?.stars === 'number'
-        ? { stars: gh.stars }
-        : typeof prev.stars === 'number'
-          ? { stars: prev.stars }
-          : {}),
+      ...(typeof stars === 'number' ? { stars } : {}),
+      versionDate: updatedAt,
       updatedAt,
       ...(version ? { latestVersion: version } : {}),
       minOsVersion: spec.minOsVersion,
@@ -62,11 +91,14 @@ async function main() {
           action: isApk ? 'apk' : 'page',
           label: isApk ? 'GitHub 官方发布' : 'GitHub Releases 列表',
           url,
-          releaseUrl: gh?.releaseUrl || prevChannel?.releaseUrl || `https://github.com/${spec.githubOwnerRepo}/releases`,
+          releaseUrl:
+            rel?.releaseUrl ||
+            prevChannel?.releaseUrl ||
+            `https://github.com/${spec.githubOwnerRepo}/releases`,
           ...(version ? { version } : {}),
           releasedAt: updatedAt,
-          ...(typeof gh?.assetSize === 'number'
-            ? { sizeBytes: gh.assetSize }
+          ...(typeof rel?.assetSize === 'number'
+            ? { sizeBytes: rel.assetSize }
             : typeof prevChannel?.sizeBytes === 'number'
               ? { sizeBytes: prevChannel.sizeBytes }
               : {}),
@@ -77,14 +109,15 @@ async function main() {
     });
   }
 
-  const payload = {
+  await writeJsonPretty(targetPath, {
     version: 3,
     updatedAt: nowIso,
     items: nextItems
-  };
+  });
 
-  await writeJsonPretty(targetPath, payload);
-  console.log(`[sync-android] wrote ${nextItems.length} Android apps (GitHub synced: ${syncedCount})`);
+  console.log(
+    `[sync-android] wrote ${nextItems.length} Android apps (stars synced: ${starsSynced}, APK direct: ${apkSynced})`
+  );
 }
 
 main().catch((err) => {

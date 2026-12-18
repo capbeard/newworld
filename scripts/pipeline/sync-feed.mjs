@@ -2,38 +2,58 @@ import path from 'node:path';
 import {
   DATA_DIR,
   PIPELINE_DIR,
+  extractGitHubOwnerRepo,
   fetchDockerHubMetrics,
   fetchGitHubMetrics,
+  fetchJsonSafe,
   fetchTextSafe,
   readJsonSafe,
+  stripEmoji,
+  translateEnToZhSafe,
   writeJsonPretty
 } from './lib.mjs';
 
 function decodeHtmlEntities(str) {
-  return str
-    .replace(/<br\s*\/?>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&nbsp;/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return stripEmoji(
+    String(str || '')
+      .replace(/<br\s*\/?>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&#x27;/g, "'")
+      .replace(/&nbsp;/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+  );
+}
+
+function normalizeSafeUrl(rawUrl) {
+  let u = decodeHtmlEntities(rawUrl).trim();
+  if (u.startsWith('http://www.ruanyifeng.com/')) {
+    u = u.replace(/^http:\/\//i, 'https://');
+  }
+  return u.startsWith('https://') ? u : '';
+}
+
+function hasAdKeyword(text, adKeywords) {
+  if (!text) return false;
+  return adKeywords.some((kw) => kw && text.includes(kw));
 }
 
 function summarizePostText(rawText) {
-  const clean = rawText.replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
+  const clean = stripEmoji(rawText.replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim());
   const sentences = clean
     .split(/(?<=[。！？!?])/)
     .map((s) => s.trim())
     .filter((s) => s.length >= 6);
 
   const first = sentences[0] || clean.slice(0, 48);
-  const title = first.replace(/[。！？!?]+$/, '').slice(0, 38) || '频道动态速览';
+  const title = first.replace(/[。！？!?]+$/, '').slice(0, 44) || '频道动态速览';
   const summary = sentences.slice(0, 3).join('').slice(0, 140) || clean.slice(0, 140);
-  const keyPoints = sentences.slice(0, 3).map((s) => s.slice(0, 80));
+  const keyPoints = sentences.slice(0, 3).map((s) => s.slice(0, 90));
   if (keyPoints.length < 2) {
     keyPoints.push('原文已保留外部来源跳转，可在底部点击前往原帖核对上下文。');
   }
@@ -66,8 +86,8 @@ function parseTelegramChannelHtml(html, channel, adKeywords) {
     const postPath = postMatch[1];
     const postUrl = `https://t.me/${postPath}`;
     const plain = decodeHtmlEntities(textMatch[1]);
-    if (plain.length < 28) continue;
-    if (adKeywords.some((kw) => plain.includes(kw))) continue;
+    if (plain.length < 24) continue;
+    if (hasAdKeyword(plain, adKeywords)) continue;
 
     const { title, summary, keyPoints, background } = summarizePostText(plain);
     const publishedAt = timeMatch?.[1] || new Date().toISOString();
@@ -92,47 +112,57 @@ function parseTelegramChannelHtml(html, channel, adKeywords) {
     });
   }
 
-  return results.slice(-6).reverse();
+  return results.slice(-15).reverse();
 }
 
-function parseRssFeedXml(xml, feedCfg, adKeywords) {
+function parseRssFeedXml(xml, feedCfg, adKeywords, limit = 5) {
   if (!xml) return [];
   const matches = xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [];
   const parsed = [];
-  for (const block of matches.slice(0, 6)) {
-    const rawTitle = (block.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
+  for (const block of matches) {
+    if (parsed.length >= limit) break;
+    const rawTitle = (block.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '').replace(
+      /<!\[CDATA\[([\s\S]*?)\]\]>/g,
+      '$1'
+    );
     const rawLink =
-      block.match(/<link[^>]+href="([^"]+)"/i)?.[1] ||
+      block.match(/<link[^>]+href=["']([^"']+)["']/i)?.[1] ||
       block.match(/<link[^>]*>([\s\S]*?)<\/link>/i)?.[1] ||
       '';
     const rawDesc = (
       block.match(/<description[^>]*>([\s\S]*?)<\/description>/i)?.[1] ||
       block.match(/<summary[^>]*>([\s\S]*?)<\/summary>/i)?.[1] ||
+      block.match(/<content[^>]*>([\s\S]*?)<\/content>/i)?.[1] ||
       ''
     ).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
     const rawDate =
       block.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i)?.[1] ||
+      block.match(/<published[^>]*>([\s\S]*?)<\/published>/i)?.[1] ||
       block.match(/<updated[^>]*>([\s\S]*?)<\/updated>/i)?.[1] ||
       '';
 
-    const title = decodeHtmlEntities(rawTitle).slice(0, 44);
-    const url = decodeHtmlEntities(rawLink).trim();
+    const title = decodeHtmlEntities(rawTitle).slice(0, 56);
+    const url = normalizeSafeUrl(rawLink.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1'));
     const plain = decodeHtmlEntities(rawDesc);
-    if (!title || !url.startsWith('https://')) continue;
-    if (adKeywords.some((kw) => title.includes(kw) || plain.includes(kw))) continue;
+    if (!title || !url) continue;
+    if (hasAdKeyword(`${title} ${plain}`, adKeywords)) continue;
 
     const parsedDate = rawDate ? new Date(rawDate) : new Date();
     const publishedAt = Number.isNaN(parsedDate.getTime())
       ? new Date().toISOString()
       : parsedDate.toISOString();
 
+    const summary = plain.slice(0, 140) || `${feedCfg.name}最新科技动态：${title}`;
     parsed.push({
-      id: `rss-${feedCfg.id}-${Buffer.from(url).toString('base64').slice(0, 12)}`,
+      id: `rss-${feedCfg.id}-${Buffer.from(url).toString('base64url').slice(0, 14)}`,
       category: 'news',
       title,
-      summary: plain.slice(0, 140) || title,
-      keyPoints: [plain.slice(0, 80) || title, '来自 RSS 科技站点精选摘要，完整正文请跳转原站。'],
-      background: '由配置化 RSS 源提取标题与简述，不搬运全文。',
+      summary,
+      keyPoints: [
+        plain.slice(0, 90) || title,
+        `来自 ${feedCfg.name} RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。`
+      ],
+      background: '由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。',
       sources: [{ id: feedCfg.id, name: feedCfg.name, url }],
       sourceType: 'rss',
       publishedAt
@@ -141,17 +171,296 @@ function parseRssFeedXml(xml, feedCfg, adKeywords) {
   return parsed;
 }
 
+async function fetchHackerNewsItems(hnCfg) {
+  if (!hnCfg?.enabled) return [];
+  const ids = await fetchJsonSafe('https://hacker-news.firebaseio.com/v0/topstories.json');
+  if (!Array.isArray(ids) || ids.length === 0) return [];
+
+  const limit = typeof hnCfg.limit === 'number' ? hnCfg.limit : 10;
+  const minScore = typeof hnCfg.minScore === 'number' ? hnCfg.minScore : 40;
+  const candidates = ids.slice(0, 26);
+  const rawStories = [];
+
+  for (let i = 0; i < candidates.length; i += 8) {
+    const chunk = candidates.slice(i, i + 8);
+    const loaded = await Promise.all(
+      chunk.map((id) => fetchJsonSafe(`https://hacker-news.firebaseio.com/v0/item/${id}.json`, {}, 6000))
+    );
+    for (const s of loaded) {
+      if (s && s.type === 'story' && typeof s.title === 'string' && (s.score || 0) >= minScore) {
+        const targetUrl =
+          typeof s.url === 'string' && s.url.startsWith('https://')
+            ? s.url
+            : `https://news.ycombinator.com/item?id=${s.id}`;
+        rawStories.push({ ...s, targetUrl });
+      }
+    }
+    if (rawStories.length >= limit) break;
+  }
+
+  const picked = rawStories.slice(0, limit);
+  const translated = await Promise.all(
+    picked.map(async (s) => {
+      const zhTitle = (await translateEnToZhSafe(s.title)) || stripEmoji(s.title);
+      const cleanOrig = stripEmoji(s.title);
+      const publishedAt =
+        typeof s.time === 'number' ? new Date(s.time * 1000).toISOString() : new Date().toISOString();
+      const score = Number(s.score || 0);
+      const comments = Number(s.descendants || 0);
+
+      return {
+        id: `hn-${s.id}`,
+        category: 'news',
+        title: zhTitle.slice(0, 60),
+        summary: `Hacker News 热门讨论（${score} 赞 · ${comments} 条评论）：${zhTitle}。英文原标题：${cleanOrig}。`,
+        keyPoints: [
+          `社区热度：${score} 分，累计 ${comments} 条英文开发者讨论`,
+          `英文原标题：${cleanOrig}`
+        ],
+        background: '由 Hacker News Top Stories 自动筛选高热度技术议题并提供中文导读。',
+        sources: [
+          {
+            id: 'src-hn',
+            name: 'Hacker News 精选',
+            url: s.targetUrl
+          }
+        ],
+        sourceType: 'hn',
+        publishedAt
+      };
+    })
+  );
+
+  return translated;
+}
+
+async function fetchProductHuntItems(phCfg, adKeywords) {
+  if (!phCfg?.enabled) return [];
+  const xml = await fetchTextSafe(phCfg.url || 'https://www.producthunt.com/feed');
+  if (!xml) return [];
+
+  const limit = typeof phCfg.limit === 'number' ? phCfg.limit : 8;
+  const matches = xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [];
+  const candidates = [];
+
+  for (const block of matches) {
+    if (candidates.length >= limit) break;
+    const rawTitle = (block.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '').replace(
+      /<!\[CDATA\[([\s\S]*?)\]\]>/g,
+      '$1'
+    );
+    const rawLink =
+      block.match(/<link[^>]+href=["']([^"']+)["']/i)?.[1] ||
+      block.match(/<link[^>]*>([\s\S]*?)<\/link>/i)?.[1] ||
+      '';
+    const rawDesc = (
+      block.match(/<content[^>]*>([\s\S]*?)<\/content>/i)?.[1] ||
+      block.match(/<description[^>]*>([\s\S]*?)<\/description>/i)?.[1] ||
+      ''
+    ).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
+    const rawDate =
+      block.match(/<published[^>]*>([\s\S]*?)<\/published>/i)?.[1] ||
+      block.match(/<updated[^>]*>([\s\S]*?)<\/updated>/i)?.[1] ||
+      block.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i)?.[1] ||
+      '';
+
+    const origTitle = decodeHtmlEntities(rawTitle).slice(0, 64);
+    const url = normalizeSafeUrl(rawLink);
+    const plainDesc = decodeHtmlEntities(rawDesc).replace(/\s*Discussion\s*\|\s*Link\s*$/i, '').trim();
+    if (!origTitle || !url) continue;
+    if (hasAdKeyword(`${origTitle} ${plainDesc}`, adKeywords)) continue;
+
+    const parsedDate = rawDate ? new Date(rawDate) : new Date();
+    const publishedAt = Number.isNaN(parsedDate.getTime())
+      ? new Date().toISOString()
+      : parsedDate.toISOString();
+
+    candidates.push({ origTitle, plainDesc, url, publishedAt });
+  }
+
+  return Promise.all(
+    candidates.map(async (c, idx) => {
+      const zhTitle = (await translateEnToZhSafe(c.origTitle)) || c.origTitle;
+      const zhDesc = c.plainDesc ? (await translateEnToZhSafe(c.plainDesc)) || c.plainDesc : '';
+      return {
+        id: `ph-${Buffer.from(c.url).toString('base64url').slice(0, 14)}-${idx}`,
+        category: 'news',
+        title: `${zhTitle.slice(0, 56)}`,
+        summary: zhDesc
+          ? `Product Hunt 每日新品精选：${zhDesc.slice(0, 120)}`
+          : `Product Hunt 每日热门新品：${c.origTitle}，点击前往产品主页了解详情。`,
+        keyPoints: [
+          `产品名称：${c.origTitle}`,
+          zhDesc ? `一句话介绍：${zhDesc.slice(0, 100)}` : '来自 Product Hunt 每日新工具榜单推荐。'
+        ],
+        background: '由 Product Hunt 每日榜单自动提取并补充中文速览，点击底部前往产品原帖。',
+        sources: [{ id: 'src-ph', name: 'Product Hunt 精选', url: c.url }],
+        sourceType: 'ph',
+        publishedAt: c.publishedAt
+      };
+    })
+  );
+}
+
+function buildCatalogReleaseItems(iosData, androidData, dockerData) {
+  const generated = [];
+
+  // Top 12 newest iOS updates from full catalog
+  const iosSorted = [...(iosData?.items || [])]
+    .filter((a) => a && a.name && a.latestVersion && (a.versionDate || a.updatedAt))
+    .sort((a, b) => String(b.versionDate || b.updatedAt).localeCompare(String(a.versionDate || a.updatedAt)))
+    .slice(0, 12);
+
+  for (const app of iosSorted) {
+    const ch = app.channels?.[0];
+    const ownerRepo = extractGitHubOwnerRepo(ch?.releaseUrl || ch?.url || '');
+    const sourceUrl =
+      (ch?.releaseUrl && ch.releaseUrl.startsWith('https://') && ch.releaseUrl) ||
+      (ownerRepo ? `https://github.com/${ownerRepo}/releases` : undefined);
+    const pubAt = app.versionDate || app.updatedAt;
+    generated.push({
+      id: `rel-ios-${app.canonicalId}-${app.latestVersion}`,
+      category: 'app',
+      platform: 'ios',
+      title: `${stripEmoji(app.name)} v${app.latestVersion} 发布更新`,
+      summary: `${stripEmoji(app.name)}（iOS）同步新版本 v${app.latestVersion}：${stripEmoji(app.summary || '').slice(0, 95)}`,
+      keyPoints: [
+        `最新版本：v${app.latestVersion}`,
+        `应用说明：${stripEmoji(app.summary || '前往应用页核对渠道与版本信息。').slice(0, 90)}`
+      ],
+      background: '根据应用目录公开上游版本时间戳自动生成更新动态，可在下方直接联动前往应用页获取。',
+      sources: [
+        {
+          id: 'src-ios-catalog',
+          name: ownerRepo ? `GitHub · ${ownerRepo}` : 'iOS 开源目录同步',
+          ...(sourceUrl ? { url: sourceUrl } : {})
+        }
+      ],
+      sourceType: 'release',
+      publishedAt: pubAt,
+      targetId: app.canonicalId.includes(':') ? app.canonicalId : `ios:${app.canonicalId}`
+    });
+  }
+
+  // Top 10 newest Android updates from full catalog
+  const androidSorted = [...(androidData?.items || [])]
+    .filter((a) => a && a.name && (a.versionDate || a.updatedAt))
+    .sort((a, b) => String(b.versionDate || b.updatedAt).localeCompare(String(a.versionDate || a.updatedAt)))
+    .slice(0, 10);
+
+  for (const app of androidSorted) {
+    const ch = app.channels?.[0];
+    const verLabel = app.latestVersion ? `v${app.latestVersion}` : '近期仓库更新';
+    const releaseUrl = ch?.releaseUrl || ch?.url;
+    generated.push({
+      id: `rel-android-${app.canonicalId}-${app.latestVersion || String(app.updatedAt).slice(0, 10)}`,
+      category: 'app',
+      platform: 'android',
+      title: `${stripEmoji(app.name)} ${verLabel} 同步动态`,
+      summary: `${stripEmoji(app.name)}（安卓开源）保持活跃维护：${stripEmoji(app.summary || '').slice(0, 95)}`,
+      keyPoints: [
+        `版本与状态：${verLabel}`,
+        typeof app.stars === 'number'
+          ? `GitHub 星标：${app.stars.toLocaleString()} Stars`
+          : '开源项目直链发布，可在应用页查看历史或一键跳转 Release'
+      ],
+      background: '根据安卓高星开源目录自动追踪最新 Release 与仓库活跃度。',
+      sources: [
+        {
+          id: 'src-android-catalog',
+          name: 'Android GitHub Releases',
+          ...(releaseUrl && releaseUrl.startsWith('https://') ? { url: releaseUrl } : {})
+        }
+      ],
+      sourceType: 'release',
+      publishedAt: app.versionDate || app.updatedAt,
+      targetId: app.canonicalId
+    });
+  }
+
+  // Top 12 newest Docker updates from full catalog
+  const dockerSorted = [...(dockerData?.items || [])]
+    .filter((d) => d && d.name && d.updatedAt)
+    .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))
+    .slice(0, 12);
+
+  for (const d of dockerSorted) {
+    const verStr = d.latestVersion ? ` v${d.latestVersion}` : '';
+    const repoUrl = d.githubRepo || d.repoUrl;
+    const guideSlug = Array.isArray(d.guideSlugs) && d.guideSlugs[0] ? d.guideSlugs[0] : undefined;
+    generated.push({
+      id: `rel-docker-${d.id}-${String(d.updatedAt).slice(0, 10)}`,
+      category: 'docker',
+      title: `${stripEmoji(d.name)}${verStr} 容器项目动态`,
+      summary: `${stripEmoji(d.summary)}（${typeof d.githubStars === 'number' ? `${d.githubStars.toLocaleString()} Stars` : '开源容器'}${typeof d.dockerPulls === 'number' ? ` / ${d.dockerPulls.toLocaleString()} 拉取` : ''}）`,
+      keyPoints: [
+        `镜像标识：${d.dockerImage || d.name}`,
+        Array.isArray(d.pitfalls) && d.pitfalls[0]
+          ? `避坑提醒：${stripEmoji(d.pitfalls[0])}`
+          : '可在下方联动私服容器卡一键复制 AI 部署提示词或 Compose。'
+      ],
+      background: '由私服双榜容器目录自动追踪上游镜像与仓库活跃度。',
+      sources: [
+        {
+          id: 'src-docker-catalog',
+          name: 'Docker & GitHub 双榜同步',
+          ...(repoUrl && repoUrl.startsWith('https://') ? { url: repoUrl } : {})
+        }
+      ],
+      sourceType: 'dockerhub',
+      publishedAt: d.updatedAt,
+      targetId: d.canonicalId,
+      ...(guideSlug ? { guideSlug } : {})
+    });
+  }
+
+  return generated;
+}
+
+function sanitizeFeedItem(item) {
+  if (!item || typeof item !== 'object') return null;
+  const cleanSources = Array.isArray(item.sources)
+    ? item.sources
+        .map((s) => ({
+          ...(s.id ? { id: s.id } : {}),
+          name: stripEmoji(String(s.name || '外部来源')),
+          ...(typeof s.url === 'string' && s.url.startsWith('https://') ? { url: s.url.trim() } : {})
+        }))
+        .filter((s) => s.name)
+    : [];
+
+  return {
+    ...item,
+    title: stripEmoji(String(item.title || '')),
+    summary: stripEmoji(String(item.summary || '')),
+    ...(item.detail ? { detail: stripEmoji(String(item.detail)) } : {}),
+    ...(Array.isArray(item.keyPoints)
+      ? { keyPoints: item.keyPoints.map((k) => stripEmoji(String(k))).filter(Boolean) }
+      : {}),
+    ...(item.background ? { background: stripEmoji(String(item.background)) } : {}),
+    sources: cleanSources
+  };
+}
+
 async function main() {
   const cfg = await readJsonSafe(path.join(PIPELINE_DIR, 'sources.config.json'));
   if (!cfg) throw new Error('Missing sources.config.json');
 
   const feedLatestPath = path.join(DATA_DIR, 'feed', 'latest.json');
-  const existingFeed = await readJsonSafe(feedLatestPath, { archives: [], items: [] });
+  const [existingFeed, iosData, androidData, dockerData] = await Promise.all([
+    readJsonSafe(feedLatestPath, { archives: [], items: [] }),
+    readJsonSafe(path.join(DATA_DIR, 'apps', 'ios.json'), { items: [] }),
+    readJsonSafe(path.join(DATA_DIR, 'apps', 'android.json'), { items: [] }),
+    readJsonSafe(path.join(DATA_DIR, 'apps', 'docker.json'), { items: [] })
+  ]);
+
   const existingItems = Array.isArray(existingFeed?.items) ? existingFeed.items : [];
   const adKeywords = Array.isArray(cfg.adKeywords) ? cfg.adKeywords : [];
-  const maxFeedItems = typeof cfg.maxFeedItems === 'number' ? cfg.maxFeedItems : 30;
+  const maxFeedItems = typeof cfg.maxFeedItems === 'number' ? cfg.maxFeedItems : 80;
 
   const liveNews = [];
+
+  // 1. Public Telegram channels (up to 15 per channel)
   for (const ch of cfg.telegramChannels || []) {
     if (!ch.enabled || !ch.handle) continue;
     const html = await fetchTextSafe(`https://t.me/s/${ch.handle}`);
@@ -159,12 +468,24 @@ async function main() {
     liveNews.push(...parsed);
   }
 
-  for (const rss of cfg.rssFeeds || []) {
-    if (!rss.enabled || !rss.url) continue;
-    const xml = await fetchTextSafe(rss.url);
-    liveNews.push(...parseRssFeedXml(xml, rss, adKeywords));
+  // 2. All configured RSS tech feeds (concurrently in chunks of 5, up to 5 items each)
+  const enabledRss = (cfg.rssFeeds || []).filter((r) => r.enabled && r.url);
+  for (let i = 0; i < enabledRss.length; i += 5) {
+    const chunk = enabledRss.slice(i, i + 5);
+    const parsedGroups = await Promise.all(
+      chunk.map(async (rss) => parseRssFeedXml(await fetchTextSafe(rss.url), rss, adKeywords, 5))
+    );
+    for (const g of parsedGroups) liveNews.push(...g);
   }
 
+  // 3. Hacker News & Product Hunt curated Chinese summaries
+  const [hnItems, phItems] = await Promise.all([
+    fetchHackerNewsItems(cfg.hnConfig),
+    fetchProductHuntItems(cfg.productHuntConfig, adKeywords)
+  ]);
+  liveNews.push(...hnItems, ...phItems);
+
+  // 4. Configured release/dockerhub feeds + full catalog release updates
   for (const gh of cfg.githubReleaseFeeds || []) {
     if (!gh.enabled || !gh.ownerRepo) continue;
     const info = await fetchGitHubMetrics(gh.ownerRepo);
@@ -206,12 +527,15 @@ async function main() {
     }
   }
 
-  // Keep existing curated feed items cleanly when live TG preview fetch returns 0 items
+  liveNews.push(...buildCatalogReleaseItems(iosData, androidData, dockerData));
+
+  // Merge, sanitize emojis, deduplicate by id/url/title
   const combined = [...liveNews, ...existingItems];
   const deduped = [];
   const seenKeys = new Set();
 
-  for (const item of combined) {
+  for (const rawItem of combined) {
+    const item = sanitizeFeedItem(rawItem);
     if (!item || !item.id || !item.title) continue;
     const urlKey = item.sources?.[0]?.url || '';
     const titleKey = item.title.trim().toLowerCase();
@@ -240,7 +564,7 @@ async function main() {
     for (const [month, monthItems] of byMonth.entries()) {
       const archivePath = path.join(DATA_DIR, 'feed', 'archive', `${month}.json`);
       const prevArch = await readJsonSafe(archivePath, { version: 3, month, items: [] });
-      const prevMap = new Map((prevArch.items || []).map((x) => [x.id, x]));
+      const prevMap = new Map((prevArch.items || []).map((x) => [x.id, sanitizeFeedItem(x)]).filter(([, x]) => Boolean(x)));
       for (const it of monthItems) prevMap.set(it.id, it);
       const mergedMonth = [...prevMap.values()].sort((a, b) =>
         String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''))
@@ -264,7 +588,7 @@ async function main() {
   });
 
   console.log(
-    `[sync-feed] wrote ${latestItems.length} feed items (live TG parsed: ${liveNews.length}, archives: ${sortedArchives.length})`
+    `[sync-feed] wrote ${latestItems.length} feed items (live fetched: ${liveNews.length}, overflow archived: ${overflowItems.length}, archive months: ${sortedArchives.join(',') || 'none'})`
   );
 }
 

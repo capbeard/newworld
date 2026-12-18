@@ -1,7 +1,24 @@
 {
-  "version": 1,
-  "maxFeedItems": 100,
+  "version": 2,
+  "maxFeedItems": 80,
   "iosUpstreamUrl": "https://raw.githubusercontent.com/capbeard/ipa-source/main/lcsign.json",
+  "iosExtraSources": {
+    "altGalleryUrl": "https://raw.githubusercontent.com/bebound/AltGallery/master/all-apps.json",
+    "githubSearchQueries": [
+      "topic:ipa stars:>150",
+      "topic:ios-app language:swift stars:>1500"
+    ]
+  },
+  "hnConfig": {
+    "enabled": true,
+    "limit": 10,
+    "minScore": 40
+  },
+  "productHuntConfig": {
+    "enabled": true,
+    "limit": 8,
+    "url": "https://www.producthunt.com/feed"
+  },
   "adKeywords": [
     "推广",
     "广告",
@@ -11,7 +28,13 @@
     "私信领取",
     "加群领",
     "赞助商",
-    "优惠码"
+    "优惠码",
+    "下单立减",
+    "拼多多",
+    "淘宝口令",
+    "京东红包",
+    "带货",
+    "恰饭"
   ],
   "telegramChannels": [
     {
@@ -40,6 +63,54 @@
       "id": "rss-ifanr",
       "name": "爱范儿",
       "url": "https://www.ifanr.com/feed",
+      "enabled": true
+    },
+    {
+      "id": "rss-v2ex",
+      "name": "V2EX 技术社区",
+      "url": "https://www.v2ex.com/index.xml",
+      "enabled": true
+    },
+    {
+      "id": "rss-ithome",
+      "name": "IT之家",
+      "url": "https://www.ithome.com/rss/",
+      "enabled": true
+    },
+    {
+      "id": "rss-ruanyf",
+      "name": "阮一峰的网络日志",
+      "url": "https://www.ruanyifeng.com/blog/atom.xml",
+      "enabled": true
+    },
+    {
+      "id": "rss-appinn",
+      "name": "小众软件",
+      "url": "https://www.appinn.com/feed/",
+      "enabled": true
+    },
+    {
+      "id": "rss-solidot",
+      "name": "Solidot",
+      "url": "https://www.solidot.org/index.rss",
+      "enabled": true
+    },
+    {
+      "id": "rss-gcores",
+      "name": "机核",
+      "url": "https://www.gcores.com/rss",
+      "enabled": true
+    },
+    {
+      "id": "rss-landian",
+      "name": "蓝点网",
+      "url": "https://www.landiannews.com/feed",
+      "enabled": true
+    },
+    {
+      "id": "rss-oschina",
+      "name": "开源中国",
+      "url": "https://www.oschina.net/news/rss",
       "enabled": true
     }
   ],
@@ -135,6 +206,456 @@
       "category": "game",
       "summary": "老牌开源多机种复古游戏前端，一份软件搞定 FC/GBA/PSP 等经典模拟器核心。",
       "minOsVersion": "7.0"
+    },
+    {
+      "canonicalId": "android:org.schabi.newpipe",
+      "name": "NewPipe",
+      "bundleId": "org.schabi.newpipe",
+      "githubOwnerRepo": "TeamNewPipe/NewPipe",
+      "category": "media",
+      "summary": "轻量级开源视频前端，支持后台播放、画中画及本地订阅，无需登录账号。",
+      "minOsVersion": "5.0"
+    },
+    {
+      "canonicalId": "android:com.junkfood.seal",
+      "name": "Seal",
+      "bundleId": "com.junkfood.seal",
+      "githubOwnerRepo": "JunkFood02/Seal",
+      "category": "media",
+      "summary": "基于 yt-dlp 的开源 Material You 视频与音频下载器，支持字幕与自定义参数。",
+      "minOsVersion": "7.0"
+    },
+    {
+      "canonicalId": "android:org.videolan.vlc",
+      "name": "VLC for Android",
+      "bundleId": "org.videolan.vlc",
+      "githubOwnerRepo": "videolan/vlc-android",
+      "category": "media",
+      "summary": "全能开源本地与局域网视频播放器，通吃 SMB/WebDAV 与各类高清编码格式。",
+      "minOsVersion": "5.0"
+    },
+    {
+      "canonicalId": "android:com.arn.scrobble",
+      "name": "Findroid",
+      "bundleId": "dev.jdtech.jellyfin",
+      "githubOwnerRepo": "jarnedemeulemeester/findroid",
+      "category": "media",
+      "summary": "第三方开源原生 Jellyfin 客户端，支持离线缓存下载与流畅的媒体库浏览体验。",
+      "minOsVersion": "8.0"
+    },
+    {
+      "canonicalId": "android:xyz.jmir.tachiyomi.mi",
+      "name": "Aniyomi",
+      "bundleId": "xyz.jmir.tachiyomi.mi",
+      "githubOwnerRepo": "aniyomiorg/aniyomi",
+      "category": "media",
+      "summary": "兼容番剧播放与漫画阅读的开源客户端，支持外部扩展源与倍速字幕控制。",
+      "minOsVersion": "8.0"
+    },
+    {
+      "canonicalId": "android:org.koitharu.kotatsu",
+      "name": "Kotatsu",
+      "bundleId": "org.koitharu.kotatsu",
+      "githubOwnerRepo": "KotatsuApp/Kotatsu",
+      "category": "media",
+      "summary": "自带开源多站点目录的漫画阅读器，支持离线缓存、夜间配色与多设备进度同步。",
+      "minOsVersion": "6.0"
+    },
+    {
+      "canonicalId": "android:de.danoeh.antennapod",
+      "name": "AntennaPod",
+      "bundleId": "de.danoeh.antennapod",
+      "githubOwnerRepo": "AntennaPod/AntennaPod",
+      "category": "media",
+      "summary": "纯净开源的 RSS 播客播放器，无算法推荐与追踪广告，支持 OPML 导入导出。",
+      "minOsVersion": "5.0"
+    },
+    {
+      "canonicalId": "android:org.oxycblt.auxio",
+      "name": "Auxio",
+      "bundleId": "org.oxycblt.auxio",
+      "githubOwnerRepo": "OxygenCobalt/Auxio",
+      "category": "media",
+      "summary": "遵循 Material Design 规范的极简本地无损音乐播放器，解码响应快且省电。",
+      "minOsVersion": "7.0"
+    },
+    {
+      "canonicalId": "android:com.github.libretube",
+      "name": "LibreTube",
+      "bundleId": "com.github.libretube",
+      "githubOwnerRepo": "libre-tube/LibreTube",
+      "category": "media",
+      "summary": "基于 Piped 开源后端的视频客户端，支持去广告、赞助片段跳过与分组订阅。",
+      "minOsVersion": "6.0"
+    },
+    {
+      "canonicalId": "android:io.legado.app",
+      "name": "Legado 阅读",
+      "bundleId": "io.legado.app",
+      "githubOwnerRepo": "gedoor/legado",
+      "category": "media",
+      "summary": "知名开源自定义书源小说阅读器，支持规则导入、本地 TXT/EPUB 与朗读。",
+      "minOsVersion": "6.0"
+    },
+    {
+      "canonicalId": "android:org.koreader.launcher",
+      "name": "KOReader",
+      "bundleId": "org.koreader.launcher",
+      "githubOwnerRepo": "koreader/koreader",
+      "category": "media",
+      "summary": "面向墨水屏与大屏安卓设备优化的开源文档阅读器，PDF 重排与排版能力强。",
+      "minOsVersion": "5.0"
+    },
+    {
+      "canonicalId": "android:com.zionhuang.music",
+      "name": "InnerTune",
+      "bundleId": "com.zionhuang.music",
+      "githubOwnerRepo": "z-huang/InnerTune",
+      "category": "media",
+      "summary": "Material 3 风格的开源音乐播放器，支持歌词同步与离线歌曲缓存管理。",
+      "minOsVersion": "7.0"
+    },
+    {
+      "canonicalId": "android:com.lagradost.cloudstream3",
+      "name": "CloudStream",
+      "bundleId": "com.lagradost.cloudstream3",
+      "githubOwnerRepo": "recloudstream/cloudstream",
+      "category": "media",
+      "summary": "开源插件化安卓影音前端框架，支持扩展源聚合检索、字幕加载与局域网投屏。",
+      "minOsVersion": "7.0"
+    },
+    {
+      "canonicalId": "android:com.v2ray.ang",
+      "name": "v2rayNG",
+      "bundleId": "com.v2ray.ang",
+      "githubOwnerRepo": "2dust/v2rayNG",
+      "category": "proxy",
+      "summary": "安卓端高星开源 Xray-core 客户端，支持多协议配置导入与分应用代理分流。",
+      "minOsVersion": "6.0"
+    },
+    {
+      "canonicalId": "android:moe.nb4a",
+      "name": "NekoBox for Android",
+      "bundleId": "moe.nb4a",
+      "githubOwnerRepo": "MatsuriDayo/NekoBoxForAndroid",
+      "category": "proxy",
+      "summary": "基于 sing-box 内核的通用开源代理工具，支持多种现代传输协议与路由规则。",
+      "minOsVersion": "7.0"
+    },
+    {
+      "canonicalId": "android:io.nekohasekai.sfa",
+      "name": "sing-box (SFA)",
+      "bundleId": "io.nekohasekai.sfa",
+      "githubOwnerRepo": "SagerNet/sing-box",
+      "category": "proxy",
+      "summary": "sing-box 官方开源安卓客户端，通用规则核心与低内存占用兼顾。",
+      "minOsVersion": "8.0"
+    },
+    {
+      "canonicalId": "android:app.hiddify.com",
+      "name": "Hiddify",
+      "bundleId": "app.hiddify.com",
+      "githubOwnerRepo": "hiddify/hiddify-app",
+      "category": "proxy",
+      "summary": "跨平台开源智能代理客户端，界面新手友好，内置延迟优选与一键订阅导入。",
+      "minOsVersion": "7.0"
+    },
+    {
+      "canonicalId": "android:com.nebula.karing",
+      "name": "Karing",
+      "bundleId": "com.nebula.karing",
+      "githubOwnerRepo": "KaringX/karing",
+      "category": "proxy",
+      "summary": "支持 Clash 与 sing-box 规则兼容的轻量开源网络工具，配置迁移成本低。",
+      "minOsVersion": "8.0"
+    },
+    {
+      "canonicalId": "android:com.wireguard.android",
+      "name": "WireGuard",
+      "bundleId": "com.wireguard.android",
+      "githubOwnerRepo": "WireGuard/wireguard-android",
+      "category": "proxy",
+      "summary": "高速简洁的现代开源组网客户端，适合直连家里 wg-easy 或 NAS 私有内网。",
+      "minOsVersion": "5.0"
+    },
+    {
+      "canonicalId": "android:com.tailscale.ipn",
+      "name": "Tailscale Android",
+      "bundleId": "com.tailscale.ipn",
+      "githubOwnerRepo": "tailscale/tailscale-android",
+      "category": "proxy",
+      "summary": "零公网 IP 打洞组网工具，手机出门在外也能直接加密访问家里飞牛 NAS 与 Emby。",
+      "minOsVersion": "8.0"
+    },
+    {
+      "canonicalId": "android:com.celzero.bravedns",
+      "name": "RethinkDNS",
+      "bundleId": "com.celzero.bravedns",
+      "githubOwnerRepo": "celzero/rethink-app",
+      "category": "proxy",
+      "summary": "开源本机防火墙与加密 DNS 工具，可细粒度查看并拦截各应用的后台联网行为。",
+      "minOsVersion": "8.0"
+    },
+    {
+      "canonicalId": "android:org.adaway",
+      "name": "AdAway",
+      "bundleId": "org.adaway",
+      "githubOwnerRepo": "AdAway/AdAway",
+      "category": "proxy",
+      "summary": "老牌开源系统级 Hosts 广告拦截工具，支持 Root 与非 Root 本机 VPN 模式。",
+      "minOsVersion": "8.0"
+    },
+    {
+      "canonicalId": "android:com.x8bit.bitwarden",
+      "name": "Bitwarden",
+      "bundleId": "com.x8bit.bitwarden",
+      "githubOwnerRepo": "bitwarden/android",
+      "category": "tool",
+      "summary": "开源跨平台密码管理器官方安卓客户端，可无缝连接自建 Vaultwarden 私服。",
+      "minOsVersion": "8.0"
+    },
+    {
+      "canonicalId": "android:com.kunzisoft.keepass.free",
+      "name": "KeePassDX",
+      "bundleId": "com.kunzisoft.keepass.free",
+      "githubOwnerRepo": "Kunzisoft/KeePassDX",
+      "category": "tool",
+      "summary": "完全离线的开源 KeePass 数据库客户端，支持生物识别解锁与本地密钥文件。",
+      "minOsVersion": "5.0"
+    },
+    {
+      "canonicalId": "android:com.beemdevelopment.aegis",
+      "name": "Aegis Authenticator",
+      "bundleId": "com.beemdevelopment.aegis",
+      "githubOwnerRepo": "beemdevelopment/Aegis",
+      "category": "tool",
+      "summary": "安全开源的两步验证令牌管理工具，支持加密自动备份与从其他验证器一键迁移。",
+      "minOsVersion": "6.0"
+    },
+    {
+      "canonicalId": "android:io.ente.auth",
+      "name": "Ente Auth",
+      "bundleId": "io.ente.auth",
+      "githubOwnerRepo": "ente-io/ente",
+      "category": "tool",
+      "summary": "端到端加密且支持离线使用的开源 2FA 验证器，换手机时不必再逐个扫码重绑。",
+      "minOsVersion": "6.0"
+    },
+    {
+      "canonicalId": "android:com.github.catfriend1.syncthingandroid",
+      "name": "Syncthing-Fork",
+      "bundleId": "com.github.catfriend1.syncthingandroid",
+      "githubOwnerRepo": "Catfriend1/syncthing-android",
+      "category": "tool",
+      "summary": "安卓端开源点对点文件同步客户端，支持按 Wi-Fi 与充电条件自动增量备份照片到 NAS。",
+      "minOsVersion": "7.0"
+    },
+    {
+      "canonicalId": "android:me.zhanghai.android.files",
+      "name": "Material Files",
+      "bundleId": "me.zhanghai.android.files",
+      "githubOwnerRepo": "zhanghai/MaterialFiles",
+      "category": "tool",
+      "summary": "遵循 Material Design 的开源文件管理器，原生支持 FTP / SFTP / SMB 与压缩包浏览。",
+      "minOsVersion": "5.0"
+    },
+    {
+      "canonicalId": "android:com.termux",
+      "name": "Termux",
+      "bundleId": "com.termux",
+      "githubOwnerRepo": "termux/termux-app",
+      "category": "tool",
+      "summary": "安卓最强开源 Linux 终端与软件包环境，直接运行 SSH、Python 与 Git 工具链。",
+      "minOsVersion": "7.0"
+    },
+    {
+      "canonicalId": "android:moe.shizuku.privileged.api",
+      "name": "Shizuku",
+      "bundleId": "moe.shizuku.privileged.api",
+      "githubOwnerRepo": "RikkaApps/Shizuku",
+      "category": "tool",
+      "summary": "通过无线调试向其他工具提供高权限系统 API 的开源基础设施，无需 Root 即可使用。",
+      "minOsVersion": "6.0"
+    },
+    {
+      "canonicalId": "android:io.github.muntashirakon.AppManager",
+      "name": "App Manager",
+      "bundleId": "io.github.muntashirakon.AppManager",
+      "githubOwnerRepo": "MuntashirAkon/AppManager",
+      "category": "tool",
+      "summary": "全能开源安卓应用包与权限审计工具，可导出 APK、检查组件详情与备份数据。",
+      "minOsVersion": "6.0"
+    },
+    {
+      "canonicalId": "android:eu.darken.sdmse",
+      "name": "SD Maid SE",
+      "bundleId": "eu.darken.sdmse",
+      "githubOwnerRepo": "d4rken-org/sdmaid-se",
+      "category": "tool",
+      "summary": "专注系统残留与大文件清理的开源工具，支持 Shizuku 协同扫描，无流氓弹窗。",
+      "minOsVersion": "8.0"
+    },
+    {
+      "canonicalId": "android:com.aistra.hail",
+      "name": "Hail 雹",
+      "bundleId": "com.aistra.hail",
+      "githubOwnerRepo": "aistra0528/Hail",
+      "category": "tool",
+      "summary": "轻量开源应用冻结工具，配合 Shizuku 或 Dhizuku 一键停用不常用后台应用。",
+      "minOsVersion": "7.0"
+    },
+    {
+      "canonicalId": "android:org.breezyweather",
+      "name": "Breezy Weather",
+      "bundleId": "org.breezyweather",
+      "githubOwnerRepo": "breezy-weather/breezy-weather",
+      "category": "tool",
+      "summary": "高颜值 Material You 开源天气应用，支持全球多数据源与桌面精简小组件。",
+      "minOsVersion": "6.0"
+    },
+    {
+      "canonicalId": "android:app.organicmaps",
+      "name": "Organic Maps",
+      "bundleId": "app.organicmaps",
+      "githubOwnerRepo": "organicmaps/organicmaps",
+      "category": "tool",
+      "summary": "基于 OpenStreetMap 的完全离线开源地图与导航应用，零广告追踪且省电流畅。",
+      "minOsVersion": "6.0"
+    },
+    {
+      "canonicalId": "android:net.osmand",
+      "name": "OsmAnd",
+      "bundleId": "net.osmand",
+      "githubOwnerRepo": "osmandapp/OsmAnd",
+      "category": "tool",
+      "summary": "专业级开源离线地形与骑行徒步导航应用，支持等高线、GPX 轨迹与离线语音。",
+      "minOsVersion": "6.0"
+    },
+    {
+      "canonicalId": "android:org.cromite.cromite",
+      "name": "Cromite",
+      "bundleId": "org.cromite.cromite",
+      "githubOwnerRepo": "uazo/cromite",
+      "category": "tool",
+      "summary": "内置开源广告过滤与反指纹隐私增强的 Chromium 分支浏览器，兼容常用扩展脚本。",
+      "minOsVersion": "8.0"
+    },
+    {
+      "canonicalId": "android:com.streetwriters.notesnook",
+      "name": "Notesnook",
+      "bundleId": "com.streetwriters.notesnook",
+      "githubOwnerRepo": "streetwriters/notesnook",
+      "category": "tool",
+      "summary": "端到端加密开源笔记工具，支持 Markdown 排版、笔记本分层与跨端同步。",
+      "minOsVersion": "7.0"
+    },
+    {
+      "canonicalId": "android:net.cozic.joplin",
+      "name": "Joplin",
+      "bundleId": "net.cozic.joplin",
+      "githubOwnerRepo": "laurent22/joplin",
+      "category": "tool",
+      "summary": "老牌开源 Markdown 笔记工具，支持对接 WebDAV 或 Nextcloud 实现私服知识库同步。",
+      "minOsVersion": "8.0"
+    },
+    {
+      "canonicalId": "android:org.fdroid.fdroid",
+      "name": "F-Droid",
+      "bundleId": "org.fdroid.fdroid",
+      "githubOwnerRepo": "f-droid/fdroidclient",
+      "category": "tool",
+      "summary": "自由开源安卓软件官方仓库客户端，所有内置应用均经过可验证源码编译打包。",
+      "minOsVersion": "6.0"
+    },
+    {
+      "canonicalId": "android:com.looker.droidify",
+      "name": "Droid-ify",
+      "bundleId": "com.looker.droidify",
+      "githubOwnerRepo": "Droid-ify/client",
+      "category": "tool",
+      "summary": "采用现代 Material 3 界面的 F-Droid 第三方开源客户端，索引刷新速度更快。",
+      "minOsVersion": "7.0"
+    },
+    {
+      "canonicalId": "android:com.machiav3lli.fdroid",
+      "name": "Neo Store",
+      "bundleId": "com.machiav3lli.fdroid",
+      "githubOwnerRepo": "NeoApplications/Neo-Store",
+      "category": "tool",
+      "summary": "支持多源同步、Shizuku 静默安装与分类筛选的高效开源 F-Droid 客户端。",
+      "minOsVersion": "7.0"
+    },
+    {
+      "canonicalId": "android:com.limelight",
+      "name": "Moonlight",
+      "bundleId": "com.limelight",
+      "githubOwnerRepo": "moonlight-stream/moonlight-android",
+      "category": "game",
+      "summary": "配合 Sunshine/GeForce 将家里高性能电脑低延迟串流到手机游玩的开源游戏客户端。",
+      "minOsVersion": "5.0"
+    },
+    {
+      "canonicalId": "android:org.ppsspp.ppsspp",
+      "name": "PPSSPP",
+      "bundleId": "org.ppsspp.ppsspp",
+      "githubOwnerRepo": "hrydgard/ppsspp",
+      "category": "game",
+      "summary": "口碑极佳的开源 PSP 高清模拟器，支持 Vulkan 渲染、倍线画质与蓝牙手柄映射。",
+      "minOsVersion": "6.0"
+    },
+    {
+      "canonicalId": "android:org.dolphinemu.dolphinemu",
+      "name": "Dolphin Emulator",
+      "bundleId": "org.dolphinemu.dolphinemu",
+      "githubOwnerRepo": "dolphin-emu/dolphin",
+      "category": "game",
+      "summary": "开源 GameCube 与 Wii 经典主机模拟器，高帧率兼容且支持存档随时同步。",
+      "minOsVersion": "8.0"
+    },
+    {
+      "canonicalId": "android:com.swordfish.lemuroid",
+      "name": "Lemuroid",
+      "bundleId": "com.swordfish.lemuroid",
+      "githubOwnerRepo": "Swordfish90/Lemuroid",
+      "category": "game",
+      "summary": "基于 Libretro 的开箱即用极简复古模拟器，不用折腾核心配置就能直接玩经典掌机。",
+      "minOsVersion": "7.0"
+    },
+    {
+      "canonicalId": "android:io.anuke.mindustry",
+      "name": "Mindustry",
+      "bundleId": "io.anuke.mindustry",
+      "githubOwnerRepo": "Anuken/Mindustry",
+      "category": "game",
+      "summary": "高星开源工厂自动化与塔防沙盒游戏，支持局域网联机与跨平台存档。",
+      "minOsVersion": "6.0"
+    },
+    {
+      "canonicalId": "android:com.shatteredpixel.shatteredpixeldungeon",
+      "name": "Shattered Pixel Dungeon",
+      "bundleId": "com.shatteredpixel.shatteredpixeldungeon",
+      "githubOwnerRepo": "00-Evan/shattered-pixel-dungeon",
+      "category": "game",
+      "summary": "经典开源像素风 Roguelike 地牢冒险游戏，单局节奏明快、零内购纯策略。",
+      "minOsVersion": "5.0"
+    },
+    {
+      "canonicalId": "android:org.scummvm.scummvm",
+      "name": "ScummVM",
+      "bundleId": "org.scummvm.scummvm",
+      "githubOwnerRepo": "scummvm/scummvm",
+      "category": "game",
+      "summary": "专注复刻经典 PC 点击解谜与 RPG 游戏引擎的开源合集项目。",
+      "minOsVersion": "5.0"
+    },
+    {
+      "canonicalId": "android:com.magneticchen.daijishou",
+      "name": "Daijisho",
+      "bundleId": "com.magneticchen.daijishou",
+      "githubOwnerRepo": "TapiocaFox/Daijishou",
+      "category": "game",
+      "summary": "颜值出众的开源复古游戏掌机前端桌面，自动刮削游戏封面并联动各类模拟器。",
+      "minOsVersion": "8.0"
     }
   ],
   "docker": [
@@ -143,9 +664,7 @@
       "id": "emby",
       "name": "Emby Server",
       "summary": "家庭影院服务器，自动刮削海报墙，4K 直放不转码零压力。",
-      "useCases": [
-        "media"
-      ],
+      "useCases": ["media"],
       "difficulty": 2,
       "featured": true,
       "isOfficialImage": true,
@@ -161,20 +680,14 @@
         "媒体目录务必加 :ro 只读挂载，防止客户端误删片源。",
         "不要把 8096 明文端口直接映射暴露到公网。"
       ],
-      "guideSlugs": [
-        "fnos-emby-home-theater",
-        "idle-device-server"
-      ]
+      "guideSlugs": ["fnos-emby-home-theater", "idle-device-server"]
     },
     {
       "canonicalId": "docker:lucky",
       "id": "lucky",
       "name": "Lucky",
       "summary": "反代 + DDNS + 自动证书 + Cloudflare 隧道一站式网关。",
-      "useCases": [
-        "proxy",
-        "ops"
-      ],
+      "useCases": ["proxy", "ops"],
       "difficulty": 2,
       "featured": true,
       "isOfficialImage": true,
@@ -188,20 +701,14 @@
         "管理后台若挂载 docker.sock 权限极大，绝不能裸奔公网。",
         "首次进入 16601 管理页第一时间修改默认用户名与强口令。"
       ],
-      "guideSlugs": [
-        "fnos-emby-home-theater",
-        "ai-connect-server",
-        "vps-beginner"
-      ]
+      "guideSlugs": ["fnos-emby-home-theater", "ai-connect-server", "vps-beginner"]
     },
     {
       "canonicalId": "docker:mihomo",
       "id": "mihomo",
       "name": "mihomo",
       "summary": "高性能代理内核，适合做家里 NAS 全屋智能分流网关。",
-      "useCases": [
-        "proxy"
-      ],
+      "useCases": ["proxy"],
       "difficulty": 3,
       "featured": true,
       "isOfficialImage": true,
@@ -215,20 +722,14 @@
         "修改路由器或 NAS 网络分流前务必留好救援通道，避免把自己锁在外面。",
         "外部控制端口切勿暴露在公网。"
       ],
-      "guideSlugs": [
-        "ai-connect-server",
-        "vps-beginner"
-      ]
+      "guideSlugs": ["ai-connect-server", "vps-beginner"]
     },
     {
       "canonicalId": "docker:tgto-drive",
       "id": "tgto-drive",
       "name": "TgtoDrive",
       "summary": "网盘挂载与 Emby 反代搭档，大流量直接走网盘 CDN。",
-      "useCases": [
-        "media",
-        "storage"
-      ],
+      "useCases": ["media", "storage"],
       "difficulty": 3,
       "featured": true,
       "isOfficialImage": true,
@@ -241,18 +742,14 @@
         "网盘账号多端同时播放易触发风控，建议先小范围自用验证。",
         "反代流媒体时注意配置好缓存与连接超时参数。"
       ],
-      "guideSlugs": [
-        "fnos-emby-home-theater"
-      ]
+      "guideSlugs": ["fnos-emby-home-theater"]
     },
     {
       "canonicalId": "docker:open-webui",
       "id": "open-webui",
       "name": "Open WebUI",
       "summary": "开源本地大模型与 API 对话面板，支持 Ollama 与多种 OpenAI 兼容接口。",
-      "useCases": [
-        "ai"
-      ],
+      "useCases": ["ai"],
       "difficulty": 2,
       "featured": false,
       "isOfficialImage": true,
@@ -266,19 +763,14 @@
         "首次启动注册的第一个账号默认成为管理员，部署后尽快完成初始化。",
         "镜像首次拉取体积较大，网络不稳时可配合镜像加速前缀。"
       ],
-      "guideSlugs": [
-        "ai-connect-server",
-        "vps-beginner"
-      ]
+      "guideSlugs": ["ai-connect-server", "vps-beginner"]
     },
     {
       "canonicalId": "docker:syncthing",
       "id": "syncthing",
       "name": "Syncthing",
       "summary": "开源点对点跨设备文件同步工具，电脑手机与 NAS 自动增量备份不经第三方。",
-      "useCases": [
-        "storage"
-      ],
+      "useCases": ["storage"],
       "difficulty": 1,
       "featured": false,
       "isOfficialImage": true,
@@ -292,18 +784,14 @@
         "务必在 Web 管理页设置界面账号密码后再开放远程访问。",
         "注意核对宿主机目录权限（PUID/PGID），避免容器无写入权限报错。"
       ],
-      "guideSlugs": [
-        "idle-device-server"
-      ]
+      "guideSlugs": ["idle-device-server"]
     },
     {
       "canonicalId": "docker:home-assistant",
       "id": "home-assistant",
       "name": "Home Assistant",
       "summary": "开源全屋智能中枢，把米家等不同品牌设备统一接入本地自动化。",
-      "useCases": [
-        "smarthome"
-      ],
+      "useCases": ["smarthome"],
       "difficulty": 2,
       "featured": false,
       "isOfficialImage": true,
@@ -317,18 +805,14 @@
         "局域网设备发现（mDNS/SSDP）通常需要开启 network_mode: host。",
         "修改 configuration.yaml 后重启前先执行配置校验。"
       ],
-      "guideSlugs": [
-        "idle-device-server"
-      ]
+      "guideSlugs": ["idle-device-server"]
     },
     {
       "canonicalId": "docker:jellyfin",
       "id": "jellyfin",
       "name": "Jellyfin",
       "summary": "完全免费开源的家庭影院服务端，无会员收费墙，插件生态丰富。",
-      "useCases": [
-        "media"
-      ],
+      "useCases": ["media"],
       "difficulty": 2,
       "featured": false,
       "isOfficialImage": true,
@@ -342,19 +826,14 @@
         "国内刮削 TMDB 海报墙如超时，需给宿主环境配置网络代理或反代镜像。",
         "媒体库目录坚持 :ro 只读挂载，保护片源不被客户端误删。"
       ],
-      "guideSlugs": [
-        "fnos-emby-home-theater",
-        "idle-device-server"
-      ]
+      "guideSlugs": ["fnos-emby-home-theater", "idle-device-server"]
     },
     {
       "canonicalId": "docker:uptime-kuma",
       "id": "uptime-kuma",
       "name": "Uptime Kuma",
       "summary": "颜值与实用兼备的开源网站/容器在线监控面板，支持 Telegram 等多渠道告警。",
-      "useCases": [
-        "ops"
-      ],
+      "useCases": ["ops"],
       "difficulty": 1,
       "featured": false,
       "isOfficialImage": true,
@@ -368,19 +847,14 @@
         "不要直接将管理面板裸露公网，建议仅在内网或反代鉴权后访问。",
         "数据卷 /app/data 必须持久化，否则重建容器后监控记录全丢。"
       ],
-      "guideSlugs": [
-        "vps-beginner"
-      ]
+      "guideSlugs": ["vps-beginner"]
     },
     {
       "canonicalId": "docker:vaultwarden",
       "id": "vaultwarden",
       "name": "Vaultwarden",
       "summary": "轻量开源私有密码库（兼容 Bitwarden 客户端），自己掌控全平台账号密码。",
-      "useCases": [
-        "ops",
-        "storage"
-      ],
+      "useCases": ["ops", "storage"],
       "difficulty": 2,
       "featured": false,
       "isOfficialImage": true,
@@ -394,10 +868,1015 @@
         "Vaultwarden 必须经由 HTTPS 访问，局域网纯 HTTP 下浏览器插件会拒绝登录。",
         "注册完自己的账号后务必设置 SIGNUPS_ALLOWED=false 关闭公开注册，并做好数据库备份。"
       ],
-      "guideSlugs": [
-        "vps-beginner",
-        "idle-device-server"
-      ]
+      "guideSlugs": ["vps-beginner", "idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:moviepilot",
+      "id": "moviepilot",
+      "name": "MoviePilot",
+      "summary": "自动化媒体库整理与重命名管家，联动下载器与 Emby 实现影视入库闭环。",
+      "useCases": ["media"],
+      "difficulty": 3,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "jxxghp/MoviePilot",
+      "dockerImage": "jxxghp/moviepilot-v2",
+      "dockerHubRepo": "jxxghp/moviepilot-v2",
+      "hardware": "x86_64 / ARM64，内存 >= 1GB",
+      "compose": "services:\n  moviepilot:\n    image: jxxghp/moviepilot-v2:latest\n    container_name: moviepilot\n    ports:\n      - \"3000:3000\"\n    volumes:\n      - ./config:/config\n      - /vol1/1000/media:/media\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 MoviePilot v2（jxxghp/moviepilot-v2:latest），先确认配置目录与媒体目录硬链接权限，并提醒不要暴露管理端到公网。",
+      "pitfalls": [
+        "下载目录与媒体库必须在同一磁盘分区下才能实现零空间占用硬链接。",
+        "首次启动日志中会打印随机超级管理员初始密码，记得第一时间修改。"
+      ],
+      "guideSlugs": ["fnos-emby-home-theater"]
+    },
+    {
+      "canonicalId": "docker:navidrome",
+      "id": "navidrome",
+      "name": "Navidrome",
+      "summary": "超轻量开源私有音乐流媒体服务，兼容 Subsonic 协议与手机离线缓存客户端。",
+      "useCases": ["media"],
+      "difficulty": 1,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "navidrome/navidrome",
+      "dockerImage": "deluan/navidrome",
+      "dockerHubRepo": "deluan/navidrome",
+      "hardware": "任意主机，内存 >= 128MB",
+      "compose": "services:\n  navidrome:\n    image: deluan/navidrome:latest\n    container_name: navidrome\n    ports:\n      - \"4533:4533\"\n    volumes:\n      - ./data:/data\n      - /vol1/1000/music:/music:ro\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署私有音乐库 Navidrome（deluan/navidrome:latest），音乐目录只读挂载至 /music，并告知如何绑定 4533 端口与手机客户端接入方式。",
+      "pitfalls": [
+        "音乐文件目录建议挂载为 :ro 只读，防止客户端误删曲库。",
+        "曲库标签编码混乱时建议先用音乐标签工具规范元数据再扫描。"
+      ],
+      "guideSlugs": ["idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:audiobookshelf",
+      "id": "audiobookshelf",
+      "name": "Audiobookshelf",
+      "summary": "专注有声书与播客的开源私有服务端，跨端同步播放进度并支持本地离线。",
+      "useCases": ["media"],
+      "difficulty": 1,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "advplyr/audiobookshelf",
+      "dockerImage": "ghcr.io/advplyr/audiobookshelf",
+      "dockerHubRepo": "advplyr/audiobookshelf",
+      "hardware": "x86_64 / ARM64，内存 >= 256MB",
+      "compose": "services:\n  audiobookshelf:\n    image: ghcr.io/advplyr/audiobookshelf:latest\n    container_name: audiobookshelf\n    ports:\n      - \"13378:80\"\n    volumes:\n      - ./audiobooks:/audiobooks:ro\n      - ./config:/config\n      - ./metadata:/metadata\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 Audiobookshelf（ghcr.io/advplyr/audiobookshelf:latest），确认有声书、配置与元数据路径，并提醒首次登录设置强密码。",
+      "pitfalls": [
+        "config 与 metadata 两个卷都需要单独持久化保存播放记录。",
+        "目录建议按作者/书名两级结构存放以便自动刮削。"
+      ],
+      "guideSlugs": ["idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:komga",
+      "id": "komga",
+      "name": "Komga",
+      "summary": "开源漫画与电子书管理服务器，原生支持 OPDS 与 Tachiyomi/Mihon 直连追更。",
+      "useCases": ["media"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "gotson/komga",
+      "dockerImage": "gotson/komga",
+      "dockerHubRepo": "gotson/komga",
+      "hardware": "x86_64 / ARM64，建议内存 >= 1GB",
+      "compose": "services:\n  komga:\n    image: gotson/komga:latest\n    container_name: komga\n    ports:\n      - \"25600:25600\"\n    volumes:\n      - ./config:/config\n      - /vol1/1000/comics:/data:ro\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署漫画书库 Komga（gotson/komga:latest），确认漫画文件夹只读挂载到 /data 并设置合理 JVM 内存参数。",
+      "pitfalls": [
+        "漫画库体积较大时可在环境变量中限制 JAVA_TOOL_OPTIONS 内存上限。",
+        "CBZ/EPUB 格式扫描与翻页体验优于超大单张 PDF。"
+      ],
+      "guideSlugs": ["idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:kavita",
+      "id": "kavita",
+      "name": "Kavita",
+      "summary": "轻量高速开源电子书、漫画与轻小说阅读服务器，浏览器与移动端阅读器通吃。",
+      "useCases": ["media"],
+      "difficulty": 1,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "Kareadita/Kavita",
+      "dockerImage": "jvmilazz0/kavita",
+      "dockerHubRepo": "jvmilazz0/kavita",
+      "hardware": "任意 NAS 或 VPS，内存 >= 256MB",
+      "compose": "services:\n  kavita:\n    image: jvmilazz0/kavita:latest\n    container_name: kavita\n    ports:\n      - \"5000:5000\"\n    volumes:\n      - ./manga:/manga:ro\n      - ./data:/kavita/config\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 Kavita（jvmilazz0/kavita:latest），确认书库目录只读挂载与端口 5000 是否冲突。",
+      "pitfalls": [
+        "5000 端口常见于其它系统服务冲突，可自行改宿主机映射端口如 5050:5000。",
+        "首次启动注册的账号为管理员，注意保密。"
+      ],
+      "guideSlugs": ["idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:metube",
+      "id": "metube",
+      "name": "MeTube",
+      "summary": "基于 yt-dlp 的极简网页端视频下载工具，粘贴网页链接即可后台离线下载到 NAS。",
+      "useCases": ["media"],
+      "difficulty": 1,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "alexta69/metube",
+      "dockerImage": "ghcr.io/alexta69/metube",
+      "dockerHubRepo": "alexta69/metube",
+      "hardware": "任意主机，内存 >= 256MB",
+      "compose": "services:\n  metube:\n    image: ghcr.io/alexta69/metube:latest\n    container_name: metube\n    ports:\n      - \"8081:8081\"\n    volumes:\n      - /vol1/1000/downloads:/downloads\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 MeTube（ghcr.io/alexta69/metube:latest），先确认下载保存路径及是否需要经过代理环境变量 HTTP_PROXY。",
+      "pitfalls": [
+        "需要配合代理出口时可通过环境变量传入 HTTP_PROXY 与 HTTPS_PROXY。",
+        "网页端默认无账号密码保护，切勿直接开放到公网。"
+      ],
+      "guideSlugs": ["idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:qbittorrent",
+      "id": "qbittorrent",
+      "name": "qBittorrent",
+      "summary": "经典开源全能下载工具（LinuxServer 镜像版），自带 WebUI 方便 24 小时挂机。",
+      "useCases": ["media", "storage"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "qbittorrent/qBittorrent",
+      "dockerImage": "lscr.io/linuxserver/qbittorrent",
+      "dockerHubRepo": "linuxserver/qbittorrent",
+      "hardware": "x86_64 / ARM64，内存 >= 512MB",
+      "compose": "services:\n  qbittorrent:\n    image: lscr.io/linuxserver/qbittorrent:latest\n    container_name: qbittorrent\n    environment:\n      - PUID=1000\n      - PGID=1000\n      - WEBUI_PORT=8080\n    ports:\n      - \"8080:8080\"\n      - \"6881:6881\"\n    volumes:\n      - ./config:/config\n      - /vol1/1000/downloads:/downloads\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 LinuxServer 版 qBittorrent（lscr.io/linuxserver/qbittorrent:latest），注意核对 PUID/PGID 与下载路径权限，并在首次启动查看临时登录密码后立即更改。",
+      "pitfalls": [
+        "新版初始管理员密码为随机生成，需在容器启动日志里查看。",
+        "如需更改 WebUI 端口，务必同步修改 WEBUI_PORT 环境变量与端口映射。"
+      ],
+      "guideSlugs": ["fnos-emby-home-theater"]
+    },
+    {
+      "canonicalId": "docker:sonarr",
+      "id": "sonarr",
+      "name": "Sonarr",
+      "summary": "老牌开源剧集自动化追更与整理器，适合构建规范命名的英文/动漫媒体库。",
+      "useCases": ["media"],
+      "difficulty": 3,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "Sonarr/Sonarr",
+      "dockerImage": "lscr.io/linuxserver/sonarr",
+      "dockerHubRepo": "linuxserver/sonarr",
+      "hardware": "x86_64 / ARM64，内存 >= 512MB",
+      "compose": "services:\n  sonarr:\n    image: lscr.io/linuxserver/sonarr:latest\n    container_name: sonarr\n    environment:\n      - PUID=1000\n      - PGID=1000\n    ports:\n      - \"8989:8989\"\n    volumes:\n      - ./config:/config\n      - /vol1/1000/media:/data\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 Sonarr（lscr.io/linuxserver/sonarr:latest），确保下载目录与剧集库共用父目录挂载以便硬链接生效。",
+      "pitfalls": [
+        "遵循 TRaSH Guides 目录规划让 /data 包含 downloads 与 tv 以便秒级硬链接。",
+        "切勿直接对公网暴露 8989 管理后台。"
+      ],
+      "guideSlugs": ["fnos-emby-home-theater"]
+    },
+    {
+      "canonicalId": "docker:adguardhome",
+      "id": "adguardhome",
+      "name": "AdGuard Home",
+      "summary": "全屋网络级 DNS 广告过滤与防劫持中心，支持 DoH/DoT 加密查询与设备统计。",
+      "useCases": ["proxy"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "AdguardTeam/AdGuardHome",
+      "dockerImage": "adguard/adguardhome",
+      "dockerHubRepo": "adguard/adguardhome",
+      "hardware": "任意 NAS 或低功耗盒子，内存 >= 128MB",
+      "compose": "services:\n  adguardhome:\n    image: adguard/adguardhome:latest\n    container_name: adguardhome\n    network_mode: host\n    volumes:\n      - ./work:/opt/adguardhome/work\n      - ./conf:/opt/adguardhome/conf\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 AdGuard Home（adguard/adguardhome:latest），开始前提醒先检查宿主机 53 端口是否被 systemd-resolved 占用，初始化端口 3000 用完即锁。",
+      "pitfalls": [
+        "Ubuntu/Debian 系统需先解决 systemd-resolved 占用 53 端口的问题。",
+        "若同时使用 mihomo Fake-IP 分流，请理顺上游与下游 DNS 调用顺序避免死循环。"
+      ],
+      "guideSlugs": ["ai-connect-server"]
+    },
+    {
+      "canonicalId": "docker:wg-easy",
+      "id": "wg-easy",
+      "name": "wg-easy",
+      "summary": "带可视化网页管理界面的 WireGuard VPN 一键部署方案，手机扫码即可连回家里内网。",
+      "useCases": ["proxy"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "wg-easy/wg-easy",
+      "dockerImage": "ghcr.io/wg-easy/wg-easy",
+      "dockerHubRepo": "weejewel/wg-easy",
+      "hardware": "带公网 IP 的 VPS 或家里路由器端口映射，内存 >= 128MB",
+      "compose": "services:\n  wg-easy:\n    image: ghcr.io/wg-easy/wg-easy:latest\n    container_name: wg-easy\n    environment:\n      - WG_HOST=your.domain.com\n      - PASSWORD_HASH=replace_with_bcrypt_hash\n    ports:\n      - \"51820:51820/udp\"\n      - \"51821:51821/tcp\"\n    cap_add:\n      - NET_ADMIN\n      - SYS_MODULE\n    volumes:\n      - ./etc_wireguard:/etc/wireguard\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 wg-easy，先帮我核对 WG_HOST 公网域名/IP、PASSWORD_HASH 密码哈希生成方法，并提醒管理端 51821 不要直接暴露公网。",
+      "pitfalls": [
+        "新版本管理密码需使用 bcrypt 哈希（PASSWORD_HASH），不再支持明文。",
+        "51821 网页端建议只监听 127.0.0.1 通过 SSH 隧道或加密反代访问。"
+      ],
+      "guideSlugs": ["vps-beginner"]
+    },
+    {
+      "canonicalId": "docker:tailscale",
+      "id": "tailscale",
+      "name": "Tailscale",
+      "summary": "零配置异地组网容器节点，无公网 IP 也能在外安全访问家中全部 NAS 与子网设备。",
+      "useCases": ["proxy"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "tailscale/tailscale",
+      "dockerImage": "tailscale/tailscale",
+      "dockerHubRepo": "tailscale/tailscale",
+      "hardware": "任意 NAS 或 VPS，内存 >= 128MB",
+      "compose": "services:\n  tailscale:\n    image: tailscale/tailscale:latest\n    container_name: tailscale\n    network_mode: host\n    cap_add:\n      - NET_ADMIN\n    volumes:\n      - ./state:/var/lib/tailscale\n    restart: unless-stopped",
+      "aiPrompt": "请帮我在 NAS 上用 Docker 部署 Tailscale（tailscale/tailscale:latest）并开启子网路由广告，说明如何生成 TS_AUTHKEY 且保留宿主机 TUN 设备映射。",
+      "pitfalls": [
+        "宿主机需挂载 /dev/net/tun 且赋予 NET_ADMIN 权限。",
+        "配合子网路由功能只需一台机器部署即可访问整片局域网设备。"
+      ],
+      "guideSlugs": ["idle-device-server", "vps-beginner"]
+    },
+    {
+      "canonicalId": "docker:cloudflared",
+      "id": "cloudflared",
+      "name": "Cloudflare Tunnel",
+      "summary": "无需公网 IP 与端口映射，安全将家中容器穿透映射为自有域名的 HTTPS 服务。",
+      "useCases": ["proxy"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "cloudflare/cloudflared",
+      "dockerImage": "cloudflare/cloudflared",
+      "dockerHubRepo": "cloudflare/cloudflared",
+      "hardware": "任意 NAS 或主机，内存 >= 64MB",
+      "compose": "services:\n  cloudflared:\n    image: cloudflare/cloudflared:latest\n    container_name: cloudflared\n    command: tunnel --no-autoupdate run --token YOUR_TUNNEL_TOKEN\n    restart: unless-stopped",
+      "aiPrompt": "请帮我配置 Cloudflare Tunnel 容器（cloudflare/cloudflared:latest），采用环境变量读取 TUNNEL_TOKEN 的安全做法，避免将敏感密钥写进版本库。",
+      "pitfalls": [
+        "Tunnel Token 务必通过 .env 文件注入，不要提交到 Git。",
+        "不适合直接用于高码率 4K 大视频代理，易触及免费条款限制。"
+      ],
+      "guideSlugs": ["vps-beginner", "ai-connect-server"]
+    },
+    {
+      "canonicalId": "docker:nginx-proxy-manager",
+      "id": "nginx-proxy-manager",
+      "name": "Nginx Proxy Manager",
+      "summary": "带可视界面的图形化反向代理工具，点点鼠标自动签发与续期 Let's Encrypt 证书。",
+      "useCases": ["proxy", "ops"],
+      "difficulty": 1,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "NginxProxyManager/nginx-proxy-manager",
+      "dockerImage": "jc21/nginx-proxy-manager",
+      "dockerHubRepo": "jc21/nginx-proxy-manager",
+      "hardware": "x86_64 / ARM64，内存 >= 256MB",
+      "compose": "services:\n  npm:\n    image: jc21/nginx-proxy-manager:latest\n    container_name: npm\n    ports:\n      - \"80:80\"\n      - \"81:81\"\n      - \"443:443\"\n    volumes:\n      - ./data:/data\n      - ./letsencrypt:/etc/letsencrypt\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 Nginx Proxy Manager（jc21/nginx-proxy-manager:latest），提醒首次通过 81 端口使用默认账号登录后立刻改密码与邮箱，并说明 WebSocket 开关场景。",
+      "pitfalls": [
+        "代理 Open WebUI 或 Vaultwarden 等应用时务必开启 Websockets Support。",
+        "81 后台管理端口尽量限制仅内网或通过反代域名自身做访问控制。"
+      ],
+      "guideSlugs": ["vps-beginner"]
+    },
+    {
+      "canonicalId": "docker:caddy",
+      "id": "caddy",
+      "name": "Caddy",
+      "summary": "原生极简配置自动签发全自动 HTTPS 证书的现代 Web 服务器与反向代理。",
+      "useCases": ["proxy", "ops"],
+      "difficulty": 1,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "caddyserver/caddy",
+      "dockerImage": "caddy",
+      "dockerHubRepo": "library/caddy",
+      "hardware": "任意主机，内存 >= 64MB",
+      "compose": "services:\n  caddy:\n    image: caddy:2-alpine\n    container_name: caddy\n    ports:\n      - \"80:80\"\n      - \"443:443\"\n    volumes:\n      - ./Caddyfile:/etc/caddy/Caddyfile:ro\n      - ./caddy_data:/data\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Caddy（caddy:2-alpine）写一份简洁安全的反向代理配置，将多个后端容器通过 HTTPS 域名暴露，要求 /data 卷必须持久化避免频繁重签证书。",
+      "pitfalls": [
+        "务必持久化挂载 /data 目录保存已签发的证书，否则重启会触发 Let's Encrypt 限频。",
+        "使用 80/443 端口前确认防火墙已放行且域名解析已指向本机。"
+      ],
+      "guideSlugs": ["vps-beginner"]
+    },
+    {
+      "canonicalId": "docker:traefik",
+      "id": "traefik",
+      "name": "Traefik",
+      "summary": "面向容器原生的自动发现反向代理与负载均衡网关，写好标签即可自动接入路由与证书。",
+      "useCases": ["proxy", "ops"],
+      "difficulty": 3,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "traefik/traefik",
+      "dockerImage": "traefik",
+      "dockerHubRepo": "library/traefik",
+      "hardware": "x86_64 / ARM64，内存 >= 128MB",
+      "compose": "services:\n  traefik:\n    image: traefik:v3.2\n    container_name: traefik\n    ports:\n      - \"80:80\"\n      - \"443:443\"\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock:ro\n      - ./letsencrypt:/letsencrypt\n    restart: unless-stopped",
+      "aiPrompt": "请帮我配置 Traefik v3 反向代理 Compose 模板，对 docker.sock 以 :ro 只读挂载并启用 HTTPS 自动跳转，Dashboard 面板不直接开放公网。",
+      "pitfalls": [
+        "Dashboard 默认无强鉴权，生产部署务必关闭 insecure 模式或加 BasicAuth。",
+        "acme.json 证书存储文件权限必须为 600 否则启动报错。"
+      ],
+      "guideSlugs": ["vps-beginner"]
+    },
+    {
+      "canonicalId": "docker:immich",
+      "id": "immich",
+      "name": "Immich",
+      "summary": "高口碑开源自建手机照片与视频自动备份相册，支持 AI 人脸识别与地图时间轴。",
+      "useCases": ["storage", "media"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "immich-app/immich",
+      "dockerImage": "ghcr.io/immich-app/immich-server",
+      "dockerHubRepo": "altran1502/immich-server",
+      "hardware": "x86_64 / ARM64，建议内存 >= 4GB",
+      "compose": "services:\n  immich-server:\n    image: ghcr.io/immich-app/immich-server:release\n    container_name: immich_server\n    ports:\n      - \"2283:2283\"\n    volumes:\n      - ./upload:/usr/src/app/upload\n    restart: unless-stopped",
+      "aiPrompt": "请帮我规划官方完整版 Immich 多容器 Docker Compose 部署（包含 PostgreSQL pgvector 与 Redis），先向我确认照片存储硬盘路径与内存大小。",
+      "pitfalls": [
+        "Immich 迭代极快，升级前务必仔细阅读 Release Breaking Changes 说明。",
+        "老旧低内存小鸡运行机器学习分类易 OOM，可在环境变量关闭独立 ML 容器。"
+      ],
+      "guideSlugs": ["idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:ollama",
+      "id": "ollama",
+      "name": "Ollama",
+      "summary": "最受欢迎的开源本地大模型运行引擎，一条命令拉取并运行 Qwen / DeepSeek / Llama。",
+      "useCases": ["ai"],
+      "difficulty": 1,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "ollama/ollama",
+      "dockerImage": "ollama/ollama",
+      "dockerHubRepo": "ollama/ollama",
+      "hardware": "建议具备 8GB+ 内存或 NVIDIA GPU",
+      "compose": "services:\n  ollama:\n    image: ollama/ollama:latest\n    container_name: ollama\n    ports:\n      - \"127.0.0.1:11434:11434\"\n    volumes:\n      - ./ollama:/root/.ollama\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 Ollama（ollama/ollama:latest），默认 11434 端口仅监听 127.0.0.1 供同机 Open WebUI 调用，如有显卡则补充 GPU 透传参数。",
+      "pitfalls": [
+        "11434 端口默认无登录认证，切勿绑定 0.0.0.0 直接暴露到公网。",
+        "模型权重体积动辄数 GB，提前确认持久化卷所在硬盘可用空间。"
+      ],
+      "guideSlugs": ["ai-connect-server"]
+    },
+    {
+      "canonicalId": "docker:dify",
+      "id": "dify",
+      "name": "Dify",
+      "summary": "开源企业级 LLM 应用与 AI 工作流编排平台，可视化搭建 RAG 知识库与 Agent。",
+      "useCases": ["ai"],
+      "difficulty": 3,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "langgenius/dify",
+      "dockerImage": "langgenius/dify-web",
+      "dockerHubRepo": "langgenius/dify-web",
+      "hardware": "x86_64，建议 2 核以上 CPU、内存 >= 4GB",
+      "compose": "services:\n  dify-web:\n    image: langgenius/dify-web:latest\n    container_name: dify-web\n    ports:\n      - \"3000:3000\"\n    restart: unless-stopped",
+      "aiPrompt": "请指导我基于官方 GitHub docker 目录完整拉起 Dify 多容器架构（API、Worker、PostgreSQL、Redis、Weaviate），并核对 .env 中的 SECRET_KEY 配置。",
+      "pitfalls": [
+        "生产使用官方仓库完整 docker-compose.yaml，单镜像仅含前端无法独立运行。",
+        "升级版本前务必先备份 PostgreSQL 数据库与存储卷。"
+      ],
+      "guideSlugs": ["ai-connect-server", "vps-beginner"]
+    },
+    {
+      "canonicalId": "docker:lobechat",
+      "id": "lobechat",
+      "name": "LobeChat",
+      "summary": "高颜值开源现代 AI 对话与插件工作台，支持多模型聚合、语音合成与本地知识库。",
+      "useCases": ["ai"],
+      "difficulty": 1,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "lobehub/lobe-chat",
+      "dockerImage": "lobehub/lobe-chat",
+      "dockerHubRepo": "lobehub/lobe-chat",
+      "hardware": "任意主机或 VPS，内存 >= 512MB",
+      "compose": "services:\n  lobe-chat:\n    image: lobehub/lobe-chat:latest\n    container_name: lobe-chat\n    ports:\n      - \"3210:3210\"\n    environment:\n      - ACCESS_CODE=change_me_strong_code\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 LobeChat（lobehub/lobe-chat:latest），强制提醒配置 ACCESS_CODE 访问密码，避免公网白嫖自己的 API Key 额度。",
+      "pitfalls": [
+        "部署到公网 VPS 时务必设置 ACCESS_CODE 与强密码，防止 API 额度盗刷。",
+        "如需跨设备漫游聊天记录，可按文档升级为带数据库的 Database 版。"
+      ],
+      "guideSlugs": ["ai-connect-server"]
+    },
+    {
+      "canonicalId": "docker:one-api",
+      "id": "one-api",
+      "name": "One API",
+      "summary": "开源大模型接口管理与多渠道分发网关，把各家 AI 接口统一转成标准 OpenAI 格式。",
+      "useCases": ["ai"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "songquanpeng/one-api",
+      "dockerImage": "justsong/one-api",
+      "dockerHubRepo": "justsong/one-api",
+      "hardware": "任意主机或 VPS，内存 >= 256MB",
+      "compose": "services:\n  one-api:\n    image: justsong/one-api:latest\n    container_name: one-api\n    ports:\n      - \"3000:3000\"\n    volumes:\n      - ./data:/data\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 One API（justsong/one-api:latest），先确认数据目录 /data 持久化和 SQL_DSN（如使用 SQLite 则做好定期备份），提醒登录后立即修改默认管理员 root 密码 123456。",
+      "pitfalls": [
+        "初始 root 默认密码为 123456，部署上线第一步必须马上修改。",
+        "切勿将携带上游主密钥的页面缓存或测试截图公开。"
+      ],
+      "guideSlugs": ["ai-connect-server", "vps-beginner"]
+    },
+    {
+      "canonicalId": "docker:anythingllm",
+      "id": "anythingllm",
+      "name": "AnythingLLM",
+      "summary": "开箱即用的开源私有文档知识库对话应用，拖入 PDF/Word 即可结合本地模型检索问答。",
+      "useCases": ["ai"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "Mintplex-Labs/anything-llm",
+      "dockerImage": "mintplexlabs/anythingllm",
+      "dockerHubRepo": "mintplexlabs/anythingllm",
+      "hardware": "x86_64 / ARM64，建议内存 >= 2GB",
+      "compose": "services:\n  anythingllm:\n    image: mintplexlabs/anythingllm:latest\n    container_name: anythingllm\n    ports:\n      - \"3001:3001\"\n    volumes:\n      - ./storage:/app/server/storage\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 AnythingLLM（mintplexlabs/anythingllm:latest），确保存储卷 UID 权限正确（避免向量库写入失败），并说明如何连接内网 Ollama 服务。",
+      "pitfalls": [
+        "镜像默认非 root 用户运行，宿主挂载目录需注意 chmod/chown 权限。",
+        "大文档切片嵌入耗时较高，建议搭配本地较轻量 Embedding 模型。"
+      ],
+      "guideSlugs": ["ai-connect-server"]
+    },
+    {
+      "canonicalId": "docker:n8n",
+      "id": "n8n",
+      "name": "n8n",
+      "summary": "高星开源可视化工作流与 AI Agent 自动化引擎，轻松串接 Webhook、TG 与大模型。",
+      "useCases": ["ai", "ops"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "n8n-io/n8n",
+      "dockerImage": "docker.n8n.io/n8nio/n8n",
+      "dockerHubRepo": "n8nio/n8n",
+      "hardware": "x86_64 / ARM64，内存 >= 512MB",
+      "compose": "services:\n  n8n:\n    image: docker.n8n.io/n8nio/n8n:latest\n    container_name: n8n\n    ports:\n      - \"5678:5678\"\n    environment:\n      - GENERIC_TIMEZONE=Asia/Shanghai\n    volumes:\n      - ./n8n_data:/home/node/.n8n\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 n8n（docker.n8n.io/n8nio/n8n:latest），配置好时区与 /home/node/.n8n 持久化目录，并提醒外网 Webhook 接入时需配置 WEBHOOK_URL 为 HTTPS 地址。",
+      "pitfalls": [
+        "纯 HTTP 下部分现代浏览器会拦截 n8n 登录 cookie，外网使用请走 HTTPS 或设置 N8N_SECURE_COOKIE=false（仅限内网）。",
+        "/home/node/.n8n 目录包含凭证加密密钥，迁移时必须完整备份。"
+      ],
+      "guideSlugs": ["ai-connect-server", "vps-beginner"]
+    },
+    {
+      "canonicalId": "docker:flowise",
+      "id": "flowise",
+      "name": "Flowise",
+      "summary": "拖拽式开源 AI 智能体与 LangChain 流程编排面板，几分钟搭出定制问答助手。",
+      "useCases": ["ai"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "FlowiseAI/Flowise",
+      "dockerImage": "flowiseai/flowise",
+      "dockerHubRepo": "flowiseai/flowise",
+      "hardware": "x86_64 / ARM64，内存 >= 1GB",
+      "compose": "services:\n  flowise:\n    image: flowiseai/flowise:latest\n    container_name: flowise\n    ports:\n      - \"3000:3000\"\n    environment:\n      - FLOWISE_USERNAME=admin\n      - FLOWISE_PASSWORD=change_me\n    volumes:\n      - ./flowise:/root/.flowise\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 Flowise（flowiseai/flowise:latest），提醒务必通过环境变量设置强登录用户名密码，并持久化 /root/.flowise 流程数据库。",
+      "pitfalls": [
+        "公网访问必须设置登录账号密码环境变量，否则任何人都能查看流程图与密钥。",
+        "容器冷启动依赖预加载较多，请预留至少 1GB 可用内存。"
+      ],
+      "guideSlugs": ["ai-connect-server"]
+    },
+    {
+      "canonicalId": "docker:nextchat",
+      "id": "nextchat",
+      "name": "NextChat",
+      "summary": "轻量跨平台开源 ChatGPT/Claude/Gemini 网页端前端，单容器秒起零数据库负担。",
+      "useCases": ["ai"],
+      "difficulty": 1,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "ChatGPTNextWeb/NextChat",
+      "dockerImage": "yidadaa/chatgpt-next-web",
+      "dockerHubRepo": "yidadaa/chatgpt-next-web",
+      "hardware": "任意主机或小内存 VPS，内存 >= 128MB",
+      "compose": "services:\n  nextchat:\n    image: yidadaa/chatgpt-next-web:latest\n    container_name: nextchat\n    ports:\n      - \"3000:3000\"\n    environment:\n      - CODE=your_access_password\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 NextChat（yidadaa/chatgpt-next-web:latest），务必配置 CODE 访问码与自定义 BASE_URL 环境变量对接自有 API，不把服务端 Key 暴露给未知访客。",
+      "pitfalls": [
+        "公网部署必须设置环境变量 CODE 访问密码。",
+        "对接国内中转或本地模型时记得填写 BASE_URL 与 CUSTOM_MODELS。"
+      ],
+      "guideSlugs": ["ai-connect-server", "vps-beginner"]
+    },
+    {
+      "canonicalId": "docker:alist",
+      "id": "alist",
+      "name": "AList",
+      "summary": "高星开源多网盘与本地存储聚合文件列表神器，支持 WebDAV、在线播放与离线管理。",
+      "useCases": ["storage", "media"],
+      "difficulty": 1,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "AlistGo/alist",
+      "dockerImage": "xhofe/alist",
+      "dockerHubRepo": "xhofe/alist",
+      "hardware": "任意 NAS 或 VPS，内存 >= 128MB",
+      "compose": "services:\n  alist:\n    image: xhofe/alist:latest\n    container_name: alist\n    ports:\n      - \"5244:5244\"\n    volumes:\n      - ./data:/opt/alist/data\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 AList（xhofe/alist:latest），提醒首次启动用 docker exec alist ./alist admin random 重置强密码，并为 WebDAV 访客单独配置只读目录。",
+      "pitfalls": [
+        "部分第三方网盘接口频繁变动，留意账号授权 token 有效期并开启只读保护。",
+        "切勿给访客或公共分享账号赋予管理员删改权限。"
+      ],
+      "guideSlugs": ["idle-device-server", "fnos-emby-home-theater"]
+    },
+    {
+      "canonicalId": "docker:nextcloud",
+      "id": "nextcloud",
+      "name": "Nextcloud",
+      "summary": "功能最完整的开源私有云盘与协同办公套件，支持文档编辑、日历、通讯录与相册同步。",
+      "useCases": ["storage"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "nextcloud/server",
+      "dockerImage": "nextcloud",
+      "dockerHubRepo": "library/nextcloud",
+      "hardware": "x86_64 / ARM64，建议内存 >= 1GB",
+      "compose": "services:\n  nextcloud:\n    image: nextcloud:stable\n    container_name: nextcloud\n    ports:\n      - \"8080:80\"\n    volumes:\n      - ./nextcloud:/var/www/html\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 搭建 Nextcloud + MariaDB/PostgreSQL + Redis 生产级私有云盘方案，说明反代后如何配置 trusted_domains 与后台 cron 定时任务。",
+      "pitfalls": [
+        "生产建议搭配独立 PostgreSQL 或 MariaDB，避免 SQLite 在多端同步时锁库卡顿。",
+        "接入反向代理后记得配置 overwriteprotocol=https 避免客户端登录跳转失败。"
+      ],
+      "guideSlugs": ["idle-device-server", "vps-beginner"]
+    },
+    {
+      "canonicalId": "docker:filebrowser",
+      "id": "filebrowser",
+      "name": "File Browser",
+      "summary": "极简极快的开源网页版文件管理器，几秒搭建一个带用户权限与分享链接的文件站。",
+      "useCases": ["storage"],
+      "difficulty": 1,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "filebrowser/filebrowser",
+      "dockerImage": "filebrowser/filebrowser",
+      "dockerHubRepo": "filebrowser/filebrowser",
+      "hardware": "任意主机，内存 >= 64MB",
+      "compose": "services:\n  filebrowser:\n    image: filebrowser/filebrowser:latest\n    container_name: filebrowser\n    ports:\n      - \"8080:80\"\n    volumes:\n      - /vol1/1000/files:/srv\n      - ./filebrowser.db:/database/filebrowser.db\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 File Browser（filebrowser/filebrowser:latest），提醒先预先创建空的 filebrowser.db 文件再挂载，且登录后立即修改默认 admin/admin 口令。",
+      "pitfalls": [
+        "宿主机未提前 touch filebrowser.db 时 Docker 会把它建成一个文件夹导致启动失败。",
+        "默认账号密码都是 admin，首次进入务必立刻改掉。"
+      ],
+      "guideSlugs": ["idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:minio",
+      "id": "minio",
+      "name": "MinIO",
+      "summary": "高性能开源 S3 兼容对象存储服务器，常用于笔记同步、备份归档与图片托管后端。",
+      "useCases": ["storage"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "minio/minio",
+      "dockerImage": "minio/minio",
+      "dockerHubRepo": "minio/minio",
+      "hardware": "x86_64 / ARM64，内存 >= 512MB",
+      "compose": "services:\n  minio:\n    image: minio/minio:latest\n    container_name: minio\n    command: server /data --console-address \":9001\"\n    ports:\n      - \"9000:9000\"\n      - \"9001:9001\"\n    environment:\n      - MINIO_ROOT_USER=admin\n      - MINIO_ROOT_PASSWORD=replace_strong_password\n    volumes:\n      - ./data:/data\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署单节点 MinIO（minio/minio:latest），要求设置强随机 MINIO_ROOT_PASSWORD 且控制台 9001 端口仅限内网访问。",
+      "pitfalls": [
+        "控制台 9001 与 API 9000 端口分离，反代绑定域名前看清两者对应关系。",
+        "强口令长度至少 8 位，避免使用弱口令被扫描器撞库。"
+      ],
+      "guideSlugs": ["vps-beginner"]
+    },
+    {
+      "canonicalId": "docker:paperless-ngx",
+      "id": "paperless-ngx",
+      "name": "Paperless-ngx",
+      "summary": "开源家庭文档电子化归档中心，自动 OCR 识别发票、合同与扫描件并支持全文搜索。",
+      "useCases": ["storage"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "paperless-ngx/paperless-ngx",
+      "dockerImage": "ghcr.io/paperless-ngx/paperless-ngx",
+      "dockerHubRepo": "paperlessngx/paperless-ngx",
+      "hardware": "x86_64 / ARM64，内存 >= 1.5GB",
+      "compose": "services:\n  paperless:\n    image: ghcr.io/paperless-ngx/paperless-ngx:latest\n    container_name: paperless\n    ports:\n      - \"8000:8000\"\n    volumes:\n      - ./data:/usr/src/paperless/data\n      - ./media:/usr/src/paperless/media\n      - ./consume:/usr/src/paperless/consume\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 Paperless-ngx，配置中文 OCR 语言包（chi_sim+eng）并搭配 Redis 服务，确保存储卷独立备份。",
+      "pitfalls": [
+        "中文识别需设置 PAPERLESS_OCR_LANGUAGE=chi_sim+eng。",
+        "完整运行依赖 Redis 消息队列容器，建议按官方标准 compose 拉起。"
+      ],
+      "guideSlugs": ["idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:memos",
+      "id": "memos",
+      "name": "Memos",
+      "summary": "极简隐私优先的开源碎片化笔记与随手记工具，单 SQLite 文件即可秒级启动备份。",
+      "useCases": ["storage"],
+      "difficulty": 1,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "usememos/memos",
+      "dockerImage": "neosmemo/memos",
+      "dockerHubRepo": "neosmemo/memos",
+      "hardware": "任意 NAS 或最低配 VPS，内存 >= 64MB",
+      "compose": "services:\n  memos:\n    image: neosmemo/memos:stable\n    container_name: memos\n    ports:\n      - \"5230:5230\"\n    volumes:\n      - ./memos:/var/opt/memos\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 Memos（neosmemo/memos:stable），确认 /var/opt/memos 数据持久化路径及端口 5230，并告知跨版本升级前备份 SQLite 数据库文件的注意事项。",
+      "pitfalls": [
+        "跨大版本升级（如 0.21 到新版）前务必先冷备份 memos_prod.db 数据库。",
+        "如果不希望公开展示动态，请在系统设置中关闭公开注册与匿名首页。"
+      ],
+      "guideSlugs": ["vps-beginner", "idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:owncloud",
+      "id": "owncloud",
+      "name": "Seafile / OwnCloud 私有云盘备选",
+      "summary": "老牌稳定的开源团队文件同步与云盘服务端（ownCloud 核心版），支持桌面与移动端同步。",
+      "useCases": ["storage"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "owncloud/core",
+      "dockerImage": "owncloud/server",
+      "dockerHubRepo": "owncloud/server",
+      "hardware": "x86_64，内存 >= 1GB",
+      "compose": "services:\n  owncloud:\n    image: owncloud/server:latest\n    container_name: owncloud\n    ports:\n      - \"8080:8080\"\n    volumes:\n      - ./files:/mnt/data\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 ownCloud Server（owncloud/server:latest），确认管理账号密码环境变量与可信域名设置。",
+      "pitfalls": [
+        "挂载外网域名前需将域名写入 OWNCLOUD_TRUSTED_DOMAINS 环境变量。",
+        "大规模小文件建议配合对象存储或高 IOPS 硬盘。"
+      ],
+      "guideSlugs": ["idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:mosquitto",
+      "id": "mosquitto",
+      "name": "Eclipse Mosquitto",
+      "summary": "全屋智能最常用的超轻量开源 MQTT 消息代理，Home Assistant 联动传感器与 Zigbee 必备底座。",
+      "useCases": ["smarthome"],
+      "difficulty": 1,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "eclipse-mosquitto/mosquitto",
+      "dockerImage": "eclipse-mosquitto",
+      "dockerHubRepo": "library/eclipse-mosquitto",
+      "hardware": "任意主机或树莓派，内存 >= 32MB",
+      "compose": "services:\n  mosquitto:\n    image: eclipse-mosquitto:2\n    container_name: mosquitto\n    ports:\n      - \"1883:1883\"\n    volumes:\n      - ./config:/mosquitto/config\n      - ./data:/mosquitto/data\n      - ./log:/mosquitto/log\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 MQTT Broker（eclipse-mosquitto:2），提供最小可用 mosquitto.conf 配置并启用用户名密码文件鉴权，不要暴露 1883 到公网。",
+      "pitfalls": [
+        "Mosquitto 2.x 默认禁止非本机无密码匿名连接，必须手动挂载配置并生成密码文件。",
+        "内网传感器通讯请使用局域网 IP 并保持稳定静态地址。"
+      ],
+      "guideSlugs": ["idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:zigbee2mqtt",
+      "id": "zigbee2mqtt",
+      "name": "Zigbee2MQTT",
+      "summary": "彻底摆脱封闭厂商网关的开源 Zigbee 桥梁，将上千种智能开关/传感器直连 Home Assistant。",
+      "useCases": ["smarthome"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "Koenkk/zigbee2mqtt",
+      "dockerImage": "koenkk/zigbee2mqtt",
+      "dockerHubRepo": "koenkk/zigbee2mqtt",
+      "hardware": "带 USB Zigbee 协调器的 NAS 或小主机，内存 >= 256MB",
+      "compose": "services:\n  zigbee2mqtt:\n    image: koenkk/zigbee2mqtt:latest\n    container_name: zigbee2mqtt\n    ports:\n      - \"8080:8080\"\n    devices:\n      - /dev/ttyUSB0:/dev/ttyUSB0\n    volumes:\n      - ./data:/app/data\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 Zigbee2MQTT（koenkk/zigbee2mqtt:latest），指导我通过 /dev/serial/by-id 固定 USB 协调器路径，避免重启后设备号漂移失效。",
+      "pitfalls": [
+        "强烈建议映射 /dev/serial/by-id/... 而非固定的 /dev/ttyUSB0，防止拔插或重启后编号变化。",
+        "USB3.0 接口高频干扰 Zigbee 信号，建议给协调器配一根短 USB 延长线远离主机。"
+      ],
+      "guideSlugs": ["idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:node-red",
+      "id": "node-red",
+      "name": "Node-RED",
+      "summary": "低代码可视化智能家居与物联网流程编排器，用连线积木轻松写出复杂自动化场景。",
+      "useCases": ["smarthome", "ops"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "node-red/node-red",
+      "dockerImage": "nodered/node-red",
+      "dockerHubRepo": "nodered/node-red",
+      "hardware": "任意主机或树莓派，内存 >= 256MB",
+      "compose": "services:\n  node-red:\n    image: nodered/node-red:latest\n    container_name: node-red\n    ports:\n      - \"1880:1880\"\n    volumes:\n      - ./data:/data\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 Node-RED（nodered/node-red:latest），确保 ./data 目录拥有宿主机读写权限并提醒在 settings.js 中配置登录密码。",
+      "pitfalls": [
+        "容器内默认 uid 1000（node 用户），宿主机 ./data 文件夹若属 root 会导致保存流失败。",
+        "切勿在未配置 adminAuth 密码保护的情况下暴露 1880 端口到公网。"
+      ],
+      "guideSlugs": ["idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:esphome",
+      "id": "esphome",
+      "name": "ESPHome",
+      "summary": "用简洁 YAML 声明式定制智能开关、温湿度计与红外遥控固件的开源智能硬件平台。",
+      "useCases": ["smarthome"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "esphome/esphome",
+      "dockerImage": "ghcr.io/esphome/esphome",
+      "dockerHubRepo": "esphome/esphome",
+      "hardware": "x86_64 / ARM64，编译固件建议内存 >= 1GB",
+      "compose": "services:\n  esphome:\n    image: ghcr.io/esphome/esphome:stable\n    container_name: esphome\n    network_mode: host\n    volumes:\n      - ./config:/config\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 ESPHome（ghcr.io/esphome/esphome:stable），说明为何建议使用 host 网络支持 mDNS 设备在线检测，以及编译固件时的内存注意点。",
+      "pitfalls": [
+        "部分小内存设备上同时编译多个固件易内存耗尽，建议关闭无用并发或单独运行。",
+        "mDNS 在线状态指示依赖 network_mode: host。"
+      ],
+      "guideSlugs": ["idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:frigate",
+      "id": "frigate",
+      "name": "Frigate NVR",
+      "summary": "结合本地实时 AI 目标识别（人形/车辆/宠物检测）的开源智能监控录像服务器，深度集成 HA。",
+      "useCases": ["smarthome", "ai"],
+      "difficulty": 3,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "blakeblackshear/frigate",
+      "dockerImage": "ghcr.io/blakeblackshear/frigate",
+      "dockerHubRepo": "blakeblackshear/frigate",
+      "hardware": "建议带核显/OpenVINO/Coral 的主机，内存 >= 2GB",
+      "compose": "services:\n  frigate:\n    image: ghcr.io/blakeblackshear/frigate:stable\n    container_name: frigate\n    shm_size: \"128mb\"\n    ports:\n      - \"8971:8971\"\n    volumes:\n      - ./config:/config\n      - ./storage:/media/frigate\n    restart: unless-stopped",
+      "aiPrompt": "请帮我规划 Frigate NVR（ghcr.io/blakeblackshear/frigate:stable）Compose 配置，提醒务必适当调大 shm_size 共享内存并启用硬件解码减轻 CPU 占用。",
+      "pitfalls": [
+        "未配置够大的 shm_size 会导致多路高清 RTSP 摄像头流解码崩溃。",
+        "摄像头识别流建议用低分辨率子码流检测，录制存主码流以大幅降低 CPU 负载。"
+      ],
+      "guideSlugs": ["idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:homebridge",
+      "id": "homebridge",
+      "name": "Homebridge",
+      "summary": "开源苹果家庭（HomeKit）桥接平台，让非原生认证的各类智能设备也能接入 iPhone 控制中心与 Siri。",
+      "useCases": ["smarthome"],
+      "difficulty": 1,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "homebridge/homebridge",
+      "dockerImage": "homebridge/homebridge",
+      "dockerHubRepo": "homebridge/homebridge",
+      "hardware": "任意主机，内存 >= 256MB",
+      "compose": "services:\n  homebridge:\n    image: homebridge/homebridge:latest\n    container_name: homebridge\n    network_mode: host\n    volumes:\n      - ./homebridge:/homebridge\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 Homebridge（homebridge/homebridge:latest），采用 host 网络模式以便苹果家庭 App 能正常扫码配对 mDNS 广播。",
+      "pitfalls": [
+        "必须使用 network_mode: host 否则 iPhone 无法发现同一局域网桥接设备。",
+        "升级重要插件前先导出配置备份。"
+      ],
+      "guideSlugs": ["idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:emqx",
+      "id": "emqx",
+      "name": "EMQX",
+      "summary": "高性能开源分布式物联网 MQTT 消息服务器，带美观中文管理台与实时客户端监控。",
+      "useCases": ["smarthome"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "emqx/emqx",
+      "dockerImage": "emqx/emqx",
+      "dockerHubRepo": "emqx/emqx",
+      "hardware": "x86_64 / ARM64，内存 >= 512MB",
+      "compose": "services:\n  emqx:\n    image: emqx/emqx:latest\n    container_name: emqx\n    ports:\n      - \"1883:1883\"\n      - \"18083:18083\"\n    volumes:\n      - ./data:/opt/emqx/data\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 EMQX（emqx/emqx:latest），提醒进入 18083 控制台修改默认密码 admin/public，并说明如何开启客户端认证避免匿名连入。",
+      "pitfalls": [
+        "默认管理密码为 admin / public，上线前一定要立即更改。",
+        "18083 控制台仅保留在内网访问即可。"
+      ],
+      "guideSlugs": ["idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:openhab",
+      "id": "openhab",
+      "name": "openHAB",
+      "summary": "跨厂商模块化开源智能家居平台，强项在于本地离线规则引擎与多种传统工业总线兼容。",
+      "useCases": ["smarthome"],
+      "difficulty": 3,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "openhab/openhab-core",
+      "dockerImage": "openhab/openhab",
+      "dockerHubRepo": "openhab/openhab",
+      "hardware": "x86_64 / ARM64，内存 >= 1GB",
+      "compose": "services:\n  openhab:\n    image: openhab/openhab:latest\n    container_name: openhab\n    network_mode: host\n    volumes:\n      - ./conf:/openhab/conf\n      - ./userdata:/openhab/userdata\n      - ./addons:/openhab/addons\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 openHAB（openhab/openhab:latest），核对 conf、userdata 与 addons 三个挂载卷权限与时区设置。",
+      "pitfalls": [
+        "conf、userdata、addons 三个卷均需单独挂载才能保留全部绑定插件和界面配置。",
+        "首次启动下载绑定扩展需要几分钟初始化时间。"
+      ],
+      "guideSlugs": ["idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:jellyseerr-ha",
+      "id": "music-assistant",
+      "name": "Music Assistant",
+      "summary": "全屋同步播放开源音乐服务端，将家用音箱、AirPlay 与 Home Assistant 串连统一调度。",
+      "useCases": ["smarthome", "media"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "music-assistant/server",
+      "dockerImage": "ghcr.io/music-assistant/server",
+      "dockerHubRepo": "mass/music-assistant-server",
+      "hardware": "x86_64 / ARM64，内存 >= 512MB",
+      "compose": "services:\n  music-assistant:\n    image: ghcr.io/music-assistant/server:latest\n    container_name: music-assistant\n    network_mode: host\n    volumes:\n      - ./data:/data\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 Music Assistant Server（ghcr.io/music-assistant/server:latest），使用 host 网络自动发现全屋 Sonos / AirPlay / Chromecast 播放器。",
+      "pitfalls": [
+        "多房间音箱发现严重依赖网络广播，务必保持 host 网络模式。",
+        "需要挂载本地曲库时建议设为 :ro 只读。"
+      ],
+      "guideSlugs": ["idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:portainer",
+      "id": "portainer",
+      "name": "Portainer CE",
+      "summary": "老牌可视化 Docker 容器与栈管理网页面板，查看日志、重启升级和进终端不用背命令。",
+      "useCases": ["ops"],
+      "difficulty": 1,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "portainer/portainer",
+      "dockerImage": "portainer/portainer-ce",
+      "dockerHubRepo": "portainer/portainer-ce",
+      "hardware": "任意主机，内存 >= 128MB",
+      "compose": "services:\n  portainer:\n    image: portainer/portainer-ce:lts\n    container_name: portainer\n    ports:\n      - \"9443:9443\"\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock\n      - ./portainer_data:/data\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 Portainer CE（portainer/portainer-ce:lts），强调尽快完成 9443 端口管理员初始化，且绝不将挂有 docker.sock 的管理面直接暴露到公网。",
+      "pitfalls": [
+        "启动后若超过 5 分钟未注册管理员，容器会自我锁定保护需重启。",
+        "容器管理平台等价于宿主机 root 权限，仅限内网或受信任隧道访问。"
+      ],
+      "guideSlugs": ["vps-beginner", "idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:watchtower",
+      "id": "watchtower",
+      "name": "Watchtower",
+      "summary": "全自动定时检查并平滑更新宿主机运行中 Docker 容器镜像的懒人运维伴侣。",
+      "useCases": ["ops"],
+      "difficulty": 1,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "containrrr/watchtower",
+      "dockerImage": "containrrr/watchtower",
+      "dockerHubRepo": "containrrr/watchtower",
+      "hardware": "任意主机，内存 >= 64MB",
+      "compose": "services:\n  watchtower:\n    image: containrrr/watchtower:latest\n    container_name: watchtower\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock\n    environment:\n      - WATCHTOWER_CLEANUP=true\n      - WATCHTOWER_SCHEDULE=0 0 4 * * *\n    restart: unless-stopped",
+      "aiPrompt": "请帮我配置 Watchtower（containrrr/watchtower:latest），设置凌晨定时更新并自动清理旧镜像（WATCHTOWER_CLEANUP=true），同时教我用 label 排除不想被自动升级的核心数据库容器。",
+      "pitfalls": [
+        "切勿对 PostgreSQL 等数据库容器无脑全自动跨大版本更新，务必加 label 排除。",
+        "加上 WATCHTOWER_CLEANUP=true 防止日积月累塞满磁盘。"
+      ],
+      "guideSlugs": ["vps-beginner"]
+    },
+    {
+      "canonicalId": "docker:gitea",
+      "id": "gitea",
+      "name": "Gitea",
+      "summary": "极轻量的自建开源 Git 代码托管与 CI 平台，占用极低内存即可替代私有 GitHub。",
+      "useCases": ["ops"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "go-gitea/gitea",
+      "dockerImage": "gitea/gitea",
+      "dockerHubRepo": "gitea/gitea",
+      "hardware": "x86_64 / ARM64，内存 >= 256MB",
+      "compose": "services:\n  gitea:\n    image: gitea/gitea:latest\n    container_name: gitea\n    ports:\n      - \"3000:3000\"\n      - \"222:22\"\n    volumes:\n      - ./gitea:/data\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署私有 Git 服务 Gitea（gitea/gitea:latest），避开宿主机 SSH 22 端口映射到 222，并指导完成首次安装向导。",
+      "pitfalls": [
+        "SSH 克隆端口若改映射为 222，配置页面的 SSH 端口也需同步填写 222。",
+        "个人自建建议在 app.ini 中关闭公开注册。"
+      ],
+      "guideSlugs": ["vps-beginner", "idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:grafana",
+      "id": "grafana",
+      "name": "Grafana",
+      "summary": "业界标准的开源可观测性与服务器指标可视化大屏面板，图表美观扩展插件极多。",
+      "useCases": ["ops"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "grafana/grafana",
+      "dockerImage": "grafana/grafana-oss",
+      "dockerHubRepo": "grafana/grafana-oss",
+      "hardware": "x86_64 / ARM64，内存 >= 256MB",
+      "compose": "services:\n  grafana:\n    image: grafana/grafana-oss:latest\n    container_name: grafana\n    ports:\n      - \"3000:3000\"\n    volumes:\n      - ./grafana_data:/var/lib/grafana\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 Grafana OSS（grafana/grafana-oss:latest），确保数据卷目录权限属主正确并提醒更改初始 admin/admin 密码。",
+      "pitfalls": [
+        "Grafana 容器内部以 uid 472 运行，挂载宿主机目录如无写权限会启动退出。",
+        "初始登录凭证为 admin / admin，首次登录会强制提示修改。"
+      ],
+      "guideSlugs": ["vps-beginner"]
+    },
+    {
+      "canonicalId": "docker:dozzle",
+      "id": "dozzle",
+      "name": "Dozzle",
+      "summary": "极简零存储的 Docker 容器实时日志网页查看器，排查报错不再反复敲 docker logs。",
+      "useCases": ["ops"],
+      "difficulty": 1,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "amir20/dozzle",
+      "dockerImage": "amir20/dozzle",
+      "dockerHubRepo": "amir20/dozzle",
+      "hardware": "任意主机，内存 >= 32MB",
+      "compose": "services:\n  dozzle:\n    image: amir20/dozzle:latest\n    container_name: dozzle\n    ports:\n      - \"8080:8080\"\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock:ro\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署轻量日志面板 Dozzle（amir20/dozzle:latest），将 docker.sock 只读挂载并说明仅在内网开启或如何开启简单认证。",
+      "pitfalls": [
+        "容器日志可能包含隐私环境变量或 token，绝不要无鉴权暴露到公网。",
+        "仅映射只读 :ro docker.sock 即可满足全部实时日志查看需求。"
+      ],
+      "guideSlugs": ["vps-beginner", "idle-device-server"]
+    },
+    {
+      "canonicalId": "docker:dockge",
+      "id": "dockge",
+      "name": "Dockge",
+      "summary": "Uptime Kuma 作者出品的优雅 Compose.yaml 可视化管理器，所见即所得贴心好用。",
+      "useCases": ["ops"],
+      "difficulty": 1,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "louislam/dockge",
+      "dockerImage": "louislam/dockge",
+      "dockerHubRepo": "louislam/dockge",
+      "hardware": "任意主机，内存 >= 64MB",
+      "compose": "services:\n  dockge:\n    image: louislam/dockge:1\n    container_name: dockge\n    ports:\n      - \"5001:5001\"\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock\n      - ./data:/app/data\n      - /opt/stacks:/opt/stacks\n    environment:\n      - DOCKGE_STACKS_DIR=/opt/stacks\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 Dockge（louislam/dockge:1），强调宿主机栈目录路径必须与容器内 DOCKGE_STACKS_DIR 保持完全一致。",
+      "pitfalls": [
+        "宿主机堆栈路径与容器内映射路径必须一模一样（例如都是 /opt/stacks），否则相对挂载会报错。",
+        "挂载了 docker.sock 属于高权限控制台，做好访问隔离。"
+      ],
+      "guideSlugs": ["idle-device-server", "vps-beginner"]
+    },
+    {
+      "canonicalId": "docker:it-tools",
+      "id": "it-tools",
+      "name": "IT-Tools",
+      "summary": "极受欢迎的开源开发者百宝箱，内置 JSON 格式化、加解密、正则与网络小工具。",
+      "useCases": ["ops"],
+      "difficulty": 1,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "CorentinTh/it-tools",
+      "dockerImage": "ghcr.io/corentinth/it-tools",
+      "dockerHubRepo": "corentinth/it-tools",
+      "hardware": "任意主机，纯静态前端内存 >= 32MB",
+      "compose": "services:\n  it-tools:\n    image: ghcr.io/corentinth/it-tools:latest\n    container_name: it-tools\n    ports:\n      - \"8080:80\"\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署纯前端开源工具箱 IT-Tools（ghcr.io/corentinth/it-tools:latest），几乎零资源占用，确认映射端口不冲突即可秒开。",
+      "pitfalls": [
+        "所有运算均在用户浏览器本地执行，不保存数据，非常适合内网备查。",
+        "80 端口容易与反代冲突，建议宿主机改用如 8380:80。"
+      ],
+      "guideSlugs": ["vps-beginner"]
+    },
+    {
+      "canonicalId": "docker:netdata",
+      "id": "netdata",
+      "name": "Netdata",
+      "summary": "秒级粒度的实时服务器 CPU/内存/磁盘/网络性能监测仪表盘，开箱零配置自动出图。",
+      "useCases": ["ops"],
+      "difficulty": 2,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "netdata/netdata",
+      "dockerImage": "netdata/netdata",
+      "dockerHubRepo": "netdata/netdata",
+      "hardware": "x86_64 / ARM64，内存 >= 256MB",
+      "compose": "services:\n  netdata:\n    image: netdata/netdata:stable\n    container_name: netdata\n    ports:\n      - \"19999:19999\"\n    cap_add:\n      - SYS_PTRACE\n    volumes:\n      - /proc:/host/proc:ro\n      - /sys:/host/sys:ro\n      - /var/run/docker.sock:/var/run/docker.sock:ro\n    restart: unless-stopped",
+      "aiPrompt": "请帮我部署 Netdata（netdata/netdata:stable）监控宿主机与容器资源占用，对 /proc 和 /sys 采用只读挂载，并限制 19999 面板仅内网可看。",
+      "pitfalls": [
+        "19999 面板会暴露详尽进程与硬件信息，不建议直接挂在公网而不加鉴权。",
+        "所有宿主机系统目录一律加 :ro 只读挂载。"
+      ],
+      "guideSlugs": ["vps-beginner"]
     }
   ]
 }

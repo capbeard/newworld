@@ -48,6 +48,8 @@ interface Props {
 
 type SelfhostTab = 'dual' | 'curated' | 'usecases';
 
+const DOCKER_PAGE_SIZE = 20;
+
 const USE_CASE_ORDER: UseCaseId[] = [
   'media',
   'proxy',
@@ -75,6 +77,8 @@ export default function SelfhostHub({ guidesMap }: Props) {
 
   const [activeTab, setActiveTab] = useState<SelfhostTab>('dual');
   const [selectedUseCase, setSelectedUseCase] = useState<UseCaseId>('media');
+  const [visibleCount, setVisibleCount] = useState<number>(DOCKER_PAGE_SIZE);
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [favKeys, setFavKeys] = useState<Set<string>>(() => new Set());
   const [popId, setPopId] = useState<string | null>(null);
@@ -188,6 +192,23 @@ export default function SelfhostHub({ guidesMap }: Props) {
 
   const curatorName = siteConfig?.curatorName || 'capbeard';
 
+  const useCaseCounts = useMemo(() => {
+    const counts: Record<UseCaseId, number> = {
+      media: 0,
+      proxy: 0,
+      ai: 0,
+      storage: 0,
+      smarthome: 0,
+      ops: 0
+    };
+    for (const p of projects) {
+      for (const uc of p.useCases) {
+        if (uc in counts) counts[uc] += 1;
+      }
+    }
+    return counts;
+  }, [projects]);
+
   const visibleProjects = useMemo(() => {
     const base =
       activeTab === 'curated'
@@ -204,6 +225,31 @@ export default function SelfhostHub({ guidesMap }: Props) {
         (p.dockerImage || '').toLowerCase().includes(debouncedQuery)
     );
   }, [projects, activeTab, selectedUseCase, debouncedQuery]);
+
+  useEffect(() => {
+    setVisibleCount(DOCKER_PAGE_SIZE);
+  }, [activeTab, selectedUseCase, debouncedQuery]);
+
+  const displayedProjects = useMemo(
+    () => visibleProjects.slice(0, visibleCount),
+    [visibleProjects, visibleCount]
+  );
+  const hasMoreProjects = visibleCount < visibleProjects.length;
+
+  useEffect(() => {
+    const el = loadMoreRef.current;
+    if (!el || loading || error || !hasMoreProjects) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((prev) => prev + DOCKER_PAGE_SIZE);
+        }
+      },
+      { rootMargin: '240px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [loading, error, hasMoreProjects]);
 
   const handleToggleGhFav = (hit: GitHubRepoHit) => {
     const cid = `docker:gh:${hit.fullName}`;
@@ -349,7 +395,7 @@ export default function SelfhostHub({ guidesMap }: Props) {
                         }
                   }
                 >
-                  {USE_CASE_META[uc].label}
+                  {USE_CASE_META[uc].label} · {useCaseCounts[uc]}
                 </button>
               );
             })}
@@ -609,7 +655,11 @@ export default function SelfhostHub({ guidesMap }: Props) {
       {/* 容器卡片列表（教程挂在容器卡片上，不单独平铺） */}
       {!loading && !error && visibleProjects.length > 0 && (
         <div className="space-y-2.5">
-          {visibleProjects.map((project) => {
+          <div className="flex items-center justify-between text-xs" style={{ color: 'var(--nw-muted)' }}>
+            <span>共 {visibleProjects.length} 款开源容器</span>
+            <span>按双榜综合热度与官方镜像优先排序</span>
+          </div>
+          {displayedProjects.map((project) => {
             const isExpanded = expandedId === project.canonicalId;
             const isFav = favKeys.has(project.canonicalId);
             const safeRepoUrl = sanitizeHttpsUrl(project.githubRepo || project.repoUrl);
@@ -902,6 +952,26 @@ export default function SelfhostHub({ guidesMap }: Props) {
               </article>
             );
           })}
+          <div ref={loadMoreRef} className="pt-1">
+            {hasMoreProjects ? (
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + DOCKER_PAGE_SIZE)}
+                className="w-full py-2.5 rounded-2xl border text-xs font-medium"
+                style={{
+                  backgroundColor: 'var(--nw-card)',
+                  borderColor: 'var(--nw-border)',
+                  color: 'var(--nw-muted)'
+                }}
+              >
+                加载更多容器（已展示 {displayedProjects.length} / {visibleProjects.length} 款）
+              </button>
+            ) : (
+              <p className="text-center py-2 text-xs" style={{ color: 'var(--nw-muted)' }}>
+                已展示全部 {visibleProjects.length} 款开源容器
+              </p>
+            )}
+          </div>
         </div>
       )}
 

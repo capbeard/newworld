@@ -1,0 +1,243 @@
+{
+  "version": 3,
+  "updatedAt": "2026-12-18T05:11:17.431Z",
+  "month": "2026-12",
+  "items": [
+    {
+      "id": "tg-me888888888888-10488",
+      "category": "news",
+      "title": "▎BB Cast 想在安卓电视上搜部剧，光输剧名就想放弃，遥控器按了十几下，才拼出两个字",
+      "summary": "▎BB Cast 想在安卓电视上搜部剧，光输剧名就想放弃，遥控器按了十几下，才拼出两个字。选错一个，还得把光标挪回删除键。网址里再多几个斜杠和下划线，输到一半就想关电视。",
+      "keyPoints": [
+        "▎BB Cast 想在安卓电视上搜部剧，光输剧名就想放弃，遥控器按了十几下，才拼出两个字。",
+        "选错一个，还得把光标挪回删除键。",
+        "网址里再多几个斜杠和下划线，输到一半就想关电视。"
+      ],
+      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
+      "sources": [
+        {
+          "id": "tg-xsbb",
+          "name": "小声逼逼",
+          "url": "https://t.me/me888888888888/10488"
+        }
+      ],
+      "channelAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
+      "sourceType": "telegram",
+      "publishedAt": "2026-12-16T01:03:45+00:00"
+    },
+    {
+      "id": "tg-me888888888888-10487",
+      "category": "news",
+      "title": "▎ Bundlehunt 临时加码了 BundleHunt 临时活动加码，就这两天，俺旁",
+      "summary": "▎ Bundlehunt 临时加码了 BundleHunt 临时活动加码，就这两天，俺旁光一扫，这波折扣力度还挺大。光是 &#036;4.99 的 iStat Menus 7，就比不少拼车价还低。iStat Menus 7｜&#036;4.99（原价 &#036;11.99） M",
+      "keyPoints": [
+        "▎ Bundlehunt 临时加码了 BundleHunt 临时活动加码，就这两天，俺旁光一扫，这波折扣力度还挺大。",
+        "光是 &#036;4.99 的 iStat Menus 7，就比不少拼车价还低。",
+        "iStat Menus 7｜&#036;4.99（原价 &#036;11.99） Mac 菜单栏系统监控工具，这次到了史低价。"
+      ],
+      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
+      "sources": [
+        {
+          "id": "tg-xsbb",
+          "name": "小声逼逼",
+          "url": "https://t.me/me888888888888/10487"
+        }
+      ],
+      "channelAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
+      "sourceType": "telegram",
+      "publishedAt": "2026-12-15T23:01:36+00:00"
+    },
+    {
+      "id": "dhub-hub-emby-2026-12-15",
+      "category": "docker",
+      "title": "emby/embyserver 容器镜像同步更新",
+      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建（当前累计拉取 267,953,701 次）。",
+      "keyPoints": [
+        "累计拉取：267,953,701 次",
+        "建议结合只读目录挂载与反代安全使用。"
+      ],
+      "background": "由 Docker Hub 配置化订阅源监测镜像更新动态。",
+      "sources": [
+        {
+          "id": "hub-emby",
+          "name": "Docker Hub · emby/embyserver",
+          "url": "https://hub.docker.com/r/emby/embyserver"
+        }
+      ],
+      "sourceType": "dockerhub",
+      "publishedAt": "2026-12-15T21:34:47.290966Z",
+      "targetId": "docker:emby",
+      "guideSlug": "fnos-emby-home-theater"
+    },
+    {
+      "id": "ph-aHR0cHM6Ly93d3-6",
+      "category": "news",
+      "title": "阿特夫",
+      "summary": "Product Hunt 每日新品精选：<p> 为 AI 代理构建的搜索，成本仅为 Exa 的一小部分</p> <p> <a href=\"https://www.producthunt.com/products/ateve?utm_campaign=producthunt-ato",
+      "keyPoints": [
+        "产品名称：Ateve",
+        "一句话介绍：<p> 为 AI 代理构建的搜索，成本仅为 Exa 的一小部分</p> <p> <a href=\"https://www.producthunt.com/products/ateve?utm_camp"
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取并补充中文速览，点击底部前往产品原帖。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/ateve"
+        }
+      ],
+      "sourceType": "ph",
+      "publishedAt": "2026-12-15T14:12:03.000Z"
+    },
+    {
+      "id": "rel-android-android:com.github.catfriend1.syncthingandroid-2.2.0.2",
+      "category": "app",
+      "platform": "android",
+      "title": "Syncthing-Fork v2.2.0.2 同步动态",
+      "summary": "Syncthing-Fork（安卓开源）保持活跃维护：安卓端开源点对点文件同步客户端，支持按 Wi-Fi 与充电条件自动增量备份照片到 NAS。",
+      "keyPoints": [
+        "版本与状态：v2.2.0.2",
+        "开源项目直链发布，可在应用页查看历史或一键跳转 Release"
+      ],
+      "background": "根据安卓高星开源目录自动追踪最新 Release 与仓库活跃度。",
+      "sources": [
+        {
+          "id": "src-android-catalog",
+          "name": "Android GitHub Releases",
+          "url": "https://github.com/researchxxl/syncthing-android/releases/tag/v2.2.0.2"
+        }
+      ],
+      "sourceType": "release",
+      "publishedAt": "2026-12-15T13:24:38Z",
+      "targetId": "android:com.github.catfriend1.syncthingandroid"
+    },
+    {
+      "id": "rel-android-android:org.videolan.vlc-2026-12-15",
+      "category": "app",
+      "platform": "android",
+      "title": "VLC for Android 近期仓库更新 同步动态",
+      "summary": "VLC for Android（安卓开源）保持活跃维护：全能开源本地与局域网视频播放器，通吃 SMB/WebDAV 与各类高清编码格式。",
+      "keyPoints": [
+        "版本与状态：近期仓库更新",
+        "GitHub 星标：4,222 Stars"
+      ],
+      "background": "根据安卓高星开源目录自动追踪最新 Release 与仓库活跃度。",
+      "sources": [
+        {
+          "id": "src-android-catalog",
+          "name": "Android GitHub Releases",
+          "url": "https://github.com/videolan/vlc-android/releases"
+        }
+      ],
+      "sourceType": "release",
+      "publishedAt": "2026-12-15T10:29:40Z",
+      "targetId": "android:org.videolan.vlc"
+    },
+    {
+      "id": "ph-aHR0cHM6Ly93d3-3",
+      "category": "news",
+      "title": "Infono for OpenSearch",
+      "summary": "Product Hunt 每日新品精选：<p> OpenSearch 的成本只有 1/10。相同的 API，没有 Lucene </p> <p> <a href=\"https://www.producthunt.com/products/infino-ai?utm_campaig",
+      "keyPoints": [
+        "产品名称：Infino for OpenSearch",
+        "一句话介绍：<p> OpenSearch 的成本只有 1/10。相同的 API，没有 Lucene </p> <p> <a href=\"https://www.producthunt.com/products/i"
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取并补充中文速览，点击底部前往产品原帖。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/infino-ai"
+        }
+      ],
+      "sourceType": "ph",
+      "publishedAt": "2026-12-14T06:30:40.000Z"
+    },
+    {
+      "id": "rel-android-android:com.kunzisoft.keepass.free-4.6.2",
+      "category": "app",
+      "platform": "android",
+      "title": "KeePassDX v4.6.2 同步动态",
+      "summary": "KeePassDX（安卓开源）保持活跃维护：完全离线的开源 KeePass 数据库客户端，支持生物识别解锁与本地密钥文件。",
+      "keyPoints": [
+        "版本与状态：v4.6.2",
+        "GitHub 星标：7,938 Stars"
+      ],
+      "background": "根据安卓高星开源目录自动追踪最新 Release 与仓库活跃度。",
+      "sources": [
+        {
+          "id": "src-android-catalog",
+          "name": "Android GitHub Releases",
+          "url": "https://github.com/Kunzisoft/KeePassDX/releases/tag/4.6.2"
+        }
+      ],
+      "sourceType": "release",
+      "publishedAt": "2026-12-13T12:18:24Z",
+      "targetId": "android:com.kunzisoft.keepass.free"
+    },
+    {
+      "id": "ghrel-gh-rel-localsend-1.19.1",
+      "category": "app",
+      "platform": "android",
+      "title": "localsend v1.19.1 发布更新",
+      "summary": "开源项目 localsend/localsend 在 GitHub 发布新版本 v1.19.1，可跳转官方 Release 页面核对变更日志。",
+      "keyPoints": [
+        "最新版本：v1.19.1",
+        "来自 GitHub Releases 官方仓库动态。"
+      ],
+      "background": "由 GitHub Releases 配置化订阅源自动生成动态提示。",
+      "sources": [
+        {
+          "id": "gh-rel-localsend",
+          "name": "LocalSend GitHub Releases",
+          "url": "https://github.com/localsend/localsend/releases/tag/v1.19.1"
+        }
+      ],
+      "sourceType": "release",
+      "publishedAt": "2026-12-12T13:22:09Z",
+      "targetId": "android:org.localsend.localsend_app"
+    },
+    {
+      "id": "ghrel-gh-rel-mihomo-1.19.35",
+      "category": "docker",
+      "title": "mihomo v1.19.35 发布更新",
+      "summary": "开源项目 MetaCubeX/mihomo 在 GitHub 发布新版本 v1.19.35，可跳转官方 Release 页面核对变更日志。",
+      "keyPoints": [
+        "最新版本：v1.19.35",
+        "来自 GitHub Releases 官方仓库动态。"
+      ],
+      "background": "由 GitHub Releases 配置化订阅源自动生成动态提示。",
+      "sources": [
+        {
+          "id": "gh-rel-mihomo",
+          "name": "MetaCubeX GitHub Releases",
+          "url": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35"
+        }
+      ],
+      "sourceType": "release",
+      "publishedAt": "2026-12-12T09:47:27Z",
+      "targetId": "docker:mihomo",
+      "guideSlug": "ai-connect-server"
+    },
+    {
+      "id": "ph-aHR0cHM6Ly93d3-0",
+      "category": "news",
+      "title": "层像素",
+      "summary": "Product Hunt 每日新品精选：<p> 从杂乱的想法到单独或团队工作的计划树</p> <p> <a href=\"https://www.producthunt.com/products/layer-4?utm_campaign=producthunt-atom-posts",
+      "keyPoints": [
+        "产品名称：LayerPx",
+        "一句话介绍：<p> 从杂乱的想法到单独或团队工作的计划树</p> <p> <a href=\"https://www.producthunt.com/products/layer-4?utm_campaign=pr"
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取并补充中文速览，点击底部前往产品原帖。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/layer-4"
+        }
+      ],
+      "sourceType": "ph",
+      "publishedAt": "2026-12-07T15:37:19.000Z"
+    }
+  ]
+}

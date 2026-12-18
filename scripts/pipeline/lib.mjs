@@ -21,6 +21,20 @@ export async function writeJsonPretty(filePath, data) {
   await fs.writeFile(filePath, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
 }
 
+export function stripEmoji(input) {
+  if (typeof input !== 'string') return '';
+  return input
+    .replace(/\p{Extended_Pictographic}/gu, '')
+    .replace(/[\uFE0F\u200D]/g, '')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+export function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 export async function fetchWithTimeout(url, options = {}, timeoutMs = 8500) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -31,13 +45,13 @@ export async function fetchWithTimeout(url, options = {}, timeoutMs = 8500) {
   }
 }
 
-export async function fetchJsonSafe(url, headers = {}) {
+export async function fetchJsonSafe(url, headers = {}, timeoutMs = 8500) {
   try {
-    const mergedHeaders = { Accept: 'application/json', 'User-Agent': 'newworld-pipeline/1.0', ...headers };
+    const mergedHeaders = { Accept: 'application/json', 'User-Agent': 'newworld-pipeline/1.2', ...headers };
     if (url.startsWith('https://api.github.com/') && process.env.GITHUB_TOKEN) {
       mergedHeaders.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
     }
-    const res = await fetchWithTimeout(url, { headers: mergedHeaders });
+    const res = await fetchWithTimeout(url, { headers: mergedHeaders }, timeoutMs);
     if (!res.ok) return null;
     return await res.json();
   } catch {
@@ -45,19 +59,65 @@ export async function fetchJsonSafe(url, headers = {}) {
   }
 }
 
-export async function fetchTextSafe(url) {
+export async function fetchTextSafe(url, timeoutMs = 9500) {
   try {
-    const res = await fetchWithTimeout(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; NewWorldPipeline/1.0)',
-        'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8'
-      }
-    });
+    const res = await fetchWithTimeout(
+      url,
+      {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (compatible; NewWorldPipeline/1.2)',
+          'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8'
+        }
+      },
+      timeoutMs
+    );
     if (!res.ok) return null;
     return await res.text();
   } catch {
     return null;
   }
+}
+
+export function extractGitHubOwnerRepo(url) {
+  if (typeof url !== 'string') return null;
+  const ghMatch = url.match(/^https:\/\/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)/i);
+  if (ghMatch) return ghMatch[1].replace(/\.git$/i, '');
+  const rawMatch = url.match(/^https:\/\/raw\.githubusercontent\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)/i);
+  if (rawMatch) return rawMatch[1];
+  return null;
+}
+
+/**
+ * Batch-query GitHub repository stars & pushed_at using Search API (8 repos/query)
+ * so both local runs (no GITHUB_TOKEN) and CI runs avoid 60/hr core rate limits.
+ */
+export async function fetchGitHubBatchRepos(ownerRepos, chunkSize = 8) {
+  const unique = [...new Set((ownerRepos || []).map((r) => String(r || '').trim()).filter((r) => /^[^/\s]+\/[^/\s]+$/.test(r)))];
+  const map = new Map();
+  if (unique.length === 0) return map;
+
+  for (let i = 0; i < unique.length; i += chunkSize) {
+    const chunk = unique.slice(i, i + chunkSize);
+    const q = chunk.map((r) => `repo:${r}`).join(' ');
+    const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&per_page=30`;
+    const data = await fetchJsonSafe(url, {}, 10000);
+    if (data && Array.isArray(data.items)) {
+      for (const item of data.items) {
+        const full = String(item?.full_name || '').toLowerCase();
+        if (!full) continue;
+        map.set(full, {
+          stars: typeof item.stargazers_count === 'number' ? item.stargazers_count : undefined,
+          pushedAt: typeof item.pushed_at === 'string' ? item.pushed_at : undefined,
+          htmlUrl: typeof item.html_url === 'string' ? item.html_url : `https://github.com/${item.full_name}`,
+          description: stripEmoji(String(item.description || ''))
+        });
+      }
+    }
+    if (i + chunkSize < unique.length) {
+      await sleep(process.env.GITHUB_TOKEN ? 350 : 1250);
+    }
+  }
+  return map;
 }
 
 export async function fetchGitHubMetrics(ownerRepo, wantedExt = '') {
@@ -109,6 +169,37 @@ export async function fetchGitHubMetrics(ownerRepo, wantedExt = '') {
   };
 }
 
+export async function fetchGitHubLatestReleaseOnly(ownerRepo, wantedExt = '') {
+  if (!ownerRepo) return null;
+  const release = await fetchJsonSafe(`https://api.github.com/repos/${ownerRepo}/releases/latest`);
+  if (!release || typeof release !== 'object') return null;
+  const latestVersion = typeof release.tag_name === 'string' && release.tag_name
+    ? release.tag_name.replace(/^v/i, '')
+    : undefined;
+  const updatedAt = typeof release.published_at === 'string' && release.published_at
+    ? release.published_at
+    : undefined;
+  const releaseUrl = typeof release.html_url === 'string' && release.html_url.startsWith('https://')
+    ? release.html_url
+    : undefined;
+  let assetUrl;
+  let assetSize;
+  if (wantedExt && Array.isArray(release.assets)) {
+    const extLower = `.${wantedExt.toLowerCase()}`;
+    const matched =
+      release.assets.find((a) => {
+        const n = String(a?.name || '').toLowerCase();
+        return n.endsWith(extLower) && !/debug|arm64-v8a-debug|armeabi/i.test(n);
+      }) ||
+      release.assets.find((a) => String(a?.name || '').toLowerCase().endsWith(extLower));
+    if (matched && typeof matched.browser_download_url === 'string' && matched.browser_download_url.startsWith('https://')) {
+      assetUrl = matched.browser_download_url;
+      assetSize = typeof matched.size === 'number' ? matched.size : undefined;
+    }
+  }
+  return { latestVersion, updatedAt, releaseUrl, assetUrl, assetSize };
+}
+
 export async function fetchDockerHubMetrics(dockerHubRepo) {
   if (!dockerHubRepo) return null;
   const parts = dockerHubRepo.split('/');
@@ -121,4 +212,67 @@ export async function fetchDockerHubMetrics(dockerHubRepo) {
     updatedAt: typeof data.last_updated === 'string' ? data.last_updated : undefined,
     isOfficialImage: ns === 'library'
   };
+}
+
+export async function translateEnToZhSafe(text) {
+  const clean = stripEmoji(String(text || '')).trim();
+  if (!clean) return '';
+  const zhChars = (clean.match(/[\u4e00-\u9fff]/g) || []).length;
+  if (zhChars >= 4) return clean;
+  try {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q=${encodeURIComponent(clean.slice(0, 320))}`;
+    const res = await fetchWithTimeout(url, { headers: { 'User-Agent': 'Mozilla/5.0' } }, 4500);
+    if (!res.ok) return '';
+    const json = await res.json();
+    if (!Array.isArray(json) || !Array.isArray(json[0])) return '';
+    const translated = json[0].map((seg) => (Array.isArray(seg) ? seg[0] || '' : '')).join('');
+    return stripEmoji(translated);
+  } catch {
+    return '';
+  }
+}
+
+const EXPLICIT_CATEGORY_MAP = {
+  media: 'media',
+  video: 'media',
+  entertainment: 'media',
+  music: 'media',
+  books: 'media',
+  reading: 'media',
+  photo: 'media',
+  tool: 'tool',
+  tools: 'tool',
+  utilities: 'tool',
+  utility: 'tool',
+  productivity: 'tool',
+  developer: 'tool',
+  proxy: 'proxy',
+  network: 'proxy',
+  networking: 'proxy',
+  vpn: 'proxy',
+  game: 'game',
+  games: 'game',
+  gaming: 'game'
+};
+
+const MEDIA_RE =
+  /短剧|影视|电影|视频|动漫|追剧|弹幕|漫画|小说|听书|音乐|喜马拉雅|播放器|直播|书库|相册|抖音|b站|bilibili|youtube|emby|plex|jellyfin|iptv|player|video|comic|manga|novel|music|audio|fm|tv|podcast|media/i;
+const PROXY_RE =
+  /代理|节点|分流|翻墙|科学|梯子|clash|mihomo|sing-box|v2ray|surge|loon|quantumult|shadowrocket|stash|nekobox|wireguard|vpn|proxy|tunnel|tailscale|dns/i;
+const GAME_RE =
+  /游戏|手柄|串流|模拟器|任天堂|moonlight|retro|game|play|emulator|steam|switch|psp|gba|dolphin|arcade/i;
+const TOOL_RE =
+  /工具|签名|侧载|软件源|管理|下载|文件|终端|浏览器|清理|效率|笔记|密码|备份|录音|插件|开源|助手|客户端|store|sign|ipa|apk|repo|file|ssh|term|util|tool|manager|reader|recorder|auth|sync|map|weather/i;
+
+export function classifyAppCategoryNode(name, summary, rawCategory) {
+  if (typeof rawCategory === 'string') {
+    const mapped = EXPLICIT_CATEGORY_MAP[rawCategory.trim().toLowerCase()];
+    if (mapped) return mapped;
+  }
+  const text = `${name || ''} ${summary || ''}`;
+  if (PROXY_RE.test(text)) return 'proxy';
+  if (MEDIA_RE.test(text)) return 'media';
+  if (GAME_RE.test(text)) return 'game';
+  if (TOOL_RE.test(text)) return 'tool';
+  return 'other';
 }
