@@ -1,8 +1,48 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T04:26:21.186Z",
+  "updatedAt": "2026-12-18T04:56:54.920Z",
   "archives": [],
   "items": [
+    {
+      "id": "rss-rss-ifanr-aHR0cHM6Ly93",
+      "category": "news",
+      "title": "2026 年度单词：AI 时代，我们更需要「能动性」",
+      "summary": "Use agents. Have agency. #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "keyPoints": [
+        "Use agents. Have agency. #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+        "来自 RSS 科技站点精选摘要，完整正文请跳转原站。"
+      ],
+      "background": "由配置化 RSS 源提取标题与简述，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-ifanr",
+          "name": "爱范儿",
+          "url": "https://www.ifanr.com/1701933?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ],
+      "sourceType": "rss",
+      "publishedAt": "2026-12-18T03:07:10.000Z"
+    },
+    {
+      "id": "rss-rss-sspai-aHR0cHM6Ly9z",
+      "category": "news",
+      "title": "11月音乐精选：听这6张专辑，开启新的缘分",
+      "summary": "编者注：2026年我们将重启少数派音乐推荐栏目FM3.14，特邀资深音乐从业者及爱好者为大家推荐优质的华语独立、流行音乐，今年我们也很荣幸邀请到老朋友飞傲，为本栏目冠名。飞傲目前拥有品牌以音乐发烧友为 ...<a href=&#34;https://sspai.com/post/",
+      "keyPoints": [
+        "编者注：2026年我们将重启少数派音乐推荐栏目FM3.14，特邀资深音乐从业者及爱好者为大家推荐优质的华语独立、流行音乐，今年我们也很荣幸邀请到老朋友飞傲，为本",
+        "来自 RSS 科技站点精选摘要，完整正文请跳转原站。"
+      ],
+      "background": "由配置化 RSS 源提取标题与简述，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-sspai",
+          "name": "少数派",
+          "url": "https://sspai.com/post/120946"
+        }
+      ],
+      "sourceType": "rss",
+      "publishedAt": "2026-12-18T02:48:49.000Z"
+    },
     {
       "id": "news-zaihua-1",
       "category": "news",
@@ -120,30 +160,6 @@
       "appId": "ios:com.capbeard.ipasource.sngxpro3-getipa"
     },
     {
-      "id": "docker-emby-release",
-      "category": "docker",
-      "title": "Emby Server 容器镜像更新，优化媒体库扫描稳定性",
-      "summary": "家庭影院服务端 Emby 官方容器镜像带来例行维护更新，提升了大体积剧集刮削稳定性。用闲置电脑或飞牛 NAS 搭建时，开启客户端 4K 直放不转码即可大幅降低老 CPU 压力。",
-      "detail": "推荐配合只读媒体挂载使用，若需外网看片可结合 Lucky 隧道收口在本地回环地址。",
-      "keyPoints": [
-        "媒体库卷挂载务必保留 :ro 只读权限，防止播放器端误删片源。",
-        "老处理器关闭实时转码走客户端硬解直放，几乎不占服务端 CPU。",
-        "外网访问不要直接暴露 8096 明文端口，建议套反代或 Cloudflare 隧道。"
-      ],
-      "background": "Emby + 飞牛 NAS 是小白入门家庭影院最省事的组合，配合下面卡片可一键复制 Compose 与 AI 部署词直接跑通。",
-      "sources": [
-        {
-          "id": "src-emby-hub",
-          "name": "Docker Hub · emby/embyserver",
-          "url": "https://hub.docker.com/r/emby/embyserver"
-        }
-      ],
-      "sourceType": "dockerhub",
-      "publishedAt": "2026-12-17T15:10:00Z",
-      "targetId": "docker:emby",
-      "guideSlug": "fnos-emby-home-theater"
-    },
-    {
       "id": "docker-mihomo-update",
       "category": "docker",
       "title": "mihomo 核心镜像发布维护版本，精简规则匹配内存",
@@ -187,6 +203,94 @@
       "publishedAt": "2026-12-17T08:00:00Z",
       "targetId": "android:app.mihon",
       "appId": "android:app.mihon"
+    },
+    {
+      "id": "dhub-hub-emby-2026-12-15",
+      "category": "docker",
+      "title": "emby/embyserver 容器镜像同步更新",
+      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建（当前累计拉取 267,952,847 次）。",
+      "keyPoints": [
+        "累计拉取：267,952,847 次",
+        "建议结合只读目录挂载与反代安全使用。"
+      ],
+      "background": "由 Docker Hub 配置化订阅源监测镜像更新动态。",
+      "sources": [
+        {
+          "id": "hub-emby",
+          "name": "Docker Hub · emby/embyserver",
+          "url": "https://hub.docker.com/r/emby/embyserver"
+        }
+      ],
+      "sourceType": "dockerhub",
+      "publishedAt": "2026-12-15T21:34:47.290966Z",
+      "targetId": "docker:emby",
+      "guideSlug": "fnos-emby-home-theater"
+    },
+    {
+      "id": "ghrel-gh-rel-localsend-1.19.1",
+      "category": "app",
+      "platform": "android",
+      "title": "localsend v1.19.1 发布更新",
+      "summary": "开源项目 localsend/localsend 在 GitHub 发布新版本 v1.19.1，可跳转官方 Release 页面核对变更日志。",
+      "keyPoints": [
+        "最新版本：v1.19.1",
+        "来自 GitHub Releases 官方仓库动态。"
+      ],
+      "background": "由 GitHub Releases 配置化订阅源自动生成动态提示。",
+      "sources": [
+        {
+          "id": "gh-rel-localsend",
+          "name": "LocalSend GitHub Releases",
+          "url": "https://github.com/localsend/localsend/releases/tag/v1.19.1"
+        }
+      ],
+      "sourceType": "release",
+      "publishedAt": "2026-12-12T13:22:09Z",
+      "targetId": "android:org.localsend.localsend_app"
+    },
+    {
+      "id": "ghrel-gh-rel-mihomo-1.19.35",
+      "category": "docker",
+      "title": "mihomo v1.19.35 发布更新",
+      "summary": "开源项目 MetaCubeX/mihomo 在 GitHub 发布新版本 v1.19.35，可跳转官方 Release 页面核对变更日志。",
+      "keyPoints": [
+        "最新版本：v1.19.35",
+        "来自 GitHub Releases 官方仓库动态。"
+      ],
+      "background": "由 GitHub Releases 配置化订阅源自动生成动态提示。",
+      "sources": [
+        {
+          "id": "gh-rel-mihomo",
+          "name": "MetaCubeX GitHub Releases",
+          "url": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35"
+        }
+      ],
+      "sourceType": "release",
+      "publishedAt": "2026-12-12T09:47:27Z",
+      "targetId": "docker:mihomo",
+      "guideSlug": "ai-connect-server"
+    },
+    {
+      "id": "dhub-hub-lucky-2026-11-12",
+      "category": "docker",
+      "title": "gdy666/lucky 容器镜像同步更新",
+      "summary": "Docker Hub 仓库 gdy666/lucky 推送了最新镜像构建（当前累计拉取 3,498,525 次）。",
+      "keyPoints": [
+        "累计拉取：3,498,525 次",
+        "建议结合只读目录挂载与反代安全使用。"
+      ],
+      "background": "由 Docker Hub 配置化订阅源监测镜像更新动态。",
+      "sources": [
+        {
+          "id": "hub-lucky",
+          "name": "Docker Hub · gdy666/lucky",
+          "url": "https://hub.docker.com/r/gdy666/lucky"
+        }
+      ],
+      "sourceType": "dockerhub",
+      "publishedAt": "2026-11-12T13:58:12.683886Z",
+      "targetId": "docker:lucky",
+      "guideSlug": "fnos-emby-home-theater"
     }
   ]
 }
