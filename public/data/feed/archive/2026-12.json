@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T12:02:09.935Z",
+  "updatedAt": "2026-12-18T12:40:11.926Z",
   "month": "2026-12",
   "items": [
     {
@@ -1406,7 +1406,7 @@
       "summary": "跨平台漫画阅读器（包体约 21.1 MB）",
       "keyPoints": [
         "当前版本：v1.20.1 · 包体 21.1 MB",
-        "项目热度：2,937 Stars",
+        "项目热度：2,939 Stars",
         "发布渠道：GitHub Releases，可前往应用页获取直链"
       ],
       "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
@@ -1419,8 +1419,8 @@
       ],
       "sourceAvatar": "https://github.com/CyrilPeng.png?size=64",
       "sourceType": "release",
-      "stars": 2937,
-      "popularityScore": 2937,
+      "stars": 2939,
+      "popularityScore": 2939,
       "publishedAt": "2026-12-17T07:20:16Z",
       "targetId": "ios:com.github.cyrilpeng.veneranext"
     },
@@ -1609,7 +1609,7 @@
       "summary": "开源小工具，详情看项目主页（包体约 12.5 MB）",
       "keyPoints": [
         "当前版本：v0.12.3 · 包体 12.5 MB",
-        "项目热度：3,113 Stars",
+        "项目热度：3,137 Stars",
         "发布渠道：GitHub Releases，可前往应用页获取直链"
       ],
       "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
@@ -1622,8 +1622,8 @@
       ],
       "sourceAvatar": "https://github.com/onekb.png?size=64",
       "sourceType": "release",
-      "stars": 3113,
-      "popularityScore": 3113,
+      "stars": 3137,
+      "popularityScore": 3137,
       "publishedAt": "2026-12-16T10:44:20Z",
       "targetId": "ios:com.capbeard.ipasource.onekb-openuu"
     },
@@ -1771,10 +1771,10 @@
       "category": "docker",
       "title": "emby/embyserver 容器镜像同步更新",
       "updateSummary": "官方镜像同步构建 · 累计拉取 2.7亿",
-      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建（当前累计拉取 267,968,433 次）。",
+      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建（当前累计拉取 267,970,165 次）。",
       "keyPoints": [
         "镜像标识：emby/embyserver",
-        "累计拉取：267,968,433 次 · 5,053 Stars",
+        "累计拉取：267,970,165 次 · 5,053 Stars",
         "建议结合只读目录挂载与反代安全使用，前往私服可复制 Compose。"
       ],
       "background": "由 Docker Hub 配置化订阅源监测镜像更新动态。",
@@ -1788,7 +1788,7 @@
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
       "stars": 5053,
-      "pulls": 267968433,
+      "pulls": 267970165,
       "popularityScore": 9267,
       "publishedAt": "2026-12-15T21:34:47.290966Z",
       "targetId": "docker:emby",
@@ -1946,7 +1946,7 @@
       "summary": "使用 Flutter 开发的插件化漫画阅读器（包体约 27.8 MB）",
       "keyPoints": [
         "当前版本：v3.1.4 · 包体 27.8 MB",
-        "项目热度：3,397 Stars",
+        "项目热度：3,407 Stars",
         "发布渠道：GitHub Releases，可前往应用页获取直链"
       ],
       "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
@@ -1959,8 +1959,8 @@
       ],
       "sourceAvatar": "https://github.com/breeze-project-org.png?size=64",
       "sourceType": "release",
-      "stars": 3397,
-      "popularityScore": 3397,
+      "stars": 3407,
+      "popularityScore": 3407,
       "publishedAt": "2026-12-14T03:13:46Z",
       "targetId": "ios:com.zephyr.breeze"
     },
@@ -2093,6 +2093,33 @@
       "popularityScore": 2908,
       "publishedAt": "2026-12-05T09:08:01Z",
       "targetId": "ios:com.capbeard.ipasource.z7786-wenxi"
+    },
+    {
+      "id": "rel-ios-ios:com.xitrix.iTorrent2-2.3.0-1",
+      "category": "app",
+      "platform": "ios",
+      "title": "iTorrent v2.3.0-1 发布更新",
+      "updateSummary": "v2.3.0-1 · Torrent client for iOS",
+      "summary": "Torrent client for iOS（包体约 23.9 MB）",
+      "keyPoints": [
+        "当前版本：v2.3.0-1 · 包体 23.9 MB",
+        "项目热度：3,455 Stars",
+        "发布渠道：GitHub Releases，可前往应用页获取直链"
+      ],
+      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
+      "sources": [
+        {
+          "id": "src-ios-catalog",
+          "name": "GitHub · XITRIX/iTorrent",
+          "url": "https://github.com/XITRIX/iTorrent/releases"
+        }
+      ],
+      "sourceAvatar": "https://github.com/XITRIX.png?size=64",
+      "sourceType": "release",
+      "stars": 3455,
+      "popularityScore": 3455,
+      "publishedAt": "2026-12-01T13:25:01Z",
+      "targetId": "ios:com.xitrix.iTorrent2"
     }
   ]
 }
