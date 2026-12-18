@@ -205,12 +205,24 @@ export async function fetchDockerHubMetrics(dockerHubRepo) {
   const parts = dockerHubRepo.split('/');
   const ns = parts.length === 2 ? parts[0] : 'library';
   const name = parts.length === 2 ? parts[1] : parts[0];
-  const data = await fetchJsonSafe(`https://hub.docker.com/v2/repositories/${ns}/${name}/`);
+  const baseUrl = `https://hub.docker.com/v2/repositories/${ns}/${name}`;
+  const [data, tagsRes] = await Promise.all([
+    fetchJsonSafe(`${baseUrl}/`),
+    fetchJsonSafe(`${baseUrl}/tags/?page_size=4`).catch(() => null)
+  ]);
   if (!data || typeof data !== 'object') return null;
+  const results = Array.isArray(tagsRes?.results) ? tagsRes.results : [];
+  const tag = results.find((t) => t?.name === 'latest') || results[0];
+  const amd64Size = Array.isArray(tag?.images)
+    ? tag.images.find((img) => img?.architecture === 'amd64' && typeof img?.size === 'number' && img.size > 0)?.size
+    : undefined;
+  const rawSize = amd64Size || (typeof tag?.full_size === 'number' && tag.full_size > 0 ? tag.full_size : undefined);
+
   return {
     pulls: typeof data.pull_count === 'number' ? data.pull_count : undefined,
     updatedAt: typeof data.last_updated === 'string' ? data.last_updated : undefined,
-    isOfficialImage: ns === 'library'
+    isOfficialImage: ns === 'library',
+    ...(typeof rawSize === 'number' && rawSize > 0 ? { imageSizeBytes: rawSize } : {})
   };
 }
 

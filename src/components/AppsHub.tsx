@@ -57,6 +57,14 @@ function formatShortDate(iso?: string): string {
   return d.toISOString().slice(0, 10);
 }
 
+function formatPackageSize(bytes?: number): string | null {
+  if (typeof bytes !== 'number' || bytes <= 0) return null;
+  const mb = bytes / (1024 * 1024);
+  if (mb >= 1024) return `${(mb / 1024).toFixed(2)} GB`;
+  if (mb < 1) return `${Math.round(bytes / 1024)} KB`;
+  return `${mb.toFixed(1)} MB`;
+}
+
 export default function AppsHub() {
   const [hydrated, setHydrated] = useState(false);
   const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
@@ -371,6 +379,7 @@ export default function AppsHub() {
     const timeSource =
       app.versionDate || app.updatedAt || primary?.releasedAt || primary?.lastCheckedAt;
     const shortDate = formatShortDate(timeSource);
+    const sizeText = formatPackageSize(primary?.sizeBytes);
 
     return (
       <article
@@ -492,17 +501,18 @@ export default function AppsHub() {
           className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t text-xs"
           style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
         >
-          <span className="truncate">
+          <span className="truncate nw-num">
             {primary
               ? `${primary.label}${primary.version ? ` v${primary.version}` : app.latestVersion ? ` v${app.latestVersion}` : ''}`
               : '渠道信息'}
+            {` · ${sizeText ? `体积 ${sizeText}` : '体积见发布页'}`}
             {timeSource
-              ? ` · 更新于 ${formatRelativeTime(timeSource)}${shortDate ? `（${shortDate}）` : ''}`
+              ? ` · ${formatRelativeTime(timeSource)}${shortDate ? `（${shortDate}）` : ''}`
               : ''}
           </span>
 
           {typeof app.stars === 'number' && app.stars > 0 && (
-            <span className="nw-num">{app.stars.toLocaleString()} 星标</span>
+            <span className="nw-num shrink-0">{app.stars.toLocaleString()} 星标</span>
           )}
         </div>
       </article>

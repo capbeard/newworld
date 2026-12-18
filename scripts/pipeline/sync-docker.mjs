@@ -74,6 +74,11 @@ async function main() {
       : typeof prev.dockerPulls === 'number'
         ? prev.dockerPulls
         : undefined;
+    const imageSizeBytes = typeof hub?.imageSizeBytes === 'number' && hub.imageSizeBytes > 0
+      ? hub.imageSizeBytes
+      : typeof prev.imageSizeBytes === 'number' && prev.imageSizeBytes > 0
+        ? prev.imageSizeBytes
+        : undefined;
 
     if (typeof stars === 'number') ghSynced += 1;
     if (typeof pulls === 'number') hubSynced += 1;
@@ -92,6 +97,7 @@ async function main() {
       ...(typeof stars === 'number' ? { githubStars: stars } : {}),
       dockerImage: spec.dockerImage,
       ...(typeof pulls === 'number' ? { dockerPulls: pulls } : {}),
+      ...(typeof imageSizeBytes === 'number' ? { imageSizeBytes } : {}),
       isOfficialImage:
         typeof spec.isOfficialImage === 'boolean'
           ? spec.isOfficialImage

@@ -6,28 +6,17 @@ interface Props {
   title?: string;
   description?: string;
   activeTab: 'discover' | 'apps' | 'selfhost' | 'me';
-  pageTitle?: string;
   subtitle?: string;
   ogImage?: string;
 }
-
-const TAB_DEFAULT_TITLES: Record<Props['activeTab'], string> = {
-  discover: '发现',
-  apps: '应用',
-  selfhost: '私服',
-  me: '我的'
-};
 
 const {
   title = '新世界',
   description = '推开门，就是新世界。先发现好东西，再照着一步步搭出来。',
   activeTab,
-  pageTitle,
   subtitle = '推开门，就是新世界',
   ogImage = '/icons/icon-512.png'
 } = Astro.props;
-
-const resolvedPageTitle = pageTitle || TAB_DEFAULT_TITLES[activeTab];
 
 const siteBase = Astro.site || new URL('https://newworld.example.com');
 const absoluteOgImage = new URL(ogImage, siteBase).toString();
@@ -100,37 +89,14 @@ const navItems = [
         style="background: radial-gradient(ellipse 68% 72% at 50% -18%, var(--nw-gold-soft), transparent 72%);"
       ></div>
 
-      <!-- 顶部 Apple 大标题品牌栏：纯白新 + 暖金世界 + 页面大标题 -->
-      <header class="relative z-10 px-4 pt-5 pb-3 flex items-start justify-between gap-3">
+      <!-- 顶部简洁品牌栏：纯白新 + 暖金世界 + 副标题（不重复底栏页面名，不含冗余深浅切换） -->
+      <header class="relative z-10 px-4 pt-5 pb-3">
         <a href="/" class="min-w-0 block focus:outline-none">
-          <div class="text-xs font-bold tracking-wider leading-none">
+          <div class="text-[26px] font-extrabold tracking-tight leading-none">
             <span style="color: var(--nw-text);">新</span><span style="color: var(--nw-gold);">世界</span>
           </div>
-          <h1
-            class="text-[28px] font-bold tracking-tight leading-tight mt-1"
-            style="color: var(--nw-text);"
-          >
-            {resolvedPageTitle}
-          </h1>
-          <p class="text-xs mt-0.5 truncate" style="color: var(--nw-muted);">{subtitle}</p>
+          <p class="text-xs mt-1.5 truncate" style="color: var(--nw-muted);">{subtitle}</p>
         </a>
-
-        <button
-          id="nw-header-theme-btn"
-          type="button"
-          aria-label="切换深浅色模式"
-          class="shrink-0 mt-1 nw-glass inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-transform active:scale-95"
-          style="border-color: var(--nw-border); color: var(--nw-muted);"
-        >
-          <svg id="nw-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="hidden">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-          </svg>
-          <svg id="nw-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
-          <span id="nw-theme-text">浅色</span>
-        </button>
       </header>
 
       <!-- 主内容区域（留出底部悬浮毛玻璃 TabBar 间距，不设 z-index） -->
@@ -195,37 +161,26 @@ const navItems = [
 
     <script is:inline>
       (function () {
-        var btn = document.getElementById('nw-header-theme-btn');
-        var iconSun = document.getElementById('nw-icon-sun');
-        var iconMoon = document.getElementById('nw-icon-moon');
-        var label = document.getElementById('nw-theme-text');
-
-        function syncBtnUi() {
-          var current = document.documentElement.getAttribute('data-theme') || 'dark';
-          var isLight = current === 'light';
-          if (iconSun) iconSun.classList.toggle('hidden', !isLight);
-          if (iconMoon) iconMoon.classList.toggle('hidden', isLight);
-          if (label) label.textContent = isLight ? '深色' : '浅色';
+        function syncThemeFromStorage() {
+          try {
+            var raw = localStorage.getItem('nw:prefs:v3') || localStorage.getItem('nw:prefs:v2');
+            var mode = 'dark';
+            if (raw) {
+              var parsed = JSON.parse(raw);
+              if (parsed && (parsed.theme === 'light' || parsed.theme === 'dark' || parsed.theme === 'system')) {
+                mode = parsed.theme;
+              }
+            }
+            var resolved = mode;
+            if (mode === 'system') {
+              resolved = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            }
+            document.documentElement.setAttribute('data-theme', resolved);
+          } catch (e) {}
         }
 
-        syncBtnUi();
-        window.addEventListener('nw:storage-change', syncBtnUi);
-
-        if (btn) {
-          btn.addEventListener('click', function () {
-            var current = document.documentElement.getAttribute('data-theme') || 'dark';
-            var next = current === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', next);
-            try {
-              var raw = localStorage.getItem('nw:prefs:v3') || localStorage.getItem('nw:prefs:v2');
-              var prefs = raw ? JSON.parse(raw) : {};
-              prefs.theme = next;
-              localStorage.setItem('nw:prefs:v3', JSON.stringify(prefs));
-              window.dispatchEvent(new Event('nw:storage-change'));
-            } catch (e) {}
-            syncBtnUi();
-          });
-        }
+        window.addEventListener('nw:storage-change', syncThemeFromStorage);
+        window.addEventListener('storage', syncThemeFromStorage);
 
         if ('serviceWorker' in navigator) {
           var isLocalPreview =

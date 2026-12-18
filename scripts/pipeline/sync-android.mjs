@@ -43,7 +43,9 @@ async function main() {
     const ghRepo = ghBatch.get(String(spec.githubOwnerRepo || '').toLowerCase());
 
     let rel = null;
-    const needRelease = hasToken || (!prev.latestVersion && releaseCalls < maxLocalReleaseCalls);
+    const needRelease =
+      hasToken ||
+      ((!prev.latestVersion || !prevChannel?.sizeBytes) && releaseCalls < maxLocalReleaseCalls);
     if (spec.githubOwnerRepo && needRelease) {
       rel = await fetchGitHubLatestReleaseOnly(spec.githubOwnerRepo, 'apk');
       releaseCalls += 1;

@@ -164,16 +164,16 @@ function formatCompactStat(num) {
 function buildUpdateSummary(item, rawUpdateSummary) {
   const rawDirty = /<[a-z!/]|&lt;|&#/i.test(String(rawUpdateSummary || ''));
   if (!rawDirty && typeof item.updateSummary === 'string' && item.updateSummary.trim().length >= 8) {
-    return cleanHtmlText(item.updateSummary).slice(0, 56);
+    return cleanHtmlText(item.updateSummary).slice(0, 44);
   }
   const cleanSummary = cleanHtmlText(String(item.summary || ''));
   const cleanTitle = cleanHtmlText(String(item.title || ''));
   const firstClause = cleanSummary.split(/[。！？!?\n]/)[0]?.trim() || cleanSummary;
   if (firstClause && firstClause !== cleanTitle) {
-    return firstClause.slice(0, 52);
+    return firstClause.slice(0, 44);
   }
   const kp = Array.isArray(item.keyPoints) && item.keyPoints[0] ? cleanHtmlText(item.keyPoints[0]) : '';
-  return (kp || cleanSummary || cleanTitle).slice(0, 52);
+  return (kp || cleanSummary || cleanTitle).slice(0, 44);
 }
 
 function summarizePostText(rawText) {
@@ -799,14 +799,14 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
     const pubAt = app.versionDate || app.updatedAt;
     const cleanVer = cleanVersionNumber(app.latestVersion);
     const stars = typeof app.stars === 'number' ? app.stars : 0;
-    const cleanAppSummary = stripEmoji(app.summary || '').slice(0, 40);
+    const cleanAppSummary = stripEmoji(app.summary || '').slice(0, 34);
 
     generated.push({
       id: `rel-ios-${app.canonicalId}-${cleanVer || 'latest'}`,
       category: 'app',
       platform: 'ios',
       title: `${stripEmoji(app.name)}${cleanVer ? ` v${cleanVer}` : ''} 发布更新`,
-      updateSummary: `${cleanVer ? `更新至 v${cleanVer} · ` : ''}${cleanAppSummary || 'GitHub 开源 iOS 应用同步新版本'}`,
+      updateSummary: `${cleanVer ? `v${cleanVer} · ` : ''}${cleanAppSummary || 'GitHub 开源 iOS 应用新版本'}`.slice(0, 42),
       summary: `${stripEmoji(app.name)}（iOS）同步新版本${cleanVer ? ` v${cleanVer}` : ''}：${stripEmoji(app.summary || '').slice(0, 95)}`,
       keyPoints: [
         cleanVer ? `最新版本：v${cleanVer}` : 'GitHub 开源版本持续更新',
@@ -847,14 +847,14 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
     const releaseUrl = ch?.releaseUrl || ch?.url;
     const ownerRepo = extractGitHubOwnerRepo(releaseUrl || '');
     const stars = typeof app.stars === 'number' ? app.stars : 0;
-    const cleanAppSummary = stripEmoji(app.summary || '').slice(0, 38);
+    const cleanAppSummary = stripEmoji(app.summary || '').slice(0, 34);
 
     generated.push({
       id: `rel-android-${app.canonicalId}-${cleanVer || String(app.updatedAt).slice(0, 10)}`,
       category: 'app',
       platform: 'android',
       title: `${stripEmoji(app.name)} ${verLabel} 同步动态`,
-      updateSummary: `${verLabel} · ${cleanAppSummary || '安卓高星开源项目维护更新'}`,
+      updateSummary: `${verLabel} · ${cleanAppSummary || '安卓高星开源项目维护更新'}`.slice(0, 42),
       summary: `${stripEmoji(app.name)}（安卓开源）保持活跃维护：${stripEmoji(app.summary || '').slice(0, 95)}`,
       keyPoints: [
         `版本与状态：${verLabel}`,
@@ -901,18 +901,13 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
     const stars = typeof d.githubStars === 'number' ? d.githubStars : 0;
     const pulls = typeof d.dockerPulls === 'number' ? d.dockerPulls : 0;
     const popScore = Math.round(dockerScore(d));
-    const statPart = [
-      stars > 0 ? `${formatCompactStat(stars)} 星` : '',
-      pulls > 0 ? `${formatCompactStat(pulls)} 拉取` : ''
-    ]
-      .filter(Boolean)
-      .join(' · ');
+    const cleanDockerSummary = stripEmoji(d.summary || '');
 
     generated.push({
       id: `rel-docker-${d.id}-${String(d.updatedAt).slice(0, 10)}`,
       category: 'docker',
       title: `${stripEmoji(d.name)}${verStr} 容器项目动态`,
-      updateSummary: `${verStr ? `${verStr.trim()} 镜像同步` : '镜像同步更新'}${statPart ? ` (${statPart})` : ''} · ${stripEmoji(d.summary).slice(0, 26)}`,
+      updateSummary: `${verStr ? `${verStr.trim()} · ` : ''}${cleanDockerSummary}`.slice(0, 42),
       summary: `${stripEmoji(d.summary)}（${stars > 0 ? `${stars.toLocaleString()} Stars` : '开源容器'}${pulls > 0 ? ` / ${pulls.toLocaleString()} 拉取` : ''}）`,
       keyPoints: [
         `镜像标识：${d.dockerImage || d.name}`,

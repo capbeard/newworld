@@ -26,7 +26,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandRight: '世界',
   slogan: '推开门，就是新世界',
   curatorName: 'capbeard',
-  appVersion: '1.4.0',
+  appVersion: '1.5.0',
   repoUrl: 'https://github.com/capbeard/newworld',
   telegramChannelUrl: '',
   telegramFeedbackUrl: '',
@@ -668,6 +668,10 @@ function normalizeDockerProject(raw: Record<string, unknown>): DockerProject {
     githubStars: typeof raw.githubStars === 'number' ? raw.githubStars : undefined,
     dockerImage: typeof raw.dockerImage === 'string' ? raw.dockerImage : undefined,
     dockerPulls: typeof raw.dockerPulls === 'number' ? raw.dockerPulls : undefined,
+    imageSizeBytes:
+      typeof raw.imageSizeBytes === 'number' && raw.imageSizeBytes > 0
+        ? raw.imageSizeBytes
+        : undefined,
     isOfficialImage:
       typeof raw.isOfficialImage === 'boolean' ? raw.isOfficialImage : undefined,
     latestVersion: typeof raw.latestVersion === 'string' ? raw.latestVersion : undefined,

@@ -191,6 +191,7 @@ export interface DockerProject {
   githubStars?: number;
   dockerImage?: string;
   dockerPulls?: number;
+  imageSizeBytes?: number;
   isOfficialImage?: boolean;
   latestVersion?: string;
   hardware?: string;
@@ -403,8 +404,8 @@ export const ENHANCEMENT_KIND_LABELS: Record<EnhancementKind, string> = {
 };
 
 export const ENHANCEMENT_GROUP_LABELS: Record<EnhancementGroup, string> = {
-  'script-repo': '代理脚本仓库',
-  'net-aggregate': '网络聚合'
+  'script-repo': '脚本仓库',
+  'net-aggregate': '网络聚合脚本'
 };
 
 export const DIFFICULTY_LABELS: Record<1 | 2 | 3, string> = {

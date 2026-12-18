@@ -10,14 +10,15 @@ import {
   ExternalLink,
   Info,
   MessageSquare,
+  Package,
   Plus,
   RefreshCw,
   Search,
   Shield,
-  Smartphone,
+  SlidersHorizontal,
   Trash2,
   Upload,
-  Zap
+  X
 } from 'lucide-react';
 import {
   fetchAndroidApps,
@@ -65,6 +66,14 @@ const InfoLegalModal = lazy(() =>
   import('./me/MeModals').then((m) => ({ default: m.InfoLegalModal }))
 );
 
+type SubmenuKey = 'prefs' | 'sources' | 'telegram' | 'backup' | null;
+
+const THEME_LABELS: Record<ThemeMode, string> = {
+  dark: '深色',
+  light: '浅色',
+  system: '跟随系统'
+};
+
 export default function MePanel() {
   const [siteConfig, setSiteConfig] = useState<SiteConfig | null>(null);
   const [latestMap, setLatestMap] = useState<
@@ -83,7 +92,8 @@ export default function MePanel() {
     docker: true,
     other: true
   });
-  const [sourcesOpen, setSourcesOpen] = useState(false);
+  const [activeSubmenu, setActiveSubmenu] = useState<SubmenuKey>(null);
+
   const [newSourceUrl, setNewSourceUrl] = useState('');
   const [newSourceError, setNewSourceError] = useState<string | null>(null);
   const [favQuery, setFavQuery] = useState('');
@@ -423,6 +433,7 @@ export default function MePanel() {
   };
 
   const handleOpenExport = () => {
+    setActiveSubmenu(null);
     const payload = exportBackupJson();
     setExportModalJson(JSON.stringify(payload, null, 2));
   };
@@ -467,7 +478,7 @@ export default function MePanel() {
     showToast(`当前已是最新版本 v${latest.appVersion}`);
   };
 
-  const appVersion = siteConfig?.appVersion || '1.4.0';
+  const appVersion = siteConfig?.appVersion || '1.5.0';
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig?.repoUrl);
   const safeGroupUrl = sanitizeHttpsUrl(
     siteConfig?.telegramGroupUrl || siteConfig?.telegramFeedbackUrl
@@ -496,7 +507,7 @@ export default function MePanel() {
 
   return (
     <div className="space-y-3.5">
-      {/* 1. 顶部 2 格交互统计：已收藏数量 + 可更新应用数量（取消当前版本） */}
+      {/* 1. 顶部 2 格交互统计：已收藏数量 + 可更新应用数量（无当前版本） */}
       <section className="grid grid-cols-2 gap-2.5">
         <button
           type="button"
@@ -659,7 +670,7 @@ export default function MePanel() {
                 <p>
                   {onlyUpdatable
                     ? '所有已记录下载版本的条目均已是目录最新版本，或尚未通过下载入藏记录版本号。'
-                    : '去「发现」「应用」或「私服」点亮星标或下载应用，即可保存到本地。'}
+                    : '去「应用」或「私服」点亮星标或下载应用，即可保存到本地并检测更新。'}
                 </p>
               </div>
             ) : (
@@ -857,588 +868,89 @@ export default function MePanel() {
         )}
       </section>
 
-      {/* 3. 应用平台切换（全局影响发现与软件源） */}
-      <section className="nw-card border p-4 space-y-2">
-        <div className="flex items-center justify-between gap-2">
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <Smartphone size={14} style={{ color: 'var(--nw-muted)' }} />
-              <h2 className="text-sm font-semibold">应用平台</h2>
-            </div>
-            <p className="text-xs mt-0.5" style={{ color: 'var(--nw-muted)' }}>
-              切换「发现 → 应用动态」与「应用」页默认平台
-            </p>
-          </div>
-          <div
-            className="shrink-0 inline-flex rounded-full p-0.5 border text-xs"
-            style={{ backgroundColor: 'var(--nw-bg)', borderColor: 'var(--nw-border)' }}
-          >
-            {(
-              [
-                { id: 'ios', label: 'iOS' },
-                { id: 'android', label: '安卓' }
-              ] as const
-            ).map((opt) => {
-              const active = prefs.platform === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => handlePlatformChange(opt.id)}
-                  className="px-3 py-1 rounded-full transition-colors"
-                  style={
-                    active
-                      ? {
-                          backgroundColor: 'var(--nw-gold)',
-                          color: 'var(--nw-gold-fg)',
-                          fontWeight: 600
-                        }
-                      : { color: 'var(--nw-muted)' }
-                  }
-                >
-                  {opt.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. 镜像下载加速开关 */}
-      <section className="nw-card border p-4 space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <Zap size={14} style={{ color: 'var(--nw-muted)' }} />
-              <h2 className="text-sm font-semibold">镜像下载加速</h2>
-            </div>
-            <p className="text-xs mt-0.5" style={{ color: 'var(--nw-muted)' }}>
-              开启后 GitHub Release 下载走镜像前缀，关闭则直连官方
-            </p>
-          </div>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={prefs.mirror.enabled}
-            onClick={handleToggleMirror}
-            className="shrink-0 px-3 py-1 rounded-full text-xs border transition-colors"
-            style={
-              prefs.mirror.enabled
-                ? {
-                    backgroundColor: 'var(--nw-gold)',
-                    color: 'var(--nw-gold-fg)',
-                    borderColor: 'var(--nw-gold)',
-                    fontWeight: 600
-                  }
-                : {
-                    backgroundColor: 'var(--nw-surface)',
-                    color: 'var(--nw-muted)',
-                    borderColor: 'var(--nw-border)'
-                  }
-            }
-          >
-            {prefs.mirror.enabled ? '已开启' : '已关闭'}
-          </button>
-        </div>
-
-        <div className="flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
-          {(siteConfig?.mirrors || []).map((mirror) => {
-            const active =
-              prefs.mirror.enabled &&
-              !prefs.mirror.customPrefix &&
-              prefs.mirror.activeMirrorId === mirror.id;
-            return (
-              <button
-                key={mirror.id}
-                type="button"
-                onClick={() => handleSelectMirror(mirror.id)}
-                className="shrink-0 px-2.5 py-1 rounded-full text-xs border transition-colors"
-                style={
-                  active
-                    ? {
-                        backgroundColor: 'var(--nw-gold-soft)',
-                        color: 'var(--nw-gold)',
-                        borderColor: 'var(--nw-gold-border)',
-                        fontWeight: 600
-                      }
-                    : {
-                        backgroundColor: 'var(--nw-surface)',
-                        color: 'var(--nw-muted)',
-                        borderColor: 'var(--nw-border)'
-                      }
-                }
-              >
-                {mirror.name}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="space-y-1.5">
-          <div className="flex items-center gap-2">
-            <input
-              type="url"
-              value={customMirrorInput}
-              onChange={(e) => {
-                setCustomMirrorInput(e.target.value);
-                if (mirrorError) setMirrorError(null);
-              }}
-              placeholder="可选：自定义镜像前缀（如 https://ghfast.top/）"
-              className="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl border text-xs outline-none"
-              style={{
-                backgroundColor: 'var(--nw-bg)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-text)'
-              }}
-            />
-            <button
-              type="button"
-              onClick={handleSaveCustomMirror}
-              className="shrink-0 px-3 py-1.5 rounded-xl border text-xs font-medium"
+      {/* 3. 我的软件源统计卡 + 偏好设置二级菜单列表卡 */}
+      <section
+        className="nw-card border divide-y text-xs overflow-hidden"
+        style={{ borderColor: 'var(--nw-border)' }}
+      >
+        <button
+          type="button"
+          onClick={() => setActiveSubmenu('sources')}
+          className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left"
+          style={{ borderColor: 'var(--nw-border)' }}
+        >
+          <span className="inline-flex items-center gap-2.5 min-w-0">
+            <Package size={15} style={{ color: 'var(--nw-gold)' }} className="shrink-0" />
+            <span className="font-medium text-sm">我的软件源</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 shrink-0" style={{ color: 'var(--nw-muted)' }}>
+            <span
+              className="px-2 py-0.5 rounded-full border text-xs nw-num"
               style={{
                 backgroundColor: 'var(--nw-surface)',
                 borderColor: 'var(--nw-border)',
                 color: 'var(--nw-text)'
               }}
             >
-              保存
-            </button>
-          </div>
-          {mirrorError && (
-            <p className="text-xs" style={{ color: '#f87171' }}>
-              {mirrorError}
-            </p>
-          )}
-          <p className="text-xs" style={{ color: 'var(--nw-muted)' }}>
-            镜像为第三方转发加速，重要安装包请核对官方哈希或切回直连。
-          </p>
-        </div>
-      </section>
-
-      {/* 5. 我的软件源（统计卡，默认折叠，点击展开查看/配置/删除） */}
-      <section className="nw-card border p-4 space-y-3">
-        <button
-          type="button"
-          aria-expanded={sourcesOpen}
-          onClick={() => setSourcesOpen((prev) => !prev)}
-          className="w-full flex items-center justify-between gap-2 text-left"
-        >
-          <div className="min-w-0 space-y-0.5">
-            <div className="flex items-center gap-2">
-              <h2 className="text-sm font-semibold">我的软件源</h2>
-              <span
-                className="px-2 py-0.5 rounded-full border text-xs nw-num"
-                style={{
-                  backgroundColor: 'var(--nw-surface)',
-                  borderColor: 'var(--nw-border)',
-                  color: 'var(--nw-muted)'
-                }}
-              >
-                已添加 {customSources.length} 个
-              </span>
-            </div>
-            <p className="text-xs" style={{ color: 'var(--nw-muted)' }}>
-              点击展开查看、快速配置或管理已添加的软件源
-            </p>
-          </div>
-          <span
-            className="shrink-0 p-1.5 rounded-full"
-            style={{ backgroundColor: 'var(--nw-pill)', color: 'var(--nw-muted)' }}
-          >
-            {sourcesOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+              已添加 {customSources.length} 个
+            </span>
+            <ChevronRight size={14} />
           </span>
         </button>
 
-        {sourcesOpen && (
-          <div className="pt-2.5 border-t space-y-3" style={{ borderColor: 'var(--nw-border)' }}>
-            <form noValidate onSubmit={handleQuickAddSource} className="flex items-center gap-2">
-              <input
-                type="url"
-                inputMode="url"
-                value={newSourceUrl}
-                onChange={(e) => {
-                  setNewSourceUrl(e.target.value);
-                  if (newSourceError) setNewSourceError(null);
-                }}
-                placeholder="粘贴 https:// AltSource JSON / F-Droid 或 t.me/ 频道"
-                className="flex-1 min-w-0 px-3 py-1.5 rounded-xl border text-xs outline-none"
-                style={{
-                  backgroundColor: 'var(--nw-bg)',
-                  borderColor: 'var(--nw-border)',
-                  color: 'var(--nw-text)'
-                }}
-              />
-              <button
-                type="submit"
-                className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-medium"
-                style={{
-                  backgroundColor: 'var(--nw-surface)',
-                  borderColor: 'var(--nw-border)',
-                  color: 'var(--nw-text)'
-                }}
-              >
-                <Plus size={13} />
-                <span>添加</span>
-              </button>
-            </form>
-            {newSourceError && (
-              <p className="text-xs" style={{ color: '#f87171' }}>
-                {newSourceError}
-              </p>
-            )}
-
-            {customSources.length === 0 ? (
-              <p className="text-xs" style={{ color: 'var(--nw-muted)' }}>
-                尚未添加自定义源，可直接在上方粘贴地址添加，或去「应用 → 我的软件源」勾选推荐公开源。
-              </p>
-            ) : (
-              <div className="divide-y" style={{ borderColor: 'var(--nw-border)' }}>
-                {customSources.map((src) => (
-                  <div
-                    key={src.id}
-                    className="py-2 flex items-center justify-between gap-2 text-xs"
-                    style={{ borderColor: 'var(--nw-border)' }}
-                  >
-                    <div className="min-w-0 space-y-0.5 flex-1">
-                      <div className="flex items-center gap-1.5">
-                        <span className="font-medium truncate">{src.name}</span>
-                        <span
-                          className="shrink-0 px-1.5 py-0.5 rounded-full border text-[11px]"
-                          style={{
-                            backgroundColor: 'var(--nw-surface)',
-                            borderColor: 'var(--nw-border)',
-                            color: 'var(--nw-muted)'
-                          }}
-                        >
-                          {src.platform === 'android' ? '安卓' : 'iOS'} · {src.kind}
-                        </span>
-                      </div>
-                      <div className="truncate" style={{ color: 'var(--nw-muted)' }}>
-                        {src.url}
-                      </div>
-                    </div>
-                    <div className="shrink-0 flex items-center gap-1">
-                      <button
-                        type="button"
-                        aria-label="复制源地址"
-                        onClick={() => void copyText(src.url, '已复制源地址')}
-                        className="p-1.5 rounded-lg border"
-                        style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
-                      >
-                        <Copy size={12} />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label="删除源"
-                        onClick={() => {
-                          removeCustomSource(src.id);
-                          showToast('已删除软件源');
-                        }}
-                        className="p-1.5 rounded-lg border"
-                        style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
-                      >
-                        <Trash2 size={12} />
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            <div className="flex justify-end">
-              <a
-                href="/apps"
-                className="text-xs underline underline-offset-4"
-                style={{ color: 'var(--nw-muted)' }}
-              >
-                前往「应用 → 我的软件源」管理或勾选公开预设 &rsaquo;
-              </a>
-            </div>
-          </div>
-        )}
-      </section>
-
-      {/* 6. Telegram 更新提醒 */}
-      <section className="nw-card border p-4 space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <Bell size={14} style={{ color: 'var(--nw-muted)' }} />
-              <h2 className="text-sm font-semibold">Telegram 更新提醒</h2>
-            </div>
-            <p className="text-xs mt-0.5" style={{ color: 'var(--nw-muted)' }}>
-              根据收藏生成绑定指令，仅推关注项目的新版本动态
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              const next = !prefs.botRemindersEnabled;
-              savePrefs({ botRemindersEnabled: next });
-              showToast(next ? '已标记为已绑定（需配合 Bot Token 推送）' : '已切换为未绑定');
-            }}
-            className="shrink-0 px-2.5 py-1 rounded-full border text-xs transition-colors"
-            style={
-              prefs.botRemindersEnabled
-                ? {
-                    backgroundColor: 'var(--nw-gold-soft)',
-                    borderColor: 'var(--nw-gold-border)',
-                    color: 'var(--nw-gold)',
-                    fontWeight: 600
-                  }
-                : {
-                    backgroundColor: 'var(--nw-surface)',
-                    borderColor: 'var(--nw-border)',
-                    color: 'var(--nw-muted)'
-                  }
-            }
-          >
-            {prefs.botRemindersEnabled ? '已绑定' : '未绑定'}
-          </button>
-        </div>
-
-        <div
-          className="pt-2 border-t space-y-2 text-xs"
+        <button
+          type="button"
+          onClick={() => setActiveSubmenu('prefs')}
+          className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left"
           style={{ borderColor: 'var(--nw-border)' }}
         >
-          <div className="flex items-center justify-between gap-2">
-            <code
-              className="flex-1 min-w-0 truncate px-2 py-1 rounded border font-mono text-xs"
-              style={{
-                backgroundColor: 'var(--nw-bg)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-muted)'
-              }}
-            >
-              {bindCommand}
-            </code>
-            <button
-              type="button"
-              onClick={() => void copyText(bindCommand, '已复制绑定指令')}
-              className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-medium"
-              style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-text)' }}
-            >
-              <Copy size={12} />
-              <span>复制指令</span>
-            </button>
-          </div>
-
-          <div className="flex items-center justify-between gap-2" style={{ color: 'var(--nw-muted)' }}>
+          <span className="inline-flex items-center gap-2.5 min-w-0">
+            <SlidersHorizontal size={15} style={{ color: 'var(--nw-muted)' }} className="shrink-0" />
+            <span className="font-medium text-sm">偏好设置</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 shrink-0 truncate" style={{ color: 'var(--nw-muted)' }}>
             <span>
-              {safeBotUrl
-                ? `已配置订阅 Bot：@${botHandle}`
-                : siteConfig?.telegramBotNote || '待站长接入 Bot Token 后启用'}
+              {prefs.platform === 'android' ? '安卓' : 'iOS'} · {THEME_LABELS[prefs.theme]}
+              {prefs.mirror.enabled ? ' · 镜像开' : ''}
             </span>
-            {safeBotUrl && (
-              <a
-                href={safeBotUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 inline-flex items-center gap-1 underline underline-offset-4"
-                style={{ color: 'var(--nw-text)' }}
-              >
-                <span>打开 Bot</span>
-                <ExternalLink size={11} />
-              </a>
-            )}
-          </div>
-        </div>
-      </section>
+            <ChevronRight size={14} />
+          </span>
+        </button>
 
-      {/* 7. 重新查看新手引导 */}
-      <section className="nw-card border p-4 space-y-2.5">
-        <div>
-          <div className="flex items-center gap-1.5">
-            <Compass size={14} style={{ color: 'var(--nw-muted)' }} />
-            <h2 className="text-sm font-semibold">新手引导</h2>
-          </div>
-          <p className="text-xs mt-0.5" style={{ color: 'var(--nw-muted)' }}>
-            重置引导状态后，进入对应页面将重新展示首次四步引导
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-2 text-xs">
-          <button
-            type="button"
-            onClick={() => handleResetOnboarding('apps')}
-            className="px-3 py-2 rounded-xl border text-left space-y-0.5"
-            style={{
-              backgroundColor: 'var(--nw-surface)',
-              borderColor: 'var(--nw-border)',
-              color: 'var(--nw-text)'
-            }}
-          >
-            <div className="font-medium">重新查看应用引导</div>
-            <div style={{ color: 'var(--nw-muted)' }}>
-              当前：{formatObStatus(activeAppOnboardingStatus)}
-            </div>
-          </button>
-          <button
-            type="button"
-            onClick={() => handleResetOnboarding('selfhost')}
-            className="px-3 py-2 rounded-xl border text-left space-y-0.5"
-            style={{
-              backgroundColor: 'var(--nw-surface)',
-              borderColor: 'var(--nw-border)',
-              color: 'var(--nw-text)'
-            }}
-          >
-            <div className="font-medium">重新查看私服引导</div>
-            <div style={{ color: 'var(--nw-muted)' }}>
-              当前：{formatObStatus(prefs.onboarding.selfhost)}
-            </div>
-          </button>
-        </div>
-        <div className="flex items-center justify-between text-xs pt-0.5" style={{ color: 'var(--nw-muted)' }}>
-          <a href="/apps" className="underline underline-offset-4" style={{ color: 'var(--nw-text)' }}>
-            前往应用页查看引导 &rsaquo;
-          </a>
-          <a href="/selfhost" className="underline underline-offset-4" style={{ color: 'var(--nw-text)' }}>
-            前往私服页查看引导 &rsaquo;
-          </a>
-        </div>
-      </section>
-
-      {/* 8. 备份与恢复（换机/清缓存低频使用） */}
-      <section className="nw-card border p-4 space-y-2.5">
-        <div>
-          <h2 className="text-sm font-semibold">备份与恢复</h2>
-          <p className="text-xs mt-0.5" style={{ color: 'var(--nw-muted)' }}>
-            导出 JSON 备份收藏、软件源与设置，防止换机或清理浏览器数据时丢失
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={handleOpenExport}
-            className="inline-flex items-center justify-center gap-1.5 py-2 rounded-xl border text-xs font-medium"
-            style={{
-              backgroundColor: 'var(--nw-surface)',
-              borderColor: 'var(--nw-border)',
-              color: 'var(--nw-text)'
-            }}
-          >
-            <Download size={13} />
-            <span>导出备份</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setImportFeedback(null);
-              setImportModalOpen(true);
-            }}
-            className="inline-flex items-center justify-center gap-1.5 py-2 rounded-xl border text-xs font-medium"
-            style={{
-              backgroundColor: 'var(--nw-surface)',
-              borderColor: 'var(--nw-border)',
-              color: 'var(--nw-text)'
-            }}
-          >
-            <Upload size={13} />
-            <span>导入恢复</span>
-          </button>
-        </div>
-      </section>
-
-      {/* 9. 外观模式（顶部已有快捷按钮） */}
-      <section className="nw-card border p-4 flex items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold">外观模式</h2>
-        <div
-          className="inline-flex rounded-full p-0.5 border text-xs"
-          style={{ backgroundColor: 'var(--nw-bg)', borderColor: 'var(--nw-border)' }}
+        <button
+          type="button"
+          onClick={() => setActiveSubmenu('telegram')}
+          className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left"
+          style={{ borderColor: 'var(--nw-border)' }}
         >
-          {(
-            [
-              { id: 'dark', label: '深色' },
-              { id: 'light', label: '浅色' },
-              { id: 'system', label: '系统' }
-            ] as const
-          ).map((opt) => {
-            const active = prefs.theme === opt.id;
-            return (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => handleThemeChange(opt.id)}
-                className="px-2.5 py-1 rounded-full transition-colors"
-                style={
-                  active
-                    ? {
-                        backgroundColor: 'var(--nw-gold)',
-                        color: 'var(--nw-gold-fg)',
-                        fontWeight: 600
-                      }
-                    : { color: 'var(--nw-muted)' }
-                }
-              >
-                {opt.label}
-              </button>
-            );
-          })}
-        </div>
+          <span className="inline-flex items-center gap-2.5 min-w-0">
+            <Bell size={15} style={{ color: 'var(--nw-muted)' }} className="shrink-0" />
+            <span className="font-medium text-sm">Telegram 提醒与频道</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 shrink-0" style={{ color: 'var(--nw-muted)' }}>
+            <span>{prefs.botRemindersEnabled ? '已绑定' : '未绑定'}</span>
+            <ChevronRight size={14} />
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveSubmenu('backup')}
+          className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left"
+          style={{ borderColor: 'var(--nw-border)' }}
+        >
+          <span className="inline-flex items-center gap-2.5 min-w-0">
+            <Download size={15} style={{ color: 'var(--nw-muted)' }} className="shrink-0" />
+            <span className="font-medium text-sm">备份与恢复</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 shrink-0" style={{ color: 'var(--nw-muted)' }}>
+            <span>JSON 导入 / 导出</span>
+            <ChevronRight size={14} />
+          </span>
+        </button>
       </section>
 
-      {/* 10. 自定义 Telegram 频道（留空默认官方，填写覆盖） */}
-      <section className="nw-card border p-4 space-y-2.5">
-        <div>
-          <h2 className="text-sm font-semibold">自定义 Telegram 频道</h2>
-          <p className="text-xs mt-0.5" style={{ color: 'var(--nw-muted)' }}>
-            留空默认使用官方频道（{officialChannelUrl || siteConfig?.telegramNote || '待站长确认'}），填写后本地覆盖生效
-          </p>
-        </div>
-
-        <div className="space-y-2 text-xs">
-          <div className="flex items-center gap-2">
-            <input
-              type="url"
-              value={customChannelInput}
-              onChange={(e) => {
-                setCustomChannelInput(e.target.value);
-                if (tgOverrideError) setTgOverrideError(null);
-              }}
-              placeholder="https://t.me/your_channel"
-              className="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl border text-xs outline-none"
-              style={{
-                backgroundColor: 'var(--nw-bg)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-text)'
-              }}
-            />
-            <button
-              type="button"
-              onClick={handleSaveCustomChannel}
-              className="shrink-0 px-3 py-1.5 rounded-xl border text-xs font-medium"
-              style={{
-                backgroundColor: 'var(--nw-surface)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-text)'
-              }}
-            >
-              保存
-            </button>
-            {customChannelUrl && (
-              <button
-                type="button"
-                onClick={handleResetCustomChannel}
-                className="shrink-0 px-2.5 py-1.5 rounded-xl border text-xs"
-                style={{
-                  backgroundColor: 'var(--nw-bg)',
-                  borderColor: 'var(--nw-border)',
-                  color: 'var(--nw-muted)'
-                }}
-              >
-                默认
-              </button>
-            )}
-          </div>
-          {tgOverrideError && (
-            <p className="text-xs" style={{ color: '#f87171' }}>
-              {tgOverrideError}
-            </p>
-          )}
-        </div>
-      </section>
-
-      {/* 11. 标准 App 入口：加入群组 / 官方频道 / 关于 / 检查更新 / 协议隐私 / 开源仓库 */}
+      {/* 4. 标准 App 入口：加入群组 / 官方频道 / 关于 / 检查更新 / 协议隐私 / 开源仓库 */}
       <section
         className="nw-card border divide-y text-xs overflow-hidden"
         style={{ borderColor: 'var(--nw-border)' }}
@@ -1448,7 +960,7 @@ export default function MePanel() {
             href={safeGroupUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full px-3.5 py-3 flex items-center justify-between gap-2"
+            className="w-full px-4 py-3 flex items-center justify-between gap-2"
             style={{ borderColor: 'var(--nw-border)' }}
           >
             <span className="inline-flex items-center gap-2 font-medium">
@@ -1459,7 +971,7 @@ export default function MePanel() {
           </a>
         ) : (
           <div
-            className="w-full px-3.5 py-3 flex items-center justify-between gap-2"
+            className="w-full px-4 py-3 flex items-center justify-between gap-2"
             style={{ borderColor: 'var(--nw-border)' }}
           >
             <span className="inline-flex items-center gap-2 font-medium">
@@ -1475,7 +987,7 @@ export default function MePanel() {
             href={effectiveChannelUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full px-3.5 py-3 flex items-center justify-between gap-2"
+            className="w-full px-4 py-3 flex items-center justify-between gap-2"
             style={{ borderColor: 'var(--nw-border)' }}
           >
             <span className="font-medium">Telegram 官方频道</span>
@@ -1486,7 +998,7 @@ export default function MePanel() {
           </a>
         ) : (
           <div
-            className="w-full px-3.5 py-3 flex items-center justify-between gap-2"
+            className="w-full px-4 py-3 flex items-center justify-between gap-2"
             style={{ borderColor: 'var(--nw-border)' }}
           >
             <span className="font-medium">Telegram 官方频道</span>
@@ -1499,7 +1011,7 @@ export default function MePanel() {
         <button
           type="button"
           onClick={() => setInfoModal('about')}
-          className="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-left"
+          className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left"
           style={{ borderColor: 'var(--nw-border)' }}
         >
           <span className="inline-flex items-center gap-2 font-medium">
@@ -1513,20 +1025,22 @@ export default function MePanel() {
           type="button"
           onClick={() => void handleCheckUpdate()}
           disabled={checkingUpdate}
-          className="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-left disabled:opacity-60"
+          className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left disabled:opacity-60"
           style={{ borderColor: 'var(--nw-border)' }}
         >
           <span className="inline-flex items-center gap-2 font-medium">
             <RefreshCw size={14} className={checkingUpdate ? 'animate-spin' : ''} style={{ color: 'var(--nw-muted)' }} />
             <span>检查更新</span>
           </span>
-          <span style={{ color: 'var(--nw-muted)' }}>v{appVersion}</span>
+          <span className="nw-num" style={{ color: 'var(--nw-muted)' }}>
+            v{appVersion}
+          </span>
         </button>
 
         <button
           type="button"
           onClick={() => setInfoModal('legal')}
-          className="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-left"
+          className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left"
           style={{ borderColor: 'var(--nw-border)' }}
         >
           <span className="inline-flex items-center gap-2 font-medium">
@@ -1541,7 +1055,7 @@ export default function MePanel() {
             href={safeRepoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full px-3.5 py-3 flex items-center justify-between gap-2"
+            className="w-full px-4 py-3 flex items-center justify-between gap-2"
             style={{ borderColor: 'var(--nw-border)' }}
           >
             <span className="font-medium">开源仓库（GitHub）</span>
@@ -1549,6 +1063,560 @@ export default function MePanel() {
           </a>
         )}
       </section>
+
+      {/* 二级菜单抽屉 */}
+      {activeSubmenu && (
+        <div
+          className="fixed inset-0 z-40 bg-black/60 flex items-end justify-center"
+          onClick={() => setActiveSubmenu(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="我的二级菜单"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[480px] max-h-[84dvh] nw-sheet border-t p-4 pt-3 overflow-y-auto space-y-4"
+            style={{
+              color: 'var(--nw-text)',
+              paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
+            }}
+          >
+            <div className="nw-sheet-handle" />
+            <div
+              className="flex items-center justify-between gap-2 pb-2.5 border-b"
+              style={{ borderColor: 'var(--nw-border)' }}
+            >
+              <h3 className="text-sm font-semibold">
+                {activeSubmenu === 'prefs'
+                  ? '偏好设置'
+                  : activeSubmenu === 'sources'
+                    ? `我的软件源（${customSources.length}）`
+                    : activeSubmenu === 'telegram'
+                      ? 'Telegram 提醒与频道'
+                      : '备份与恢复'}
+              </h3>
+              <button
+                type="button"
+                aria-label="关闭二级菜单"
+                onClick={() => setActiveSubmenu(null)}
+                className="p-1 rounded-lg border"
+                style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+              >
+                <X size={15} />
+              </button>
+            </div>
+
+            {activeSubmenu === 'prefs' && (
+              <div className="space-y-4 text-xs">
+                {/* 外观模式（全站唯一切换处） */}
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <div className="text-sm font-semibold">外观模式</div>
+                    <div style={{ color: 'var(--nw-muted)' }}>支持深色、浅色或跟随系统</div>
+                  </div>
+                  <div
+                    className="inline-flex rounded-full p-0.5 border"
+                    style={{ backgroundColor: 'var(--nw-bg)', borderColor: 'var(--nw-border)' }}
+                  >
+                    {(
+                      [
+                        { id: 'dark', label: '深色' },
+                        { id: 'light', label: '浅色' },
+                        { id: 'system', label: '系统' }
+                      ] as const
+                    ).map((opt) => {
+                      const active = prefs.theme === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => handleThemeChange(opt.id)}
+                          className="px-2.5 py-1 rounded-full transition-colors"
+                          style={
+                            active
+                              ? {
+                                  backgroundColor: 'var(--nw-gold)',
+                                  color: 'var(--nw-gold-fg)',
+                                  fontWeight: 600
+                                }
+                              : { color: 'var(--nw-muted)' }
+                          }
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* 应用平台切换 */}
+                <div
+                  className="pt-3 border-t flex items-center justify-between gap-2"
+                  style={{ borderColor: 'var(--nw-border)' }}
+                >
+                  <div>
+                    <div className="text-sm font-semibold">应用平台</div>
+                    <div style={{ color: 'var(--nw-muted)' }}>影响「发现 → 应用动态」与「应用」页</div>
+                  </div>
+                  <div
+                    className="inline-flex rounded-full p-0.5 border"
+                    style={{ backgroundColor: 'var(--nw-bg)', borderColor: 'var(--nw-border)' }}
+                  >
+                    {(
+                      [
+                        { id: 'ios', label: 'iOS' },
+                        { id: 'android', label: '安卓' }
+                      ] as const
+                    ).map((opt) => {
+                      const active = prefs.platform === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => handlePlatformChange(opt.id)}
+                          className="px-3 py-1 rounded-full transition-colors"
+                          style={
+                            active
+                              ? {
+                                  backgroundColor: 'var(--nw-gold)',
+                                  color: 'var(--nw-gold-fg)',
+                                  fontWeight: 600
+                                }
+                              : { color: 'var(--nw-muted)' }
+                          }
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* 镜像下载加速 */}
+                <div
+                  className="pt-3 border-t space-y-2.5"
+                  style={{ borderColor: 'var(--nw-border)' }}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <div className="text-sm font-semibold">镜像下载加速</div>
+                      <div style={{ color: 'var(--nw-muted)' }}>开启后 GitHub Release 走镜像前缀</div>
+                    </div>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={prefs.mirror.enabled}
+                      onClick={handleToggleMirror}
+                      className="px-3 py-1 rounded-full border transition-colors"
+                      style={
+                        prefs.mirror.enabled
+                          ? {
+                              backgroundColor: 'var(--nw-gold)',
+                              color: 'var(--nw-gold-fg)',
+                              borderColor: 'var(--nw-gold)',
+                              fontWeight: 600
+                            }
+                          : {
+                              backgroundColor: 'var(--nw-surface)',
+                              color: 'var(--nw-muted)',
+                              borderColor: 'var(--nw-border)'
+                            }
+                      }
+                    >
+                      {prefs.mirror.enabled ? '已开启' : '已关闭'}
+                    </button>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
+                    {(siteConfig?.mirrors || []).map((mirror) => {
+                      const active =
+                        prefs.mirror.enabled &&
+                        !prefs.mirror.customPrefix &&
+                        prefs.mirror.activeMirrorId === mirror.id;
+                      return (
+                        <button
+                          key={mirror.id}
+                          type="button"
+                          onClick={() => handleSelectMirror(mirror.id)}
+                          className="shrink-0 px-2.5 py-1 rounded-full border transition-colors"
+                          style={
+                            active
+                              ? {
+                                  backgroundColor: 'var(--nw-gold-soft)',
+                                  color: 'var(--nw-gold)',
+                                  borderColor: 'var(--nw-gold-border)',
+                                  fontWeight: 600
+                                }
+                              : {
+                                  backgroundColor: 'var(--nw-surface)',
+                                  color: 'var(--nw-muted)',
+                                  borderColor: 'var(--nw-border)'
+                                }
+                          }
+                        >
+                          {mirror.name}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="url"
+                      value={customMirrorInput}
+                      onChange={(e) => {
+                        setCustomMirrorInput(e.target.value);
+                        if (mirrorError) setMirrorError(null);
+                      }}
+                      placeholder="可选：自定义镜像前缀（如 https://ghfast.top/）"
+                      className="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl border outline-none"
+                      style={{
+                        backgroundColor: 'var(--nw-bg)',
+                        borderColor: 'var(--nw-border)',
+                        color: 'var(--nw-text)'
+                      }}
+                    />
+                    <button
+                      type="button"
+                      onClick={handleSaveCustomMirror}
+                      className="shrink-0 px-3 py-1.5 rounded-xl border font-medium"
+                      style={{
+                        backgroundColor: 'var(--nw-surface)',
+                        borderColor: 'var(--nw-border)',
+                        color: 'var(--nw-text)'
+                      }}
+                    >
+                      保存
+                    </button>
+                  </div>
+                  {mirrorError && <p style={{ color: '#f87171' }}>{mirrorError}</p>}
+                </div>
+
+                {/* 新手引导重置 */}
+                <div
+                  className="pt-3 border-t space-y-2"
+                  style={{ borderColor: 'var(--nw-border)' }}
+                >
+                  <div className="flex items-center gap-1.5 text-sm font-semibold">
+                    <Compass size={14} style={{ color: 'var(--nw-muted)' }} />
+                    <span>新手引导</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleResetOnboarding('apps')}
+                      className="px-3 py-2 rounded-xl border text-left space-y-0.5"
+                      style={{
+                        backgroundColor: 'var(--nw-surface)',
+                        borderColor: 'var(--nw-border)',
+                        color: 'var(--nw-text)'
+                      }}
+                    >
+                      <div className="font-medium">重置应用引导</div>
+                      <div style={{ color: 'var(--nw-muted)' }}>
+                        当前：{formatObStatus(activeAppOnboardingStatus)}
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleResetOnboarding('selfhost')}
+                      className="px-3 py-2 rounded-xl border text-left space-y-0.5"
+                      style={{
+                        backgroundColor: 'var(--nw-surface)',
+                        borderColor: 'var(--nw-border)',
+                        color: 'var(--nw-text)'
+                      }}
+                    >
+                      <div className="font-medium">重置私服引导</div>
+                      <div style={{ color: 'var(--nw-muted)' }}>
+                        当前：{formatObStatus(prefs.onboarding.selfhost)}
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {activeSubmenu === 'sources' && (
+              <div className="space-y-3 text-xs">
+                <form noValidate onSubmit={handleQuickAddSource} className="flex items-center gap-2">
+                  <input
+                    type="url"
+                    inputMode="url"
+                    value={newSourceUrl}
+                    onChange={(e) => {
+                      setNewSourceUrl(e.target.value);
+                      if (newSourceError) setNewSourceError(null);
+                    }}
+                    placeholder="粘贴 https:// AltSource / F-Droid 或 t.me/ 频道"
+                    className="flex-1 min-w-0 px-3 py-1.5 rounded-xl border outline-none"
+                    style={{
+                      backgroundColor: 'var(--nw-bg)',
+                      borderColor: 'var(--nw-border)',
+                      color: 'var(--nw-text)'
+                    }}
+                  />
+                  <button
+                    type="submit"
+                    className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border font-medium"
+                    style={{
+                      backgroundColor: 'var(--nw-surface)',
+                      borderColor: 'var(--nw-border)',
+                      color: 'var(--nw-text)'
+                    }}
+                  >
+                    <Plus size={13} />
+                    <span>添加</span>
+                  </button>
+                </form>
+                {newSourceError && <p style={{ color: '#f87171' }}>{newSourceError}</p>}
+
+                {customSources.length === 0 ? (
+                  <p style={{ color: 'var(--nw-muted)' }}>
+                    尚未添加自定义源，可直接在上方粘贴地址添加，或去「应用 → 我的软件源」勾选推荐公开源。
+                  </p>
+                ) : (
+                  <div className="divide-y" style={{ borderColor: 'var(--nw-border)' }}>
+                    {customSources.map((src) => (
+                      <div
+                        key={src.id}
+                        className="py-2.5 flex items-center justify-between gap-2"
+                        style={{ borderColor: 'var(--nw-border)' }}
+                      >
+                        <div className="min-w-0 space-y-0.5 flex-1">
+                          <div className="flex items-center gap-1.5">
+                            <span className="font-medium truncate">{src.name}</span>
+                            <span
+                              className="shrink-0 px-1.5 py-0.5 rounded-full border text-[11px]"
+                              style={{
+                                backgroundColor: 'var(--nw-surface)',
+                                borderColor: 'var(--nw-border)',
+                                color: 'var(--nw-muted)'
+                              }}
+                            >
+                              {src.platform === 'android' ? '安卓' : 'iOS'} · {src.kind}
+                            </span>
+                          </div>
+                          <div className="truncate" style={{ color: 'var(--nw-muted)' }}>
+                            {src.url}
+                          </div>
+                        </div>
+                        <div className="shrink-0 flex items-center gap-1">
+                          <button
+                            type="button"
+                            aria-label="复制源地址"
+                            onClick={() => void copyText(src.url, '已复制源地址')}
+                            className="p-1.5 rounded-lg border"
+                            style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+                          >
+                            <Copy size={12} />
+                          </button>
+                          <button
+                            type="button"
+                            aria-label="删除源"
+                            onClick={() => {
+                              removeCustomSource(src.id);
+                              showToast('已删除软件源');
+                            }}
+                            className="p-1.5 rounded-lg border"
+                            style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+                          >
+                            <Trash2 size={12} />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="flex justify-end pt-1">
+                  <a
+                    href="/apps"
+                    className="underline underline-offset-4"
+                    style={{ color: 'var(--nw-muted)' }}
+                  >
+                    前往「应用 → 我的软件源」管理或勾选公开预设 &rsaquo;
+                  </a>
+                </div>
+              </div>
+            )}
+
+            {activeSubmenu === 'telegram' && (
+              <div className="space-y-4 text-xs">
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <div className="text-sm font-semibold">Bot 更新提醒</div>
+                      <div style={{ color: 'var(--nw-muted)' }}>仅推送收藏项目的新版本动态</div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const next = !prefs.botRemindersEnabled;
+                        savePrefs({ botRemindersEnabled: next });
+                        showToast(next ? '已标记为已绑定（需配合 Bot Token 推送）' : '已切换为未绑定');
+                      }}
+                      className="shrink-0 px-2.5 py-1 rounded-full border transition-colors"
+                      style={
+                        prefs.botRemindersEnabled
+                          ? {
+                              backgroundColor: 'var(--nw-gold-soft)',
+                              borderColor: 'var(--nw-gold-border)',
+                              color: 'var(--nw-gold)',
+                              fontWeight: 600
+                            }
+                          : {
+                              backgroundColor: 'var(--nw-surface)',
+                              borderColor: 'var(--nw-border)',
+                              color: 'var(--nw-muted)'
+                            }
+                      }
+                    >
+                      {prefs.botRemindersEnabled ? '已绑定' : '未绑定'}
+                    </button>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2">
+                    <code
+                      className="flex-1 min-w-0 truncate px-2.5 py-1.5 rounded-xl border font-mono"
+                      style={{
+                        backgroundColor: 'var(--nw-bg)',
+                        borderColor: 'var(--nw-border)',
+                        color: 'var(--nw-muted)'
+                      }}
+                    >
+                      {bindCommand}
+                    </code>
+                    <button
+                      type="button"
+                      onClick={() => void copyText(bindCommand, '已复制绑定指令')}
+                      className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border font-medium"
+                      style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-text)' }}
+                    >
+                      <Copy size={12} />
+                      <span>复制指令</span>
+                    </button>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2" style={{ color: 'var(--nw-muted)' }}>
+                    <span>
+                      {safeBotUrl
+                        ? `已配置订阅 Bot：@${botHandle}`
+                        : siteConfig?.telegramBotNote || '待站长接入 Bot Token 后启用'}
+                    </span>
+                    {safeBotUrl && (
+                      <a
+                        href={safeBotUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="shrink-0 inline-flex items-center gap-1 underline underline-offset-4"
+                        style={{ color: 'var(--nw-text)' }}
+                      >
+                        <span>打开 Bot</span>
+                        <ExternalLink size={11} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                <div
+                  className="pt-3 border-t space-y-2"
+                  style={{ borderColor: 'var(--nw-border)' }}
+                >
+                  <div className="text-sm font-semibold">自定义 Telegram 频道</div>
+                  <p style={{ color: 'var(--nw-muted)' }}>
+                    留空默认使用官方频道（{officialChannelUrl || siteConfig?.telegramNote || '待站长确认'}）
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="url"
+                      value={customChannelInput}
+                      onChange={(e) => {
+                        setCustomChannelInput(e.target.value);
+                        if (tgOverrideError) setTgOverrideError(null);
+                      }}
+                      placeholder="https://t.me/your_channel"
+                      className="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl border outline-none"
+                      style={{
+                        backgroundColor: 'var(--nw-bg)',
+                        borderColor: 'var(--nw-border)',
+                        color: 'var(--nw-text)'
+                      }}
+                    />
+                    <button
+                      type="button"
+                      onClick={handleSaveCustomChannel}
+                      className="shrink-0 px-3 py-1.5 rounded-xl border font-medium"
+                      style={{
+                        backgroundColor: 'var(--nw-surface)',
+                        borderColor: 'var(--nw-border)',
+                        color: 'var(--nw-text)'
+                      }}
+                    >
+                      保存
+                    </button>
+                    {customChannelUrl && (
+                      <button
+                        type="button"
+                        onClick={handleResetCustomChannel}
+                        className="shrink-0 px-2.5 py-1.5 rounded-xl border"
+                        style={{
+                          backgroundColor: 'var(--nw-bg)',
+                          borderColor: 'var(--nw-border)',
+                          color: 'var(--nw-muted)'
+                        }}
+                      >
+                        默认
+                      </button>
+                    )}
+                  </div>
+                  {tgOverrideError && <p style={{ color: '#f87171' }}>{tgOverrideError}</p>}
+                </div>
+              </div>
+            )}
+
+            {activeSubmenu === 'backup' && (
+              <div className="space-y-3 text-xs">
+                <p style={{ color: 'var(--nw-muted)' }}>
+                  导出完整 JSON 备份你的收藏夹、软件源、平台与外观设置，防止换机或清理浏览器数据时丢失。
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={handleOpenExport}
+                    className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl border font-medium"
+                    style={{
+                      backgroundColor: 'var(--nw-surface)',
+                      borderColor: 'var(--nw-border)',
+                      color: 'var(--nw-text)'
+                    }}
+                  >
+                    <Download size={13} />
+                    <span>导出备份</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveSubmenu(null);
+                      setImportFeedback(null);
+                      setImportModalOpen(true);
+                    }}
+                    className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl border font-medium"
+                    style={{
+                      backgroundColor: 'var(--nw-surface)',
+                      borderColor: 'var(--nw-border)',
+                      color: 'var(--nw-text)'
+                    }}
+                  >
+                    <Upload size={13} />
+                    <span>导入恢复</span>
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* 收藏详情回顾抽屉 */}
       {reviewFav && (

@@ -1,0 +1,33 @@
+{
+  "version": 3,
+  "updatedAt": "2026-12-18T09:33:11.270Z",
+  "month": "2026-02",
+  "items": [
+    {
+      "id": "rel-android-android:moe.nb4a-1.4.2",
+      "category": "app",
+      "platform": "android",
+      "title": "NekoBox for Android v1.4.2 同步动态",
+      "updateSummary": "v1.4.2 · 基于 sing-box 内核的通用开源代理工具，支持多种现代传输协",
+      "summary": "NekoBox for Android（安卓开源）保持活跃维护：基于 sing-box 内核的通用开源代理工具，支持多种现代传输协议与路由规则。",
+      "keyPoints": [
+        "版本与状态：v1.4.2",
+        "GitHub 星标：23,732 Stars"
+      ],
+      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
+      "sources": [
+        {
+          "id": "src-android-catalog",
+          "name": "GitHub · MatsuriDayo/NekoBoxForAndroid",
+          "url": "https://github.com/MatsuriDayo/NekoBoxForAndroid/releases/tag/1.4.2"
+        }
+      ],
+      "sourceAvatar": "https://github.com/MatsuriDayo.png?size=64",
+      "sourceType": "release",
+      "stars": 23732,
+      "popularityScore": 23732,
+      "publishedAt": "2026-02-09T03:55:00Z",
+      "targetId": "android:moe.nb4a"
+    }
+  ]
+}

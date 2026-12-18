@@ -71,6 +71,14 @@ function formatCompactCount(num?: number): string | null {
   return num.toLocaleString();
 }
 
+function formatImageSize(bytes?: number): string | null {
+  if (typeof bytes !== 'number' || bytes <= 0) return null;
+  const mb = bytes / (1024 * 1024);
+  if (mb >= 1024) return `${(mb / 1024).toFixed(2)} GB`;
+  if (mb < 1) return `${Math.round(bytes / 1024)} KB`;
+  return `${mb.toFixed(1)} MB`;
+}
+
 export default function SelfhostHub({ guidesMap }: Props) {
   const [hydrated, setHydrated] = useState(false);
   const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
@@ -853,6 +861,7 @@ export default function SelfhostHub({ guidesMap }: Props) {
             const safeRepoUrl = sanitizeHttpsUrl(project.githubRepo || project.repoUrl);
             const starsText = formatCompactCount(project.githubStars);
             const pullsText = formatCompactCount(project.dockerPulls);
+            const imageSizeText = formatImageSize(project.imageSizeBytes);
 
             return (
               <article
@@ -967,10 +976,16 @@ export default function SelfhostHub({ guidesMap }: Props) {
                       GitHub {starsText ? `${starsText} 星` : '暂无数据'}
                     </span>
                     <span
-                      className="px-2 py-0.5 rounded border"
+                      className="px-2 py-0.5 rounded border nw-num"
                       style={{ borderColor: 'var(--nw-border)' }}
                     >
                       Docker Hub 拉取 {pullsText || '暂无数据'}
+                    </span>
+                    <span
+                      className="px-2 py-0.5 rounded border nw-num"
+                      style={{ borderColor: 'var(--nw-border)' }}
+                    >
+                      镜像体积 {imageSizeText || '见仓库'}
                     </span>
                     {project.dockerImage && (
                       <span

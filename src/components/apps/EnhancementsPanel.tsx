@@ -17,6 +17,19 @@ interface Props {
   onCopy: (text: string, msg: string) => void;
 }
 
+function extractScriptFileName(url?: string): string | null {
+  if (!url) return null;
+  try {
+    const clean = url.split('?')[0];
+    const parts = clean.split('/').filter(Boolean);
+    const last = parts[parts.length - 1];
+    if (last && /\.[a-z0-9]{1,8}$/i.test(last)) return last;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export default function EnhancementsPanel({ enhancements, siteConfig, onCopy }: Props) {
   const [enhGroup, setEnhGroup] = useState<'all' | EnhancementGroup>('all');
 
@@ -89,16 +102,36 @@ export default function EnhancementsPanel({ enhancements, siteConfig, onCopy }: 
           {visibleEnhancements.map((item) => {
             const safeModule = sanitizeHttpsUrl(item.moduleUrl);
             const safeRepo = sanitizeHttpsUrl(item.repoUrl);
+            const groupKey: EnhancementGroup = item.group || 'script-repo';
+            const isNetAggregate = groupKey === 'net-aggregate';
+            const scriptFile = isNetAggregate ? extractScriptFileName(safeModule) : null;
 
             return (
               <article
                 key={item.canonicalId}
-                className="rounded-2xl border p-3.5 space-y-2.5"
-                style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+                className="nw-card border p-4 space-y-2.5"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="space-y-1 min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
+                      <span
+                        className="px-2 py-0.5 rounded-full border text-xs font-medium"
+                        style={
+                          isNetAggregate
+                            ? {
+                                backgroundColor: 'rgba(6, 182, 212, 0.16)',
+                                borderColor: 'rgba(6, 182, 212, 0.34)',
+                                color: '#22d3ee'
+                              }
+                            : {
+                                backgroundColor: 'rgba(168, 85, 247, 0.16)',
+                                borderColor: 'rgba(168, 85, 247, 0.34)',
+                                color: '#c084fc'
+                              }
+                        }
+                      >
+                        {ENHANCEMENT_GROUP_LABELS[groupKey]}
+                      </span>
                       <span
                         className="px-2 py-0.5 rounded-full border text-xs font-medium"
                         style={{
@@ -109,16 +142,6 @@ export default function EnhancementsPanel({ enhancements, siteConfig, onCopy }: 
                       >
                         {ENHANCEMENT_KIND_LABELS[item.kind]}
                       </span>
-                      <span
-                        className="px-2 py-0.5 rounded-full border text-xs"
-                        style={{
-                          backgroundColor: 'var(--nw-bg)',
-                          borderColor: 'var(--nw-border)',
-                          color: 'var(--nw-muted)'
-                        }}
-                      >
-                        {ENHANCEMENT_GROUP_LABELS[item.group || 'script-repo']}
-                      </span>
                       <h3 className="text-sm font-semibold">{item.name}</h3>
                     </div>
                     <p className="text-xs leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
@@ -128,6 +151,18 @@ export default function EnhancementsPanel({ enhancements, siteConfig, onCopy }: 
                 </div>
 
                 <div className="flex flex-wrap items-center gap-1.5 text-xs" style={{ color: 'var(--nw-muted)' }}>
+                  <span
+                    className="px-2 py-0.5 rounded border"
+                    style={{
+                      backgroundColor: 'var(--nw-surface)',
+                      borderColor: 'var(--nw-border)',
+                      color: 'var(--nw-text)'
+                    }}
+                  >
+                    {isNetAggregate
+                      ? `单文件规则/脚本${scriptFile ? `：${scriptFile}` : ''}`
+                      : '脚本与规则集合仓库'}
+                  </span>
                   {item.tools.map((t) => (
                     <span
                       key={t}
@@ -144,7 +179,14 @@ export default function EnhancementsPanel({ enhancements, siteConfig, onCopy }: 
                   {safeModule ? (
                     <button
                       type="button"
-                      onClick={() => onCopy(safeModule, '已复制模块地址，可导入代理工具')}
+                      onClick={() =>
+                        onCopy(
+                          safeModule,
+                          isNetAggregate
+                            ? '已复制脚本/规则直链，可导入代理工具'
+                            : '已复制仓库/订阅地址，可导入代理工具'
+                        )
+                      }
                       className="inline-flex items-center justify-center gap-1 py-2 rounded-xl border text-xs font-medium"
                       style={{
                         backgroundColor: 'var(--nw-surface)',
@@ -153,7 +195,7 @@ export default function EnhancementsPanel({ enhancements, siteConfig, onCopy }: 
                       }}
                     >
                       <Sparkles size={12} />
-                      <span>复制模块链接</span>
+                      <span>{isNetAggregate ? '复制脚本直链' : '复制仓库订阅'}</span>
                     </button>
                   ) : (
                     <span />
@@ -171,7 +213,7 @@ export default function EnhancementsPanel({ enhancements, siteConfig, onCopy }: 
                         color: 'var(--nw-muted)'
                       }}
                     >
-                      <span>审查源码</span>
+                      <span>{isNetAggregate ? '审查脚本源码' : '前往仓库源码'}</span>
                       <ExternalLink size={12} />
                     </a>
                   ) : (

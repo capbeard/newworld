@@ -1,20 +1,21 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T09:00:06.415Z",
+  "updatedAt": "2026-12-18T09:33:11.271Z",
   "archives": [
     "2026-12",
     "2026-11",
-    "2026-10"
+    "2026-10",
+    "2026-02"
   ],
   "items": [
     {
       "id": "gh-trend-mattpocock-skills",
       "category": "news",
       "title": "mattpocock/skills (Shell)",
-      "updateSummary": "今日 +1,347 星 · 总 35.1万 · 真正工程师的技能。直接来自我的 .agents 目录。",
+      "updateSummary": "今日 +1,347 星 · 总 35.1万 · 真正工程师的技能。直接来自我的 .age",
       "summary": "GitHub 今日热榜 #2（今日 +1,347 星 · 总 35.1万）：真正工程师的技能。直接来自我的 .agents 目录。",
       "keyPoints": [
-        "趋势表现：今日新增 1,347 星标，累计 351,315 星标",
+        "趋势表现：今日新增 1,347 星标，累计 351,350 星标",
         "项目简介：Skills for Real Engineers. Straight from my .agents directory."
       ],
       "background": "每日抓取 GitHub Trending 开源榜单，筛选值得关注的新锐工具与效率软件。",
@@ -28,9 +29,9 @@
       "sourceAvatar": "/icons/sources/github.png",
       "sourceType": "hotrank",
       "heatLabel": "今日 +1,347 星 · 总 35.1万",
-      "stars": 351315,
-      "popularityScore": 62072,
-      "publishedAt": "2026-12-18T08:59:59.426Z"
+      "stars": 351350,
+      "popularityScore": 62075,
+      "publishedAt": "2026-12-18T09:33:06.333Z"
     },
     {
       "id": "gh-trend-obra-superpowers",
@@ -39,7 +40,7 @@
       "updateSummary": "今日 +571 星 · 总 34.0万 · 有效的代理技能框架和软件开发方法。",
       "summary": "GitHub 今日热榜 #11（今日 +571 星 · 总 34.0万）：有效的代理技能框架和软件开发方法。",
       "keyPoints": [
-        "趋势表现：今日新增 571 星标，累计 340,035 星标",
+        "趋势表现：今日新增 571 星标，累计 340,054 星标",
         "项目简介：An agentic skills framework & software development methodology that works."
       ],
       "background": "每日抓取 GitHub Trending 开源榜单，筛选值得关注的新锐工具与效率软件。",
@@ -53,18 +54,18 @@
       "sourceAvatar": "/icons/sources/github.png",
       "sourceType": "hotrank",
       "heatLabel": "今日 +571 星 · 总 34.0万",
-      "stars": 340035,
-      "popularityScore": 45424,
-      "publishedAt": "2026-12-18T08:59:59.426Z"
+      "stars": 340054,
+      "popularityScore": 45425,
+      "publishedAt": "2026-12-18T09:33:06.333Z"
     },
     {
       "id": "gh-trend-shanraisshan-claude-code-best-practice",
       "category": "news",
       "title": "shanraisshan/claude-code-best-practice (HTML)",
-      "updateSummary": "今日 +1,265 星 · 总 7.3万 · 从氛围编码到代理工程 - 实践使克劳德变得完美",
+      "updateSummary": "今日 +1,265 星 · 总 7.3万 · 从氛围编码到代理工程 - 实践使克劳德变得",
       "summary": "GitHub 今日热榜 #3（今日 +1,265 星 · 总 7.3万）：从氛围编码到代理工程 - 实践使克劳德变得完美",
       "keyPoints": [
-        "趋势表现：今日新增 1,265 星标，累计 72,931 星标",
+        "趋势表现：今日新增 1,265 星标，累计 72,960 星标",
         "项目简介：from vibe coding to agentic engineering - practice makes claude perfect"
       ],
       "background": "每日抓取 GitHub Trending 开源榜单，筛选值得关注的新锐工具与效率软件。",
@@ -78,9 +79,9 @@
       "sourceAvatar": "/icons/sources/github.png",
       "sourceType": "hotrank",
       "heatLabel": "今日 +1,265 星 · 总 7.3万",
-      "stars": 72931,
-      "popularityScore": 32593,
-      "publishedAt": "2026-12-18T08:59:59.426Z"
+      "stars": 72960,
+      "popularityScore": 32596,
+      "publishedAt": "2026-12-18T09:33:06.333Z"
     },
     {
       "id": "gh-trend-bittersecurity-decepticon",
@@ -89,7 +90,7 @@
       "updateSummary": "今日 +1,419 星 · 总 2.0万 · 红队自主黑客代理",
       "summary": "GitHub 今日热榜 #10（今日 +1,419 星 · 总 2.0万）：红队自主黑客代理",
       "keyPoints": [
-        "趋势表现：今日新增 1,419 星标，累计 19,536 星标",
+        "趋势表现：今日新增 1,419 星标，累计 19,563 星标",
         "项目简介：Autonomous Hacking Agent for Red Team"
       ],
       "background": "每日抓取 GitHub Trending 开源榜单，筛选值得关注的新锐工具与效率软件。",
@@ -103,9 +104,9 @@
       "sourceAvatar": "/icons/sources/github.png",
       "sourceType": "hotrank",
       "heatLabel": "今日 +1,419 星 · 总 2.0万",
-      "stars": 19536,
-      "popularityScore": 30334,
-      "publishedAt": "2026-12-18T08:59:59.426Z"
+      "stars": 19563,
+      "popularityScore": 30336,
+      "publishedAt": "2026-12-18T09:33:06.333Z"
     },
     {
       "id": "gh-trend-openai-plugins",
@@ -114,7 +115,7 @@
       "updateSummary": "今日 +1,248 星 · 总 1.2万 · OpenAI 插件",
       "summary": "GitHub 今日热榜 #1（今日 +1,248 星 · 总 1.2万）：OpenAI 插件",
       "keyPoints": [
-        "趋势表现：今日新增 1,248 星标，累计 11,685 星标",
+        "趋势表现：今日新增 1,248 星标，累计 11,710 星标",
         "项目简介：OpenAI Plugins"
       ],
       "background": "每日抓取 GitHub Trending 开源榜单，筛选值得关注的新锐工具与效率软件。",
@@ -128,18 +129,18 @@
       "sourceAvatar": "/icons/sources/github.png",
       "sourceType": "hotrank",
       "heatLabel": "今日 +1,248 星 · 总 1.2万",
-      "stars": 11685,
-      "popularityScore": 26129,
-      "publishedAt": "2026-12-18T08:59:59.426Z"
+      "stars": 11710,
+      "popularityScore": 26131,
+      "publishedAt": "2026-12-18T09:33:06.333Z"
     },
     {
       "id": "gh-trend-danieldaeschle-rusty-teams",
       "category": "news",
       "title": "danieldaeschle/rusty-teams (Rust)",
-      "updateSummary": "今日 +670 星 · 总 3,160 · 快速、原生的 Microsoft Teams 聊天客户端。",
-      "summary": "GitHub 今日热榜 #5（今日 +670 星 · 总 3,160）：快速、原生的 Microsoft Teams 聊天客户端。",
+      "updateSummary": "今日 +670 星 · 总 3,165 · 快速、原生的 Microsoft Teams",
+      "summary": "GitHub 今日热榜 #5（今日 +670 星 · 总 3,165）：快速、原生的 Microsoft Teams 聊天客户端。",
       "keyPoints": [
-        "趋势表现：今日新增 670 星标，累计 3,160 星标",
+        "趋势表现：今日新增 670 星标，累计 3,165 星标",
         "项目简介：A fast, native Microsoft Teams chat client."
       ],
       "background": "每日抓取 GitHub Trending 开源榜单，筛选值得关注的新锐工具与效率软件。",
@@ -152,19 +153,19 @@
       ],
       "sourceAvatar": "/icons/sources/github.png",
       "sourceType": "hotrank",
-      "heatLabel": "今日 +670 星 · 总 3,160",
-      "stars": 3160,
-      "popularityScore": 13716,
-      "publishedAt": "2026-12-18T08:59:59.426Z"
+      "heatLabel": "今日 +670 星 · 总 3,165",
+      "stars": 3165,
+      "popularityScore": 13717,
+      "publishedAt": "2026-12-18T09:33:06.333Z"
     },
     {
       "id": "gh-trend-gofiber-fiber",
       "category": "news",
       "title": "gofiber/fiber (Go)",
-      "updateSummary": "今日 +385 星 · 总 4.1万 · Express 启发用 Go 编写的 Web 框架",
+      "updateSummary": "今日 +385 星 · 总 4.1万 · Express 启发用 Go 编写的 Web ",
       "summary": "GitHub 今日热榜 #6（今日 +385 星 · 总 4.1万）：Express 启发用 Go 编写的 Web 框架",
       "keyPoints": [
-        "趋势表现：今日新增 385 星标，累计 41,060 星标",
+        "趋势表现：今日新增 385 星标，累计 41,065 星标",
         "项目简介：Express inspired web framework written in Go"
       ],
       "background": "每日抓取 GitHub Trending 开源榜单，筛选值得关注的新锐工具与效率软件。",
@@ -178,9 +179,222 @@
       "sourceAvatar": "/icons/sources/github.png",
       "sourceType": "hotrank",
       "heatLabel": "今日 +385 星 · 总 4.1万",
-      "stars": 41060,
-      "popularityScore": 11806,
-      "publishedAt": "2026-12-18T08:59:59.426Z"
+      "stars": 41065,
+      "popularityScore": 11807,
+      "publishedAt": "2026-12-18T09:33:06.333Z"
+    },
+    {
+      "id": "rel-docker-n8n-2026-12-18",
+      "category": "docker",
+      "title": "n8n v3.6.6 容器项目动态",
+      "updateSummary": "v3.6.6 · 高星开源可视化工作流与 AI Agent 自动化引擎，轻松串接 W",
+      "summary": "高星开源可视化工作流与 AI Agent 自动化引擎，轻松串接 Webhook、TG 与大模型。（214,527 Stars / 301,972,396 拉取）",
+      "keyPoints": [
+        "镜像标识：docker.n8n.io/n8nio/n8n",
+        "避坑提醒：纯 HTTP 下部分现代浏览器会拦截 n8n 登录 cookie，外网使用请走 HTTPS 或设置 N8N_SECURE_COOKIE=false（仅限内网）。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/n8n-io/n8n"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 214527,
+      "pulls": 301972396,
+      "popularityScore": 218767,
+      "publishedAt": "2026-12-18T09:31:15Z",
+      "targetId": "docker:n8n",
+      "guideSlug": "ai-connect-server"
+    },
+    {
+      "id": "rel-docker-grafana-2026-12-18",
+      "category": "docker",
+      "title": "Grafana v13.4.0 容器项目动态",
+      "updateSummary": "v13.4.0 · 业界标准的开源可观测性与服务器指标可视化大屏面板，图表美观扩展插",
+      "summary": "业界标准的开源可观测性与服务器指标可视化大屏面板，图表美观扩展插件极多。（78,601 Stars / 70,572,578 拉取）",
+      "keyPoints": [
+        "镜像标识：grafana/grafana-oss",
+        "避坑提醒：Grafana 容器内部以 uid 472 运行，挂载宿主机目录如无写权限会启动退出。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/grafana/grafana"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 78601,
+      "pulls": 70572578,
+      "popularityScore": 82525,
+      "publishedAt": "2026-12-18T09:30:23Z",
+      "targetId": "docker:grafana",
+      "guideSlug": "vps-beginner"
+    },
+    {
+      "id": "rel-docker-open-webui-2026-12-18",
+      "category": "docker",
+      "title": "Open WebUI v0.14.2 容器项目动态",
+      "updateSummary": "v0.14.2 · 开源本地大模型与 API 对话面板，支持 Ollama 与多种",
+      "summary": "开源本地大模型与 API 对话面板，支持 Ollama 与多种 OpenAI 兼容接口。（161,404 Stars / 1,204,656 拉取）",
+      "keyPoints": [
+        "镜像标识：ghcr.io/open-webui/open-webui",
+        "避坑提醒：首次启动注册的第一个账号默认成为管理员，部署后尽快完成初始化。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/open-webui/open-webui"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 161404,
+      "pulls": 1204656,
+      "popularityScore": 164444,
+      "publishedAt": "2026-12-18T09:27:33Z",
+      "targetId": "docker:open-webui",
+      "guideSlug": "ai-connect-server"
+    },
+    {
+      "id": "rel-docker-gitea-2026-12-18",
+      "category": "docker",
+      "title": "Gitea v28.5.0 容器项目动态",
+      "updateSummary": "v28.5.0 · 极轻量的自建开源 Git 代码托管与 CI 平台，占用极低内存即",
+      "summary": "极轻量的自建开源 Git 代码托管与 CI 平台，占用极低内存即可替代私有 GitHub。（59,695 Stars / 401,065,727 拉取）",
+      "keyPoints": [
+        "镜像标识：gitea/gitea",
+        "避坑提醒：SSH 克隆端口若改映射为 222，配置页面的 SSH 端口也需同步填写 222。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/go-gitea/gitea"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 59695,
+      "pulls": 401065727,
+      "popularityScore": 63997,
+      "publishedAt": "2026-12-18T09:27:20Z",
+      "targetId": "docker:gitea",
+      "guideSlug": "vps-beginner"
+    },
+    {
+      "id": "rel-docker-dify-2026-12-18",
+      "category": "docker",
+      "title": "Dify v1.21.0 容器项目动态",
+      "updateSummary": "v1.21.0 · 开源企业级 LLM 应用与 AI 工作流编排平台，可视化搭建 R",
+      "summary": "开源企业级 LLM 应用与 AI 工作流编排平台，可视化搭建 RAG 知识库与 Agent。（163,263 Stars / 18,050,299 拉取）",
+      "keyPoints": [
+        "镜像标识：langgenius/dify-web",
+        "避坑提醒：生产使用官方仓库完整 docker-compose.yaml，单镜像仅含前端无法独立运行。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/langgenius/dify"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 163263,
+      "pulls": 18050299,
+      "popularityScore": 166891,
+      "publishedAt": "2026-12-18T09:22:08Z",
+      "targetId": "docker:dify",
+      "guideSlug": "ai-connect-server"
+    },
+    {
+      "id": "rel-docker-ollama-2026-12-18",
+      "category": "docker",
+      "title": "Ollama v0.40.23 容器项目动态",
+      "updateSummary": "v0.40.23 · 最受欢迎的开源本地大模型运行引擎，一条命令拉取并运行 Qwen",
+      "summary": "最受欢迎的开源本地大模型运行引擎，一条命令拉取并运行 Qwen / DeepSeek / Llama。（190,575 Stars / 215,045,892 拉取）",
+      "keyPoints": [
+        "镜像标识：ollama/ollama",
+        "避坑提醒：11434 端口默认无登录认证，切勿绑定 0.0.0.0 直接暴露到公网。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/ollama/ollama"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 190575,
+      "pulls": 215045892,
+      "popularityScore": 194741,
+      "publishedAt": "2026-12-18T09:21:39Z",
+      "targetId": "docker:ollama",
+      "guideSlug": "ai-connect-server"
+    },
+    {
+      "id": "rel-docker-home-assistant-2026-12-18",
+      "category": "docker",
+      "title": "Home Assistant v2026.12.2 容器项目动态",
+      "updateSummary": "v2026.12.2 · 开源全屋智能中枢，把米家等不同品牌设备统一接入本地自动化。",
+      "summary": "开源全屋智能中枢，把米家等不同品牌设备统一接入本地自动化。（92,996 Stars / 814,817,490 拉取）",
+      "keyPoints": [
+        "镜像标识：ghcr.io/home-assistant/home-assistant",
+        "避坑提醒：局域网设备发现（mDNS/SSDP）通常需要开启 network_mode: host。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/home-assistant/core"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 92996,
+      "pulls": 814817490,
+      "popularityScore": 97452,
+      "publishedAt": "2026-12-18T09:10:20Z",
+      "targetId": "docker:home-assistant",
+      "guideSlug": "idle-device-server"
+    },
+    {
+      "id": "rss-rss-appinn-c6d36173e5bd",
+      "category": "news",
+      "title": "苹果进一步限制中国大陆 Apple 账户转区操作：双向 90 天冷却期",
+      "updateSummary": "苹果在 2026 年 12 月 15 日更新了 Apple 账户（原 Apple ID）",
+      "summary": "苹果在 2026 年 12 月 15 日更新了 Apple 账户（原 Apple ID）的转区支持文档，宣布从 2027 年 1 月 21 日起，进一步限制中国大陆 Apple 账户的跨区操作。 如果",
+      "keyPoints": [
+        "苹果在 2026 年 12 月 15 日更新了 Apple 账户（原 Apple ID）的转区支持文档，宣布从 2027 年 1 月 21 日起，进一步限制中国大陆 Apple 账",
+        "来自 小众软件推荐 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+      ],
+      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
+      "sources": [
+        {
+          "id": "rss-appinn",
+          "name": "小众软件推荐",
+          "url": "https://www.appinn.com/apple-account-china-region-change-90-days/"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/appinn.png",
+      "sourceType": "rss",
+      "heatLabel": "软件精选",
+      "popularityScore": 1000,
+      "publishedAt": "2026-12-18T09:08:13.000Z"
     },
     {
       "id": "pojie52-27df92d49527",
@@ -354,7 +568,7 @@
       "id": "rss-rss-appinn-1a0f9b51d069",
       "category": "news",
       "title": "本周赛博领鸡蛋（12.18~12.24）：《沙石镇时光》《The Dark Meadow》",
-      "updateSummary": "本周赛博领鸡蛋 Epic 送出 2 款游戏：电脑端可领取《沙石镇时光 / My Time at",
+      "updateSummary": "本周赛博领鸡蛋 Epic 送出 2 款游戏：电脑端可领取《沙石镇时光 / My Time",
       "summary": "本周赛博领鸡蛋 Epic 送出 2 款游戏：电脑端可领取《沙石镇时光 / My Time at Sandrock》；手机端可领取《The Dark Meadow》。 《沙石镇时光 / My Time",
       "keyPoints": [
         "本周赛博领鸡蛋 Epic 送出 2 款游戏：电脑端可领取《沙石镇时光 / My Time at Sandrock》；手机端可领取《The Dark Meadow》。 《沙石镇时光",
@@ -371,17 +585,44 @@
       "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
       "heatLabel": "软件精选",
-      "popularityScore": 1000,
+      "popularityScore": 880,
       "publishedAt": "2026-12-18T08:43:47.000Z"
+    },
+    {
+      "id": "rel-docker-netdata-2026-12-18",
+      "category": "docker",
+      "title": "Netdata v2.13.1 容器项目动态",
+      "updateSummary": "v2.13.1 · 秒级粒度的实时服务器 CPU/内存/磁盘/网络性能监测仪表盘，开",
+      "summary": "秒级粒度的实时服务器 CPU/内存/磁盘/网络性能监测仪表盘，开箱零配置自动出图。（81,948 Stars / 535,340,880 拉取）",
+      "keyPoints": [
+        "镜像标识：netdata/netdata",
+        "避坑提醒：19999 面板会暴露详尽进程与硬件信息，不建议直接挂在公网而不加鉴权。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/netdata/netdata"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 81948,
+      "pulls": 535340880,
+      "popularityScore": 86312,
+      "publishedAt": "2026-12-18T08:34:01Z",
+      "targetId": "docker:netdata",
+      "guideSlug": "vps-beginner"
     },
     {
       "id": "appinn-hot-98347",
       "category": "news",
       "title": "因为陈述了123取消免费用户下载权限这件事，我们的B站视频被 123 投诉删掉了。",
-      "updateSummary": "小众软件社区热议（19 条讨论 · 340 次浏览）",
-      "summary": "小众软件社区本周热议话题「因为陈述了123取消免费用户下载权限这件事，我们的B站视频被 123 投诉删掉了。」，共 19 条讨论、340 次浏览。",
+      "updateSummary": "小众软件社区热议（19 条讨论 · 348 次浏览）",
+      "summary": "小众软件社区本周热议话题「因为陈述了123取消免费用户下载权限这件事，我们的B站视频被 123 投诉删掉了。」，共 19 条讨论、348 次浏览。",
       "keyPoints": [
-        "社区热度：340 次浏览，15 赞，19 条回复",
+        "社区热度：348 次浏览，15 赞，19 条回复",
         "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
       ],
       "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
@@ -394,18 +635,44 @@
       ],
       "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "hotrank",
-      "heatLabel": "340 浏览 · 15 赞",
-      "popularityScore": 1075,
+      "heatLabel": "348 浏览 · 15 赞",
+      "popularityScore": 1083,
       "publishedAt": "2026-12-18T08:33:33.673Z"
+    },
+    {
+      "id": "rel-android-android:io.nekohasekai.sfa-1.14.10",
+      "category": "app",
+      "platform": "android",
+      "title": "sing-box (SFA) v1.14.10 同步动态",
+      "updateSummary": "v1.14.10 · sing-box 官方开源安卓客户端，通用规则核心与低内存占用",
+      "summary": "sing-box (SFA)（安卓开源）保持活跃维护：sing-box 官方开源安卓客户端，通用规则核心与低内存占用兼顾。",
+      "keyPoints": [
+        "版本与状态：v1.14.10",
+        "GitHub 星标：41,041 Stars"
+      ],
+      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
+      "sources": [
+        {
+          "id": "src-android-catalog",
+          "name": "GitHub · SagerNet/sing-box",
+          "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.14.10"
+        }
+      ],
+      "sourceAvatar": "https://github.com/SagerNet.png?size=64",
+      "sourceType": "release",
+      "stars": 41041,
+      "popularityScore": 41041,
+      "publishedAt": "2026-12-18T08:28:58Z",
+      "targetId": "android:io.nekohasekai.sfa"
     },
     {
       "id": "appinn-hot-98342",
       "category": "news",
       "title": "有大佬能搞一个软件与系统之间的转存的中间层吗？",
-      "updateSummary": "小众软件社区热议（51 条讨论 · 589 次浏览）",
-      "summary": "小众软件社区本周热议话题「有大佬能搞一个软件与系统之间的转存的中间层吗？」，共 51 条讨论、589 次浏览。",
+      "updateSummary": "小众软件社区热议（51 条讨论 · 591 次浏览）",
+      "summary": "小众软件社区本周热议话题「有大佬能搞一个软件与系统之间的转存的中间层吗？」，共 51 条讨论、591 次浏览。",
       "keyPoints": [
-        "社区热度：589 次浏览，4 赞，51 条回复",
+        "社区热度：591 次浏览，4 赞，51 条回复",
         "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
       ],
       "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
@@ -418,8 +685,8 @@
       ],
       "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "hotrank",
-      "heatLabel": "589 浏览 · 4 赞",
-      "popularityScore": 1474,
+      "heatLabel": "591 浏览 · 4 赞",
+      "popularityScore": 1476,
       "publishedAt": "2026-12-18T08:26:14.858Z"
     },
     {
@@ -443,372 +710,42 @@
       "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
       "heatLabel": "软件精选",
-      "popularityScore": 880,
+      "popularityScore": 760,
       "publishedAt": "2026-12-18T08:02:19.000Z"
     },
     {
-      "id": "appinn-hot-98548",
-      "category": "news",
-      "title": "28 年后，《仙剑奇侠传 98 柔情版》迎来第三方高清重制版，免费下载，手机也能玩",
-      "updateSummary": "小众软件社区热议（39 条讨论 · 830 次浏览）",
-      "summary": "小众软件社区本周热议话题「28 年后，《仙剑奇侠传 98 柔情版》迎来第三方高清重制版，免费下载，手机也能玩」，共 39 条讨论、830 次浏览。",
-      "keyPoints": [
-        "社区热度：830 次浏览，4 赞，39 条回复",
-        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
-      ],
-      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
-      "sources": [
-        {
-          "id": "src-appinn-hot",
-          "name": "小众软件热榜",
-          "url": "https://meta.appinn.net/t/topic/98548"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/appinn.png",
-      "sourceType": "hotrank",
-      "heatLabel": "830 浏览 · 4 赞",
-      "popularityScore": 1535,
-      "publishedAt": "2026-12-18T05:21:08.012Z"
-    },
-    {
-      "id": "rel-docker-grafana-2026-12-18",
+      "id": "rel-docker-uptime-kuma-2026-12-18",
       "category": "docker",
-      "title": "Grafana v13.4.0 容器项目动态",
-      "updateSummary": "v13.4.0 镜像同步 (7.9万 星 · 7056.1万 拉取) · 业界标准的开源可观测性与服务器指标可视",
-      "summary": "业界标准的开源可观测性与服务器指标可视化大屏面板，图表美观扩展插件极多。（78,596 Stars / 70,560,675 拉取）",
+      "title": "Uptime Kuma v2.5.13 容器项目动态",
+      "updateSummary": "v2.5.13 · 颜值与实用兼备的开源网站/容器在线监控面板，支持 Telegra",
+      "summary": "颜值与实用兼备的开源网站/容器在线监控面板，支持 Telegram 等多渠道告警。（95,683 Stars / 219,332,364 拉取）",
       "keyPoints": [
-        "镜像标识：grafana/grafana-oss",
-        "避坑提醒：Grafana 容器内部以 uid 472 运行，挂载宿主机目录如无写权限会启动退出。"
+        "镜像标识：louislam/uptime-kuma",
+        "避坑提醒：不要直接将管理面板裸露公网，建议仅在内网或反代鉴权后访问。"
       ],
       "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
           "name": "Docker Hub 官方生态",
-          "url": "https://github.com/grafana/grafana"
+          "url": "https://github.com/louislam/uptime-kuma"
         }
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 78596,
-      "pulls": 70560675,
-      "popularityScore": 82520,
-      "publishedAt": "2026-12-18T05:02:43Z",
-      "targetId": "docker:grafana",
+      "stars": 95683,
+      "pulls": 219332364,
+      "popularityScore": 99854,
+      "publishedAt": "2026-12-18T07:27:35Z",
+      "targetId": "docker:uptime-kuma",
       "guideSlug": "vps-beginner"
-    },
-    {
-      "id": "rel-docker-n8n-2026-12-18",
-      "category": "docker",
-      "title": "n8n v3.6.6 容器项目动态",
-      "updateSummary": "v3.6.6 镜像同步 (21.4万 星 · 3.0亿 拉取) · 高星开源可视化工作流与 AI Agent 自",
-      "summary": "高星开源可视化工作流与 AI Agent 自动化引擎，轻松串接 Webhook、TG 与大模型。（214,500 Stars / 301,873,481 拉取）",
-      "keyPoints": [
-        "镜像标识：docker.n8n.io/n8nio/n8n",
-        "避坑提醒：纯 HTTP 下部分现代浏览器会拦截 n8n 登录 cookie，外网使用请走 HTTPS 或设置 N8N_SECURE_COOKIE=false（仅限内网）。"
-      ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
-      "sources": [
-        {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/n8n-io/n8n"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 214500,
-      "pulls": 301873481,
-      "popularityScore": 218740,
-      "publishedAt": "2026-12-18T05:00:32Z",
-      "targetId": "docker:n8n",
-      "guideSlug": "ai-connect-server"
-    },
-    {
-      "id": "rel-docker-dify-2026-12-18",
-      "category": "docker",
-      "title": "Dify v1.21.0 容器项目动态",
-      "updateSummary": "v1.21.0 镜像同步 (16.3万 星 · 1804.5万 拉取) · 开源企业级 LLM 应用与 AI 工",
-      "summary": "开源企业级 LLM 应用与 AI 工作流编排平台，可视化搭建 RAG 知识库与 Agent。（163,260 Stars / 18,045,424 拉取）",
-      "keyPoints": [
-        "镜像标识：langgenius/dify-web",
-        "避坑提醒：生产使用官方仓库完整 docker-compose.yaml，单镜像仅含前端无法独立运行。"
-      ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
-      "sources": [
-        {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/langgenius/dify"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 163260,
-      "pulls": 18045424,
-      "popularityScore": 166888,
-      "publishedAt": "2026-12-18T05:00:07Z",
-      "targetId": "docker:dify",
-      "guideSlug": "ai-connect-server"
-    },
-    {
-      "id": "hn-50947153",
-      "category": "news",
-      "title": "您所在城市的黑客新闻社区",
-      "updateSummary": "HN 高赞热议（300 赞 · 79 评论）：The Hacker News community in",
-      "summary": "Hacker News 热门讨论（300 赞 · 79 条评论）：您所在城市的黑客新闻社区。英文原标题：The Hacker News community in your city。",
-      "keyPoints": [
-        "社区热度：300 分，累计 79 条英文开发者讨论",
-        "英文原标题：The Hacker News community in your city"
-      ],
-      "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
-      "sources": [
-        {
-          "id": "src-hn",
-          "name": "Hacker News 精选",
-          "url": "https://meet.hn"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/hn.svg",
-      "sourceType": "hn",
-      "heatLabel": "300 赞 · 79 评",
-      "popularityScore": 3395,
-      "publishedAt": "2026-12-18T04:55:30.000Z"
-    },
-    {
-      "id": "rel-docker-home-assistant-2026-12-18",
-      "category": "docker",
-      "title": "Home Assistant v2026.12.2 容器项目动态",
-      "updateSummary": "v2026.12.2 镜像同步 (9.3万 星 · 8.1亿 拉取) · 开源全屋智能中枢，把米家等不同品牌设备",
-      "summary": "开源全屋智能中枢，把米家等不同品牌设备统一接入本地自动化。（92,990 Stars / 814,779,219 拉取）",
-      "keyPoints": [
-        "镜像标识：ghcr.io/home-assistant/home-assistant",
-        "避坑提醒：局域网设备发现（mDNS/SSDP）通常需要开启 network_mode: host。"
-      ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
-      "sources": [
-        {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/home-assistant/core"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 92990,
-      "pulls": 814779219,
-      "popularityScore": 97446,
-      "publishedAt": "2026-12-18T04:41:31Z",
-      "targetId": "docker:home-assistant",
-      "guideSlug": "idle-device-server"
-    },
-    {
-      "id": "v2ex-hot-1265649",
-      "category": "news",
-      "title": "又到周五了，大家这周末都准备干什么",
-      "updateSummary": "看了贴，都这个点了， 也没人发这个帖，那就我来发个 看天气预报，明天有中雨，小孩上完少年宫的课应该就",
-      "summary": "V2EX 热议（64 回复 · 杭州）：看了贴，都这个点了， 也没人发这个帖，那就我来发个 看天气预报，明天有中雨，小孩上完少年宫的课应该就家里蹲了，周日天晴会带闺女出去锻炼一下身体（跑跑步打打球)。 大佬们呢都说说看",
-      "keyPoints": [
-        "节点与热度：杭州 · 累计 64 条回复",
-        "看了贴，都这个点了， 也没人发这个帖，那就我来发个 看天气预报，明天有中雨，小孩上完少年宫的课应该就家里蹲了，周日天晴会带闺女出去锻炼一下身体（跑跑步打打球)。 大佬们呢都说说看"
-      ],
-      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265649"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "64 回复 · 杭州",
-      "popularityScore": 2000,
-      "publishedAt": "2026-12-18T03:22:05.000Z"
-    },
-    {
-      "id": "rel-docker-ollama-2026-12-18",
-      "category": "docker",
-      "title": "Ollama v0.40.23 容器项目动态",
-      "updateSummary": "v0.40.23 镜像同步 (19.1万 星 · 2.1亿 拉取) · 最受欢迎的开源本地大模型运行引擎，一条命",
-      "summary": "最受欢迎的开源本地大模型运行引擎，一条命令拉取并运行 Qwen / DeepSeek / Llama。（190,552 Stars / 214,974,107 拉取）",
-      "keyPoints": [
-        "镜像标识：ollama/ollama",
-        "避坑提醒：11434 端口默认无登录认证，切勿绑定 0.0.0.0 直接暴露到公网。"
-      ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
-      "sources": [
-        {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/ollama/ollama"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 190552,
-      "pulls": 214974107,
-      "popularityScore": 194718,
-      "publishedAt": "2026-12-18T02:59:01Z",
-      "targetId": "docker:ollama",
-      "guideSlug": "ai-connect-server"
-    },
-    {
-      "id": "v2ex-hot-1265642",
-      "category": "news",
-      "title": "早上跟同事讨论了手机上的云服务的问题. 大伙都开云服务了吗?",
-      "updateSummary": "想知道有多少大佬开云服务了",
-      "summary": "V2EX 热议（64 回复 · iCloud）：想知道有多少大佬开云服务了? 还是说自建的 NAS? 上午摸鱼跟同事讨论了云服务有必要吗. 买 1T 的手机东西都存手机里就好了. 不要需要云服务,云服务太贵了. 苹果的云服务 2T 68 1 个月 1 年 816 分给家人 1T 一个人算",
-      "keyPoints": [
-        "节点与热度：iCloud · 累计 64 条回复",
-        "想知道有多少大佬开云服务了? 还是说自建的 NAS? 上午摸鱼跟同事讨论了云服务有必要吗. 买 1T 的手机东西都存手机里就好了. 不要需要云服务,云服务太贵了. 苹果的云服务 2T 68 1"
-      ],
-      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265642"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "64 回复 · iCloud",
-      "popularityScore": 2000,
-      "publishedAt": "2026-12-18T02:57:17.000Z"
-    },
-    {
-      "id": "v2ex-hot-1265626",
-      "category": "news",
-      "title": "支付宝礼品卡的道路彻底走不通了；没有 VISA 卡的咋办呀？",
-      "updateSummary": "支付宝礼品卡已经严格限制美国居民了，要看所在地区的；礼品卡的道路彻底走不通了； 而且也没有 VISA",
-      "summary": "V2EX 热议（64 回复 · 程序员）：支付宝礼品卡已经严格限制美国居民了，要看所在地区的；礼品卡的道路彻底走不通了； 而且也没有 VISA 卡的咋办呀？",
-      "keyPoints": [
-        "节点与热度：程序员 · 累计 64 条回复",
-        "支付宝礼品卡已经严格限制美国居民了，要看所在地区的；礼品卡的道路彻底走不通了； 而且也没有 VISA 卡的咋办呀？"
-      ],
-      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265626"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "64 回复 · 程序员",
-      "popularityScore": 2000,
-      "publishedAt": "2026-12-18T02:32:19.000Z"
-    },
-    {
-      "id": "rel-docker-memos-2026-12-18",
-      "category": "docker",
-      "title": "Memos v26.11.3 容器项目动态",
-      "updateSummary": "v26.11.3 镜像同步 (6.5万 星 · 1450.6万 拉取) · 极简隐私优先的开源碎片化笔记与随手记",
-      "summary": "极简隐私优先的开源碎片化笔记与随手记工具，单 SQLite 文件即可秒级启动备份。（65,172 Stars / 14,505,568 拉取）",
-      "keyPoints": [
-        "镜像标识：neosmemo/memos",
-        "避坑提醒：跨大版本升级（如 0.21 到新版）前务必先冷备份 memos_prod.db 数据库。"
-      ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
-      "sources": [
-        {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/usememos/memos"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 65172,
-      "pulls": 14505568,
-      "popularityScore": 68753,
-      "publishedAt": "2026-12-18T02:19:37Z",
-      "targetId": "docker:memos",
-      "guideSlug": "vps-beginner"
-    },
-    {
-      "id": "v2ex-hot-1265609",
-      "category": "news",
-      "title": "一觉醒来，全公司的账号全部被封.....",
-      "updateSummary": "https://i.imgur.com/t0c82kB.png",
-      "summary": "V2EX 热议（93 回复 · Claude）：https://i.imgur.com/t0c82kB.png",
-      "keyPoints": [
-        "节点与热度：Claude · 累计 93 条回复",
-        "https://i.imgur.com/t0c82kB.png"
-      ],
-      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265609"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "93 回复 · Claude",
-      "popularityScore": 2725,
-      "publishedAt": "2026-12-18T01:50:37.000Z"
-    },
-    {
-      "id": "appinn-hot-99003",
-      "category": "news",
-      "title": "【开发者自荐】看电视·长辈版（TvBox 适老化改造版 / watch-tv）",
-      "updateSummary": "小众软件社区热议（22 条讨论 · 834 次浏览）",
-      "summary": "小众软件社区本周热议话题「【开发者自荐】看电视·长辈版（TvBox 适老化改造版 / watch-tv）」，共 22 条讨论、834 次浏览。",
-      "keyPoints": [
-        "社区热度：834 次浏览，13 赞，22 条回复",
-        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
-      ],
-      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
-      "sources": [
-        {
-          "id": "src-appinn-hot",
-          "name": "小众软件热榜",
-          "url": "https://meta.appinn.net/t/topic/99003"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/appinn.png",
-      "sourceType": "hotrank",
-      "heatLabel": "834 浏览 · 13 赞",
-      "popularityScore": 1554,
-      "publishedAt": "2026-12-18T01:46:35.075Z"
-    },
-    {
-      "id": "rel-docker-open-webui-2026-12-18",
-      "category": "docker",
-      "title": "Open WebUI v0.14.2 容器项目动态",
-      "updateSummary": "v0.14.2 镜像同步 (16.1万 星 · 120.3万 拉取) · 开源本地大模型与 API 对话面板，支",
-      "summary": "开源本地大模型与 API 对话面板，支持 Ollama 与多种 OpenAI 兼容接口。（161,389 Stars / 1,203,172 拉取）",
-      "keyPoints": [
-        "镜像标识：ghcr.io/open-webui/open-webui",
-        "避坑提醒：首次启动注册的第一个账号默认成为管理员，部署后尽快完成初始化。"
-      ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
-      "sources": [
-        {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/open-webui/open-webui"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 161389,
-      "pulls": 1203172,
-      "popularityScore": 164429,
-      "publishedAt": "2026-12-18T01:23:38Z",
-      "targetId": "docker:open-webui",
-      "guideSlug": "ai-connect-server"
     },
     {
       "id": "rel-docker-immich-2026-12-18",
       "category": "docker",
       "title": "Immich v3.4.3 容器项目动态",
-      "updateSummary": "v3.4.3 镜像同步 (12.2万 星 · 3372.6万 拉取) · 高口碑开源自建手机照片与视频自动备份相",
-      "summary": "高口碑开源自建手机照片与视频自动备份相册，支持 AI 人脸识别与地图时间轴。（121,742 Stars / 33,725,749 拉取）",
+      "updateSummary": "v3.4.3 · 高口碑开源自建手机照片与视频自动备份相册，支持 AI 人脸识别与地",
+      "summary": "高口碑开源自建手机照片与视频自动备份相册，支持 AI 人脸识别与地图时间轴。（121,765 Stars / 33,727,219 拉取）",
       "keyPoints": [
         "镜像标识：ghcr.io/immich-app/immich-server",
         "避坑提醒：Immich 迭代极快，升级前务必仔细阅读 Release Breaking Changes 说明。"
@@ -823,73 +760,238 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 121742,
-      "pulls": 33725749,
-      "popularityScore": 125506,
-      "publishedAt": "2026-12-18T00:51:40Z",
+      "stars": 121765,
+      "pulls": 33727219,
+      "popularityScore": 125529,
+      "publishedAt": "2026-12-18T06:12:59Z",
       "targetId": "docker:immich",
       "guideSlug": "idle-device-server"
     },
     {
-      "id": "rel-docker-gitea-2026-12-18",
-      "category": "docker",
-      "title": "Gitea v28.5.0 容器项目动态",
-      "updateSummary": "v28.5.0 镜像同步 (6.0万 星 · 4.0亿 拉取) · 极轻量的自建开源 Git 代码托管与 CI ",
-      "summary": "极轻量的自建开源 Git 代码托管与 CI 平台，占用极低内存即可替代私有 GitHub。（59,689 Stars / 401,028,904 拉取）",
+      "id": "appinn-hot-98548",
+      "category": "news",
+      "title": "28 年后，《仙剑奇侠传 98 柔情版》迎来第三方高清重制版，免费下载，手机也能玩",
+      "updateSummary": "小众软件社区热议（39 条讨论 · 832 次浏览）",
+      "summary": "小众软件社区本周热议话题「28 年后，《仙剑奇侠传 98 柔情版》迎来第三方高清重制版，免费下载，手机也能玩」，共 39 条讨论、832 次浏览。",
       "keyPoints": [
-        "镜像标识：gitea/gitea",
-        "避坑提醒：SSH 克隆端口若改映射为 222，配置页面的 SSH 端口也需同步填写 222。"
+        "社区热度：832 次浏览，4 赞，39 条回复",
+        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
+      ],
+      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
+      "sources": [
+        {
+          "id": "src-appinn-hot",
+          "name": "小众软件热榜",
+          "url": "https://meta.appinn.net/t/topic/98548"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/appinn.png",
+      "sourceType": "hotrank",
+      "heatLabel": "832 浏览 · 4 赞",
+      "popularityScore": 1537,
+      "publishedAt": "2026-12-18T05:21:08.012Z"
+    },
+    {
+      "id": "hn-50947153",
+      "category": "news",
+      "title": "您所在城市的黑客新闻社区",
+      "updateSummary": "HN 高赞热议（338 赞 · 91 评论）：The Hacker News commu",
+      "summary": "Hacker News 热门讨论（338 赞 · 91 条评论）：您所在城市的黑客新闻社区。英文原标题：The Hacker News community in your city。",
+      "keyPoints": [
+        "社区热度：338 分，累计 91 条英文开发者讨论",
+        "英文原标题：The Hacker News community in your city"
+      ],
+      "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
+      "sources": [
+        {
+          "id": "src-hn",
+          "name": "Hacker News 精选",
+          "url": "https://meet.hn"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/hn.svg",
+      "sourceType": "hn",
+      "heatLabel": "338 赞 · 91 评",
+      "popularityScore": 3835,
+      "publishedAt": "2026-12-18T04:55:30.000Z"
+    },
+    {
+      "id": "appinn-hot-99004",
+      "category": "news",
+      "title": "安娜的档案或将永久关闭：7200 万本电子书、2.4 亿篇论文、1100 TB 文件",
+      "updateSummary": "小众软件社区热议（21 条讨论 · 630 次浏览）",
+      "summary": "小众软件社区本周热议话题「安娜的档案或将永久关闭：7200 万本电子书、2.4 亿篇论文、1100 TB 文件」，共 21 条讨论、630 次浏览。",
+      "keyPoints": [
+        "社区热度：630 次浏览，7 赞，21 条回复",
+        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
+      ],
+      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
+      "sources": [
+        {
+          "id": "src-appinn-hot",
+          "name": "小众软件热榜",
+          "url": "https://meta.appinn.net/t/topic/99004"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/appinn.png",
+      "sourceType": "hotrank",
+      "heatLabel": "630 浏览 · 7 赞",
+      "popularityScore": 1155,
+      "publishedAt": "2026-12-18T04:35:58.922Z"
+    },
+    {
+      "id": "v2ex-hot-1265649",
+      "category": "news",
+      "title": "又到周五了，大家这周末都准备干什么",
+      "updateSummary": "看了贴，都这个点了， 也没人发这个帖，那就我来发个 看天气预报，明天有中雨，小孩上完少年",
+      "summary": "V2EX 热议（66 回复 · 杭州）：看了贴，都这个点了， 也没人发这个帖，那就我来发个 看天气预报，明天有中雨，小孩上完少年宫的课应该就家里蹲了，周日天晴会带闺女出去锻炼一下身体（跑跑步打打球)。 大佬们呢都说说看",
+      "keyPoints": [
+        "节点与热度：杭州 · 累计 66 条回复",
+        "看了贴，都这个点了， 也没人发这个帖，那就我来发个 看天气预报，明天有中雨，小孩上完少年宫的课应该就家里蹲了，周日天晴会带闺女出去锻炼一下身体（跑跑步打打球)。 大佬们呢都说说看"
+      ],
+      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265649"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "66 回复 · 杭州",
+      "popularityScore": 2050,
+      "publishedAt": "2026-12-18T03:22:05.000Z"
+    },
+    {
+      "id": "v2ex-hot-1265642",
+      "category": "news",
+      "title": "早上跟同事讨论了手机上的云服务的问题. 大伙都开云服务了吗?",
+      "updateSummary": "想知道有多少大佬开云服务了",
+      "summary": "V2EX 热议（66 回复 · iCloud）：想知道有多少大佬开云服务了? 还是说自建的 NAS? 上午摸鱼跟同事讨论了云服务有必要吗. 买 1T 的手机东西都存手机里就好了. 不要需要云服务,云服务太贵了. 苹果的云服务 2T 68 1 个月 1 年 816 分给家人 1T 一个人算",
+      "keyPoints": [
+        "节点与热度：iCloud · 累计 66 条回复",
+        "想知道有多少大佬开云服务了? 还是说自建的 NAS? 上午摸鱼跟同事讨论了云服务有必要吗. 买 1T 的手机东西都存手机里就好了. 不要需要云服务,云服务太贵了. 苹果的云服务 2T 68 1"
+      ],
+      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265642"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "66 回复 · iCloud",
+      "popularityScore": 2050,
+      "publishedAt": "2026-12-18T02:57:17.000Z"
+    },
+    {
+      "id": "v2ex-hot-1265626",
+      "category": "news",
+      "title": "支付宝礼品卡的道路彻底走不通了；没有 VISA 卡的咋办呀？",
+      "updateSummary": "支付宝礼品卡已经严格限制美国居民了，要看所在地区的；礼品卡的道路彻底走不通了； 而且也没",
+      "summary": "V2EX 热议（67 回复 · 程序员）：支付宝礼品卡已经严格限制美国居民了，要看所在地区的；礼品卡的道路彻底走不通了； 而且也没有 VISA 卡的咋办呀？",
+      "keyPoints": [
+        "节点与热度：程序员 · 累计 67 条回复",
+        "支付宝礼品卡已经严格限制美国居民了，要看所在地区的；礼品卡的道路彻底走不通了； 而且也没有 VISA 卡的咋办呀？"
+      ],
+      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265626"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "67 回复 · 程序员",
+      "popularityScore": 2075,
+      "publishedAt": "2026-12-18T02:32:19.000Z"
+    },
+    {
+      "id": "rel-docker-memos-2026-12-18",
+      "category": "docker",
+      "title": "Memos v26.11.3 容器项目动态",
+      "updateSummary": "v26.11.3 · 极简隐私优先的开源碎片化笔记与随手记工具，单 SQLite 文",
+      "summary": "极简隐私优先的开源碎片化笔记与随手记工具，单 SQLite 文件即可秒级启动备份。（65,179 Stars / 14,513,196 拉取）",
+      "keyPoints": [
+        "镜像标识：neosmemo/memos",
+        "避坑提醒：跨大版本升级（如 0.21 到新版）前务必先冷备份 memos_prod.db 数据库。"
       ],
       "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
           "name": "Docker Hub 官方生态",
-          "url": "https://github.com/go-gitea/gitea"
+          "url": "https://github.com/usememos/memos"
         }
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 59689,
-      "pulls": 401028904,
-      "popularityScore": 63991,
-      "publishedAt": "2026-12-18T00:30:23Z",
-      "targetId": "docker:gitea",
+      "stars": 65179,
+      "pulls": 14513196,
+      "popularityScore": 68760,
+      "publishedAt": "2026-12-18T02:19:37Z",
+      "targetId": "docker:memos",
       "guideSlug": "vps-beginner"
     },
     {
-      "id": "rel-docker-netdata-2026-12-18",
-      "category": "docker",
-      "title": "Netdata v2.13.1 容器项目动态",
-      "updateSummary": "v2.13.1 镜像同步 (8.2万 星 · 5.4亿 拉取) · 秒级粒度的实时服务器 CPU/内存/磁盘/网",
-      "summary": "秒级粒度的实时服务器 CPU/内存/磁盘/网络性能监测仪表盘，开箱零配置自动出图。（81,947 Stars / 535,324,199 拉取）",
+      "id": "v2ex-hot-1265609",
+      "category": "news",
+      "title": "一觉醒来，全公司的账号全部被封.....",
+      "updateSummary": "https://i.imgur.com/t0c82kB.png",
+      "summary": "V2EX 热议（96 回复 · Claude）：https://i.imgur.com/t0c82kB.png",
       "keyPoints": [
-        "镜像标识：netdata/netdata",
-        "避坑提醒：19999 面板会暴露详尽进程与硬件信息，不建议直接挂在公网而不加鉴权。"
+        "节点与热度：Claude · 累计 96 条回复",
+        "https://i.imgur.com/t0c82kB.png"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
       "sources": [
         {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/netdata/netdata"
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265609"
         }
       ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 81947,
-      "pulls": 535324199,
-      "popularityScore": 86311,
-      "publishedAt": "2026-12-18T00:12:00Z",
-      "targetId": "docker:netdata",
-      "guideSlug": "vps-beginner"
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "96 回复 · Claude",
+      "popularityScore": 2800,
+      "publishedAt": "2026-12-18T01:50:37.000Z"
+    },
+    {
+      "id": "appinn-hot-99003",
+      "category": "news",
+      "title": "【开发者自荐】看电视·长辈版（TvBox 适老化改造版 / watch-tv）",
+      "updateSummary": "小众软件社区热议（22 条讨论 · 838 次浏览）",
+      "summary": "小众软件社区本周热议话题「【开发者自荐】看电视·长辈版（TvBox 适老化改造版 / watch-tv）」，共 22 条讨论、838 次浏览。",
+      "keyPoints": [
+        "社区热度：838 次浏览，13 赞，22 条回复",
+        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
+      ],
+      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
+      "sources": [
+        {
+          "id": "src-appinn-hot",
+          "name": "小众软件热榜",
+          "url": "https://meta.appinn.net/t/topic/99003"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/appinn.png",
+      "sourceType": "hotrank",
+      "heatLabel": "838 浏览 · 13 赞",
+      "popularityScore": 1558,
+      "publishedAt": "2026-12-18T01:46:35.075Z"
     },
     {
       "id": "rel-ios-ios:dev.twilitrealm.dusk-2.0.4",
       "category": "app",
       "platform": "ios",
       "title": "Dusklight v2.0.4 发布更新",
-      "updateSummary": "更新至 v2.0.4 · A native port of a classic adventure",
+      "updateSummary": "v2.0.4 · A native port of a classic advent",
       "summary": "Dusklight（iOS）同步新版本 v2.0.4：A native port of a classic adventure",
       "keyPoints": [
         "最新版本：v2.0.4",
@@ -911,38 +1013,11 @@
       "targetId": "ios:dev.twilitrealm.dusk"
     },
     {
-      "id": "rel-docker-uptime-kuma-2026-12-18",
-      "category": "docker",
-      "title": "Uptime Kuma v2.5.13 容器项目动态",
-      "updateSummary": "v2.5.13 镜像同步 (9.6万 星 · 2.2亿 拉取) · 颜值与实用兼备的开源网站/容器在线监控面板，",
-      "summary": "颜值与实用兼备的开源网站/容器在线监控面板，支持 Telegram 等多渠道告警。（95,679 Stars / 219,251,187 拉取）",
-      "keyPoints": [
-        "镜像标识：louislam/uptime-kuma",
-        "避坑提醒：不要直接将管理面板裸露公网，建议仅在内网或反代鉴权后访问。"
-      ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
-      "sources": [
-        {
-          "id": "src-docker-catalog",
-          "name": "Docker Hub 官方生态",
-          "url": "https://github.com/louislam/uptime-kuma"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/docker.png",
-      "sourceType": "dockerhub",
-      "stars": 95679,
-      "pulls": 219251187,
-      "popularityScore": 99849,
-      "publishedAt": "2026-12-18T00:05:08Z",
-      "targetId": "docker:uptime-kuma",
-      "guideSlug": "vps-beginner"
-    },
-    {
       "id": "rel-docker-anythingllm-2026-12-17",
       "category": "docker",
       "title": "AnythingLLM v1.21.0 容器项目动态",
-      "updateSummary": "v1.21.0 镜像同步 (6.9万 星 · 563.7万 拉取) · 开箱即用的开源私有文档知识库对话应用，拖",
-      "summary": "开箱即用的开源私有文档知识库对话应用，拖入 PDF/Word 即可结合本地模型检索问答。（69,362 Stars / 5,636,678 拉取）",
+      "updateSummary": "v1.21.0 · 开箱即用的开源私有文档知识库对话应用，拖入 PDF/Word 即",
+      "summary": "开箱即用的开源私有文档知识库对话应用，拖入 PDF/Word 即可结合本地模型检索问答。（69,371 Stars / 5,639,146 拉取）",
       "keyPoints": [
         "镜像标识：mintplexlabs/anythingllm",
         "避坑提醒：镜像默认非 root 用户运行，宿主挂载目录需注意 chmod/chown 权限。"
@@ -957,9 +1032,9 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 69362,
-      "pulls": 5636678,
-      "popularityScore": 72738,
+      "stars": 69371,
+      "pulls": 5639146,
+      "popularityScore": 72747,
       "publishedAt": "2026-12-17T23:16:47Z",
       "targetId": "docker:anythingllm",
       "guideSlug": "ai-connect-server"
@@ -968,10 +1043,10 @@
       "id": "hn-50942394",
       "category": "news",
       "title": "Keycloak身份验证绕过/帐户接管漏洞",
-      "updateSummary": "HN 高赞热议（368 赞 · 108 评论）：Keycloak authentication bypa",
-      "summary": "Hacker News 热门讨论（368 赞 · 108 条评论）：Keycloak身份验证绕过/帐户接管漏洞。英文原标题：Keycloak authentication bypass/account takeover vulnerability。",
+      "updateSummary": "HN 高赞热议（371 赞 · 108 评论）：Keycloak authenticat",
+      "summary": "Hacker News 热门讨论（371 赞 · 108 条评论）：Keycloak身份验证绕过/帐户接管漏洞。英文原标题：Keycloak authentication bypass/account takeover vulnerability。",
       "keyPoints": [
-        "社区热度：368 分，累计 108 条英文开发者讨论",
+        "社区热度：371 分，累计 108 条英文开发者讨论",
         "英文原标题：Keycloak authentication bypass/account takeover vulnerability"
       ],
       "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
@@ -984,16 +1059,16 @@
       ],
       "sourceAvatar": "/icons/sources/hn.svg",
       "sourceType": "hn",
-      "heatLabel": "368 赞 · 108 评",
-      "popularityScore": 4220,
+      "heatLabel": "371 赞 · 108 评",
+      "popularityScore": 4250,
       "publishedAt": "2026-12-17T20:44:55.000Z"
     },
     {
       "id": "rel-docker-jellyfin-2026-12-17",
       "category": "docker",
       "title": "Jellyfin v12.4 容器项目动态",
-      "updateSummary": "v12.4 镜像同步 (6.1万 星 · 5.0亿 拉取) · 完全免费开源的家庭影院服务端，无会员收费墙，插件",
-      "summary": "完全免费开源的家庭影院服务端，无会员收费墙，插件生态丰富。（60,627 Stars / 495,105,701 拉取）",
+      "updateSummary": "v12.4 · 完全免费开源的家庭影院服务端，无会员收费墙，插件生态丰富。",
+      "summary": "完全免费开源的家庭影院服务端，无会员收费墙，插件生态丰富。（60,634 Stars / 495,249,132 拉取）",
       "keyPoints": [
         "镜像标识：jellyfin/jellyfin",
         "避坑提醒：国内刮削 TMDB 海报墙如超时，需给宿主环境配置网络代理或反代镜像。"
@@ -1008,9 +1083,9 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 60627,
-      "pulls": 495105701,
-      "popularityScore": 64974,
+      "stars": 60634,
+      "pulls": 495249132,
+      "popularityScore": 64981,
       "publishedAt": "2026-12-17T19:15:10Z",
       "targetId": "docker:jellyfin",
       "guideSlug": "fnos-emby-home-theater"
@@ -1043,10 +1118,10 @@
       "id": "hn-50940325",
       "category": "news",
       "title": "Mistral 5 Nano 和闪存",
-      "updateSummary": "HN 高赞热议（1329 赞 · 336 评论）：Mistral 5 Nano and Flash",
-      "summary": "Hacker News 热门讨论（1329 赞 · 336 条评论）：Mistral 5 Nano 和闪存。英文原标题：Mistral 5 Nano and Flash。",
+      "updateSummary": "HN 高赞热议（1348 赞 · 338 评论）：Mistral 5 Nano and ",
+      "summary": "Hacker News 热门讨论（1348 赞 · 338 条评论）：Mistral 5 Nano 和闪存。英文原标题：Mistral 5 Nano and Flash。",
       "keyPoints": [
-        "社区热度：1329 分，累计 336 条英文开发者讨论",
+        "社区热度：1348 分，累计 338 条英文开发者讨论",
         "英文原标题：Mistral 5 Nano and Flash"
       ],
       "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
@@ -1059,40 +1134,16 @@
       ],
       "sourceAvatar": "/icons/sources/hn.svg",
       "sourceType": "hn",
-      "heatLabel": "1329 赞 · 336 评",
-      "popularityScore": 14970,
+      "heatLabel": "1348 赞 · 338 评",
+      "popularityScore": 15170,
       "publishedAt": "2026-12-17T18:33:57.000Z"
-    },
-    {
-      "id": "ph-3eaf2c7d6d05",
-      "category": "news",
-      "title": "纳米公司",
-      "updateSummary": "构建、启动和运营您的在线业务的人工智能代理",
-      "summary": "Product Hunt 每日新品精选：构建、启动和运营您的在线业务的人工智能代理",
-      "keyPoints": [
-        "产品名称：NanoCorp",
-        "一句话介绍：构建、启动和运营您的在线业务的人工智能代理"
-      ],
-      "background": "由 Product Hunt 每日榜单自动提取靠前热门产品并补充中文速览。",
-      "sources": [
-        {
-          "id": "src-ph",
-          "name": "Product Hunt 精选",
-          "url": "https://www.producthunt.com/products/nanocorp"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ph.png",
-      "sourceType": "ph",
-      "heatLabel": "今日榜单 #5",
-      "popularityScore": 800,
-      "publishedAt": "2026-12-17T18:31:26.000Z"
     },
     {
       "id": "rel-ios-com.capbeard.ipasource.twobirdsfly-hentai-park-0.17.3",
       "category": "app",
       "platform": "ios",
       "title": "Hentai-Park v0.17.3 发布更新",
-      "updateSummary": "更新至 v0.17.3 · 成人内容聚合客户端",
+      "updateSummary": "v0.17.3 · 成人内容聚合客户端",
       "summary": "Hentai-Park（iOS）同步新版本 v0.17.3：成人内容聚合客户端",
       "keyPoints": [
         "最新版本：v0.17.3",
@@ -1117,8 +1168,8 @@
       "id": "rel-docker-traefik-2026-12-17",
       "category": "docker",
       "title": "Traefik v3.8.3 容器项目动态",
-      "updateSummary": "v3.8.3 镜像同步 (6.6万 星 · 36.4亿 拉取) · 面向容器原生的自动发现反向代理与负载均衡网关",
-      "summary": "面向容器原生的自动发现反向代理与负载均衡网关，写好标签即可自动接入路由与证书。（66,008 Stars / 3,640,586,006 拉取）",
+      "updateSummary": "v3.8.3 · 面向容器原生的自动发现反向代理与负载均衡网关，写好标签即可自动接入",
+      "summary": "面向容器原生的自动发现反向代理与负载均衡网关，写好标签即可自动接入路由与证书。（66,012 Stars / 3,640,794,961 拉取）",
       "keyPoints": [
         "镜像标识：traefik",
         "避坑提醒：Dashboard 默认无强鉴权，生产部署务必关闭 insecure 模式或加 BasicAuth。"
@@ -1133,9 +1184,9 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 66008,
-      "pulls": 3640586006,
-      "popularityScore": 70789,
+      "stars": 66012,
+      "pulls": 3640794961,
+      "popularityScore": 70793,
       "publishedAt": "2026-12-17T16:32:06Z",
       "targetId": "docker:traefik",
       "guideSlug": "vps-beginner"
@@ -1144,10 +1195,10 @@
       "id": "hn-50936753",
       "category": "news",
       "title": "再见 Electron：Rune 上的本机桌面和 Web",
-      "updateSummary": "HN 高赞热议（917 赞 · 536 评论）：Goodbye Electron: Native des",
-      "summary": "Hacker News 热门讨论（917 赞 · 536 条评论）：再见 Electron：Rune 上的本机桌面和 Web。英文原标题：Goodbye Electron: Native desktop and web on Rune。",
+      "updateSummary": "HN 高赞热议（923 赞 · 541 评论）：Goodbye Electron: Na",
+      "summary": "Hacker News 热门讨论（923 赞 · 541 条评论）：再见 Electron：Rune 上的本机桌面和 Web。英文原标题：Goodbye Electron: Native desktop and web on Rune。",
       "keyPoints": [
-        "社区热度：917 分，累计 536 条英文开发者讨论",
+        "社区热度：923 分，累计 541 条英文开发者讨论",
         "英文原标题：Goodbye Electron: Native desktop and web on Rune"
       ],
       "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
@@ -1160,18 +1211,18 @@
       ],
       "sourceAvatar": "/icons/sources/hn.svg",
       "sourceType": "hn",
-      "heatLabel": "917 赞 · 536 评",
-      "popularityScore": 11850,
+      "heatLabel": "923 赞 · 541 评",
+      "popularityScore": 11935,
       "publishedAt": "2026-12-17T15:01:06.000Z"
     },
     {
       "id": "hn-50936183",
       "category": "news",
       "title": "C-22法案的通过是一代人的错误",
-      "updateSummary": "HN 高赞热议（1476 赞 · 409 评论）：Bill C-22's passage is a ge",
-      "summary": "Hacker News 热门讨论（1476 赞 · 409 条评论）：C-22法案的通过是一代人的错误。英文原标题：Bill C-22's passage is a generational mistake。",
+      "updateSummary": "HN 高赞热议（1484 赞 · 413 评论）：Bill C-22's passage",
+      "summary": "Hacker News 热门讨论（1484 赞 · 413 条评论）：C-22法案的通过是一代人的错误。英文原标题：Bill C-22's passage is a generational mistake。",
       "keyPoints": [
-        "社区热度：1476 分，累计 409 条英文开发者讨论",
+        "社区热度：1484 分，累计 413 条英文开发者讨论",
         "英文原标题：Bill C-22's passage is a generational mistake"
       ],
       "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
@@ -1184,8 +1235,8 @@
       ],
       "sourceAvatar": "/icons/sources/hn.svg",
       "sourceType": "hn",
-      "heatLabel": "1476 赞 · 409 评",
-      "popularityScore": 16805,
+      "heatLabel": "1484 赞 · 413 评",
+      "popularityScore": 16905,
       "publishedAt": "2026-12-17T14:24:52.000Z"
     },
     {
@@ -1208,15 +1259,15 @@
       ],
       "sourceAvatar": "/icons/sources/ph.png",
       "sourceType": "ph",
-      "heatLabel": "今日榜单 #2",
-      "popularityScore": 1100,
+      "heatLabel": "今日榜单 #4",
+      "popularityScore": 900,
       "publishedAt": "2026-12-17T13:48:13.000Z"
     },
     {
       "id": "v2ex-hot-1265537",
       "category": "news",
       "title": "个人微信自动收款，终于跑通了！",
-      "updateSummary": "我因为拖欠银行的贷款，征信受损，无法注册公司，可是挣钱还债得先开一家公司，想开公司就得先把银行的钱还",
+      "updateSummary": "我因为拖欠银行的贷款，征信受损，无法注册公司，可是挣钱还债得先开一家公司，想开公司就得先",
       "summary": "V2EX 热议（92 回复 · 程序员）：我因为拖欠银行的贷款，征信受损，无法注册公司，可是挣钱还债得先开一家公司，想开公司就得先把银行的钱还了……这就陷了死循环。 AI 时代来临后，开发网站变的非常容易，只要你有一个点子，三天就能让网站上线，我也开发了好几个网站，但这些网站都面临",
       "keyPoints": [
         "节点与热度：程序员 · 累计 92 条回复",
@@ -1240,7 +1291,7 @@
       "id": "rss-rss-appinn-826f5b815842",
       "category": "news",
       "title": "自建相册 Immich 紧急安全更新：上传图片可能触发远程代码执行漏洞",
-      "updateSummary": "2026 年 12 月 16 日，开源、自托管照片管理工具 Immich 发布了 v3.4.3",
+      "updateSummary": "2026 年 12 月 16 日，开源、自托管照片管理工具 Immich 发布了 v3.",
       "summary": "2026 年 12 月 16 日，开源、自托管照片管理工具 Immich 发布了 v3.4.3 版本，修复了一个严重的远程代码执行（RCE）漏洞。开发者在更新公告中明确敦促用户尽快升级。 如果你在 N",
       "keyPoints": [
         "2026 年 12 月 16 日，开源、自托管照片管理工具 Immich 发布了 v3.4.3 版本，修复了一个严重的远程代码执行（RCE）漏洞。开发者在更新公告中明确敦促用户尽快",
@@ -1257,14 +1308,14 @@
       "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
       "heatLabel": "软件精选",
-      "popularityScore": 760,
+      "popularityScore": 640,
       "publishedAt": "2026-12-17T09:22:56.000Z"
     },
     {
       "id": "rss-rss-appinn-88fe5b801ec3",
       "category": "news",
       "title": "Typora 2.0 Beta 开放下载，未来还将支持 iOS 和 Android",
-      "updateSummary": "知名的所见即所得 Markdown 编辑器 Typora 意外开放 2.0 测试版下载，目前版本",
+      "updateSummary": "知名的所见即所得 Markdown 编辑器 Typora 意外开放 2.0 测试版下载，",
       "summary": "知名的所见即所得 Markdown 编辑器 Typora 意外开放 2.0 测试版下载，目前版本为 v2.0.0-beta5，支持 Windows、macOS 和 Linux。@Appinn 在新版下",
       "keyPoints": [
         "知名的所见即所得 Markdown 编辑器 Typora 意外开放 2.0 测试版下载，目前版本为 v2.0.0-beta5，支持 Windows、macOS 和 Linux。@A",
@@ -1281,7 +1332,7 @@
       "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
       "heatLabel": "软件精选",
-      "popularityScore": 640,
+      "popularityScore": 520,
       "publishedAt": "2026-12-17T08:21:41.000Z"
     },
     {
@@ -1289,7 +1340,7 @@
       "category": "app",
       "platform": "ios",
       "title": "dsh-Go v2.1.0 发布更新",
-      "updateSummary": "更新至 v2.1.0 · 在手机上用 DeepSeek 编程助手",
+      "updateSummary": "v2.1.0 · 在手机上用 DeepSeek 编程助手",
       "summary": "dsh-Go（iOS）同步新版本 v2.1.0：在手机上用 DeepSeek 编程助手",
       "keyPoints": [
         "最新版本：v2.1.0",
@@ -1311,61 +1362,13 @@
       "targetId": "ios:com.capbeard.ipasource.ccch1mneyyy-dsh-go"
     },
     {
-      "id": "appinn-hot-98899",
-      "category": "news",
-      "title": "又来分享一个 Awesome 软件清单 Awesome GPUI",
-      "updateSummary": "小众软件社区热议（16 条讨论 · 312 次浏览）",
-      "summary": "小众软件社区本周热议话题「又来分享一个 Awesome 软件清单 Awesome GPUI」，共 16 条讨论、312 次浏览。",
-      "keyPoints": [
-        "社区热度：312 次浏览，15 赞，16 条回复",
-        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
-      ],
-      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
-      "sources": [
-        {
-          "id": "src-appinn-hot",
-          "name": "小众软件热榜",
-          "url": "https://meta.appinn.net/t/topic/98899"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/appinn.png",
-      "sourceType": "hotrank",
-      "heatLabel": "312 浏览 · 15 赞",
-      "popularityScore": 1002,
-      "publishedAt": "2026-12-17T07:45:10.939Z"
-    },
-    {
-      "id": "rss-rss-appinn-fd41402b3964",
-      "category": "news",
-      "title": "安娜的档案或将永久关闭：7200 万本电子书、2.4 亿篇论文、1100 TB 文件",
-      "updateSummary": "2026 年 12 月 16 日，全球最大的影子图书馆之一「安娜的档案」（Anna’s Arch",
-      "summary": "2026 年 12 月 16 日，全球最大的影子图书馆之一「安娜的档案」（Anna’s Archive），在他们目前仍掌握的多个域名下，同时发布了一则告别公告：The end of Ann",
-      "keyPoints": [
-        "2026 年 12 月 16 日，全球最大的影子图书馆之一「安娜的档案」（Anna’s Archive），在他们目前仍掌握的多个域名下，同时发布了一则告别公告：The end of",
-        "来自 小众软件推荐 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
-      ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
-      "sources": [
-        {
-          "id": "rss-appinn",
-          "name": "小众软件推荐",
-          "url": "https://www.appinn.com/the-end-of-annas-archive/"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/appinn.png",
-      "sourceType": "rss",
-      "heatLabel": "软件精选",
-      "popularityScore": 520,
-      "publishedAt": "2026-12-17T06:53:09.000Z"
-    },
-    {
       "id": "hn-50931799",
       "category": "news",
       "title": "Gmail 第三方帐户的“发送方式”功能将保留",
-      "updateSummary": "HN 高赞热议（280 赞 · 125 评论）：Gmail \"Send as\" for third-pa",
-      "summary": "Hacker News 热门讨论（280 赞 · 125 条评论）：Gmail 第三方帐户的“发送方式”功能将保留。英文原标题：Gmail \"Send as\" for third-party accounts is staying。",
+      "updateSummary": "HN 高赞热议（297 赞 · 129 评论）：Gmail \"Send as\" for ",
+      "summary": "Hacker News 热门讨论（297 赞 · 129 条评论）：Gmail 第三方帐户的“发送方式”功能将保留。英文原标题：Gmail \"Send as\" for third-party accounts is staying。",
       "keyPoints": [
-        "社区热度：280 分，累计 125 条英文开发者讨论",
+        "社区热度：297 分，累计 129 条英文开发者讨论",
         "英文原标题：Gmail \"Send as\" for third-party accounts is staying"
       ],
       "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
@@ -1378,18 +1381,18 @@
       ],
       "sourceAvatar": "/icons/sources/hn.svg",
       "sourceType": "hn",
-      "heatLabel": "280 赞 · 125 评",
-      "popularityScore": 3425,
+      "heatLabel": "297 赞 · 129 评",
+      "popularityScore": 3615,
       "publishedAt": "2026-12-17T06:42:36.000Z"
     },
     {
       "id": "hn-50924121",
       "category": "news",
       "title": "网友",
-      "updateSummary": "HN 高赞热议（2729 赞 · 553 评论）：Internet Friends",
-      "summary": "Hacker News 热门讨论（2729 赞 · 553 条评论）：网友。英文原标题：Internet Friends。",
+      "updateSummary": "HN 高赞热议（2783 赞 · 576 评论）：Internet Friends",
+      "summary": "Hacker News 热门讨论（2783 赞 · 576 条评论）：网友。英文原标题：Internet Friends。",
       "keyPoints": [
-        "社区热度：2729 分，累计 553 条英文开发者讨论",
+        "社区热度：2783 分，累计 576 条英文开发者讨论",
         "英文原标题：Internet Friends"
       ],
       "background": "已按 HN 高互动热度阈值过滤，仅保留高赞与高讨论技术议题并提供中文导读。",
@@ -1402,16 +1405,40 @@
       ],
       "sourceAvatar": "/icons/sources/hn.svg",
       "sourceType": "hn",
-      "heatLabel": "2729 赞 · 553 评",
-      "popularityScore": 30055,
+      "heatLabel": "2783 赞 · 576 评",
+      "popularityScore": 30710,
       "publishedAt": "2026-12-16T18:53:47.000Z"
+    },
+    {
+      "id": "ph-eb66c34e41d9",
+      "category": "news",
+      "title": "双子座钛金",
+      "updateSummary": "谷歌的前沿网络防御模型，经过审查的访问",
+      "summary": "Product Hunt 每日新品精选：谷歌的前沿网络防御模型，经过审查的访问",
+      "keyPoints": [
+        "产品名称：Gemini Titanium",
+        "一句话介绍：谷歌的前沿网络防御模型，经过审查的访问"
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取靠前热门产品并补充中文速览。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/gemini-6"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ph.png",
+      "sourceType": "ph",
+      "heatLabel": "今日榜单 #2",
+      "popularityScore": 1100,
+      "publishedAt": "2026-12-16T16:02:40.000Z"
     },
     {
       "id": "rel-ios-ios:com.lollipopkit.toolbox-1.0.2129",
       "category": "app",
       "platform": "ios",
       "title": "ServerBox v1.0.2129 发布更新",
-      "updateSummary": "更新至 v1.0.2129 · Monitor and manage Linux, Unix, and Wind",
+      "updateSummary": "v1.0.2129 · Monitor and manage Linux, Unix",
       "summary": "ServerBox（iOS）同步新版本 v1.0.2129：Monitor and manage Linux, Unix, and Windows servers",
       "keyPoints": [
         "最新版本：v1.0.2129",
@@ -1461,7 +1488,7 @@
       "category": "app",
       "platform": "ios",
       "title": "AniCh v1.5.31 发布更新",
-      "updateSummary": "更新至 v1.5.31 · 支持超分辨率的在线动漫弹幕播放器",
+      "updateSummary": "v1.5.31 · 支持超分辨率的在线动漫弹幕播放器",
       "summary": "AniCh（iOS）同步新版本 v1.5.31：支持超分辨率的在线动漫弹幕播放器",
       "keyPoints": [
         "最新版本：v1.5.31",
@@ -1483,59 +1510,35 @@
       "targetId": "ios:app.anich"
     },
     {
-      "id": "ph-5d4dce78c696",
+      "id": "ph-4ccdb14202e0",
       "category": "news",
-      "title": "B8网格",
-      "updateSummary": "并行 AI 编码代理的源代码控制",
-      "summary": "Product Hunt 每日新品精选：并行 AI 编码代理的源代码控制",
+      "title": "KADS",
+      "updateSummary": "将您的 AI 打造成排名前 1% 的绩效营销人员",
+      "summary": "Product Hunt 每日新品精选：将您的 AI 打造成排名前 1% 的绩效营销人员",
       "keyPoints": [
-        "产品名称：B8Grid",
-        "一句话介绍：并行 AI 编码代理的源代码控制"
+        "产品名称：KADS",
+        "一句话介绍：将您的 AI 打造成排名前 1% 的绩效营销人员"
       ],
       "background": "由 Product Hunt 每日榜单自动提取靠前热门产品并补充中文速览。",
       "sources": [
         {
           "id": "src-ph",
           "name": "Product Hunt 精选",
-          "url": "https://www.producthunt.com/products/b8grid"
+          "url": "https://www.producthunt.com/products/kads"
         }
       ],
       "sourceAvatar": "/icons/sources/ph.png",
       "sourceType": "ph",
-      "heatLabel": "今日榜单 #6",
-      "popularityScore": 700,
-      "publishedAt": "2026-12-16T04:57:09.000Z"
-    },
-    {
-      "id": "appinn-hot-98491",
-      "category": "news",
-      "title": "Typora替代者-Markdown软件吃灰大集合",
-      "updateSummary": "小众软件社区热议（12 条讨论 · 485 次浏览）",
-      "summary": "小众软件社区本周热议话题「Typora替代者-Markdown软件吃灰大集合」，共 12 条讨论、485 次浏览。",
-      "keyPoints": [
-        "社区热度：485 次浏览，9 赞，12 条回复",
-        "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
-      ],
-      "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
-      "sources": [
-        {
-          "id": "src-appinn-hot",
-          "name": "小众软件热榜",
-          "url": "https://meta.appinn.net/t/topic/98491"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/appinn.png",
-      "sourceType": "hotrank",
-      "heatLabel": "485 浏览 · 9 赞",
-      "popularityScore": 935,
-      "publishedAt": "2026-12-16T04:14:59.442Z"
+      "heatLabel": "今日榜单 #3",
+      "popularityScore": 1000,
+      "publishedAt": "2026-12-15T02:32:07.000Z"
     },
     {
       "id": "rel-docker-syncthing-2026-12-15",
       "category": "docker",
       "title": "Syncthing v2.2.0 容器项目动态",
-      "updateSummary": "v2.2.0 镜像同步 (9.2万 星 · 1.6亿 拉取) · 开源点对点跨设备文件同步工具，电脑手机与 NA",
-      "summary": "开源点对点跨设备文件同步工具，电脑手机与 NAS 自动增量备份不经第三方。（91,804 Stars / 157,196,451 拉取）",
+      "updateSummary": "v2.2.0 · 开源点对点跨设备文件同步工具，电脑手机与 NAS 自动增量备份不经",
+      "summary": "开源点对点跨设备文件同步工具，电脑手机与 NAS 自动增量备份不经第三方。（91,813 Stars / 157,226,567 拉取）",
       "keyPoints": [
         "镜像标识：syncthing/syncthing",
         "避坑提醒：务必在 Web 管理页设置界面账号密码后再开放远程访问。"
@@ -1550,9 +1553,9 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 91804,
-      "pulls": 157196451,
-      "popularityScore": 95902,
+      "stars": 91813,
+      "pulls": 157226567,
+      "popularityScore": 95911,
       "publishedAt": "2026-12-15T01:07:54Z",
       "targetId": "docker:syncthing",
       "guideSlug": "idle-device-server"
@@ -1562,7 +1565,7 @@
       "category": "app",
       "platform": "ios",
       "title": "Pikapika v1.8.31 发布更新",
-      "updateSummary": "更新至 v1.8.31 · Ad-free Bika manga client for iOS and ot",
+      "updateSummary": "v1.8.31 · Ad-free Bika manga client for iO",
       "summary": "Pikapika（iOS）同步新版本 v1.8.31：Ad-free Bika manga client for iOS and other platforms",
       "keyPoints": [
         "最新版本：v1.8.31",
@@ -1587,11 +1590,11 @@
       "id": "sspai-hot-120675",
       "category": "news",
       "title": "派评 | 近期值得关注的 App",
-      "updateSummary": "少数派热门软件评测与效率技巧（17 赞 · 6 评）",
-      "summary": "少数派高赞精选文章「派评 | 近期值得关注的 App」（17 赞 · 6 评）。",
+      "updateSummary": "、关注少数派公众号，解锁全新阅读体验>实用、好用的正版软件，少数派为你呈现",
+      "summary": "少数派热门（17 赞 · 6 评）：、关注少数派公众号，解锁全新阅读体验>实用、好用的正版软件，少数派为你呈现",
       "keyPoints": [
         "互动热度：17 赞 · 6 条评论",
-        "来自少数派热门榜单精选效率软件与实用技巧。"
+        "、关注少数派公众号，解锁全新阅读体验>实用、好用的正版软件，少数派为你呈现"
       ],
       "background": "取自少数派热门榜单，聚焦正版工具评测与工作流实践。",
       "sources": [
@@ -1612,7 +1615,7 @@
       "category": "app",
       "platform": "ios",
       "title": "LiveContainer+SideStore v3.8.15 发布更新",
-      "updateSummary": "更新至 v3.8.15 · Run iOS apps without actually installing",
+      "updateSummary": "v3.8.15 · Run iOS apps without actually in",
       "summary": "LiveContainer+SideStore（iOS）同步新版本 v3.8.15：Run iOS apps without actually installing them!",
       "keyPoints": [
         "最新版本：v3.8.15",
@@ -1637,7 +1640,7 @@
       "id": "sspai-hot-120610",
       "category": "news",
       "title": "不靠摆拍留住氛围，vivo S70 旗舰版用「光」重塑人像质感",
-      "updateSummary": "常年与王家卫合作的摄影指导杜可风，在接受《FilmandDigitalTimes》采访时，把灯光比作",
+      "updateSummary": "常年与王家卫合作的摄影指导杜可风，在接受《FilmandDigitalTimes》采访时",
       "summary": "少数派热门（13 赞 · 4 评）：常年与王家卫合作的摄影指导杜可风，在接受《FilmandDigitalTimes》采访时，把灯光比作空间里的「风水」，他认为光线是最容易操控的元素，可以用来营造舒适感，而演员一旦因此和空间有了默契，动 ...",
       "keyPoints": [
         "互动热度：13 赞 · 4 条评论",
@@ -1661,8 +1664,8 @@
       "id": "rel-docker-vaultwarden-2026-12-13",
       "category": "docker",
       "title": "Vaultwarden v1.37.5 容器项目动态",
-      "updateSummary": "v1.37.5 镜像同步 (7.3万 星 · 3.8亿 拉取) · 轻量开源私有密码库（兼容 Bitwarden",
-      "summary": "轻量开源私有密码库（兼容 Bitwarden 客户端），自己掌控全平台账号密码。（72,816 Stars / 380,929,604 拉取）",
+      "updateSummary": "v1.37.5 · 轻量开源私有密码库（兼容 Bitwarden 客户端），自己掌控",
+      "summary": "轻量开源私有密码库（兼容 Bitwarden 客户端），自己掌控全平台账号密码。（72,823 Stars / 381,021,062 拉取）",
       "keyPoints": [
         "镜像标识：vaultwarden/server",
         "避坑提醒：Vaultwarden 必须经由 HTTPS 访问，局域网纯 HTTP 下浏览器插件会拒绝登录。"
@@ -1677,9 +1680,9 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 72816,
-      "pulls": 380929604,
-      "popularityScore": 77106,
+      "stars": 72823,
+      "pulls": 381021062,
+      "popularityScore": 77113,
       "publishedAt": "2026-12-13T17:19:43Z",
       "targetId": "docker:vaultwarden",
       "guideSlug": "vps-beginner"
@@ -1688,10 +1691,10 @@
       "id": "appinn-hot-98329",
       "category": "news",
       "title": "[白嫖] 0 元拿下一年 .cv 顶级根域名（ola.cv），免信用卡实测可用且可托管 CF",
-      "updateSummary": "小众软件社区热议（22 条讨论 · 1249 次浏览）",
-      "summary": "小众软件社区本周热议话题「[白嫖] 0 元拿下一年 .cv 顶级根域名（ola.cv），免信用卡实测可用且可托管 CF」，共 22 条讨论、1249 次浏览。",
+      "updateSummary": "小众软件社区热议（22 条讨论 · 1253 次浏览）",
+      "summary": "小众软件社区本周热议话题「[白嫖] 0 元拿下一年 .cv 顶级根域名（ola.cv），免信用卡实测可用且可托管 CF」，共 22 条讨论、1253 次浏览。",
       "keyPoints": [
-        "社区热度：1,249 次浏览，5 赞，22 条回复",
+        "社区热度：1,253 次浏览，5 赞，22 条回复",
         "来源：小众软件论坛每周热榜，点击底部跳转原讨论帖。"
       ],
       "background": "聚合小众软件论坛高互动软件推荐与工具讨论，过滤低质量水帖。",
@@ -1704,8 +1707,8 @@
       ],
       "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "hotrank",
-      "heatLabel": "1,249 浏览 · 5 赞",
-      "popularityScore": 1729,
+      "heatLabel": "1,253 浏览 · 5 赞",
+      "popularityScore": 1733,
       "publishedAt": "2026-12-13T13:22:50.624Z"
     },
     {
@@ -1713,7 +1716,7 @@
       "category": "app",
       "platform": "ios",
       "title": "Kazumi v2.5.0 发布更新",
-      "updateSummary": "更新至 v2.5.0 · 基于自定义规则的番剧采集APP，支持流媒体在线观看、弹幕与实时超分辨率，使用 F",
+      "updateSummary": "v2.5.0 · 基于自定义规则的番剧采集APP，支持流媒体在线观看、弹幕与实时超分",
       "summary": "Kazumi（iOS）同步新版本 v2.5.0：基于自定义规则的番剧采集APP，支持流媒体在线观看、弹幕与实时超分辨率，使用 Flutter 实现。",
       "keyPoints": [
         "最新版本：v2.5.0",
@@ -1755,8 +1758,8 @@
       ],
       "sourceAvatar": "https://github.com/localsend.png?size=64",
       "sourceType": "release",
-      "stars": 104622,
-      "popularityScore": 104622,
+      "stars": 104633,
+      "popularityScore": 104633,
       "publishedAt": "2026-12-12T13:22:09Z",
       "targetId": "android:org.localsend.localsend_app"
     },
@@ -1765,7 +1768,7 @@
       "category": "app",
       "platform": "android",
       "title": "Clash Meta for Android v2.11.38 同步动态",
-      "updateSummary": "v2.11.38 · 开源安卓代理客户端，原生支持 mihomo 规则与最新分流协议，配置与桌面/",
+      "updateSummary": "v2.11.38 · 开源安卓代理客户端，原生支持 mihomo 规则与最新分流协议",
       "summary": "Clash Meta for Android（安卓开源）保持活跃维护：开源安卓代理客户端，原生支持 mihomo 规则与最新分流协议，配置与桌面/NAS 互通。",
       "keyPoints": [
         "版本与状态：v2.11.38",
@@ -1790,7 +1793,7 @@
       "id": "sspai-hot-120420",
       "category": "news",
       "title": "本周看什么 | 最近值得一看的 11 部作品",
-      "updateSummary": "TL;DR近期佳作推荐：[韩剧]第二个信号、[电影]目击者约瑟芬、[电影]悲惨世界、[英剧]斯特莱克",
+      "updateSummary": "TL;DR近期佳作推荐：[韩剧]第二个信号、[电影]目击者约瑟芬、[电影]悲惨世界、[英",
       "summary": "少数派热门（20 赞 · 7 评）：TL;DR近期佳作推荐：[韩剧]第二个信号、[电影]目击者约瑟芬、[电影]悲惨世界、[英剧]斯特莱克探案集：奔跑的坟墓、[美剧]伦敦只有谋杀、[英剧]账单全包、[电影]蚊子杯：最后一役、[电影]荒 ...",
       "keyPoints": [
         "互动热度：20 赞 · 7 条评论",
@@ -1809,6 +1812,30 @@
       "heatLabel": "20 赞 · 7 评",
       "popularityScore": 840,
       "publishedAt": "2026-12-11T10:43:13.000Z"
+    },
+    {
+      "id": "ph-cbbadfad6968",
+      "category": "news",
+      "title": "代理呼叫",
+      "updateSummary": "您的 AI 代理参加会议并讲 90 多种语言",
+      "summary": "Product Hunt 每日新品精选：您的 AI 代理参加会议并讲 90 多种语言",
+      "keyPoints": [
+        "产品名称：agentcall",
+        "一句话介绍：您的 AI 代理参加会议并讲 90 多种语言"
+      ],
+      "background": "由 Product Hunt 每日榜单自动提取靠前热门产品并补充中文速览。",
+      "sources": [
+        {
+          "id": "src-ph",
+          "name": "Product Hunt 精选",
+          "url": "https://www.producthunt.com/products/agentcall-3"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ph.png",
+      "sourceType": "ph",
+      "heatLabel": "今日榜单 #1",
+      "popularityScore": 1200,
+      "publishedAt": "2026-12-11T08:59:36.000Z"
     },
     {
       "id": "sspai-hot-120297",
@@ -1864,7 +1891,7 @@
       "id": "sspai-hot-120244",
       "category": "news",
       "title": "大公司怎么用 Mac？聊聊我们在 Apple at Work 看到的新玩法",
-      "updateSummary": "在近期举行的一场AppleatWork活动上，咖啡品牌三顿半向我们讲起了一件看似简单的事：在品牌发起",
+      "updateSummary": "在近期举行的一场AppleatWork活动上，咖啡品牌三顿半向我们讲起了一件看似简单的事",
       "summary": "少数派热门（36 赞 · 5 评）：在近期举行的一场AppleatWork活动上，咖啡品牌三顿半向我们讲起了一件看似简单的事：在品牌发起的回收咖啡空罐的长期计划「返航计划」中，如何数清从用户手中回收上来的咖啡空罐。不过，三顿半的咖啡空罐 ...",
       "keyPoints": [
         "互动热度：36 赞 · 5 条评论",
@@ -1888,7 +1915,7 @@
       "id": "sspai-hot-120224",
       "category": "news",
       "title": "当一套操作系统走上大众晚会，看鸿蒙一亿数字背后的人与事",
-      "updateSummary": "12月5日晚，由中央广播电视总台联合广东省人民政府打造的2026鸿蒙星光盛典在深圳湾体育中心「春茧」",
+      "updateSummary": "12月5日晚，由中央广播电视总台联合广东省人民政府打造的2026鸿蒙星光盛典在深圳湾体育",
       "summary": "少数派热门（13 赞 · 7 评）：12月5日晚，由中央广播电视总台联合广东省人民政府打造的2026鸿蒙星光盛典在深圳湾体育中心「春茧」落幕。操作系统向来是藏在屏幕背后、晦涩枯燥的底层工程，把这样一件事连续两年搬上大众文艺晚会的舞台，本 ...",
       "keyPoints": [
         "互动热度：13 赞 · 7 条评论",
@@ -1913,7 +1940,7 @@
       "category": "app",
       "platform": "ios",
       "title": "Spotube v6.2.0 发布更新",
-      "updateSummary": "更新至 v6.2.0 · 免费听音乐的 App",
+      "updateSummary": "v6.2.0 · 免费听音乐的 App",
       "summary": "Spotube（iOS）同步新版本 v6.2.0：免费听音乐的 App",
       "keyPoints": [
         "最新版本：v6.2.0",
@@ -1963,7 +1990,7 @@
       "category": "app",
       "platform": "ios",
       "title": "Mornye v5.5.1 发布更新",
-      "updateSummary": "更新至 v5.5.1 · Hi-res music player with downloads",
+      "updateSummary": "v5.5.1 · Hi-res music player with download",
       "summary": "Mornye（iOS）同步新版本 v5.5.1：Hi-res music player with downloads",
       "keyPoints": [
         "最新版本：v5.5.1",
@@ -2012,8 +2039,8 @@
       "id": "rel-docker-caddy-2026-12-02",
       "category": "docker",
       "title": "Caddy v2.11.9 容器项目动态",
-      "updateSummary": "v2.11.9 镜像同步 (8.0万 星 · 8.1亿 拉取) · 原生极简配置自动签发全自动 HTTPS 证书",
-      "summary": "原生极简配置自动签发全自动 HTTPS 证书的现代 Web 服务器与反向代理。（80,200 Stars / 808,679,338 拉取）",
+      "updateSummary": "v2.11.9 · 原生极简配置自动签发全自动 HTTPS 证书的现代 Web 服务",
+      "summary": "原生极简配置自动签发全自动 HTTPS 证书的现代 Web 服务器与反向代理。（80,212 Stars / 808,889,948 拉取）",
       "keyPoints": [
         "镜像标识：caddy",
         "避坑提醒：务必持久化挂载 /data 目录保存已签发的证书，否则重启会触发 Let's Encrypt 限频。"
@@ -2028,9 +2055,9 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 80200,
-      "pulls": 808679338,
-      "popularityScore": 84654,
+      "stars": 80212,
+      "pulls": 808889948,
+      "popularityScore": 84666,
       "publishedAt": "2026-12-02T16:22:22Z",
       "targetId": "docker:caddy",
       "guideSlug": "vps-beginner"
@@ -2040,11 +2067,11 @@
       "category": "app",
       "platform": "android",
       "title": "Joplin v3.7.24 同步动态",
-      "updateSummary": "v3.7.24 · 老牌开源 Markdown 笔记工具，支持对接 WebDAV 或 Nextc",
+      "updateSummary": "v3.7.24 · 老牌开源 Markdown 笔记工具，支持对接 WebDAV 或",
       "summary": "Joplin（安卓开源）保持活跃维护：老牌开源 Markdown 笔记工具，支持对接 WebDAV 或 Nextcloud 实现私服知识库同步。",
       "keyPoints": [
         "版本与状态：v3.7.24",
-        "GitHub 星标：57,679 Stars"
+        "GitHub 星标：57,682 Stars"
       ],
       "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
@@ -2056,8 +2083,8 @@
       ],
       "sourceAvatar": "https://github.com/laurent22.png?size=64",
       "sourceType": "release",
-      "stars": 57679,
-      "popularityScore": 57679,
+      "stars": 57682,
+      "popularityScore": 57682,
       "publishedAt": "2026-11-19T17:20:16Z",
       "targetId": "android:net.cozic.joplin"
     },
@@ -2066,11 +2093,11 @@
       "category": "app",
       "platform": "android",
       "title": "Hiddify v5.9.15 同步动态",
-      "updateSummary": "v5.9.15 · 跨平台开源智能代理客户端，界面新手友好，内置延迟优选与一键订阅导入。",
+      "updateSummary": "v5.9.15 · 跨平台开源智能代理客户端，界面新手友好，内置延迟优选与一键订阅导",
       "summary": "Hiddify（安卓开源）保持活跃维护：跨平台开源智能代理客户端，界面新手友好，内置延迟优选与一键订阅导入。",
       "keyPoints": [
         "版本与状态：v5.9.15",
-        "GitHub 星标：35,165 Stars"
+        "GitHub 星标：35,172 Stars"
       ],
       "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
@@ -2082,8 +2109,8 @@
       ],
       "sourceAvatar": "https://github.com/hiddify.png?size=64",
       "sourceType": "release",
-      "stars": 35165,
-      "popularityScore": 35165,
+      "stars": 35172,
+      "popularityScore": 35172,
       "publishedAt": "2026-11-19T07:44:59Z",
       "targetId": "android:app.hiddify.com"
     },
@@ -2096,7 +2123,7 @@
       "summary": "Mindustry（安卓开源）保持活跃维护：高星开源工厂自动化与塔防沙盒游戏，支持局域网联机与跨平台存档。",
       "keyPoints": [
         "版本与状态：v160.8",
-        "GitHub 星标：30,160 Stars"
+        "GitHub 星标：30,162 Stars"
       ],
       "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
@@ -2108,8 +2135,8 @@
       ],
       "sourceAvatar": "https://github.com/Anuken.png?size=64",
       "sourceType": "release",
-      "stars": 30160,
-      "popularityScore": 30160,
+      "stars": 30162,
+      "popularityScore": 30162,
       "publishedAt": "2026-11-18T20:23:09Z",
       "targetId": "android:io.anuke.mindustry"
     },
@@ -2118,7 +2145,7 @@
       "category": "app",
       "platform": "ios",
       "title": "Animeko v6.4.1 发布更新",
-      "updateSummary": "更新至 v6.4.1 · 一站式弹幕追番平台",
+      "updateSummary": "v6.4.1 · 一站式弹幕追番平台",
       "summary": "Animeko（iOS）同步新版本 v6.4.1：一站式弹幕追番平台",
       "keyPoints": [
         "最新版本：v6.4.1",
@@ -2144,7 +2171,7 @@
       "category": "app",
       "platform": "ios",
       "title": "UTM v5.0.9-2 发布更新",
-      "updateSummary": "更新至 v5.0.9-2 · Virtual machines for iOS",
+      "updateSummary": "v5.0.9-2 · Virtual machines for iOS",
       "summary": "UTM（iOS）同步新版本 v5.0.9-2：Virtual machines for iOS",
       "keyPoints": [
         "最新版本：v5.0.9-2",
@@ -2194,7 +2221,7 @@
       "category": "app",
       "platform": "ios",
       "title": "PiliPlus v2.2.1 发布更新",
-      "updateSummary": "更新至 v2.2.1 · 使用Flutter开发的BiliBili第三方客户端",
+      "updateSummary": "v2.2.1 · 使用Flutter开发的BiliBili第三方客户端",
       "summary": "PiliPlus（iOS）同步新版本 v2.2.1：使用Flutter开发的BiliBili第三方客户端",
       "keyPoints": [
         "最新版本：v2.2.1",
@@ -2220,7 +2247,7 @@
       "category": "app",
       "platform": "ios",
       "title": "GestaltX v1.1.1 发布更新",
-      "updateSummary": "更新至 v1.1.1 · 改手机地区和机型标识的工具",
+      "updateSummary": "v1.1.1 · 改手机地区和机型标识的工具",
       "summary": "GestaltX（iOS）同步新版本 v1.1.1：改手机地区和机型标识的工具",
       "keyPoints": [
         "最新版本：v1.1.1",
@@ -2246,11 +2273,11 @@
       "category": "app",
       "platform": "android",
       "title": "NewPipe v0.29.3 同步动态",
-      "updateSummary": "v0.29.3 · 轻量级开源视频前端，支持后台播放、画中画及本地订阅，无需登录账号。",
+      "updateSummary": "v0.29.3 · 轻量级开源视频前端，支持后台播放、画中画及本地订阅，无需登录账号",
       "summary": "NewPipe（安卓开源）保持活跃维护：轻量级开源视频前端，支持后台播放、画中画及本地订阅，无需登录账号。",
       "keyPoints": [
         "版本与状态：v0.29.3",
-        "GitHub 星标：41,479 Stars"
+        "GitHub 星标：41,482 Stars"
       ],
       "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
@@ -2262,8 +2289,8 @@
       ],
       "sourceAvatar": "https://github.com/TeamNewPipe.png?size=64",
       "sourceType": "release",
-      "stars": 41479,
-      "popularityScore": 41479,
+      "stars": 41482,
+      "popularityScore": 41482,
       "publishedAt": "2026-11-10T09:52:10Z",
       "targetId": "android:org.schabi.newpipe"
     },
@@ -2272,11 +2299,11 @@
       "category": "app",
       "platform": "android",
       "title": "v2rayNG v2.3.15 同步动态",
-      "updateSummary": "v2.3.15 · 安卓端高星开源 Xray-core 客户端，支持多协议配置导入与分应用代理分",
+      "updateSummary": "v2.3.15 · 安卓端高星开源 Xray-core 客户端，支持多协议配置导入与",
       "summary": "v2rayNG（安卓开源）保持活跃维护：安卓端高星开源 Xray-core 客户端，支持多协议配置导入与分应用代理分流。",
       "keyPoints": [
         "版本与状态：v2.3.15",
-        "GitHub 星标：67,961 Stars"
+        "GitHub 星标：67,979 Stars"
       ],
       "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
@@ -2288,8 +2315,8 @@
       ],
       "sourceAvatar": "https://github.com/2dust.png?size=64",
       "sourceType": "release",
-      "stars": 67961,
-      "popularityScore": 67961,
+      "stars": 67979,
+      "popularityScore": 67979,
       "publishedAt": "2026-11-01T06:59:32Z",
       "targetId": "android:com.v2ray.ang"
     },
@@ -2298,11 +2325,11 @@
       "category": "app",
       "platform": "android",
       "title": "Mihon v0.21.3 同步动态",
-      "updateSummary": "v0.21.3 · Tachiyomi 正统开源继任漫画阅读器，阅读器体验干净顺滑，支持自建漫画",
+      "updateSummary": "v0.21.3 · Tachiyomi 正统开源继任漫画阅读器，阅读器体验干净顺滑，",
       "summary": "Mihon（安卓开源）保持活跃维护：Tachiyomi 正统开源继任漫画阅读器，阅读器体验干净顺滑，支持自建漫画源扩展。",
       "keyPoints": [
         "版本与状态：v0.21.3",
-        "GitHub 星标：26,289 Stars"
+        "GitHub 星标：26,294 Stars"
       ],
       "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
@@ -2314,8 +2341,8 @@
       ],
       "sourceAvatar": "https://github.com/mihonapp.png?size=64",
       "sourceType": "release",
-      "stars": 26289,
-      "popularityScore": 26289,
+      "stars": 26294,
+      "popularityScore": 26294,
       "publishedAt": "2026-10-25T21:53:00Z",
       "targetId": "android:app.mihon"
     },
@@ -2323,8 +2350,8 @@
       "id": "rel-docker-nextchat-2026-10-20",
       "category": "docker",
       "title": "NextChat v2.16.1 容器项目动态",
-      "updateSummary": "v2.16.1 镜像同步 (8.9万 星 · 340.6万 拉取) · 轻量跨平台开源 ChatGPT/Clau",
-      "summary": "轻量跨平台开源 ChatGPT/Claude/Gemini 网页端前端，单容器秒起零数据库负担。（88,972 Stars / 3,406,384 拉取）",
+      "updateSummary": "v2.16.1 · 轻量跨平台开源 ChatGPT/Claude/Gemini 网页",
+      "summary": "轻量跨平台开源 ChatGPT/Claude/Gemini 网页端前端，单容器秒起零数据库负担。（88,971 Stars / 3,406,645 拉取）",
       "keyPoints": [
         "镜像标识：yidadaa/chatgpt-next-web",
         "避坑提醒：公网部署必须设置环境变量 CODE 访问密码。"
@@ -2339,9 +2366,9 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 88972,
-      "pulls": 3406384,
-      "popularityScore": 92238,
+      "stars": 88971,
+      "pulls": 3406645,
+      "popularityScore": 92237,
       "publishedAt": "2026-10-20T10:19:31Z",
       "targetId": "docker:nextchat",
       "guideSlug": "ai-connect-server"
@@ -2351,7 +2378,7 @@
       "category": "app",
       "platform": "ios",
       "title": "AltStore v2.3.1 发布更新",
-      "updateSummary": "更新至 v2.3.1 · Sideload non-notarized apps with AltServ",
+      "updateSummary": "v2.3.1 · Sideload non-notarized apps with",
       "summary": "AltStore（iOS）同步新版本 v2.3.1：Sideload non-notarized apps with AltServer.",
       "keyPoints": [
         "最新版本：v2.3.1",
@@ -2377,11 +2404,11 @@
       "category": "app",
       "platform": "android",
       "title": "KOReader v2026.07.1 同步动态",
-      "updateSummary": "v2026.07.1 · 面向墨水屏与大屏安卓设备优化的开源文档阅读器，PDF 重排与排版能力强。",
+      "updateSummary": "v2026.07.1 · 面向墨水屏与大屏安卓设备优化的开源文档阅读器，PDF 重排",
       "summary": "KOReader（安卓开源）保持活跃维护：面向墨水屏与大屏安卓设备优化的开源文档阅读器，PDF 重排与排版能力强。",
       "keyPoints": [
         "版本与状态：v2026.07.1",
-        "GitHub 星标：31,867 Stars"
+        "GitHub 星标：31,870 Stars"
       ],
       "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
@@ -2393,8 +2420,8 @@
       ],
       "sourceAvatar": "https://github.com/koreader.png?size=64",
       "sourceType": "release",
-      "stars": 31867,
-      "popularityScore": 31867,
+      "stars": 31870,
+      "popularityScore": 31870,
       "publishedAt": "2026-08-01T11:10:30Z",
       "targetId": "android:org.koreader.launcher"
     },
@@ -2403,11 +2430,11 @@
       "category": "app",
       "platform": "android",
       "title": "Legado 阅读 近期仓库更新 同步动态",
-      "updateSummary": "近期仓库更新 · 知名开源自定义书源小说阅读器，支持规则导入、本地 TXT/EPUB 与朗读。",
+      "updateSummary": "近期仓库更新 · 知名开源自定义书源小说阅读器，支持规则导入、本地 TXT/EPUB",
       "summary": "Legado 阅读（安卓开源）保持活跃维护：知名开源自定义书源小说阅读器，支持规则导入、本地 TXT/EPUB 与朗读。",
       "keyPoints": [
         "版本与状态：近期仓库更新",
-        "GitHub 星标：47,413 Stars"
+        "GitHub 星标：47,414 Stars"
       ],
       "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
@@ -2419,47 +2446,21 @@
       ],
       "sourceAvatar": "https://github.com/gedoor.png?size=64",
       "sourceType": "release",
-      "stars": 47413,
-      "popularityScore": 47413,
+      "stars": 47414,
+      "popularityScore": 47414,
       "publishedAt": "2026-05-27T08:41:54Z",
       "targetId": "android:io.legado.app"
-    },
-    {
-      "id": "rel-android-android:moe.nb4a-1.4.2",
-      "category": "app",
-      "platform": "android",
-      "title": "NekoBox for Android v1.4.2 同步动态",
-      "updateSummary": "v1.4.2 · 基于 sing-box 内核的通用开源代理工具，支持多种现代传输协议与路由规",
-      "summary": "NekoBox for Android（安卓开源）保持活跃维护：基于 sing-box 内核的通用开源代理工具，支持多种现代传输协议与路由规则。",
-      "keyPoints": [
-        "版本与状态：v1.4.2",
-        "GitHub 星标：23,730 Stars"
-      ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
-      "sources": [
-        {
-          "id": "src-android-catalog",
-          "name": "GitHub · MatsuriDayo/NekoBoxForAndroid",
-          "url": "https://github.com/MatsuriDayo/NekoBoxForAndroid/releases/tag/1.4.2"
-        }
-      ],
-      "sourceAvatar": "https://github.com/MatsuriDayo.png?size=64",
-      "sourceType": "release",
-      "stars": 23730,
-      "popularityScore": 23730,
-      "publishedAt": "2026-02-09T03:55:00Z",
-      "targetId": "android:moe.nb4a"
     },
     {
       "id": "rel-android-android:moe.shizuku.privileged.api-13.6.0",
       "category": "app",
       "platform": "android",
       "title": "Shizuku v13.6.0 同步动态",
-      "updateSummary": "v13.6.0 · 通过无线调试向其他工具提供高权限系统 API 的开源基础设施，无需 Root",
+      "updateSummary": "v13.6.0 · 通过无线调试向其他工具提供高权限系统 API 的开源基础设施，无",
       "summary": "Shizuku（安卓开源）保持活跃维护：通过无线调试向其他工具提供高权限系统 API 的开源基础设施，无需 Root 即可使用。",
       "keyPoints": [
         "版本与状态：v13.6.0",
-        "GitHub 星标：37,035 Stars"
+        "GitHub 星标：37,057 Stars"
       ],
       "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
@@ -2471,8 +2472,8 @@
       ],
       "sourceAvatar": "https://github.com/RikkaApps.png?size=64",
       "sourceType": "release",
-      "stars": 37035,
-      "popularityScore": 37035,
+      "stars": 37057,
+      "popularityScore": 37057,
       "publishedAt": "2025-05-25T13:19:47Z",
       "targetId": "android:moe.shizuku.privileged.api"
     },
@@ -2481,11 +2482,11 @@
       "category": "app",
       "platform": "android",
       "title": "Termux v0.118.3 同步动态",
-      "updateSummary": "v0.118.3 · 安卓最强开源 Linux 终端与软件包环境，直接运行 SSH、Python",
+      "updateSummary": "v0.118.3 · 安卓最强开源 Linux 终端与软件包环境，直接运行 SSH、",
       "summary": "Termux（安卓开源）保持活跃维护：安卓最强开源 Linux 终端与软件包环境，直接运行 SSH、Python 与 Git 工具链。",
       "keyPoints": [
         "版本与状态：v0.118.3",
-        "GitHub 星标：67,292 Stars"
+        "GitHub 星标：67,308 Stars"
       ],
       "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
@@ -2497,8 +2498,8 @@
       ],
       "sourceAvatar": "https://github.com/termux.png?size=64",
       "sourceType": "release",
-      "stars": 67292,
-      "popularityScore": 67292,
+      "stars": 67308,
+      "popularityScore": 67308,
       "publishedAt": "2025-05-22T22:47:26Z",
       "targetId": "android:com.termux"
     },
@@ -2507,11 +2508,11 @@
       "category": "app",
       "platform": "android",
       "title": "Seal v1.13.1 同步动态",
-      "updateSummary": "v1.13.1 · 基于 yt-dlp 的开源 Material You 视频与音频下载器，支持",
+      "updateSummary": "v1.13.1 · 基于 yt-dlp 的开源 Material You 视频与音频",
       "summary": "Seal（安卓开源）保持活跃维护：基于 yt-dlp 的开源 Material You 视频与音频下载器，支持字幕与自定义参数。",
       "keyPoints": [
         "版本与状态：v1.13.1",
-        "GitHub 星标：31,721 Stars"
+        "GitHub 星标：31,728 Stars"
       ],
       "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
@@ -2523,8 +2524,8 @@
       ],
       "sourceAvatar": "https://github.com/JunkFood02.png?size=64",
       "sourceType": "release",
-      "stars": 31721,
-      "popularityScore": 31721,
+      "stars": 31728,
+      "popularityScore": 31728,
       "publishedAt": "2024-10-16T17:00:00Z",
       "targetId": "android:com.junkfood.seal"
     }
