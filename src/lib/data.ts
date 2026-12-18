@@ -24,7 +24,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandRight: '世界',
   slogan: '推开门，就是新世界',
   curatorName: 'capbeard',
-  appVersion: '1.0.0-stageC',
+  appVersion: '1.0.1-stageC',
   repoUrl: 'https://github.com/capbeard/newworld',
   telegramChannelUrl: '',
   telegramFeedbackUrl: '',

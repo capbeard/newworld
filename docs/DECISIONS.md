@@ -53,3 +53,5 @@
 - 服务推荐位完全配置化：代理与 AI 中转推荐位通过 `site.json` 的 `curatedServices` 注入精选页底部，强制标明价格与风险提示，确认前 `url` 保持为空
 - 新手引导文案与 `docs/HANDOFF.md` 对齐：iOS 四步（认识签名 → 购买签名或自签 → 下载签名工具 → 添加源并使用）、安卓四步（认识 APK 安装 → 允许未知来源 → 下载应用 → 添加源并使用）、私服四步（认识私服与 Docker 容器 → 选服务器 → 连接服务器 → 部署第一个容器并使用）
 - 仓库二进制过滤：`.gitignore` 新增 `*.apk` 与 `*.ipa`，避免测试安装包误提交入库
+- 频道与反馈双模式（2026-12-18 验收定稿）：`site.json` 中 `telegramChannelUrl` 与 `telegramFeedbackUrl` 作为官方默认（未确认前留空显示待确认），`UserPrefs.telegramOverride` 在「我的」页提供本地自定义频道/反馈覆盖（留空用官方，填写即覆盖）
+- 双榜指标补齐原则：所有容器卡片同时展示 GitHub 星标与 Docker Hub 拉取量两个指标位，公开 API 无数据时显式标注「暂无数据」不留空；官方镜像徽章仅 `isOfficialImage === true` 时显示

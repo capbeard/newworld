@@ -716,23 +716,19 @@ export default function SelfhostHub({ guidesMap }: Props) {
                     >
                       难度：{DIFFICULTY_LABELS[project.difficulty]}
                     </span>
-                    {starsText && (
-                      <span
-                        className="px-2 py-0.5 rounded border"
-                        style={{ borderColor: 'var(--nw-border)' }}
-                      >
-                        GitHub {starsText} 星
-                      </span>
-                    )}
-                    {pullsText && (
-                      <span
-                        className="px-2 py-0.5 rounded border"
-                        style={{ borderColor: 'var(--nw-border)' }}
-                      >
-                        拉取 {pullsText}
-                      </span>
-                    )}
-                    {!starsText && !pullsText && project.dockerImage && (
+                    <span
+                      className="px-2 py-0.5 rounded border"
+                      style={{ borderColor: 'var(--nw-border)' }}
+                    >
+                      GitHub {starsText ? `${starsText} 星` : '暂无数据'}
+                    </span>
+                    <span
+                      className="px-2 py-0.5 rounded border"
+                      style={{ borderColor: 'var(--nw-border)' }}
+                    >
+                      Docker Hub 拉取 {pullsText || '暂无数据'}
+                    </span>
+                    {project.dockerImage && (
                       <span
                         className="px-2 py-0.5 rounded border font-mono"
                         style={{ borderColor: 'var(--nw-border)' }}

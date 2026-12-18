@@ -231,6 +231,10 @@ export interface UserPrefs {
     activeMirrorId: string;
     customPrefix: string;
   };
+  telegramOverride?: {
+    channelUrl: string;
+    feedbackUrl: string;
+  };
   botRemindersEnabled: boolean;
 }
 

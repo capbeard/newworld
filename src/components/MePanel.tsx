@@ -81,6 +81,9 @@ export default function MePanel() {
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [customMirrorInput, setCustomMirrorInput] = useState('');
   const [mirrorError, setMirrorError] = useState<string | null>(null);
+  const [customChannelInput, setCustomChannelInput] = useState('');
+  const [customFeedbackInput, setCustomFeedbackInput] = useState('');
+  const [tgOverrideError, setTgOverrideError] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const showToast = useCallback((msg: string) => {
@@ -98,6 +101,8 @@ export default function MePanel() {
     const nextPrefs = getPrefs();
     setPrefs(nextPrefs);
     setCustomMirrorInput(nextPrefs.mirror.customPrefix || '');
+    setCustomChannelInput(nextPrefs.telegramOverride?.channelUrl || '');
+    setCustomFeedbackInput(nextPrefs.telegramOverride?.feedbackUrl || '');
     setCustomSources(getCustomSources());
   }, []);
 
@@ -246,6 +251,40 @@ export default function MePanel() {
   const formatObStatus = (status: 'pending' | 'done' | 'skipped') =>
     status === 'done' ? '已完成' : status === 'skipped' ? '已跳过' : '待查看';
 
+  const handleSaveTgOverride = () => {
+    const ch = customChannelInput.trim();
+    const fb = customFeedbackInput.trim();
+    if (ch && !isSafeHttpsUrl(ch)) {
+      setTgOverrideError('自定义频道仅允许 https:// 开头的安全地址');
+      return;
+    }
+    if (fb && !isSafeHttpsUrl(fb)) {
+      setTgOverrideError('自定义反馈仅允许 https:// 开头的安全地址');
+      return;
+    }
+    setTgOverrideError(null);
+    savePrefs({
+      telegramOverride: {
+        channelUrl: ch,
+        feedbackUrl: fb
+      }
+    });
+    showToast(ch || fb ? '已保存自定义 Telegram 入口' : '已恢复官方默认配置');
+  };
+
+  const handleResetTgOverride = () => {
+    setTgOverrideError(null);
+    setCustomChannelInput('');
+    setCustomFeedbackInput('');
+    savePrefs({
+      telegramOverride: {
+        channelUrl: '',
+        feedbackUrl: ''
+      }
+    });
+    showToast('已恢复官方默认配置');
+  };
+
   const handleOpenExport = () => {
     const payload = exportBackupJson();
     setExportModalJson(JSON.stringify(payload, null, 2));
@@ -291,10 +330,15 @@ export default function MePanel() {
     showToast(`当前已是最新版本 v${latest.appVersion}`);
   };
 
-  const appVersion = siteConfig?.appVersion || '1.0.0-stageC';
+  const appVersion = siteConfig?.appVersion || '1.0.1-stageC';
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig?.repoUrl);
-  const safeFeedbackUrl = sanitizeHttpsUrl(siteConfig?.telegramFeedbackUrl);
-  const safeChannelUrl = sanitizeHttpsUrl(siteConfig?.telegramChannelUrl);
+  const officialFeedbackUrl = sanitizeHttpsUrl(siteConfig?.telegramFeedbackUrl);
+  const officialChannelUrl = sanitizeHttpsUrl(siteConfig?.telegramChannelUrl);
+  const customChannelUrl = sanitizeHttpsUrl(prefs.telegramOverride?.channelUrl);
+  const customFeedbackUrl = sanitizeHttpsUrl(prefs.telegramOverride?.feedbackUrl);
+  const effectiveChannelUrl = customChannelUrl || officialChannelUrl;
+  const effectiveFeedbackUrl = customFeedbackUrl || officialFeedbackUrl;
+  const hasAnyTgOverride = Boolean(customChannelUrl || customFeedbackUrl);
   const botHandle = (siteConfig?.telegramBotUsername || '').replace(/^@/, '').replace(/[^a-zA-Z0-9_]/g, '');
   const safeBotUrl = botHandle ? sanitizeHttpsUrl(`https://t.me/${botHandle}`) : undefined;
   const boundTargets = useMemo(() => {
@@ -629,6 +673,98 @@ export default function MePanel() {
                 <span>打开 Bot</span>
                 <ExternalLink size={11} />
               </a>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Telegram 频道与反馈双模式（官方默认 + 本地自定义覆盖） */}
+      <section
+        className="rounded-2xl border p-3.5 space-y-2.5"
+        style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+      >
+        <div>
+          <h2 className="text-sm font-semibold">Telegram 频道与反馈设置</h2>
+          <p className="text-xs mt-0.5" style={{ color: 'var(--nw-muted)' }}>
+            留空默认使用站点官方配置，填写后立即覆盖生效并仅存于本地
+          </p>
+        </div>
+
+        <div className="space-y-2 text-xs">
+          <div className="space-y-1">
+            <label className="block" style={{ color: 'var(--nw-muted)' }}>
+              自定义频道（留空默认：{officialChannelUrl || siteConfig?.telegramNote || '待站长确认'}）
+            </label>
+            <input
+              type="url"
+              value={customChannelInput}
+              onChange={(e) => {
+                setCustomChannelInput(e.target.value);
+                if (tgOverrideError) setTgOverrideError(null);
+              }}
+              placeholder="https://t.me/your_channel"
+              className="w-full px-2.5 py-1.5 rounded-xl border text-xs outline-none"
+              style={{
+                backgroundColor: 'var(--nw-bg)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            />
+          </div>
+
+          <div className="space-y-1">
+            <label className="block" style={{ color: 'var(--nw-muted)' }}>
+              自定义反馈入口（留空默认：{officialFeedbackUrl || siteConfig?.telegramNote || '待站长确认'}）
+            </label>
+            <input
+              type="url"
+              value={customFeedbackInput}
+              onChange={(e) => {
+                setCustomFeedbackInput(e.target.value);
+                if (tgOverrideError) setTgOverrideError(null);
+              }}
+              placeholder="https://t.me/your_feedback"
+              className="w-full px-2.5 py-1.5 rounded-xl border text-xs outline-none"
+              style={{
+                backgroundColor: 'var(--nw-bg)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            />
+          </div>
+
+          {tgOverrideError && (
+            <p className="text-xs" style={{ color: '#f87171' }}>
+              {tgOverrideError}
+            </p>
+          )}
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleSaveTgOverride}
+              className="px-3 py-1.5 rounded-xl border text-xs font-medium"
+              style={{
+                backgroundColor: 'var(--nw-surface)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            >
+              保存设置
+            </button>
+            {hasAnyTgOverride && (
+              <button
+                type="button"
+                onClick={handleResetTgOverride}
+                className="px-3 py-1.5 rounded-xl border text-xs"
+                style={{
+                  backgroundColor: 'var(--nw-bg)',
+                  borderColor: 'var(--nw-border)',
+                  color: 'var(--nw-muted)'
+                }}
+              >
+                恢复默认
+              </button>
             )}
           </div>
         </div>
@@ -981,23 +1117,52 @@ export default function MePanel() {
           <span style={{ color: 'var(--nw-muted)' }}>v{appVersion}</span>
         </button>
 
-        {(safeFeedbackUrl || safeChannelUrl) ? (
+        {effectiveChannelUrl ? (
           <a
-            href={safeFeedbackUrl || safeChannelUrl}
+            href={effectiveChannelUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full px-3.5 py-3 flex items-center justify-between gap-2"
             style={{ borderColor: 'var(--nw-border)' }}
           >
-            <span className="font-medium">Telegram 频道与反馈</span>
-            <ExternalLink size={13} style={{ color: 'var(--nw-muted)' }} />
+            <span className="font-medium">Telegram 官方频道</span>
+            <span className="inline-flex items-center gap-1.5" style={{ color: 'var(--nw-muted)' }}>
+              <span>{customChannelUrl ? '自定义覆盖' : '官方默认'}</span>
+              <ExternalLink size={13} />
+            </span>
           </a>
         ) : (
           <div
             className="w-full px-3.5 py-3 flex items-center justify-between gap-2"
             style={{ borderColor: 'var(--nw-border)' }}
           >
-            <span className="font-medium">Telegram 频道与反馈</span>
+            <span className="font-medium">Telegram 官方频道</span>
+            <span style={{ color: 'var(--nw-muted)' }}>
+              {siteConfig?.telegramNote || '待站长确认'}
+            </span>
+          </div>
+        )}
+
+        {effectiveFeedbackUrl ? (
+          <a
+            href={effectiveFeedbackUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full px-3.5 py-3 flex items-center justify-between gap-2"
+            style={{ borderColor: 'var(--nw-border)' }}
+          >
+            <span className="font-medium">Telegram 反馈入口</span>
+            <span className="inline-flex items-center gap-1.5" style={{ color: 'var(--nw-muted)' }}>
+              <span>{customFeedbackUrl ? '自定义覆盖' : '官方默认'}</span>
+              <ExternalLink size={13} />
+            </span>
+          </a>
+        ) : (
+          <div
+            className="w-full px-3.5 py-3 flex items-center justify-between gap-2"
+            style={{ borderColor: 'var(--nw-border)' }}
+          >
+            <span className="font-medium">Telegram 反馈入口</span>
             <span style={{ color: 'var(--nw-muted)' }}>
               {siteConfig?.telegramNote || '待站长确认'}
             </span>

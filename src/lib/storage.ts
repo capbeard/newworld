@@ -89,6 +89,10 @@ export function getDefaultPrefs(): UserPrefs {
       activeMirrorId: 'ghfast',
       customPrefix: ''
     },
+    telegramOverride: {
+      channelUrl: '',
+      feedbackUrl: ''
+    },
     botRemindersEnabled: false
   };
 }
@@ -279,6 +283,15 @@ export function getPrefs(): UserPrefs {
       ? (raw.mirror as Record<string, unknown>)
       : {};
 
+  const tgRaw =
+    raw.telegramOverride && typeof raw.telegramOverride === 'object'
+      ? (raw.telegramOverride as Record<string, unknown>)
+      : {};
+  const validHttps = (v: unknown) => {
+    const s = typeof v === 'string' ? v.trim() : '';
+    return s && isSafeHttpsUrl(s) ? s : '';
+  };
+
   return {
     theme,
     platform,
@@ -294,6 +307,10 @@ export function getPrefs(): UserPrefs {
           ? mRaw.activeMirrorId
           : defaults.mirror.activeMirrorId,
       customPrefix: typeof mRaw.customPrefix === 'string' ? mRaw.customPrefix : ''
+    },
+    telegramOverride: {
+      channelUrl: validHttps(tgRaw.channelUrl),
+      feedbackUrl: validHttps(tgRaw.feedbackUrl)
     },
     botRemindersEnabled:
       typeof raw.botRemindersEnabled === 'boolean'
@@ -322,7 +339,12 @@ export function savePrefs(partial: Partial<UserPrefs>): UserPrefs {
     ...curr,
     ...partial,
     onboarding: { ...curr.onboarding, ...(partial.onboarding || {}) },
-    mirror: { ...curr.mirror, ...(partial.mirror || {}) }
+    mirror: { ...curr.mirror, ...(partial.mirror || {}) },
+    telegramOverride: {
+      channelUrl: curr.telegramOverride?.channelUrl || '',
+      feedbackUrl: curr.telegramOverride?.feedbackUrl || '',
+      ...(partial.telegramOverride || {})
+    }
   };
   writeJson(STORAGE_KEYS.prefs, next);
   applyThemeToDocument(next.theme);
@@ -502,6 +524,7 @@ export function importBackupJson(rawText: string): ImportResult {
       platform: p.platform,
       onboarding: p.onboarding,
       mirror: p.mirror,
+      telegramOverride: p.telegramOverride,
       botRemindersEnabled: p.botRemindersEnabled
     });
   }

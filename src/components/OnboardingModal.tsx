@@ -148,7 +148,7 @@ export default function OnboardingModal({ flow, siteConfig, onFinish, onSkip }: 
           ]
         : [
             {
-              title: '第 1 步 · 认识私服与 Docker 容器',
+              title: '第 1 步 · 认识容器',
               desc: 'Docker 就像标准集装箱：把家庭影院、文件同步或智能家居打包在隔离容器里运行，一条命令即可启动，升级与迁移都不弄乱宿主机。'
             },
             {
@@ -160,7 +160,7 @@ export default function OnboardingModal({ flow, siteConfig, onFinish, onSkip }: 
               desc: '机器准备好后，可复制提示词让 AI 助手指导或自动完成配置，也可以用终端 SSH 连入服务器并安装 Docker 与 Compose。'
             },
             {
-              title: '第 4 步 · 部署第一个容器并使用',
+              title: '第 4 步 · 部署第一个容器',
               desc: '回到私服页「双榜热门」挑选第一个容器，展开卡片一键复制「AI 一句话部署词」或 Compose 配置，对照避坑清单即可跑通使用。'
             }
           ];

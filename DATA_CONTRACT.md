@@ -184,5 +184,5 @@ src/content/guides/<slug>.md
 
 - `CustomSource`：`{ id, name, url, kind: "altsource" | "telegram" | "fdroid" | "newworld", platform: "ios" | "android", addedAt }`
 - `FavoriteRecord`：`{ canonicalId, type: "app" | "docker" | "enhancement" | "feed" | "guide", starred: boolean, savedAt, downloadedVersion?, downloadedAt?, snapshot: { title, summary, category, url? } }`
-- `UserPrefs`：`{ theme, platform: "ios" | "android" | "windows" | "macos", onboarding: { appsIos, appsAndroid, selfhost }, mirror: { enabled, activeMirrorId, customPrefix }, botBound: boolean }`
+- `UserPrefs`：`{ theme, platform: "ios" | "android" | "windows" | "macos", onboarding: { appsIos, appsAndroid, selfhost }, mirror: { enabled, activeMirrorId, customPrefix }, telegramOverride?: { channelUrl, feedbackUrl }, botRemindersEnabled: boolean }`
 - `syncMeta`（仅预留，三段内不实现云同步，绝不导出任何 WebDAV 密码或 Token）：`{ provider: "none" | "gist" | "webdav", lastSyncedAt: string | null }`
