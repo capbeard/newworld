@@ -15,7 +15,7 @@ const {
   description = '推开门，就是新世界。先发现好东西，再照着一步步搭出来。',
   activeTab,
   subtitle = '推开门，就是新世界',
-  ogImage = '/icons/icon-512.png'
+  ogImage = '/icons/icon-512.png?v=20'
 } = Astro.props;
 
 const siteBase = Astro.site || new URL('https://newworld.example.com');
@@ -47,10 +47,11 @@ const navItems = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b0d13" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=20" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=20" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=20" />
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/icons/apple-touch-icon.png?v=20" />
+    <link rel="manifest" href="/manifest.webmanifest?v=20" />
     <link rel="canonical" href={canonicalUrl} />
 
     <meta property="og:type" content="website" />
@@ -77,9 +78,14 @@ const navItems = [
           }
           document.documentElement.setAttribute('data-theme', resolved);
           var iconTheme = parsed && parsed.appIcon === 'piggy' ? 'piggy' : 'pro';
-          var iconUrl = iconTheme === 'piggy' ? '/icons/themes/piggy.svg' : '/icons/icon-192.png';
-          document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(function (el) {
-            el.setAttribute('href', iconTheme === 'piggy' ? iconUrl : (el.getAttribute('sizes') === '32x32' ? '/icons/favicon-32.png' : el.getAttribute('rel') === 'apple-touch-icon' ? '/icons/apple-touch-icon.png' : '/icons/icon-192.png'));
+          document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="apple-touch-icon-precomposed"]').forEach(function (el) {
+            var sizes = el.getAttribute('sizes');
+            var rel = el.getAttribute('rel') || '';
+            if (iconTheme === 'piggy') {
+              el.setAttribute('href', rel.indexOf('apple-touch-icon') === 0 ? '/icons/themes/piggy-180.png?v=20' : '/icons/themes/piggy-192.png?v=20');
+            } else {
+              el.setAttribute('href', sizes === '32x32' ? '/icons/favicon-32.png?v=20' : rel.indexOf('apple-touch-icon') === 0 ? '/icons/apple-touch-icon.png?v=20' : '/icons/icon-192.png?v=20');
+            }
           });
         } catch (e) {
           document.documentElement.setAttribute('data-theme', 'dark');
@@ -100,7 +106,7 @@ const navItems = [
         <a href="/" class="min-w-0 flex items-center gap-3 focus:outline-none">
           <img
             id="nw-brand-icon"
-            src="/icons/icon-192.png"
+            src="/icons/icon-192.png?v=20"
             alt="新世界图标"
             class="w-10 h-10 rounded-[11px] border object-cover shrink-0 shadow-sm"
             style="border-color: var(--nw-border); background-color: var(--nw-card);"
@@ -209,21 +215,21 @@ const navItems = [
             var iconTheme = parsed && parsed.appIcon === 'piggy' ? 'piggy' : 'pro';
             var brandImg = document.getElementById('nw-brand-icon');
             if (brandImg) {
-              brandImg.setAttribute('src', iconTheme === 'piggy' ? '/icons/themes/piggy.svg' : '/icons/icon-192.png');
+              brandImg.setAttribute('src', iconTheme === 'piggy' ? '/icons/themes/piggy-192.png?v=20' : '/icons/icon-192.png?v=20');
             }
-            document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(function (el) {
+            document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="apple-touch-icon-precomposed"]').forEach(function (el) {
+              var sizes = el.getAttribute('sizes');
+              var rel = el.getAttribute('rel') || '';
               if (iconTheme === 'piggy') {
-                el.setAttribute('href', '/icons/themes/piggy.svg');
+                el.setAttribute('href', rel.indexOf('apple-touch-icon') === 0 ? '/icons/themes/piggy-180.png?v=20' : '/icons/themes/piggy-192.png?v=20');
               } else {
-                var sizes = el.getAttribute('sizes');
-                var rel = el.getAttribute('rel');
                 el.setAttribute(
                   'href',
                   sizes === '32x32'
-                    ? '/icons/favicon-32.png'
-                    : rel === 'apple-touch-icon'
-                      ? '/icons/apple-touch-icon.png'
-                      : '/icons/icon-192.png'
+                    ? '/icons/favicon-32.png?v=20'
+                    : rel.indexOf('apple-touch-icon') === 0
+                      ? '/icons/apple-touch-icon.png?v=20'
+                      : '/icons/icon-192.png?v=20'
                 );
               }
             });

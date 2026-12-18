@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Bookmark,
   Check,
   ChevronDown,
   ChevronUp,
@@ -11,12 +12,13 @@ import {
   Trash2
 } from 'lucide-react';
 import { detectCustomSourceKind, fetchAndParseAltSource } from '@/lib/altsource';
-import { addCustomSource, removeCustomSource } from '@/lib/storage';
+import { addCustomSource, isAppFavorited, removeCustomSource } from '@/lib/storage';
 import { sanitizeHttpsUrl } from '@/lib/url';
 import {
   APP_CATEGORY_META,
   type AppEntry,
   type CustomSource,
+  type FavoriteRecord,
   type SiteConfig
 } from '@/types/contract';
 
@@ -32,7 +34,9 @@ interface Props {
   platform: 'ios' | 'android';
   siteConfig: SiteConfig | null;
   customSources: CustomSource[];
+  favorites: FavoriteRecord[];
   onSelectApp: (app: AppEntry) => void;
+  onToggleFavorite: (e: React.MouseEvent, app: AppEntry) => void;
   onCopy: (text: string, msg: string) => void;
   onToast: (msg: string) => void;
 }
@@ -41,7 +45,9 @@ export default function CustomSourcesPanel({
   platform,
   siteConfig,
   customSources,
+  favorites,
   onSelectApp,
+  onToggleFavorite,
   onCopy,
   onToast
 }: Props) {
@@ -356,10 +362,15 @@ export default function CustomSourcesPanel({
                         {st.apps.map((parsedApp) => {
                           const safeIcon = sanitizeHttpsUrl(parsedApp.iconUrl);
                           const showIcon = Boolean(safeIcon && !failedIcons[parsedApp.canonicalId]);
+                          const isFav = isAppFavorited(favorites, {
+                            canonicalId: parsedApp.canonicalId,
+                            name: parsedApp.name,
+                            url: sanitizeHttpsUrl(parsedApp.channels[0]?.url)
+                          });
                           return (
                             <div
                               key={parsedApp.canonicalId}
-                              className="rounded-xl border p-2.5 flex items-center justify-between gap-2.5 text-xs"
+                              className="rounded-xl border p-2.5 flex items-center justify-between gap-2 text-xs"
                               style={{
                                 backgroundColor: 'var(--nw-surface)',
                                 borderColor: 'var(--nw-border)'
@@ -379,7 +390,10 @@ export default function CustomSourcesPanel({
                                       }))
                                     }
                                     className="w-9 h-9 rounded-xl border object-cover shrink-0"
-                                    style={{ borderColor: 'var(--nw-border)' }}
+                                    style={{
+                                      borderColor: 'var(--nw-border)',
+                                      backgroundColor: 'var(--nw-card)'
+                                    }}
                                   />
                                 ) : (
                                   <div
@@ -413,17 +427,41 @@ export default function CustomSourcesPanel({
                                   </div>
                                 </div>
                               </div>
-                              <button
-                                type="button"
-                                onClick={() => onSelectApp(parsedApp)}
-                                className="shrink-0 px-3 py-1 rounded-full text-xs font-semibold"
-                                style={{
-                                  backgroundColor: 'var(--nw-gold)',
-                                  color: 'var(--nw-gold-fg)'
-                                }}
-                              >
-                                获取
-                              </button>
+                              <div className="shrink-0 flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  aria-label={isFav ? `取消收藏 ${parsedApp.name}` : `收藏 ${parsedApp.name}`}
+                                  onClick={(e) => onToggleFavorite(e, parsedApp)}
+                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-full border text-[11px] font-medium transition-colors"
+                                  style={
+                                    isFav
+                                      ? {
+                                          backgroundColor: 'var(--nw-gold-soft)',
+                                          borderColor: 'var(--nw-gold-border)',
+                                          color: 'var(--nw-gold)'
+                                        }
+                                      : {
+                                          backgroundColor: 'var(--nw-card)',
+                                          borderColor: 'var(--nw-border)',
+                                          color: 'var(--nw-text)'
+                                        }
+                                  }
+                                >
+                                  <Bookmark size={11} fill={isFav ? 'currentColor' : 'none'} />
+                                  <span>{isFav ? '已收藏' : '收藏'}</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => onSelectApp(parsedApp)}
+                                  className="px-3 py-1 rounded-full text-xs font-semibold"
+                                  style={{
+                                    backgroundColor: 'var(--nw-gold)',
+                                    color: 'var(--nw-gold-fg)'
+                                  }}
+                                >
+                                  获取
+                                </button>
+                              </div>
                             </div>
                           );
                         })}

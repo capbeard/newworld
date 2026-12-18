@@ -476,7 +476,7 @@ export default function MePanel() {
     showToast(`当前已是最新版本 v${latest.appVersion}`);
   };
 
-  const appVersion = siteConfig?.appVersion || '1.9.0';
+  const appVersion = siteConfig?.appVersion || '2.0.0';
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig?.repoUrl);
   const safeGroupUrl = sanitizeHttpsUrl(
     siteConfig?.telegramGroupUrl || siteConfig?.telegramFeedbackUrl
@@ -1133,14 +1133,14 @@ export default function MePanel() {
                         {
                           id: 'pro',
                           label: '专业门光',
-                          desc: '集装箱玻璃方框',
-                          src: '/icons/icon-192.png'
+                          desc: '苹果极简立方体',
+                          src: '/icons/icon-192.png?v=20'
                         },
                         {
                           id: 'piggy',
                           label: '一家三口小猪',
                           desc: '治愈萌系风格',
-                          src: '/icons/themes/piggy.svg'
+                          src: '/icons/themes/piggy-192.png?v=20'
                         }
                       ] as const
                     ).map((opt) => {

@@ -135,3 +135,10 @@
 - 应用页顶栏排序与平台快切：排序按钮（`按热度` / `按时间`）移至吸顶一级分类栏右侧不遮挡二级分类，「高星热门」数量行新增一键切换 `iOS / 安卓` 分段按钮。
 - 发现页应用动态去重：`sync-feed.mjs` 与 `DiscoverFeed.tsx` 移除 `应用名（iOS/安卓开源）同步新版本` 重复前缀，扩大展示应用说明并在简介较短时自动追加安装包体积。
 - 双主题应用图标切换：`UserPrefs` 新增 `appIcon`（`pro` 专业门光 / `piggy` 一家三口萌系小猪），`MePanel.tsx` 偏好设置增加可视化「修改图标」入口，`AppLayout.astro` 同步更新顶部品牌图标及 `<link rel="icon">` / `apple-touch-icon`，`sw.js` 升级至 `nw-cache-v22`。
+
+## 2026-12-18（Antigravity · v2.0.0 极简线条图标、桌面缓存刷新、全文展开、左右手势滑动与直链分享去重）
+- 发现页卡片降噪与正文展开：移除卡片顶部「科技新闻 / 应用动态 / Docker 动态」分类胶囊；管线补齐 TG/RSS/V2EX 全文 `detail`，新闻卡底部「原帖」前新增内联「展开 / 收起」按钮展示完整正文，同时统一简化「前往原帖」为「原帖」。
+- 三页左右手势切换：新增通用 `useSwipeTabs` 手势钩子并接入发现页（新闻/应用/Docker）、应用页（高星热门/我的软件源/功能增强）与私服页（双榜热门/按用途），自动避开横向滚动筛选条避免误触。
+- Apple Store 风格线条图标与桌面缓存破除：重绘极简等轴测圆角线条魔方 `icon.svg` 并渲染全尺寸 PNG；为小猪萌系主题同步生成 `piggy-180/192/512.png` 兼容 iOS `apple-touch-icon`；`manifest.webmanifest` 与 `AppLayout.astro` 统一带 `?v=20` 并新增 `apple-touch-icon-precomposed` 解决 iPhone 添加桌面旧图标缓存问题。
+- 安卓生态与直链分享闭环：取消安卓端隐藏「功能增强」限制，确保切换安卓平台后脚本仓库继续展示；`sync-android.mjs` 自动为 56 款高星安卓应用补齐 GitHub 组织头像 `iconUrl`；`AppsHub` 分享改用 `{ text: "${appName} v${ver}\n${directUrl}" }` 分享直链兼容 iOS 微信。
+- 软件源收藏与全局去重：`storage.ts` 按平台 + 标准化应用名 / `bundleId` / URL 统一判重，并在 `CustomSourcesPanel.tsx` 为软件源应用增加「收藏 / 已收藏」按钮，杜绝同一软件跨源重复收藏；`sw.js` 升级至 `nw-cache-v23`。

@@ -21,15 +21,18 @@ import { searchGitHubRepos, type GitHubRepoHit } from '@/lib/githubSearch';
 import { applyMirrorUrl, compareVersions } from '@/lib/mirror';
 import {
   STORAGE_CHANGE_EVENT,
+  findMatchingFavorite,
   getCustomSources,
   getDefaultPrefs,
   getFavorites,
   getPrefs,
+  isAppFavorited,
   recordDownloadFavorite,
   savePrefs,
   toggleFavorite
 } from '@/lib/storage';
 import { formatRelativeTime } from '@/lib/time';
+import { useSwipeTabs } from '@/lib/useSwipeTabs';
 import { sanitizeHttpsUrl } from '@/lib/url';
 import {
   APP_CATEGORY_META,
@@ -84,8 +87,7 @@ export default function AppsHub() {
   const enhLoadedRef = useRef(false);
   const [activeApp, setActiveApp] = useState<AppEntry | null>(null);
   const [failedIcons, setFailedIcons] = useState<Record<string, boolean>>({});
-  const [favKeys, setFavKeys] = useState<Set<string>>(() => new Set());
-  const [favMap, setFavMap] = useState<Record<string, FavoriteRecord>>({});
+  const [favoritesList, setFavoritesList] = useState<FavoriteRecord[]>([]);
   const [popId, setPopId] = useState<string | null>(null);
   const handledDeepLinkRef = useRef(false);
 
@@ -126,16 +128,7 @@ export default function AppsHub() {
   const syncLocalState = useCallback(() => {
     const nextPrefs = getPrefs();
     setPrefs(nextPrefs);
-
-    const keys = new Set<string>();
-    const map: Record<string, FavoriteRecord> = {};
-    for (const f of getFavorites()) {
-      keys.add(f.canonicalId);
-      keys.add(`${f.type}:${f.id}`);
-      map[f.canonicalId] = f;
-    }
-    setFavKeys(keys);
-    setFavMap(map);
+    setFavoritesList(getFavorites());
 
     const nextPlatform = nextPrefs.platform === 'android' ? 'android' : 'ios';
     const srcs = getCustomSources().filter(
@@ -156,20 +149,13 @@ export default function AppsHub() {
     };
   }, [syncLocalState]);
 
-  useEffect(() => {
-    if (platform === 'android' && activeTab === 'enhancements') {
-      setActiveTab('trending');
-    }
-  }, [platform, activeTab]);
-
   const loadData = useCallback(
     async (bypassCache = false, targetPlatform: 'ios' | 'android' = platform) => {
       if (bypassCache) setRefreshing(true);
       else setLoading(true);
       setError(null);
       try {
-        const shouldRefreshEnh =
-          targetPlatform === 'ios' && (enhLoadedRef.current || activeTab === 'enhancements');
+        const shouldRefreshEnh = enhLoadedRef.current || activeTab === 'enhancements';
         const [cfg, appsRes, enhRes] = await Promise.all([
           fetchSiteConfig(),
           targetPlatform === 'android'
@@ -224,14 +210,14 @@ export default function AppsHub() {
   }, [hydrated, platform, loadData]);
 
   useEffect(() => {
-    if (!hydrated || platform !== 'ios' || activeTab !== 'enhancements' || enhLoadedRef.current) {
+    if (!hydrated || activeTab !== 'enhancements' || enhLoadedRef.current) {
       return;
     }
     enhLoadedRef.current = true;
     void fetchEnhancements(false)
       .then((res) => setEnhancements(res.items))
       .catch(() => {});
-  }, [hydrated, platform, activeTab]);
+  }, [hydrated, activeTab]);
 
   const copyText = async (text: string, msg: string) => {
     try {
@@ -331,19 +317,23 @@ export default function AppsHub() {
   const handleShareApp = async (app: AppEntry) => {
     const primary = app.channels[0];
     const ver = primary?.version || app.latestVersion;
-    const sharePageUrl = `${window.location.origin}/apps?app=${encodeURIComponent(app.canonicalId)}`;
+    const rawDirectUrl =
+      sanitizeHttpsUrl(primary?.url) || sanitizeHttpsUrl(primary?.releaseUrl);
+    const directUrl = rawDirectUrl
+      ? applyMirrorUrl(rawDirectUrl, prefs, siteConfig).url
+      : `${window.location.origin}/apps?app=${encodeURIComponent(app.canonicalId)}`;
     const shareTitle = `${app.name}${ver ? ` v${ver}` : ''}`;
-    const shareText = `${shareTitle}：${sharePageUrl}`;
+    const shareText = `${shareTitle}\n${directUrl}`;
 
     if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
       try {
-        await navigator.share({ title: shareTitle, url: sharePageUrl });
+        await navigator.share({ text: shareText });
         return;
       } catch (err) {
         if (err instanceof Error && err.name === 'AbortError') return;
       }
     }
-    await copyText(shareText, '已复制应用分享链接');
+    await copyText(shareText, '已复制应用下载直链');
   };
 
   const handleToggleGhFav = (hit: GitHubRepoHit) => {
@@ -390,8 +380,9 @@ export default function AppsHub() {
     const catMeta = APP_CATEGORY_META[app.category] || APP_CATEGORY_META.other;
     const safeIcon = sanitizeHttpsUrl(app.iconUrl);
     const showIcon = Boolean(safeIcon && !failedIcons[app.canonicalId]);
-    const isFav = favKeys.has(app.canonicalId);
-    const favRecord = favMap[app.canonicalId];
+    const favLookup = { canonicalId: app.canonicalId, name: app.name, url: sanitizeHttpsUrl(primary?.url) };
+    const isFav = isAppFavorited(favoritesList, favLookup);
+    const favRecord = findMatchingFavorite(favoritesList, favLookup);
     const hasUpdate =
       compareVersions(favRecord?.downloadedVersion, app.latestVersion || primary?.version) ===
       'update';
@@ -554,23 +545,23 @@ export default function AppsHub() {
     );
   };
 
-  const tabOptions: Array<{ id: AppsTab; label: string }> =
-    platform === 'android'
-      ? [
-          { id: 'trending', label: '高星热门' },
-          { id: 'sources', label: '我的软件源' }
-        ]
-      : [
-          { id: 'trending', label: '高星热门' },
-          { id: 'sources', label: '我的软件源' },
-          { id: 'enhancements', label: '功能增强' }
-        ];
+  const tabOptions: Array<{ id: AppsTab; label: string }> = [
+    { id: 'trending', label: '高星热门' },
+    { id: 'sources', label: '我的软件源' },
+    { id: 'enhancements', label: '功能增强' }
+  ];
+
+  const swipeHandlers = useSwipeTabs(
+    tabOptions.map((t) => t.id),
+    activeTab,
+    setActiveTab
+  );
 
   const currentObKey = platform === 'android' ? 'appsAndroid' : 'appsIos';
   const showOnboarding = hydrated && prefs.onboarding[currentObKey] === 'pending';
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3" {...swipeHandlers}>
       {/* 吸顶横向分类标签栏 */}
       <div
         className="nw-glass sticky top-0 z-20 -mx-4 px-4 py-2.5 border-b flex items-center gap-2"
@@ -722,7 +713,11 @@ export default function AppsHub() {
                 <div className="space-y-2">
                   {ghState.items.map((hit) => {
                     const cid = `${platform}:gh:${hit.fullName}`;
-                    const isFav = favKeys.has(cid);
+                    const isFav = isAppFavorited(favoritesList, {
+                      canonicalId: cid,
+                      name: hit.name,
+                      url: hit.releaseUrl || hit.htmlUrl
+                    });
                     const assetUrl = hit.releaseAssetUrl
                       ? applyMirrorUrl(hit.releaseAssetUrl, prefs, siteConfig)
                       : null;
@@ -1026,15 +1021,17 @@ export default function AppsHub() {
             platform={platform}
             siteConfig={siteConfig}
             customSources={customSources}
+            favorites={favoritesList}
             onSelectApp={setActiveApp}
+            onToggleFavorite={handleToggleFav}
             onCopy={(text, msg) => void copyText(text, msg)}
             onToast={showToast}
           />
         </Suspense>
       )}
 
-      {/* Tab 4: 功能增强（仅 iOS） */}
-      {!loading && !error && platform === 'ios' && activeTab === 'enhancements' && (
+      {/* Tab 4: 功能增强（iOS 与安卓共用，需配合对应代理工具） */}
+      {!loading && !error && activeTab === 'enhancements' && (
         <Suspense fallback={null}>
           <EnhancementsPanel
             enhancements={enhancements}

@@ -1,6 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-  <rect width="128" height="128" rx="28" fill="#0B0D13"/>
-  <path d="M36 98V30h40v68" stroke="#F5C04F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M76 30l20 10v48l-20 10" fill="rgba(245,192,79,0.16)" stroke="#F5C04F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="64" cy="64" r="4.5" fill="#F9D57D"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="nwBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0d14" />
+      <stop offset="58%" stop-color="#111626" />
+      <stop offset="100%" stop-color="#1a2136" />
+    </linearGradient>
+    <radialGradient id="nwGlow" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#f5c04f" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#f5c04f" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd77a" />
+      <stop offset="100%" stop-color="#f0b035" />
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#nwBg)" />
+  <circle cx="256" cy="240" r="224" fill="url(#nwGlow)" />
+
+  <!-- Apple App Store style clean rounded line-art isometric cube -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer hexagon cube silhouette -->
+    <polygon
+      points="256,104 388,180 388,332 256,408 124,332 124,180"
+      stroke="#f5f5f7"
+      stroke-width="26"
+    />
+    <!-- Top Y-axis cube dividers (Apple App Store clean strokes) -->
+    <line x1="124" y1="180" x2="256" y2="256" stroke="#f5f5f7" stroke-width="24" />
+    <line x1="388" y1="180" x2="256" y2="256" stroke="#f5f5f7" stroke-width="24" />
+    <line x1="256" y1="256" x2="256" y2="408" stroke="#f5f5f7" stroke-width="24" />
+
+    <!-- Subtle warm gold portal/doorway accent on the front-right face -->
+    <polyline
+      points="300,342 300,262 344,237 344,316"
+      stroke="url(#goldLine)"
+      stroke-width="22"
+    />
+  </g>
 </svg>

@@ -71,12 +71,21 @@ async function main() {
     const updatedAt = rel?.updatedAt || ghRepo?.pushedAt || prev.versionDate || prev.updatedAt || nowIso;
     const cleanName = stripEmoji(spec.name);
     const cleanSummary = stripEmoji(spec.summary);
+    const owner =
+      typeof spec.githubOwnerRepo === 'string' && spec.githubOwnerRepo.includes('/')
+        ? spec.githubOwnerRepo.split('/')[0].trim()
+        : '';
+    const resolvedIcon =
+      (typeof spec.iconUrl === 'string' && spec.iconUrl.startsWith('https://') && spec.iconUrl) ||
+      (typeof prev.iconUrl === 'string' && prev.iconUrl.startsWith('https://') && prev.iconUrl) ||
+      (owner && /^[A-Za-z0-9_.-]+$/.test(owner) ? `https://github.com/${owner}.png?size=128` : undefined);
 
     nextItems.push({
       canonicalId: spec.canonicalId,
       platform: 'android',
       name: cleanName,
       bundleId: spec.bundleId,
+      ...(resolvedIcon ? { iconUrl: resolvedIcon } : {}),
       summary: cleanSummary,
       category: classifyAppCategoryNode(cleanName, cleanSummary, spec.category),
       // Android side strictly has no editorial picks or official endorsement

@@ -3,13 +3,13 @@ import { ChevronRight, ExternalLink, RefreshCw, RotateCcw } from 'lucide-react';
 import { fetchFeedArchive, fetchFeedLatest } from '@/lib/data';
 import { STORAGE_CHANGE_EVENT, getDefaultPrefs, getFavorites, getPrefs } from '@/lib/storage';
 import { formatRelativeTime } from '@/lib/time';
+import { useSwipeTabs } from '@/lib/useSwipeTabs';
 import { sanitizeAvatarSrc, sanitizeHttpsUrl, sanitizeSafeHref } from '@/lib/url';
-import {
-  FEED_CATEGORY_META,
-  type FavoriteRecord,
-  type FeedCategory,
-  type FeedItem,
-  type UserPrefs
+import type {
+  FavoriteRecord,
+  FeedCategory,
+  FeedItem,
+  UserPrefs
 } from '@/types/contract';
 
 const FEED_PAGE_SIZE = 20;
@@ -59,6 +59,23 @@ function formatBodySummary(raw?: string, title?: string): string {
   }
   if (!clean) return '';
   return clean.length > 120 ? `${clean.slice(0, 118)}…` : clean;
+}
+
+function formatFullBody(raw?: string, title?: string): string {
+  let clean = String(raw || '')
+    .replace(/^.+?（(?:iOS|安卓开源)）(?:同步新版本[^：:]*|保持活跃维护)[：:]\s*/u, '')
+    .replace(/\r\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  const cleanTitle = String(title || '').replace(/[。！？!?…:：]+$/g, '').trim();
+  if (clean && cleanTitle && cleanTitle.length >= 4 && clean.startsWith(cleanTitle)) {
+    const stripped = clean
+      .slice(cleanTitle.length)
+      .replace(/^[。！？!?:：，,;；\s…\-—]+/, '')
+      .trim();
+    if (stripped.length >= 16) clean = stripped;
+  }
+  return clean;
 }
 
 function buildFollowLookup(favs: FavoriteRecord[]): Map<string, { downloaded: boolean }> {
@@ -151,7 +168,14 @@ export default function DiscoverFeed() {
   const prevItemIdsRef = useRef<Set<string>>(new Set());
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const [hiddenImages, setHiddenImages] = useState<Record<string, boolean>>({});
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+
+  const swipeHandlers = useSwipeTabs(
+    FILTER_TABS.map((t) => t.id),
+    selectedCategory,
+    setSelectedCategory
+  );
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -384,7 +408,7 @@ export default function DiscoverFeed() {
   };
 
   return (
-    <div className="space-y-3.5">
+    <div className="space-y-3.5" {...swipeHandlers}>
       {/* 吸顶三分类筛选栏 + 单按钮排序切换 + 科技新闻二级来源筛选 */}
       <div
         className="nw-glass sticky top-0 z-20 -mx-4 px-4 py-2.5 border-b space-y-2"
@@ -526,7 +550,6 @@ export default function DiscoverFeed() {
       {!loading && !error && orderedItems.length > 0 && (
         <div className="space-y-2.5">
           {displayedItems.map((item) => {
-            const meta = FEED_CATEGORY_META[item.category] || FEED_CATEGORY_META.news;
             const primarySource = item.sources[0];
             const safeSourceLink = sanitizeSafeHref(primarySource?.url);
             const safeImg = sanitizeHttpsUrl(item.imageUrl);
@@ -535,7 +558,18 @@ export default function DiscoverFeed() {
             const avatarKey = `avatar-${item.id}`;
             const showAvatar = Boolean(safeAvatar && !hiddenImages[avatarKey]);
             const targetLink = getTargetHref(item);
+            const isExpanded = Boolean(expandedIds[item.id]);
             const bodySummary = formatBodySummary(item.summary || item.updateSummary, item.title);
+            const fullBody =
+              item.category === 'news'
+                ? formatFullBody(item.detail || item.summary || item.updateSummary, item.title)
+                : bodySummary;
+            const canExpandNews =
+              item.category === 'news' &&
+              fullBody.length > 0 &&
+              (fullBody.length > bodySummary.length ||
+                bodySummary.endsWith('…') ||
+                bodySummary.length >= 90);
             const followState =
               item.category === 'app' || item.category === 'docker'
                 ? getItemFollowState(item, followLookup)
@@ -558,17 +592,6 @@ export default function DiscoverFeed() {
               <article key={item.id} className="nw-card border p-4 flex flex-col gap-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 min-w-0 flex-1">
-                    <span
-                      className="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border"
-                      style={{
-                        backgroundColor: meta.bg,
-                        color: meta.fg,
-                        borderColor: meta.border
-                      }}
-                    >
-                      {meta.label}
-                    </span>
-
                     {followState && (
                       <span
                         className="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border"
@@ -647,12 +670,16 @@ export default function DiscoverFeed() {
 
                 <div className="space-y-2 flex-1">
                   <h2 className="text-sm font-semibold leading-snug line-clamp-2">{item.title}</h2>
-                  {bodySummary && (
+                  {(isExpanded ? fullBody : bodySummary) && (
                     <p
-                      className="text-xs leading-relaxed line-clamp-4 min-h-[3.25rem]"
+                      className={
+                        isExpanded
+                          ? 'text-xs leading-relaxed whitespace-pre-line'
+                          : 'text-xs leading-relaxed line-clamp-4 min-h-[3.25rem]'
+                      }
                       style={{ color: 'var(--nw-muted)' }}
                     >
-                      {bodySummary}
+                      {isExpanded ? fullBody : bodySummary}
                     </p>
                   )}
                   {versionPoints.length > 0 && (
@@ -696,6 +723,19 @@ export default function DiscoverFeed() {
                         <ChevronRight size={13} />
                       </a>
                     )}
+                    {canExpandNews && (
+                      <button
+                        type="button"
+                        aria-expanded={isExpanded}
+                        onClick={() =>
+                          setExpandedIds((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
+                        }
+                        className="inline-flex items-center font-medium hover:underline underline-offset-4"
+                        style={{ color: 'var(--nw-gold)' }}
+                      >
+                        {isExpanded ? '收起' : '展开'}
+                      </button>
+                    )}
                     {safeSourceLink && safeSourceLink.external && (
                       <a
                         href={safeSourceLink.href}
@@ -704,7 +744,7 @@ export default function DiscoverFeed() {
                         className="inline-flex items-center gap-0.5 hover:underline underline-offset-4"
                         style={{ color: targetLink ? 'var(--nw-muted)' : 'var(--nw-text)' }}
                       >
-                        <span>{targetLink ? '原帖' : '前往原帖'}</span>
+                        <span>原帖</span>
                         <ExternalLink size={11} />
                       </a>
                     )}

@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T12:40:11.926Z",
+  "updatedAt": "2026-12-18T12:50:57.566Z",
   "month": "2026-12",
   "items": [
     {
@@ -1771,10 +1771,10 @@
       "category": "docker",
       "title": "emby/embyserver 容器镜像同步更新",
       "updateSummary": "官方镜像同步构建 · 累计拉取 2.7亿",
-      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建（当前累计拉取 267,970,165 次）。",
+      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建（当前累计拉取 267,970,554 次）。",
       "keyPoints": [
         "镜像标识：emby/embyserver",
-        "累计拉取：267,970,165 次 · 5,053 Stars",
+        "累计拉取：267,970,554 次 · 5,053 Stars",
         "建议结合只读目录挂载与反代安全使用，前往私服可复制 Compose。"
       ],
       "background": "由 Docker Hub 配置化订阅源监测镜像更新动态。",
@@ -1788,7 +1788,7 @@
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
       "stars": 5053,
-      "pulls": 267970165,
+      "pulls": 267970554,
       "popularityScore": 9267,
       "publishedAt": "2026-12-15T21:34:47.290966Z",
       "targetId": "docker:emby",
@@ -1995,7 +1995,7 @@
       "summary": "完全离线的开源 KeePass 数据库客户端，支持生物识别解锁与本地密钥文件。（APK 体积约 15.6 MB）",
       "keyPoints": [
         "版本与包体：v4.6.2 · 15.6 MB",
-        "GitHub 星标：7,938 Stars",
+        "GitHub 星标：7,939 Stars",
         "渠道来源：GitHub 官方发布，支持跳转应用页下载"
       ],
       "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
@@ -2008,8 +2008,8 @@
       ],
       "sourceAvatar": "https://github.com/Kunzisoft.png?size=64",
       "sourceType": "release",
-      "stars": 7938,
-      "popularityScore": 7938,
+      "stars": 7939,
+      "popularityScore": 7939,
       "publishedAt": "2026-12-13T12:18:24Z",
       "targetId": "android:com.kunzisoft.keepass.free"
     },

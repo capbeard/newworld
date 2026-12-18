@@ -1,12 +1,15 @@
-const CACHE_NAME = 'nw-cache-v22';
+const CACHE_NAME = 'nw-cache-v23';
 const APP_SHELL = [
   '/',
   '/apps',
   '/selfhost',
   '/me',
-  '/manifest.webmanifest',
-  '/icons/favicon-32.png',
-  '/icons/icon-192.png',
+  '/manifest.webmanifest?v=20',
+  '/icons/favicon-32.png?v=20',
+  '/icons/icon-192.png?v=20',
+  '/icons/apple-touch-icon.png?v=20',
+  '/icons/themes/piggy-192.png?v=20',
+  '/icons/themes/piggy-180.png?v=20',
   '/icons/themes/piggy.svg',
   '/data/config/site.json',
   '/data/feed/latest.json',

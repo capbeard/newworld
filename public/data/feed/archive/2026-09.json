@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T12:40:11.929Z",
+  "updatedAt": "2026-12-18T12:50:57.570Z",
   "month": "2026-09",
   "items": [
     {
@@ -12,7 +12,7 @@
       "summary": "采用现代 Material 3 界面的 F-Droid 第三方开源客户端，索引刷新速度更快。（APK 体积约 5.7 MB）",
       "keyPoints": [
         "版本与包体：v0.7.8 · 5.7 MB",
-        "GitHub 星标：7,929 Stars",
+        "GitHub 星标：7,930 Stars",
         "渠道来源：GitHub 官方发布，支持跳转应用页下载"
       ],
       "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
@@ -25,8 +25,8 @@
       ],
       "sourceAvatar": "https://github.com/Droid-ify.png?size=64",
       "sourceType": "release",
-      "stars": 7929,
-      "popularityScore": 7929,
+      "stars": 7930,
+      "popularityScore": 7930,
       "publishedAt": "2026-09-12T18:59:36Z",
       "targetId": "android:com.looker.droidify"
     }

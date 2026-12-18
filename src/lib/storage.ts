@@ -157,6 +157,91 @@ function normalizeFavoriteItem(raw: unknown): FavoriteRecord | null {
   };
 }
 
+function normalizeAppTitleKey(title?: string): string {
+  return String(title || '')
+    .toLowerCase()
+    .replace(/[\s._\-()（）【】[\]·]+/g, '')
+    .trim();
+}
+
+function getPlatformScope(canonicalId: string): string {
+  if (canonicalId.startsWith('android:')) return 'android';
+  if (canonicalId.startsWith('ios:')) return 'ios';
+  if (canonicalId.startsWith('docker:')) return 'docker';
+  return 'other';
+}
+
+function isNonCustomPlatformId(canonicalId: string): string | null {
+  const stripped = canonicalId.replace(/^(ios|android|docker):/, '');
+  if (!stripped || stripped === canonicalId || stripped.startsWith('custom:') || stripped.startsWith('gh:')) {
+    return null;
+  }
+  return stripped;
+}
+
+export interface FavoriteMatchCandidate {
+  type: FavoriteType;
+  id?: string;
+  canonicalId: string;
+  title?: string;
+  url?: string;
+}
+
+function matchesFavoriteItem(item: FavoriteRecord, candidate: FavoriteMatchCandidate): boolean {
+  if (item.canonicalId === candidate.canonicalId) return true;
+  if (candidate.id && item.type === candidate.type && item.id === candidate.id) return true;
+  if (item.type !== candidate.type) return false;
+
+  if (candidate.type === 'app') {
+    const scopeA = getPlatformScope(item.canonicalId);
+    const scopeB = getPlatformScope(candidate.canonicalId);
+    if (scopeA === scopeB) {
+      const idA = isNonCustomPlatformId(item.canonicalId);
+      const idB = isNonCustomPlatformId(candidate.canonicalId);
+      if (idA && idB && idA === idB) return true;
+
+      const titleA = normalizeAppTitleKey(item.snapshot.title);
+      const titleB = normalizeAppTitleKey(candidate.title);
+      if (titleA && titleB && titleA.length >= 2 && titleA === titleB) return true;
+    }
+  }
+
+  if (candidate.url && item.snapshot.url && item.snapshot.url === candidate.url) {
+    return true;
+  }
+  return false;
+}
+
+export function isAppFavorited(
+  favorites: FavoriteRecord[],
+  app: { canonicalId: string; name: string; url?: string }
+): boolean {
+  return favorites.some((item) =>
+    matchesFavoriteItem(item, {
+      type: 'app',
+      id: app.canonicalId,
+      canonicalId: app.canonicalId,
+      title: app.name,
+      url: app.url
+    })
+  );
+}
+
+export function findMatchingFavorite(
+  favorites: FavoriteRecord[],
+  app: { canonicalId: string; name: string; url?: string }
+): FavoriteRecord | undefined {
+  return favorites.find((item) =>
+    matchesFavoriteItem(item, {
+      type: 'app',
+      id: app.canonicalId,
+      canonicalId: app.canonicalId,
+      title: app.name,
+      url: app.url
+    })
+  );
+}
+
 export function getFavorites(): FavoriteRecord[] {
   let list = readJson<unknown>(STORAGE_KEYS.favorites, null);
   if (!Array.isArray(list)) {
@@ -164,15 +249,29 @@ export function getFavorites(): FavoriteRecord[] {
     list = Array.isArray(legacy) ? legacy : [];
   }
   if (!Array.isArray(list)) return [];
-  return list
+  const normalized = list
     .map(normalizeFavoriteItem)
     .filter((item): item is FavoriteRecord => item !== null);
+  const deduped: FavoriteRecord[] = [];
+  for (const item of normalized) {
+    const dup = deduped.some((existing) =>
+      matchesFavoriteItem(existing, {
+        type: item.type,
+        id: item.id,
+        canonicalId: item.canonicalId,
+        title: item.snapshot.title,
+        url: item.snapshot.url
+      })
+    );
+    if (!dup) deduped.push(item);
+  }
+  return deduped;
 }
 
-export function isFavorited(type: FavoriteType, id: string): boolean {
+export function isFavorited(type: FavoriteType, id: string, title?: string, url?: string): boolean {
   const canonical = normalizeCanonical(type, id);
-  return getFavorites().some(
-    (item) => item.canonicalId === canonical || (item.type === type && item.id === id)
+  return getFavorites().some((item) =>
+    matchesFavoriteItem(item, { type, id, canonicalId: canonical, title, url })
   );
 }
 
@@ -184,8 +283,14 @@ export function toggleFavorite(record: {
 }): boolean {
   const current = getFavorites();
   const canonical = record.canonicalId || normalizeCanonical(record.type, record.id);
-  const idx = current.findIndex(
-    (item) => item.canonicalId === canonical || (item.type === record.type && item.id === record.id)
+  const idx = current.findIndex((item) =>
+    matchesFavoriteItem(item, {
+      type: record.type,
+      id: record.id,
+      canonicalId: canonical,
+      title: record.snapshot.title,
+      url: record.snapshot.url
+    })
   );
   if (idx >= 0) {
     current.splice(idx, 1);
@@ -213,7 +318,7 @@ export function toggleFavorite(record: {
 export function removeFavorite(type: FavoriteType, id: string): void {
   const canonical = normalizeCanonical(type, id);
   const next = getFavorites().filter(
-    (item) => !(item.canonicalId === canonical || (item.type === type && item.id === id))
+    (item) => !matchesFavoriteItem(item, { type, id, canonicalId: canonical })
   );
   writeJson(STORAGE_KEYS.favorites, next);
 }
@@ -229,8 +334,14 @@ export function recordDownloadFavorite(record: {
   const current = getFavorites();
   const now = new Date().toISOString();
   const canonical = record.canonicalId || normalizeCanonical(record.type, record.id);
-  const idx = current.findIndex(
-    (item) => item.canonicalId === canonical || (item.type === record.type && item.id === record.id)
+  const idx = current.findIndex((item) =>
+    matchesFavoriteItem(item, {
+      type: record.type,
+      id: record.id,
+      canonicalId: canonical,
+      title: record.snapshot.title,
+      url: record.snapshot.url
+    })
   );
   const existing = idx >= 0 ? current[idx] : undefined;
   const safeUrl =

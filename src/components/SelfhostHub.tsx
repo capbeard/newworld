@@ -31,6 +31,7 @@ import {
   toggleFavorite
 } from '@/lib/storage';
 import { formatRelativeTime } from '@/lib/time';
+import { useSwipeTabs } from '@/lib/useSwipeTabs';
 import { sanitizeHttpsUrl } from '@/lib/url';
 import {
   DIFFICULTY_LABELS,
@@ -320,8 +321,10 @@ export default function SelfhostHub({ guidesMap }: Props) {
     { id: 'usecases', label: '按用途' }
   ];
 
+  const swipeHandlers = useSwipeTabs(['dual', 'usecases'] as const, activeTab, setActiveTab);
+
   return (
-    <div className="space-y-3">
+    <div className="space-y-3" {...swipeHandlers}>
       {/* 吸顶横向分类标签栏 */}
       <div
         className="nw-glass sticky top-0 z-20 -mx-4 px-4 py-2.5 border-b space-y-2"

@@ -206,8 +206,9 @@ function summarizePostText(rawText) {
     body = clean.slice(title.length).replace(/^[。！？!?:：，,;；\s…\-—]+/, '').trim();
   }
   body = stripLeadingTitle(body, title);
+  const fullDetail = (body && body.length >= 16 ? body : clean !== first ? clean : '').slice(0, 1600);
   const summary =
-    (body && body.length >= 16 ? body : clean !== first ? clean : '点击右下角「前往原帖」查看该频道完整动态上下文。').slice(0, 140);
+    (body && body.length >= 16 ? body : clean !== first ? clean : '点击右下角「原帖」查看该频道完整动态上下文。').slice(0, 140);
   const updateSource = (sentences[1] || body || clean).replace(/[。！？!?]+$/, '');
   const updateSummary = stripLeadingTitle(updateSource, title).slice(0, 56) || '来自关注频道的热门科技动态';
   const keyPoints = (sentences.length >= 2 ? sentences.slice(1, 4) : sentences.slice(0, 3)).map((s) =>
@@ -221,6 +222,7 @@ function summarizePostText(rawText) {
     title,
     updateSummary,
     summary,
+    ...(fullDetail ? { detail: fullDetail } : {}),
     keyPoints,
     background: '由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。'
   };
@@ -261,7 +263,7 @@ function parseTelegramChannelHtml(html, channel, adKeywords, limit = 20, minView
     if (plain.length < 24) continue;
     if (hasBlockedKeyword(plain, adKeywords)) continue;
 
-    const { title, updateSummary, summary, keyPoints, background } = summarizePostText(plain);
+    const { title, updateSummary, summary, detail, keyPoints, background } = summarizePostText(plain);
     const publishedAt = timeMatch?.[1] || new Date().toISOString();
 
     results.push({
@@ -270,6 +272,7 @@ function parseTelegramChannelHtml(html, channel, adKeywords, limit = 20, minView
       title,
       updateSummary,
       summary,
+      ...(detail ? { detail } : {}),
       keyPoints,
       background,
       sources: [
@@ -312,9 +315,10 @@ function parseRssFeedXml(xml, feedCfg, excludeKeywords, limit = 5, maxAgeHours =
       block.match(/<link[^>]*>([\s\S]*?)<\/link>/i)?.[1] ||
       '';
     const rawDesc = (
+      block.match(/<content:encoded[^>]*>([\s\S]*?)<\/content:encoded>/i)?.[1] ||
+      block.match(/<content[^>]*>([\s\S]*?)<\/content>/i)?.[1] ||
       block.match(/<description[^>]*>([\s\S]*?)<\/description>/i)?.[1] ||
       block.match(/<summary[^>]*>([\s\S]*?)<\/summary>/i)?.[1] ||
-      block.match(/<content[^>]*>([\s\S]*?)<\/content>/i)?.[1] ||
       ''
     ).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
     const rawDate =
@@ -335,6 +339,7 @@ function parseRssFeedXml(xml, feedCfg, excludeKeywords, limit = 5, maxAgeHours =
     const publishedAt = new Date(ts).toISOString();
 
     const summary = plain.slice(0, 140) || `${feedCfg.name}热门科技动态：${title}`;
+    const detail = plain.slice(0, 1600);
     const firstSentence = plain.split(/[。！？!?\n]/)[0]?.trim() || '';
     const updateSummary = (firstSentence && firstSentence !== title ? firstSentence : summary).slice(0, 48);
 
@@ -344,6 +349,7 @@ function parseRssFeedXml(xml, feedCfg, excludeKeywords, limit = 5, maxAgeHours =
       title,
       updateSummary,
       summary,
+      ...(detail ? { detail } : {}),
       keyPoints: [
         plain.slice(0, 90) || title,
         `来自 ${feedCfg.name} 热门科技流摘要，点击底部「前往原帖」查看完整原文。`
@@ -455,6 +461,7 @@ async function fetchV2exHotItems(hrCfg, excludeKeywords) {
       summary: plainContent
         ? `V2EX 热议（${heatLabel}）：${plainContent.slice(0, 120)}`
         : `V2EX 今日热门话题「${title}」（${heatLabel}），点击前往原帖查看开发者讨论。`,
+      ...(plainContent ? { detail: plainContent.slice(0, 1600) } : {}),
       keyPoints: [
         `节点与热度：${nodeTitle || '技术讨论'} · 累计 ${replies} 条回复`,
         plainContent ? plainContent.slice(0, 96) : '来自 V2EX 今日全站热门榜精选技术讨论。'
