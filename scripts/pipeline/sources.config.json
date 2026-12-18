@@ -16,17 +16,17 @@
   "telegramChannels": [
     {
       "id": "tg-zaihua",
-      "handle": "zaihua_tech",
+      "handle": "",
       "name": "在花科技圈",
       "enabled": false,
-      "note": "待站长确认真实频道 handle 后将 enabled 改为 true"
+      "note": "在花科技圈无公开username，公开管线无法抓取，待替代来源"
     },
     {
       "id": "tg-xsbb",
-      "handle": "xsbb_channel",
+      "handle": "me888888888888",
       "name": "小声逼逼",
-      "enabled": false,
-      "note": "待站长确认真实频道 handle 后将 enabled 改为 true"
+      "enabled": true,
+      "note": "小声逼逼公开频道"
     }
   ],
   "rssFeeds": [
