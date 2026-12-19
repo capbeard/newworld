@@ -1,0 +1,35 @@
+{
+  "version": 3,
+  "updatedAt": "2026-12-19T00:20:59.534Z",
+  "month": "2025-12",
+  "items": [
+    {
+      "id": "rel-docker-watchtower-2025-12-17",
+      "category": "docker",
+      "title": "Watchtower v1.7.1 容器项目动态",
+      "updateSummary": "v1.7.1 · 全自动定时检查并平滑更新宿主机运行中 Docker 容器镜像的懒人运维",
+      "summary": "全自动定时检查并平滑更新宿主机运行中 Docker 容器镜像的懒人运维伴侣。（24,554 Stars / 8,258,392,399 拉取）",
+      "keyPoints": [
+        "镜像标识：containrrr/watchtower · 体积 5.4 MB",
+        "生态指标：24,554 Stars · 82.6亿 次拉取",
+        "避坑提醒：切勿对 PostgreSQL 等数据库容器无脑全自动跨大版本更新，务必加 label 排除。"
+      ],
+      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
+      "sources": [
+        {
+          "id": "src-docker-catalog",
+          "name": "Docker Hub 官方生态",
+          "url": "https://github.com/containrrr/watchtower"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/docker.png",
+      "sourceType": "dockerhub",
+      "stars": 24554,
+      "pulls": 8258392399,
+      "popularityScore": 29512,
+      "publishedAt": "2025-12-17T14:44:11Z",
+      "targetId": "docker:watchtower",
+      "guideSlug": "vps-beginner"
+    }
+  ]
+}

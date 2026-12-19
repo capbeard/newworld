@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18T21:57:08.636Z",
+  "updatedAt": "2026-12-19T00:20:59.530Z",
   "month": "2026-12",
   "items": [
     {
@@ -8,10 +8,10 @@
       "category": "docker",
       "title": "emby/embyserver 容器镜像同步更新",
       "updateSummary": "官方镜像同步构建 · 累计拉取 2.7亿",
-      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建（当前累计拉取 267,995,366 次）。",
+      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建（当前累计拉取 268,002,046 次）。",
       "keyPoints": [
         "镜像标识：emby/embyserver",
-        "累计拉取：267,995,366 次 · 5,052 Stars",
+        "累计拉取：268,002,046 次 · 5,052 Stars",
         "建议结合只读目录挂载与反代安全使用，前往私服可复制 Compose。"
       ],
       "background": "由 Docker Hub 配置化订阅源监测镜像更新动态。",
@@ -25,7 +25,7 @@
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
       "stars": 5052,
-      "pulls": 267995366,
+      "pulls": 268002046,
       "popularityScore": 9266,
       "publishedAt": "2026-12-18T19:47:23.479489Z",
       "targetId": "docker:emby",
@@ -1990,8 +1990,8 @@
       ],
       "sourceAvatar": "https://github.com/breeze-project-org.png?size=64",
       "sourceType": "release",
-      "stars": 3410,
-      "popularityScore": 3410,
+      "stars": 3411,
+      "popularityScore": 3411,
       "publishedAt": "2026-12-14T03:13:46Z",
       "targetId": "ios:com.zephyr.breeze"
     },
