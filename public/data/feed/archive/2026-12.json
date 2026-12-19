@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T00:20:59.530Z",
+  "updatedAt": "2026-12-19T01:16:25.159Z",
   "month": "2026-12",
   "items": [
     {
@@ -8,10 +8,10 @@
       "category": "docker",
       "title": "emby/embyserver 容器镜像同步更新",
       "updateSummary": "官方镜像同步构建 · 累计拉取 2.7亿",
-      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建（当前累计拉取 268,002,046 次）。",
+      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建（当前累计拉取 268,004,237 次）。",
       "keyPoints": [
         "镜像标识：emby/embyserver",
-        "累计拉取：268,002,046 次 · 5,052 Stars",
+        "累计拉取：268,004,237 次 · 5,052 Stars",
         "建议结合只读目录挂载与反代安全使用，前往私服可复制 Compose。"
       ],
       "background": "由 Docker Hub 配置化订阅源监测镜像更新动态。",
@@ -25,7 +25,7 @@
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
       "stars": 5052,
-      "pulls": 268002046,
+      "pulls": 268004237,
       "popularityScore": 9266,
       "publishedAt": "2026-12-18T19:47:23.479489Z",
       "targetId": "docker:emby",
@@ -1652,8 +1652,8 @@
       ],
       "sourceAvatar": "https://github.com/onekb.png?size=64",
       "sourceType": "release",
-      "stars": 3148,
-      "popularityScore": 3148,
+      "stars": 3150,
+      "popularityScore": 3150,
       "publishedAt": "2026-12-16T10:44:20Z",
       "targetId": "ios:com.capbeard.ipasource.onekb-openuu"
     },
@@ -2106,9 +2106,10 @@
       "title": "文析助手 v2.6.0+260 发布更新",
       "updateSummary": "v2.6.0+260 · 解析网盘链接、不用开会员的工具",
       "summary": "解析网盘链接、不用开会员的工具（包体约 38.5 MB）",
+      "detail": "解析网盘链接、不用开会员的工具 最新版本：v2.6.0+260（包体 38.5 MB） 发布渠道：GitHub Releases",
       "keyPoints": [
         "当前版本：v2.6.0+260 · 包体 38.5 MB",
-        "软件分类：实用软件",
+        "软件分类：效率工具",
         "发布渠道：GitHub Releases，可前往应用页获取直链"
       ],
       "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
@@ -2121,8 +2122,8 @@
       ],
       "sourceAvatar": "https://github.com/z7786.png?size=64",
       "sourceType": "release",
-      "stars": 2908,
-      "popularityScore": 2908,
+      "stars": 2926,
+      "popularityScore": 2926,
       "publishedAt": "2026-12-05T09:08:01Z",
       "targetId": "ios:com.capbeard.ipasource.z7786-wenxi"
     },
