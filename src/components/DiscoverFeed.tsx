@@ -260,6 +260,14 @@ export default function DiscoverFeed() {
     () => catalog.filter((s) => s.group === 'optional'),
     [catalog]
   );
+  const optionalTechSources = useMemo(
+    () => optionalSources.filter((s) => s.kind !== 'telegram'),
+    [optionalSources]
+  );
+  const optionalTgSources = useMemo(
+    () => optionalSources.filter((s) => s.kind === 'telegram'),
+    [optionalSources]
+  );
 
   const enabledSourceIds = useMemo(() => {
     if (!hydrated || catalog.length === 0) {
@@ -836,7 +844,7 @@ export default function DiscoverFeed() {
               <div>
                 <h2 className="text-sm font-semibold">管理发现页来源</h2>
                 <p className="text-[11px]" style={{ color: 'var(--nw-muted)' }}>
-                  默认仅开启 5 个软件推荐源，按需开启更多中文科技榜（纯本地保存）
+                  默认开启 5 个免代理软件精选源，可按需开启更多中文科技榜或 TG 频道
                 </p>
               </div>
               <button
@@ -905,13 +913,13 @@ export default function DiscoverFeed() {
 
               <div className="space-y-2">
                 <div className="text-xs font-semibold" style={{ color: 'var(--nw-muted)' }}>
-                  更多中文科技热榜（可选开启 · {optionalSources.length} 个）
+                  更多中文科技热榜（可选 · {optionalTechSources.length} 个）
                 </div>
                 <div
                   className="rounded-2xl border overflow-hidden divide-y"
                   style={{ borderColor: 'var(--nw-border)' }}
                 >
-                  {optionalSources.map((src) => {
+                  {optionalTechSources.map((src) => {
                     const checked = enabledSourceIds.has(src.id);
                     return (
                       <button
@@ -954,6 +962,60 @@ export default function DiscoverFeed() {
                   })}
                 </div>
               </div>
+
+              {optionalTgSources.length > 0 && (
+                <div className="space-y-2">
+                  <div className="text-xs font-semibold" style={{ color: 'var(--nw-muted)' }}>
+                    Telegram 频道（可选 · {optionalTgSources.length} 个，原帖需代理）
+                  </div>
+                  <div
+                    className="rounded-2xl border overflow-hidden divide-y"
+                    style={{ borderColor: 'var(--nw-border)' }}
+                  >
+                    {optionalTgSources.map((src) => {
+                      const checked = enabledSourceIds.has(src.id);
+                      return (
+                        <button
+                          key={src.id}
+                          type="button"
+                          role="switch"
+                          aria-checked={checked}
+                          onClick={() => handleToggleSource(src)}
+                          className="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left"
+                          style={{
+                            backgroundColor: 'var(--nw-surface)',
+                            borderColor: 'var(--nw-border)'
+                          }}
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <SourceAvatar src={src.avatarUrl} name={src.name} size={24} />
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-1.5 text-xs font-semibold">
+                                <span className="truncate">{src.name}</span>
+                                <span className="font-normal nw-num" style={{ color: 'var(--nw-muted)' }}>
+                                  {src.itemCount}
+                                </span>
+                              </div>
+                              <p className="text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
+                                {src.summary}
+                              </p>
+                            </div>
+                          </div>
+                          <span
+                            className="shrink-0 w-10 h-6 rounded-full p-0.5 transition-colors flex items-center"
+                            style={{
+                              backgroundColor: checked ? 'var(--nw-gold)' : 'var(--nw-pill)',
+                              justifyContent: checked ? 'flex-end' : 'flex-start'
+                            }}
+                          >
+                            <span className="w-5 h-5 rounded-full bg-white shadow-sm" />
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
 
             <div

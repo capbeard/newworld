@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { readdir, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import {
   DATA_DIR,
@@ -87,26 +88,6 @@ function formatCompactViews(num) {
   return String(Math.round(num));
 }
 
-function stripLeadingTitle(text, title) {
-  const cleanText = String(text || '').trim();
-  const cleanTitle = String(title || '').replace(/[。！？!?…:：]+$/g, '').trim();
-  if (!cleanText || !cleanTitle || cleanTitle.length < 4) return cleanText;
-
-  let rest = cleanText;
-  if (rest.startsWith(cleanTitle)) {
-    rest = rest.slice(cleanTitle.length).replace(/^[。！？!?:：，,;；\s…\-—]+/, '').trim();
-  } else {
-    const leadPrefix = cleanTitle.slice(0, Math.min(14, cleanTitle.length));
-    if (leadPrefix.length >= 8 && rest.startsWith(leadPrefix)) {
-      const boundary = rest.search(/[。！？!?]/);
-      if (boundary !== -1 && boundary <= cleanTitle.length + 12) {
-        rest = rest.slice(boundary + 1).replace(/^[。！？!?:：，,;；\s…\-—]+/, '').trim();
-      }
-    }
-  }
-  return rest.length >= 12 ? rest : cleanText;
-}
-
 const BOILERPLATE_PATTERNS = [
   /由公开频道动态自动提炼摘要与要点[，,]?\s*不搬运长篇原文或广告内容[。.]?/giu,
   /点击(?:右下角|底部)[「『]?(?:前往)?原帖[」』]?查看(?:该频道完整动态上下文|完整原帖|完整原文|开发者讨论)[。.]?/giu,
@@ -125,10 +106,11 @@ function stripChannelFooters(text) {
   );
   out = out.replace(/(?:\s*[·•|｜]?\s*)?投稿\s+频道[\s\S]*$/iu, '');
   out = out.replace(
-    /\s*(?:官方)?(?:群组|频道|标签|交流群|投稿|商务|赞助)\s*[:：]\s*(?:@\S+|#\S+)(?:\s*(?:(?:官方)?(?:群组|频道|标签|交流群|投稿|商务|赞助)\s*[:：]\s*)?(?:@\S+|#\S+))*[\s….\u2026]*$/giu,
+    /\s*(?:官方)?(?:群组|频道|标签|交流群|讨论组|投稿|商务|赞助|联系\/广告合作)\s*[:：]?\s*(?:@\S+|#\S+)(?:\s*(?:(?:官方)?(?:群组|频道|标签|交流群|讨论组|投稿|商务|赞助)\s*[:：]\s*)?(?:@\S+|#\S+))*[\s….\u2026]*$/giu,
     ''
   );
-  out = out.replace(/\s+(?:标签|频道|群组|官方群组)\s*[:：]\s*[\s\S]*$/iu, '');
+  out = out.replace(/\s+(?:标签|频道|群组|官方群组|讨论组)\s*[:：]\s*[\s\S]*$/iu, '');
+  out = out.replace(/\s*@(?:WidgetPlusBot|JianjiaoQun|me888888888888|imbbbbbbbbbbb)\S*/giu, '');
   out = out.replace(/\s+via\s+[\w\u4e00-\u9fa5@_-]+\s*$/iu, '');
   out = out.replace(/(?:\s+(?:@[A-Za-z0-9_]{4,}|#[\w\u4e00-\u9fa5_-]+)){2,}[\s….\u2026]*$/u, '');
   out = out.replace(/(?:\s*#\S+)+\s*$/u, '');
@@ -150,28 +132,87 @@ function stripBoilerplateText(text) {
     .trim();
 }
 
-function summarizePostText(rawText) {
-  const clean = stripChannelFooters(
-    stripEmoji(rawText.replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim())
-  );
-  const sentences = clean
-    .split(/(?<=[。！？!?])/)
-    .map((s) => stripChannelFooters(s.trim()))
-    .filter((s) => s.length >= 6);
+function parseTelegramHtmlToLines(rawHtml) {
+  let html = String(rawHtml || '')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<tg-emoji[\s\S]*?<\/tg-emoji>/gi, ' ')
+    .replace(/<i\s+class="emoji"[\s\S]*?<\/i>/gi, ' ')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(?:p|div|li|h[1-6]|tr)>/gi, '\n')
+    .replace(/<[^>]+>/g, '');
 
-  const first = sentences[0] || clean.slice(0, 48);
-  const title = first.replace(/[。！？!?]+$/, '').slice(0, 48) || '频道快讯';
+  let text = stripEmoji(decodeHtmlEntities(html))
+    .replace(/\r\n/g, '\n')
+    .replace(/\u00a0/g, ' ');
 
-  let body = '';
-  if (sentences.length >= 2) {
-    body = sentences.slice(1).join(' ').trim();
-  } else {
-    body = clean.slice(title.length).replace(/^[。！？!?:：，,;；\s…\-—]+/, '').trim();
+  if (!text.includes('\n') && / {2,}/.test(text)) {
+    text = text.replace(/ {2,}/g, '\n');
   }
-  body = stripBoilerplateText(stripChannelFooters(stripLeadingTitle(body, title)));
-  const fullDetail = (body && body.length >= 12 ? body : clean !== first ? clean : '').slice(0, 1600);
-  const summary = fullDetail.slice(0, 140);
-  return { title, summary, detail: fullDetail };
+
+  const lines = [];
+  for (const rawLine of text.split('\n')) {
+    let line = rawLine.replace(/https?:\/\/\S+/g, '').replace(/[ \t]+/g, ' ').trim();
+    if (!line) continue;
+    line = stripChannelFooters(line);
+    if (!line) continue;
+    // Skip hashtag-only lines or pure channel promo lines
+    if (/^(?:#[\w\u4e00-\u9fa5_-]+\s*)+$/u.test(line)) continue;
+    if (/^(?:联系\/广告合作|讨论组|频道|群组|官方群组|投稿|商务合作)\b/iu.test(line)) continue;
+    if (/^(?:NYT|WSJ|Reuters|Bloomberg|NHK\s*ニュース|新浪财经|纽约时报\s*\|\s*欧盟新闻稿|cryptography-letter\.ai)$/iu.test(line)) {
+      continue;
+    }
+    line = line.replace(/^[▎▍▌▋▊▉•·▪▸►▶\-—\s]+/u, '').trim();
+    if (!line) continue;
+    lines.push(line);
+  }
+  return lines;
+}
+
+function splitTelegramTitleAndBody(rawHtml) {
+  const lines = parseTelegramHtmlToLines(rawHtml);
+  if (lines.length === 0) return { title: '', summary: '', detail: '' };
+
+  let title = '';
+  let bodyLines = [];
+  const first = lines[0];
+
+  if (first.length <= 96) {
+    title = first.replace(/[。！!]+$/, '').trim();
+    bodyLines = lines.slice(1);
+  } else {
+    // Cut only at a natural boundary (sentence end, or short lead headline before space) — never mid-word!
+    const sentMatch = first.slice(0, 96).match(/^(.{12,}?[。！？!?])\s*([\s\S]*)$/);
+    const leadMatch = !sentMatch
+      ? first.slice(0, 96).match(/^([^\s。！？!?，,]{4,28})\s+([\s\S]{20,})$/)
+      : null;
+    if (sentMatch?.[1]) {
+      title = sentMatch[1].replace(/[。！!]+$/, '').trim();
+      bodyLines = [first.slice(sentMatch[1].length).trim(), ...lines.slice(1)].filter(Boolean);
+    } else if (leadMatch?.[1]) {
+      title = leadMatch[1].trim();
+      bodyLines = [first.slice(leadMatch[1].length).trim(), ...lines.slice(1)].filter(Boolean);
+    } else {
+      title = first;
+      bodyLines = lines.slice(1);
+    }
+  }
+
+  // Drop empty lines and trailing standalone "GitHub" link captions left after URL stripping
+  const cleanedBodyLines = bodyLines
+    .map((l) => l.replace(/\s+(?:主页|官网)\s+GitHub$/i, '').replace(/\s+(?:主页|官网|GitHub)$/i, '').trim())
+    .filter((l) => l.length > 0 && !/^(?:GitHub|原文|查看原文|链接|主页|官网)$/i.test(l));
+  const fullDetail = stripBoilerplateText(cleanedBodyLines.join('\n\n')).slice(0, 2400);
+  // Restore paragraph breaks if stripBoilerplateText flattened them
+  const preservedDetail = cleanedBodyLines
+    .map((l) => stripBoilerplateText(l))
+    .filter(Boolean)
+    .join('\n\n')
+    .slice(0, 2400);
+
+  const detail = preservedDetail || fullDetail;
+  const summary = detail.slice(0, 140);
+  return { title, summary, detail };
 }
 
 function extractTelegramAvatar(html, fallbackAvatar) {
@@ -211,7 +252,7 @@ async function fetchTelegramSource(srcCfg, excludeKeywords, cachedItems) {
       if (plain.length < 18) continue;
       if (hasBlockedKeyword(plain, excludeKeywords)) continue;
 
-      const { title, summary, detail } = summarizePostText(plain);
+      const { title, summary, detail } = splitTelegramTitleAndBody(textMatch[1]);
       if (!title) continue;
 
       rawItems.push({
@@ -231,8 +272,15 @@ async function fetchTelegramSource(srcCfg, excludeKeywords, cachedItems) {
     }
   }
 
-  // Merge newly fetched items with cached history for a rolling window of `limit` items
-  const combined = [...rawItems, ...(Array.isArray(cachedItems) ? cachedItems : [])];
+  // Live freshly parsed items ALWAYS overwrite cached items with the same id
+  const byId = new Map();
+  for (const item of Array.isArray(cachedItems) ? cachedItems : []) {
+    if (item?.id) byId.set(item.id, item);
+  }
+  for (const item of rawItems) {
+    byId.set(item.id, item);
+  }
+  const combined = [...byId.values()];
   combined.sort(
     (a, b) =>
       String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')) ||
@@ -245,6 +293,7 @@ async function fetchTelegramSource(srcCfg, excludeKeywords, cachedItems) {
     if (!item?.title || !item?.id) continue;
     const key = String(item.title).toLowerCase();
     if (seen.has(key) || seen.has(item.id)) continue;
+    if (hasBlockedKeyword(`${item.title} ${item.detail || item.summary || ''}`, excludeKeywords)) continue;
     seen.add(key);
     seen.add(item.id);
     deduped.push({
@@ -565,6 +614,24 @@ async function main() {
     });
 
     summaryStats.push(`${srcCfg.shortName || srcCfg.id}:${cleanItems.length}`);
+  }
+
+  const optionalIdSet = new Set(
+    sourcesManifest.filter((s) => s.group === 'optional').map((s) => s.id)
+  );
+  const extraDir = path.join(DATA_DIR, 'feed', 'extra');
+  try {
+    const files = await readdir(extraDir);
+    for (const file of files) {
+      if (!file.endsWith('.json')) continue;
+      const baseId = file.slice(0, -5);
+      if (!optionalIdSet.has(baseId)) {
+        await unlink(path.join(extraDir, file));
+        console.log(`[sync-feed] removed stale optional shard ${file}`);
+      }
+    }
+  } catch {
+    // Ignore if extraDir does not exist yet
   }
 
   await writeJsonPretty(feedLatestPath, {

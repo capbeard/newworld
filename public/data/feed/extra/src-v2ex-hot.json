@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T10:28:31.746Z",
+  "updatedAt": "2026-12-19T10:55:09.611Z",
   "sourceId": "src-v2ex-hot",
   "items": [
     {
@@ -87,31 +87,10 @@
       "publishedAt": "2026-12-19T03:06:38.000Z"
     },
     {
-      "id": "v2ex-hot-1265791",
-      "category": "news",
-      "sourceId": "src-v2ex-hot",
-      "rank": 5,
-      "title": "6.3 Astra 是真的让我觉得 AGI 临近了",
-      "summary": "他给我的感觉就是在高精度视觉视频 + 长程推理 + 实时音频识别都突破到一个临界点以后，三个能力在一个模型身上有机的融合后，真正开始解决现实世界的复杂问题了。我们看到的听音识字、推理马赛克、圆明园恢复等等都是融合带来的突破。单纯说推理能力，",
-      "detail": "他给我的感觉就是在高精度视觉视频 + 长程推理 + 实时音频识别都突破到一个临界点以后，三个能力在一个模型身上有机的融合后，真正开始解决现实世界的复杂问题了。我们看到的听音识字、推理马赛克、圆明园恢复等等都是融合带来的突破。单纯说推理能力，从我 coding 体感上跟 neon 差别不大。",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265791"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "21 评",
-      "popularityScore": 925,
-      "publishedAt": "2026-12-18T10:41:54.000Z"
-    },
-    {
       "id": "v2ex-hot-1265863",
       "category": "news",
       "sourceId": "src-v2ex-hot",
-      "rank": 6,
+      "rank": 5,
       "title": "你们的 Claude 日常够用嘛",
       "summary": "自从开通了 Claude、发现经常不够用啊、每天都在等额度恢复 ``` Accounts: 1 xxx@xxx.com ACTIVE · Max 5x ├ 5h: ───────────────────────────┃── 0% ├ 7d",
       "detail": "自从开通了 Claude、发现经常不够用啊、每天都在等额度恢复 ``` Accounts: 1 xxx@xxx.com ACTIVE · Max 5x ├ 5h: ───────────────────────────┃── 0% ├ 7d: ━━━━━━━━━━━━━━━━━━━━━━━━━━━┃━━ 100% resets Dec 22 21:00 in 3d 9h └ Fable: ───────────────────────────┃── 0% resets Dec 22 21:00 in 3d 9h 2 xxx@xxx.com · Pro ├ 5h: ───────────────────────────┃── 0% └ 7d: ━━━━━━━━━━━━━━━━━━━━━━━━━━━┃━━ 100% resets 16:00 in 4h 20m 3 xxx@xxx.com · Pro ├ 5h: ───────────────────────────┃── 0% └ 7d: ━━━━━━━━━━━━━━━━━━━━━━━━━━━┃━━ 100% resets Dec 20 06:00 in 18h 20m ```",
@@ -132,7 +111,7 @@
       "id": "v2ex-hot-1265865",
       "category": "news",
       "sourceId": "src-v2ex-hot",
-      "rank": 7,
+      "rank": 6,
       "title": "购买美区礼品卡不用的时候不要兑换在 apple 账号中，因为账号被封，钱就没了",
       "summary": "前几周要搞 claude 订阅，买了美区静态住宅 ip，又买了 50 刀礼品卡，想着开 claude 和 gpt，gemini 都要用钱，所以多买点，接着就兑换到账号里了。 后面开通 claude，用了 1 小时就被封了，于是就申请了退款，",
       "detail": "前几周要搞 claude 订阅，买了美区静态住宅 ip，又买了 50 刀礼品卡，想着开 claude 和 gpt，gemini 都要用钱，所以多买点，接着就兑换到账号里了。 后面开通 claude，用了 1 小时就被封了，于是就申请了退款，过了几天美区 apple 账号就被封了，现在钱没了，心态被搞的难受 ![图 1 账户恢复页面](https://apple-account-screenshots.app.workbuddy.host/apple-reactivation.png?sharecode=FIR2DNXKS7) ![图 2 账户设置页](https://apple-account-screenshots.app.workbuddy.host/apple-account-settings.jpg?sharecode=FIR2DNXKS7)",
@@ -148,6 +127,26 @@
       "heatLabel": "16 评",
       "popularityScore": 800,
       "publishedAt": "2026-12-19T02:51:13.000Z"
+    },
+    {
+      "id": "v2ex-hot-1265837",
+      "category": "news",
+      "sourceId": "src-v2ex-hot",
+      "rank": 7,
+      "title": "agent 开发就跟最开始的提示词工程一样搞笑",
+      "summary": "RT,大模型发展这么快这种快餐职业真的能长久吗",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265837"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "15 评",
+      "popularityScore": 775,
+      "publishedAt": "2026-12-18T16:59:58.000Z"
     }
   ]
 }

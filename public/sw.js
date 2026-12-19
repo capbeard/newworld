@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nw-cache-v28';
+const CACHE_NAME = 'nw-cache-v29';
 const APP_SHELL = [
   '/',
   '/apps',

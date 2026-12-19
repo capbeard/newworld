@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T10:28:31.746Z",
+  "updatedAt": "2026-12-19T10:55:09.611Z",
   "archives": [],
   "items": [
     {
@@ -192,386 +192,6 @@
       "sourceType": "rss",
       "popularityScore": 1200,
       "publishedAt": "2026-12-16T07:04:29.000Z"
-    },
-    {
-      "id": "src-52pojie-dc90852f6a71",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 1,
-      "title": "A4台历生成器V1.0 - 全年导出,一键打印",
-      "summary": "作者 CodeXX",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 3100,
-      "publishedAt": "2026-12-19T10:28:33.876Z"
-    },
-    {
-      "id": "src-52pojie-95cd43974a6b",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 2,
-      "title": "2000积分写的英语单词学习软件",
-      "summary": "作者 drwang2012",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 3000,
-      "publishedAt": "2026-12-19T10:28:33.876Z"
-    },
-    {
-      "id": "src-52pojie-0456c1a9ee4b",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 3,
-      "title": "全能下载工具Motrix v2.6.1",
-      "summary": "作者 心开始の未来",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 2900,
-      "publishedAt": "2026-12-19T10:28:33.876Z"
-    },
-    {
-      "id": "src-52pojie-27df92d49527",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 4,
-      "title": "图片PDF扫描件批量矫正倾斜工具",
-      "summary": "作者 Lss666888",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 2800,
-      "publishedAt": "2026-12-19T10:28:33.876Z"
-    },
-    {
-      "id": "src-52pojie-25c5241e16d0",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 5,
-      "title": "PDF 密码移除工具 v1.3.0",
-      "summary": "作者 TunnyCheung",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 2700,
-      "publishedAt": "2026-12-19T10:28:33.876Z"
-    },
-    {
-      "id": "src-52pojie-078cbfaeefcc",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 6,
-      "title": "视频号下载器V1.03",
-      "summary": "作者 zlufeng",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 2600,
-      "publishedAt": "2026-12-19T10:28:33.876Z"
-    },
-    {
-      "id": "src-52pojie-0a457b09ad99",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 7,
-      "title": "柠檬刷题 — 本地离线题库软件",
-      "summary": "作者 qiaofei",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 2400,
-      "publishedAt": "2026-12-19T10:28:33.876Z"
-    },
-    {
-      "id": "src-52pojie-b90499cf00d4",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 8,
-      "title": "【2026-12-15更新】【免越狱】iOS任意版本号APP下载v8.5",
-      "summary": "作者 Time丨Brand",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 2300,
-      "publishedAt": "2026-12-19T10:28:33.876Z"
-    },
-    {
-      "id": "src-52pojie-6d7631779834",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 9,
-      "title": "电脑接力打印：手机扫码把 PDF / 图片发到电脑打印",
-      "summary": "作者 打酱油的笨小孩",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 2200,
-      "publishedAt": "2026-12-19T10:28:33.876Z"
-    },
-    {
-      "id": "src-52pojie-5f7f4074abf4",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 10,
-      "title": "A机使用B机屏幕做第二屏",
-      "summary": "作者 sunbeat",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 2100,
-      "publishedAt": "2026-12-19T10:28:33.876Z"
-    },
-    {
-      "id": "src-52pojie-94ce63699c1b",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 11,
-      "title": "WinRAR 7.30_x64 简体中文汉化正式版",
-      "summary": "作者 映梓",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 2000,
-      "publishedAt": "2026-12-19T10:28:33.876Z"
-    },
-    {
-      "id": "src-52pojie-1d7dbc727f53",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 12,
-      "title": "PDF工具箱合并分割压缩转换文档图片水印等功能不到1M",
-      "summary": "作者 vov5601",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 1900,
-      "publishedAt": "2026-12-19T10:28:33.876Z"
-    },
-    {
-      "id": "src-52pojie-3a7158c2402a",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 13,
-      "title": "电视TV软件TVBee助手 v1.0.0",
-      "summary": "作者 科技小白兔",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 1800,
-      "publishedAt": "2026-12-19T10:28:33.876Z"
-    },
-    {
-      "id": "src-52pojie-56b2b3e92582",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 14,
-      "title": "Everything 1.5.0.1426b 简体中文完全汉化绿色版(高亮搜索关键词)",
-      "summary": "作者 映梓",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 1700,
-      "publishedAt": "2026-12-19T10:28:33.876Z"
-    },
-    {
-      "id": "src-52pojie-d6afe0a0ae84",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 15,
-      "title": "手机自动点击器 v2.2",
-      "summary": "作者 caoyisheng",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 1600,
-      "publishedAt": "2026-12-19T10:28:33.876Z"
-    },
-    {
-      "id": "src-52pojie-ebb3a7b86a5d",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 16,
-      "title": "VMProtect Ultimate3.12.0.2889",
-      "summary": "作者 1241039461",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 1500,
-      "publishedAt": "2026-12-19T10:28:33.876Z"
-    },
-    {
-      "id": "src-52pojie-cc95098b4a46",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 17,
-      "title": "一款轻量运维小工具",
-      "summary": "作者 hfol85",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 1400,
-      "publishedAt": "2026-12-19T10:28:33.876Z"
-    },
-    {
-      "id": "src-52pojie-2453e2b2bced",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 18,
-      "title": "C盘清理助手v3",
-      "summary": "作者 SevenAge",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 1300,
-      "publishedAt": "2026-12-19T10:28:33.876Z"
-    },
-    {
-      "id": "src-52pojie-b7794f131016",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 19,
-      "title": "青蛙截图OCR v1.2.0 - 截图/标注/OCR/翻译/长截图/录屏，700KB 单文件",
-      "summary": "作者 淹死的青蛙",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 1200,
-      "publishedAt": "2026-12-19T10:28:33.876Z"
-    },
-    {
-      "id": "src-52pojie-ed9b758dc46d",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 20,
-      "title": "系统优化维护清理工具 MangoDisk v3.0.1",
-      "summary": "作者 心开始の未来",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 1100,
-      "publishedAt": "2026-12-19T10:28:33.876Z"
     },
     {
       "id": "rss-rss-iplaysoft-28171980fe52",
@@ -897,538 +517,945 @@
       "publishedAt": "2026-10-29T20:51:27.000Z"
     },
     {
-      "id": "tg-zaihuapd-45870",
+      "id": "src-52pojie-dc90852f6a71",
       "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "DeepSeek 开放 Security 模型 API 申请，要求企业实缴注册资本不低于 100",
-      "summary": "调用价格与 deepseek-flash 相同，单账号总并发上限为 5000。 申请须知称，申请方需说明如何落实实名制；出现账号外借、转售等违规，DeepSeek 有权扣除保证金或撤销许可。 模型思维链已加密。",
+      "sourceId": "src-52pojie",
+      "rank": 1,
+      "title": "A4台历生成器V1.0 - 全年导出,一键打印",
+      "summary": "作者 CodeXX",
       "sources": [
         {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45870"
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 17200,
-      "heatLabel": "17.2K",
-      "popularityScore": 17200,
-      "publishedAt": "2026-12-18T17:24:26+00:00",
-      "rank": 1
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 3100,
+      "publishedAt": "2026-12-19T10:55:11.925Z"
     },
     {
-      "id": "tg-zaihuapd-45863",
+      "id": "src-52pojie-95cd43974a6b",
       "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "北海道东方海域发生 7.2 级地震，别海町最大震度 5 强 NHK 报道，北京时间 12 月 1",
-      "summary": "NHK 称，日本沿岸可能出现轻微海面变动，但不必担心受灾。 NHK ニュース",
+      "sourceId": "src-52pojie",
+      "rank": 2,
+      "title": "2000积分写的英语单词学习软件",
+      "summary": "作者 drwang2012",
       "sources": [
         {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45863"
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 17200,
-      "heatLabel": "17.2K",
-      "popularityScore": 17200,
-      "publishedAt": "2026-12-18T13:42:45+00:00",
-      "rank": 2
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 3000,
+      "publishedAt": "2026-12-19T10:55:11.925Z"
     },
     {
-      "id": "tg-zaihuapd-45868",
+      "id": "src-52pojie-0456c1a9ee4b",
       "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Anthropic 在 GitHub 开源 Rust 风格语言 Rattle, 目标调试构建比 ",
-      "summary": "Rattle 主打端到端验证,可一直验证到目标处理器上运行的可执行字节。 项目称,目标是调试构建比 Rust 快 10 倍,增量模式下从修改到生成二进制不到 100 毫秒。 GitHub",
+      "sourceId": "src-52pojie",
+      "rank": 3,
+      "title": "全能下载工具Motrix v2.6.1",
+      "summary": "作者 心开始の未来",
       "sources": [
         {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45868"
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 16600,
-      "heatLabel": "16.6K",
-      "popularityScore": 16600,
-      "publishedAt": "2026-12-18T16:29:15+00:00",
-      "rank": 3
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 2900,
+      "publishedAt": "2026-12-19T10:55:11.925Z"
     },
     {
-      "id": "tg-zaihuapd-45864",
+      "id": "src-52pojie-27df92d49527",
       "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "英伟达要求核查下游客户并上报疑似出口管制违规 英伟达要求租用其芯片的云公司上报疑似出口管制违规,",
-      "summary": "文件是在美国 11 月 19 日生效的限制中国企业远程访问先进 AI 芯片的规则之后提供的。 黄仁勋 12 月 3 日在参议院作证时称,芯片商几乎不可能知道芯片在数层之后由谁使用。 TNW | Nvidia",
+      "sourceId": "src-52pojie",
+      "rank": 4,
+      "title": "图片PDF扫描件批量矫正倾斜工具",
+      "summary": "作者 Lss666888",
       "sources": [
         {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45864"
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 16500,
-      "heatLabel": "16.5K",
-      "popularityScore": 16500,
-      "publishedAt": "2026-12-18T14:24:50+00:00",
-      "rank": 4
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 2800,
+      "publishedAt": "2026-12-19T10:55:11.925Z"
     },
     {
-      "id": "tg-zaihuapd-45865",
+      "id": "src-52pojie-25c5241e16d0",
       "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Kimi 将发首款 Flash 模型，完成平头哥等国产芯片推理适配 据《晚点 LatePost》",
-      "summary": "该模型激活参数仅为旗舰 K3.1 Pro（总参数 2.8 万亿、激活参数 1040 亿）的几分之一，旨在对标 DeepSeek 同类模型的推理速度与低成本，并尽可能保留 K3 的核心能力。 新款 Flash 模型已完成阿里平头哥等国产芯片的推理适配，也可在英伟达 H 系列芯片上高",
-      "detail": "该模型激活参数仅为旗舰 K3.1 Pro（总参数 2.8 万亿、激活参数 1040 亿）的几分之一，旨在对标 DeepSeek 同类模型的推理速度与低成本，并尽可能保留 K3 的核心能力。 新款 Flash 模型已完成阿里平头哥等国产芯片的推理适配，也可在英伟达 H 系列芯片上高效运行，从而腾出更多 B 系列算力用于训练下一代旗舰模型。",
+      "sourceId": "src-52pojie",
+      "rank": 5,
+      "title": "PDF 密码移除工具 v1.3.0",
+      "summary": "作者 TunnyCheung",
       "sources": [
         {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45865"
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 16100,
-      "heatLabel": "16.1K",
-      "popularityScore": 16100,
-      "publishedAt": "2026-12-18T15:25:15+00:00",
-      "rank": 5
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 2700,
+      "publishedAt": "2026-12-19T10:55:11.925Z"
     },
     {
-      "id": "tg-zaihuapd-45866",
+      "id": "src-52pojie-078cbfaeefcc",
       "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Google 发布 Gemini Helium，面向高吞吐量与多步骤任务 Google 发布 G",
-      "summary": "Google 称，在默认思考设置下，Helium 达到 Hydrogen 的最高智能水平，同时输出 token 减少逾 40%；内部实时编程测试中，中等思考模式成本预计降低 20% 至 30%。 Helium 定价为每百万输入 token 1.50 美元、每百万输出 token ",
-      "detail": "Google 称，在默认思考设置下，Helium 达到 Hydrogen 的最高智能水平，同时输出 token 减少逾 40%；内部实时编程测试中，中等思考模式成本预计降低 20% 至 30%。 Helium 定价为每百万输入 token 1.50 美元、每百万输出 token 7.50 美元，支持 100 万 token 上下文窗口，今日起在 Gemini API、Google AI Studio、Google Antigravity、面向企业的 Gemini、Gemini 应用及 Google AI Pro 与 Ultra 订阅用户中开放。 Google",
+      "sourceId": "src-52pojie",
+      "rank": 6,
+      "title": "视频号下载器V1.03",
+      "summary": "作者 zlufeng",
       "sources": [
         {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45866"
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 16000,
-      "heatLabel": "16K",
-      "popularityScore": 16000,
-      "publishedAt": "2026-12-18T15:49:51+00:00",
-      "rank": 6
-    },
-    {
-      "id": "tg-zaihuapd-45869",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "LongCat-2.5 发布：1.6 万亿参数原生多模态模型 LongCat 团队发布 Long",
-      "summary": "模型把视觉信号编码为多级离散 token，与文本统一处理，可完成视觉编程等任务。 官网已可试用并接入 API，GitHub 与 HuggingFace 版本尚未开放。 LongCat",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45869"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 15900,
-      "heatLabel": "15.9K",
-      "popularityScore": 15900,
-      "publishedAt": "2026-12-18T17:04:15+00:00",
-      "rank": 7
-    },
-    {
-      "id": "tg-zaihuapd-45867",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "OpenAI 发布 GPT-Live-1.2，ChatGPT 语音支持全双工实时视频 OpenA",
-      "summary": "Plus、Pro、Business 和 Enterprise 用户默认使用该模型，视频与屏幕共享在 iOS 和 Android 上提供。 Free 和 Go 用户默认使用 GPT-Live-1.2 Quip。 开发者可在 API 中使用该模型及视频功能。 ChatGPT 新增 1",
-      "detail": "Plus、Pro、Business 和 Enterprise 用户默认使用该模型，视频与屏幕共享在 iOS 和 Android 上提供。 Free 和 Go 用户默认使用 GPT-Live-1.2 Quip。 开发者可在 API 中使用该模型及视频功能。 ChatGPT 新增 15 种语音，总计 41 种。 OpenAI",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45867"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 15800,
-      "heatLabel": "15.8K",
-      "popularityScore": 15800,
-      "publishedAt": "2026-12-18T16:03:55+00:00",
-      "rank": 8
-    },
-    {
-      "id": "tg-zaihuapd-45872",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "工信部等三部门联合调查有关车辆刹车踏板支架断裂问题 针对网络反映的“尊界 V800 汽车刹车踏板",
-      "summary": "有关情况将及时公布。 新华社 尊界汽车发布声明，称积极响应、完全服从并将全力配合工信部等三部门联合调查组有关车辆刹车踏板支架断裂问题的调查工作，坚决维护消费者合法权益，坚决维护新能源汽车产业发展大局。",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45872"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 14900,
-      "heatLabel": "14.9K",
-      "popularityScore": 14900,
-      "publishedAt": "2026-12-19T01:10:33+00:00",
-      "rank": 9
-    },
-    {
-      "id": "tg-zaihuapd-45871",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "2027 年全国硕士研究生招生考试今日开始，我们一“研”为定",
-      "summary": "",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45871"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 14000,
-      "heatLabel": "14K",
-      "popularityScore": 14000,
-      "publishedAt": "2026-12-19T00:46:07+00:00",
-      "rank": 10
-    },
-    {
-      "id": "tg-zaihuapd-45874",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Anthropic 否认训练 Claude 破坏用户工作，承认曾隐形设限 Anthropic 回",
-      "summary": "针对网上流传的过时 Fable 5 系统卡截图，Anthropic 说明，Fable 5 在 6 月上线曾对部分大模型研究请求加了不可见限制，这是一个错误，已于 6 月 10 日撤销。 现在这类请求会被明确拒绝或回退，并向用户显示提示。 Anthropic 确认训练 Fable ",
-      "detail": "针对网上流传的过时 Fable 5 系统卡截图，Anthropic 说明，Fable 5 在 6 月上线曾对部分大模型研究请求加了不可见限制，这是一个错误，已于 6 月 10 日撤销。 现在这类请求会被明确拒绝或回退，并向用户显示提示。 Anthropic 确认训练 Fable 5.2 时把大模型研究能力定在接近 Opus 5.5…",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45874"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 13400,
-      "heatLabel": "13.4K",
-      "popularityScore": 13400,
-      "publishedAt": "2026-12-19T02:45:55+00:00",
-      "rank": 11
-    },
-    {
-      "id": "tg-zaihuapd-45875",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Grok Build 云端智能体新增 macOS 虚拟机，可在 Xcode 中构建并测试 iOS",
-      "summary": "智能体可在 Xcode 中构建 iOS 应用，在模拟器中测试，并为 PR 录制演示视频。 官方演示中，智能体基于 Grok 4.7 High Fast 完成了一个免运费结账流程的构建与验证。 Grok Build",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45875"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 12500,
-      "heatLabel": "12.5K",
-      "popularityScore": 12500,
-      "publishedAt": "2026-12-19T03:34:02+00:00",
-      "rank": 12
-    },
-    {
-      "id": "tg-zaihuapd-45876",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "OpenAI 模型 28 小时从零写出内核，达峰值 97% OpenAI 公布了与芯片公司 Et",
-      "summary": "新硅片内核开发历来需要摸透硬件、消耗工程师工时。 拿到架构文档后，模型从零写出 Kimi-K3 Gated MLA 内核，28 小时优化到 roofline 的 97%。 在已调好的 Kimi-K3 上，模型用 30 小时把单芯片 prefill 吞吐提高 14.2%，输出余弦相",
-      "detail": "新硅片内核开发历来需要摸透硬件、消耗工程师工时。 拿到架构文档后，模型从零写出 Kimi-K3 Gated MLA 内核，28 小时优化到 roofline 的 97%。 在已调好的 Kimi-K3 上，模型用 30 小时把单芯片 prefill 吞吐提高 14.2%，输出余弦相似度超 0.999。 DeepSeek-V3.1 671B 解码在并发 1、16、256 下分别提升 27%、49%、116%。 Kimi KDA Decode 内核在并发 8 时提升 21.25%。 OpenAI",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45876"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 11900,
-      "heatLabel": "11.9K",
-      "popularityScore": 11900,
-      "publishedAt": "2026-12-19T04:18:55+00:00",
-      "rank": 13
-    },
-    {
-      "id": "tg-zaihuapd-45879",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "完美邮箱宣布将于 2027 年 1 月 18 日停止全部产品与服务 完美邮箱（@88.com）运",
-      "summary": "公告称，用户需在此前自行导出邮件、通讯录等数据，逾期可在 3 月 18 日前联系客服申请协助，退款和靓号事宜也须在此前办理。 运营方没有公布替代产品计划。",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45879"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 11400,
-      "heatLabel": "11.4K",
-      "popularityScore": 11400,
-      "publishedAt": "2026-12-19T05:44:48+00:00",
-      "rank": 14
-    },
-    {
-      "id": "tg-zaihuapd-45881",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "ChatGPT Windows 桌面应用上线 Skydive，Plus 和 Business S",
-      "summary": "官方称，当天起向 Windows 和 Mac 上的 Plus 与 Business Standard 用户推送限时试用，每周最多 1 小时，免费且不占用套餐用量，截至明年 1 月 2 日。 官方没有公布 Skydive 的具体功能。 ChatGPT…",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45881"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 11300,
-      "heatLabel": "11.3K",
-      "popularityScore": 11300,
-      "publishedAt": "2026-12-19T06:32:18+00:00",
-      "rank": 15
-    },
-    {
-      "id": "tg-zaihuapd-45877",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "苹果将 iPhone 6s Plus 和 iPhone XS Max 列入过时产品名单 苹果 1",
-      "summary": "按苹果的规则，产品停售五年后进入复古名单，七年后进入过时名单。 尺寸较小的 iPhone 6s 和 iPhone XS 因销售时间更长，目前仍在复古名单上，苹果门店和授权服务商在有配件时仍可维修。 MacRumors",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45877"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 11300,
-      "heatLabel": "11.3K",
-      "popularityScore": 11300,
-      "publishedAt": "2026-12-19T05:03:55+00:00",
-      "rank": 16
-    },
-    {
-      "id": "tg-zaihuapd-45878",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "英伟达董事会致信美国国会称，黄仁勋复职是因为没有明显的接任人选 英伟达董事会在致参议员布克的信中",
-      "summary": "信中说，董事会在黄仁勋 11 月 11 日辞职后一天开始与特朗普政府接触，11 月 12 日至 16 日与国家情报总监克莱顿、财政部长贝森特交谈。 11 月 22 日，董事会代表得到副总统万斯的国家安全顾问西姆斯答复，称复职不构成国家安全风险，董事会当天决定复职。 Slashdo",
-      "detail": "信中说，董事会在黄仁勋 11 月 11 日辞职后一天开始与特朗普政府接触，11 月 12 日至 16 日与国家情报总监克莱顿、财政部长贝森特交谈。 11 月 22 日，董事会代表得到副总统万斯的国家安全顾问西姆斯答复，称复职不构成国家安全风险，董事会当天决定复职。 Slashdot",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45878"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 11000,
-      "heatLabel": "11K",
-      "popularityScore": 11000,
-      "publishedAt": "2026-12-19T05:34:55+00:00",
-      "rank": 17
-    },
-    {
-      "id": "tg-zaihuapd-45880",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "腾讯 WorkBuddy 内置模型接入阿里 Qwen4-Max，订阅用户优先调用 腾讯 Work",
-      "summary": "该模型拥有 2.4 万亿参数，具备原生视觉能力，支持百万 token 上下文窗口。 因资源紧张，目前订阅用户优先调用，腾讯称有资源后将逐步向所有用户开放。 界面显示，Qwen4-Max 消耗速度为 0.53 倍率。",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45880"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 10700,
-      "heatLabel": "10.7K",
-      "popularityScore": 10700,
-      "publishedAt": "2026-12-19T06:25:29+00:00",
-      "rank": 18
-    },
-    {
-      "id": "tg-zaihuapd-45882",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "三部门联合调查组发布“尊界 V800 事件”调查结果：制动踏板“结构强度设计”存在问题，江淮将依",
-      "summary": "结果显示，制动踏板“结构强度设计”存在问题，是导致此次断裂的原因。 江淮汽车已对相关制动踏板总成支架进行了设计改进和试验验证，制定了尊界V800等车型召回方案，将履行召回法定义务。 人民日报 更新：江淮汽车称诚恳接受调查结论，立即启动召回工作。",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45882"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 6930,
-      "heatLabel": "6.9K",
-      "popularityScore": 6930,
-      "publishedAt": "2026-12-19T09:00:17+00:00",
-      "rank": 19
-    },
-    {
-      "id": "tg-me888888888888-10499",
-      "category": "news",
-      "sourceId": "tg-xsbb",
-      "title": "▎轻哩 Lilite 又一款第三方哔哩哔哩客户端",
-      "summary": "据作者介绍，App 使用 Swift 原生开发，采用了 iOS 26 的「液态玻璃」组件 软件界面走简洁路线，操作体验也尽量贴近官方客户端。 目前代码开源且仅支持侧载安装，作者正在为上架 App Store 做准备。 想尝鲜的朋友，可以先侧载试试～",
-      "sources": [
-        {
-          "id": "tg-xsbb",
-          "name": "小声逼逼",
-          "url": "https://t.me/me888888888888/10499"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/XAuNHW3H9cHS3qXHcbnys7he1Sit1waHsIgFqR_CxjCqOdkddzG6DjBJGvjFgdu65mzgw36l-DaUYZB0GPe10jQ5xHlHrrBtN9W5MEC7Tfhrx6QSJvUHqYODASqMd3bzPK7PyVjNY-egQRfds3WbDJ2ToYYfoJfSjg72GYhR8-tRHQxETU7PW5OsmJ05Sp_2jWZVZVwnINcAahvmR8qjAicWD289xrYM4lOgY2KmIvEKDaJWGQW_l9ThwFIqbQ887vuu93Omz8ZVhXsE2SQR6C8QtEXYQ1b3bQ1UMYjz5rollarhD4qWLhp5_S06b3u3pc-v1MT-E0VmuqIWyFb44g.jpg",
-      "sourceType": "telegram",
-      "views": 7900,
-      "heatLabel": "7.9K",
-      "popularityScore": 7900,
-      "publishedAt": "2026-12-17T06:31:27+00:00",
-      "rank": 1
-    },
-    {
-      "id": "tg-me888888888888-10505",
-      "category": "news",
-      "sourceId": "tg-xsbb",
-      "title": "▎苹果收紧账户换区 据IT之家消息称，苹果今日更新了 Apple 支持页面，Apple 账户切换",
-      "summary": "从 2027 年 1 月 21 日起，Apple 账户从国区更改为其他地区后，必须等待 90 天才能再次切换回国区，等待期间仍可将地区更改为其他国家或地区。 如果账户持有人是“家人共享”组织者，其更改地区触发的 90 天等待期适用于整个群组的所有成员。 临时前往其他国家或地区旅行",
-      "detail": "从 2027 年 1 月 21 日起，Apple 账户从国区更改为其他地区后，必须等待 90 天才能再次切换回国区，等待期间仍可将地区更改为其他国家或地区。 如果账户持有人是“家人共享”组织者，其更改地区触发的 90 天等待期适用于整个群组的所有成员。 临时前往其他国家或地区旅行时，用户无需更改…",
-      "sources": [
-        {
-          "id": "tg-xsbb",
-          "name": "小声逼逼",
-          "url": "https://t.me/me888888888888/10505"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/XAuNHW3H9cHS3qXHcbnys7he1Sit1waHsIgFqR_CxjCqOdkddzG6DjBJGvjFgdu65mzgw36l-DaUYZB0GPe10jQ5xHlHrrBtN9W5MEC7Tfhrx6QSJvUHqYODASqMd3bzPK7PyVjNY-egQRfds3WbDJ2ToYYfoJfSjg72GYhR8-tRHQxETU7PW5OsmJ05Sp_2jWZVZVwnINcAahvmR8qjAicWD289xrYM4lOgY2KmIvEKDaJWGQW_l9ThwFIqbQ887vuu93Omz8ZVhXsE2SQR6C8QtEXYQ1b3bQ1UMYjz5rollarhD4qWLhp5_S06b3u3pc-v1MT-E0VmuqIWyFb44g.jpg",
-      "sourceType": "telegram",
-      "views": 6400,
-      "heatLabel": "6.4K",
-      "popularityScore": 6400,
-      "publishedAt": "2026-12-18T04:09:25+00:00",
-      "rank": 2
-    },
-    {
-      "id": "tg-me888888888888-10507",
-      "category": "news",
-      "sourceId": "tg-xsbb",
-      "title": "#互推 【小说分享】 万卷书屋/小说推荐/禁忌书屋 【炒币资讯】 币圈快讯 【节点分享】 免费高",
-      "summary": "速订阅节点 【书籍分享】 电子书资源分享 【影视分享】 观影视界[GyWEB] 【影视分享】 115影视资源分享频道 【资源分享】 小声逼逼 【小说分享】 番茄七猫 | 爽文穿越 |玄幻神怪 | txt小说 【小说分享】 音文拾光 精选小说音乐 分享推荐 Powered by @",
-      "detail": "速订阅节点 【书籍分享】 电子书资源分享 【影视分享】 观影视界[GyWEB] 【影视分享】 115影视资源分享频道 【资源分享】 小声逼逼 【小说分享】 番茄七猫 | 爽文穿越 |玄幻神怪 | txt小说 【小说分享】 音文拾光 精选小说音乐 分享推荐 Powered by @Summer_Clear_Sky_Bot",
-      "sources": [
-        {
-          "id": "tg-xsbb",
-          "name": "小声逼逼",
-          "url": "https://t.me/me888888888888/10507"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/XAuNHW3H9cHS3qXHcbnys7he1Sit1waHsIgFqR_CxjCqOdkddzG6DjBJGvjFgdu65mzgw36l-DaUYZB0GPe10jQ5xHlHrrBtN9W5MEC7Tfhrx6QSJvUHqYODASqMd3bzPK7PyVjNY-egQRfds3WbDJ2ToYYfoJfSjg72GYhR8-tRHQxETU7PW5OsmJ05Sp_2jWZVZVwnINcAahvmR8qjAicWD289xrYM4lOgY2KmIvEKDaJWGQW_l9ThwFIqbQ887vuu93Omz8ZVhXsE2SQR6C8QtEXYQ1b3bQ1UMYjz5rollarhD4qWLhp5_S06b3u3pc-v1MT-E0VmuqIWyFb44g.jpg",
-      "sourceType": "telegram",
-      "views": 5420,
-      "heatLabel": "5.4K",
-      "popularityScore": 5420,
-      "publishedAt": "2026-12-18T11:00:11+00:00",
-      "rank": 3
-    },
-    {
-      "id": "tg-me888888888888-10514",
-      "category": "news",
-      "sourceId": "tg-xsbb",
-      "title": "#频道互推 #群组推荐 白嫖机场节点VPN免费分享频道 公诸同好 | 二次元美图分享 🅥 熊猫",
-      "summary": "资源_游戏软件破解 二手机场流转中心 人人分享站｜B站课程分享 每日更新最新ePub电子书 电影资源频道(4K、原盘) 严选君综合福利社 电子书/听书/期刊/课程资源 电报优质频道推荐&索引 互推： @miaomiao333bot",
-      "sources": [
-        {
-          "id": "tg-xsbb",
-          "name": "小声逼逼",
-          "url": "https://t.me/me888888888888/10514"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/XAuNHW3H9cHS3qXHcbnys7he1Sit1waHsIgFqR_CxjCqOdkddzG6DjBJGvjFgdu65mzgw36l-DaUYZB0GPe10jQ5xHlHrrBtN9W5MEC7Tfhrx6QSJvUHqYODASqMd3bzPK7PyVjNY-egQRfds3WbDJ2ToYYfoJfSjg72GYhR8-tRHQxETU7PW5OsmJ05Sp_2jWZVZVwnINcAahvmR8qjAicWD289xrYM4lOgY2KmIvEKDaJWGQW_l9ThwFIqbQ887vuu93Omz8ZVhXsE2SQR6C8QtEXYQ1b3bQ1UMYjz5rollarhD4qWLhp5_S06b3u3pc-v1MT-E0VmuqIWyFb44g.jpg",
-      "sourceType": "telegram",
-      "views": 3600,
-      "heatLabel": "3.6K",
-      "popularityScore": 3600,
-      "publishedAt": "2026-12-19T04:01:18+00:00",
-      "rank": 4
-    },
-    {
-      "id": "tg-me888888888888-10516",
-      "category": "news",
-      "sourceId": "tg-xsbb",
-      "title": "▎RoomLink Apple TV 浏览器又有新选择，RoomLink开启TF测试",
-      "summary": "核心功能 • 自由输入网址，探索更多网站； • 支持爱优腾等网站； • 针对 Apple TV 遥控器优化的焦点导航； • 网页视频全屏播放与快捷控制； • 首页自定义收藏，常用网站一键直达； • 独立书签管理，支持密码保护； • 浏览历史记录，随时继续浏览； RoomLink ",
-      "detail": "核心功能 • 自由输入网址，探索更多网站； • 支持爱优腾等网站； • 针对 Apple TV 遥控器优化的焦点导航； • 网页视频全屏播放与快捷控制； • 首页自定义收藏，常用网站一键直达； • 独立书签管理，支持密码保护； • 浏览历史记录，随时继续浏览； RoomLink 让 Apple TV 拥有更多可能！ 测试名单有限，先到先得！ https:/…",
-      "sources": [
-        {
-          "id": "tg-xsbb",
-          "name": "小声逼逼",
-          "url": "https://t.me/me888888888888/10516"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/XAuNHW3H9cHS3qXHcbnys7he1Sit1waHsIgFqR_CxjCqOdkddzG6DjBJGvjFgdu65mzgw36l-DaUYZB0GPe10jQ5xHlHrrBtN9W5MEC7Tfhrx6QSJvUHqYODASqMd3bzPK7PyVjNY-egQRfds3WbDJ2ToYYfoJfSjg72GYhR8-tRHQxETU7PW5OsmJ05Sp_2jWZVZVwnINcAahvmR8qjAicWD289xrYM4lOgY2KmIvEKDaJWGQW_l9ThwFIqbQ887vuu93Omz8ZVhXsE2SQR6C8QtEXYQ1b3bQ1UMYjz5rollarhD4qWLhp5_S06b3u3pc-v1MT-E0VmuqIWyFb44g.jpg",
-      "sourceType": "telegram",
-      "views": 2600,
-      "heatLabel": "2.6K",
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
       "popularityScore": 2600,
-      "publishedAt": "2026-12-19T08:04:33+00:00",
-      "rank": 5
+      "publishedAt": "2026-12-19T10:55:11.925Z"
     },
     {
-      "id": "tg-me888888888888-10517",
+      "id": "src-52pojie-0a457b09ad99",
       "category": "news",
-      "sourceId": "tg-xsbb",
-      "title": "▎Flow 「本篇内容由开发者投稿自荐」 Flow 是一款为 Android TV / Goog",
-      "summary": "原生 TV 体验 —— 基于 Compose for TV 构建，D-pad 焦点流畅，遥控器友好，焦点控制符合直觉 高性能播放 —— 使用 Media3， 支持 PGS / ASS 字幕、HDR、杜比（取决于设备）、多音轨。 特效字幕支持优秀 弹幕支持 ——…",
+      "sourceId": "src-52pojie",
+      "rank": 7,
+      "title": "柠檬刷题 — 本地离线题库软件",
+      "summary": "作者 qiaofei",
       "sources": [
         {
-          "id": "tg-xsbb",
-          "name": "小声逼逼",
-          "url": "https://t.me/me888888888888/10517"
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/XAuNHW3H9cHS3qXHcbnys7he1Sit1waHsIgFqR_CxjCqOdkddzG6DjBJGvjFgdu65mzgw36l-DaUYZB0GPe10jQ5xHlHrrBtN9W5MEC7Tfhrx6QSJvUHqYODASqMd3bzPK7PyVjNY-egQRfds3WbDJ2ToYYfoJfSjg72GYhR8-tRHQxETU7PW5OsmJ05Sp_2jWZVZVwnINcAahvmR8qjAicWD289xrYM4lOgY2KmIvEKDaJWGQW_l9ThwFIqbQ887vuu93Omz8ZVhXsE2SQR6C8QtEXYQ1b3bQ1UMYjz5rollarhD4qWLhp5_S06b3u3pc-v1MT-E0VmuqIWyFb44g.jpg",
-      "sourceType": "telegram",
-      "views": 1870,
-      "heatLabel": "1.9K",
-      "popularityScore": 1870,
-      "publishedAt": "2026-12-19T09:08:32+00:00",
-      "rank": 6
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 2400,
+      "publishedAt": "2026-12-19T10:55:11.925Z"
+    },
+    {
+      "id": "src-52pojie-b90499cf00d4",
+      "category": "news",
+      "sourceId": "src-52pojie",
+      "rank": 8,
+      "title": "【2026-12-15更新】【免越狱】iOS任意版本号APP下载v8.5",
+      "summary": "作者 Time丨Brand",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 2300,
+      "publishedAt": "2026-12-19T10:55:11.925Z"
+    },
+    {
+      "id": "src-52pojie-6d7631779834",
+      "category": "news",
+      "sourceId": "src-52pojie",
+      "rank": 9,
+      "title": "电脑接力打印：手机扫码把 PDF / 图片发到电脑打印",
+      "summary": "作者 打酱油的笨小孩",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 2200,
+      "publishedAt": "2026-12-19T10:55:11.925Z"
+    },
+    {
+      "id": "src-52pojie-5f7f4074abf4",
+      "category": "news",
+      "sourceId": "src-52pojie",
+      "rank": 10,
+      "title": "A机使用B机屏幕做第二屏",
+      "summary": "作者 sunbeat",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 2100,
+      "publishedAt": "2026-12-19T10:55:11.925Z"
+    },
+    {
+      "id": "src-52pojie-94ce63699c1b",
+      "category": "news",
+      "sourceId": "src-52pojie",
+      "rank": 11,
+      "title": "WinRAR 7.30_x64 简体中文汉化正式版",
+      "summary": "作者 映梓",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 2000,
+      "publishedAt": "2026-12-19T10:55:11.925Z"
+    },
+    {
+      "id": "src-52pojie-1d7dbc727f53",
+      "category": "news",
+      "sourceId": "src-52pojie",
+      "rank": 12,
+      "title": "PDF工具箱合并分割压缩转换文档图片水印等功能不到1M",
+      "summary": "作者 vov5601",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 1900,
+      "publishedAt": "2026-12-19T10:55:11.925Z"
+    },
+    {
+      "id": "src-52pojie-3a7158c2402a",
+      "category": "news",
+      "sourceId": "src-52pojie",
+      "rank": 13,
+      "title": "电视TV软件TVBee助手 v1.0.0",
+      "summary": "作者 科技小白兔",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 1800,
+      "publishedAt": "2026-12-19T10:55:11.925Z"
+    },
+    {
+      "id": "src-52pojie-56b2b3e92582",
+      "category": "news",
+      "sourceId": "src-52pojie",
+      "rank": 14,
+      "title": "Everything 1.5.0.1426b 简体中文完全汉化绿色版(高亮搜索关键词)",
+      "summary": "作者 映梓",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 1700,
+      "publishedAt": "2026-12-19T10:55:11.925Z"
+    },
+    {
+      "id": "src-52pojie-d6afe0a0ae84",
+      "category": "news",
+      "sourceId": "src-52pojie",
+      "rank": 15,
+      "title": "手机自动点击器 v2.2",
+      "summary": "作者 caoyisheng",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 1600,
+      "publishedAt": "2026-12-19T10:55:11.925Z"
+    },
+    {
+      "id": "src-52pojie-ebb3a7b86a5d",
+      "category": "news",
+      "sourceId": "src-52pojie",
+      "rank": 16,
+      "title": "VMProtect Ultimate3.12.0.2889",
+      "summary": "作者 1241039461",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 1500,
+      "publishedAt": "2026-12-19T10:55:11.925Z"
+    },
+    {
+      "id": "src-52pojie-cc95098b4a46",
+      "category": "news",
+      "sourceId": "src-52pojie",
+      "rank": 17,
+      "title": "一款轻量运维小工具",
+      "summary": "作者 hfol85",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 1400,
+      "publishedAt": "2026-12-19T10:55:11.925Z"
+    },
+    {
+      "id": "src-52pojie-2453e2b2bced",
+      "category": "news",
+      "sourceId": "src-52pojie",
+      "rank": 18,
+      "title": "C盘清理助手v3",
+      "summary": "作者 SevenAge",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 1300,
+      "publishedAt": "2026-12-19T10:55:11.925Z"
+    },
+    {
+      "id": "src-52pojie-b7794f131016",
+      "category": "news",
+      "sourceId": "src-52pojie",
+      "rank": 19,
+      "title": "青蛙截图OCR v1.2.0 - 截图/标注/OCR/翻译/长截图/录屏，700KB 单文件",
+      "summary": "作者 淹死的青蛙",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 1200,
+      "publishedAt": "2026-12-19T10:55:11.925Z"
+    },
+    {
+      "id": "src-52pojie-ed9b758dc46d",
+      "category": "news",
+      "sourceId": "src-52pojie",
+      "rank": 20,
+      "title": "系统优化维护清理工具 MangoDisk v3.0.1",
+      "summary": "作者 心开始の未来",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 1100,
+      "publishedAt": "2026-12-19T10:55:11.925Z"
+    },
+    {
+      "id": "rss-rss-landian-6498d388b994",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 1,
+      "title": "博客园给GEO黑产发文170万篇用于污染AI搜索 被监管机构罚款100万元",
+      "summary": "#行业资讯 曾经靠捐赠筹集资金的博客园，不仅没有倒闭，还靠着给 GEO 黑产团伙发文怒赚 500 万元。日前博客园运营主体被监管机构罚款 100 万元，原因是博客园放任客户批量发布大量虚假和违规软文，污染 AI 语料库、干扰 AI 模型输出",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156159.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 1740,
+      "publishedAt": "2026-12-19T10:16:05.000Z"
+    },
+    {
+      "id": "rss-rss-landian-47fb3140e826",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 2,
+      "title": "[下载] 免费虚拟机软件VMware Workstation Pro 26H2版发布 增加更多系统支持",
+      "summary": "#软件下载 博通免费虚拟机软件 VMware Workstation/Fusion Pro 26H2 版发布，新增支持 Windows 11 26H2 和 Fedora Linux 45 版。新版本还修复使用 USB-C 或雷电设备引起的蓝",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/download/156292.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 1680,
+      "publishedAt": "2026-12-18T09:00:11.000Z"
+    },
+    {
+      "id": "rss-rss-landian-2be4e5430ac3",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 3,
+      "title": "编程软件OpenCode桌面版放弃Electron 基于Rust重构大幅度提高性能",
+      "summary": "#软件资讯 开源 AI 编程工具 OpenCode 桌面版放弃 Electron，使用 Rust 语言重构并大幅度提高性能。开发团队称部分特性性能提高 100 倍 (例如前端界面的首次绘制时间)，内存占用也大幅度下降。100 倍性能提升多少",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156158.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 1620,
+      "publishedAt": "2026-12-18T08:00:00.000Z"
+    },
+    {
+      "id": "rss-rss-landian-7df1eb3b5ff9",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 4,
+      "title": "服务器提供商DMIT将全面下线154.x IP段 如用户未主动更换也将被强制更换",
+      "summary": "#云计算 服务器提供商 DMIT 宣布清退所有 154.x IP 段，用户最好提前自行更换 IP，否则系统将为用户切换 IP。众所周知切换 IP 地址是个大事件，网站解析、业务连接、防火墙和白名单配置等都需要调整。如果用户没有主动调整，DM",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156157.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 1560,
+      "publishedAt": "2026-12-18T07:30:00.000Z"
+    },
+    {
+      "id": "rss-rss-landian-f0360c04649e",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 5,
+      "title": "抖音国际版TikTok因成瘾性设计被欧盟重罚19.1亿欧元(约人民币137亿元) 要求停止无限滚动",
+      "summary": "#行业资讯 抖音国际版 TikTok 因成瘾性设计被欧盟重罚 19.1 亿欧元，约合人民币 137 亿元。欧盟要求 TikTok 改变产品设计，包括停用无限滚动等关键功能、设置有效的使用休息机制、防止未成年人在夜间刷视频等。TikTok 表",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156156.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 1500,
+      "publishedAt": "2026-12-18T07:00:00.000Z"
+    },
+    {
+      "id": "rss-rss-landian-6c6fe54944d6",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 6,
+      "title": "32GB服务器DDR5内存现货价格较高点下跌38% 但消费级桌面内存无明显变化",
+      "summary": "#硬件设备 数据显示服务器使用的 32GB DDR5 RDIMM 内存条现货价格明显回落，较高点下跌 38%，周跌约 12.8%。集邦咨询提供的价格表显示，截至 12 月 7 日数据，该规格内存条平均报价 1,300 多美元，此前高点价格达",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156154.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 1440,
+      "publishedAt": "2026-12-18T06:00:00.000Z"
+    },
+    {
+      "id": "rss-rss-landian-a63663973dc1",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 7,
+      "title": "[已修复] 安全实验室披露以色列间谍软件开发商利用微信零点击漏洞发起攻击",
+      "summary": "#安全资讯 公民实验室披露微信零点击漏洞，以色列间谍软件开发商开发完整攻击链用于间谍行动。目前漏洞已经完成修复，所以公民实验室才会发布详细的技术报告。此次事件涉及微信服务器 2 个漏洞和微信安卓版 4 个漏洞，攻击者只需要向目标发送好友申请",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156153.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 1380,
+      "publishedAt": "2026-12-18T05:30:00.000Z"
+    },
+    {
+      "id": "rss-rss-landian-735b0f7e3e95",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 8,
+      "title": "Windows 11更新安装到99%后失败 微软建议用户通过恢复功能重装系统",
+      "summary": "#系统资讯 微软确认部分 Windows 11 安装 12 月更新失败，下载失败或安装到 99% 时出现 0x800f081f 错误代码。微软已经通过系统更新提供缓解方案，但如果缓解方案无效，微软建议用户重装系统。用户可以使用系统内置的立即",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156152.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 1320,
+      "publishedAt": "2026-12-18T05:00:00.000Z"
+    },
+    {
+      "id": "rss-rss-landian-cfe0a97c7cff",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 9,
+      "title": "苹果调整中国大陆账户换区规则：转入国区后90天内不得再次换区",
+      "summary": "#行业资讯 苹果调整 Apple Account 中国大陆换区规则：外区账号转入国区后 90 天内不得再次换区。此次调整不影响部分用户注册多个区域的账号，在 Apple App Store 里切换账号下载应用。换区指的是苹果账号里的区域 (",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156151.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 1260,
+      "publishedAt": "2026-12-18T04:00:00.000Z"
+    },
+    {
+      "id": "rss-rss-landian-c6d93804265c",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 10,
+      "title": "欧盟宣布接受阿里速卖通(AliExpress)整改方案 此前阿里被罚款5.5亿欧元",
+      "summary": "#行业资讯 欧盟宣布接受阿里速卖通提交的整改方案，此前速卖通因违反数字服务法案，被欧盟罚款 5.5 亿欧元约合人民币 42.48 亿元。根据整改措施，速卖通将投入充足的人力资源识别平台上的违法商品、执行商家处罚政策、防止违规商家反复上架违规",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156150.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 1200,
+      "publishedAt": "2026-12-18T03:30:00.000Z"
+    },
+    {
+      "id": "rss-rss-landian-0b049d3927b2",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 11,
+      "title": "自托管相册服务Immich发布3.4.3安全更新 上传特制文件可能触发远程代码执行",
+      "summary": "#软件资讯 开源自托管照片库应用 Immich 发布 3.4.3 安全更新修复远程代码执行漏洞。Immich 也使用 ExifTool 读取照片和视频的元数据，漏洞位于 ExifTool 组件中。攻击者可以上传特制恶意照片触发漏洞，严重时可",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156149.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 1140,
+      "publishedAt": "2026-12-18T03:00:00.000Z"
+    },
+    {
+      "id": "rss-rss-landian-ecf9e71899b3",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 12,
+      "title": "越来越多的OEM使用回收内存：预计明年会有5000万台新手机使用翻新芯片",
+      "summary": "#手机数码 每 20 台新出售的智能手机里，就有 1 台使用回收并翻新的内存和存储芯片。市场研究机构 Counterpoint Research 称，2027 年全球约有 5000 万台新智能手机采用回收的存储芯片。使用回收芯片并非从明年开",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156148.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 1080,
+      "publishedAt": "2026-12-18T02:30:00.000Z"
+    },
+    {
+      "id": "rss-rss-landian-a5af3e0bf21c",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 13,
+      "title": "百度文心智能体平台将在12月31日停服 用户需提前备份和提现",
+      "summary": "#网站应用 百度宣布关停文心智能体平台，该平台将在 12 月 31 日 0 时起关停，所有智能体和工作流都将无法使用。使用文心智能体平台的用户，应当尽早备份自己的智能体、工作流、数据和知识库等。依赖文心智能体平台处理业务或向用户提供服务的开",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156147.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 1020,
+      "publishedAt": "2026-12-18T02:00:00.000Z"
+    },
+    {
+      "id": "rss-rss-landian-19b12106b10e",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 14,
+      "title": "A社推出Claude快捷登录功能 可一键登录其他网站和应用 但...你敢用吗？",
+      "summary": "#人工智能 A 社推出 Claude 快捷登录功能，方便 Claude 用户快捷登录其他网站或应用，但... 你敢用吗？快捷登录确实非常方便，无需单独在网站注册、收验证码、设置密码等。风险在于若上游账号被封，用户可能就无法登录了，到时候还得",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156146.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 960,
+      "publishedAt": "2026-12-18T01:30:00.000Z"
+    },
+    {
+      "id": "rss-rss-landian-36c2777d9633",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 15,
+      "title": "谷歌继续加强反爬虫策略：未登录用户只能查看3页搜索结果 之后必须登录",
+      "summary": "#行业资讯 谷歌搜索继续加强反 AI 和反爬虫滥用：未登录用户只能查看关键词搜索结果前 3 页。若用户想要查看第 4 页及之后的搜索结果，必须先登录账户，不过具体能看几页也取决于谷歌服务器的风控。此前谷歌也加密搜索结果中的链接，使用 /go",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156145.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 900,
+      "publishedAt": "2026-12-18T01:00:00.000Z"
+    },
+    {
+      "id": "rss-rss-landian-daa403952c51",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 16,
+      "title": "经过用户反馈后谷歌改变计划 Gmail邮箱保留第三方地址发送邮件功能",
+      "summary": "#软件资讯 经过用户反馈后谷歌改变计划，Gmail 邮箱保留第三方地址发送邮件功能。谷歌原定于 2027 年 1 月停用第三方地址发信功能，在很多用户反对后现在谷歌决定保留功能。此前已经配置过该功能的用户无需调整设置，以前的设置将继续工作。",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156144.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 840,
+      "publishedAt": "2026-12-18T00:30:00.000Z"
+    },
+    {
+      "id": "rss-rss-landian-6106dbfd224e",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 17,
+      "title": "iOS摄像头漏洞细节公开：用户点击不允许应用调用摄像头 但应用仍可获得画面",
+      "summary": "#安全资讯 安全研究员公布苹果摄像头权限绕过漏洞，即使用户拒绝应用的摄像头调用申请，应用也能继续获得摄像头画面且不显示指示器。该漏洞影响 iPhone、iPad、Mac 和 Vision Pro 系列设备。苹果已经在 10 月 26 日发布",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156143.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 780,
+      "publishedAt": "2026-12-17T08:00:00.000Z"
+    },
+    {
+      "id": "rss-rss-landian-b3356bc337d5",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 18,
+      "title": "Linux Kernel Dirty Wrap提权漏洞利用代码已公开 普通用户可提权至root",
+      "summary": "#安全资讯 Linux Kernel Dirty Wrap 本地提权漏洞曝光，相关利用程序已经公开，内核上游完成修复。该漏洞允许普通用户提权至 root，例如在 Docker 环境中，容器可以利用漏洞获得宿主机 root 权限。当前内核上游",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156142.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 720,
+      "publishedAt": "2026-12-17T07:30:00.000Z"
+    },
+    {
+      "id": "rss-rss-landian-fda065ff815f",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 19,
+      "title": "PHP团队将在今日22点发布新版本修复严重漏洞 涉及PHP 8.2到8.6版",
+      "summary": "#软件资讯 PHP 团队将在今晚 10 点发布安全更新修复严重级别的漏洞，不过各位不要过于担心，默认安装不受漏洞影响。PHP 安全团队称，严重漏洞需要非默认配置或不常见的部署方式才能触发。此次漏洞涉及 PHP 全部受支持的版本，即 8.2 ",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156141.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 660,
+      "publishedAt": "2026-12-17T07:00:00.000Z"
+    },
+    {
+      "id": "src-sspai-033f190b8d4e",
+      "category": "news",
+      "sourceId": "src-sspai",
+      "rank": 1,
+      "title": "本周看什么 | 最近值得一看的 9 部作品",
+      "summary": "TL;DR近期佳作推荐：[韩剧]梦响年代、[电影]沧海琴声、[电影]戴高乐之战：淬炼时代、[韩剧]好搭档2、[美剧]好女儿、[台剧]我们的蓝调时光、[英剧]我是海伦、[真人秀]钢铁女人团3、[综艺 ...",
+      "sources": [
+        {
+          "id": "src-sspai",
+          "name": "少数派",
+          "url": "https://sspai.com/post/120995"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "hotrank",
+      "heatLabel": "15 赞 · 2 评",
+      "popularityScore": 760,
+      "publishedAt": "2026-12-19T10:55:13.846Z"
+    },
+    {
+      "id": "src-sspai-6d3fd4769618",
+      "category": "news",
+      "sourceId": "src-sspai",
+      "rank": 2,
+      "title": "11月音乐精选：听这6张专辑，开启新的缘分",
+      "summary": "编者注：2026年我们将重启少数派音乐推荐栏目FM3.14，特邀资深音乐从业者及爱好者为大家推荐优质的华语独立、流行音乐，今年我们也很荣幸邀请到老朋友飞傲，为本栏目冠名。飞傲目前拥有品牌以音乐发烧友为 ...",
+      "sources": [
+        {
+          "id": "src-sspai",
+          "name": "少数派",
+          "url": "https://sspai.com/post/120946"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "hotrank",
+      "heatLabel": "14 赞 · 5 评",
+      "popularityScore": 840,
+      "publishedAt": "2026-12-19T10:55:13.846Z"
+    },
+    {
+      "id": "src-sspai-e76577ad89ee",
+      "category": "news",
+      "sourceId": "src-sspai",
+      "rank": 3,
+      "title": "趁着年底，我们把几款复古周边做成了盲盒",
+      "summary": "如果你经常逛少数派的商城，或许会发现，我们对上个世纪的电子产品有些偏爱。过去几年里，我们陆续把初代Macintosh做成了充电器，把BB机做成了移动电源，今年又和飞傲一起，做了一台能放在桌上听唱片的C ...",
+      "sources": [
+        {
+          "id": "src-sspai",
+          "name": "少数派",
+          "url": "https://sspai.com/post/120850"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "hotrank",
+      "heatLabel": "17 赞 · 19 评",
+      "popularityScore": 1440,
+      "publishedAt": "2026-12-19T10:55:13.846Z"
+    },
+    {
+      "id": "src-sspai-7f6221647e4c",
+      "category": "news",
+      "sourceId": "src-sspai",
+      "rank": 4,
+      "title": "社区速递 170｜雅西卡旁轴相机、米奇胶卷抱枕毯与入冬宅家好物",
+      "summary": "除了首页时间流和侧栏的精选展位，少数派Matrix社区还有很多优秀内容因条件所限无法得到有效曝光，因此我们决定重启Matrix周报，并在此基础上添加更多社区内容、作者投稿新玩意呈现给大家。上周社区速递 ...",
+      "sources": [
+        {
+          "id": "src-sspai",
+          "name": "少数派",
+          "url": "https://sspai.com/post/120727"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "hotrank",
+      "heatLabel": "10 赞 · 1 评",
+      "popularityScore": 560,
+      "publishedAt": "2026-12-19T10:55:13.846Z"
+    },
+    {
+      "id": "src-sspai-f12168723240",
+      "category": "news",
+      "sourceId": "src-sspai",
+      "rank": 5,
+      "title": "终于有一个工具，能够保存、打通所有AI 记忆了",
+      "summary": "大家好，我是ChatMemo的开发者一泽，也是之前Github万星WebAccessSkill的作者。ChatMemo是我打磨了非常久的跨AI记忆工具，希望能在这个三天两头就得换家AI订阅、人均用着两 ...",
+      "sources": [
+        {
+          "id": "src-sspai",
+          "name": "少数派",
+          "url": "https://sspai.com/post/120884"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "hotrank",
+      "heatLabel": "3 赞 · 3 评",
+      "popularityScore": 480,
+      "publishedAt": "2026-12-19T10:55:13.846Z"
+    },
+    {
+      "id": "src-sspai-786954114c00",
+      "category": "news",
+      "sourceId": "src-sspai",
+      "rank": 6,
+      "title": "派评 | 近期值得关注的 App",
+      "summary": ">下载少数派客户端、关注少数派公众号，解锁全新阅读体验>实用、好用的正版软件，少数派为你呈现",
+      "sources": [
+        {
+          "id": "src-sspai",
+          "name": "少数派",
+          "url": "https://sspai.com/post/120675"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "hotrank",
+      "heatLabel": "17 赞 · 6 评",
+      "popularityScore": 860,
+      "publishedAt": "2026-12-19T10:55:13.846Z"
+    },
+    {
+      "id": "src-sspai-455f98909c17",
+      "category": "news",
+      "sourceId": "src-sspai",
+      "rank": 7,
+      "title": "具透 | 国行 Apple 智能、iPhone Duo 面部解锁…… iOS 27.3 值得关注的新特性",
+      "summary": "如果你一直在等国行Apple智能上线，那么今天凌晨推送的iOS27.3，可能是今年下半年最值得你关注的一次系统更新。除了国行Apple智能终于落地，在iOS27.2测试期间短暂露面又被撤回的新版健康A ...",
+      "sources": [
+        {
+          "id": "src-sspai",
+          "name": "少数派",
+          "url": "https://sspai.com/post/120587"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "hotrank",
+      "heatLabel": "33 赞 · 13 评",
+      "popularityScore": 1440,
+      "publishedAt": "2026-12-19T10:55:13.846Z"
+    },
+    {
+      "id": "src-sspai-e1f1f50102dd",
+      "category": "news",
+      "sourceId": "src-sspai",
+      "rank": 8,
+      "title": "这个跨年夜，来贵阳和科技一起过节",
+      "summary": "今年年末，由贵阳阿云朵仓（AYDC）发起，少数派、节庆系统设计团队nńñ、舞台现场体验设计团队「响AHEM」联合共创2026–2027跨年企划「盛筵将至FEASTINCOMING」。这次聚会你不会看到 ...",
+      "sources": [
+        {
+          "id": "src-sspai",
+          "name": "少数派",
+          "url": "https://sspai.com/post/120730"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "hotrank",
+      "heatLabel": "15 赞 · 4 评",
+      "popularityScore": 700,
+      "publishedAt": "2026-12-19T10:55:13.846Z"
+    },
+    {
+      "id": "src-sspai-de3432d95105",
+      "category": "news",
+      "sourceId": "src-sspai",
+      "rank": 9,
+      "title": "关于工作、写作和知识管理，我想推荐这四篇博客",
+      "summary": "注：本文使用Agent工具进行资料校对分析，封面由代码排版生成。文末有课程推荐。哪些博客文章最影响了你的思考方式？今年9月，有人在Lobste.rs上提出这个问题。Django的作者之一SimonWi ...",
+      "sources": [
+        {
+          "id": "src-sspai",
+          "name": "少数派",
+          "url": "https://sspai.com/post/120642"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "hotrank",
+      "heatLabel": "1 赞 · 2 评",
+      "popularityScore": 320,
+      "publishedAt": "2026-12-19T10:55:13.846Z"
+    },
+    {
+      "id": "src-sspai-89076f89c124",
+      "category": "news",
+      "sourceId": "src-sspai",
+      "rank": 10,
+      "title": "本周看什么 | 最近值得一看的 11 部作品",
+      "summary": "TL;DR近期佳作推荐：[韩剧]第二个信号、[电影]目击者约瑟芬、[电影]悲惨世界、[英剧]斯特莱克探案集：奔跑的坟墓、[美剧]伦敦只有谋杀、[英剧]账单全包、[电影]蚊子杯：最后一役、[电影]荒 ...",
+      "sources": [
+        {
+          "id": "src-sspai",
+          "name": "少数派",
+          "url": "https://sspai.com/post/120420"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "hotrank",
+      "heatLabel": "20 赞 · 7 评",
+      "popularityScore": 880,
+      "publishedAt": "2026-12-19T10:55:13.846Z"
     }
   ]
 }

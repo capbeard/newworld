@@ -1,0 +1,446 @@
+{
+  "version": 3,
+  "updatedAt": "2026-12-19T10:55:09.611Z",
+  "sourceId": "tg-zaihua",
+  "items": [
+    {
+      "id": "tg-zaihuapd-45870",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "DeepSeek 开放 Security 模型 API 申请，要求企业实缴注册资本不低于 1000 万元并缴 10 万元保证金",
+      "summary": "DeepSeek 开放 deepseek-flash-security 模型的 API 申请，要求企业实缴注册资本原则上不低于 1000 万元，审核通过后缴纳 10 万元保证金。调用价格与 deepseek-flash 相同，单账号总并发上限为 5000。\n\n申请须知称，申请方需",
+      "detail": "DeepSeek 开放 deepseek-flash-security 模型的 API 申请，要求企业实缴注册资本原则上不低于 1000 万元，审核通过后缴纳 10 万元保证金。调用价格与 deepseek-flash 相同，单账号总并发上限为 5000。\n\n申请须知称，申请方需说明如何落实实名制；出现账号外借、转售等违规，DeepSeek 有权扣除保证金或撤销许可。模型思维链已加密。",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45870"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 17400,
+      "heatLabel": "17.4K",
+      "popularityScore": 17400,
+      "publishedAt": "2026-12-18T17:24:26+00:00",
+      "rank": 1
+    },
+    {
+      "id": "tg-zaihuapd-45868",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Anthropic 在 GitHub 开源 Rust 风格语言 Rattle, 目标调试构建比 Rust 快 10 倍",
+      "summary": "Anthropic 在 GitHub 开源了 Rust 风格的依赖类型语言 Rattle,目前为研究预览版,不维护也不接受贡献,代码采用 Apache 2.0 许可证。\n\nRattle 主打端到端验证,可一直验证到目标处理器上运行的可执行字节。项目称,目标是调试构建比 Rust ",
+      "detail": "Anthropic 在 GitHub 开源了 Rust 风格的依赖类型语言 Rattle,目前为研究预览版,不维护也不接受贡献,代码采用 Apache 2.0 许可证。\n\nRattle 主打端到端验证,可一直验证到目标处理器上运行的可执行字节。项目称,目标是调试构建比 Rust 快 10 倍,增量模式下从修改到生成二进制不到 100 毫秒。",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45868"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 16700,
+      "heatLabel": "16.7K",
+      "popularityScore": 16700,
+      "publishedAt": "2026-12-18T16:29:15+00:00",
+      "rank": 2
+    },
+    {
+      "id": "tg-zaihuapd-45865",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Kimi 将发首款 Flash 模型，完成平头哥等国产芯片推理适配 据《晚点 LatePost》独家报道，月之暗面（Kimi）近期将发布首款轻量级 Flash 模型，目前已有体验版",
+      "summary": "该模型激活参数仅为旗舰 K3.1 Pro（总参数 2.8 万亿、激活参数 1040 亿）的几分之一，旨在对标 DeepSeek 同类模型的推理速度与低成本，并尽可能保留 K3 的核心能力。 新款 Flash 模型已完成阿里平头哥等国产芯片的推理适配，也可在英伟达 H 系列芯片上高",
+      "detail": "该模型激活参数仅为旗舰 K3.1 Pro（总参数 2.8 万亿、激活参数 1040 亿）的几分之一，旨在对标 DeepSeek 同类模型的推理速度与低成本，并尽可能保留 K3 的核心能力。 新款 Flash 模型已完成阿里平头哥等国产芯片的推理适配，也可在英伟达 H 系列芯片上高效运行，从而腾出更多 B 系列算力用于训练下一代旗舰模型。…",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45865"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 16200,
+      "heatLabel": "16.2K",
+      "popularityScore": 16200,
+      "publishedAt": "2026-12-18T15:25:15+00:00",
+      "rank": 3
+    },
+    {
+      "id": "tg-zaihuapd-45866",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Google 发布 Gemini Helium，面向高吞吐量与多步骤任务",
+      "summary": "Google 发布 Gemini Helium，主打高吞吐量工作负载、并行子智能体和复杂多步骤任务。Google 称，在默认思考设置下，Helium 达到 Hydrogen 的最高智能水平，同时输出 token 减少逾 40%；内部实时编程测试中，中等思考模式成本预计降低 20%",
+      "detail": "Google 发布 Gemini Helium，主打高吞吐量工作负载、并行子智能体和复杂多步骤任务。Google 称，在默认思考设置下，Helium 达到 Hydrogen 的最高智能水平，同时输出 token 减少逾 40%；内部实时编程测试中，中等思考模式成本预计降低 20% 至 30%。\n\nHelium 定价为每百万输入 token 1.50 美元、每百万输出 token 7.50 美元，支持 100 万 token 上下文窗口，今日起在 Gemini API、Google AI Studio、Google Antigravity、面向企业的 Gemini、Gemini 应用及 Google AI Pro 与 Ultra 订阅用户中开放。\n\nGoogle",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45866"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 16100,
+      "heatLabel": "16.1K",
+      "popularityScore": 16100,
+      "publishedAt": "2026-12-18T15:49:51+00:00",
+      "rank": 4
+    },
+    {
+      "id": "tg-zaihuapd-45869",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "LongCat-2.5",
+      "summary": "发布：1.6 万亿参数原生多模态模型 LongCat 团队发布 LongCat-2.5，面向长程 agent 任务的原生多模态模型，总参数 1.6 万亿、每 token 激活约 480 亿，在 LongCat-2.0 基础上强化视觉理解与 agentic coding。 模型把视",
+      "detail": "发布：1.6 万亿参数原生多模态模型 LongCat 团队发布 LongCat-2.5，面向长程 agent 任务的原生多模态模型，总参数 1.6 万亿、每 token 激活约 480 亿，在 LongCat-2.0 基础上强化视觉理解与 agentic coding。 模型把视觉信号编码为多级离散 token，与文本统一处理，可完成视觉编程等任务。官网已可试用并接入 API，GitHub 与 HuggingFace 版本尚未开放。 LongCat",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45869"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 16000,
+      "heatLabel": "16K",
+      "popularityScore": 16000,
+      "publishedAt": "2026-12-18T17:04:15+00:00",
+      "rank": 5
+    },
+    {
+      "id": "tg-zaihuapd-45867",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "OpenAI 发布 GPT-Live-1.2，ChatGPT 语音支持全双工实时视频",
+      "summary": "OpenAI 发布语音模型 GPT-Live-1.2，ChatGPT 可同时听、说、看，支持摄像头实时视频和手机屏幕共享。Plus、Pro、Business 和 Enterprise 用户默认使用该模型，视频与屏幕共享在 iOS 和 Android 上提供。\n\nFree 和 Go",
+      "detail": "OpenAI 发布语音模型 GPT-Live-1.2，ChatGPT 可同时听、说、看，支持摄像头实时视频和手机屏幕共享。Plus、Pro、Business 和 Enterprise 用户默认使用该模型，视频与屏幕共享在 iOS 和 Android 上提供。\n\nFree 和 Go 用户默认使用 GPT-Live-1.2 Quip。开发者可在 API 中使用该模型及视频功能。ChatGPT 新增 15 种语音，总计 41 种。\n\nOpenAI",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45867"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 15900,
+      "heatLabel": "15.9K",
+      "popularityScore": 15900,
+      "publishedAt": "2026-12-18T16:03:55+00:00",
+      "rank": 6
+    },
+    {
+      "id": "tg-zaihuapd-45872",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "工信部等三部门联合调查有关车辆刹车踏板支架断裂问题",
+      "summary": "针对网络反映的“尊界 V800 汽车刹车踏板支架断裂问题”，工业和信息化部、中央网信办、市场监管总局高度重视，在前期调查工作基础上，成立联合调查组开展核查，并依法依规处理。有关情况将及时公布。 新华社 尊界汽车发布声明，称积极响应、完全服从并将全力配合工信部等三部门联合调查组有关",
+      "detail": "针对网络反映的“尊界 V800 汽车刹车踏板支架断裂问题”，工业和信息化部、中央网信办、市场监管总局高度重视，在前期调查工作基础上，成立联合调查组开展核查，并依法依规处理。有关情况将及时公布。 新华社 尊界汽车发布声明，称积极响应、完全服从并将全力配合工信部等三部门联合调查组有关车辆刹车踏板支架断裂问题的调查工作，坚决维护消费者合法权益，坚决维护新能源汽车产业发展大局。",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45872"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 15200,
+      "heatLabel": "15.2K",
+      "popularityScore": 15200,
+      "publishedAt": "2026-12-19T01:10:33+00:00",
+      "rank": 7
+    },
+    {
+      "id": "tg-zaihuapd-45871",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "2027 年全国硕士研究生招生考试今日开始，我们一“研”为定",
+      "summary": "",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45871"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 14300,
+      "heatLabel": "14.3K",
+      "popularityScore": 14300,
+      "publishedAt": "2026-12-19T00:46:07+00:00",
+      "rank": 8
+    },
+    {
+      "id": "tg-zaihuapd-45874",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Anthropic 否认训练 Claude 破坏用户工作，承认曾隐形设限 Anthropic 回应先前社区传闻称，Claude 没有经过蓄意破坏工作的训练，偶尔出错属于模型失误",
+      "summary": "针对网上流传的过时 Fable 5 系统卡截图，Anthropic 说明，Fable 5 在 6 月上线曾对部分大模型研究请求加了不可见限制，这是一个错误，已于 6 月 10 日撤销。现在这类请求会被明确拒绝或回退，并向用户显示提示。 Anthropic 确认训练 Fable 5",
+      "detail": "针对网上流传的过时 Fable 5 系统卡截图，Anthropic 说明，Fable 5 在 6 月上线曾对部分大模型研究请求加了不可见限制，这是一个错误，已于 6 月 10 日撤销。现在这类请求会被明确拒绝或回退，并向用户显示提示。 Anthropic 确认训练 Fable 5.2 时把大模型研究能力定在接近 Opus 5.5…",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45874"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 13700,
+      "heatLabel": "13.7K",
+      "popularityScore": 13700,
+      "publishedAt": "2026-12-19T02:45:55+00:00",
+      "rank": 9
+    },
+    {
+      "id": "tg-zaihuapd-45873",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "ChatGPT Windows 桌面应用上线 Skydive，Plus 和 Business Standard 用户可限时免费试用每周一小时",
+      "summary": "ChatGPT 官方账号 12 月 18 日宣布，Skydive 登陆 ChatGPT Windows 桌面应用。\n\n官方称，当天起向 Windows 和 Mac 上的 Plus 与 Business Standard 用户推送限时试用，每周最多 1 小时，免费且不占用套餐用量，",
+      "detail": "ChatGPT 官方账号 12 月 18 日宣布，Skydive 登陆 ChatGPT Windows 桌面应用。\n\n官方称，当天起向 Windows 和 Mac 上的 Plus 与 Business Standard 用户推送限时试用，每周最多 1 小时，免费且不占用套餐用量，截至明年 1 月 2 日。官方没有公布 Skydive 的具体功能。\n\nChatGPT",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45873"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 13600,
+      "heatLabel": "13.6K",
+      "popularityScore": 13600,
+      "publishedAt": "2026-12-19T02:03:01+00:00",
+      "rank": 10
+    },
+    {
+      "id": "tg-zaihuapd-45875",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Grok Build 云端智能体新增 macOS 虚拟机，可在 Xcode 中构建并测试 iOS 应用",
+      "summary": "Grok Build 称，云端智能体现可在所有操作系统上并行运行，新增的 macOS 虚拟机目前处于测试阶段。\n\n智能体可在 Xcode 中构建 iOS 应用，在模拟器中测试，并为 PR 录制演示视频。官方演示中，智能体基于 Grok 4.7 High Fast 完成了一个免运费",
+      "detail": "Grok Build 称，云端智能体现可在所有操作系统上并行运行，新增的 macOS 虚拟机目前处于测试阶段。\n\n智能体可在 Xcode 中构建 iOS 应用，在模拟器中测试，并为 PR 录制演示视频。官方演示中，智能体基于 Grok 4.7 High Fast 完成了一个免运费结账流程的构建与验证。\n\nGrok Build",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45875"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 12800,
+      "heatLabel": "12.8K",
+      "popularityScore": 12800,
+      "publishedAt": "2026-12-19T03:34:02+00:00",
+      "rank": 11
+    },
+    {
+      "id": "tg-zaihuapd-45876",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "OpenAI 模型 28 小时从零写出内核，达峰值 97%",
+      "summary": "OpenAI 公布了与芯片公司 Etched 的合作成果：模型此前未见过 Etched 架构，仍能自动开发并优化推理软件。新硅片内核开发历来需要摸透硬件、消耗工程师工时。拿到架构文档后，模型从零写出 Kimi-K3 Gated MLA 内核，28 小时优化到 roofline 的",
+      "detail": "OpenAI 公布了与芯片公司 Etched 的合作成果：模型此前未见过 Etched 架构，仍能自动开发并优化推理软件。新硅片内核开发历来需要摸透硬件、消耗工程师工时。拿到架构文档后，模型从零写出 Kimi-K3 Gated MLA 内核，28 小时优化到 roofline 的 97%。\n\n在已调好的 Kimi-K3 上，模型用 30 小时把单芯片 prefill 吞吐提高 14.2%，输出余弦相似度超 0.999。DeepSeek-V3.1 671B 解码在并发 1、16、256 下分别提升 27%、49%、116%。Kimi KDA Decode 内核在并发 8 时提升 21.25%。\n\nOpenAI",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45876"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 12200,
+      "heatLabel": "12.2K",
+      "popularityScore": 12200,
+      "publishedAt": "2026-12-19T04:18:55+00:00",
+      "rank": 12
+    },
+    {
+      "id": "tg-zaihuapd-45881",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "ChatGPT",
+      "summary": "Windows 桌面应用上线 Skydive，Plus 和 Business Standard 用户可限时免费试用每周一小时 ChatGPT 官方账号 12 月 18 日宣布，Skydive 登陆 ChatGPT Windows 桌面应用。 官方称，当天起向 Windows 和 ",
+      "detail": "Windows 桌面应用上线 Skydive，Plus 和 Business Standard 用户可限时免费试用每周一小时 ChatGPT 官方账号 12 月 18 日宣布，Skydive 登陆 ChatGPT Windows 桌面应用。 官方称，当天起向 Windows 和 Mac 上的 Plus 与 Business Standard 用户推送限时试用，每周最多 1 小时，免费且不占用套餐用量，截至明年 1 月 2 日。官方没有公布 Skydive 的具体功能。 ChatGPT…",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45881"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 11900,
+      "heatLabel": "11.9K",
+      "popularityScore": 11900,
+      "publishedAt": "2026-12-19T06:32:18+00:00",
+      "rank": 13
+    },
+    {
+      "id": "tg-zaihuapd-45879",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "完美邮箱宣布将于 2027 年 1 月 18 日停止全部产品与服务",
+      "summary": "完美邮箱（@88.com）运营方 12 月 19 日发布公告，称因产品与业务调整，将于 2027 年 1 月 18 日 0 时停止全部产品与服务，网页端和移动端停止访问，收发邮件、网盘等功能终止。\n\n公告称，用户需在此前自行导出邮件、通讯录等数据，逾期可在 3 月 18 日前联系",
+      "detail": "完美邮箱（@88.com）运营方 12 月 19 日发布公告，称因产品与业务调整，将于 2027 年 1 月 18 日 0 时停止全部产品与服务，网页端和移动端停止访问，收发邮件、网盘等功能终止。\n\n公告称，用户需在此前自行导出邮件、通讯录等数据，逾期可在 3 月 18 日前联系客服申请协助，退款和靓号事宜也须在此前办理。运营方没有公布替代产品计划。\n\n完美邮箱",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45879"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 11800,
+      "heatLabel": "11.8K",
+      "popularityScore": 11800,
+      "publishedAt": "2026-12-19T05:44:48+00:00",
+      "rank": 14
+    },
+    {
+      "id": "tg-zaihuapd-45877",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "苹果将 iPhone 6s Plus 和 iPhone XS Max 列入过时产品名单",
+      "summary": "苹果 12 月 17 日更新支持文档，把 iPhone 6s Plus 和 iPhone XS Max 列入过时（Obsolete）产品名单，不再提供硬件维修，也不再向服务商供应维修部件。\n\n按苹果的规则，产品停售五年后进入复古名单，七年后进入过时名单。尺寸较小的 iPhone ",
+      "detail": "苹果 12 月 17 日更新支持文档，把 iPhone 6s Plus 和 iPhone XS Max 列入过时（Obsolete）产品名单，不再提供硬件维修，也不再向服务商供应维修部件。\n\n按苹果的规则，产品停售五年后进入复古名单，七年后进入过时名单。尺寸较小的 iPhone 6s 和 iPhone XS 因销售时间更长，目前仍在复古名单上，苹果门店和授权服务商在有配件时仍可维修。\n\nMacRumors",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45877"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 11700,
+      "heatLabel": "11.7K",
+      "popularityScore": 11700,
+      "publishedAt": "2026-12-19T05:03:55+00:00",
+      "rank": 15
+    },
+    {
+      "id": "tg-zaihuapd-45878",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "英伟达董事会致信美国国会称，黄仁勋复职是因为没有明显的接任人选",
+      "summary": "英伟达董事会在致参议员布克的信中称，让黄仁勋复任首席执行官，是因为没有明显的接任人选，且担心公司失去他后的前景。\n\n信中说，董事会在黄仁勋 11 月 11 日辞职后一天开始与特朗普政府接触，11 月 12 日至 16 日与国家情报总监克莱顿、财政部长贝森特交谈。11 月 22 日",
+      "detail": "英伟达董事会在致参议员布克的信中称，让黄仁勋复任首席执行官，是因为没有明显的接任人选，且担心公司失去他后的前景。\n\n信中说，董事会在黄仁勋 11 月 11 日辞职后一天开始与特朗普政府接触，11 月 12 日至 16 日与国家情报总监克莱顿、财政部长贝森特交谈。11 月 22 日，董事会代表得到副总统万斯的国家安全顾问西姆斯答复，称复职不构成国家安全风险，董事会当天决定复职。\n\nSlashdot",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45878"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 11400,
+      "heatLabel": "11.4K",
+      "popularityScore": 11400,
+      "publishedAt": "2026-12-19T05:34:55+00:00",
+      "rank": 16
+    },
+    {
+      "id": "tg-zaihuapd-45880",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "腾讯 WorkBuddy 内置模型接入阿里 Qwen4-Max，订阅用户优先调用",
+      "summary": "腾讯 WorkBuddy 12 月 19 日宣布，内置模型接入阿里最新一代千问大模型 Qwen4-Max。该模型拥有 2.4 万亿参数，具备原生视觉能力，支持百万 token 上下文窗口。\n\n因资源紧张，目前订阅用户优先调用，腾讯称有资源后将逐步向所有用户开放。界面显示，Qwen",
+      "detail": "腾讯 WorkBuddy 12 月 19 日宣布，内置模型接入阿里最新一代千问大模型 Qwen4-Max。该模型拥有 2.4 万亿参数，具备原生视觉能力，支持百万 token 上下文窗口。\n\n因资源紧张，目前订阅用户优先调用，腾讯称有资源后将逐步向所有用户开放。界面显示，Qwen4-Max 消耗速度为 0.53 倍率。\n\nIT之家",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45880"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 11300,
+      "heatLabel": "11.3K",
+      "popularityScore": 11300,
+      "publishedAt": "2026-12-19T06:25:29+00:00",
+      "rank": 17
+    },
+    {
+      "id": "tg-zaihuapd-45882",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "三部门联合调查组发布“尊界",
+      "summary": "V800 事件”调查结果：制动踏板“结构强度设计”存在问题，江淮将依法召回 今天，工业和信息化部、中央网信办、市场监管总局联合成立的调查组公布了“尊界 V800 事件”的调查结果。结果显示，制动踏板“结构强度设计”存在问题，是导致此次断裂的原因。 江淮汽车已对相关制动踏板总成支架",
+      "detail": "V800 事件”调查结果：制动踏板“结构强度设计”存在问题，江淮将依法召回 今天，工业和信息化部、中央网信办、市场监管总局联合成立的调查组公布了“尊界 V800 事件”的调查结果。结果显示，制动踏板“结构强度设计”存在问题，是导致此次断裂的原因。 江淮汽车已对相关制动踏板总成支架进行了设计改进和试验验证，制定了尊界V800等车型召回方案，将履行召回法定义务。 人民日报 更新：江淮汽车称诚恳接受调查结论，立即启动召回工作。",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45882"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 8100,
+      "heatLabel": "8.1K",
+      "popularityScore": 8100,
+      "publishedAt": "2026-12-19T09:00:17+00:00",
+      "rank": 18
+    },
+    {
+      "id": "tg-zaihuapd-45883",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "市场监管总局修订投诉举报处理办法，2026 年 4 月起施行 市场监管总局近日修订出台《市场监督管理投诉举报处理办法》，将于 2026 年 4 月 15 日起正式施行",
+      "summary": "新办法针对电商投诉激增、恶意索赔乱象等问题作出针对性调整。 在管辖权方面，新办法明确对平台内经营者的投诉，由其在平台公示的地址所在地或平台经营者住所地县级市场监管部门处理。若未公示地址或无法联系，则由平台所在地部门处理。此举旨在解决网店身份信息不实、管辖争议等问题。 针对恶意索赔",
+      "detail": "新办法针对电商投诉激增、恶意索赔乱象等问题作出针对性调整。 在管辖权方面，新办法明确对平台内经营者的投诉，由其在平台公示的地址所在地或平台经营者住所地县级市场监管部门处理。若未公示地址或无法联系，则由平台所在地部门处理。此举旨在解决网店身份信息不实、管辖争议等问题。 针对恶意索赔，新办法设立五项判断标准识别非生活消费投诉，包括购买数量…",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45883"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 3290,
+      "heatLabel": "3.3K",
+      "popularityScore": 3290,
+      "publishedAt": "2026-12-19T10:20:56+00:00",
+      "rank": 19
+    },
+    {
+      "id": "tg-zaihuapd-45884",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "博客园给 GEO 黑产发文 170 万篇用于污染 AI 搜索 被监管机构罚款 100 万元",
+      "summary": "日前博客园运营主体被监管机构罚款 100 万元，原因是博客园放任客户批量发布大量虚假和违规软文，污染 AI 语料库、干扰 AI 模型输出结果，误导消费者。\n\n博客园为 GEO 黑产团伙发文达 170 万篇，日均超过 4,000 篇，平均每篇仅 3 元。监管机构责令博客园立即停止违",
+      "detail": "日前博客园运营主体被监管机构罚款 100 万元，原因是博客园放任客户批量发布大量虚假和违规软文，污染 AI 语料库、干扰 AI 模型输出结果，误导消费者。\n\n博客园为 GEO 黑产团伙发文达 170 万篇，日均超过 4,000 篇，平均每篇仅 3 元。监管机构责令博客园立即停止违法行为、停止付费发帖业务、立即清理软文、罚款 100 万元。\n\n蓝点网",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45884"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 2620,
+      "heatLabel": "2.6K",
+      "popularityScore": 2620,
+      "publishedAt": "2026-12-19T10:32:29+00:00",
+      "rank": 20
+    }
+  ]
+}
