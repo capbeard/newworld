@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T18:23:14.876Z",
+  "updatedAt": "2026-12-19T22:05:58.367Z",
   "items": [
     {
       "canonicalId": "docker:emby",
@@ -16,7 +16,7 @@
       "repoUrl": "https://github.com/MediaBrowser/Emby",
       "githubStars": 5053,
       "dockerImage": "emby/embyserver",
-      "dockerPulls": 268046997,
+      "dockerPulls": 268056975,
       "imageSizeBytes": 437778575,
       "isOfficialImage": true,
       "latestVersion": "3.5.2.0",
@@ -47,9 +47,9 @@
       "featured": true,
       "githubRepo": "https://github.com/gdy666/lucky",
       "repoUrl": "https://github.com/gdy666/lucky",
-      "githubStars": 8487,
+      "githubStars": 8486,
       "dockerImage": "gdy666/lucky",
-      "dockerPulls": 3507949,
+      "dockerPulls": 3508802,
       "imageSizeBytes": 22531666,
       "isOfficialImage": true,
       "latestVersion": "3.5.0",
@@ -81,7 +81,7 @@
       "repoUrl": "https://github.com/MetaCubeX/mihomo",
       "githubStars": 36809,
       "dockerImage": "metacubex/mihomo",
-      "dockerPulls": 2514000,
+      "dockerPulls": 2515432,
       "imageSizeBytes": 37057456,
       "isOfficialImage": true,
       "latestVersion": "1.19.35",
@@ -111,9 +111,9 @@
       "featured": true,
       "githubRepo": "https://github.com/walkingddd/TgtoDrive",
       "repoUrl": "https://github.com/walkingddd/TgtoDrive",
-      "githubStars": 2302,
+      "githubStars": 2303,
       "dockerImage": "walkingd/tgto123",
-      "dockerPulls": 929401,
+      "dockerPulls": 929861,
       "imageSizeBytes": 615804473,
       "isOfficialImage": true,
       "latestVersion": "8.10.4",
@@ -140,9 +140,9 @@
       "featured": false,
       "githubRepo": "https://github.com/open-webui/open-webui",
       "repoUrl": "https://github.com/open-webui/open-webui",
-      "githubStars": 161509,
+      "githubStars": 161525,
       "dockerImage": "ghcr.io/open-webui/open-webui",
-      "dockerPulls": 1216462,
+      "dockerPulls": 1217217,
       "imageSizeBytes": 1587132623,
       "isOfficialImage": true,
       "latestVersion": "0.14.2",
@@ -171,9 +171,9 @@
       "featured": false,
       "githubRepo": "https://github.com/syncthing/syncthing",
       "repoUrl": "https://github.com/syncthing/syncthing",
-      "githubStars": 91851,
+      "githubStars": 91858,
       "dockerImage": "syncthing/syncthing",
-      "dockerPulls": 157508885,
+      "dockerPulls": 157543459,
       "imageSizeBytes": 21327722,
       "isOfficialImage": true,
       "latestVersion": "2.2.0",
@@ -201,10 +201,10 @@
       "featured": false,
       "githubRepo": "https://github.com/home-assistant/core",
       "repoUrl": "https://github.com/home-assistant/core",
-      "githubStars": 93017,
+      "githubStars": 93025,
       "dockerImage": "ghcr.io/home-assistant/home-assistant",
-      "dockerPulls": 815177598,
-      "imageSizeBytes": 849421273,
+      "dockerPulls": 815220932,
+      "imageSizeBytes": 692383612,
       "isOfficialImage": true,
       "latestVersion": "2026.12.2",
       "hardware": "x86_64 / ARM64，内存 >= 1GB",
@@ -217,7 +217,7 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T18:14:48Z"
+      "updatedAt": "2026-12-19T21:45:37Z"
     },
     {
       "canonicalId": "docker:jellyfin",
@@ -231,9 +231,9 @@
       "featured": false,
       "githubRepo": "https://github.com/jellyfin/jellyfin",
       "repoUrl": "https://github.com/jellyfin/jellyfin",
-      "githubStars": 60693,
+      "githubStars": 60705,
       "dockerImage": "jellyfin/jellyfin",
-      "dockerPulls": 496448943,
+      "dockerPulls": 496581986,
       "imageSizeBytes": 760915797,
       "isOfficialImage": true,
       "latestVersion": "12.4",
@@ -262,9 +262,9 @@
       "featured": false,
       "githubRepo": "https://github.com/louislam/uptime-kuma",
       "repoUrl": "https://github.com/louislam/uptime-kuma",
-      "githubStars": 95726,
+      "githubStars": 95730,
       "dockerImage": "louislam/uptime-kuma",
-      "dockerPulls": 219956831,
+      "dockerPulls": 220021274,
       "imageSizeBytes": 595443000,
       "isOfficialImage": true,
       "latestVersion": "2.5.13",
@@ -293,10 +293,10 @@
       "featured": false,
       "githubRepo": "https://github.com/dani-garcia/vaultwarden",
       "repoUrl": "https://github.com/dani-garcia/vaultwarden",
-      "githubStars": 72887,
+      "githubStars": 72890,
       "dockerImage": "vaultwarden/server",
-      "dockerPulls": 381814950,
-      "imageSizeBytes": 104047670,
+      "dockerPulls": 381892043,
+      "imageSizeBytes": 76374620,
       "isOfficialImage": true,
       "latestVersion": "1.37.5",
       "hardware": "任意 NAS 或 VPS，内存 >= 128MB",
@@ -310,7 +310,7 @@
         "vps-beginner",
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-18T20:54:48Z"
+      "updatedAt": "2026-12-19T20:42:16Z"
     },
     {
       "canonicalId": "docker:moviepilot",
@@ -326,7 +326,7 @@
       "repoUrl": "https://github.com/jxxghp/MoviePilot",
       "githubStars": 12327,
       "dockerImage": "jxxghp/moviepilot-v2",
-      "dockerPulls": 5721963,
+      "dockerPulls": 5722666,
       "imageSizeBytes": 612009377,
       "isOfficialImage": true,
       "latestVersion": "3.3.6",
@@ -354,10 +354,10 @@
       "featured": false,
       "githubRepo": "https://github.com/navidrome/navidrome",
       "repoUrl": "https://github.com/navidrome/navidrome",
-      "githubStars": 25425,
+      "githubStars": 25429,
       "dockerImage": "deluan/navidrome",
-      "dockerPulls": 69787295,
-      "imageSizeBytes": 96126304,
+      "dockerPulls": 69813429,
+      "imageSizeBytes": 96126097,
       "isOfficialImage": true,
       "latestVersion": "0.65.0",
       "hardware": "任意主机，内存 >= 128MB",
@@ -370,7 +370,7 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T18:20:29Z"
+      "updatedAt": "2026-12-19T21:46:24Z"
     },
     {
       "canonicalId": "docker:audiobookshelf",
@@ -384,9 +384,9 @@
       "featured": false,
       "githubRepo": "https://github.com/advplyr/audiobookshelf",
       "repoUrl": "https://github.com/advplyr/audiobookshelf",
-      "githubStars": 15381,
+      "githubStars": 15383,
       "dockerImage": "ghcr.io/advplyr/audiobookshelf",
-      "dockerPulls": 6969241,
+      "dockerPulls": 6971307,
       "imageSizeBytes": 134238082,
       "isOfficialImage": true,
       "latestVersion": "2.39.0",
@@ -400,7 +400,7 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-18T23:08:41Z"
+      "updatedAt": "2026-12-19T21:13:07Z"
     },
     {
       "canonicalId": "docker:komga",
@@ -414,9 +414,9 @@
       "featured": false,
       "githubRepo": "https://github.com/gotson/komga",
       "repoUrl": "https://github.com/gotson/komga",
-      "githubStars": 6942,
+      "githubStars": 6943,
       "dockerImage": "gotson/komga",
-      "dockerPulls": 48845997,
+      "dockerPulls": 48852369,
       "imageSizeBytes": 256298921,
       "isOfficialImage": true,
       "latestVersion": "1.30.3",
@@ -444,9 +444,9 @@
       "featured": false,
       "githubRepo": "https://github.com/Kareadita/Kavita",
       "repoUrl": "https://github.com/Kareadita/Kavita",
-      "githubStars": 12342,
+      "githubStars": 12343,
       "dockerImage": "jvmilazz0/kavita",
-      "dockerPulls": 14517096,
+      "dockerPulls": 14522930,
       "imageSizeBytes": 214262755,
       "isOfficialImage": true,
       "latestVersion": "0.9.2",
@@ -460,7 +460,7 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T16:46:51Z"
+      "updatedAt": "2026-12-19T19:39:48Z"
     },
     {
       "canonicalId": "docker:metube",
@@ -476,7 +476,7 @@
       "repoUrl": "https://github.com/alexta69/metube",
       "githubStars": 15511,
       "dockerImage": "ghcr.io/alexta69/metube",
-      "dockerPulls": 60164693,
+      "dockerPulls": 60187769,
       "imageSizeBytes": 306651780,
       "isOfficialImage": true,
       "latestVersion": "2026.12.17",
@@ -505,9 +505,9 @@
       "featured": false,
       "githubRepo": "https://github.com/qbittorrent/qBittorrent",
       "repoUrl": "https://github.com/qbittorrent/qBittorrent",
-      "githubStars": 42865,
+      "githubStars": 42868,
       "dockerImage": "lscr.io/linuxserver/qbittorrent",
-      "dockerPulls": 351410116,
+      "dockerPulls": 351421235,
       "imageSizeBytes": 102138737,
       "isOfficialImage": true,
       "latestVersion": "release-5.3.1",
@@ -535,9 +535,9 @@
       "featured": false,
       "githubRepo": "https://github.com/Sonarr/Sonarr",
       "repoUrl": "https://github.com/Sonarr/Sonarr",
-      "githubStars": 18085,
+      "githubStars": 18091,
       "dockerImage": "lscr.io/linuxserver/sonarr",
-      "dockerPulls": 2361102807,
+      "dockerPulls": 2361122231,
       "imageSizeBytes": 87880904,
       "isOfficialImage": true,
       "latestVersion": "4.0.20.3014",
@@ -565,9 +565,9 @@
       "featured": false,
       "githubRepo": "https://github.com/AdguardTeam/AdGuardHome",
       "repoUrl": "https://github.com/AdguardTeam/AdGuardHome",
-      "githubStars": 39403,
+      "githubStars": 39405,
       "dockerImage": "adguard/adguardhome",
-      "dockerPulls": 216105454,
+      "dockerPulls": 216155869,
       "imageSizeBytes": 30375301,
       "isOfficialImage": true,
       "latestVersion": "1.0.2",
@@ -595,9 +595,9 @@
       "featured": false,
       "githubRepo": "https://github.com/wg-easy/wg-easy",
       "repoUrl": "https://github.com/wg-easy/wg-easy",
-      "githubStars": 27794,
+      "githubStars": 27793,
       "dockerImage": "ghcr.io/wg-easy/wg-easy",
-      "dockerPulls": 10146473,
+      "dockerPulls": 10146854,
       "imageSizeBytes": 49079267,
       "isOfficialImage": true,
       "latestVersion": "15.5.0",
@@ -625,9 +625,9 @@
       "featured": false,
       "githubRepo": "https://github.com/tailscale/tailscale",
       "repoUrl": "https://github.com/tailscale/tailscale",
-      "githubStars": 41168,
+      "githubStars": 41174,
       "dockerImage": "tailscale/tailscale",
-      "dockerPulls": 212591250,
+      "dockerPulls": 212661547,
       "imageSizeBytes": 68260213,
       "isOfficialImage": true,
       "latestVersion": "1.106.7",
@@ -656,9 +656,9 @@
       "featured": false,
       "githubRepo": "https://github.com/cloudflare/cloudflared",
       "repoUrl": "https://github.com/cloudflare/cloudflared",
-      "githubStars": 17048,
+      "githubStars": 17049,
       "dockerImage": "cloudflare/cloudflared",
-      "dockerPulls": 287808016,
+      "dockerPulls": 287933568,
       "imageSizeBytes": 29939889,
       "isOfficialImage": true,
       "latestVersion": "2026.12.2",
@@ -688,9 +688,9 @@
       "featured": false,
       "githubRepo": "https://github.com/NginxProxyManager/nginx-proxy-manager",
       "repoUrl": "https://github.com/NginxProxyManager/nginx-proxy-manager",
-      "githubStars": 35076,
+      "githubStars": 35075,
       "dockerImage": "jc21/nginx-proxy-manager",
-      "dockerPulls": 313042337,
+      "dockerPulls": 313110343,
       "imageSizeBytes": 494510624,
       "isOfficialImage": true,
       "latestVersion": "2.17.1",
@@ -719,9 +719,9 @@
       "featured": false,
       "githubRepo": "https://github.com/caddyserver/caddy",
       "repoUrl": "https://github.com/caddyserver/caddy",
-      "githubStars": 80250,
+      "githubStars": 80257,
       "dockerImage": "caddy",
-      "dockerPulls": 810444255,
+      "dockerPulls": 810602725,
       "imageSizeBytes": 84028341,
       "isOfficialImage": true,
       "latestVersion": "2.11.9",
@@ -752,7 +752,7 @@
       "repoUrl": "https://github.com/traefik/traefik",
       "githubStars": 66034,
       "dockerImage": "traefik",
-      "dockerPulls": 3642356201,
+      "dockerPulls": 3642488272,
       "imageSizeBytes": 2479452734,
       "isOfficialImage": true,
       "latestVersion": "3.8.3",
@@ -781,9 +781,9 @@
       "featured": false,
       "githubRepo": "https://github.com/immich-app/immich",
       "repoUrl": "https://github.com/immich-app/immich",
-      "githubStars": 122164,
+      "githubStars": 122257,
       "dockerImage": "ghcr.io/immich-app/immich-server",
-      "dockerPulls": 33742141,
+      "dockerPulls": 33743863,
       "imageSizeBytes": 651088075,
       "isOfficialImage": true,
       "latestVersion": "3.4.3",
@@ -797,7 +797,7 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T18:17:51Z"
+      "updatedAt": "2026-12-19T20:51:41Z"
     },
     {
       "canonicalId": "docker:ollama",
@@ -811,10 +811,10 @@
       "featured": false,
       "githubRepo": "https://github.com/ollama/ollama",
       "repoUrl": "https://github.com/ollama/ollama",
-      "githubStars": 190740,
+      "githubStars": 190765,
       "dockerImage": "ollama/ollama",
-      "dockerPulls": 215597748,
-      "imageSizeBytes": 3478698053,
+      "dockerPulls": 215660632,
+      "imageSizeBytes": 3511554843,
       "isOfficialImage": true,
       "latestVersion": "0.40.23",
       "hardware": "建议具备 8GB+ 内存或 NVIDIA GPU",
@@ -827,7 +827,7 @@
       "guideSlugs": [
         "ai-connect-server"
       ],
-      "updatedAt": "2026-12-19T08:04:34Z"
+      "updatedAt": "2026-12-19T20:14:55Z"
     },
     {
       "canonicalId": "docker:dify",
@@ -841,9 +841,9 @@
       "featured": false,
       "githubRepo": "https://github.com/langgenius/dify",
       "repoUrl": "https://github.com/langgenius/dify",
-      "githubStars": 163346,
+      "githubStars": 163350,
       "dockerImage": "langgenius/dify-web",
-      "dockerPulls": 18070449,
+      "dockerPulls": 18072135,
       "imageSizeBytes": 149418450,
       "isOfficialImage": true,
       "latestVersion": "1.21.0",
@@ -858,7 +858,7 @@
         "ai-connect-server",
         "vps-beginner"
       ],
-      "updatedAt": "2026-12-19T18:12:17Z"
+      "updatedAt": "2026-12-19T20:32:13Z"
     },
     {
       "canonicalId": "docker:lobechat",
@@ -873,7 +873,7 @@
       "githubRepo": "https://github.com/lobehub/lobe-chat",
       "repoUrl": "https://github.com/lobehub/lobe-chat",
       "dockerImage": "lobehub/lobe-chat",
-      "dockerPulls": 7001785,
+      "dockerPulls": 7003331,
       "imageSizeBytes": 143449032,
       "isOfficialImage": true,
       "latestVersion": "2.3.9",
@@ -903,7 +903,7 @@
       "repoUrl": "https://github.com/songquanpeng/one-api",
       "githubStars": 37591,
       "dockerImage": "justsong/one-api",
-      "dockerPulls": 1642691,
+      "dockerPulls": 1643168,
       "imageSizeBytes": 25939154,
       "isOfficialImage": true,
       "latestVersion": "0.6.10",
@@ -932,7 +932,7 @@
       "featured": false,
       "githubRepo": "https://github.com/yetone/magpie",
       "repoUrl": "https://github.com/yetone/magpie",
-      "githubStars": 50464,
+      "githubStars": 50482,
       "dockerImage": "ghcr.io/yetone/magpie",
       "isOfficialImage": true,
       "latestVersion": "0.1.6712",
@@ -947,7 +947,7 @@
       "guideSlugs": [
         "ai-connect-server"
       ],
-      "updatedAt": "2026-12-19T18:13:18Z"
+      "updatedAt": "2026-12-19T21:55:16Z"
     },
     {
       "canonicalId": "docker:anythingllm",
@@ -961,9 +961,9 @@
       "featured": false,
       "githubRepo": "https://github.com/Mintplex-Labs/anything-llm",
       "repoUrl": "https://github.com/Mintplex-Labs/anything-llm",
-      "githubStars": 69415,
+      "githubStars": 69425,
       "dockerImage": "mintplexlabs/anythingllm",
-      "dockerPulls": 5656356,
+      "dockerPulls": 5657978,
       "imageSizeBytes": 1155464589,
       "isOfficialImage": true,
       "latestVersion": "1.21.0",
@@ -992,9 +992,9 @@
       "featured": false,
       "githubRepo": "https://github.com/n8n-io/n8n",
       "repoUrl": "https://github.com/n8n-io/n8n",
-      "githubStars": 214675,
+      "githubStars": 214690,
       "dockerImage": "docker.n8n.io/n8nio/n8n",
-      "dockerPulls": 302663971,
+      "dockerPulls": 302728940,
       "imageSizeBytes": 335781475,
       "isOfficialImage": true,
       "latestVersion": "n8n@3.6.6",
@@ -1009,7 +1009,7 @@
         "ai-connect-server",
         "vps-beginner"
       ],
-      "updatedAt": "2026-12-19T18:01:48Z"
+      "updatedAt": "2026-12-19T21:51:07Z"
     },
     {
       "canonicalId": "docker:flowise",
@@ -1025,7 +1025,7 @@
       "repoUrl": "https://github.com/FlowiseAI/Flowise",
       "githubStars": 55625,
       "dockerImage": "flowiseai/flowise",
-      "dockerPulls": 7749579,
+      "dockerPulls": 7750777,
       "imageSizeBytes": 1547952012,
       "isOfficialImage": true,
       "latestVersion": "flowise@3.1.4",
@@ -1053,9 +1053,9 @@
       "featured": false,
       "githubRepo": "https://github.com/ChatGPTNextWeb/NextChat",
       "repoUrl": "https://github.com/ChatGPTNextWeb/NextChat",
-      "githubStars": 88974,
+      "githubStars": 88976,
       "dockerImage": "yidadaa/chatgpt-next-web",
-      "dockerPulls": 3409022,
+      "dockerPulls": 3409279,
       "imageSizeBytes": 65878866,
       "isOfficialImage": true,
       "latestVersion": "2.16.1",
@@ -1087,7 +1087,7 @@
       "repoUrl": "https://github.com/AlistGo/alist",
       "githubStars": 50545,
       "dockerImage": "xhofe/alist",
-      "dockerPulls": 10892189,
+      "dockerPulls": 10892908,
       "imageSizeBytes": 107590295,
       "isOfficialImage": true,
       "latestVersion": "3.70.0",
@@ -1116,9 +1116,9 @@
       "featured": false,
       "githubRepo": "https://github.com/nextcloud/server",
       "repoUrl": "https://github.com/nextcloud/server",
-      "githubStars": 37898,
+      "githubStars": 37899,
       "dockerImage": "nextcloud",
-      "dockerPulls": 1055496761,
+      "dockerPulls": 1055545895,
       "imageSizeBytes": 513325957,
       "isOfficialImage": true,
       "latestVersion": "35.0.4",
@@ -1133,7 +1133,7 @@
         "idle-device-server",
         "vps-beginner"
       ],
-      "updatedAt": "2026-12-19T17:48:20Z"
+      "updatedAt": "2026-12-19T21:57:40Z"
     },
     {
       "canonicalId": "docker:filebrowser",
@@ -1149,7 +1149,7 @@
       "repoUrl": "https://github.com/filebrowser/filebrowser",
       "githubStars": 35798,
       "dockerImage": "filebrowser/filebrowser",
-      "dockerPulls": 208219254,
+      "dockerPulls": 208260912,
       "imageSizeBytes": 46812751,
       "isOfficialImage": true,
       "latestVersion": "2.63.23",
@@ -1205,9 +1205,9 @@
       "featured": false,
       "githubRepo": "https://github.com/paperless-ngx/paperless-ngx",
       "repoUrl": "https://github.com/paperless-ngx/paperless-ngx",
-      "githubStars": 49461,
+      "githubStars": 49467,
       "dockerImage": "ghcr.io/paperless-ngx/paperless-ngx",
-      "dockerPulls": 43265560,
+      "dockerPulls": 43280721,
       "imageSizeBytes": 852468647,
       "isOfficialImage": true,
       "latestVersion": "3.6.2",
@@ -1235,9 +1235,9 @@
       "featured": false,
       "githubRepo": "https://github.com/usememos/memos",
       "repoUrl": "https://github.com/usememos/memos",
-      "githubStars": 65199,
+      "githubStars": 65200,
       "dockerImage": "neosmemo/memos",
-      "dockerPulls": 14573001,
+      "dockerPulls": 14579098,
       "imageSizeBytes": 31275732,
       "isOfficialImage": true,
       "latestVersion": "26.11.3",
@@ -1268,8 +1268,8 @@
       "repoUrl": "https://github.com/owncloud/core",
       "githubStars": 8857,
       "dockerImage": "owncloud/server",
-      "dockerPulls": 33612481,
-      "imageSizeBytes": 433906724,
+      "dockerPulls": 33614424,
+      "imageSizeBytes": 415742351,
       "isOfficialImage": true,
       "latestVersion": "10.16.8",
       "hardware": "x86_64，内存 >= 1GB",
@@ -1296,9 +1296,9 @@
       "featured": false,
       "githubRepo": "https://github.com/eclipse-mosquitto/mosquitto",
       "repoUrl": "https://github.com/eclipse-mosquitto/mosquitto",
-      "githubStars": 11588,
+      "githubStars": 11587,
       "dockerImage": "eclipse-mosquitto",
-      "dockerPulls": 707036240,
+      "dockerPulls": 707078807,
       "imageSizeBytes": 13191398,
       "isOfficialImage": true,
       "hardware": "任意主机或树莓派，内存 >= 32MB",
@@ -1327,7 +1327,7 @@
       "repoUrl": "https://github.com/Koenkk/zigbee2mqtt",
       "githubStars": 15944,
       "dockerImage": "koenkk/zigbee2mqtt",
-      "dockerPulls": 133145256,
+      "dockerPulls": 133157710,
       "imageSizeBytes": 47041760,
       "isOfficialImage": true,
       "latestVersion": "2.14.4",
@@ -1358,7 +1358,7 @@
       "repoUrl": "https://github.com/node-red/node-red",
       "githubStars": 23992,
       "dockerImage": "nodered/node-red",
-      "dockerPulls": 331914168,
+      "dockerPulls": 331929052,
       "imageSizeBytes": 103780914,
       "isOfficialImage": true,
       "latestVersion": "5.0.11",
@@ -1386,9 +1386,9 @@
       "featured": false,
       "githubRepo": "https://github.com/esphome/esphome",
       "repoUrl": "https://github.com/esphome/esphome",
-      "githubStars": 12320,
+      "githubStars": 12322,
       "dockerImage": "ghcr.io/esphome/esphome",
-      "dockerPulls": 72739223,
+      "dockerPulls": 72742912,
       "imageSizeBytes": 266753608,
       "isOfficialImage": true,
       "latestVersion": "2026.12.1",
@@ -1402,7 +1402,7 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T18:10:07Z"
+      "updatedAt": "2026-12-19T21:51:36Z"
     },
     {
       "canonicalId": "docker:frigate",
@@ -1417,9 +1417,9 @@
       "featured": false,
       "githubRepo": "https://github.com/blakeblackshear/frigate",
       "repoUrl": "https://github.com/blakeblackshear/frigate",
-      "githubStars": 38751,
+      "githubStars": 38757,
       "dockerImage": "ghcr.io/blakeblackshear/frigate",
-      "dockerPulls": 7470195,
+      "dockerPulls": 7470241,
       "imageSizeBytes": 626321736,
       "isOfficialImage": true,
       "latestVersion": "0.18.4",
@@ -1433,7 +1433,7 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T18:16:05Z"
+      "updatedAt": "2026-12-19T21:47:39Z"
     },
     {
       "canonicalId": "docker:homebridge",
@@ -1449,7 +1449,7 @@
       "repoUrl": "https://github.com/homebridge/homebridge",
       "githubStars": 25593,
       "dockerImage": "homebridge/homebridge",
-      "dockerPulls": 16661091,
+      "dockerPulls": 16666566,
       "imageSizeBytes": 324839848,
       "isOfficialImage": true,
       "latestVersion": "2.5.1",
@@ -1463,7 +1463,7 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T16:19:33Z"
+      "updatedAt": "2026-12-19T19:10:20Z"
     },
     {
       "canonicalId": "docker:emqx",
@@ -1477,9 +1477,9 @@
       "featured": false,
       "githubRepo": "https://github.com/emqx/emqx",
       "repoUrl": "https://github.com/emqx/emqx",
-      "githubStars": 17019,
+      "githubStars": 17020,
       "dockerImage": "emqx/emqx",
-      "dockerPulls": 48953518,
+      "dockerPulls": 48955637,
       "imageSizeBytes": 142836120,
       "isOfficialImage": true,
       "latestVersion": "6.3.3",
@@ -1493,7 +1493,7 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-18T21:27:55Z"
+      "updatedAt": "2026-12-19T21:05:34Z"
     },
     {
       "canonicalId": "docker:openhab",
@@ -1509,7 +1509,7 @@
       "repoUrl": "https://github.com/openhab/openhab-core",
       "githubStars": 1172,
       "dockerImage": "openhab/openhab",
-      "dockerPulls": 63435835,
+      "dockerPulls": 63437061,
       "imageSizeBytes": 236348987,
       "isOfficialImage": true,
       "hardware": "x86_64 / ARM64，内存 >= 1GB",
@@ -1522,7 +1522,7 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-18T15:00:09Z"
+      "updatedAt": "2026-12-19T18:55:06Z"
     },
     {
       "canonicalId": "docker:jellyseerr-ha",
@@ -1537,7 +1537,7 @@
       "featured": false,
       "githubRepo": "https://github.com/music-assistant/server",
       "repoUrl": "https://github.com/music-assistant/server",
-      "githubStars": 3482,
+      "githubStars": 3485,
       "dockerImage": "ghcr.io/music-assistant/server",
       "isOfficialImage": true,
       "latestVersion": "2.11.0",
@@ -1551,7 +1551,7 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T18:21:28Z"
+      "updatedAt": "2026-12-19T22:05:11Z"
     },
     {
       "canonicalId": "docker:portainer",
@@ -1567,7 +1567,7 @@
       "repoUrl": "https://github.com/portainer/portainer",
       "githubStars": 39016,
       "dockerImage": "portainer/portainer-ce",
-      "dockerPulls": 1621801349,
+      "dockerPulls": 1621935150,
       "imageSizeBytes": 48998380,
       "isOfficialImage": true,
       "latestVersion": "2.45.6",
@@ -1598,7 +1598,7 @@
       "repoUrl": "https://github.com/containrrr/watchtower",
       "githubStars": 24555,
       "dockerImage": "containrrr/watchtower",
-      "dockerPulls": 8258486692,
+      "dockerPulls": 8258502197,
       "imageSizeBytes": 5633191,
       "isOfficialImage": true,
       "latestVersion": "1.7.1",
@@ -1626,9 +1626,9 @@
       "featured": false,
       "githubRepo": "https://github.com/go-gitea/gitea",
       "repoUrl": "https://github.com/go-gitea/gitea",
-      "githubStars": 59712,
+      "githubStars": 59713,
       "dockerImage": "gitea/gitea",
-      "dockerPulls": 401329973,
+      "dockerPulls": 401358004,
       "imageSizeBytes": 71045383,
       "isOfficialImage": true,
       "latestVersion": "28.5.0",
@@ -1643,7 +1643,7 @@
         "vps-beginner",
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T13:24:05Z"
+      "updatedAt": "2026-12-19T21:16:04Z"
     },
     {
       "canonicalId": "docker:grafana",
@@ -1659,7 +1659,7 @@
       "repoUrl": "https://github.com/grafana/grafana",
       "githubStars": 78621,
       "dockerImage": "grafana/grafana-oss",
-      "dockerPulls": 70641610,
+      "dockerPulls": 70648271,
       "imageSizeBytes": 352039151,
       "isOfficialImage": true,
       "latestVersion": "13.4.0",
@@ -1689,8 +1689,8 @@
       "repoUrl": "https://github.com/amir20/dozzle",
       "githubStars": 15168,
       "dockerImage": "amir20/dozzle",
-      "dockerPulls": 377767053,
-      "imageSizeBytes": 31703491,
+      "dockerPulls": 377834460,
+      "imageSizeBytes": 31704284,
       "isOfficialImage": true,
       "latestVersion": "11.6.3",
       "hardware": "任意主机，内存 >= 32MB",
@@ -1704,7 +1704,7 @@
         "vps-beginner",
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T17:16:19Z"
+      "updatedAt": "2026-12-19T21:30:22Z"
     },
     {
       "canonicalId": "docker:dockge",
@@ -1720,7 +1720,7 @@
       "repoUrl": "https://github.com/louislam/dockge",
       "githubStars": 25039,
       "dockerImage": "louislam/dockge",
-      "dockerPulls": 39723850,
+      "dockerPulls": 39740577,
       "imageSizeBytes": 159531380,
       "isOfficialImage": true,
       "latestVersion": "1.5.0",
@@ -1749,9 +1749,9 @@
       "featured": false,
       "githubRepo": "https://github.com/CorentinTh/it-tools",
       "repoUrl": "https://github.com/CorentinTh/it-tools",
-      "githubStars": 41532,
+      "githubStars": 41531,
       "dockerImage": "ghcr.io/corentinth/it-tools",
-      "dockerPulls": 31225406,
+      "dockerPulls": 31234609,
       "imageSizeBytes": 22548366,
       "isOfficialImage": true,
       "latestVersion": "2024.10.22-7ca5933",
@@ -1779,9 +1779,9 @@
       "featured": false,
       "githubRepo": "https://github.com/netdata/netdata",
       "repoUrl": "https://github.com/netdata/netdata",
-      "githubStars": 81951,
+      "githubStars": 81954,
       "dockerImage": "netdata/netdata",
-      "dockerPulls": 535488713,
+      "dockerPulls": 535506054,
       "imageSizeBytes": 399338317,
       "isOfficialImage": true,
       "latestVersion": "2.13.1",

@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T18:23:38.414Z",
+  "updatedAt": "2026-12-19T22:06:27.669Z",
   "sourceId": "src-ithome",
   "items": [
     {
@@ -20,7 +20,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 3100,
-      "publishedAt": "2026-12-19T18:23:43.634Z"
+      "publishedAt": "2026-12-19T22:06:31.696Z"
     },
     {
       "id": "src-ithome-e732d1804371",
@@ -39,7 +39,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 3000,
-      "publishedAt": "2026-12-19T18:23:43.634Z"
+      "publishedAt": "2026-12-19T22:06:31.696Z"
     },
     {
       "id": "src-ithome-f606272e888d",
@@ -58,7 +58,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2900,
-      "publishedAt": "2026-12-19T18:23:43.634Z"
+      "publishedAt": "2026-12-19T22:06:31.696Z"
     },
     {
       "id": "src-ithome-44fb8ff55d3d",
@@ -77,7 +77,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2800,
-      "publishedAt": "2026-12-19T18:23:43.634Z"
+      "publishedAt": "2026-12-19T22:06:31.696Z"
     },
     {
       "id": "src-ithome-e519aa8e2eba",
@@ -96,7 +96,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2700,
-      "publishedAt": "2026-12-19T18:23:43.634Z"
+      "publishedAt": "2026-12-19T22:06:31.696Z"
     },
     {
       "id": "src-ithome-9fac53b5fb8f",
@@ -115,7 +115,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2600,
-      "publishedAt": "2026-12-19T18:23:43.634Z"
+      "publishedAt": "2026-12-19T22:06:31.696Z"
     },
     {
       "id": "src-ithome-0730d5ca1bf3",
@@ -134,7 +134,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2500,
-      "publishedAt": "2026-12-19T18:23:43.634Z"
+      "publishedAt": "2026-12-19T22:06:31.696Z"
     },
     {
       "id": "src-ithome-f18d8d6e6e2c",
@@ -153,7 +153,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2400,
-      "publishedAt": "2026-12-19T18:23:43.634Z"
+      "publishedAt": "2026-12-19T22:06:31.696Z"
     },
     {
       "id": "src-ithome-367a95956c9c",
@@ -172,7 +172,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2300,
-      "publishedAt": "2026-12-19T18:23:43.634Z"
+      "publishedAt": "2026-12-19T22:06:31.696Z"
     },
     {
       "id": "src-ithome-d99f6ef2f1a3",
@@ -191,13 +191,32 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2200,
-      "publishedAt": "2026-12-19T18:23:43.634Z"
+      "publishedAt": "2026-12-19T22:06:31.696Z"
+    },
+    {
+      "id": "src-ithome-98df9bec65ed",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 11,
+      "title": "顺丰同城回应“王自如团队同城急送订单遭掉包”：同一地点两单同时取件导致错送、物品已找回",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/503.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
+      "popularityScore": 2100,
+      "publishedAt": "2026-12-19T22:06:31.696Z"
     },
     {
       "id": "src-ithome-4a1a676c091b",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 11,
+      "rank": 12,
       "title": "江淮汽车：经初步评估，召回尊界车辆对公司当期经营业绩不产生重大影响",
       "summary": "",
       "sources": [
@@ -209,27 +228,8 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2100,
-      "publishedAt": "2026-12-19T18:23:43.634Z"
-    },
-    {
-      "id": "src-ithome-410cc8955ef3",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 12,
-      "title": "专家解读“尊界 V800 刹车踏板总成支架断裂事件”：材料选型非此次事件成因",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/386.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
       "popularityScore": 2000,
-      "publishedAt": "2026-12-19T18:23:43.634Z"
+      "publishedAt": "2026-12-19T22:06:31.696Z"
     }
   ]
 }
