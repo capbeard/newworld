@@ -3,24 +3,12 @@ import path from 'node:path';
 import {
   DATA_DIR,
   PIPELINE_DIR,
-  extractGitHubOwnerRepo,
-  fetchDockerHubMetrics,
-  fetchGitHubMetrics,
   fetchJsonSafe,
   fetchTextSafe,
-  polishFeedWithGeminiIfConfigured,
   readJsonSafe,
   stripEmoji,
   writeJsonPretty
 } from './lib.mjs';
-
-const APP_CATEGORY_LABELS = {
-  media: '影音阅读',
-  tool: '效率工具',
-  proxy: '网络代理',
-  game: '游戏娱乐',
-  other: '实用软件'
-};
 
 function shortUrlHash(url) {
   return createHash('sha1').update(String(url || '')).digest('hex').slice(0, 12);
@@ -39,135 +27,64 @@ function isValidAvatar(url) {
   return trimmed.startsWith('https://');
 }
 
-function validateSourceAvatars(cfg) {
-  const missing = [];
-  for (const ch of cfg.telegramChannels || []) {
-    if (ch.enabled && !isValidAvatar(ch.avatarUrl)) {
-      missing.push(`telegramChannels:${ch.id || ch.handle}`);
-    }
-  }
-  for (const rss of cfg.rssFeeds || []) {
-    if (rss.enabled && !isValidAvatar(rss.avatarUrl)) {
-      missing.push(`rssFeeds:${rss.id || rss.name}`);
-    }
-  }
-  for (const gh of cfg.githubReleaseFeeds || []) {
-    if (gh.enabled && !isValidAvatar(gh.avatarUrl)) {
-      missing.push(`githubReleaseFeeds:${gh.id || gh.ownerRepo}`);
-    }
-  }
-  for (const hub of cfg.dockerHubFeeds || []) {
-    if (hub.enabled && !isValidAvatar(hub.avatarUrl)) {
-      missing.push(`dockerHubFeeds:${hub.id || hub.dockerHubRepo}`);
-    }
-  }
-  for (const [key, hr] of Object.entries(cfg.hotRankSources || {})) {
-    if (hr?.enabled && !isValidAvatar(hr.avatarUrl)) {
-      missing.push(`hotRankSources:${key}`);
-    }
-  }
-  if (missing.length > 0) {
-    throw new Error(`[sync-feed] Enabled sources missing required avatarUrl (/icons/sources/ or https://): ${missing.join(', ')}`);
-  }
+function normalizeSafeUrl(url) {
+  if (typeof url !== 'string') return undefined;
+  const trimmed = url.trim();
+  if (!trimmed) return undefined;
+  if (trimmed.startsWith('https://')) return trimmed;
+  if (trimmed.startsWith('http://')) return `https://${trimmed.slice('http://'.length)}`;
+  return undefined;
 }
 
-function githubOrgAvatar(ownerRepo, fallbackUrl) {
-  if (typeof ownerRepo === 'string' && ownerRepo.includes('/')) {
-    const owner = ownerRepo.split('/')[0].trim();
-    if (/^[A-Za-z0-9_.-]+$/.test(owner)) {
-      return `https://github.com/${owner}.png?size=64`;
-    }
-  }
-  return fallbackUrl || '/icons/sources/github.png';
+function decodeHtmlEntities(input) {
+  return String(input || '')
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)));
 }
 
-function decodeEntitiesOnly(str) {
-  let text = String(str || '');
-  for (let pass = 0; pass < 2; pass += 1) {
-    text = text
-      .replace(/&#(\d+);/g, (_, dec) => {
-        const code = Number.parseInt(dec, 10);
-        return Number.isFinite(code) && code > 0 && code <= 0x10ffff
-          ? String.fromCodePoint(code)
-          : ' ';
-      })
-      .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => {
-        const code = Number.parseInt(hex, 16);
-        return Number.isFinite(code) && code > 0 && code <= 0x10ffff
-          ? String.fromCodePoint(code)
-          : ' ';
-      })
-      .replace(/&amp;/gi, '&')
-      .replace(/&lt;/gi, '<')
-      .replace(/&gt;/gi, '>')
-      .replace(/&quot;/gi, '"')
-      .replace(/&apos;/gi, "'")
-      .replace(/&(?:nbsp|thinsp|ensp|emsp);/gi, ' ');
-  }
-  return text;
-}
-
-function cleanHtmlText(str) {
-  let text = decodeEntitiesOnly(str);
-  text = text
-    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+function cleanHtmlText(html) {
+  const decodedOnce = decodeHtmlEntities(html);
+  const stripped = decodedOnce
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<br\s*\/?>/gi, ' ')
-    .replace(/<\/(p|div|li|h[1-6]|blockquote|section|article)>/gi, ' ')
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/<[a-zA-Z!/][^>]*$/g, '')
-    .replace(/&#[xX]?[0-9a-fA-F]*$/g, '');
-  text = decodeEntitiesOnly(text)
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/<[a-zA-Z!/][^>]*$/g, '')
-    .replace(/&#[xX]?[0-9a-fA-F]*$/g, '')
-    .replace(/(?:查看全文|阅读原文|Read more)\s*$/gi, '')
+    .replace(/<\/(?:p|div|li|h[1-6]|tr)>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&lt;[^&]*?&gt;/gi, ' ');
+  const plain = decodeHtmlEntities(stripped)
+    .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  return stripEmoji(text);
-}
-
-function normalizeSafeUrl(rawUrl) {
-  let u = stripEmoji(decodeEntitiesOnly(rawUrl).replace(/\s+/g, ' ').trim());
-  if (u.startsWith('http://www.ruanyifeng.com/')) {
-    u = u.replace(/^http:\/\//i, 'https://');
-  }
-  return u.startsWith('https://') ? u : '';
+  return stripEmoji(plain);
 }
 
 function hasBlockedKeyword(text, keywords) {
-  if (!text) return false;
-  return keywords.some((kw) => kw && text.includes(kw));
+  const lower = String(text || '').toLowerCase();
+  return keywords.some((kw) => kw && lower.includes(String(kw).toLowerCase()));
 }
 
 function parseViewsCount(raw) {
   const s = String(raw || '').trim().toUpperCase();
   if (!s) return 0;
-  const num = parseFloat(s.replace(/[^0-9.]/g, ''));
-  if (!Number.isFinite(num)) return 0;
+  const num = parseFloat(s);
+  if (Number.isNaN(num)) return 0;
   if (s.endsWith('M')) return Math.round(num * 1000000);
   if (s.endsWith('K')) return Math.round(num * 1000);
   return Math.round(num);
 }
 
-function cleanVersionNumber(rawVer) {
-  if (!rawVer) return '';
-  const s = String(rawVer).trim().replace(/^[a-z0-9_-]*@/i, '').replace(/^v+/i, '');
-  return s;
-}
-
-function buildUpdateSummary(item, rawUpdateSummary) {
-  const rawDirty = /<[a-z!/]|&lt;|&#/i.test(String(rawUpdateSummary || ''));
-  if (!rawDirty && typeof item.updateSummary === 'string' && item.updateSummary.trim().length >= 8) {
-    return cleanHtmlText(item.updateSummary).slice(0, 44);
-  }
-  const cleanSummary = cleanHtmlText(String(item.summary || ''));
-  const cleanTitle = cleanHtmlText(String(item.title || ''));
-  const firstClause = cleanSummary.split(/[。！？!?\n]/)[0]?.trim() || cleanSummary;
-  if (firstClause && firstClause !== cleanTitle) {
-    return firstClause.slice(0, 44);
-  }
-  const kp = Array.isArray(item.keyPoints) && item.keyPoints[0] ? cleanHtmlText(item.keyPoints[0]) : '';
-  return (kp || cleanSummary || cleanTitle).slice(0, 44);
+function formatCompactViews(num) {
+  if (typeof num !== 'number' || num <= 0) return '';
+  if (num >= 1000000) return `${(num / 1000000).toFixed(1).replace(/\.0$/, '')}M`;
+  if (num >= 1000) return `${(num / 1000).toFixed(1).replace(/\.0$/, '')}K`;
+  return String(Math.round(num));
 }
 
 function stripLeadingTitle(text, title) {
@@ -179,7 +96,7 @@ function stripLeadingTitle(text, title) {
   if (rest.startsWith(cleanTitle)) {
     rest = rest.slice(cleanTitle.length).replace(/^[。！？!?:：，,;；\s…\-—]+/, '').trim();
   } else {
-    const leadPrefix = cleanTitle.slice(0, Math.min(18, cleanTitle.length));
+    const leadPrefix = cleanTitle.slice(0, Math.min(14, cleanTitle.length));
     if (leadPrefix.length >= 8 && rest.startsWith(leadPrefix)) {
       const boundary = rest.search(/[。！？!?]/);
       if (boundary !== -1 && boundary <= cleanTitle.length + 12) {
@@ -187,39 +104,25 @@ function stripLeadingTitle(text, title) {
       }
     }
   }
-  return rest.length >= 16 ? rest : cleanText;
+  return rest.length >= 12 ? rest : cleanText;
 }
 
 const BOILERPLATE_PATTERNS = [
-  /可点击下方[「『]?获取[」』]?跳转详情页[，,]?\s*或点击[「『]?原帖[」』]?查看完整\s*Release\s*说明[。.]?/giu,
-  /由\s*GitHub\s*Releases\s*配置化订阅源自动生成动态提示[。.]?/giu,
-  /来自\s*GitHub\s*Releases\s*官方仓库动态[，,]?\s*支持跳转核对变更说明[。.]?/giu,
-  /按高星热度(?:阈值)?与(?:发布时间|最近发布)自动追踪(?:热门)?开源\s*(?:iOS|安卓)\s*应用(?:动态)?[。.]?/giu,
-  /按\s*GitHub\s*星标与\s*Docker\s*Hub\s*拉取双榜热度追踪热门私服容器更新[。.]?/giu,
   /由公开频道动态自动提炼摘要与要点[，,]?\s*不搬运长篇原文或广告内容[。.]?/giu,
   /点击(?:右下角|底部)[「『]?(?:前往)?原帖[」』]?查看(?:该频道完整动态上下文|完整原帖|完整原文|开发者讨论)[。.]?/giu,
   /原文已保留外部来源跳转[，,]?\s*可在底部点击前往原帖核对上下文[。.]?/giu,
   /仅索引标题与原站入口[，,]?\s*点击底部[「『]?前往原帖[」』]?查看完整原帖[。.]?/giu,
   /本站仅保留标题与外链跳转[，,]?\s*不抓取搬运原帖正文[。.]?/giu,
   /已按时效性与热门降噪规则过滤低互动或促销杂讯[，,]?\s*不搬运全文[。.]?/giu,
-  /已按每\s*\d+\s*小时降频与合规词过滤[，,]?\s*仅收录工具讨论标题并外链回原站[。.]?/giu,
-  /已过滤求职\/问答\/交易等生活水帖[，,]?\s*保留开发工具与软件工程热门讨论[。.]?/giu,
-  /由\s*Docker\s*Hub\s*配置化订阅源监测镜像更新动态[。.]?/giu,
-  /建议结合只读目录挂载与反代安全使用[，,]?\s*前往私服可复制\s*Compose[。.]?/giu,
-  /可在下方联动私服容器卡一键复制\s*AI\s*部署提示词或\s*Compose[。.]?/giu,
-  /支持进入应用页核对更新记录与下载直链[。.]?/giu,
-  /点击下方(?:前往应用页)?获取(?:\s*APK)?\s*直链[。.]?/giu,
-  /可跳转官方\s*Release\s*页面核对变更日志[。.]?/giu,
-  /，?\s*仅作标题跳转/giu,
-  /GitHub\s*开源版本持续更新/giu,
-  /来自关注频道的热门科技动态/giu,
-  /来自\s*V2EX\s*今日全站热门榜精选技术讨论[。.]?/giu,
-  /来自\s*[^，。]+?\s*热门科技流摘要[，,]?\s*点击底部[「『]?前往原帖[」』]?查看完整原文[。.]?/giu
+  /来自关注频道的热门科技动态/giu
 ];
 
 function stripChannelFooters(text) {
   let out = String(text || '');
-  out = out.replace(/(?:\s*[·•|｜\-—]?\s*)?(?:科技圈\s*[·•]?\s*)?(?:在花频道|茶馆(?:聊天)?)\s*[·•|｜]?\s*(?:社区讨论\s*[·•|｜]?\s*)?投稿(?:通道)?[\s\S]*$/iu, '');
+  out = out.replace(
+    /(?:\s*[·•|｜\-—]?\s*)?(?:科技圈\s*[·•]?\s*)?(?:在花频道|茶馆(?:聊天)?)\s*[·•|｜]?\s*(?:社区讨论\s*[·•|｜]?\s*)?投稿(?:通道)?[\s\S]*$/iu,
+    ''
+  );
   out = out.replace(/(?:\s*[·•|｜]?\s*)?投稿\s+频道[\s\S]*$/iu, '');
   out = out.replace(
     /\s*(?:官方)?(?:群组|频道|标签|交流群|投稿|商务|赞助)\s*[:：]\s*(?:@\S+|#\S+)(?:\s*(?:(?:官方)?(?:群组|频道|标签|交流群|投稿|商务|赞助)\s*[:：]\s*)?(?:@\S+|#\S+))*[\s….\u2026]*$/giu,
@@ -229,7 +132,11 @@ function stripChannelFooters(text) {
   out = out.replace(/\s+via\s+[\w\u4e00-\u9fa5@_-]+\s*$/iu, '');
   out = out.replace(/(?:\s+(?:@[A-Za-z0-9_]{4,}|#[\w\u4e00-\u9fa5_-]+)){2,}[\s….\u2026]*$/u, '');
   out = out.replace(/(?:\s*#\S+)+\s*$/u, '');
-  return out.replace(/[·•|｜\-—\s]+$/g, '').replace(/^[·•|｜\-—\s]+/g, '').replace(/\s+/g, ' ').trim();
+  return out
+    .replace(/[·•|｜\-—\s]+$/g, '')
+    .replace(/^[·•|｜\-—\s]+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 function stripBoilerplateText(text) {
@@ -238,8 +145,6 @@ function stripBoilerplateText(text) {
     out = out.replace(re, ' ');
   }
   return out
-    .replace(/[（(][^）)]*(?:Stars|次拉取|拉取)[^）)]*[）)]/giu, '')
-    .replace(/^.+?（(?:iOS|安卓开源)）(?:同步新版本[^：:]*|保持活跃维护)[：:]\s*/u, '')
     .replace(/\s+/g, ' ')
     .replace(/[·•|｜\-—，,、\s]+$/g, '')
     .trim();
@@ -255,7 +160,7 @@ function summarizePostText(rawText) {
     .filter((s) => s.length >= 6);
 
   const first = sentences[0] || clean.slice(0, 48);
-  const title = first.replace(/[。！？!?]+$/, '').slice(0, 44) || '频道动态速览';
+  const title = first.replace(/[。！？!?]+$/, '').slice(0, 48) || '频道快讯';
 
   let body = '';
   if (sentences.length >= 2) {
@@ -263,22 +168,10 @@ function summarizePostText(rawText) {
   } else {
     body = clean.slice(title.length).replace(/^[。！？!?:：，,;；\s…\-—]+/, '').trim();
   }
-  body = stripChannelFooters(stripLeadingTitle(body, title));
+  body = stripBoilerplateText(stripChannelFooters(stripLeadingTitle(body, title)));
   const fullDetail = (body && body.length >= 12 ? body : clean !== first ? clean : '').slice(0, 1600);
   const summary = fullDetail.slice(0, 140);
-  const updateSource = (sentences[1] || body || clean).replace(/[。！？!?]+$/, '');
-  const updateSummary = stripChannelFooters(stripLeadingTitle(updateSource, title)).slice(0, 56);
-  const keyPoints = (sentences.length >= 2 ? sentences.slice(1, 4) : sentences.slice(0, 3))
-    .map((s) => s.slice(0, 90))
-    .filter((s) => s.length >= 6);
-
-  return {
-    title,
-    updateSummary,
-    summary,
-    ...(fullDetail ? { detail: fullDetail } : {}),
-    ...(keyPoints.length > 0 ? { keyPoints } : {})
-  };
+  return { title, summary, detail: fullDetail };
 }
 
 function extractTelegramAvatar(html, fallbackAvatar) {
@@ -291,12 +184,15 @@ function extractTelegramAvatar(html, fallbackAvatar) {
   return isValidAvatar(fallbackAvatar) ? fallbackAvatar.trim() : undefined;
 }
 
-function parseTelegramChannelHtml(html, channel, adKeywords, limit = 20, minViews = 2500) {
-  if (!html) return { items: [], avatar: extractTelegramAvatar(null, channel.avatarUrl) };
-  const resolvedAvatar = extractTelegramAvatar(html, channel.avatarUrl);
+async function fetchTelegramSource(srcCfg, excludeKeywords) {
+  const html = await fetchTextSafe(`https://t.me/s/${srcCfg.handle}`);
+  const resolvedAvatar = extractTelegramAvatar(html, srcCfg.avatarUrl);
+  if (!html) return { items: [], avatar: resolvedAvatar };
 
   const blocks = html.split('<div class="tgme_widget_message_wrap');
-  const results = [];
+  const limit = typeof srcCfg.limit === 'number' ? srcCfg.limit : 25;
+  const minViews = typeof srcCfg.minViews === 'number' ? srcCfg.minViews : 0;
+  const rawItems = [];
 
   for (const block of blocks.slice(1)) {
     const postMatch = block.match(/data-post="([^"]+)"/);
@@ -308,173 +204,223 @@ function parseTelegramChannelHtml(html, channel, adKeywords, limit = 20, minView
     if (!postMatch || !textMatch) continue;
 
     const views = parseViewsCount(viewsMatch?.[1] || '0');
-    if (views > 0 && views < minViews) continue;
+    if (views > 0 && minViews > 0 && views < minViews) continue;
 
     const postPath = postMatch[1];
     const postUrl = `https://t.me/${postPath}`;
     const plain = cleanHtmlText(textMatch[1]);
-    if (plain.length < 24) continue;
-    if (hasBlockedKeyword(plain, adKeywords)) continue;
+    if (plain.length < 18) continue;
+    if (hasBlockedKeyword(plain, excludeKeywords)) continue;
 
-    const { title, updateSummary, summary, detail, keyPoints } = summarizePostText(plain);
-    const publishedAt = timeMatch?.[1] || new Date().toISOString();
-    if (!title || (plain.length < 24 && !summary)) continue;
+    const { title, summary, detail } = summarizePostText(plain);
+    if (!title) continue;
 
-    results.push({
+    rawItems.push({
       id: `tg-${postPath.replace(/\//g, '-')}`,
       category: 'news',
+      sourceId: srcCfg.id,
       title,
-      ...(updateSummary ? { updateSummary } : {}),
       summary,
-      ...(detail ? { detail } : {}),
-      ...(keyPoints ? { keyPoints } : {}),
-      sources: [
-        {
-          id: channel.id,
-          name: channel.name,
-          url: postUrl
-        }
-      ],
+      ...(detail && detail !== summary ? { detail } : {}),
+      sources: [{ id: srcCfg.id, name: srcCfg.name, url: postUrl }],
       ...(resolvedAvatar ? { sourceAvatar: resolvedAvatar } : {}),
       sourceType: 'telegram',
-      popularityScore: views || minViews,
-      heatLabel:
-        views > 0
-          ? `${views >= 10000 ? `${(views / 10000).toFixed(1)}万` : views.toLocaleString()} 阅读`
-          : '频道动态',
-      publishedAt
+      ...(views > 0 ? { views, heatLabel: formatCompactViews(views) } : {}),
+      popularityScore: views || 1000,
+      publishedAt: timeMatch?.[1] || new Date().toISOString()
     });
   }
 
-  return { items: results.slice(-limit).reverse(), avatar: resolvedAvatar };
+  rawItems.sort(
+    (a, b) =>
+      String(b.publishedAt).localeCompare(String(a.publishedAt)) ||
+      (b.popularityScore || 0) - (a.popularityScore || 0)
+  );
+
+  // Deduplicate by title and cap to limit
+  const seen = new Set();
+  const deduped = [];
+  for (const item of rawItems) {
+    const key = item.title.toLowerCase();
+    if (seen.has(key) || seen.has(item.id)) continue;
+    seen.add(key);
+    seen.add(item.id);
+    deduped.push(item);
+    if (deduped.length >= limit) break;
+  }
+
+  // Assign rank ordered by views desc -> recency desc so heat tab matches rebang ranking
+  const byHeat = [...deduped].sort(
+    (a, b) =>
+      (b.popularityScore || 0) - (a.popularityScore || 0) ||
+      String(b.publishedAt).localeCompare(String(a.publishedAt))
+  );
+  byHeat.forEach((it, idx) => {
+    it.rank = idx + 1;
+  });
+
+  return { items: byHeat, avatar: resolvedAvatar };
 }
 
-function parseRssFeedXml(xml, feedCfg, excludeKeywords, limit = 5, maxAgeHours = 96) {
+function parseRssXml(xml, srcCfg, excludeKeywords, maxAgeHours = 336) {
   if (!xml) return [];
-  const matches = xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [];
-  const parsed = [];
-  const avatar = isValidAvatar(feedCfg.avatarUrl) ? feedCfg.avatarUrl.trim() : undefined;
-  const nowMs = Date.now();
+  const limit = typeof srcCfg.limit === 'number' ? srcCfg.limit : 20;
+  const blocks = xml.split(/<(?:item|entry)(?:\s|>)/i).slice(1);
+  const avatar = isValidAvatar(srcCfg.avatarUrl) ? srcCfg.avatarUrl.trim() : undefined;
   const maxAgeMs = maxAgeHours * 3600 * 1000;
+  const nowMs = Date.now();
+  const results = [];
+  const seen = new Set();
 
-  for (const block of matches) {
-    if (parsed.length >= limit) break;
-    const rawTitle = (block.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '').replace(
-      /<!\[CDATA\[([\s\S]*?)\]\]>/g,
-      '$1'
-    );
-    const rawLink =
-      block.match(/<link[^>]+href=["']([^"']+)["']/i)?.[1] ||
-      block.match(/<link[^>]*>([\s\S]*?)<\/link>/i)?.[1] ||
-      '';
-    const rawDesc = (
-      block.match(/<content:encoded[^>]*>([\s\S]*?)<\/content:encoded>/i)?.[1] ||
-      block.match(/<content[^>]*>([\s\S]*?)<\/content>/i)?.[1] ||
-      block.match(/<description[^>]*>([\s\S]*?)<\/description>/i)?.[1] ||
-      block.match(/<summary[^>]*>([\s\S]*?)<\/summary>/i)?.[1] ||
-      ''
-    ).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
-    const rawDate =
-      block.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i)?.[1] ||
-      block.match(/<published[^>]*>([\s\S]*?)<\/published>/i)?.[1] ||
-      block.match(/<updated[^>]*>([\s\S]*?)<\/updated>/i)?.[1] ||
-      '';
+  for (const block of blocks) {
+    if (results.length >= limit) break;
+    const titleMatch = block.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    const linkMatch =
+      block.match(/<link[^>]+href="([^"]+)"[^>]*\/?>/i) ||
+      block.match(/<link[^>]*>([\s\S]*?)<\/link>/i);
+    const descMatch = block.match(/<(?:description|summary|content:encoded)[^>]*>([\s\S]*?)<\/(?:description|summary|content:encoded)>/i);
+    const dateMatch = block.match(/<(?:pubDate|updated|published)[^>]*>([\s\S]*?)<\/(?:pubDate|updated|published)>/i);
 
-    const title = cleanHtmlText(rawTitle).slice(0, 56);
-    const url = normalizeSafeUrl(rawLink.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1'));
-    const plain = cleanHtmlText(rawDesc);
+    const title = cleanHtmlText(titleMatch?.[1] || '').slice(0, 72);
+    const url = normalizeSafeUrl(decodeHtmlEntities(linkMatch?.[1] || '').trim());
+    const plain = stripBoilerplateText(cleanHtmlText(descMatch?.[1] || ''));
     if (!title || !url) continue;
-    if (hasBlockedKeyword(`${title} ${plain}`, excludeKeywords)) continue;
+    if (seen.has(url) || seen.has(title.toLowerCase())) continue;
+    if (hasBlockedKeyword(`${title} ${plain.slice(0, 120)}`, excludeKeywords)) continue;
 
-    const parsedDate = rawDate ? new Date(rawDate) : new Date();
+    const rawDate = dateMatch ? decodeHtmlEntities(dateMatch[1]).trim() : '';
+    const parsedDate = rawDate ? new Date(rawDate) : new Date(nowMs);
     const ts = Number.isNaN(parsedDate.getTime()) ? nowMs : parsedDate.getTime();
     if (nowMs - ts > maxAgeMs) continue;
-    const publishedAt = new Date(ts).toISOString();
 
-    const summary = plain.slice(0, 140) || `${feedCfg.name}热门科技动态：${title}`;
-    const detail = plain.slice(0, 1600);
-    const firstSentence = plain.split(/[。！？!?\n]/)[0]?.trim() || '';
-    const updateSummary = (firstSentence && firstSentence !== title ? firstSentence : summary).slice(0, 48);
-
-    parsed.push({
-      id: `rss-${feedCfg.id}-${shortUrlHash(url)}`,
+    seen.add(url);
+    seen.add(title.toLowerCase());
+    const rank = results.length + 1;
+    results.push({
+      id: `rss-${srcCfg.id}-${shortUrlHash(url)}`,
       category: 'news',
+      sourceId: srcCfg.id,
+      rank,
       title,
-      updateSummary,
-      summary,
-      ...(detail ? { detail } : {}),
-      ...(plain ? { keyPoints: [plain.slice(0, 90)] } : {}),
-      sources: [{ id: feedCfg.id, name: feedCfg.name, url }],
+      summary: plain.slice(0, 120),
+      sources: [{ id: srcCfg.id, name: srcCfg.name, url }],
       ...(avatar ? { sourceAvatar: avatar } : {}),
       sourceType: 'rss',
-      heatLabel: feedCfg.heatLabel || '软件精选',
-      popularityScore: Math.max(100, 1000 - parsed.length * 120),
-      publishedAt
-    });
-  }
-  return parsed;
-}
-
-async function fetchPojie52HotItems(hrCfg, excludeKeywords, existingItems) {
-  if (!hrCfg?.enabled) return [];
-  const minIntervalHours = typeof hrCfg.minIntervalHours === 'number' ? hrCfg.minIntervalHours : 4;
-  const cached = (existingItems || []).filter((x) => String(x?.id || '').startsWith('pojie52-'));
-  const latestCachedTs = cached.reduce(
-    (max, it) => Math.max(max, Date.parse(it.publishedAt || '') || 0),
-    0
-  );
-  if (cached.length >= 3 && latestCachedTs > 0 && Date.now() - latestCachedTs < minIntervalHours * 3600 * 1000) {
-    console.log(`[sync-feed] 52pojie cooldown active (<${minIntervalHours}h), reusing ${cached.length} items`);
-    return cached;
-  }
-
-  const data = await fetchJsonSafe(hrCfg.url || 'https://uapis.cn/api/v1/misc/hotboard?type=52pojie');
-  const list = data?.list;
-  if (!Array.isArray(list)) return cached;
-
-  const limit = typeof hrCfg.limit === 'number' ? hrCfg.limit : 10;
-  const avatar = isValidAvatar(hrCfg.avatarUrl) ? hrCfg.avatarUrl.trim() : '/icons/sources/52pojie.svg';
-  const fallbackUrl = normalizeSafeUrl(hrCfg.fallbackPageUrl || 'https://www.52pojie.cn/forum.php?mod=guide&view=hot');
-  const nowIso = new Date().toISOString();
-  const results = [];
-
-  for (const row of list) {
-    if (results.length >= limit) break;
-    const title = cleanHtmlText(row?.title || '').slice(0, 64);
-    if (!title || hasBlockedKeyword(title, excludeKeywords)) continue;
-
-    const rank = Number(row?.index || results.length + 1);
-    const author = cleanHtmlText(row?.extra?.author || '');
-    const rawUrl = normalizeSafeUrl(row?.url || '');
-    const url = rawUrl || fallbackUrl;
-    if (!url) continue;
-
-    const heatLabel = `热榜 #${rank}`;
-    results.push({
-      id: `pojie52-${shortUrlHash(title)}`,
-      category: 'news',
-      title,
-      updateSummary: `今日热榜第 ${rank} 位${author ? ` · 作者 ${author}` : ''}`,
-      summary: `今日热榜第 ${rank} 位${author ? ` · 作者 ${author}` : ''}`,
-      sources: [{ id: 'src-52pojie', name: hrCfg.name || '吾爱破解今日热榜', url }],
-      sourceAvatar: avatar,
-      sourceType: 'hotrank',
-      heatLabel,
-      popularityScore: Math.max(400, 3200 - rank * 150),
-      publishedAt: nowIso
+      heatLabel: `推荐 #${rank}`,
+      popularityScore: Math.max(100, 1800 - rank * 60),
+      publishedAt: new Date(ts).toISOString()
     });
   }
   return results;
 }
 
-async function fetchV2exHotItems(hrCfg, excludeKeywords) {
-  if (!hrCfg?.enabled) return [];
-  const list = await fetchJsonSafe(hrCfg.url || 'https://www.v2ex.com/api/topics/hot.json');
+function formatUapisHeat(row) {
+  const rank = Number(row?.index || 0);
+  const ex = row?.extra || {};
+  if (typeof ex.hot_score === 'number' && ex.hot_score > 0) {
+    return {
+      heatLabel: formatCompactViews(ex.hot_score) + ' 热度',
+      popularityScore: ex.hot_score
+    };
+  }
+  if (typeof ex.like_count === 'number' || typeof ex.comment_count === 'number') {
+    const likes = Number(ex.like_count || 0);
+    const comments = Number(ex.comment_count || 0);
+    const parts = [];
+    if (likes > 0) parts.push(`${formatCompactViews(likes)} 赞`);
+    if (comments > 0) parts.push(`${formatCompactViews(comments)} 评`);
+    if (parts.length > 0) {
+      return {
+        heatLabel: parts.join(' · '),
+        popularityScore: likes * 20 + comments * 40 + Math.max(0, 400 - rank * 20)
+      };
+    }
+  }
+  const rawHot = cleanHtmlText(row?.hot_value || '');
+  if (rawHot) {
+    return {
+      heatLabel: rawHot.slice(0, 18),
+      popularityScore: Math.max(300, 3200 - rank * 100)
+    };
+  }
+  return {
+    heatLabel: rank > 0 ? `热榜 #${rank}` : '',
+    popularityScore: Math.max(300, 3200 - rank * 100)
+  };
+}
+
+async function fetchUapisSource(srcCfg, excludeKeywords, cachedItems) {
+  const minIntervalHours = typeof srcCfg.minIntervalHours === 'number' ? srcCfg.minIntervalHours : 0;
+  if (minIntervalHours > 0 && Array.isArray(cachedItems) && cachedItems.length >= 3) {
+    const latestTs = cachedItems.reduce(
+      (max, it) => Math.max(max, Date.parse(it.publishedAt || '') || 0),
+      0
+    );
+    if (latestTs > 0 && Date.now() - latestTs < minIntervalHours * 3600 * 1000) {
+      console.log(`[sync-feed] ${srcCfg.id} cooldown active (<${minIntervalHours}h), reusing ${cachedItems.length} items`);
+      return cachedItems;
+    }
+  }
+
+  const data = await fetchJsonSafe(
+    srcCfg.url || `https://uapis.cn/api/v1/misc/hotboard?type=${encodeURIComponent(srcCfg.uapisType)}`
+  );
+  const list = data?.list;
+  const limit = typeof srcCfg.limit === 'number' ? srcCfg.limit : 25;
+  const avatar = isValidAvatar(srcCfg.avatarUrl) ? srcCfg.avatarUrl.trim() : undefined;
+  const fallbackPageUrl = normalizeSafeUrl(srcCfg.fallbackPageUrl || '');
+  const nowIso = new Date().toISOString();
+
+  if (Array.isArray(list) && list.length > 0) {
+    const results = [];
+    const seen = new Set();
+    for (const row of list) {
+      if (results.length >= limit) break;
+      const title = cleanHtmlText(row?.title || '').slice(0, 72);
+      if (!title || hasBlockedKeyword(title, excludeKeywords)) continue;
+      if (seen.has(title.toLowerCase())) continue;
+      const url = normalizeSafeUrl(row?.url || '') || fallbackPageUrl;
+      if (!url) continue;
+
+      seen.add(title.toLowerCase());
+      const rank = results.length + 1;
+      const { heatLabel, popularityScore } = formatUapisHeat({ ...row, index: row?.index || rank });
+      const summary = cleanHtmlText(row?.extra?.summary || '').slice(0, 120);
+
+      results.push({
+        id: `${srcCfg.id}-${shortUrlHash(title)}`,
+        category: 'news',
+        sourceId: srcCfg.id,
+        rank,
+        title,
+        summary,
+        sources: [{ id: srcCfg.id, name: srcCfg.name, url }],
+        ...(avatar ? { sourceAvatar: avatar } : {}),
+        sourceType: 'hotrank',
+        ...(heatLabel ? { heatLabel } : {}),
+        popularityScore,
+        publishedAt: nowIso
+      });
+    }
+    if (results.length > 0) return results;
+  }
+
+  if (srcCfg.fallbackRssUrl) {
+    console.log(`[sync-feed] ${srcCfg.id} uapis empty, falling back to RSS`);
+    const rssItems = parseRssXml(await fetchTextSafe(srcCfg.fallbackRssUrl), srcCfg, excludeKeywords);
+    if (rssItems.length > 0) return rssItems;
+  }
+
+  return Array.isArray(cachedItems) ? cachedItems : [];
+}
+
+async function fetchV2exSource(srcCfg, excludeKeywords) {
+  const list = await fetchJsonSafe(srcCfg.url || 'https://www.v2ex.com/api/topics/hot.json');
   if (!Array.isArray(list)) return [];
 
-  const limit = typeof hrCfg.limit === 'number' ? hrCfg.limit : 12;
-  const excludeNodes = new Set(Array.isArray(hrCfg.excludeNodes) ? hrCfg.excludeNodes : []);
-  const avatar = isValidAvatar(hrCfg.avatarUrl) ? hrCfg.avatarUrl.trim() : '/icons/sources/v2ex.png';
+  const limit = typeof srcCfg.limit === 'number' ? srcCfg.limit : 25;
+  const excludeNodes = new Set(Array.isArray(srcCfg.excludeNodes) ? srcCfg.excludeNodes : []);
+  const avatar = isValidAvatar(srcCfg.avatarUrl) ? srcCfg.avatarUrl.trim() : '/icons/sources/v2ex.png';
   const results = [];
 
   for (const t of list) {
@@ -483,31 +429,27 @@ async function fetchV2exHotItems(hrCfg, excludeKeywords) {
     const nodeTitle = cleanHtmlText(t.node?.title || t.node?.name || '');
     if (nodeTitle && excludeNodes.has(nodeTitle)) continue;
 
-    const title = cleanHtmlText(t.title).slice(0, 64);
+    const title = cleanHtmlText(t.title).slice(0, 72);
     const plainContent = cleanHtmlText(t.content || t.content_rendered || '');
-    if (!title || hasBlockedKeyword(`${title} ${plainContent}`, excludeKeywords)) continue;
+    if (!title || hasBlockedKeyword(`${title} ${plainContent.slice(0, 120)}`, excludeKeywords)) continue;
 
     const url = normalizeSafeUrl(t.url || `https://www.v2ex.com/t/${t.id}`);
     if (!url) continue;
 
     const replies = Number(t.replies || 0);
-    const heatLabel = `${replies} 回复${nodeTitle ? ` · ${nodeTitle}` : ''}`;
-    const firstSentence = plainContent.split(/[。！？!?\n]/)[0]?.trim() || '';
-    const updateSummary = (
-      firstSentence && firstSentence !== title ? firstSentence : `V2EX「${nodeTitle || '技术'}」热议：${replies} 条开发者回复`
-    ).slice(0, 50);
-
+    const rank = results.length + 1;
     results.push({
       id: `v2ex-hot-${t.id}`,
       category: 'news',
+      sourceId: srcCfg.id,
+      rank,
       title,
-      updateSummary,
-      summary: plainContent ? plainContent.slice(0, 120) : `${nodeTitle || '技术'}节点热议 · ${replies} 条回复`,
-      ...(plainContent ? { detail: plainContent.slice(0, 1600) } : {}),
-      sources: [{ id: 'src-v2ex-hot', name: hrCfg.name || 'V2EX 技术社区', url }],
+      summary: plainContent.slice(0, 120),
+      ...(plainContent.length > 120 ? { detail: plainContent.slice(0, 1600) } : {}),
+      sources: [{ id: srcCfg.id, name: srcCfg.name, url }],
       sourceAvatar: avatar,
       sourceType: 'hotrank',
-      heatLabel,
+      heatLabel: `${replies} 评`,
       popularityScore: replies * 25 + 400,
       publishedAt:
         typeof t.created === 'number'
@@ -515,729 +457,124 @@ async function fetchV2exHotItems(hrCfg, excludeKeywords) {
           : new Date().toISOString()
     });
   }
+
+  results.sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0));
+  results.forEach((it, idx) => {
+    it.rank = idx + 1;
+  });
   return results;
 }
 
-function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvatars, thresholds) {
-  const generated = [];
-  const appMinStars = typeof thresholds?.appMinStars === 'number' ? thresholds.appMinStars : 50;
-  const dockerMinPulls = typeof thresholds?.dockerMinPulls === 'number' ? thresholds.dockerMinPulls : 100000;
-
-  // Popular + recently updated iOS apps (up to 35) sorted by stars desc -> date desc
-  const iosPopular = [...(iosData?.items || [])]
-    .filter((a) => a && a.name && a.latestVersion && (a.versionDate || a.updatedAt))
-    .filter((a) => Number(a.stars || 0) >= appMinStars || a.featured)
-    .sort((a, b) => {
-      const starDiff = Number(b.stars || 0) - Number(a.stars || 0);
-      if (starDiff !== 0) return starDiff;
-      return String(b.versionDate || b.updatedAt).localeCompare(String(a.versionDate || a.updatedAt));
-    })
-    .slice(0, 35);
-
-  for (const app of iosPopular) {
-    const ch = app.channels?.[0];
-    const ownerRepo = extractGitHubOwnerRepo(ch?.releaseUrl || ch?.url || '');
-    const sourceUrl =
-      (ch?.releaseUrl && ch.releaseUrl.startsWith('https://') && ch.releaseUrl) ||
-      (ownerRepo ? `https://github.com/${ownerRepo}/releases` : undefined);
-    const pubAt = app.versionDate || app.updatedAt;
-    const cleanVer = cleanVersionNumber(app.latestVersion);
-    const stars = typeof app.stars === 'number' ? app.stars : 0;
-    const cleanAppSummary = stripEmoji(app.summary || '').slice(0, 34);
-
-    const sizeMb =
-      typeof ch?.sizeBytes === 'number' && ch.sizeBytes > 0
-        ? `${(ch.sizeBytes / (1024 * 1024)).toFixed(1)} MB`
-        : '';
-
-    const rawDesc = stripEmoji(app.summary || '').trim();
-    const catLabel = APP_CATEGORY_LABELS[app.category] || '实用软件';
-    const richDesc = rawDesc || `开源 iOS 应用`;
-    const keyPoints = [
-      ...(cleanVer ? [`版本：v${cleanVer}`] : []),
-      `分类：${catLabel}`,
-      ...(sizeMb ? [`体积：${sizeMb}`] : [])
-    ];
-
-    generated.push({
-      id: `rel-ios-${app.canonicalId}-${cleanVer || 'latest'}`,
-      category: 'app',
-      platform: 'ios',
-      title: `${stripEmoji(app.name)}${cleanVer ? ` v${cleanVer}` : ''} 发布更新`,
-      updateSummary: `${cleanVer ? `v${cleanVer} · ` : ''}${cleanAppSummary || 'GitHub 开源 iOS 应用新版本'}`.slice(0, 48),
-      summary: richDesc.slice(0, 140),
-      ...(rawDesc.length > 140 ? { detail: rawDesc } : {}),
-      keyPoints,
-      sources: [
-        {
-          id: 'src-ios-catalog',
-          name: ownerRepo ? `GitHub · ${ownerRepo}` : 'iOS 开源目录同步',
-          ...(sourceUrl ? { url: sourceUrl } : {})
-        }
-      ],
-      sourceAvatar: githubOrgAvatar(ownerRepo, defaultAvatars?.github),
-      sourceType: 'release',
-      ...(stars > 0 ? { stars } : {}),
-      popularityScore: stars,
-      publishedAt: pubAt,
-      targetId: app.canonicalId.includes(':') ? app.canonicalId : `ios:${app.canonicalId}`
-    });
+async function fetchDiscoverSource(srcCfg, excludeKeywords, cachedItems) {
+  if (!srcCfg?.enabled) return { items: [], avatar: srcCfg?.avatarUrl };
+  if (srcCfg.kind === 'telegram') {
+    return fetchTelegramSource(srcCfg, excludeKeywords);
   }
-
-  // Popular + recently updated Android apps (up to 35) sorted by stars desc -> date desc
-  const androidPopular = [...(androidData?.items || [])]
-    .filter((a) => a && a.name && (a.versionDate || a.updatedAt))
-    .filter((a) => Number(a.stars || 0) >= appMinStars)
-    .sort((a, b) => {
-      const starDiff = Number(b.stars || 0) - Number(a.stars || 0);
-      if (starDiff !== 0) return starDiff;
-      return String(b.versionDate || b.updatedAt).localeCompare(String(a.versionDate || a.updatedAt));
-    })
-    .slice(0, 35);
-
-  for (const app of androidPopular) {
-    const ch = app.channels?.[0];
-    const cleanVer = cleanVersionNumber(app.latestVersion);
-    const verLabel = cleanVer ? `v${cleanVer}` : '近期仓库更新';
-    const releaseUrl = ch?.releaseUrl || ch?.url;
-    const ownerRepo = extractGitHubOwnerRepo(releaseUrl || '');
-    const stars = typeof app.stars === 'number' ? app.stars : 0;
-    const cleanAppSummary = stripEmoji(app.summary || '').slice(0, 34);
-
-    const sizeMb =
-      typeof ch?.sizeBytes === 'number' && ch.sizeBytes > 0
-        ? `${(ch.sizeBytes / (1024 * 1024)).toFixed(1)} MB`
-        : '';
-
-    const rawDesc = stripEmoji(app.summary || '').trim();
-    const catLabel = APP_CATEGORY_LABELS[app.category] || '实用软件';
-    const richDesc = rawDesc || `开源安卓应用`;
-    const keyPoints = [
-      ...(cleanVer ? [`版本：${verLabel}`] : []),
-      `分类：${catLabel}`,
-      ...(sizeMb ? [`体积：${sizeMb}`] : [])
-    ];
-
-    generated.push({
-      id: `rel-android-${app.canonicalId}-${cleanVer || String(app.updatedAt).slice(0, 10)}`,
-      category: 'app',
-      platform: 'android',
-      title: `${stripEmoji(app.name)} ${verLabel} 同步动态`,
-      updateSummary: `${verLabel} · ${cleanAppSummary || '安卓高星开源项目维护更新'}`.slice(0, 48),
-      summary: richDesc.slice(0, 140),
-      ...(rawDesc.length > 140 ? { detail: rawDesc } : {}),
-      keyPoints,
-      sources: [
-        {
-          id: 'src-android-catalog',
-          name: ownerRepo ? `GitHub · ${ownerRepo}` : 'Android GitHub Releases',
-          ...(releaseUrl && releaseUrl.startsWith('https://') ? { url: releaseUrl } : {})
-        }
-      ],
-      sourceAvatar: githubOrgAvatar(ownerRepo, defaultAvatars?.github),
-      sourceType: 'release',
-      ...(stars > 0 ? { stars } : {}),
-      popularityScore: stars,
-      publishedAt: app.versionDate || app.updatedAt,
-      targetId: app.canonicalId
-    });
-  }
-
-  // Popular + recently updated Docker containers (up to 35) sorted by dual-rank score
-  const dockerScore = (d) =>
-    Number(d.githubStars || 0) + (d.dockerPulls ? Math.log10(Number(d.dockerPulls) + 1) * 500 : 0);
-
-  const dockerPopular = [...(dockerData?.items || [])]
-    .filter((d) => d && d.name && d.updatedAt)
-    .filter((d) => Number(d.githubStars || 0) >= 5000 || Number(d.dockerPulls || 0) >= dockerMinPulls)
-    .sort((a, b) => {
-      const diff = dockerScore(b) - dockerScore(a);
-      if (diff !== 0) return diff;
-      return String(b.updatedAt).localeCompare(String(a.updatedAt));
-    })
-    .slice(0, 35);
-
-  for (const d of dockerPopular) {
-    const cleanVer = cleanVersionNumber(d.latestVersion);
-    const verStr = cleanVer ? ` v${cleanVer}` : '';
-    const repoUrl = d.githubRepo || d.repoUrl;
-    const guideSlug = Array.isArray(d.guideSlugs) && d.guideSlugs[0] ? d.guideSlugs[0] : undefined;
-    const stars = typeof d.githubStars === 'number' ? d.githubStars : 0;
-    const pulls = typeof d.dockerPulls === 'number' ? d.dockerPulls : 0;
-    const popScore = Math.round(dockerScore(d));
-    const cleanDockerSummary = stripEmoji(d.summary || '');
-
-    const imgSizeMb =
-      typeof d.imageSizeBytes === 'number' && d.imageSizeBytes > 0
-        ? `${(d.imageSizeBytes / (1024 * 1024)).toFixed(1)} MB`
-        : '';
-
-    const keyPoints = [
-      `镜像：${d.dockerImage || d.name}`,
-      ...(imgSizeMb ? [`体积：${imgSizeMb}`] : []),
-      ...(Array.isArray(d.pitfalls) && d.pitfalls[0] ? [`避坑：${stripEmoji(d.pitfalls[0])}`] : [])
-    ];
-
-    generated.push({
-      id: `rel-docker-${d.id}-${String(d.updatedAt).slice(0, 10)}`,
-      category: 'docker',
-      title: `${stripEmoji(d.name)}${verStr} 容器项目动态`,
-      updateSummary: `${verStr ? `${verStr.trim()} · ` : ''}${cleanDockerSummary}`.slice(0, 48),
-      summary: cleanDockerSummary,
-      keyPoints,
-      sources: [
-        {
-          id: 'src-docker-catalog',
-          name: 'Docker Hub 官方生态',
-          ...(repoUrl && repoUrl.startsWith('https://') ? { url: repoUrl } : {})
-        }
-      ],
-      sourceAvatar: defaultAvatars?.dockerHub || '/icons/sources/docker.png',
-      sourceType: 'dockerhub',
-      ...(stars > 0 ? { stars } : {}),
-      ...(pulls > 0 ? { pulls } : {}),
-      popularityScore: popScore,
-      publishedAt: d.updatedAt,
-      targetId: d.canonicalId,
-      ...(guideSlug ? { guideSlug } : {})
-    });
-  }
-
-  return generated;
-}
-
-function buildAvatarLookup(cfg, liveTgAvatars) {
-  const bySourceId = new Map();
-  const bySourceName = new Map();
-
-  for (const ch of cfg.telegramChannels || []) {
-    const av = liveTgAvatars.get(ch.id) || ch.avatarUrl;
-    if (isValidAvatar(av)) {
-      if (ch.id) bySourceId.set(ch.id, av);
-      if (ch.name) bySourceName.set(ch.name, av);
+  if (srcCfg.kind === 'hotrank') {
+    if (srcCfg.provider === 'v2ex') {
+      const items = await fetchV2exSource(srcCfg, excludeKeywords);
+      return { items: items.length > 0 ? items : cachedItems || [], avatar: srcCfg.avatarUrl };
     }
+    const items = await fetchUapisSource(srcCfg, excludeKeywords, cachedItems);
+    return { items, avatar: srcCfg.avatarUrl };
   }
-  for (const rss of cfg.rssFeeds || []) {
-    if (isValidAvatar(rss.avatarUrl)) {
-      if (rss.id) bySourceId.set(rss.id, rss.avatarUrl);
-      if (rss.name) bySourceName.set(rss.name, rss.avatarUrl);
-    }
-  }
-  for (const gh of cfg.githubReleaseFeeds || []) {
-    const av = isValidAvatar(gh.avatarUrl) ? gh.avatarUrl : githubOrgAvatar(gh.ownerRepo, cfg.defaultAvatars?.github);
-    if (gh.id) bySourceId.set(gh.id, av);
-    if (gh.name) bySourceName.set(gh.name, av);
-  }
-  for (const hub of cfg.dockerHubFeeds || []) {
-    const av = isValidAvatar(hub.avatarUrl) ? hub.avatarUrl : cfg.defaultAvatars?.dockerHub;
-    if (isValidAvatar(av)) {
-      if (hub.id) bySourceId.set(hub.id, av);
-      if (hub.name) bySourceName.set(hub.name, av);
-    }
-  }
-  for (const hr of Object.values(cfg.hotRankSources || {})) {
-    if (isValidAvatar(hr?.avatarUrl)) {
-      if (hr.name) bySourceName.set(hr.name, hr.avatarUrl);
-    }
-  }
-
-  return { bySourceId, bySourceName, defaultAvatars: cfg.defaultAvatars || {} };
-}
-
-function resolveFallbackAvatar(item, lookup) {
-  // Configured local /icons/sources/* icons always supersede legacy remote favicons
-  const src = item.sources?.[0];
-  if (src?.id && lookup.bySourceId.has(src.id)) {
-    const configured = lookup.bySourceId.get(src.id);
-    if (configured.startsWith('/icons/')) return configured;
-  }
-  if (src?.name && lookup.bySourceName.has(src.name)) {
-    const configured = lookup.bySourceName.get(src.name);
-    if (configured.startsWith('/icons/')) return configured;
-  }
-
-  const existing = item.sourceAvatar || item.channelAvatar;
-  if (isValidAvatar(existing)) return existing.trim();
-
-  if (src?.id && lookup.bySourceId.has(src.id)) {
-    return lookup.bySourceId.get(src.id);
-  }
-  if (src?.name && lookup.bySourceName.has(src.name)) {
-    return lookup.bySourceName.get(src.name);
-  }
-  const ownerRepo = extractGitHubOwnerRepo(src?.url || '');
-  if (ownerRepo) {
-    return githubOrgAvatar(ownerRepo, lookup.defaultAvatars.github);
-  }
-  if (src?.name?.includes('GitHub') || item.sourceType === 'release' || item.category === 'app') {
-    if (src?.name?.includes('Mihon')) return 'https://github.com/mihonapp.png?size=64';
-    if (src?.name?.includes('Obtainium')) return 'https://github.com/ImranR98.png?size=64';
-    if (src?.name?.includes('MetaCubeX')) return 'https://github.com/MetaCubeX.png?size=64';
-    if (src?.name?.includes('LocalSend')) return 'https://github.com/localsend.png?size=64';
-    return lookup.defaultAvatars.github || '/icons/sources/github.png';
-  }
-  if (item.sourceType === 'dockerhub' || item.category === 'docker') {
-    return lookup.defaultAvatars.dockerHub || '/icons/sources/docker.png';
-  }
-  if (item.sourceType === 'hn') {
-    return lookup.defaultAvatars.hn || '/icons/sources/hn.svg';
-  }
-  if (item.sourceType === 'ph') {
-    return lookup.defaultAvatars.productHunt || '/icons/sources/ph.png';
-  }
-  if (src?.id === 'src-52pojie') {
-    return lookup.defaultAvatars.pojie52 || '/icons/sources/52pojie.svg';
-  }
-  return lookup.defaultAvatars.github || '/icons/sources/github.png';
-}
-
-function resolveStrictCategory(rawItem) {
-  const srcType = rawItem.sourceType;
-  const tid = rawItem.targetId || rawItem.appId || '';
-  if (
-    srcType === 'telegram' ||
-    srcType === 'rss' ||
-    srcType === 'hn' ||
-    srcType === 'ph' ||
-    srcType === 'hotrank'
-  ) {
-    return { category: 'news', platform: undefined };
-  }
-  if (tid.startsWith('docker:') || srcType === 'dockerhub' || rawItem.category === 'docker') {
-    return { category: 'docker', platform: undefined };
-  }
-  if (tid.startsWith('android:') || rawItem.platform === 'android') {
-    return { category: 'app', platform: 'android' };
-  }
-  if (tid.startsWith('ios:') || rawItem.category === 'app') {
-    return { category: 'app', platform: 'ios' };
-  }
-  return { category: 'news', platform: undefined };
-}
-
-function sanitizeFeedItem(item, lookup, metricsIndex) {
-  if (!item || typeof item !== 'object') return null;
-  const cleanSources = Array.isArray(item.sources)
-    ? item.sources
-        .map((s) => {
-          const rawName = stripEmoji(String(s.name || '外部来源'));
-          const normalizedName =
-            s.id === 'rss-appinn' && rawName === '小众软件' ? '小众软件推荐' : rawName;
-          return {
-            ...(s.id ? { id: s.id } : {}),
-            name: normalizedName,
-            ...(typeof s.url === 'string' && s.url.startsWith('https://') ? { url: s.url.trim() } : {})
-          };
-        })
-        .filter((s) => s.name)
-    : [];
-
-  const { category, platform } = resolveStrictCategory(item);
-  const tid = item.targetId || item.appId;
-  const metaStat = tid ? metricsIndex?.get(tid) : undefined;
-  const stars = typeof item.stars === 'number' ? item.stars : metaStat?.stars;
-  const pulls = typeof item.pulls === 'number' ? item.pulls : metaStat?.pulls;
-  const popularityScore =
-    typeof item.popularityScore === 'number' ? item.popularityScore : metaStat?.popularityScore;
-
-  const resolvedAvatar = resolveFallbackAvatar({ ...item, category, sources: cleanSources }, lookup);
-  const cleanedTitle = stripChannelFooters(cleanHtmlText(String(item.title || '')));
-  const rawCleanSummary = cleanHtmlText(String(item.summary || ''));
-  let cleanedSummary =
-    item.sourceType === 'telegram' ? stripLeadingTitle(rawCleanSummary, cleanedTitle) : rawCleanSummary;
-  cleanedSummary = stripBoilerplateText(stripChannelFooters(cleanedSummary));
-
-  const cleanedDetail = item.detail
-    ? stripBoilerplateText(stripChannelFooters(cleanHtmlText(String(item.detail))))
-    : '';
-
-  let cleanedKeyPoints = Array.isArray(item.keyPoints)
-    ? item.keyPoints
-        .map((k) => stripBoilerplateText(stripChannelFooters(cleanHtmlText(String(k)))))
-        .filter(Boolean)
-    : undefined;
-  if (category === 'app' && Array.isArray(cleanedKeyPoints)) {
-    const normalized = [];
-    for (const kp of cleanedKeyPoints) {
-      if (/^(?:GitHub\s*星标|项目热度)[：:]/i.test(kp)) {
-        normalized.push(`分类：${metaStat?.categoryLabel || '实用软件'}`);
-        continue;
-      }
-      if (/^(?:发布渠道|渠道来源|支持进入应用页|点击下方)/i.test(kp)) continue;
-      if (/^来自\s*GitHub\s*Releases/i.test(kp)) continue;
-      const verMatch = kp.match(/(?:当前版本|最新版本|版本与包体|版本)[：:]\s*(v?[\d.][\w.+-]*)/i);
-      if (verMatch?.[1]) {
-        normalized.push(`版本：${verMatch[1].startsWith('v') ? verMatch[1] : `v${verMatch[1]}`}`);
-      }
-      const sizeMatch = kp.match(/(?:包体|体积)[：:\s]*([\d.]+\s*(?:KB|MB|GB))/i);
-      if (sizeMatch?.[1]) {
-        normalized.push(`体积：${sizeMatch[1]}`);
-      }
-      const catMatch = kp.match(/(?:软件分类|分类)[：:]\s*(.+)/);
-      if (catMatch?.[1]) {
-        normalized.push(`分类：${catMatch[1].trim()}`);
-      }
-    }
-    cleanedKeyPoints = [...new Set(normalized)];
-  } else if (category === 'docker' && Array.isArray(cleanedKeyPoints)) {
-    const normalized = [];
-    for (const kp of cleanedKeyPoints) {
-      if (/^(?:生态指标|持续同步)/i.test(kp)) continue;
-      const imgMatch = kp.match(/(?:镜像标识|镜像)[：:]\s*([^\s·]+)/);
-      if (imgMatch?.[1]) normalized.push(`镜像：${imgMatch[1]}`);
-      const sizeMatch = kp.match(/体积\s*([\d.]+\s*(?:KB|MB|GB))/i);
-      if (sizeMatch?.[1]) normalized.push(`体积：${sizeMatch[1]}`);
-      if (/^(?:避坑提醒|避坑)[：:]/.test(kp)) {
-        normalized.push(kp.replace(/^避坑提醒[：:]/, '避坑：'));
-      }
-    }
-    cleanedKeyPoints = [...new Set(normalized)];
-  }
-
-  const next = {
-    ...item,
-    category,
-    title: cleanedTitle,
-    summary: cleanedSummary,
-    ...(cleanedDetail && cleanedDetail !== cleanedSummary ? { detail: cleanedDetail } : {}),
-    ...(cleanedKeyPoints && cleanedKeyPoints.length > 0 ? { keyPoints: cleanedKeyPoints } : {}),
-    sources: cleanSources
+  const rssItems = parseRssXml(await fetchTextSafe(srcCfg.url), srcCfg, excludeKeywords);
+  return {
+    items: rssItems.length > 0 ? rssItems : cachedItems || [],
+    avatar: srcCfg.avatarUrl
   };
-  delete next.background;
-  if (!cleanedDetail || cleanedDetail === cleanedSummary) delete next.detail;
-  if (!cleanedKeyPoints || cleanedKeyPoints.length === 0) delete next.keyPoints;
-  if (typeof item.updateSummary === 'string' && item.updateSummary.trim()) {
-    const cleanedUpdate = stripBoilerplateText(stripChannelFooters(cleanHtmlText(item.updateSummary)));
-    next.updateSummary =
-      item.sourceType === 'telegram' ? stripLeadingTitle(cleanedUpdate, cleanedTitle) : cleanedUpdate;
-  }
-  if (typeof item.heatLabel === 'string' && item.heatLabel.trim()) {
-    next.heatLabel = cleanHtmlText(item.heatLabel);
-  }
-  if (platform) next.platform = platform;
-  else delete next.platform;
-  if (typeof stars === 'number' && stars > 0) next.stars = stars;
-  if (typeof pulls === 'number' && pulls > 0) next.pulls = pulls;
-  if (typeof popularityScore === 'number' && popularityScore > 0) next.popularityScore = popularityScore;
-  next.updateSummary = buildUpdateSummary(next, item.updateSummary);
-  delete next.channelAvatar;
-  if (isValidAvatar(resolvedAvatar)) {
-    next.sourceAvatar = resolvedAvatar;
-  }
-  return next;
-}
-
-function buildMetricsIndex(iosData, androidData, dockerData) {
-  const index = new Map();
-  for (const a of [...(iosData?.items || []), ...(androidData?.items || [])]) {
-    if (!a?.canonicalId) continue;
-    const stars = typeof a.stars === 'number' ? a.stars : 0;
-    const categoryLabel = APP_CATEGORY_LABELS[a.category] || '实用软件';
-    index.set(a.canonicalId, {
-      ...(stars > 0 ? { stars, popularityScore: stars } : {}),
-      categoryLabel
-    });
-  }
-  for (const d of dockerData?.items || []) {
-    if (!d?.canonicalId) continue;
-    const stars = typeof d.githubStars === 'number' ? d.githubStars : 0;
-    const pulls = typeof d.dockerPulls === 'number' ? d.dockerPulls : 0;
-    const pop = Math.round(stars + (pulls > 0 ? Math.log10(pulls + 1) * 500 : 0));
-    index.set(d.canonicalId, {
-      ...(stars > 0 ? { stars } : {}),
-      ...(pulls > 0 ? { pulls } : {}),
-      popularityScore: pop
-    });
-  }
-  return index;
 }
 
 async function main() {
   const cfg = await readJsonSafe(path.join(PIPELINE_DIR, 'sources.config.json'));
-  if (!cfg) throw new Error('Missing sources.config.json');
-  validateSourceAvatars(cfg);
+  const sources = Array.isArray(cfg?.discoverSources) ? cfg.discoverSources : [];
+  if (sources.length === 0) {
+    throw new Error('Missing discoverSources in sources.config.json');
+  }
 
-  const feedLatestPath = path.join(DATA_DIR, 'feed', 'latest.json');
-  const [existingFeed, iosData, androidData, dockerData] = await Promise.all([
-    readJsonSafe(feedLatestPath, { archives: [], items: [] }),
-    readJsonSafe(path.join(DATA_DIR, 'apps', 'ios.json'), { items: [] }),
-    readJsonSafe(path.join(DATA_DIR, 'apps', 'android.json'), { items: [] }),
-    readJsonSafe(path.join(DATA_DIR, 'apps', 'docker.json'), { items: [] })
-  ]);
-
-  const existingItems = Array.isArray(existingFeed?.items) ? existingFeed.items : [];
   const thresholds = cfg.popularityThresholds || {};
   const adKeywords = Array.isArray(cfg.adKeywords) ? cfg.adKeywords : [];
   const rssExclude = Array.isArray(thresholds.rssExcludeKeywords) ? thresholds.rssExcludeKeywords : [];
-  const allExcludeKeywords = [...new Set([...adKeywords, ...rssExclude])];
-  const maxFeedItems = typeof cfg.maxFeedItems === 'number' ? cfg.maxFeedItems : 100;
-  const defaultTgLimit = typeof cfg.tgLimitPerChannel === 'number' ? cfg.tgLimitPerChannel : 20;
-  const defaultRssLimit = Math.min(
-    typeof cfg.rssLimitPerFeed === 'number' ? cfg.rssLimitPerFeed : 10,
-    typeof thresholds.rssPerFeedPopularCap === 'number' ? thresholds.rssPerFeedPopularCap : 5
-  );
-  const tgMinViews = typeof thresholds.tgMinViews === 'number' ? thresholds.tgMinViews : 2500;
-  const rssMaxAgeHours = typeof thresholds.rssMaxAgeHours === 'number' ? thresholds.rssMaxAgeHours : 96;
+  const excludeKeywords = [...new Set([...adKeywords, ...rssExclude])];
 
-  const liveNews = [];
-  const liveTgAvatars = new Map();
-
-  // 1. Public Telegram channels filtered by popularity views threshold
-  for (const ch of cfg.telegramChannels || []) {
-    if (!ch.enabled || !ch.handle) continue;
-    const chLimit = typeof ch.limit === 'number' ? ch.limit : defaultTgLimit;
-    const chMinViews = typeof ch.minViews === 'number' ? ch.minViews : tgMinViews;
-    const html = await fetchTextSafe(`https://t.me/s/${ch.handle}`);
-    const { items, avatar } = parseTelegramChannelHtml(html, ch, adKeywords, chLimit, chMinViews);
-    if (isValidAvatar(avatar)) liveTgAvatars.set(ch.id, avatar);
-    liveNews.push(...items);
+  const feedLatestPath = path.join(DATA_DIR, 'feed', 'latest.json');
+  const feedSourcesPath = path.join(DATA_DIR, 'feed', 'sources.json');
+  const existingLatest = await readJsonSafe(feedLatestPath, { items: [] });
+  const existingLatestBySource = new Map();
+  for (const it of existingLatest.items || []) {
+    const sid = it?.sourceId || it?.sources?.[0]?.id;
+    if (!sid || it?.category !== 'news') continue;
+    if (!existingLatestBySource.has(sid)) existingLatestBySource.set(sid, []);
+    existingLatestBySource.get(sid).push(it);
   }
 
-  // 2. All configured RSS tech feeds (capped for quality, filtered by max age & noise keywords)
-  const enabledRss = (cfg.rssFeeds || []).filter((r) => r.enabled && r.url);
-  for (let i = 0; i < enabledRss.length; i += 5) {
-    const chunk = enabledRss.slice(i, i + 5);
-    const parsedGroups = await Promise.all(
-      chunk.map(async (rss) => {
-        const rssLimit = Math.min(
-          typeof rss.limit === 'number' ? rss.limit : 10,
-          defaultRssLimit
-        );
-        return parseRssFeedXml(await fetchTextSafe(rss.url), rss, allExcludeKeywords, rssLimit, rssMaxAgeHours);
-      })
-    );
-    for (const g of parsedGroups) liveNews.push(...g);
-  }
+  const nowIso = new Date().toISOString();
+  const orderedSources = [...sources].sort((a, b) => (a.order || 99) - (b.order || 99));
+  const defaultItems = [];
+  const sourcesManifest = [];
+  const summaryStats = [];
 
-  // 3. Software hot rankings (吾爱破解今日热榜, V2EX 技术社区)
-  const hr = cfg.hotRankSources || {};
-  const [pojie52HotItems, v2exHotItems] = await Promise.all([
-    fetchPojie52HotItems(hr.pojie52Hot, allExcludeKeywords, existingItems),
-    fetchV2exHotItems(hr.v2exHot, allExcludeKeywords)
-  ]);
-  liveNews.push(...pojie52HotItems, ...v2exHotItems);
+  for (const srcCfg of orderedSources) {
+    if (!srcCfg.enabled) continue;
+    const isOptional = srcCfg.group === 'optional';
+    const extraPath = path.join(DATA_DIR, 'feed', 'extra', `${srcCfg.id}.json`);
+    const cachedItems = isOptional
+      ? (await readJsonSafe(extraPath, { items: [] }))?.items || []
+      : existingLatestBySource.get(srcCfg.id) || [];
 
-  // 4. Configured release/dockerhub feeds + popular catalog updates
-  const metricsIndex = buildMetricsIndex(iosData, androidData, dockerData);
+    const { items, avatar } = await fetchDiscoverSource(srcCfg, excludeKeywords, cachedItems);
+    const safeAvatar = isValidAvatar(avatar) ? avatar : srcCfg.avatarUrl;
+    const cleanItems = items.map((it, idx) => ({
+      ...it,
+      category: 'news',
+      sourceId: srcCfg.id,
+      rank: typeof it.rank === 'number' && it.rank > 0 ? it.rank : idx + 1,
+      sourceAvatar: safeAvatar
+    }));
 
-  for (const gh of cfg.githubReleaseFeeds || []) {
-    if (!gh.enabled || !gh.ownerRepo) continue;
-    const info = await fetchGitHubMetrics(gh.ownerRepo);
-    if (info?.latestVersion && info?.releaseUrl) {
-      const stat = gh.targetId ? metricsIndex.get(gh.targetId) : undefined;
-      const itemCategory = gh.category || 'app';
-      const cleanRelVer = cleanVersionNumber(info.latestVersion);
-      liveNews.push({
-        id: `ghrel-${gh.id}-${cleanRelVer}`,
-        category: itemCategory,
-        ...(gh.platform ? { platform: gh.platform } : {}),
-        title: `${gh.ownerRepo.split('/')[1]} v${cleanRelVer} 发布更新`,
-        updateSummary: `v${cleanRelVer} 正式发布`,
-        summary: `开源项目 ${gh.ownerRepo} 发布新版本 v${cleanRelVer}。`,
-        keyPoints: [
-          `版本：v${cleanRelVer}`,
-          ...(itemCategory === 'app' ? [`分类：${stat?.categoryLabel || '效率工具'}`] : [])
-        ],
-        sources: [{ id: gh.id, name: gh.name, url: info.releaseUrl }],
-        sourceAvatar: isValidAvatar(gh.avatarUrl)
-          ? gh.avatarUrl
-          : githubOrgAvatar(gh.ownerRepo, cfg.defaultAvatars?.github),
-        sourceType: 'release',
-        ...(typeof info.stars === 'number' ? { stars: info.stars } : stat?.stars ? { stars: stat.stars } : {}),
-        popularityScore: typeof info.stars === 'number' ? info.stars : stat?.popularityScore || 1000,
-        publishedAt: info.updatedAt || new Date().toISOString(),
-        ...(gh.targetId ? { targetId: gh.targetId } : {}),
-        ...(gh.guideSlug ? { guideSlug: gh.guideSlug } : {})
+    if (isOptional) {
+      await writeJsonPretty(extraPath, {
+        version: 3,
+        updatedAt: nowIso,
+        sourceId: srcCfg.id,
+        items: cleanItems
       });
+    } else {
+      defaultItems.push(...cleanItems);
     }
-  }
 
-  for (const hub of cfg.dockerHubFeeds || []) {
-    if (!hub.enabled || !hub.dockerHubRepo) continue;
-    const info = await fetchDockerHubMetrics(hub.dockerHubRepo);
-    if (info?.updatedAt) {
-      const stat = hub.targetId ? metricsIndex.get(hub.targetId) : undefined;
-      const pulls = typeof info.pulls === 'number' ? info.pulls : stat?.pulls || 0;
-      const stars = stat?.stars || 0;
-      liveNews.push({
-        id: `dhub-${hub.id}-${info.updatedAt.slice(0, 10)}`,
-        category: 'docker',
-        title: `${hub.dockerHubRepo} 容器镜像同步更新`,
-        updateSummary: `官方镜像同步构建`,
-        summary: `Docker Hub 仓库 ${hub.dockerHubRepo} 推送了最新镜像构建。`,
-        keyPoints: [`镜像：${hub.dockerHubRepo}`],
-        sources: [{ id: hub.id, name: hub.name, url: `https://hub.docker.com/r/${hub.dockerHubRepo}` }],
-        sourceAvatar: isValidAvatar(hub.avatarUrl)
-          ? hub.avatarUrl
-          : cfg.defaultAvatars?.dockerHub || '/icons/sources/docker.png',
-        sourceType: 'dockerhub',
-        ...(stars > 0 ? { stars } : {}),
-        ...(pulls > 0 ? { pulls } : {}),
-        popularityScore: Math.round(stars + (pulls > 0 ? Math.log10(pulls + 1) * 500 : 0)),
-        publishedAt: info.updatedAt,
-        ...(hub.targetId ? { targetId: hub.targetId } : {}),
-        ...(hub.guideSlug ? { guideSlug: hub.guideSlug } : {})
-      });
-    }
-  }
-
-  liveNews.push(...buildCatalogReleaseItems(iosData, androidData, dockerData, cfg.defaultAvatars, thresholds));
-
-  const aiPolishedCount = await polishFeedWithGeminiIfConfigured(liveNews);
-  if (aiPolishedCount > 0) {
-    console.log(`[sync-feed] Gemini polished ${aiPolishedCount} items`);
-  }
-
-  const avatarLookup = buildAvatarLookup(cfg, liveTgAvatars);
-
-  // Merge, backfill avatars & metrics, enforce strict categories, filter stale/retired sources
-  const enabledRssIds = new Set((cfg.rssFeeds || []).filter((r) => r.enabled).map((r) => r.id));
-  const enabledTgIds = new Set((cfg.telegramChannels || []).filter((c) => c.enabled).map((c) => c.id));
-  const activeNewsSourceIds = new Set([
-    'src-52pojie',
-    'src-v2ex-hot',
-    ...enabledRssIds,
-    ...enabledTgIds
-  ]);
-
-  const combined = [...liveNews, ...existingItems];
-  const deduped = [];
-  const seenKeys = new Set();
-  const sharedFallbackUrls = new Set(['https://www.52pojie.cn/forum.php?mod=guide&view=hot']);
-
-  for (const rawItem of combined) {
-    const item = sanitizeFeedItem(rawItem, avatarLookup, metricsIndex);
-    if (!item || !item.id || !item.title) continue;
-    if (hasBlockedKeyword(`${item.title} ${item.summary}`, allExcludeKeywords)) continue;
-    const urlKey = item.sources?.[0]?.url || '';
-    const uniqueUrlKey = urlKey && !sharedFallbackUrls.has(urlKey) ? urlKey : '';
-    const titleKey = item.title.trim().toLowerCase();
-    if (
-      seenKeys.has(item.id) ||
-      (uniqueUrlKey && seenKeys.has(uniqueUrlKey)) ||
-      seenKeys.has(titleKey)
-    ) {
-      continue;
-    }
-    seenKeys.add(item.id);
-    if (uniqueUrlKey) seenKeys.add(uniqueUrlKey);
-    seenKeys.add(titleKey);
-    deduped.push(item);
-  }
-
-  // Ensure latest.json keeps all three categories balanced; purge retired pure-news sources from main feed
-  const appBucket = deduped
-    .filter((x) => x.category === 'app')
-    .sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0) || String(b.publishedAt).localeCompare(String(a.publishedAt)));
-  const dockerBucket = deduped
-    .filter((x) => x.category === 'docker')
-    .sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0) || String(b.publishedAt).localeCompare(String(a.publishedAt)));
-  const newsPool = deduped.filter(
-    (x) => x.category === 'news' && activeNewsSourceIds.has(x.sources?.[0]?.id || '')
-  );
-
-  // Interleave software hot-ranking sources so initial 20 items show diverse platforms
-  const newsBySrc = new Map();
-  for (const x of newsPool) {
-    const sid = x.sources?.[0]?.id || 'other';
-    if (!newsBySrc.has(sid)) newsBySrc.set(sid, []);
-    newsBySrc.get(sid).push(x);
-  }
-  for (const list of newsBySrc.values()) {
-    list.sort(
-      (a, b) =>
-        (b.popularityScore || 0) - (a.popularityScore || 0) ||
-        String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''))
-    );
-  }
-
-  const pickedApps = [
-    ...appBucket.filter((x) => (x.platform || 'ios') === 'ios').slice(0, 30),
-    ...appBucket.filter((x) => x.platform === 'android').slice(0, 30)
-  ];
-  const pickedDocker = dockerBucket.slice(0, 35);
-  const pickedIds = new Set([...pickedApps, ...pickedDocker].map((x) => x.id));
-  const newsQuota = Math.max(0, maxFeedItems - pickedApps.length - pickedDocker.length);
-  const pickedNews = [];
-  const srcQueues = [...newsBySrc.values()];
-  const cursors = srcQueues.map(() => 0);
-  while (pickedNews.length < newsQuota) {
-    let addedInRound = false;
-    for (let qi = 0; qi < srcQueues.length; qi += 1) {
-      const queue = srcQueues[qi];
-      while (cursors[qi] < queue.length && pickedIds.has(queue[cursors[qi]].id)) {
-        cursors[qi] += 1;
-      }
-      if (cursors[qi] < queue.length && pickedNews.length < newsQuota) {
-        const candidate = queue[cursors[qi]];
-        cursors[qi] += 1;
-        pickedIds.add(candidate.id);
-        pickedNews.push(candidate);
-        addedInRound = true;
-      }
-    }
-    if (!addedInRound) break;
-  }
-
-  const latestItems = [...pickedNews, ...pickedApps, ...pickedDocker]
-    .sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')))
-    .slice(0, maxFeedItems);
-
-  const latestIdSet = new Set(latestItems.map((x) => x.id));
-  const overflowItems = deduped.filter(
-    (x) => !latestIdSet.has(x.id) && (x.category !== 'news' || activeNewsSourceIds.has(x.sources?.[0]?.id || ''))
-  );
-
-  const archivesSet = new Set(Array.isArray(existingFeed?.archives) ? existingFeed.archives : []);
-  const byMonthOverflow = new Map();
-  for (const item of overflowItems) {
-    const month = String(item.publishedAt || '').slice(0, 7);
-    if (!/^\d{4}-\d{2}$/.test(month)) continue;
-    if (!byMonthOverflow.has(month)) byMonthOverflow.set(month, []);
-    byMonthOverflow.get(month).push(item);
-    archivesSet.add(month);
-  }
-
-  for (const month of archivesSet) {
-    const archivePath = path.join(DATA_DIR, 'feed', 'archive', `${month}.json`);
-    const prevArch = await readJsonSafe(archivePath, { version: 3, month, items: [] });
-    const incoming = byMonthOverflow.get(month) || [];
-    const prevMap = new Map();
-    for (const raw of prevArch.items || []) {
-      const cleaned = sanitizeFeedItem(raw, avatarLookup, metricsIndex);
-      if (
-        cleaned?.id &&
-        (cleaned.category !== 'news' || activeNewsSourceIds.has(cleaned.sources?.[0]?.id || ''))
-      ) {
-        prevMap.set(cleaned.id, cleaned);
-      }
-    }
-    for (const it of incoming) {
-      if (it?.id) prevMap.set(it.id, it);
-    }
-    const mergedMonth = [...prevMap.values()].sort((a, b) =>
-      String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''))
-    );
-    await writeJsonPretty(archivePath, {
-      version: 3,
-      updatedAt: new Date().toISOString(),
-      month,
-      items: mergedMonth
+    sourcesManifest.push({
+      id: srcCfg.id,
+      name: srcCfg.name,
+      shortName: srcCfg.shortName || srcCfg.name,
+      avatarUrl: safeAvatar,
+      group: isOptional ? 'optional' : 'default',
+      kind: srcCfg.kind,
+      summary: srcCfg.summary || '',
+      order: srcCfg.order || sourcesManifest.length + 1,
+      itemCount: cleanItems.length,
+      updatedAt: nowIso,
+      ...(isOptional ? { dataUrl: `feed/extra/${srcCfg.id}.json` } : {})
     });
+
+    summaryStats.push(`${srcCfg.shortName || srcCfg.id}:${cleanItems.length}`);
   }
 
-  const sortedArchives = [...archivesSet].sort((a, b) => b.localeCompare(a));
   await writeJsonPretty(feedLatestPath, {
     version: 3,
-    updatedAt: new Date().toISOString(),
-    archives: sortedArchives,
-    items: latestItems
+    updatedAt: nowIso,
+    archives: [],
+    items: defaultItems
   });
 
-  const catCounts = { news: 0, app: 0, docker: 0 };
-  for (const x of latestItems) catCounts[x.category] = (catCounts[x.category] || 0) + 1;
+  await writeJsonPretty(feedSourcesPath, {
+    version: 3,
+    updatedAt: nowIso,
+    items: sourcesManifest
+  });
+
   console.log(
-    `[sync-feed] wrote ${latestItems.length} feed items (news: ${catCounts.news}, app: ${catCounts.app}, docker: ${catCounts.docker}, overflow archived: ${overflowItems.length})`
+    `[sync-feed] wrote ${defaultItems.length} default items + ${sourcesManifest.filter((s) => s.group === 'optional').length} optional shards (${summaryStats.join(', ')})`
   );
 }
 

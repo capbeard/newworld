@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nw-cache-v26';
+const CACHE_NAME = 'nw-cache-v27';
 const APP_SHELL = [
   '/',
   '/apps',
@@ -12,6 +12,7 @@ const APP_SHELL = [
   '/icons/themes/piggy-180.png?v=20',
   '/icons/themes/piggy.svg',
   '/data/config/site.json',
+  '/data/feed/sources.json',
   '/data/feed/latest.json',
   '/data/apps/ios.json',
   '/data/apps/android.json',

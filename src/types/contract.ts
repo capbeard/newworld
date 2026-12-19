@@ -89,6 +89,9 @@ export interface FeedItem {
   keyPoints?: string[];
   background?: string;
   sources: FeedSource[];
+  sourceId?: string;
+  rank?: number;
+  views?: number;
   sourceAvatar?: string;
   channelAvatar?: string;
   sourceType?: 'telegram' | 'rss' | 'hn' | 'ph' | 'release' | 'dockerhub' | 'hotrank';
@@ -115,6 +118,33 @@ export interface FeedArchiveResponse {
   version: number;
   updatedAt: string;
   month: string;
+  items: FeedItem[];
+}
+
+export interface FeedSourceCatalogItem {
+  id: string;
+  name: string;
+  shortName: string;
+  avatarUrl: string;
+  group: 'default' | 'optional';
+  kind: 'rss' | 'hotrank' | 'telegram';
+  summary: string;
+  order: number;
+  itemCount: number;
+  updatedAt: string;
+  dataUrl?: string;
+}
+
+export interface FeedSourcesResponse {
+  version: number;
+  updatedAt: string;
+  items: FeedSourceCatalogItem[];
+}
+
+export interface FeedExtraSourceResponse {
+  version: number;
+  updatedAt: string;
+  sourceId: string;
   items: FeedItem[];
 }
 
@@ -269,6 +299,7 @@ export interface UserPrefs {
     channelUrl: string;
     feedbackUrl: string;
   };
+  enabledFeedSources?: string[];
   botRemindersEnabled: boolean;
 }
 

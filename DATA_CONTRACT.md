@@ -14,7 +14,10 @@
   config/
     site.json                # 开源解耦配置（品牌、站长展示名、版本、镜像列表、标准入口）
   feed/
-    latest.json              # 发现信息流（纯资讯/动态，不混入教程）
+    latest.json              # 发现页默认 5 个软件/工具源热榜与快讯
+    sources.json             # 发现页完整 14 个中文来源目录清单（5 默认 + 9 可选扩展）
+    extra/
+      <sourceId>.json        # 按源分片的可选中文科技源数据（开启后按需懒加载）
     archive/
       YYYY-MM.json           # 按月归档
   apps/

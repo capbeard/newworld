@@ -1,0 +1,507 @@
+{
+  "version": 3,
+  "updatedAt": "2026-12-19T10:10:48.714Z",
+  "sourceId": "src-36kr",
+  "items": [
+    {
+      "id": "src-36kr-cc6cd98ddaa5",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 1,
+      "title": "国家级物流大数据平台“物流有数”发布",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4118921646526466?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #1",
+      "popularityScore": 3100,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-e523e794eda6",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 2,
+      "title": "本田在美国召回1634辆摩托车",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4118919836487688?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #2",
+      "popularityScore": 3000,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-c95cc177fdef",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 3,
+      "title": "贵州茅台：把市场稳定作为2027年工作的重中之重，保持渠道低库存、动销顺畅的良性态势",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4118878674882566?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #3",
+      "popularityScore": 2900,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-c6bc7d816689",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 4,
+      "title": "纳斯达克100指数年度调整下周一生效：Anthropic、通用汽车等5家公司获纳入",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4118780136542217?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #4",
+      "popularityScore": 2800,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-9fbb3aa0705b",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 5,
+      "title": "金饰克价微跌，周生生克价1110元",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4118772622856454?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #5",
+      "popularityScore": 2700,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-893160bc857b",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 6,
+      "title": "国家能源局：2026年11月份全社会用电量同比增长4.3%",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4118822736760839?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #6",
+      "popularityScore": 2600,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-07ca531d937e",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 7,
+      "title": "有意出售麦当劳中国部分股权？中信资本回应：不对市场传闻置评",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4118758463688963?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #7",
+      "popularityScore": 2500,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-f7249debddf7",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 8,
+      "title": "Prozo完成33亿印度卢比C轮融资",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4118755141947648?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #8",
+      "popularityScore": 2400,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-2b1fb9b0ce09",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 9,
+      "title": "腾讯WorkBuddy内置模型已接入Qwen4-Max",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4118772085903360?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #9",
+      "popularityScore": 2300,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-b2fa09b4e9ba",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 10,
+      "title": "追觅确认退出2027 CES",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4118756397371398?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #10",
+      "popularityScore": 2200,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-0a23b7b8e409",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 11,
+      "title": "美韩同意继续磋商如何应对贸易逆差扩大",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4118672392392960?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #12",
+      "popularityScore": 2000,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-dd8481da6d04",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 12,
+      "title": "深圳召开全市金融系统工作会议",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4118671550500869?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #13",
+      "popularityScore": 1900,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-d0714890e749",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 13,
+      "title": "中核三门核电3号机组开始首次装料",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4118667659333634?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #14",
+      "popularityScore": 1800,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-1aa2599ab299",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 14,
+      "title": "韩国将把AI补贴与用户数量挂钩，三家企业角逐市场份额",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4118562511704065?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #15",
+      "popularityScore": 1700,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-6cb3b4e197c0",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 15,
+      "title": "2条上证REITs指数将于12月21日发布",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4118561371607303?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #16",
+      "popularityScore": 1600,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-119dd71a83aa",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 16,
+      "title": "首批主动ETF上市近一月，部分基金持仓结构变动快",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4118560546541826?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #17",
+      "popularityScore": 1500,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-9244f32feb12",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 17,
+      "title": "iPhone 6s Plus、XS Max列入停产名单，苹果不再提供维修服务",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4118559842881538?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #18",
+      "popularityScore": 1400,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-33bf336e838d",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 18,
+      "title": "消费电子板块16只超跌股业绩有望持续高增长",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4118557609201668?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #19",
+      "popularityScore": 1300,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-2f641a1085e2",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 19,
+      "title": "美官员私下推动AI接管部分空中交通管制工作",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4118600563625988?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #20",
+      "popularityScore": 1200,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-665a902abc0f",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 20,
+      "title": "36氪首发丨这家“航天级硅光”企业获国资、航天科工系等近亿融资，连续建链超6000小时",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/p/4118479633371398?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #21",
+      "popularityScore": 1100,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-c7e928ce979f",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 21,
+      "title": "9点1氪丨民航局建议非必要不携带充电宝乘机；娃哈哈不少员工月薪只发四五百；获利5316万、罚没2.12亿，证监会巨额罚单落地",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/p/4118455825174793?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #22",
+      "popularityScore": 1000,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-54eb971d4813",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 22,
+      "title": "假如给AI喂上1亿小时的脑电波......",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/p/4117288954155008?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #23",
+      "popularityScore": 900,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-a5aa81f01843",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 23,
+      "title": "2026Unity中国开发挑战赛收官，众多创新作品获奖",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/p/4117580902551813?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #24",
+      "popularityScore": 800,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-160e9cab1091",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 24,
+      "title": "东南亚内卷、中东起量、非洲待垦，出海企业的2027年重仓方向在哪？｜超级会氪厅嘉宾金句",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/p/4116120497587971?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #25",
+      "popularityScore": 700,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    },
+    {
+      "id": "src-36kr-c2167fc42162",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 25,
+      "title": "从欧美主战场到新兴市场多线作战，2027年出海企业掘金风向标｜超级会氪厅活动回顾",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/p/4116132632430086?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #26",
+      "popularityScore": 600,
+      "publishedAt": "2026-12-19T10:10:53.683Z"
+    }
+  ]
+}

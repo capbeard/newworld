@@ -10,9 +10,12 @@ import type {
   EnhancementsResponse,
   FeedArchiveResponse,
   FeedCategory,
+  FeedExtraSourceResponse,
   FeedItem,
   FeedLatestResponse,
   FeedSource,
+  FeedSourceCatalogItem,
+  FeedSourcesResponse,
   SelfhostRoadmapResponse,
   SiteConfig,
   UseCaseId
@@ -26,7 +29,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandRight: '世界',
   slogan: '推开门，就是新世界',
   curatorName: 'capbeard',
-  appVersion: '2.3.0',
+  appVersion: '3.0.0',
   repoUrl: 'https://github.com/capbeard/newworld',
   telegramChannelUrl: '',
   telegramFeedbackUrl: '',
@@ -348,6 +351,12 @@ function normalizeFeedItem(raw: Record<string, unknown>): FeedItem {
       : undefined,
     background: typeof raw.background === 'string' ? cleanPlainText(raw.background) : undefined,
     sources,
+    sourceId:
+      typeof raw.sourceId === 'string' && raw.sourceId.trim()
+        ? raw.sourceId.trim()
+        : sources[0]?.id,
+    rank: typeof raw.rank === 'number' && raw.rank > 0 ? raw.rank : undefined,
+    views: typeof raw.views === 'number' && raw.views > 0 ? raw.views : undefined,
     sourceAvatar: resolvedAvatar,
     channelAvatar: resolvedAvatar,
     sourceType,
@@ -399,6 +408,57 @@ export async function fetchFeedArchive(month: string): Promise<FeedArchiveRespon
     version: raw.version,
     updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
     month: safeMonth,
+    items: raw.items
+      .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
+      .map(normalizeFeedItem)
+  };
+}
+
+export async function fetchFeedSources(bypassCache = false): Promise<FeedSourcesResponse> {
+  const raw = await fetchJsonWithTimeout<unknown>('feed/sources.json', { bypassCache });
+  assertCompatibleList(raw, '信息流来源目录');
+  const items: FeedSourceCatalogItem[] = raw.items
+    .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
+    .map((item, idx): FeedSourceCatalogItem => ({
+      id: String(item.id ?? ''),
+      name: String(item.name ?? ''),
+      shortName: String(item.shortName ?? item.name ?? ''),
+      avatarUrl: sanitizeAvatarSrc(typeof item.avatarUrl === 'string' ? item.avatarUrl : undefined) || '',
+      group: item.group === 'optional' ? 'optional' : 'default',
+      kind:
+        item.kind === 'telegram' || item.kind === 'hotrank' || item.kind === 'rss'
+          ? item.kind
+          : 'rss',
+      summary: String(item.summary ?? ''),
+      order: typeof item.order === 'number' ? item.order : idx + 1,
+      itemCount: typeof item.itemCount === 'number' ? item.itemCount : 0,
+      updatedAt: typeof item.updatedAt === 'string' ? item.updatedAt : new Date().toISOString(),
+      dataUrl: typeof item.dataUrl === 'string' && item.dataUrl ? item.dataUrl : undefined
+    }))
+    .filter((s) => Boolean(s.id && s.name))
+    .sort((a, b) => a.order - b.order);
+
+  return {
+    version: raw.version,
+    updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
+    items
+  };
+}
+
+export async function fetchExtraFeedSource(
+  sourceId: string,
+  bypassCache = false
+): Promise<FeedExtraSourceResponse> {
+  const safeId = sourceId.trim();
+  if (!/^[a-z0-9-]+$/i.test(safeId)) {
+    throw new Error('无效的来源标识');
+  }
+  const raw = await fetchJsonWithTimeout<unknown>(`feed/extra/${safeId}.json`, { bypassCache });
+  assertCompatibleList(raw, `来源 ${safeId}`);
+  return {
+    version: raw.version,
+    updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
+    sourceId: safeId,
     items: raw.items
       .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
       .map(normalizeFeedItem)

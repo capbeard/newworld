@@ -423,6 +423,16 @@ export function getPrefs(): UserPrefs {
   };
 
   const appIcon: AppIconTheme = raw.appIcon === 'piggy' ? 'piggy' : 'pro';
+  const enabledFeedSources = Array.isArray(raw.enabledFeedSources)
+    ? [
+        ...new Set(
+          raw.enabledFeedSources
+            .filter((s): s is string => typeof s === 'string')
+            .map((s) => s.trim())
+            .filter((s) => /^[a-z0-9-]+$/i.test(s))
+        )
+      ]
+    : undefined;
 
   return {
     theme,
@@ -445,6 +455,7 @@ export function getPrefs(): UserPrefs {
       channelUrl: validHttps(tgRaw.channelUrl),
       feedbackUrl: validHttps(tgRaw.feedbackUrl)
     },
+    ...(enabledFeedSources && enabledFeedSources.length > 0 ? { enabledFeedSources } : {}),
     botRemindersEnabled:
       typeof raw.botRemindersEnabled === 'boolean'
         ? raw.botRemindersEnabled
@@ -479,6 +490,15 @@ export function savePrefs(partial: Partial<UserPrefs>): UserPrefs {
       ...(partial.telegramOverride || {})
     }
   };
+  if ('enabledFeedSources' in partial) {
+    if (Array.isArray(partial.enabledFeedSources) && partial.enabledFeedSources.length > 0) {
+      next.enabledFeedSources = [
+        ...new Set(partial.enabledFeedSources.filter((s) => /^[a-z0-9-]+$/i.test(s)))
+      ];
+    } else {
+      delete next.enabledFeedSources;
+    }
+  }
   writeJson(STORAGE_KEYS.prefs, next);
   applyThemeToDocument(next.theme);
   return next;
