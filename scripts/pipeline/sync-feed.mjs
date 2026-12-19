@@ -181,17 +181,11 @@ function splitTelegramTitleAndBody(rawHtml) {
     title = first.replace(/[。！!]+$/, '').trim();
     bodyLines = lines.slice(1);
   } else {
-    // Cut only at a natural boundary (sentence end, or short lead headline before space) — never mid-word!
+    // Only split at a natural sentence terminator — never cut mid-phrase on a single space!
     const sentMatch = first.slice(0, 96).match(/^(.{12,}?[。！？!?])\s*([\s\S]*)$/);
-    const leadMatch = !sentMatch
-      ? first.slice(0, 96).match(/^([^\s。！？!?，,]{4,28})\s+([\s\S]{20,})$/)
-      : null;
     if (sentMatch?.[1]) {
       title = sentMatch[1].replace(/[。！!]+$/, '').trim();
       bodyLines = [first.slice(sentMatch[1].length).trim(), ...lines.slice(1)].filter(Boolean);
-    } else if (leadMatch?.[1]) {
-      title = leadMatch[1].trim();
-      bodyLines = [first.slice(leadMatch[1].length).trim(), ...lines.slice(1)].filter(Boolean);
     } else {
       title = first;
       bodyLines = lines.slice(1);
@@ -252,8 +246,14 @@ async function fetchTelegramSource(srcCfg, excludeKeywords, cachedItems) {
       if (plain.length < 18) continue;
       if (hasBlockedKeyword(plain, excludeKeywords)) continue;
 
+      const hasBinaryAttachment =
+        /tgme_widget_message_document/.test(block) &&
+        /\.(?:apk|ipa|exe|dmg|zip|rar|7z)\b/i.test(block);
       const { title, summary, detail } = splitTelegramTitleAndBody(textMatch[1]);
       if (!title) continue;
+      const totalCleanLen = title.length + (detail || summary || '').length;
+      if (totalCleanLen < 45) continue;
+      if (hasBinaryAttachment && totalCleanLen < 90) continue;
 
       rawItems.push({
         id: `tg-${postPath.replace(/\//g, '-')}`,
@@ -291,10 +291,24 @@ async function fetchTelegramSource(srcCfg, excludeKeywords, cachedItems) {
   const deduped = [];
   for (const item of combined) {
     if (!item?.title || !item?.id) continue;
-    const key = String(item.title).toLowerCase();
-    if (seen.has(key) || seen.has(item.id)) continue;
+    const totalLen =
+      String(item.title).trim().length + String(item.detail || item.summary || '').trim().length;
+    if (totalLen < 45) continue;
+    const key = String(item.title).toLowerCase().replace(/\s+/g, '');
+    const prefixKey = key.slice(0, 26);
+    const urlKey = item.sources?.[0]?.url || '';
+    if (
+      seen.has(key) ||
+      (prefixKey.length >= 16 && seen.has(`p:${prefixKey}`)) ||
+      (urlKey && seen.has(`u:${urlKey}`)) ||
+      seen.has(item.id)
+    ) {
+      continue;
+    }
     if (hasBlockedKeyword(`${item.title} ${item.detail || item.summary || ''}`, excludeKeywords)) continue;
     seen.add(key);
+    if (prefixKey.length >= 16) seen.add(`p:${prefixKey}`);
+    if (urlKey) seen.add(`u:${urlKey}`);
     seen.add(item.id);
     deduped.push({
       ...item,

@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T10:55:09.611Z",
+  "updatedAt": "2026-12-19T11:04:48.422Z",
   "sourceId": "tg-zaihua",
   "items": [
     {
@@ -19,9 +19,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "views": 17400,
-      "heatLabel": "17.4K",
-      "popularityScore": 17400,
+      "views": 17500,
+      "heatLabel": "17.5K",
+      "popularityScore": 17500,
       "publishedAt": "2026-12-18T17:24:26+00:00",
       "rank": 1
     },
@@ -70,6 +70,27 @@
       "rank": 3
     },
     {
+      "id": "tg-zaihuapd-45869",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "LongCat-2.5 发布：1.6 万亿参数原生多模态模型 LongCat 团队发布 LongCat-2.5，面向长程 agent 任务的原生多模态模型，总参数 1.6 万亿、每 token 激活约 480 亿，在 LongCat-2.0 基础上强化视觉理解与 agentic coding。 模型把视觉信号编码为多级离散 token，与文本统一处理，可完成视觉编程等任务。官网已可试用并接入 API，GitHub 与 HuggingFace 版本尚未开放。 LongCat",
+      "summary": "",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45869"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "views": 16100,
+      "heatLabel": "16.1K",
+      "popularityScore": 16100,
+      "publishedAt": "2026-12-18T17:04:15+00:00",
+      "rank": 4
+    },
+    {
       "id": "tg-zaihuapd-45866",
       "category": "news",
       "sourceId": "tg-zaihua",
@@ -89,28 +110,6 @@
       "heatLabel": "16.1K",
       "popularityScore": 16100,
       "publishedAt": "2026-12-18T15:49:51+00:00",
-      "rank": 4
-    },
-    {
-      "id": "tg-zaihuapd-45869",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "LongCat-2.5",
-      "summary": "发布：1.6 万亿参数原生多模态模型 LongCat 团队发布 LongCat-2.5，面向长程 agent 任务的原生多模态模型，总参数 1.6 万亿、每 token 激活约 480 亿，在 LongCat-2.0 基础上强化视觉理解与 agentic coding。 模型把视",
-      "detail": "发布：1.6 万亿参数原生多模态模型 LongCat 团队发布 LongCat-2.5，面向长程 agent 任务的原生多模态模型，总参数 1.6 万亿、每 token 激活约 480 亿，在 LongCat-2.0 基础上强化视觉理解与 agentic coding。 模型把视觉信号编码为多级离散 token，与文本统一处理，可完成视觉编程等任务。官网已可试用并接入 API，GitHub 与 HuggingFace 版本尚未开放。 LongCat",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45869"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 16000,
-      "heatLabel": "16K",
-      "popularityScore": 16000,
-      "publishedAt": "2026-12-18T17:04:15+00:00",
       "rank": 5
     },
     {
@@ -129,9 +128,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "views": 15900,
-      "heatLabel": "15.9K",
-      "popularityScore": 15900,
+      "views": 16000,
+      "heatLabel": "16K",
+      "popularityScore": 16000,
       "publishedAt": "2026-12-18T16:03:55+00:00",
       "rank": 6
     },
@@ -139,9 +138,8 @@
       "id": "tg-zaihuapd-45872",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "工信部等三部门联合调查有关车辆刹车踏板支架断裂问题",
-      "summary": "针对网络反映的“尊界 V800 汽车刹车踏板支架断裂问题”，工业和信息化部、中央网信办、市场监管总局高度重视，在前期调查工作基础上，成立联合调查组开展核查，并依法依规处理。有关情况将及时公布。 新华社 尊界汽车发布声明，称积极响应、完全服从并将全力配合工信部等三部门联合调查组有关",
-      "detail": "针对网络反映的“尊界 V800 汽车刹车踏板支架断裂问题”，工业和信息化部、中央网信办、市场监管总局高度重视，在前期调查工作基础上，成立联合调查组开展核查，并依法依规处理。有关情况将及时公布。 新华社 尊界汽车发布声明，称积极响应、完全服从并将全力配合工信部等三部门联合调查组有关车辆刹车踏板支架断裂问题的调查工作，坚决维护消费者合法权益，坚决维护新能源汽车产业发展大局。",
+      "title": "工信部等三部门联合调查有关车辆刹车踏板支架断裂问题 针对网络反映的“尊界 V800 汽车刹车踏板支架断裂问题”，工业和信息化部、中央网信办、市场监管总局高度重视，在前期调查工作基础上，成立联合调查组开展核查，并依法依规处理。有关情况将及时公布。 新华社 尊界汽车发布声明，称积极响应、完全服从并将全力配合工信部等三部门联合调查组有关车辆刹车踏板支架断裂问题的调查工作，坚决维护消费者合法权益，坚决维护新能源汽车产业发展大局。",
+      "summary": "",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -151,32 +149,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "views": 15200,
-      "heatLabel": "15.2K",
-      "popularityScore": 15200,
+      "views": 15300,
+      "heatLabel": "15.3K",
+      "popularityScore": 15300,
       "publishedAt": "2026-12-19T01:10:33+00:00",
       "rank": 7
-    },
-    {
-      "id": "tg-zaihuapd-45871",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "2027 年全国硕士研究生招生考试今日开始，我们一“研”为定",
-      "summary": "",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45871"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 14300,
-      "heatLabel": "14.3K",
-      "popularityScore": 14300,
-      "publishedAt": "2026-12-19T00:46:07+00:00",
-      "rank": 8
     },
     {
       "id": "tg-zaihuapd-45874",
@@ -194,33 +171,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "views": 13700,
-      "heatLabel": "13.7K",
-      "popularityScore": 13700,
+      "views": 13800,
+      "heatLabel": "13.8K",
+      "popularityScore": 13800,
       "publishedAt": "2026-12-19T02:45:55+00:00",
-      "rank": 9
-    },
-    {
-      "id": "tg-zaihuapd-45873",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "ChatGPT Windows 桌面应用上线 Skydive，Plus 和 Business Standard 用户可限时免费试用每周一小时",
-      "summary": "ChatGPT 官方账号 12 月 18 日宣布，Skydive 登陆 ChatGPT Windows 桌面应用。\n\n官方称，当天起向 Windows 和 Mac 上的 Plus 与 Business Standard 用户推送限时试用，每周最多 1 小时，免费且不占用套餐用量，",
-      "detail": "ChatGPT 官方账号 12 月 18 日宣布，Skydive 登陆 ChatGPT Windows 桌面应用。\n\n官方称，当天起向 Windows 和 Mac 上的 Plus 与 Business Standard 用户推送限时试用，每周最多 1 小时，免费且不占用套餐用量，截至明年 1 月 2 日。官方没有公布 Skydive 的具体功能。\n\nChatGPT",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45873"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
-      "sourceType": "telegram",
-      "views": 13600,
-      "heatLabel": "13.6K",
-      "popularityScore": 13600,
-      "publishedAt": "2026-12-19T02:03:01+00:00",
-      "rank": 10
+      "rank": 8
     },
     {
       "id": "tg-zaihuapd-45875",
@@ -242,7 +197,7 @@
       "heatLabel": "12.8K",
       "popularityScore": 12800,
       "publishedAt": "2026-12-19T03:34:02+00:00",
-      "rank": 11
+      "rank": 9
     },
     {
       "id": "tg-zaihuapd-45876",
@@ -260,19 +215,18 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "views": 12200,
-      "heatLabel": "12.2K",
-      "popularityScore": 12200,
+      "views": 12300,
+      "heatLabel": "12.3K",
+      "popularityScore": 12300,
       "publishedAt": "2026-12-19T04:18:55+00:00",
-      "rank": 12
+      "rank": 10
     },
     {
       "id": "tg-zaihuapd-45881",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "ChatGPT",
-      "summary": "Windows 桌面应用上线 Skydive，Plus 和 Business Standard 用户可限时免费试用每周一小时 ChatGPT 官方账号 12 月 18 日宣布，Skydive 登陆 ChatGPT Windows 桌面应用。 官方称，当天起向 Windows 和 ",
-      "detail": "Windows 桌面应用上线 Skydive，Plus 和 Business Standard 用户可限时免费试用每周一小时 ChatGPT 官方账号 12 月 18 日宣布，Skydive 登陆 ChatGPT Windows 桌面应用。 官方称，当天起向 Windows 和 Mac 上的 Plus 与 Business Standard 用户推送限时试用，每周最多 1 小时，免费且不占用套餐用量，截至明年 1 月 2 日。官方没有公布 Skydive 的具体功能。 ChatGPT…",
+      "title": "ChatGPT Windows 桌面应用上线 Skydive，Plus 和 Business Standard 用户可限时免费试用每周一小时 ChatGPT 官方账号 12 月 18 日宣布，Skydive 登陆 ChatGPT Windows 桌面应用。 官方称，当天起向 Windows 和 Mac 上的 Plus 与 Business Standard 用户推送限时试用，每周最多 1 小时，免费且不占用套餐用量，截至明年 1 月 2 日。官方没有公布 Skydive 的具体功能。 ChatGPT…",
+      "summary": "",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -282,11 +236,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "views": 11900,
-      "heatLabel": "11.9K",
-      "popularityScore": 11900,
+      "views": 12100,
+      "heatLabel": "12.1K",
+      "popularityScore": 12100,
       "publishedAt": "2026-12-19T06:32:18+00:00",
-      "rank": 13
+      "rank": 11
     },
     {
       "id": "tg-zaihuapd-45879",
@@ -304,11 +258,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "views": 11800,
-      "heatLabel": "11.8K",
-      "popularityScore": 11800,
+      "views": 11900,
+      "heatLabel": "11.9K",
+      "popularityScore": 11900,
       "publishedAt": "2026-12-19T05:44:48+00:00",
-      "rank": 14
+      "rank": 12
     },
     {
       "id": "tg-zaihuapd-45877",
@@ -326,11 +280,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "views": 11700,
-      "heatLabel": "11.7K",
-      "popularityScore": 11700,
+      "views": 11800,
+      "heatLabel": "11.8K",
+      "popularityScore": 11800,
       "publishedAt": "2026-12-19T05:03:55+00:00",
-      "rank": 15
+      "rank": 13
     },
     {
       "id": "tg-zaihuapd-45878",
@@ -348,11 +302,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "views": 11400,
-      "heatLabel": "11.4K",
-      "popularityScore": 11400,
+      "views": 11600,
+      "heatLabel": "11.6K",
+      "popularityScore": 11600,
       "publishedAt": "2026-12-19T05:34:55+00:00",
-      "rank": 16
+      "rank": 14
     },
     {
       "id": "tg-zaihuapd-45880",
@@ -370,19 +324,18 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "views": 11300,
-      "heatLabel": "11.3K",
-      "popularityScore": 11300,
+      "views": 11400,
+      "heatLabel": "11.4K",
+      "popularityScore": 11400,
       "publishedAt": "2026-12-19T06:25:29+00:00",
-      "rank": 17
+      "rank": 15
     },
     {
       "id": "tg-zaihuapd-45882",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "三部门联合调查组发布“尊界",
-      "summary": "V800 事件”调查结果：制动踏板“结构强度设计”存在问题，江淮将依法召回 今天，工业和信息化部、中央网信办、市场监管总局联合成立的调查组公布了“尊界 V800 事件”的调查结果。结果显示，制动踏板“结构强度设计”存在问题，是导致此次断裂的原因。 江淮汽车已对相关制动踏板总成支架",
-      "detail": "V800 事件”调查结果：制动踏板“结构强度设计”存在问题，江淮将依法召回 今天，工业和信息化部、中央网信办、市场监管总局联合成立的调查组公布了“尊界 V800 事件”的调查结果。结果显示，制动踏板“结构强度设计”存在问题，是导致此次断裂的原因。 江淮汽车已对相关制动踏板总成支架进行了设计改进和试验验证，制定了尊界V800等车型召回方案，将履行召回法定义务。 人民日报 更新：江淮汽车称诚恳接受调查结论，立即启动召回工作。",
+      "title": "三部门联合调查组发布“尊界 V800 事件”调查结果：制动踏板“结构强度设计”存在问题，江淮将依法召回 今天，工业和信息化部、中央网信办、市场监管总局联合成立的调查组公布了“尊界 V800 事件”的调查结果。结果显示，制动踏板“结构强度设计”存在问题，是导致此次断裂的原因。 江淮汽车已对相关制动踏板总成支架进行了设计改进和试验验证，制定了尊界V800等车型召回方案，将履行召回法定义务。 人民日报 更新：江淮汽车称诚恳接受调查结论，立即启动召回工作。",
+      "summary": "",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -392,11 +345,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "views": 8100,
-      "heatLabel": "8.1K",
-      "popularityScore": 8100,
+      "views": 8360,
+      "heatLabel": "8.4K",
+      "popularityScore": 8360,
       "publishedAt": "2026-12-19T09:00:17+00:00",
-      "rank": 18
+      "rank": 16
     },
     {
       "id": "tg-zaihuapd-45883",
@@ -414,11 +367,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "views": 3290,
-      "heatLabel": "3.3K",
-      "popularityScore": 3290,
+      "views": 3820,
+      "heatLabel": "3.8K",
+      "popularityScore": 3820,
       "publishedAt": "2026-12-19T10:20:56+00:00",
-      "rank": 19
+      "rank": 17
     },
     {
       "id": "tg-zaihuapd-45884",
@@ -436,11 +389,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "views": 2620,
-      "heatLabel": "2.6K",
-      "popularityScore": 2620,
+      "views": 3260,
+      "heatLabel": "3.3K",
+      "popularityScore": 3260,
       "publishedAt": "2026-12-19T10:32:29+00:00",
-      "rank": 20
+      "rank": 18
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T10:55:09.611Z",
+  "updatedAt": "2026-12-19T11:04:48.422Z",
   "archives": [],
   "items": [
     {
@@ -479,29 +479,10 @@
       "publishedAt": "2026-11-08T17:38:43.000Z"
     },
     {
-      "id": "rss-rss-iplaysoft-1c746721b972",
-      "category": "news",
-      "sourceId": "rss-iplaysoft",
-      "rank": 16,
-      "title": "绝对值！夸克网盘 SVIP 会员优惠年卡打折！6TB 大空间 / 不限速 / 离线下载",
-      "summary": "如今，网盘正在逐渐成为我们日常工作和娱乐 (转存 + 在线看电影看视频) 的重要工具。无论是办公文件、手机电脑的备份，还是图片和视频，都可以通过云端进行存储和转移。 超级会员 SVIP 年卡限时打折优惠： 除了百度网盘、阿里云盘、迅雷云盘之",
-      "sources": [
-        {
-          "id": "rss-iplaysoft",
-          "name": "异次元软件",
-          "url": "https://www.iplaysoft.com/p/quark-svip"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/iplaysoft.svg",
-      "sourceType": "rss",
-      "popularityScore": 840,
-      "publishedAt": "2026-11-07T07:01:37.000Z"
-    },
-    {
       "id": "rss-rss-iplaysoft-61536e30e09e",
       "category": "news",
       "sourceId": "rss-iplaysoft",
-      "rank": 17,
+      "rank": 16,
       "title": "MarkText - 开源轻量流畅极简的 Markdown 编辑器 (免费 Typora 平替)",
       "summary": "现在 AI 的发展 让 Markdown 成为了真正意义上的排版格式之王。一个好用的 Markdown 写作和阅读工具，几乎是所有人都需要的。 然而大多数 Markdown 工具都是左右分屏布局，写两行字就要看一眼右边预览，即割裂又低效。很",
       "sources": [
@@ -513,7 +494,7 @@
       ],
       "sourceAvatar": "/icons/sources/iplaysoft.svg",
       "sourceType": "rss",
-      "popularityScore": 780,
+      "popularityScore": 840,
       "publishedAt": "2026-10-29T20:51:27.000Z"
     },
     {
@@ -533,7 +514,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 3100,
-      "publishedAt": "2026-12-19T10:55:11.925Z"
+      "publishedAt": "2026-12-19T11:04:51.689Z"
     },
     {
       "id": "src-52pojie-95cd43974a6b",
@@ -552,7 +533,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 3000,
-      "publishedAt": "2026-12-19T10:55:11.925Z"
+      "publishedAt": "2026-12-19T11:04:51.689Z"
     },
     {
       "id": "src-52pojie-0456c1a9ee4b",
@@ -571,7 +552,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 2900,
-      "publishedAt": "2026-12-19T10:55:11.925Z"
+      "publishedAt": "2026-12-19T11:04:51.689Z"
     },
     {
       "id": "src-52pojie-27df92d49527",
@@ -590,7 +571,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 2800,
-      "publishedAt": "2026-12-19T10:55:11.925Z"
+      "publishedAt": "2026-12-19T11:04:51.689Z"
     },
     {
       "id": "src-52pojie-25c5241e16d0",
@@ -609,7 +590,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 2700,
-      "publishedAt": "2026-12-19T10:55:11.925Z"
+      "publishedAt": "2026-12-19T11:04:51.689Z"
     },
     {
       "id": "src-52pojie-078cbfaeefcc",
@@ -628,7 +609,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 2600,
-      "publishedAt": "2026-12-19T10:55:11.925Z"
+      "publishedAt": "2026-12-19T11:04:51.689Z"
     },
     {
       "id": "src-52pojie-0a457b09ad99",
@@ -647,7 +628,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 2400,
-      "publishedAt": "2026-12-19T10:55:11.925Z"
+      "publishedAt": "2026-12-19T11:04:51.689Z"
     },
     {
       "id": "src-52pojie-b90499cf00d4",
@@ -666,7 +647,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 2300,
-      "publishedAt": "2026-12-19T10:55:11.925Z"
+      "publishedAt": "2026-12-19T11:04:51.689Z"
     },
     {
       "id": "src-52pojie-6d7631779834",
@@ -685,7 +666,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 2200,
-      "publishedAt": "2026-12-19T10:55:11.925Z"
+      "publishedAt": "2026-12-19T11:04:51.689Z"
     },
     {
       "id": "src-52pojie-5f7f4074abf4",
@@ -704,7 +685,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 2100,
-      "publishedAt": "2026-12-19T10:55:11.925Z"
+      "publishedAt": "2026-12-19T11:04:51.689Z"
     },
     {
       "id": "src-52pojie-94ce63699c1b",
@@ -723,7 +704,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 2000,
-      "publishedAt": "2026-12-19T10:55:11.925Z"
+      "publishedAt": "2026-12-19T11:04:51.689Z"
     },
     {
       "id": "src-52pojie-1d7dbc727f53",
@@ -742,7 +723,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 1900,
-      "publishedAt": "2026-12-19T10:55:11.925Z"
+      "publishedAt": "2026-12-19T11:04:51.689Z"
     },
     {
       "id": "src-52pojie-3a7158c2402a",
@@ -761,7 +742,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 1800,
-      "publishedAt": "2026-12-19T10:55:11.925Z"
+      "publishedAt": "2026-12-19T11:04:51.689Z"
     },
     {
       "id": "src-52pojie-56b2b3e92582",
@@ -780,7 +761,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 1700,
-      "publishedAt": "2026-12-19T10:55:11.925Z"
+      "publishedAt": "2026-12-19T11:04:51.689Z"
     },
     {
       "id": "src-52pojie-d6afe0a0ae84",
@@ -799,7 +780,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 1600,
-      "publishedAt": "2026-12-19T10:55:11.925Z"
+      "publishedAt": "2026-12-19T11:04:51.689Z"
     },
     {
       "id": "src-52pojie-ebb3a7b86a5d",
@@ -818,7 +799,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 1500,
-      "publishedAt": "2026-12-19T10:55:11.925Z"
+      "publishedAt": "2026-12-19T11:04:51.689Z"
     },
     {
       "id": "src-52pojie-cc95098b4a46",
@@ -837,7 +818,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 1400,
-      "publishedAt": "2026-12-19T10:55:11.925Z"
+      "publishedAt": "2026-12-19T11:04:51.689Z"
     },
     {
       "id": "src-52pojie-2453e2b2bced",
@@ -856,7 +837,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 1300,
-      "publishedAt": "2026-12-19T10:55:11.925Z"
+      "publishedAt": "2026-12-19T11:04:51.689Z"
     },
     {
       "id": "src-52pojie-b7794f131016",
@@ -875,7 +856,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 1200,
-      "publishedAt": "2026-12-19T10:55:11.925Z"
+      "publishedAt": "2026-12-19T11:04:51.689Z"
     },
     {
       "id": "src-52pojie-ed9b758dc46d",
@@ -894,7 +875,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 1100,
-      "publishedAt": "2026-12-19T10:55:11.925Z"
+      "publishedAt": "2026-12-19T11:04:51.689Z"
     },
     {
       "id": "rss-rss-landian-6498d388b994",
@@ -1275,7 +1256,7 @@
       "sourceType": "hotrank",
       "heatLabel": "15 赞 · 2 评",
       "popularityScore": 760,
-      "publishedAt": "2026-12-19T10:55:13.846Z"
+      "publishedAt": "2026-12-19T11:04:52.902Z"
     },
     {
       "id": "src-sspai-6d3fd4769618",
@@ -1295,7 +1276,7 @@
       "sourceType": "hotrank",
       "heatLabel": "14 赞 · 5 评",
       "popularityScore": 840,
-      "publishedAt": "2026-12-19T10:55:13.846Z"
+      "publishedAt": "2026-12-19T11:04:52.902Z"
     },
     {
       "id": "src-sspai-e76577ad89ee",
@@ -1315,7 +1296,7 @@
       "sourceType": "hotrank",
       "heatLabel": "17 赞 · 19 评",
       "popularityScore": 1440,
-      "publishedAt": "2026-12-19T10:55:13.846Z"
+      "publishedAt": "2026-12-19T11:04:52.902Z"
     },
     {
       "id": "src-sspai-7f6221647e4c",
@@ -1335,7 +1316,7 @@
       "sourceType": "hotrank",
       "heatLabel": "10 赞 · 1 评",
       "popularityScore": 560,
-      "publishedAt": "2026-12-19T10:55:13.846Z"
+      "publishedAt": "2026-12-19T11:04:52.902Z"
     },
     {
       "id": "src-sspai-f12168723240",
@@ -1355,7 +1336,7 @@
       "sourceType": "hotrank",
       "heatLabel": "3 赞 · 3 评",
       "popularityScore": 480,
-      "publishedAt": "2026-12-19T10:55:13.846Z"
+      "publishedAt": "2026-12-19T11:04:52.902Z"
     },
     {
       "id": "src-sspai-786954114c00",
@@ -1375,7 +1356,7 @@
       "sourceType": "hotrank",
       "heatLabel": "17 赞 · 6 评",
       "popularityScore": 860,
-      "publishedAt": "2026-12-19T10:55:13.846Z"
+      "publishedAt": "2026-12-19T11:04:52.902Z"
     },
     {
       "id": "src-sspai-455f98909c17",
@@ -1395,7 +1376,7 @@
       "sourceType": "hotrank",
       "heatLabel": "33 赞 · 13 评",
       "popularityScore": 1440,
-      "publishedAt": "2026-12-19T10:55:13.846Z"
+      "publishedAt": "2026-12-19T11:04:52.902Z"
     },
     {
       "id": "src-sspai-e1f1f50102dd",
@@ -1415,7 +1396,7 @@
       "sourceType": "hotrank",
       "heatLabel": "15 赞 · 4 评",
       "popularityScore": 700,
-      "publishedAt": "2026-12-19T10:55:13.846Z"
+      "publishedAt": "2026-12-19T11:04:52.902Z"
     },
     {
       "id": "src-sspai-de3432d95105",
@@ -1435,7 +1416,7 @@
       "sourceType": "hotrank",
       "heatLabel": "1 赞 · 2 评",
       "popularityScore": 320,
-      "publishedAt": "2026-12-19T10:55:13.846Z"
+      "publishedAt": "2026-12-19T11:04:52.902Z"
     },
     {
       "id": "src-sspai-89076f89c124",
@@ -1455,7 +1436,7 @@
       "sourceType": "hotrank",
       "heatLabel": "20 赞 · 7 评",
       "popularityScore": 880,
-      "publishedAt": "2026-12-19T10:55:13.846Z"
+      "publishedAt": "2026-12-19T11:04:52.902Z"
     }
   ]
 }

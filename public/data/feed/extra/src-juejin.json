@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T10:55:09.611Z",
+  "updatedAt": "2026-12-19T11:04:48.422Z",
   "sourceId": "src-juejin",
   "items": [
     {
@@ -19,9 +19,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "972 热度",
-      "popularityScore": 972,
-      "publishedAt": "2026-12-19T10:55:15.442Z"
+      "heatLabel": "981 热度",
+      "popularityScore": 981,
+      "publishedAt": "2026-12-19T11:04:54.542Z"
     },
     {
       "id": "src-juejin-a49b4b68e56a",
@@ -39,9 +39,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "855 热度",
-      "popularityScore": 855,
-      "publishedAt": "2026-12-19T10:55:15.442Z"
+      "heatLabel": "864 热度",
+      "popularityScore": 864,
+      "publishedAt": "2026-12-19T11:04:54.542Z"
     },
     {
       "id": "src-juejin-25ff2521034a",
@@ -59,15 +59,35 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "459 热度",
-      "popularityScore": 459,
-      "publishedAt": "2026-12-19T10:55:15.442Z"
+      "heatLabel": "468 热度",
+      "popularityScore": 468,
+      "publishedAt": "2026-12-19T11:04:54.542Z"
+    },
+    {
+      "id": "src-juejin-a46f4731d2e2",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 4,
+      "title": "2027：AI 迎来十倍加速",
+      "summary": "作者 XiaoLei_Liu",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7720244161286897679"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "279 热度",
+      "popularityScore": 279,
+      "publishedAt": "2026-12-19T11:04:54.542Z"
     },
     {
       "id": "src-juejin-76a1135abf32",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 4,
+      "rank": 5,
       "title": "静态 UI 已死：把这 13 个动效仓库交给你的智能体",
       "summary": "作者 怕浪猫",
       "sources": [
@@ -81,13 +101,13 @@
       "sourceType": "hotrank",
       "heatLabel": "270 热度",
       "popularityScore": 270,
-      "publishedAt": "2026-12-19T10:55:15.442Z"
+      "publishedAt": "2026-12-19T11:04:54.542Z"
     },
     {
       "id": "src-juejin-ea09bfc5ed40",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 5,
+      "rank": 6,
       "title": "万字详解企业级 RAG 系统架构",
       "summary": "作者 去伪存真",
       "sources": [
@@ -101,27 +121,7 @@
       "sourceType": "hotrank",
       "heatLabel": "270 热度",
       "popularityScore": 270,
-      "publishedAt": "2026-12-19T10:55:15.442Z"
-    },
-    {
-      "id": "src-juejin-a46f4731d2e2",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 6,
-      "title": "2027：AI 迎来十倍加速",
-      "summary": "作者 XiaoLei_Liu",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7720244161286897679"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "261 热度",
-      "popularityScore": 261,
-      "publishedAt": "2026-12-19T10:55:15.442Z"
+      "publishedAt": "2026-12-19T11:04:54.542Z"
     },
     {
       "id": "src-juejin-d8f4bb35e80c",
@@ -139,9 +139,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "243 热度",
-      "popularityScore": 243,
-      "publishedAt": "2026-12-19T10:55:15.442Z"
+      "heatLabel": "252 热度",
+      "popularityScore": 252,
+      "publishedAt": "2026-12-19T11:04:54.542Z"
     },
     {
       "id": "src-juejin-f337b2997d21",
@@ -161,7 +161,7 @@
       "sourceType": "hotrank",
       "heatLabel": "234 热度",
       "popularityScore": 234,
-      "publishedAt": "2026-12-19T10:55:15.442Z"
+      "publishedAt": "2026-12-19T11:04:54.542Z"
     },
     {
       "id": "src-juejin-10b415e252b4",
@@ -179,9 +179,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "207 热度",
-      "popularityScore": 207,
-      "publishedAt": "2026-12-19T10:55:15.442Z"
+      "heatLabel": "216 热度",
+      "popularityScore": 216,
+      "publishedAt": "2026-12-19T11:04:54.542Z"
     },
     {
       "id": "src-juejin-5d76293436f2",
@@ -199,9 +199,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "207 热度",
-      "popularityScore": 207,
-      "publishedAt": "2026-12-19T10:55:15.442Z"
+      "heatLabel": "216 热度",
+      "popularityScore": 216,
+      "publishedAt": "2026-12-19T11:04:54.542Z"
     },
     {
       "id": "src-juejin-5e2a9daa3d3a",
@@ -221,7 +221,7 @@
       "sourceType": "hotrank",
       "heatLabel": "198 热度",
       "popularityScore": 198,
-      "publishedAt": "2026-12-19T10:55:15.442Z"
+      "publishedAt": "2026-12-19T11:04:54.542Z"
     },
     {
       "id": "src-juejin-0f139193dfdd",
@@ -239,35 +239,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "189 热度",
-      "popularityScore": 189,
-      "publishedAt": "2026-12-19T10:55:15.442Z"
-    },
-    {
-      "id": "src-juejin-b84fb014b628",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 13,
-      "title": "只改 4 行代码让选中提速 96%，但页面依然卡了 1 秒——一次真实的 Vue 性能排查",
-      "summary": "作者 parade岁月",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7719736821844574249"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "189 热度",
-      "popularityScore": 189,
-      "publishedAt": "2026-12-19T10:55:15.442Z"
+      "heatLabel": "198 热度",
+      "popularityScore": 198,
+      "publishedAt": "2026-12-19T11:04:54.542Z"
     },
     {
       "id": "src-juejin-108ee501916f",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 14,
+      "rank": 13,
       "title": "我给刚装好的家，做了个能捧在手心里的 3D 版",
       "summary": "作者 小帅不太帅",
       "sources": [
@@ -281,7 +261,27 @@
       "sourceType": "hotrank",
       "heatLabel": "180 热度",
       "popularityScore": 180,
-      "publishedAt": "2026-12-19T10:55:15.442Z"
+      "publishedAt": "2026-12-19T11:04:54.542Z"
+    },
+    {
+      "id": "src-juejin-cbf4d9e5f4a9",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 14,
+      "title": "估值 75 亿美元的 Jev，才 3 个月就不火了？",
+      "summary": "作者 蝎子莱莱爱打怪",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7720318537223340032"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "171 热度",
+      "popularityScore": 171,
+      "publishedAt": "2026-12-19T11:04:54.542Z"
     },
     {
       "id": "src-juejin-be876dfe6b63",
@@ -301,33 +301,13 @@
       "sourceType": "hotrank",
       "heatLabel": "171 热度",
       "popularityScore": 171,
-      "publishedAt": "2026-12-19T10:55:15.442Z"
-    },
-    {
-      "id": "src-juejin-cbf4d9e5f4a9",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 16,
-      "title": "估值 75 亿美元的 Jev，才 3 个月就不火了？",
-      "summary": "作者 蝎子莱莱爱打怪",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7720318537223340032"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "171 热度",
-      "popularityScore": 171,
-      "publishedAt": "2026-12-19T10:55:15.442Z"
+      "publishedAt": "2026-12-19T11:04:54.542Z"
     },
     {
       "id": "src-juejin-f7f32e2a862e",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 17,
+      "rank": 16,
       "title": "AI 写代码越来越快，我反而更需要统一的架构：开源 kdev，让四端代码长成一个样",
       "summary": "作者 麦客奥德彪",
       "sources": [
@@ -339,9 +319,29 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "162 热度",
-      "popularityScore": 162,
-      "publishedAt": "2026-12-19T10:55:15.442Z"
+      "heatLabel": "171 热度",
+      "popularityScore": 171,
+      "publishedAt": "2026-12-19T11:04:54.542Z"
+    },
+    {
+      "id": "src-juejin-fa7d237cec5d",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 17,
+      "title": "前端做 AI 应用，90% 的人卡在流式渲染这一关",
+      "summary": "作者 Cosolar",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7719961911341056034"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "171 热度",
+      "popularityScore": 171,
+      "publishedAt": "2026-12-19T11:04:54.542Z"
     },
     {
       "id": "src-juejin-70056f1a24a0",
@@ -361,7 +361,7 @@
       "sourceType": "hotrank",
       "heatLabel": "162 热度",
       "popularityScore": 162,
-      "publishedAt": "2026-12-19T10:55:15.442Z"
+      "publishedAt": "2026-12-19T11:04:54.542Z"
     },
     {
       "id": "src-juejin-0f465a537da3",
@@ -381,27 +381,27 @@
       "sourceType": "hotrank",
       "heatLabel": "162 热度",
       "popularityScore": 162,
-      "publishedAt": "2026-12-19T10:55:15.442Z"
+      "publishedAt": "2026-12-19T11:04:54.542Z"
     },
     {
-      "id": "src-juejin-fa7d237cec5d",
+      "id": "src-juejin-710262f97791",
       "category": "news",
       "sourceId": "src-juejin",
       "rank": 20,
-      "title": "前端做 AI 应用，90% 的人卡在流式渲染这一关",
-      "summary": "作者 Cosolar",
+      "title": "从 ¥4.80 到 ¥0.024，差价 200 倍：彻底讲透大模型计费里的输入、输出与缓存命中",
+      "summary": "作者 程序员_小雨",
       "sources": [
         {
           "id": "src-juejin",
           "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7719961911341056034"
+          "url": "https://juejin.cn/post/7719818138444103720"
         }
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
       "heatLabel": "162 热度",
       "popularityScore": 162,
-      "publishedAt": "2026-12-19T10:55:15.442Z"
+      "publishedAt": "2026-12-19T11:04:54.542Z"
     }
   ]
 }

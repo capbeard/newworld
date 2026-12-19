@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T10:55:09.611Z",
+  "updatedAt": "2026-12-19T11:04:48.422Z",
   "sourceId": "src-v2ex-hot",
   "items": [
     {
@@ -25,10 +25,31 @@
       "publishedAt": "2026-12-18T14:20:46.000Z"
     },
     {
-      "id": "v2ex-hot-1265888",
+      "id": "v2ex-hot-1265858",
       "category": "news",
       "sourceId": "src-v2ex-hot",
       "rank": 2,
+      "title": "NativeWarden，一个开源的跨平台 Bitwarden 原生桌面客户端",
+      "summary": "NativeWarden 是一个开源的跨平台 Bitwarden 原生桌面客户端，兼容 Bitwarden 官方服务与自建 Vaultwarden，支持 Passkey 和 SSH Agent。 那么我们是怎么做到既要跨平台，又要真原生的呢",
+      "detail": "NativeWarden 是一个开源的跨平台 Bitwarden 原生桌面客户端，兼容 Bitwarden 官方服务与自建 Vaultwarden，支持 Passkey 和 SSH Agent。 那么我们是怎么做到既要跨平台，又要真原生的呢？ 答案当然是用每个平台的原生技术栈分别写一遍啦（笑）。 macOS 版用 Swift 和 AppKit，Windows 版用 C++ 和 WinUI 3。界面上也尽量贴合各自系统的设计规范，不强求所有平台长得一模一样；各平台共用的核心逻辑则统一用 Rust 实现。 除了界面，我们也尽量接入了各平台的系统特性：macOS 上支持系统级 AutoFill，以及 Touch ID 和 Apple Watch 解锁；Windows 上则支持 Windows Hello 解锁。 另外，我们也做了配套的浏览器扩展。以防你不知道，浏览器扩展往往是拖慢网页加载的元凶，装得越多越明显。Bitwarden 官方扩展基本相当于在浏览器里塞了一个全量客户端；而 NativeWarden 的扩展非常轻量，本身不负责解密密码库，只和本地桌面端通信，把解密交给原生客户端来做。根据我们的 benchmark，启用 NativeWarden 扩展后的页面加载速度与裸浏览器相比，差距基本在误差噪声之内；而官方扩展则会在一定程度上拖慢页面加载。 应用还附带了 nw 命令行工具，方便接入终端工作流。 项目地址：https://github.com/hronro/nativewarden 顺便预告一下，Linux 支持也在计划中，稍后会发布。",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265858"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "29 评",
+      "popularityScore": 1125,
+      "publishedAt": "2026-12-19T02:25:17.000Z"
+    },
+    {
+      "id": "v2ex-hot-1265888",
+      "category": "news",
+      "sourceId": "src-v2ex-hot",
+      "rank": 3,
       "title": "@88.com 完美邮箱即将停止运营",
       "summary": "自 2027 年 1 月 18 日 24:00 起，88 完美邮箱产品与服务将正式停止运营。 在 2027 年 1 月 18 日 24:00 前，用户可登录您的邮件或网盘，自行留存邮件、附件、通讯录、网盘文件等数据 官方公告：https:/",
       "detail": "自 2027 年 1 月 18 日 24:00 起，88 完美邮箱产品与服务将正式停止运营。 在 2027 年 1 月 18 日 24:00 前，用户可登录您的邮件或网盘，自行留存邮件、附件、通讯录、网盘文件等数据 官方公告：https://www.88.com/notice/index.html",
@@ -44,27 +65,6 @@
       "heatLabel": "29 评",
       "popularityScore": 1125,
       "publishedAt": "2026-12-19T05:20:11.000Z"
-    },
-    {
-      "id": "v2ex-hot-1265858",
-      "category": "news",
-      "sourceId": "src-v2ex-hot",
-      "rank": 3,
-      "title": "NativeWarden，一个开源的跨平台 Bitwarden 原生桌面客户端",
-      "summary": "NativeWarden 是一个开源的跨平台 Bitwarden 原生桌面客户端，兼容 Bitwarden 官方服务与自建 Vaultwarden，支持 Passkey 和 SSH Agent。 那么我们是怎么做到既要跨平台，又要真原生的呢",
-      "detail": "NativeWarden 是一个开源的跨平台 Bitwarden 原生桌面客户端，兼容 Bitwarden 官方服务与自建 Vaultwarden，支持 Passkey 和 SSH Agent。 那么我们是怎么做到既要跨平台，又要真原生的呢？ 答案当然是用每个平台的原生技术栈分别写一遍啦（笑）。 macOS 版用 Swift 和 AppKit，Windows 版用 C++ 和 WinUI 3。界面上也尽量贴合各自系统的设计规范，不强求所有平台长得一模一样；各平台共用的核心逻辑则统一用 Rust 实现。 除了界面，我们也尽量接入了各平台的系统特性：macOS 上支持系统级 AutoFill，以及 Touch ID 和 Apple Watch 解锁；Windows 上则支持 Windows Hello 解锁。 另外，我们也做了配套的浏览器扩展。以防你不知道，浏览器扩展往往是拖慢网页加载的元凶，装得越多越明显。Bitwarden 官方扩展基本相当于在浏览器里塞了一个全量客户端；而 NativeWarden 的扩展非常轻量，本身不负责解密密码库，只和本地桌面端通信，把解密交给原生客户端来做。根据我们的 benchmark，启用 NativeWarden 扩展后的页面加载速度与裸浏览器相比，差距基本在误差噪声之内；而官方扩展则会在一定程度上拖慢页面加载。 应用还附带了 nw 命令行工具，方便接入终端工作流。 项目地址：https://github.com/hronro/nativewarden 顺便预告一下，Linux 支持也在计划中，稍后会发布。",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265858"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "28 评",
-      "popularityScore": 1100,
-      "publishedAt": "2026-12-19T02:25:17.000Z"
     },
     {
       "id": "v2ex-hot-1265867",

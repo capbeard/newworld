@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T10:55:09.611Z",
+  "updatedAt": "2026-12-19T11:04:48.422Z",
   "sourceId": "tg-jianjiao",
   "items": [
     {
@@ -48,6 +48,28 @@
       "rank": 2
     },
     {
+      "id": "tg-jianjiaoPD-12140",
+      "category": "news",
+      "sourceId": "tg-jianjiao",
+      "title": "开发者自荐 | 终点站Emby自研播放器 Cuvee：［全平台］公测免费开启",
+      "summary": "运营 Emby「终点站」六年的团队，推出了自己研发的全平台播放器 Cuvee，已于今天（12 月 12 日）上线开测\n\n做了多年影音服务后，他们希望进一步解决用户长期面临的多设备、多片源和播放器兼容问题，让手机、电脑和电视上的观影体验尽可能统一\n\nCuvee 的特别之处，不只是功",
+      "detail": "运营 Emby「终点站」六年的团队，推出了自己研发的全平台播放器 Cuvee，已于今天（12 月 12 日）上线开测\n\n做了多年影音服务后，他们希望进一步解决用户长期面临的多设备、多片源和播放器兼容问题，让手机、电脑和电视上的观影体验尽可能统一\n\nCuvee 的特别之处，不只是功能多，而是团队正在打造的自研播放器、自研服务端和专属 Cuvee 协议，现阶段支持：Emby、Jellyfin、Plex、飞牛影视，以及 SMB、WebDAV、NFS、Google Drive、IPTV 等\n\n手机上配置好的片源可以同步到电视上，还能用手机遥控电视、一键投屏接力播放\n\n对于在意画质的用户，播放器还主打蓝光 ISO 原盘免挂载播放、4K REMUX、杜比视界和高规格音频直通\n\n追剧时可以自动跳过片头片尾、下一集预缓冲、字幕搜索等功能，也能接入自己的 AI 服务，实现外语字幕实时翻译和双语对照\n\n体验了下 有些许Bug 往后的路还很长 加油啦\n\n官方网站 · 官方群组\n\n首批公测发布：Windows、macOS、Linux、Android 和 Android TV，iOS、tvOS 则通过 TestFlight 参与测试［详情查看公测说明］\n\n福利活动：［一人发一条 别重复］\n\n没了o(╥﹏╥)o别发了腐竹为咱们粉丝提供了一批 iOS/tvOS端专属TF内测码 前50名 再此评论区发送\n\n“祝终点站6周年快乐” 即可领取\n\n今天只是第一批 后续还会有的 记得多来群里聊聊天哈\n\n检索\n\n开发团队：终点站\n\n频道 | 群聊 | 中文包 | 搜索",
+      "sources": [
+        {
+          "id": "tg-jianjiao",
+          "name": "秀儿科技软件",
+          "url": "https://t.me/jianjiaoPD/12140"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/MYvu6oZ75AEyrc-ciDntlCJu9hThF6a7ukqYJkKe2n6-e6DHZwMsjQq35l9eBjVv4WekRDtQjsbKjvdXcDcgSBKd65U2w5G1JFfd54AbhK98zRJlWrAIXK6yL0-V-8gxa8hHU8AvdtgKotQhe-oBKu_YjM4pvQfQ2cgEHWS16Bh2OGymbThBk39Ll6sEB1AvujfmW2Qoro9jr8AUOEcIZ3dntdNsZWIwsJDozrcLnL9dmzAgv0Ol-4tQmwkr6jx1x_8ujCP3VmI_urKy7H6ezCtmahiExX-D0ab13l6Y33YUiLhRqf_M4ylm93y3TyUoZy-0qMmskEXc1qZTfhbQUg.jpg",
+      "sourceType": "telegram",
+      "views": 7900,
+      "heatLabel": "7.9K",
+      "popularityScore": 7900,
+      "publishedAt": "2026-12-12T15:19:03+00:00",
+      "rank": 3
+    },
+    {
       "id": "tg-jianjiaoPD-12139",
       "category": "news",
       "sourceId": "tg-jianjiao",
@@ -67,27 +89,6 @@
       "heatLabel": "7.2K",
       "popularityScore": 7180,
       "publishedAt": "2026-12-12T15:03:58+00:00",
-      "rank": 3
-    },
-    {
-      "id": "tg-jianjiaoPD-12146",
-      "category": "news",
-      "sourceId": "tg-jianjiao",
-      "title": "开发者自荐 | 终点站Emby自研播放器 Cuvee：［全平台］公测免费开启",
-      "summary": "",
-      "sources": [
-        {
-          "id": "tg-jianjiao",
-          "name": "秀儿科技软件",
-          "url": "https://t.me/jianjiaoPD/12146"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/MYvu6oZ75AEyrc-ciDntlCJu9hThF6a7ukqYJkKe2n6-e6DHZwMsjQq35l9eBjVv4WekRDtQjsbKjvdXcDcgSBKd65U2w5G1JFfd54AbhK98zRJlWrAIXK6yL0-V-8gxa8hHU8AvdtgKotQhe-oBKu_YjM4pvQfQ2cgEHWS16Bh2OGymbThBk39Ll6sEB1AvujfmW2Qoro9jr8AUOEcIZ3dntdNsZWIwsJDozrcLnL9dmzAgv0Ol-4tQmwkr6jx1x_8ujCP3VmI_urKy7H6ezCtmahiExX-D0ab13l6Y33YUiLhRqf_M4ylm93y3TyUoZy-0qMmskEXc1qZTfhbQUg.jpg",
-      "sourceType": "telegram",
-      "views": 6940,
-      "heatLabel": "6.9K",
-      "popularityScore": 6940,
-      "publishedAt": "2026-12-14T15:47:53+00:00",
       "rank": 4
     },
     {
@@ -128,9 +129,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/MYvu6oZ75AEyrc-ciDntlCJu9hThF6a7ukqYJkKe2n6-e6DHZwMsjQq35l9eBjVv4WekRDtQjsbKjvdXcDcgSBKd65U2w5G1JFfd54AbhK98zRJlWrAIXK6yL0-V-8gxa8hHU8AvdtgKotQhe-oBKu_YjM4pvQfQ2cgEHWS16Bh2OGymbThBk39Ll6sEB1AvujfmW2Qoro9jr8AUOEcIZ3dntdNsZWIwsJDozrcLnL9dmzAgv0Ol-4tQmwkr6jx1x_8ujCP3VmI_urKy7H6ezCtmahiExX-D0ab13l6Y33YUiLhRqf_M4ylm93y3TyUoZy-0qMmskEXc1qZTfhbQUg.jpg",
       "sourceType": "telegram",
-      "views": 4860,
+      "views": 4870,
       "heatLabel": "4.9K",
-      "popularityScore": 4860,
+      "popularityScore": 4870,
       "publishedAt": "2026-12-16T15:53:36+00:00",
       "rank": 6
     },
@@ -150,9 +151,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/MYvu6oZ75AEyrc-ciDntlCJu9hThF6a7ukqYJkKe2n6-e6DHZwMsjQq35l9eBjVv4WekRDtQjsbKjvdXcDcgSBKd65U2w5G1JFfd54AbhK98zRJlWrAIXK6yL0-V-8gxa8hHU8AvdtgKotQhe-oBKu_YjM4pvQfQ2cgEHWS16Bh2OGymbThBk39Ll6sEB1AvujfmW2Qoro9jr8AUOEcIZ3dntdNsZWIwsJDozrcLnL9dmzAgv0Ol-4tQmwkr6jx1x_8ujCP3VmI_urKy7H6ezCtmahiExX-D0ab13l6Y33YUiLhRqf_M4ylm93y3TyUoZy-0qMmskEXc1qZTfhbQUg.jpg",
       "sourceType": "telegram",
-      "views": 3920,
+      "views": 3930,
       "heatLabel": "3.9K",
-      "popularityScore": 3920,
+      "popularityScore": 3930,
       "publishedAt": "2026-12-17T15:50:06+00:00",
       "rank": 7
     },
@@ -171,32 +172,11 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/MYvu6oZ75AEyrc-ciDntlCJu9hThF6a7ukqYJkKe2n6-e6DHZwMsjQq35l9eBjVv4WekRDtQjsbKjvdXcDcgSBKd65U2w5G1JFfd54AbhK98zRJlWrAIXK6yL0-V-8gxa8hHU8AvdtgKotQhe-oBKu_YjM4pvQfQ2cgEHWS16Bh2OGymbThBk39Ll6sEB1AvujfmW2Qoro9jr8AUOEcIZ3dntdNsZWIwsJDozrcLnL9dmzAgv0Ol-4tQmwkr6jx1x_8ujCP3VmI_urKy7H6ezCtmahiExX-D0ab13l6Y33YUiLhRqf_M4ylm93y3TyUoZy-0qMmskEXc1qZTfhbQUg.jpg",
       "sourceType": "telegram",
-      "views": 3120,
+      "views": 3130,
       "heatLabel": "3.1K",
-      "popularityScore": 3120,
+      "popularityScore": 3130,
       "publishedAt": "2026-12-18T15:49:00+00:00",
       "rank": 8
-    },
-    {
-      "id": "tg-jianjiaoPD-12162",
-      "category": "news",
-      "sourceId": "tg-jianjiao",
-      "title": "看球直播 破解VIP版",
-      "summary": "【已破解！无需注册登录】免费看NBA、英超、西甲、德甲、意甲、法甲、中超、欧冠、世界杯等各大赛事超清直播\n\n下载地址：iOS端 • Android端",
-      "sources": [
-        {
-          "id": "tg-jianjiao",
-          "name": "秀儿科技软件",
-          "url": "https://t.me/jianjiaoPD/12162"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/MYvu6oZ75AEyrc-ciDntlCJu9hThF6a7ukqYJkKe2n6-e6DHZwMsjQq35l9eBjVv4WekRDtQjsbKjvdXcDcgSBKd65U2w5G1JFfd54AbhK98zRJlWrAIXK6yL0-V-8gxa8hHU8AvdtgKotQhe-oBKu_YjM4pvQfQ2cgEHWS16Bh2OGymbThBk39Ll6sEB1AvujfmW2Qoro9jr8AUOEcIZ3dntdNsZWIwsJDozrcLnL9dmzAgv0Ol-4tQmwkr6jx1x_8ujCP3VmI_urKy7H6ezCtmahiExX-D0ab13l6Y33YUiLhRqf_M4ylm93y3TyUoZy-0qMmskEXc1qZTfhbQUg.jpg",
-      "sourceType": "telegram",
-      "views": 2580,
-      "heatLabel": "2.6K",
-      "popularityScore": 2580,
-      "publishedAt": "2026-12-18T15:48:47+00:00",
-      "rank": 9
     }
   ]
 }
