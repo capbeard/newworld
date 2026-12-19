@@ -1442,6 +1442,33 @@
       ]
     },
     {
+      "canonicalId": "docker:magpie",
+      "id": "magpie",
+      "name": "Magpie",
+      "summary": "开源 AI 网关，把已订阅的 AI 套餐登录态汇成一个池子，转成标准 API 给各种 Agent 共用。",
+      "useCases": [
+        "ai"
+      ],
+      "difficulty": 3,
+      "featured": false,
+      "isOfficialImage": true,
+      "githubOwnerRepo": "yetone/magpie",
+      "githubRepo": null,
+      "dockerImage": "ghcr.io/yetone/magpie",
+      "dockerHubRepo": null,
+      "hardware": "x86_64 / ARM64，内存 >= 512MB",
+      "compose": "services:\n  magpie:\n    image: ghcr.io/yetone/magpie:stable\n    container_name: magpie\n    command: web --addr 0.0.0.0:3430 --no-open\n    ports:\n      - \"127.0.0.1:3425:3425\"\n      - \"127.0.0.1:3430:3430\"\n    environment:\n      - MAGPIE_WEB_KEY=<替换成强随机密钥>\n      - MAGPIE_PUBLIC_URL=http://127.0.0.1:3425\n    volumes:\n      - ./config:/config\n    restart: unless-stopped",
+      "aiPrompt": "请帮我用 Docker Compose 部署 Magpie（ghcr.io/yetone/magpie:stable）。开始前先确认 config 目录属主已改为 65532:65532、3425/3430 端口未冲突，并生成强随机 MAGPIE_WEB_KEY。3425 网关与 3430 管理面板默认只绑 127.0.0.1，如需远程访问请改绑 Tailscale 等内网地址，不要直接暴露公网。部署后提醒我到管理面板登录供应商账号并新建 Gateway Key。",
+      "pitfalls": [
+        "config 目录里存着各供应商账号的登录态，等同凭据，备份与迁移时按密钥文件对待，不要公开分享。",
+        "把订阅账号通过网关给其他 Agent 使用可能违反供应商条款，存在账号被限制或封禁的风险，建议用备用账号。",
+        "宿主机 config 目录属主需为 65532:65532，否则容器内非 root 用户写不了配置会启动失败。"
+      ],
+      "guideSlugs": [
+        "ai-connect-server"
+      ]
+    },
+    {
       "canonicalId": "docker:anythingllm",
       "id": "anythingllm",
       "name": "AnythingLLM",
