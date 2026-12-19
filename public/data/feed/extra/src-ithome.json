@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T11:04:48.422Z",
+  "updatedAt": "2026-12-19T14:07:52.828Z",
   "sourceId": "src-ithome",
   "items": [
     {
@@ -20,7 +20,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 3100,
-      "publishedAt": "2026-12-19T11:04:53.306Z"
+      "publishedAt": "2026-12-19T14:07:56.661Z"
     },
     {
       "id": "src-ithome-e732d1804371",
@@ -39,7 +39,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 3000,
-      "publishedAt": "2026-12-19T11:04:53.306Z"
+      "publishedAt": "2026-12-19T14:07:56.661Z"
     },
     {
       "id": "src-ithome-f606272e888d",
@@ -58,7 +58,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2900,
-      "publishedAt": "2026-12-19T11:04:53.306Z"
+      "publishedAt": "2026-12-19T14:07:56.661Z"
     },
     {
       "id": "src-ithome-44fb8ff55d3d",
@@ -77,7 +77,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2800,
-      "publishedAt": "2026-12-19T11:04:53.306Z"
+      "publishedAt": "2026-12-19T14:07:56.661Z"
     },
     {
       "id": "src-ithome-e519aa8e2eba",
@@ -96,7 +96,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2700,
-      "publishedAt": "2026-12-19T11:04:53.306Z"
+      "publishedAt": "2026-12-19T14:07:56.661Z"
     },
     {
       "id": "src-ithome-9fac53b5fb8f",
@@ -115,7 +115,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2600,
-      "publishedAt": "2026-12-19T11:04:53.306Z"
+      "publishedAt": "2026-12-19T14:07:56.661Z"
     },
     {
       "id": "src-ithome-f18d8d6e6e2c",
@@ -134,32 +134,13 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2500,
-      "publishedAt": "2026-12-19T11:04:53.306Z"
-    },
-    {
-      "id": "src-ithome-3c70c5d6b7e9",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 8,
-      "title": "新一代梅赛德斯-奔驰 S 级上市：Momenta R7 世界模型，101.60 万元起",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/309.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2400,
-      "publishedAt": "2026-12-19T11:04:53.306Z"
+      "publishedAt": "2026-12-19T14:07:56.661Z"
     },
     {
       "id": "src-ithome-d99f6ef2f1a3",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 9,
+      "rank": 8,
       "title": "中汽协会回应尊界 V800 刹车踏板总成支架断裂调查结果：吸取经验教训，做好消费者权益保障",
       "summary": "",
       "sources": [
@@ -171,33 +152,14 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2300,
-      "publishedAt": "2026-12-19T11:04:53.306Z"
-    },
-    {
-      "id": "src-ithome-4e83a9c051e6",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 10,
-      "title": "支持 iPhone AVS + 华为 66W + 小米 67W：绿联 70W 快充头 99 → 75 元国补直降",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/303.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2200,
-      "publishedAt": "2026-12-19T11:04:53.306Z"
+      "popularityScore": 2400,
+      "publishedAt": "2026-12-19T14:07:56.661Z"
     },
     {
       "id": "src-ithome-410cc8955ef3",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 11,
+      "rank": 9,
       "title": "专家解读“尊界 V800 刹车踏板总成支架断裂事件”：材料选型非此次事件成因",
       "summary": "",
       "sources": [
@@ -209,14 +171,14 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2100,
-      "publishedAt": "2026-12-19T11:04:53.306Z"
+      "popularityScore": 2300,
+      "publishedAt": "2026-12-19T14:07:56.661Z"
     },
     {
       "id": "src-ithome-4a1a676c091b",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 12,
+      "rank": 10,
       "title": "江淮汽车：经初步评估，召回尊界车辆对公司当期经营业绩不产生重大影响",
       "summary": "",
       "sources": [
@@ -228,8 +190,46 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
+      "popularityScore": 2200,
+      "publishedAt": "2026-12-19T14:07:56.661Z"
+    },
+    {
+      "id": "src-ithome-0730d5ca1bf3",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 11,
+      "title": "“男孩店内烧坏苹果 iPhone Duo 逃跑”登上热搜，店方已报警",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/531.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
+      "popularityScore": 2100,
+      "publishedAt": "2026-12-19T14:07:56.661Z"
+    },
+    {
+      "id": "src-ithome-98df9bec65ed",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 12,
+      "title": "顺丰同城回应“王自如团队同城急送订单遭掉包”：同一地点两单同时取件导致错送、物品已找回",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/503.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
       "popularityScore": 2000,
-      "publishedAt": "2026-12-19T11:04:53.306Z"
+      "publishedAt": "2026-12-19T14:07:56.661Z"
     }
   ]
 }

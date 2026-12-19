@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T11:04:48.422Z",
+  "updatedAt": "2026-12-19T14:07:52.828Z",
   "items": [
     {
       "id": "rss-appinn",
@@ -12,7 +12,7 @@
       "summary": "发现并分享实用、有趣、小众的软件与效率工具",
       "order": 1,
       "itemCount": 10,
-      "updatedAt": "2026-12-19T11:04:48.422Z"
+      "updatedAt": "2026-12-19T14:07:52.828Z"
     },
     {
       "id": "rss-iplaysoft",
@@ -24,7 +24,7 @@
       "summary": "精选优质正版、开源与跨平台软件推荐",
       "order": 2,
       "itemCount": 16,
-      "updatedAt": "2026-12-19T11:04:48.422Z"
+      "updatedAt": "2026-12-19T14:07:52.828Z"
     },
     {
       "id": "src-52pojie",
@@ -36,7 +36,7 @@
       "summary": "今日软件与实用工具热门讨论榜单（仅跳原帖）",
       "order": 3,
       "itemCount": 20,
-      "updatedAt": "2026-12-19T11:04:48.422Z"
+      "updatedAt": "2026-12-19T14:07:52.828Z"
     },
     {
       "id": "rss-landian",
@@ -48,7 +48,7 @@
       "summary": "系统更新、安全动态与浏览器软件资讯",
       "order": 4,
       "itemCount": 19,
-      "updatedAt": "2026-12-19T11:04:48.422Z"
+      "updatedAt": "2026-12-19T14:07:52.828Z"
     },
     {
       "id": "src-sspai",
@@ -60,7 +60,7 @@
       "summary": "高效工作、软件测评与数字生活热门文章",
       "order": 5,
       "itemCount": 10,
-      "updatedAt": "2026-12-19T11:04:48.422Z"
+      "updatedAt": "2026-12-19T14:07:52.828Z"
     },
     {
       "id": "src-ithome",
@@ -72,7 +72,7 @@
       "summary": "科技数码与软硬件热点排行榜",
       "order": 6,
       "itemCount": 12,
-      "updatedAt": "2026-12-19T11:04:48.422Z",
+      "updatedAt": "2026-12-19T14:07:52.828Z",
       "dataUrl": "feed/extra/src-ithome.json"
     },
     {
@@ -85,7 +85,7 @@
       "summary": "消费电子、苹果生态与数码新品速递",
       "order": 7,
       "itemCount": 18,
-      "updatedAt": "2026-12-19T11:04:48.422Z",
+      "updatedAt": "2026-12-19T14:07:52.828Z",
       "dataUrl": "feed/extra/rss-ifanr.json"
     },
     {
@@ -98,7 +98,7 @@
       "summary": "创投与前沿科技快讯热榜",
       "order": 8,
       "itemCount": 20,
-      "updatedAt": "2026-12-19T11:04:48.422Z",
+      "updatedAt": "2026-12-19T14:07:52.828Z",
       "dataUrl": "feed/extra/src-36kr.json"
     },
     {
@@ -111,7 +111,7 @@
       "summary": "开发者热门技术文章与 AI 工程实践",
       "order": 9,
       "itemCount": 20,
-      "updatedAt": "2026-12-19T11:04:48.422Z",
+      "updatedAt": "2026-12-19T14:07:52.828Z",
       "dataUrl": "feed/extra/src-juejin.json"
     },
     {
@@ -123,8 +123,8 @@
       "kind": "hotrank",
       "summary": "开发者热议话题榜（已过滤水帖与求职）",
       "order": 10,
-      "itemCount": 7,
-      "updatedAt": "2026-12-19T11:04:48.422Z",
+      "itemCount": 8,
+      "updatedAt": "2026-12-19T14:07:52.828Z",
       "dataUrl": "feed/extra/src-v2ex-hot.json"
     },
     {
@@ -137,7 +137,7 @@
       "summary": "开源、安全与硬核科技简讯",
       "order": 11,
       "itemCount": 20,
-      "updatedAt": "2026-12-19T11:04:48.422Z",
+      "updatedAt": "2026-12-19T14:07:52.828Z",
       "dataUrl": "feed/extra/rss-solidot.json"
     },
     {
@@ -150,33 +150,33 @@
       "summary": "国产与全球开源项目发布资讯",
       "order": 12,
       "itemCount": 20,
-      "updatedAt": "2026-12-19T11:04:48.422Z",
+      "updatedAt": "2026-12-19T14:07:52.828Z",
       "dataUrl": "feed/extra/rss-oschina.json"
     },
     {
       "id": "tg-widget",
       "name": "Widget 软件分享",
       "shortName": "Widget",
-      "avatarUrl": "https://cdn5.telesco.pe/file/h3Xwbr1bX80QKNgXHyB31_3O_i4owGoZSCwy30IWGY37mkQKkz1ndQIrc2BKuRpA8Qfnt-Cqh6W7OrY5lUubJrh5IfQ0LhLcUn21ZnD0OO6GTZ8F4K-srBL9nveU19yAyjl4Xh5MfUXQ9-jiNVydMFnNjYO3Q04rr2hPey9QMutES7tpuR3RSAwEq25O61kucNJRWR-lHoeKuk7fAKyoSuwwvhQobNXX-1vSc5UydwItBvlaveUVZxOftfCpqaW_xAFT3JlMmErRqtb-MFFACtN9beQ0bzFrgox5e85kTBEoZ6t3lmP09URWtZAxEGQFrmB2F4-2QDFsCOkUTQflMw.jpg",
+      "avatarUrl": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
       "group": "optional",
       "kind": "telegram",
       "summary": "实用软件、效率工具与网站资源频道",
       "order": 13,
-      "itemCount": 11,
-      "updatedAt": "2026-12-19T11:04:48.422Z",
+      "itemCount": 13,
+      "updatedAt": "2026-12-19T14:07:52.828Z",
       "dataUrl": "feed/extra/tg-widget.json"
     },
     {
       "id": "tg-jianjiao",
       "name": "秀儿科技软件",
       "shortName": "秀儿科技",
-      "avatarUrl": "https://cdn5.telesco.pe/file/MYvu6oZ75AEyrc-ciDntlCJu9hThF6a7ukqYJkKe2n6-e6DHZwMsjQq35l9eBjVv4WekRDtQjsbKjvdXcDcgSBKd65U2w5G1JFfd54AbhK98zRJlWrAIXK6yL0-V-8gxa8hHU8AvdtgKotQhe-oBKu_YjM4pvQfQ2cgEHWS16Bh2OGymbThBk39Ll6sEB1AvujfmW2Qoro9jr8AUOEcIZ3dntdNsZWIwsJDozrcLnL9dmzAgv0Ol-4tQmwkr6jx1x_8ujCP3VmI_urKy7H6ezCtmahiExX-D0ab13l6Y33YUiLhRqf_M4ylm93y3TyUoZy-0qMmskEXc1qZTfhbQUg.jpg",
+      "avatarUrl": "https://cdn5.telesco.pe/file/UkDt3vfBOMnR9ws8rsppZ-sj96WjLR3znFRfDQ4bEiv2APL8fDLXKrqt7GYDdXY2eQCt6SCNB0kkbFkWqlot_A-YVGlzqyMNjEhZ4-9xV1bcnEoSJOQ4hGNeW1lXfb1YBrYl3C4UxB4fd9D_DOgmVBqr7lsEHFvwxySkeHk9HvF3d4Ho62gsa8rQKFsQk4ndbVKqkTAuxJKnk0By1ucgsa0kv67icWabRISXw_1v_HrbqtoP879pFFA9v1ay0N8PzbeYCox4-EeI6hTeDcIzCSg2tbFkyZPG-ol7xPNxd0CtoxRlf1ZyVPF2yOxNsJINlWJDGHd09oVSnxh9CXYrsA.jpg",
       "group": "optional",
       "kind": "telegram",
       "summary": "精选实用软件、AI 工具与 GitHub 开源项目",
       "order": 14,
       "itemCount": 8,
-      "updatedAt": "2026-12-19T11:04:48.422Z",
+      "updatedAt": "2026-12-19T14:07:52.828Z",
       "dataUrl": "feed/extra/tg-jianjiao.json"
     },
     {
@@ -189,7 +189,7 @@
       "summary": "AppleTV / iOS / Mac 挖宝与数码玩机频道",
       "order": 15,
       "itemCount": 5,
-      "updatedAt": "2026-12-19T11:04:48.422Z",
+      "updatedAt": "2026-12-19T14:07:52.828Z",
       "dataUrl": "feed/extra/tg-xsbb.json"
     },
     {
@@ -201,8 +201,8 @@
       "kind": "telegram",
       "summary": "Telegram 科技、AI 与互联网前沿快讯频道",
       "order": 16,
-      "itemCount": 18,
-      "updatedAt": "2026-12-19T11:04:48.422Z",
+      "itemCount": 20,
+      "updatedAt": "2026-12-19T14:07:52.828Z",
       "dataUrl": "feed/extra/tg-zaihua.json"
     }
   ]
