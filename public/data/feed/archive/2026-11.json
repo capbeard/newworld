@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T03:46:03.250Z",
+  "updatedAt": "2026-12-19T07:52:09.121Z",
   "month": "2026-11",
   "items": [
     {
@@ -74,7 +74,7 @@
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
       "stars": 8483,
-      "pulls": 3504150,
+      "pulls": 3505135,
       "popularityScore": 11755,
       "publishedAt": "2026-11-12T13:58:12.683886Z",
       "targetId": "docker:lucky",

@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T03:46:03.247Z",
+  "updatedAt": "2026-12-19T07:52:09.119Z",
   "month": "2026-12",
   "items": [
     {
@@ -21,9 +21,9 @@
       ],
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
-      "stars": 5052,
-      "pulls": 268010162,
-      "popularityScore": 9266,
+      "stars": 5053,
+      "pulls": 268019378,
+      "popularityScore": 9267,
       "publishedAt": "2026-12-18T19:47:23.479489Z",
       "targetId": "docker:emby",
       "guideSlug": "fnos-emby-home-theater"
@@ -1356,8 +1356,8 @@
       ],
       "sourceAvatar": "https://github.com/CyrilPeng.png?size=64",
       "sourceType": "release",
-      "stars": 2948,
-      "popularityScore": 2948,
+      "stars": 2950,
+      "popularityScore": 2950,
       "publishedAt": "2026-12-17T07:20:16Z",
       "targetId": "ios:com.github.cyrilpeng.veneranext"
     },
@@ -1547,8 +1547,8 @@
       ],
       "sourceAvatar": "https://github.com/onekb.png?size=64",
       "sourceType": "release",
-      "stars": 3150,
-      "popularityScore": 3150,
+      "stars": 3157,
+      "popularityScore": 3157,
       "publishedAt": "2026-12-16T10:44:20Z",
       "targetId": "ios:com.capbeard.ipasource.onekb-openuu"
     },
@@ -1978,8 +1978,8 @@
       ],
       "sourceAvatar": "https://github.com/z7786.png?size=64",
       "sourceType": "release",
-      "stars": 2926,
-      "popularityScore": 2926,
+      "stars": 2931,
+      "popularityScore": 2931,
       "publishedAt": "2026-12-05T09:08:01Z",
       "targetId": "ios:com.capbeard.ipasource.z7786-wenxi"
     },
@@ -2004,8 +2004,8 @@
       ],
       "sourceAvatar": "https://github.com/XITRIX.png?size=64",
       "sourceType": "release",
-      "stars": 3456,
-      "popularityScore": 3456,
+      "stars": 3457,
+      "popularityScore": 3457,
       "publishedAt": "2026-12-01T13:25:01Z",
       "targetId": "ios:com.xitrix.iTorrent2"
     }
