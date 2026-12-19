@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T10:10:48.714Z",
+  "updatedAt": "2026-12-19T10:28:31.746Z",
   "sourceId": "rss-oschina",
   "items": [
     {
@@ -19,7 +19,6 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "heatLabel": "推荐 #1",
       "popularityScore": 1740,
       "publishedAt": "2026-12-18T12:24:51.000Z"
     },
@@ -39,7 +38,6 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "heatLabel": "推荐 #2",
       "popularityScore": 1680,
       "publishedAt": "2026-12-18T11:48:46.000Z"
     },
@@ -59,7 +57,6 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "heatLabel": "推荐 #3",
       "popularityScore": 1620,
       "publishedAt": "2026-12-18T08:57:18.000Z"
     },
@@ -79,7 +76,6 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "heatLabel": "推荐 #4",
       "popularityScore": 1560,
       "publishedAt": "2026-12-18T08:40:21.000Z"
     },
@@ -99,7 +95,6 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "heatLabel": "推荐 #5",
       "popularityScore": 1500,
       "publishedAt": "2026-12-18T08:14:46.000Z"
     },
@@ -119,7 +114,6 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "heatLabel": "推荐 #6",
       "popularityScore": 1440,
       "publishedAt": "2026-12-18T08:05:06.000Z"
     },
@@ -139,7 +133,6 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "heatLabel": "推荐 #7",
       "popularityScore": 1380,
       "publishedAt": "2026-12-18T07:42:01.000Z"
     },
@@ -159,7 +152,6 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "heatLabel": "推荐 #8",
       "popularityScore": 1320,
       "publishedAt": "2026-12-18T07:41:04.000Z"
     },
@@ -179,7 +171,6 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "heatLabel": "推荐 #9",
       "popularityScore": 1260,
       "publishedAt": "2026-12-18T06:54:42.000Z"
     },
@@ -199,7 +190,6 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "heatLabel": "推荐 #10",
       "popularityScore": 1200,
       "publishedAt": "2026-12-18T04:10:54.000Z"
     },
@@ -219,7 +209,6 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "heatLabel": "推荐 #11",
       "popularityScore": 1140,
       "publishedAt": "2026-12-18T03:00:00.000Z"
     },
@@ -239,7 +228,6 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "heatLabel": "推荐 #12",
       "popularityScore": 1080,
       "publishedAt": "2026-12-18T01:26:24.000Z"
     },
@@ -259,7 +247,6 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "heatLabel": "推荐 #13",
       "popularityScore": 1020,
       "publishedAt": "2026-12-17T08:58:50.000Z"
     },
@@ -279,7 +266,6 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "heatLabel": "推荐 #14",
       "popularityScore": 960,
       "publishedAt": "2026-12-17T08:20:21.000Z"
     },
@@ -299,7 +285,6 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "heatLabel": "推荐 #15",
       "popularityScore": 900,
       "publishedAt": "2026-12-17T07:55:29.000Z"
     },
@@ -319,7 +304,6 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "heatLabel": "推荐 #16",
       "popularityScore": 840,
       "publishedAt": "2026-12-17T06:59:27.000Z"
     },
@@ -339,7 +323,6 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "heatLabel": "推荐 #17",
       "popularityScore": 780,
       "publishedAt": "2026-12-17T06:36:18.000Z"
     },
@@ -359,7 +342,6 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "heatLabel": "推荐 #18",
       "popularityScore": 720,
       "publishedAt": "2026-12-17T03:35:37.000Z"
     },
@@ -379,7 +361,6 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "heatLabel": "推荐 #19",
       "popularityScore": 660,
       "publishedAt": "2026-12-17T02:59:39.000Z"
     },
@@ -399,7 +380,6 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "heatLabel": "推荐 #20",
       "popularityScore": 600,
       "publishedAt": "2026-12-16T13:40:46.000Z"
     }

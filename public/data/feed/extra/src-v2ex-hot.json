@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T10:10:48.714Z",
+  "updatedAt": "2026-12-19T10:28:31.746Z",
   "sourceId": "src-v2ex-hot",
   "items": [
     {
@@ -124,29 +124,30 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "19 评",
-      "popularityScore": 875,
+      "heatLabel": "20 评",
+      "popularityScore": 900,
       "publishedAt": "2026-12-19T02:45:14.000Z"
     },
     {
-      "id": "v2ex-hot-1265837",
+      "id": "v2ex-hot-1265865",
       "category": "news",
       "sourceId": "src-v2ex-hot",
       "rank": 7,
-      "title": "agent 开发就跟最开始的提示词工程一样搞笑",
-      "summary": "RT,大模型发展这么快这种快餐职业真的能长久吗",
+      "title": "购买美区礼品卡不用的时候不要兑换在 apple 账号中，因为账号被封，钱就没了",
+      "summary": "前几周要搞 claude 订阅，买了美区静态住宅 ip，又买了 50 刀礼品卡，想着开 claude 和 gpt，gemini 都要用钱，所以多买点，接着就兑换到账号里了。 后面开通 claude，用了 1 小时就被封了，于是就申请了退款，",
+      "detail": "前几周要搞 claude 订阅，买了美区静态住宅 ip，又买了 50 刀礼品卡，想着开 claude 和 gpt，gemini 都要用钱，所以多买点，接着就兑换到账号里了。 后面开通 claude，用了 1 小时就被封了，于是就申请了退款，过了几天美区 apple 账号就被封了，现在钱没了，心态被搞的难受 ![图 1 账户恢复页面](https://apple-account-screenshots.app.workbuddy.host/apple-reactivation.png?sharecode=FIR2DNXKS7) ![图 2 账户设置页](https://apple-account-screenshots.app.workbuddy.host/apple-account-settings.jpg?sharecode=FIR2DNXKS7)",
       "sources": [
         {
           "id": "src-v2ex-hot",
           "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265837"
+          "url": "https://www.v2ex.com/t/1265865"
         }
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "15 评",
-      "popularityScore": 775,
-      "publishedAt": "2026-12-18T16:59:58.000Z"
+      "heatLabel": "16 评",
+      "popularityScore": 800,
+      "publishedAt": "2026-12-19T02:51:13.000Z"
     }
   ]
 }

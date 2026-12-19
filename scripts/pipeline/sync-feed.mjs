@@ -184,76 +184,80 @@ function extractTelegramAvatar(html, fallbackAvatar) {
   return isValidAvatar(fallbackAvatar) ? fallbackAvatar.trim() : undefined;
 }
 
-async function fetchTelegramSource(srcCfg, excludeKeywords) {
+async function fetchTelegramSource(srcCfg, excludeKeywords, cachedItems) {
   const html = await fetchTextSafe(`https://t.me/s/${srcCfg.handle}`);
   const resolvedAvatar = extractTelegramAvatar(html, srcCfg.avatarUrl);
-  if (!html) return { items: [], avatar: resolvedAvatar };
-
-  const blocks = html.split('<div class="tgme_widget_message_wrap');
-  const limit = typeof srcCfg.limit === 'number' ? srcCfg.limit : 25;
+  const limit = typeof srcCfg.limit === 'number' ? srcCfg.limit : 20;
   const minViews = typeof srcCfg.minViews === 'number' ? srcCfg.minViews : 0;
   const rawItems = [];
 
-  for (const block of blocks.slice(1)) {
-    const postMatch = block.match(/data-post="([^"]+)"/);
-    const timeMatch = block.match(/<time[^>]+datetime="([^"]+)"/);
-    const viewsMatch = block.match(/tgme_widget_message_views">([^<]+)</);
-    const textMatch = block.match(
-      /<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/
-    );
-    if (!postMatch || !textMatch) continue;
+  if (html) {
+    const blocks = html.split('<div class="tgme_widget_message_wrap');
+    for (const block of blocks.slice(1)) {
+      const postMatch = block.match(/data-post="([^"]+)"/);
+      const timeMatch = block.match(/<time[^>]+datetime="([^"]+)"/);
+      const viewsMatch = block.match(/tgme_widget_message_views">([^<]+)</);
+      const textMatch = block.match(
+        /<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/
+      );
+      if (!postMatch || !textMatch) continue;
 
-    const views = parseViewsCount(viewsMatch?.[1] || '0');
-    if (views > 0 && minViews > 0 && views < minViews) continue;
+      const views = parseViewsCount(viewsMatch?.[1] || '0');
+      if (views > 0 && minViews > 0 && views < minViews) continue;
 
-    const postPath = postMatch[1];
-    const postUrl = `https://t.me/${postPath}`;
-    const plain = cleanHtmlText(textMatch[1]);
-    if (plain.length < 18) continue;
-    if (hasBlockedKeyword(plain, excludeKeywords)) continue;
+      const postPath = postMatch[1];
+      const postUrl = `https://t.me/${postPath}`;
+      const plain = cleanHtmlText(textMatch[1]);
+      if (plain.length < 18) continue;
+      if (hasBlockedKeyword(plain, excludeKeywords)) continue;
 
-    const { title, summary, detail } = summarizePostText(plain);
-    if (!title) continue;
+      const { title, summary, detail } = summarizePostText(plain);
+      if (!title) continue;
 
-    rawItems.push({
-      id: `tg-${postPath.replace(/\//g, '-')}`,
-      category: 'news',
-      sourceId: srcCfg.id,
-      title,
-      summary,
-      ...(detail && detail !== summary ? { detail } : {}),
-      sources: [{ id: srcCfg.id, name: srcCfg.name, url: postUrl }],
-      ...(resolvedAvatar ? { sourceAvatar: resolvedAvatar } : {}),
-      sourceType: 'telegram',
-      ...(views > 0 ? { views, heatLabel: formatCompactViews(views) } : {}),
-      popularityScore: views || 1000,
-      publishedAt: timeMatch?.[1] || new Date().toISOString()
-    });
+      rawItems.push({
+        id: `tg-${postPath.replace(/\//g, '-')}`,
+        category: 'news',
+        sourceId: srcCfg.id,
+        title,
+        summary,
+        ...(detail && detail !== summary ? { detail } : {}),
+        sources: [{ id: srcCfg.id, name: srcCfg.name, url: postUrl }],
+        ...(resolvedAvatar ? { sourceAvatar: resolvedAvatar } : {}),
+        sourceType: 'telegram',
+        ...(views > 0 ? { views, heatLabel: formatCompactViews(views) } : {}),
+        popularityScore: views || 1000,
+        publishedAt: timeMatch?.[1] || new Date().toISOString()
+      });
+    }
   }
 
-  rawItems.sort(
+  // Merge newly fetched items with cached history for a rolling window of `limit` items
+  const combined = [...rawItems, ...(Array.isArray(cachedItems) ? cachedItems : [])];
+  combined.sort(
     (a, b) =>
-      String(b.publishedAt).localeCompare(String(a.publishedAt)) ||
+      String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')) ||
       (b.popularityScore || 0) - (a.popularityScore || 0)
   );
 
-  // Deduplicate by title and cap to limit
   const seen = new Set();
   const deduped = [];
-  for (const item of rawItems) {
-    const key = item.title.toLowerCase();
+  for (const item of combined) {
+    if (!item?.title || !item?.id) continue;
+    const key = String(item.title).toLowerCase();
     if (seen.has(key) || seen.has(item.id)) continue;
     seen.add(key);
     seen.add(item.id);
-    deduped.push(item);
+    deduped.push({
+      ...item,
+      ...(resolvedAvatar ? { sourceAvatar: resolvedAvatar } : {})
+    });
     if (deduped.length >= limit) break;
   }
 
-  // Assign rank ordered by views desc -> recency desc so heat tab matches rebang ranking
   const byHeat = [...deduped].sort(
     (a, b) =>
       (b.popularityScore || 0) - (a.popularityScore || 0) ||
-      String(b.publishedAt).localeCompare(String(a.publishedAt))
+      String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''))
   );
   byHeat.forEach((it, idx) => {
     it.rank = idx + 1;
@@ -262,9 +266,10 @@ async function fetchTelegramSource(srcCfg, excludeKeywords) {
   return { items: byHeat, avatar: resolvedAvatar };
 }
 
-function parseRssXml(xml, srcCfg, excludeKeywords, maxAgeHours = 336) {
+function parseRssXml(xml, srcCfg, excludeKeywords) {
   if (!xml) return [];
   const limit = typeof srcCfg.limit === 'number' ? srcCfg.limit : 20;
+  const maxAgeHours = typeof srcCfg.maxAgeHours === 'number' ? srcCfg.maxAgeHours : 336;
   const blocks = xml.split(/<(?:item|entry)(?:\s|>)/i).slice(1);
   const avatar = isValidAvatar(srcCfg.avatarUrl) ? srcCfg.avatarUrl.trim() : undefined;
   const maxAgeMs = maxAgeHours * 3600 * 1000;
@@ -306,7 +311,6 @@ function parseRssXml(xml, srcCfg, excludeKeywords, maxAgeHours = 336) {
       sources: [{ id: srcCfg.id, name: srcCfg.name, url }],
       ...(avatar ? { sourceAvatar: avatar } : {}),
       sourceType: 'rss',
-      heatLabel: `推荐 #${rank}`,
       popularityScore: Math.max(100, 1800 - rank * 60),
       publishedAt: new Date(ts).toISOString()
     });
@@ -337,14 +341,15 @@ function formatUapisHeat(row) {
     }
   }
   const rawHot = cleanHtmlText(row?.hot_value || '');
-  if (rawHot) {
+  const isAllZeroMetric = rawHot && /\d/.test(rawHot) && !/[1-9]/.test(rawHot);
+  if (rawHot && !isAllZeroMetric) {
     return {
       heatLabel: rawHot.slice(0, 18),
       popularityScore: Math.max(300, 3200 - rank * 100)
     };
   }
   return {
-    heatLabel: rank > 0 ? `热榜 #${rank}` : '',
+    heatLabel: '',
     popularityScore: Math.max(300, 3200 - rank * 100)
   };
 }
@@ -385,7 +390,9 @@ async function fetchUapisSource(srcCfg, excludeKeywords, cachedItems) {
       seen.add(title.toLowerCase());
       const rank = results.length + 1;
       const { heatLabel, popularityScore } = formatUapisHeat({ ...row, index: row?.index || rank });
-      const summary = cleanHtmlText(row?.extra?.summary || '').slice(0, 120);
+      const rawSummary = cleanHtmlText(row?.extra?.summary || '').slice(0, 120);
+      const author = cleanHtmlText(row?.extra?.author || '');
+      const summary = rawSummary || (author ? `作者 ${author}` : '');
 
       results.push({
         id: `${srcCfg.id}-${shortUrlHash(title)}`,
@@ -468,7 +475,7 @@ async function fetchV2exSource(srcCfg, excludeKeywords) {
 async function fetchDiscoverSource(srcCfg, excludeKeywords, cachedItems) {
   if (!srcCfg?.enabled) return { items: [], avatar: srcCfg?.avatarUrl };
   if (srcCfg.kind === 'telegram') {
-    return fetchTelegramSource(srcCfg, excludeKeywords);
+    return fetchTelegramSource(srcCfg, excludeKeywords, cachedItems);
   }
   if (srcCfg.kind === 'hotrank') {
     if (srcCfg.provider === 'v2ex') {

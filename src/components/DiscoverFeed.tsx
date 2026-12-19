@@ -122,7 +122,12 @@ function interleaveBySource(items: FeedItem[], maxConsecutive = 2): FeedItem[] {
 }
 
 function formatHeatMetric(item: FeedItem): string {
-  if (item.heatLabel && item.heatLabel.trim()) return item.heatLabel.trim();
+  const raw = (item.heatLabel || '').trim();
+  if (raw) {
+    const isAllZero = /\d/.test(raw) && !/[1-9]/.test(raw);
+    const isDuplicateRank = /^(?:推荐|热榜)\s*#\d+$/.test(raw);
+    if (!isAllZero && !isDuplicateRank) return raw;
+  }
   if (typeof item.views === 'number' && item.views > 0) {
     if (item.views >= 1000) return `${(item.views / 1000).toFixed(1).replace(/\.0$/, '')}K`;
     return String(item.views);
@@ -146,6 +151,7 @@ export default function DiscoverFeed() {
   const [hydrated, setHydrated] = useState(false);
   const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
   const [catalog, setCatalog] = useState<FeedSourceCatalogItem[]>([]);
+  const [feedUpdatedAt, setFeedUpdatedAt] = useState<string>('');
   const [defaultItems, setDefaultItems] = useState<FeedItem[]>([]);
   const [extraItemsMap, setExtraItemsMap] = useState<Record<string, FeedItem[]>>({});
   const [loadingExtras, setLoadingExtras] = useState<Record<string, boolean>>({});
@@ -218,6 +224,7 @@ export default function DiscoverFeed() {
           fetchFeedLatest(bypassCache)
         ]);
         setCatalog(sourcesRes.items);
+        setFeedUpdatedAt(latestRes.updatedAt || sourcesRes.updatedAt || '');
         setDefaultItems(latestRes.items.filter((it) => it.category === 'news'));
 
         if (bypassCache) {
@@ -508,6 +515,17 @@ export default function DiscoverFeed() {
         </div>
       </div>
 
+      {/* 更新时间轻量状态条 */}
+      {!loading && !error && feedUpdatedAt && (
+        <div
+          className="px-1 flex items-center justify-between text-[11px] nw-num"
+          style={{ color: 'var(--nw-muted)' }}
+        >
+          <span>更新于 {formatRelativeTime(feedUpdatedAt)} · 每小时自动同步</span>
+          <span>已开 {enabledSources.length} 源</span>
+        </div>
+      )}
+
       {/* 加载骨架屏 */}
       {(loading || isLoadingActiveTab) && (
         <div
@@ -630,51 +648,64 @@ export default function DiscoverFeed() {
                     )}
 
                     <div
-                      className="flex items-center gap-1.5 text-[11px] nw-num"
+                      className="flex items-center gap-1.5 text-[11px] nw-num min-w-0"
                       style={{ color: 'var(--nw-muted)' }}
                     >
-                      {activeTab === 'all' && (
+                      {activeTab === 'all' &&
+                        (safeLink?.external ? (
+                          <>
+                            <a
+                              href={safeLink.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`前往 ${srcName} 原帖`}
+                              className="inline-flex items-center gap-1 min-w-0 hover:underline underline-offset-2"
+                              style={{ color: 'var(--nw-muted)' }}
+                            >
+                              <SourceAvatar src={srcAvatar} name={srcName} size={13} />
+                              <span className="truncate">{srcName}</span>
+                              <ExternalLink size={10} className="shrink-0 opacity-75" />
+                            </a>
+                            <span>·</span>
+                          </>
+                        ) : (
+                          <>
+                            <SourceAvatar src={srcAvatar} name={srcName} size={13} />
+                            <span className="truncate">{srcName}</span>
+                            <span>·</span>
+                          </>
+                        ))}
+                      <span className="shrink-0">{relTime}</span>
+                      {activeTab !== 'all' && safeLink?.external && (
                         <>
-                          <SourceAvatar src={srcAvatar} name={srcName} size={13} />
-                          <span className="truncate">{srcName}</span>
                           <span>·</span>
-                        </>
-                      )}
-                      <span>{relTime}</span>
-                      {!isExpanded && fullBody && (
-                        <>
-                          <span>·</span>
-                          <span>点开快讯</span>
+                          <a
+                            href={safeLink.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="shrink-0 inline-flex items-center gap-0.5 hover:underline underline-offset-2"
+                            style={{ color: 'var(--nw-muted)' }}
+                          >
+                            <span>原帖</span>
+                            <ExternalLink size={10} />
+                          </a>
                         </>
                       )}
                     </div>
                   </div>
 
-                  <div className="shrink-0 flex items-center gap-1.5 pt-0.5">
-                    {heatText && (
-                      <span
-                        className="text-[11px] font-medium nw-num"
-                        style={{ color: 'var(--nw-muted)' }}
-                      >
-                        {heatText}
-                      </span>
-                    )}
-                    {safeLink?.external && (
-                      <a
-                        href={safeLink.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="前往 Telegram 原帖"
-                        className="p-1 rounded-md transition-colors hover:bg-[var(--nw-pill)]"
-                        style={{ color: 'var(--nw-muted)' }}
-                      >
-                        <ExternalLink size={12} />
-                      </a>
-                    )}
-                  </div>
+                  <span
+                    className="shrink-0 pt-0.5 text-[11px] font-medium nw-num text-right"
+                    style={{ color: 'var(--nw-muted)' }}
+                  >
+                    {heatText || relTime}
+                  </span>
                 </div>
               );
             }
+
+            const authorHint =
+              !isTelegram && item.summary?.startsWith('作者 ') ? item.summary : '';
 
             const rowContent = (
               <>
@@ -693,29 +724,39 @@ export default function DiscoverFeed() {
                     {item.title}
                   </h2>
 
-                  <div
-                    className="flex items-center gap-1.5 text-[11px] nw-num"
-                    style={{ color: 'var(--nw-muted)' }}
-                  >
-                    {activeTab === 'all' && (
-                      <>
-                        <SourceAvatar src={srcAvatar} name={srcName} size={13} />
-                        <span className="truncate">{srcName}</span>
-                        <span>·</span>
-                      </>
-                    )}
-                    <span>{relTime}</span>
-                  </div>
+                  {(activeTab === 'all' || heatText || authorHint) && (
+                    <div
+                      className="flex items-center gap-1.5 text-[11px] nw-num min-w-0"
+                      style={{ color: 'var(--nw-muted)' }}
+                    >
+                      {activeTab === 'all' && (
+                        <>
+                          <SourceAvatar src={srcAvatar} name={srcName} size={13} />
+                          <span className="truncate">{srcName}</span>
+                        </>
+                      )}
+                      {authorHint && (
+                        <>
+                          {activeTab === 'all' && <span>·</span>}
+                          <span className="truncate">{authorHint}</span>
+                        </>
+                      )}
+                      {heatText && relTime && (
+                        <>
+                          {(activeTab === 'all' || authorHint) && <span>·</span>}
+                          <span className="shrink-0">{relTime}</span>
+                        </>
+                      )}
+                    </div>
+                  )}
                 </div>
 
-                {heatText && (
-                  <span
-                    className="shrink-0 pt-0.5 text-[11px] font-medium nw-num text-right"
-                    style={{ color: 'var(--nw-muted)' }}
-                  >
-                    {heatText}
-                  </span>
-                )}
+                <span
+                  className="shrink-0 pt-0.5 text-[11px] font-medium nw-num text-right"
+                  style={{ color: 'var(--nw-muted)' }}
+                >
+                  {heatText || relTime}
+                </span>
               </>
             );
 

@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T10:10:48.714Z",
+  "updatedAt": "2026-12-19T10:28:31.746Z",
   "sourceId": "src-sspai",
   "items": [
     {
@@ -21,7 +21,7 @@
       "sourceType": "hotrank",
       "heatLabel": "15 赞 · 2 评",
       "popularityScore": 760,
-      "publishedAt": "2026-12-19T10:10:52.901Z"
+      "publishedAt": "2026-12-19T10:28:36.298Z"
     },
     {
       "id": "src-sspai-6d3fd4769618",
@@ -41,7 +41,7 @@
       "sourceType": "hotrank",
       "heatLabel": "14 赞 · 5 评",
       "popularityScore": 840,
-      "publishedAt": "2026-12-19T10:10:52.901Z"
+      "publishedAt": "2026-12-19T10:28:36.298Z"
     },
     {
       "id": "src-sspai-e76577ad89ee",
@@ -61,7 +61,7 @@
       "sourceType": "hotrank",
       "heatLabel": "17 赞 · 19 评",
       "popularityScore": 1440,
-      "publishedAt": "2026-12-19T10:10:52.901Z"
+      "publishedAt": "2026-12-19T10:28:36.298Z"
     },
     {
       "id": "src-sspai-7f6221647e4c",
@@ -81,7 +81,7 @@
       "sourceType": "hotrank",
       "heatLabel": "10 赞 · 1 评",
       "popularityScore": 560,
-      "publishedAt": "2026-12-19T10:10:52.901Z"
+      "publishedAt": "2026-12-19T10:28:36.298Z"
     },
     {
       "id": "src-sspai-f12168723240",
@@ -101,7 +101,7 @@
       "sourceType": "hotrank",
       "heatLabel": "3 赞 · 3 评",
       "popularityScore": 480,
-      "publishedAt": "2026-12-19T10:10:52.901Z"
+      "publishedAt": "2026-12-19T10:28:36.298Z"
     },
     {
       "id": "src-sspai-786954114c00",
@@ -121,7 +121,7 @@
       "sourceType": "hotrank",
       "heatLabel": "17 赞 · 6 评",
       "popularityScore": 860,
-      "publishedAt": "2026-12-19T10:10:52.901Z"
+      "publishedAt": "2026-12-19T10:28:36.298Z"
     },
     {
       "id": "src-sspai-455f98909c17",
@@ -141,7 +141,7 @@
       "sourceType": "hotrank",
       "heatLabel": "33 赞 · 13 评",
       "popularityScore": 1440,
-      "publishedAt": "2026-12-19T10:10:52.901Z"
+      "publishedAt": "2026-12-19T10:28:36.298Z"
     },
     {
       "id": "src-sspai-e1f1f50102dd",
@@ -161,7 +161,7 @@
       "sourceType": "hotrank",
       "heatLabel": "15 赞 · 4 评",
       "popularityScore": 700,
-      "publishedAt": "2026-12-19T10:10:52.901Z"
+      "publishedAt": "2026-12-19T10:28:36.298Z"
     },
     {
       "id": "src-sspai-de3432d95105",
@@ -181,7 +181,7 @@
       "sourceType": "hotrank",
       "heatLabel": "1 赞 · 2 评",
       "popularityScore": 320,
-      "publishedAt": "2026-12-19T10:10:52.901Z"
+      "publishedAt": "2026-12-19T10:28:36.298Z"
     },
     {
       "id": "src-sspai-89076f89c124",
@@ -201,7 +201,7 @@
       "sourceType": "hotrank",
       "heatLabel": "20 赞 · 7 评",
       "popularityScore": 880,
-      "publishedAt": "2026-12-19T10:10:52.901Z"
+      "publishedAt": "2026-12-19T10:28:36.298Z"
     }
   ]
 }

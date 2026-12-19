@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T10:10:48.714Z",
+  "updatedAt": "2026-12-19T10:28:31.746Z",
   "sourceId": "src-juejin",
   "items": [
     {
@@ -9,7 +9,7 @@
       "sourceId": "src-juejin",
       "rank": 1,
       "title": "同时跑 4 个 AI Agent 后，我才发现最先不够用的是屏幕",
-      "summary": "",
+      "summary": "作者 有来技术",
       "sources": [
         {
           "id": "src-juejin",
@@ -19,9 +19,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "963 热度",
-      "popularityScore": 963,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
+      "heatLabel": "972 热度",
+      "popularityScore": 972,
+      "publishedAt": "2026-12-19T10:28:37.461Z"
     },
     {
       "id": "src-juejin-a49b4b68e56a",
@@ -29,7 +29,7 @@
       "sourceId": "src-juejin",
       "rank": 2,
       "title": "Prompt、Context、Harness 之后，Goal Engineering 为什么成了新顶层？",
-      "summary": "",
+      "summary": "作者 FatMii",
       "sources": [
         {
           "id": "src-juejin",
@@ -39,9 +39,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "846 热度",
-      "popularityScore": 846,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
+      "heatLabel": "855 热度",
+      "popularityScore": 855,
+      "publishedAt": "2026-12-19T10:28:37.461Z"
     },
     {
       "id": "src-juejin-25ff2521034a",
@@ -49,7 +49,7 @@
       "sourceId": "src-juejin",
       "rank": 3,
       "title": "GPT-6.3 封神视频被打假：AI 圈最厉害的技术是剪辑",
-      "summary": "",
+      "summary": "作者 ENCI",
       "sources": [
         {
           "id": "src-juejin",
@@ -59,9 +59,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "450 热度",
-      "popularityScore": 450,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
+      "heatLabel": "459 热度",
+      "popularityScore": 459,
+      "publishedAt": "2026-12-19T10:28:37.461Z"
     },
     {
       "id": "src-juejin-76a1135abf32",
@@ -69,7 +69,7 @@
       "sourceId": "src-juejin",
       "rank": 4,
       "title": "静态 UI 已死：把这 13 个动效仓库交给你的智能体",
-      "summary": "",
+      "summary": "作者 怕浪猫",
       "sources": [
         {
           "id": "src-juejin",
@@ -79,9 +79,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "261 热度",
-      "popularityScore": 261,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
+      "heatLabel": "270 热度",
+      "popularityScore": 270,
+      "publishedAt": "2026-12-19T10:28:37.461Z"
     },
     {
       "id": "src-juejin-ea09bfc5ed40",
@@ -89,7 +89,7 @@
       "sourceId": "src-juejin",
       "rank": 5,
       "title": "万字详解企业级 RAG 系统架构",
-      "summary": "",
+      "summary": "作者 去伪存真",
       "sources": [
         {
           "id": "src-juejin",
@@ -99,9 +99,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "261 热度",
-      "popularityScore": 261,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
+      "heatLabel": "270 热度",
+      "popularityScore": 270,
+      "publishedAt": "2026-12-19T10:28:37.461Z"
     },
     {
       "id": "src-juejin-a46f4731d2e2",
@@ -109,7 +109,7 @@
       "sourceId": "src-juejin",
       "rank": 6,
       "title": "2027：AI 迎来十倍加速",
-      "summary": "",
+      "summary": "作者 XiaoLei_Liu",
       "sources": [
         {
           "id": "src-juejin",
@@ -119,9 +119,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "243 热度",
-      "popularityScore": 243,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
+      "heatLabel": "261 热度",
+      "popularityScore": 261,
+      "publishedAt": "2026-12-19T10:28:37.461Z"
     },
     {
       "id": "src-juejin-d8f4bb35e80c",
@@ -129,7 +129,7 @@
       "sourceId": "src-juejin",
       "rank": 7,
       "title": "Node.js手搓本地RAG，看懂检索增强生成完整链路",
-      "summary": "",
+      "summary": "作者 Eleven_XDY",
       "sources": [
         {
           "id": "src-juejin",
@@ -141,7 +141,7 @@
       "sourceType": "hotrank",
       "heatLabel": "243 热度",
       "popularityScore": 243,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
+      "publishedAt": "2026-12-19T10:28:37.461Z"
     },
     {
       "id": "src-juejin-f337b2997d21",
@@ -149,7 +149,7 @@
       "sourceId": "src-juejin",
       "rank": 8,
       "title": "Flutter 重构 iOS PlatformView： UIKit 合成逻辑重新拆分",
-      "summary": "",
+      "summary": "作者 恋猫de小郭",
       "sources": [
         {
           "id": "src-juejin",
@@ -159,37 +159,17 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "225 热度",
-      "popularityScore": 225,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
-    },
-    {
-      "id": "src-juejin-66b0b15670fa",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 9,
-      "title": "一个购物车，藏着 JavaScript 的 9 个设计取舍",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7719719911371718683"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "216 热度",
-      "popularityScore": 216,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
+      "heatLabel": "234 热度",
+      "popularityScore": 234,
+      "publishedAt": "2026-12-19T10:28:37.461Z"
     },
     {
       "id": "src-juejin-10b415e252b4",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 10,
+      "rank": 9,
       "title": "RAG 到底怎么工作？从 Embedding 到生成答案，一次讲透",
-      "summary": "",
+      "summary": "作者 17coding",
       "sources": [
         {
           "id": "src-juejin",
@@ -201,35 +181,15 @@
       "sourceType": "hotrank",
       "heatLabel": "207 热度",
       "popularityScore": 207,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
-    },
-    {
-      "id": "src-juejin-90268e20aca1",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 11,
-      "title": "Spring Boot 4 + Redis 缓存实战：别让 @Cacheable 成为线上事故的放大器",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7719699166540873764"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "207 热度",
-      "popularityScore": 207,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
+      "publishedAt": "2026-12-19T10:28:37.461Z"
     },
     {
       "id": "src-juejin-5d76293436f2",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 12,
+      "rank": 10,
       "title": "Pi 架构设计：一个成熟 Agent Harness 是如何分层与解耦的",
-      "summary": "",
+      "summary": "作者 Cosolar",
       "sources": [
         {
           "id": "src-juejin",
@@ -239,17 +199,37 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
+      "heatLabel": "207 热度",
+      "popularityScore": 207,
+      "publishedAt": "2026-12-19T10:28:37.461Z"
+    },
+    {
+      "id": "src-juejin-5e2a9daa3d3a",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 11,
+      "title": "终于有国产 Flash 模型能直接生成 3D 和视频了",
+      "summary": "作者 苍何",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7719770507373150248"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
       "heatLabel": "198 热度",
       "popularityScore": 198,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
+      "publishedAt": "2026-12-19T10:28:37.461Z"
     },
     {
       "id": "src-juejin-0f139193dfdd",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 13,
+      "rank": 12,
       "title": "港大开源 Game-Anything，把想学的知识做成小游戏",
-      "summary": "",
+      "summary": "作者 Moment",
       "sources": [
         {
           "id": "src-juejin",
@@ -261,35 +241,15 @@
       "sourceType": "hotrank",
       "heatLabel": "189 热度",
       "popularityScore": 189,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
-    },
-    {
-      "id": "src-juejin-5e2a9daa3d3a",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 14,
-      "title": "终于有国产 Flash 模型能直接生成 3D 和视频了",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7719770507373150248"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "189 热度",
-      "popularityScore": 189,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
+      "publishedAt": "2026-12-19T10:28:37.461Z"
     },
     {
       "id": "src-juejin-b84fb014b628",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 15,
+      "rank": 13,
       "title": "只改 4 行代码让选中提速 96%，但页面依然卡了 1 秒——一次真实的 Vue 性能排查",
-      "summary": "",
+      "summary": "作者 parade岁月",
       "sources": [
         {
           "id": "src-juejin",
@@ -299,17 +259,17 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "180 热度",
-      "popularityScore": 180,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
+      "heatLabel": "189 热度",
+      "popularityScore": 189,
+      "publishedAt": "2026-12-19T10:28:37.461Z"
     },
     {
       "id": "src-juejin-108ee501916f",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 16,
+      "rank": 14,
       "title": "我给刚装好的家，做了个能捧在手心里的 3D 版",
-      "summary": "",
+      "summary": "作者 小帅不太帅",
       "sources": [
         {
           "id": "src-juejin",
@@ -319,17 +279,17 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "171 热度",
-      "popularityScore": 171,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
+      "heatLabel": "180 热度",
+      "popularityScore": 180,
+      "publishedAt": "2026-12-19T10:28:37.461Z"
     },
     {
       "id": "src-juejin-be876dfe6b63",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 17,
+      "rank": 15,
       "title": "Android 架构设计：为什么不应该在 ViewModel 中使用 callbackFlow？",
-      "summary": "",
+      "summary": "作者 潜龙勿用之化骨龙",
       "sources": [
         {
           "id": "src-juejin",
@@ -341,15 +301,15 @@
       "sourceType": "hotrank",
       "heatLabel": "171 热度",
       "popularityScore": 171,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
+      "publishedAt": "2026-12-19T10:28:37.461Z"
     },
     {
       "id": "src-juejin-cbf4d9e5f4a9",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 18,
+      "rank": 16,
       "title": "估值 75 亿美元的 Jev，才 3 个月就不火了？",
-      "summary": "",
+      "summary": "作者 蝎子莱莱爱打怪",
       "sources": [
         {
           "id": "src-juejin",
@@ -359,17 +319,37 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
+      "heatLabel": "171 热度",
+      "popularityScore": 171,
+      "publishedAt": "2026-12-19T10:28:37.461Z"
+    },
+    {
+      "id": "src-juejin-f7f32e2a862e",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 17,
+      "title": "AI 写代码越来越快，我反而更需要统一的架构：开源 kdev，让四端代码长成一个样",
+      "summary": "作者 麦客奥德彪",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7720206324656357410"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
       "heatLabel": "162 热度",
       "popularityScore": 162,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
+      "publishedAt": "2026-12-19T10:28:37.461Z"
     },
     {
       "id": "src-juejin-70056f1a24a0",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 19,
+      "rank": 18,
       "title": "想做京东 App 里那种下拉筛选？ux-dropdown 可以直接拿来用",
-      "summary": "",
+      "summary": "作者 前端梦工厂",
       "sources": [
         {
           "id": "src-juejin",
@@ -381,15 +361,15 @@
       "sourceType": "hotrank",
       "heatLabel": "162 热度",
       "popularityScore": 162,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
+      "publishedAt": "2026-12-19T10:28:37.461Z"
     },
     {
       "id": "src-juejin-0f465a537da3",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 20,
+      "rank": 19,
       "title": "qiankun 3.0：面向现代浏览器的微前端运行时",
-      "summary": "",
+      "summary": "作者 Kuitos",
       "sources": [
         {
           "id": "src-juejin",
@@ -401,15 +381,15 @@
       "sourceType": "hotrank",
       "heatLabel": "162 热度",
       "popularityScore": 162,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
+      "publishedAt": "2026-12-19T10:28:37.461Z"
     },
     {
       "id": "src-juejin-fa7d237cec5d",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 21,
+      "rank": 20,
       "title": "前端做 AI 应用，90% 的人卡在流式渲染这一关",
-      "summary": "",
+      "summary": "作者 Cosolar",
       "sources": [
         {
           "id": "src-juejin",
@@ -421,87 +401,7 @@
       "sourceType": "hotrank",
       "heatLabel": "162 热度",
       "popularityScore": 162,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
-    },
-    {
-      "id": "src-juejin-710262f97791",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 22,
-      "title": "从 ¥4.80 到 ¥0.024，差价 200 倍：彻底讲透大模型计费里的输入、输出与缓存命中",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7719818138444103720"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "153 热度",
-      "popularityScore": 153,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
-    },
-    {
-      "id": "src-juejin-48ff0c6f89a9",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 23,
-      "title": "告别配置地狱：用 Magpie 一站式搞定所有 AI Agent 的模型与订阅",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7719714858833084425"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "153 热度",
-      "popularityScore": 153,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
-    },
-    {
-      "id": "src-juejin-19ad3e26c685",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 24,
-      "title": "前端大文件上传别再直接 `new FormData` 了：分片、秒传、断点续传一次讲透",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7719736821846163497"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "144 热度",
-      "popularityScore": 144,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
-    },
-    {
-      "id": "src-juejin-5feaa4de318a",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 25,
-      "title": "为什么setState之后读到的还是旧值，一文让你了解React中setState",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7719714858832461833"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "144 热度",
-      "popularityScore": 144,
-      "publishedAt": "2026-12-19T10:10:54.097Z"
+      "publishedAt": "2026-12-19T10:28:37.461Z"
     }
   ]
 }

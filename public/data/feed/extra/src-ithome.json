@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T10:10:48.714Z",
+  "updatedAt": "2026-12-19T10:28:31.746Z",
   "sourceId": "src-ithome",
   "items": [
     {
@@ -19,9 +19,8 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "heatLabel": "热榜 #1",
       "popularityScore": 3100,
-      "publishedAt": "2026-12-19T10:10:53.313Z"
+      "publishedAt": "2026-12-19T10:28:36.667Z"
     },
     {
       "id": "src-ithome-e732d1804371",
@@ -39,9 +38,8 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "heatLabel": "热榜 #2",
       "popularityScore": 3000,
-      "publishedAt": "2026-12-19T10:10:53.313Z"
+      "publishedAt": "2026-12-19T10:28:36.667Z"
     },
     {
       "id": "src-ithome-f606272e888d",
@@ -59,9 +57,8 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "heatLabel": "热榜 #3",
       "popularityScore": 2900,
-      "publishedAt": "2026-12-19T10:10:53.313Z"
+      "publishedAt": "2026-12-19T10:28:36.667Z"
     },
     {
       "id": "src-ithome-44fb8ff55d3d",
@@ -79,9 +76,8 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "heatLabel": "热榜 #4",
       "popularityScore": 2800,
-      "publishedAt": "2026-12-19T10:10:53.313Z"
+      "publishedAt": "2026-12-19T10:28:36.667Z"
     },
     {
       "id": "src-ithome-e519aa8e2eba",
@@ -99,9 +95,8 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "heatLabel": "热榜 #5",
       "popularityScore": 2700,
-      "publishedAt": "2026-12-19T10:10:53.313Z"
+      "publishedAt": "2026-12-19T10:28:36.667Z"
     },
     {
       "id": "src-ithome-9fac53b5fb8f",
@@ -119,9 +114,8 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "heatLabel": "热榜 #6",
       "popularityScore": 2600,
-      "publishedAt": "2026-12-19T10:10:53.313Z"
+      "publishedAt": "2026-12-19T10:28:36.667Z"
     },
     {
       "id": "src-ithome-f18d8d6e6e2c",
@@ -139,9 +133,8 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "heatLabel": "热榜 #7",
       "popularityScore": 2500,
-      "publishedAt": "2026-12-19T10:10:53.313Z"
+      "publishedAt": "2026-12-19T10:28:36.667Z"
     },
     {
       "id": "src-ithome-3c70c5d6b7e9",
@@ -159,9 +152,8 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "heatLabel": "热榜 #8",
       "popularityScore": 2400,
-      "publishedAt": "2026-12-19T10:10:53.313Z"
+      "publishedAt": "2026-12-19T10:28:36.667Z"
     },
     {
       "id": "src-ithome-d99f6ef2f1a3",
@@ -179,9 +171,8 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "heatLabel": "热榜 #9",
       "popularityScore": 2300,
-      "publishedAt": "2026-12-19T10:10:53.313Z"
+      "publishedAt": "2026-12-19T10:28:36.667Z"
     },
     {
       "id": "src-ithome-4e83a9c051e6",
@@ -199,9 +190,8 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "heatLabel": "热榜 #10",
       "popularityScore": 2200,
-      "publishedAt": "2026-12-19T10:10:53.313Z"
+      "publishedAt": "2026-12-19T10:28:36.667Z"
     },
     {
       "id": "src-ithome-410cc8955ef3",
@@ -219,9 +209,8 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "heatLabel": "热榜 #11",
       "popularityScore": 2100,
-      "publishedAt": "2026-12-19T10:10:53.313Z"
+      "publishedAt": "2026-12-19T10:28:36.667Z"
     },
     {
       "id": "src-ithome-4a1a676c091b",
@@ -239,9 +228,8 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "heatLabel": "热榜 #12",
       "popularityScore": 2000,
-      "publishedAt": "2026-12-19T10:10:53.313Z"
+      "publishedAt": "2026-12-19T10:28:36.667Z"
     }
   ]
 }
