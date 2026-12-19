@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T14:07:52.828Z",
+  "updatedAt": "2026-12-19T18:23:38.414Z",
   "archives": [],
   "items": [
     {
@@ -514,7 +514,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 3100,
-      "publishedAt": "2026-12-19T14:07:54.550Z"
+      "publishedAt": "2026-12-19T18:23:41.047Z"
     },
     {
       "id": "src-52pojie-5f7f4074abf4",
@@ -533,32 +533,13 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 3000,
-      "publishedAt": "2026-12-19T14:07:54.550Z"
-    },
-    {
-      "id": "src-52pojie-1d7dbc727f53",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 3,
-      "title": "PDF工具箱合并分割压缩转换文档图片水印等功能不到1M",
-      "summary": "作者 vov5601",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 2900,
-      "publishedAt": "2026-12-19T14:07:54.550Z"
+      "publishedAt": "2026-12-19T18:23:41.047Z"
     },
     {
       "id": "src-52pojie-d6afe0a0ae84",
       "category": "news",
       "sourceId": "src-52pojie",
-      "rank": 4,
+      "rank": 3,
       "title": "手机自动点击器 v2.2",
       "summary": "作者 caoyisheng",
       "sources": [
@@ -570,14 +551,14 @@
       ],
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2800,
-      "publishedAt": "2026-12-19T14:07:54.550Z"
+      "popularityScore": 2900,
+      "publishedAt": "2026-12-19T18:23:41.047Z"
     },
     {
       "id": "src-52pojie-ebb3a7b86a5d",
       "category": "news",
       "sourceId": "src-52pojie",
-      "rank": 5,
+      "rank": 4,
       "title": "VMProtect Ultimate3.12.0.2889",
       "summary": "作者 1241039461",
       "sources": [
@@ -589,14 +570,14 @@
       ],
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2700,
-      "publishedAt": "2026-12-19T14:07:54.550Z"
+      "popularityScore": 2800,
+      "publishedAt": "2026-12-19T18:23:41.047Z"
     },
     {
       "id": "src-52pojie-cc95098b4a46",
       "category": "news",
       "sourceId": "src-52pojie",
-      "rank": 6,
+      "rank": 5,
       "title": "一款轻量运维小工具",
       "summary": "作者 hfol85",
       "sources": [
@@ -608,14 +589,14 @@
       ],
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2600,
-      "publishedAt": "2026-12-19T14:07:54.550Z"
+      "popularityScore": 2700,
+      "publishedAt": "2026-12-19T18:23:41.047Z"
     },
     {
       "id": "src-52pojie-2453e2b2bced",
       "category": "news",
       "sourceId": "src-52pojie",
-      "rank": 7,
+      "rank": 6,
       "title": "C盘清理助手v3",
       "summary": "作者 SevenAge",
       "sources": [
@@ -627,14 +608,14 @@
       ],
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2500,
-      "publishedAt": "2026-12-19T14:07:54.550Z"
+      "popularityScore": 2600,
+      "publishedAt": "2026-12-19T18:23:41.047Z"
     },
     {
       "id": "src-52pojie-b7794f131016",
       "category": "news",
       "sourceId": "src-52pojie",
-      "rank": 8,
+      "rank": 7,
       "title": "青蛙截图OCR v1.2.0 - 截图/标注/OCR/翻译/长截图/录屏，700KB 单文件",
       "summary": "作者 淹死的青蛙",
       "sources": [
@@ -646,14 +627,14 @@
       ],
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2400,
-      "publishedAt": "2026-12-19T14:07:54.550Z"
+      "popularityScore": 2500,
+      "publishedAt": "2026-12-19T18:23:41.047Z"
     },
     {
       "id": "src-52pojie-ed9b758dc46d",
       "category": "news",
       "sourceId": "src-52pojie",
-      "rank": 9,
+      "rank": 8,
       "title": "系统优化维护清理工具 MangoDisk v3.0.1",
       "summary": "作者 心开始の未来",
       "sources": [
@@ -665,14 +646,14 @@
       ],
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2300,
-      "publishedAt": "2026-12-19T14:07:54.550Z"
+      "popularityScore": 2400,
+      "publishedAt": "2026-12-19T18:23:41.047Z"
     },
     {
       "id": "src-52pojie-d192cecc5a64",
       "category": "news",
       "sourceId": "src-52pojie",
-      "rank": 10,
+      "rank": 9,
       "title": "重复文件扫描助手 V2.7",
       "summary": "作者 jone1992",
       "sources": [
@@ -684,14 +665,14 @@
       ],
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2200,
-      "publishedAt": "2026-12-19T14:07:54.550Z"
+      "popularityScore": 2300,
+      "publishedAt": "2026-12-19T18:23:41.047Z"
     },
     {
       "id": "src-52pojie-0c7d97cc2ff5",
       "category": "news",
       "sourceId": "src-52pojie",
-      "rank": 11,
+      "rank": 10,
       "title": "万能之安卓遥控windows",
       "summary": "作者 Mainos",
       "sources": [
@@ -703,14 +684,14 @@
       ],
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2100,
-      "publishedAt": "2026-12-19T14:07:54.550Z"
+      "popularityScore": 2200,
+      "publishedAt": "2026-12-19T18:23:41.047Z"
     },
     {
       "id": "src-52pojie-9e84a3153ed2",
       "category": "news",
       "sourceId": "src-52pojie",
-      "rank": 12,
+      "rank": 11,
       "title": "吾爱电脑减肥器-图片-软件-重复-查找-删除 v261213",
       "summary": "作者 稻草人888",
       "sources": [
@@ -722,14 +703,14 @@
       ],
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2000,
-      "publishedAt": "2026-12-19T14:07:54.550Z"
+      "popularityScore": 2100,
+      "publishedAt": "2026-12-19T18:23:41.047Z"
     },
     {
       "id": "src-52pojie-76a21f97b551",
       "category": "news",
       "sourceId": "src-52pojie",
-      "rank": 13,
+      "rank": 12,
       "title": "益友证件照智能处理工具 V1.0.9免安装版",
       "summary": "作者 hrbbuild",
       "sources": [
@@ -741,14 +722,14 @@
       ],
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
-      "popularityScore": 1900,
-      "publishedAt": "2026-12-19T14:07:54.550Z"
+      "popularityScore": 2000,
+      "publishedAt": "2026-12-19T18:23:41.047Z"
     },
     {
       "id": "src-52pojie-94967cef32f4",
       "category": "news",
       "sourceId": "src-52pojie",
-      "rank": 14,
+      "rank": 13,
       "title": "高德地图谷歌版，版本号：17.02.2.2014",
       "summary": "作者 炮崽",
       "sources": [
@@ -760,14 +741,14 @@
       ],
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
-      "popularityScore": 1800,
-      "publishedAt": "2026-12-19T14:07:54.550Z"
+      "popularityScore": 1900,
+      "publishedAt": "2026-12-19T18:23:41.047Z"
     },
     {
       "id": "src-52pojie-1874660c1bcf",
       "category": "news",
       "sourceId": "src-52pojie",
-      "rank": 15,
+      "rank": 14,
       "title": "(更新）拍照图片去底灰漂白工具1.4，优化细节，增加覆盖保存",
       "summary": "作者 chengxin952",
       "sources": [
@@ -779,33 +760,14 @@
       ],
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
-      "popularityScore": 1700,
-      "publishedAt": "2026-12-19T14:07:54.550Z"
-    },
-    {
-      "id": "src-52pojie-50a602050ac6",
-      "category": "news",
-      "sourceId": "src-52pojie",
-      "rank": 16,
-      "title": "百度网盘 8.11.2.101 绿色版",
-      "summary": "作者 xjzhangjun",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 1600,
-      "publishedAt": "2026-12-19T14:07:54.550Z"
+      "popularityScore": 1800,
+      "publishedAt": "2026-12-19T18:23:41.047Z"
     },
     {
       "id": "src-52pojie-8840e8a6408b",
       "category": "news",
       "sourceId": "src-52pojie",
-      "rank": 17,
+      "rank": 15,
       "title": "千千静听 TTPlayer 5.7.9 社区绿色典藏版(2026.11.28)",
       "summary": "作者 映梓",
       "sources": [
@@ -817,14 +779,14 @@
       ],
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
-      "popularityScore": 1400,
-      "publishedAt": "2026-12-19T14:07:54.550Z"
+      "popularityScore": 1600,
+      "publishedAt": "2026-12-19T18:23:41.047Z"
     },
     {
       "id": "src-52pojie-88b347dbb4c7",
       "category": "news",
       "sourceId": "src-52pojie",
-      "rank": 18,
+      "rank": 16,
       "title": "微信 4.2.1.11 防撤回实测：(B) 单字节补丁 + 提示后缀「已阻止」完整推导",
       "summary": "作者 aakk007",
       "sources": [
@@ -836,14 +798,14 @@
       ],
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
-      "popularityScore": 1300,
-      "publishedAt": "2026-12-19T14:07:54.550Z"
+      "popularityScore": 1500,
+      "publishedAt": "2026-12-19T18:23:41.047Z"
     },
     {
       "id": "src-52pojie-5c6a5483660d",
       "category": "news",
       "sourceId": "src-52pojie",
-      "rank": 19,
+      "rank": 17,
       "title": "红果短剧谷歌版，版本号：7.4.7.68",
       "summary": "作者 炮崽",
       "sources": [
@@ -855,16 +817,54 @@
       ],
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
-      "popularityScore": 1200,
-      "publishedAt": "2026-12-19T14:07:54.550Z"
+      "popularityScore": 1400,
+      "publishedAt": "2026-12-19T18:23:41.047Z"
     },
     {
-      "id": "src-52pojie-8039a37becef",
+      "id": "src-52pojie-0d6b8d97bbc4",
+      "category": "news",
+      "sourceId": "src-52pojie",
+      "rank": 18,
+      "title": "背单词APP V1.6 翻卡、跟读、听写、标记错词本",
+      "summary": "作者 chenhuxiang",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 1300,
+      "publishedAt": "2026-12-19T18:23:41.047Z"
+    },
+    {
+      "id": "src-52pojie-77e01d1da19d",
+      "category": "news",
+      "sourceId": "src-52pojie",
+      "rank": 19,
+      "title": "软件一键改名工具1.5.3",
+      "summary": "作者 jone1992",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 1200,
+      "publishedAt": "2026-12-19T18:23:41.047Z"
+    },
+    {
+      "id": "src-52pojie-c63e6dd5416a",
       "category": "news",
       "sourceId": "src-52pojie",
       "rank": 20,
-      "title": "Claude Code WIN7便携版 优化显示 自由配置第三方API",
-      "summary": "作者 LLJ杰",
+      "title": "QuickReplay 1.5.5 海康大华监控查看回放工具",
+      "summary": "作者 koogg",
       "sources": [
         {
           "id": "src-52pojie",
@@ -875,7 +875,7 @@
       "sourceAvatar": "/icons/sources/52pojie.svg",
       "sourceType": "hotrank",
       "popularityScore": 1100,
-      "publishedAt": "2026-12-19T14:07:54.550Z"
+      "publishedAt": "2026-12-19T18:23:41.047Z"
     },
     {
       "id": "rss-rss-landian-6498d388b994",
@@ -1256,7 +1256,7 @@
       "sourceType": "hotrank",
       "heatLabel": "15 赞 · 2 评",
       "popularityScore": 760,
-      "publishedAt": "2026-12-19T14:07:55.473Z"
+      "publishedAt": "2026-12-19T18:23:43.402Z"
     },
     {
       "id": "src-sspai-6d3fd4769618",
@@ -1276,7 +1276,7 @@
       "sourceType": "hotrank",
       "heatLabel": "14 赞 · 5 评",
       "popularityScore": 840,
-      "publishedAt": "2026-12-19T14:07:55.473Z"
+      "publishedAt": "2026-12-19T18:23:43.402Z"
     },
     {
       "id": "src-sspai-e76577ad89ee",
@@ -1296,7 +1296,7 @@
       "sourceType": "hotrank",
       "heatLabel": "17 赞 · 19 评",
       "popularityScore": 1440,
-      "publishedAt": "2026-12-19T14:07:55.473Z"
+      "publishedAt": "2026-12-19T18:23:43.402Z"
     },
     {
       "id": "src-sspai-7f6221647e4c",
@@ -1316,7 +1316,7 @@
       "sourceType": "hotrank",
       "heatLabel": "10 赞 · 1 评",
       "popularityScore": 560,
-      "publishedAt": "2026-12-19T14:07:55.473Z"
+      "publishedAt": "2026-12-19T18:23:43.402Z"
     },
     {
       "id": "src-sspai-f12168723240",
@@ -1334,9 +1334,9 @@
       ],
       "sourceAvatar": "/icons/sources/sspai.png",
       "sourceType": "hotrank",
-      "heatLabel": "4 赞 · 3 评",
-      "popularityScore": 500,
-      "publishedAt": "2026-12-19T14:07:55.473Z"
+      "heatLabel": "5 赞 · 3 评",
+      "popularityScore": 520,
+      "publishedAt": "2026-12-19T18:23:43.402Z"
     },
     {
       "id": "src-sspai-786954114c00",
@@ -1356,7 +1356,7 @@
       "sourceType": "hotrank",
       "heatLabel": "17 赞 · 6 评",
       "popularityScore": 860,
-      "publishedAt": "2026-12-19T14:07:55.473Z"
+      "publishedAt": "2026-12-19T18:23:43.402Z"
     },
     {
       "id": "src-sspai-455f98909c17",
@@ -1376,7 +1376,7 @@
       "sourceType": "hotrank",
       "heatLabel": "34 赞 · 13 评",
       "popularityScore": 1460,
-      "publishedAt": "2026-12-19T14:07:55.473Z"
+      "publishedAt": "2026-12-19T18:23:43.402Z"
     },
     {
       "id": "src-sspai-e1f1f50102dd",
@@ -1396,7 +1396,7 @@
       "sourceType": "hotrank",
       "heatLabel": "15 赞 · 4 评",
       "popularityScore": 700,
-      "publishedAt": "2026-12-19T14:07:55.473Z"
+      "publishedAt": "2026-12-19T18:23:43.402Z"
     },
     {
       "id": "src-sspai-de3432d95105",
@@ -1416,7 +1416,7 @@
       "sourceType": "hotrank",
       "heatLabel": "1 赞 · 2 评",
       "popularityScore": 320,
-      "publishedAt": "2026-12-19T14:07:55.473Z"
+      "publishedAt": "2026-12-19T18:23:43.402Z"
     },
     {
       "id": "src-sspai-89076f89c124",
@@ -1436,7 +1436,7 @@
       "sourceType": "hotrank",
       "heatLabel": "20 赞 · 7 评",
       "popularityScore": 880,
-      "publishedAt": "2026-12-19T14:07:55.473Z"
+      "publishedAt": "2026-12-19T18:23:43.402Z"
     }
   ]
 }

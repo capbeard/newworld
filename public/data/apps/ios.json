@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T14:07:12.826Z",
+  "updatedAt": "2026-12-19T18:22:59.504Z",
   "items": [
     {
       "canonicalId": "com.local.STV",
@@ -24,7 +24,7 @@
       "latestVersion": "1.0.36",
       "versionDate": "2026-12-16T11:47:10Z",
       "updatedAt": "2026-12-16T11:47:10Z",
-      "stars": 1151
+      "stars": 1157
     },
     {
       "canonicalId": "com.capbeard.ipasource.a54731037-hg-ios",
@@ -63,15 +63,15 @@
           "kind": "official",
           "label": "GitHub Releases",
           "url": "https://github.com/juzinailao/XMGO/releases/download/v0.1.0/XMGO.ipa",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "sizeBytes": 27988910,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-12-08T01:51:22Z"
+          "releasedAt": "2026-12-19T12:01:39Z"
         }
       ],
-      "latestVersion": "0.1.0",
-      "versionDate": "2026-12-08T01:51:22Z",
-      "updatedAt": "2026-12-08T01:51:22Z",
+      "latestVersion": "0.1.1",
+      "versionDate": "2026-12-19T12:01:39Z",
+      "updatedAt": "2026-12-19T12:01:39Z",
       "stars": 300
     },
     {
@@ -96,7 +96,7 @@
       "latestVersion": "0.12.3",
       "versionDate": "2026-12-16T10:44:20Z",
       "updatedAt": "2026-12-16T10:44:20Z",
-      "stars": 3165
+      "stars": 3174
     },
     {
       "canonicalId": "com.capbeard.ipasource.gideonsenku-relay",
@@ -144,7 +144,7 @@
       "latestVersion": "1.1.1",
       "versionDate": "2026-11-13T16:46:05Z",
       "updatedAt": "2026-11-13T16:46:05Z",
-      "stars": 9998
+      "stars": 10003
     },
     {
       "canonicalId": "com.capbeard.ipasource.gholts-sphere",
@@ -234,12 +234,12 @@
           "version": "alpha",
           "sizeBytes": 1210114859,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-12-19T10:32:22Z"
+          "releasedAt": "2026-12-19T12:16:42Z"
         }
       ],
       "latestVersion": "alpha",
-      "versionDate": "2026-12-19T10:32:22Z",
-      "updatedAt": "2026-12-19T10:32:22Z",
+      "versionDate": "2026-12-19T12:16:42Z",
+      "updatedAt": "2026-12-19T12:16:42Z",
       "stars": 6440
     },
     {
@@ -335,7 +335,7 @@
       "latestVersion": "2.6.0+260",
       "versionDate": "2026-12-05T09:08:01Z",
       "updatedAt": "2026-12-05T09:08:01Z",
-      "stars": 2936
+      "stars": 2940
     },
     {
       "canonicalId": "com.capbeard.ipasource.moontechlab-selene",
@@ -383,7 +383,7 @@
       "latestVersion": "6.0",
       "versionDate": "2026-12-08T08:15:39Z",
       "updatedAt": "2026-12-08T08:15:39Z",
-      "stars": 1373
+      "stars": 1375
     },
     {
       "canonicalId": "com.capbeard.ipasource.lovegaoshi-azusa-player-mobile",
@@ -478,7 +478,7 @@
       "latestVersion": "0.17.4",
       "versionDate": "2026-12-18T10:06:04Z",
       "updatedAt": "2026-12-18T10:06:04Z",
-      "stars": 20273
+      "stars": 20385
     },
     {
       "canonicalId": "com.capbeard.ipasource.ccch1mneyyy-dsh-go",
@@ -502,7 +502,7 @@
       "latestVersion": "2.1.2",
       "versionDate": "2026-12-19T00:58:31Z",
       "updatedAt": "2026-12-19T00:58:31Z",
-      "stars": 64891
+      "stars": 65330
     },
     {
       "canonicalId": "com.capbeard.ipasource.oneapp2020-oneapp",
@@ -541,16 +541,16 @@
           "kind": "official",
           "label": "GitHub Releases",
           "url": "https://github.com/sngxpro3/Getipa/releases/download/v1.3.1/Getipa-unsigned.ipa",
-          "version": "1.5.1",
+          "version": "1.5.4",
           "sizeBytes": 1805174,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-12-19T08:06:02Z"
+          "releasedAt": "2026-12-19T15:30:54Z"
         }
       ],
-      "latestVersion": "1.5.1",
-      "versionDate": "2026-12-19T08:06:02Z",
-      "updatedAt": "2026-12-19T08:06:02Z",
-      "stars": 60
+      "latestVersion": "1.5.4",
+      "versionDate": "2026-12-19T15:30:54Z",
+      "updatedAt": "2026-12-19T15:30:54Z",
+      "stars": 62
     },
     {
       "canonicalId": "com.capbeard.ipasource.owngoal-dev-trollrecorder",
@@ -598,7 +598,7 @@
       "latestVersion": "1.7.1",
       "versionDate": "2026-12-07T20:01:14Z",
       "updatedAt": "2026-12-07T20:01:14Z",
-      "stars": 1903
+      "stars": 1905
     },
     {
       "canonicalId": "com.capbeard.ipasource.margbug01-mydouyin",
@@ -622,7 +622,7 @@
       "latestVersion": "mobile-v0.4.5",
       "versionDate": "2026-12-19T08:40:20Z",
       "updatedAt": "2026-12-19T08:40:20Z",
-      "stars": 5354
+      "stars": 5395
     },
     {
       "canonicalId": "com.capbeard.ipasource.mac-xk-kmusic",
@@ -694,7 +694,7 @@
       "latestVersion": "0.2.5",
       "versionDate": "2026-12-16T08:44:08Z",
       "updatedAt": "2026-12-16T08:44:08Z",
-      "stars": 1356
+      "stars": 1365
     },
     {
       "canonicalId": "ios:dev.huichen.atlas",
@@ -723,7 +723,7 @@
           "status": "ok"
         }
       ],
-      "stars": 290
+      "stars": 291
     },
     {
       "canonicalId": "ios:app.aidoku.Aidoku",
@@ -838,7 +838,7 @@
           "status": "ok"
         }
       ],
-      "stars": 15280
+      "stars": 15282
     },
     {
       "canonicalId": "ios:com.imxieyi.andarium",
@@ -867,7 +867,7 @@
           "status": "ok"
         }
       ],
-      "stars": 3865
+      "stars": 3871
     },
     {
       "canonicalId": "ios:ani.baka",
@@ -896,7 +896,7 @@
           "status": "ok"
         }
       ],
-      "stars": 784
+      "stars": 785
     },
     {
       "canonicalId": "ios:app.anich",
@@ -925,7 +925,7 @@
           "status": "ok"
         }
       ],
-      "stars": 9468
+      "stars": 9474
     },
     {
       "canonicalId": "ios:com.ligg.animeflow",
@@ -954,7 +954,7 @@
           "status": "ok"
         }
       ],
-      "stars": 842
+      "stars": 845
     },
     {
       "canonicalId": "ios:org.animeko.animeko",
@@ -983,7 +983,7 @@
           "status": "ok"
         }
       ],
-      "stars": 22675
+      "stars": 22683
     },
     {
       "canonicalId": "ios:com.christianselig.Apollo",
@@ -1041,7 +1041,7 @@
           "status": "ok"
         }
       ],
-      "stars": 526
+      "stars": 528
     },
     {
       "canonicalId": "ios:io.github.johnny901901901.applesauce",
@@ -1156,7 +1156,7 @@
           "status": "ok"
         }
       ],
-      "stars": 822
+      "stars": 823
     },
     {
       "canonicalId": "ios:com.beans.app",
@@ -1243,7 +1243,7 @@
           "status": "ok"
         }
       ],
-      "stars": 1271
+      "stars": 1275
     },
     {
       "canonicalId": "ios:tv.danmaku.bilianime",
@@ -1301,7 +1301,7 @@
           "status": "ok"
         }
       ],
-      "stars": 96
+      "stars": 97
     },
     {
       "canonicalId": "ios:com.zephyr.breeze",
@@ -1330,7 +1330,7 @@
           "status": "ok"
         }
       ],
-      "stars": 3411
+      "stars": 3412
     },
     {
       "canonicalId": "ios:com.kianuni.Camlo",
@@ -1359,7 +1359,7 @@
           "status": "ok"
         }
       ],
-      "stars": 477
+      "stars": 479
     },
     {
       "canonicalId": "ios:com.hanlinzhou.SameDeviceCarPlayPoC",
@@ -1388,7 +1388,7 @@
           "status": "ok"
         }
       ],
-      "stars": 1843
+      "stars": 1845
     },
     {
       "canonicalId": "ios:com.moffatman.chan",
@@ -1446,7 +1446,7 @@
           "status": "ok"
         }
       ],
-      "stars": 326
+      "stars": 327
     },
     {
       "canonicalId": "ios:com.mengangs.Cloudn",
@@ -1475,7 +1475,7 @@
           "status": "ok"
         }
       ],
-      "stars": 285
+      "stars": 287
     },
     {
       "canonicalId": "ios:com.coolapk.desktop",
@@ -1504,7 +1504,7 @@
           "status": "ok"
         }
       ],
-      "stars": 624
+      "stars": 626
     },
     {
       "canonicalId": "ios:org.d2rmobile.app",
@@ -1562,7 +1562,7 @@
           "status": "ok"
         }
       ],
-      "stars": 605
+      "stars": 606
     },
     {
       "canonicalId": "ios:com.ahmedbafkir.dlipa",
@@ -1678,7 +1678,7 @@
           "status": "ok"
         }
       ],
-      "stars": 570
+      "stars": 574
     },
     {
       "canonicalId": "ios:com.iky.dsmgr",
@@ -1707,7 +1707,7 @@
           "status": "ok"
         }
       ],
-      "stars": 2
+      "stars": 3
     },
     {
       "canonicalId": "ios:com.mafty.dukex",
@@ -1823,7 +1823,7 @@
           "status": "ok"
         }
       ],
-      "stars": 4125
+      "stars": 4126
     },
     {
       "canonicalId": "ios:io.github.emupc.EmuPC",
@@ -1881,7 +1881,7 @@
           "status": "ok"
         }
       ],
-      "stars": 3704
+      "stars": 3707
     },
     {
       "canonicalId": "ios:com.ipaside.escapeos",
@@ -1968,7 +1968,7 @@
           "status": "ok"
         }
       ],
-      "stars": 5432
+      "stars": 5435
     },
     {
       "canonicalId": "ios:nl.jknaapen.fladder",
@@ -2055,7 +2055,7 @@
           "status": "ok"
         }
       ],
-      "stars": 443
+      "stars": 447
     },
     {
       "canonicalId": "ios:me.rrmm.hongguo",
@@ -2084,7 +2084,7 @@
           "status": "ok"
         }
       ],
-      "stars": 232
+      "stars": 233
     },
     {
       "canonicalId": "ios:com.weiranzhang.Hackers",
@@ -2142,7 +2142,7 @@
           "status": "ok"
         }
       ],
-      "stars": 2932
+      "stars": 2935
     },
     {
       "canonicalId": "ios:com.husk.app",
@@ -2229,7 +2229,7 @@
           "status": "ok"
         }
       ],
-      "stars": 589
+      "stars": 590
     },
     {
       "canonicalId": "ios:app.local.iPadn",
@@ -2258,7 +2258,7 @@
           "status": "ok"
         }
       ],
-      "stars": 3671
+      "stars": 3699
     },
     {
       "canonicalId": "ios:novadev.iram-plus",
@@ -2315,7 +2315,7 @@
           "status": "ok"
         }
       ],
-      "stars": 1315
+      "stars": 1323
     },
     {
       "canonicalId": "ios:software.iridium",
@@ -2373,7 +2373,7 @@
           "status": "ok"
         }
       ],
-      "stars": 3458
+      "stars": 3459
     },
     {
       "canonicalId": "ios:app.altriayu.jellume",
@@ -2431,7 +2431,7 @@
           "status": "ok"
         }
       ],
-      "stars": 46500
+      "stars": 46521
     },
     {
       "canonicalId": "ios:com.linkpass.kazumi",
@@ -2547,7 +2547,7 @@
           "status": "ok"
         }
       ],
-      "stars": 486
+      "stars": 507
     },
     {
       "canonicalId": "ios:dev.linuxrunner.app",
@@ -2576,7 +2576,7 @@
           "status": "ok"
         }
       ],
-      "stars": 1667
+      "stars": 1668
     },
     {
       "canonicalId": "ios:com.kdt.livecontainer",
@@ -2605,7 +2605,7 @@
           "status": "ok"
         }
       ],
-      "stars": 15651
+      "stars": 15658
     },
     {
       "canonicalId": "ios:com.chrismack.locus",
@@ -2634,7 +2634,7 @@
           "status": "ok"
         }
       ],
-      "stars": 785
+      "stars": 787
     },
     {
       "canonicalId": "ios:com.llayerlinux.LSX4RuntimeProbe",
@@ -2692,7 +2692,7 @@
           "status": "ok"
         }
       ],
-      "stars": 3511
+      "stars": 3515
     },
     {
       "canonicalId": "ios:com.aoshuang.manicemu",
@@ -2837,7 +2837,7 @@
           "status": "ok"
         }
       ],
-      "stars": 121
+      "stars": 122
     },
     {
       "canonicalId": "ios:org.zhaohe.MiniWatts",
@@ -2866,7 +2866,7 @@
           "status": "ok"
         }
       ],
-      "stars": 666
+      "stars": 671
     },
     {
       "canonicalId": "ios:com.mori.downloader",
@@ -2924,7 +2924,7 @@
           "status": "ok"
         }
       ],
-      "stars": 8706
+      "stars": 8709
     },
     {
       "canonicalId": "ios:org.moviepilot.app",
@@ -3040,7 +3040,7 @@
           "status": "ok"
         }
       ],
-      "stars": 2284
+      "stars": 2285
     },
     {
       "canonicalId": "ios:com.nusanx.studio",
@@ -3098,7 +3098,7 @@
           "status": "ok"
         }
       ],
-      "stars": 5169
+      "stars": 5172
     },
     {
       "canonicalId": "ios:com.verback.YTLite",
@@ -3127,7 +3127,7 @@
           "status": "ok"
         }
       ],
-      "stars": 448
+      "stars": 449
     },
     {
       "canonicalId": "ios:io.nekohasekai.screensharing",
@@ -3329,7 +3329,7 @@
           "status": "ok"
         }
       ],
-      "stars": 22330
+      "stars": 22339
     },
     {
       "canonicalId": "ios:com.duke486.pixez.ipad",
@@ -3416,7 +3416,7 @@
           "status": "ok"
         }
       ],
-      "stars": 927
+      "stars": 929
     },
     {
       "canonicalId": "ios:com.miguel.psx3ios",
@@ -3705,7 +3705,7 @@
           "status": "ok"
         }
       ],
-      "stars": 137
+      "stars": 138
     },
     {
       "canonicalId": "ios:com.lollipopkit.toolbox",
@@ -3734,7 +3734,7 @@
           "status": "ok"
         }
       ],
-      "stars": 9234
+      "stars": 9238
     },
     {
       "canonicalId": "ios:com.shirox.app",
@@ -3763,7 +3763,7 @@
           "status": "ok"
         }
       ],
-      "stars": 83
+      "stars": 84
     },
     {
       "canonicalId": "ios:com.SideStore.SideStore",
@@ -3906,7 +3906,7 @@
           "status": "ok"
         }
       ],
-      "stars": 3592
+      "stars": 3594
     },
     {
       "canonicalId": "ios:app.asxw.s001.ios",
@@ -3935,7 +3935,7 @@
           "status": "ok"
         }
       ],
-      "stars": 127
+      "stars": 128
     },
     {
       "canonicalId": "ios:io.nekohasekai.swipt",
@@ -4080,7 +4080,7 @@
           "status": "ok"
         }
       ],
-      "stars": 6767
+      "stars": 6778
     },
     {
       "canonicalId": "ios:com.hammerandchisel.discord",
@@ -4138,7 +4138,7 @@
           "status": "ok"
         }
       ],
-      "stars": 37402
+      "stars": 37404
     },
     {
       "canonicalId": "ios:com.github.cyrilpeng.veneranext",
@@ -4167,7 +4167,7 @@
           "status": "ok"
         }
       ],
-      "stars": 2951
+      "stars": 2952
     },
     {
       "canonicalId": "ios:io.github.vrcmteam.vrcm",
@@ -4225,7 +4225,7 @@
           "status": "ok"
         }
       ],
-      "stars": 1174
+      "stars": 1182
     },
     {
       "canonicalId": "ios:cz.kolbi.wqfiles",
@@ -4254,7 +4254,7 @@
           "status": "ok"
         }
       ],
-      "stars": 2253
+      "stars": 2262
     },
     {
       "canonicalId": "ios:com.wqguard.app",
@@ -4312,7 +4312,7 @@
           "status": "ok"
         }
       ],
-      "stars": 479
+      "stars": 482
     },
     {
       "canonicalId": "ios:com.zhangfuhao.wqtoolkit",
@@ -4341,7 +4341,7 @@
           "status": "ok"
         }
       ],
-      "stars": 135
+      "stars": 136
     },
     {
       "canonicalId": "ios:com.suversal.wrappin",
@@ -4486,7 +4486,7 @@
           "status": "ok"
         }
       ],
-      "stars": 468
+      "stars": 471
     },
     {
       "canonicalId": "ios:com.ooiua.hongguo.ios",

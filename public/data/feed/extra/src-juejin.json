@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T14:07:52.828Z",
+  "updatedAt": "2026-12-19T18:23:38.414Z",
   "sourceId": "src-juejin",
   "items": [
     {
@@ -20,8 +20,8 @@
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
       "heatLabel": "1K 热度",
-      "popularityScore": 1008,
-      "publishedAt": "2026-12-19T14:07:58.158Z"
+      "popularityScore": 1035,
+      "publishedAt": "2026-12-19T18:23:45.657Z"
     },
     {
       "id": "src-juejin-a49b4b68e56a",
@@ -39,9 +39,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "891 热度",
-      "popularityScore": 891,
-      "publishedAt": "2026-12-19T14:07:58.158Z"
+      "heatLabel": "936 热度",
+      "popularityScore": 936,
+      "publishedAt": "2026-12-19T18:23:45.657Z"
     },
     {
       "id": "src-juejin-25ff2521034a",
@@ -59,9 +59,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "495 热度",
-      "popularityScore": 495,
-      "publishedAt": "2026-12-19T14:07:58.158Z"
+      "heatLabel": "549 热度",
+      "popularityScore": 549,
+      "publishedAt": "2026-12-19T18:23:45.657Z"
     },
     {
       "id": "src-juejin-a46f4731d2e2",
@@ -79,35 +79,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "306 热度",
-      "popularityScore": 306,
-      "publishedAt": "2026-12-19T14:07:58.158Z"
-    },
-    {
-      "id": "src-juejin-76a1135abf32",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 5,
-      "title": "静态 UI 已死：把这 13 个动效仓库交给你的智能体",
-      "summary": "作者 怕浪猫",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7719736821845704745"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "288 热度",
-      "popularityScore": 288,
-      "publishedAt": "2026-12-19T14:07:58.158Z"
+      "heatLabel": "369 热度",
+      "popularityScore": 369,
+      "publishedAt": "2026-12-19T18:23:45.657Z"
     },
     {
       "id": "src-juejin-f337b2997d21",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 6,
+      "rank": 5,
       "title": "Flutter 重构 iOS PlatformView： UIKit 合成逻辑重新拆分",
       "summary": "作者 恋猫de小郭",
       "sources": [
@@ -121,13 +101,13 @@
       "sourceType": "hotrank",
       "heatLabel": "243 热度",
       "popularityScore": 243,
-      "publishedAt": "2026-12-19T14:07:58.158Z"
+      "publishedAt": "2026-12-19T18:23:45.657Z"
     },
     {
       "id": "src-juejin-0f139193dfdd",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 7,
+      "rank": 6,
       "title": "港大开源 Game-Anything，把想学的知识做成小游戏",
       "summary": "作者 Moment",
       "sources": [
@@ -139,35 +119,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "207 热度",
-      "popularityScore": 207,
-      "publishedAt": "2026-12-19T14:07:58.158Z"
-    },
-    {
-      "id": "src-juejin-5e2a9daa3d3a",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 8,
-      "title": "终于有国产 Flash 模型能直接生成 3D 和视频了",
-      "summary": "作者 苍何",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7719770507373150248"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "207 热度",
-      "popularityScore": 207,
-      "publishedAt": "2026-12-19T14:07:58.158Z"
+      "heatLabel": "234 热度",
+      "popularityScore": 234,
+      "publishedAt": "2026-12-19T18:23:45.657Z"
     },
     {
       "id": "src-juejin-cbf4d9e5f4a9",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 9,
+      "rank": 7,
       "title": "估值 75 亿美元的 Jev，才 3 个月就不火了？",
       "summary": "作者 蝎子莱莱爱打怪",
       "sources": [
@@ -179,15 +139,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "189 热度",
-      "popularityScore": 189,
-      "publishedAt": "2026-12-19T14:07:58.158Z"
+      "heatLabel": "225 热度",
+      "popularityScore": 225,
+      "publishedAt": "2026-12-19T18:23:45.657Z"
     },
     {
       "id": "src-juejin-f7f32e2a862e",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 10,
+      "rank": 8,
       "title": "AI 写代码越来越快，我反而更需要统一的架构：开源 kdev，让四端代码长成一个样",
       "summary": "作者 麦客奥德彪",
       "sources": [
@@ -199,15 +159,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "180 热度",
-      "popularityScore": 180,
-      "publishedAt": "2026-12-19T14:07:58.158Z"
+      "heatLabel": "189 热度",
+      "popularityScore": 189,
+      "publishedAt": "2026-12-19T18:23:45.657Z"
     },
     {
       "id": "src-juejin-108ee501916f",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 11,
+      "rank": 9,
       "title": "我给刚装好的家，做了个能捧在手心里的 3D 版",
       "summary": "作者 小帅不太帅",
       "sources": [
@@ -219,15 +179,35 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "180 热度",
-      "popularityScore": 180,
-      "publishedAt": "2026-12-19T14:07:58.158Z"
+      "heatLabel": "189 热度",
+      "popularityScore": 189,
+      "publishedAt": "2026-12-19T18:23:45.657Z"
+    },
+    {
+      "id": "src-juejin-fa7d237cec5d",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 10,
+      "title": "前端做 AI 应用，90% 的人卡在流式渲染这一关",
+      "summary": "作者 Cosolar",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7719961911341056034"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "189 热度",
+      "popularityScore": 189,
+      "publishedAt": "2026-12-19T18:23:45.657Z"
     },
     {
       "id": "src-juejin-70056f1a24a0",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 12,
+      "rank": 11,
       "title": "想做京东 App 里那种下拉筛选？ux-dropdown 可以直接拿来用",
       "summary": "作者 前端梦工厂",
       "sources": [
@@ -239,15 +219,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "171 热度",
-      "popularityScore": 171,
-      "publishedAt": "2026-12-19T14:07:58.158Z"
+      "heatLabel": "180 热度",
+      "popularityScore": 180,
+      "publishedAt": "2026-12-19T18:23:45.657Z"
     },
     {
       "id": "src-juejin-0f465a537da3",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 13,
+      "rank": 12,
       "title": "qiankun 3.0：面向现代浏览器的微前端运行时",
       "summary": "作者 Kuitos",
       "sources": [
@@ -261,33 +241,13 @@
       "sourceType": "hotrank",
       "heatLabel": "171 热度",
       "popularityScore": 171,
-      "publishedAt": "2026-12-19T14:07:58.158Z"
-    },
-    {
-      "id": "src-juejin-fa7d237cec5d",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 14,
-      "title": "前端做 AI 应用，90% 的人卡在流式渲染这一关",
-      "summary": "作者 Cosolar",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7719961911341056034"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "171 热度",
-      "popularityScore": 171,
-      "publishedAt": "2026-12-19T14:07:58.158Z"
+      "publishedAt": "2026-12-19T18:23:45.657Z"
     },
     {
       "id": "src-juejin-710262f97791",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 15,
+      "rank": 13,
       "title": "从 ¥4.80 到 ¥0.024，差价 200 倍：彻底讲透大模型计费里的输入、输出与缓存命中",
       "summary": "作者 程序员_小雨",
       "sources": [
@@ -301,7 +261,47 @@
       "sourceType": "hotrank",
       "heatLabel": "171 热度",
       "popularityScore": 171,
-      "publishedAt": "2026-12-19T14:07:58.158Z"
+      "publishedAt": "2026-12-19T18:23:45.657Z"
+    },
+    {
+      "id": "src-juejin-19ad3e26c685",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 14,
+      "title": "前端大文件上传别再直接 `new FormData` 了：分片、秒传、断点续传一次讲透",
+      "summary": "作者 涛涛ing",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7719736821846163497"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "162 热度",
+      "popularityScore": 162,
+      "publishedAt": "2026-12-19T18:23:45.657Z"
+    },
+    {
+      "id": "src-juejin-15389132862c",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 15,
+      "title": "Skydive 真有 26 倍那么牛：最快档一周只够用 2.7 小时",
+      "summary": "作者 ENCI",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7719736821845983273"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "162 热度",
+      "popularityScore": 162,
+      "publishedAt": "2026-12-19T18:23:45.657Z"
     },
     {
       "id": "src-juejin-f8165a8c3cc1",
@@ -319,55 +319,75 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "144 热度",
-      "popularityScore": 144,
-      "publishedAt": "2026-12-19T14:07:58.158Z"
+      "heatLabel": "153 热度",
+      "popularityScore": 153,
+      "publishedAt": "2026-12-19T18:23:45.657Z"
     },
     {
-      "id": "src-juejin-19ad3e26c685",
+      "id": "src-juejin-e76a4de9933e",
       "category": "news",
       "sourceId": "src-juejin",
       "rank": 17,
-      "title": "前端大文件上传别再直接 `new FormData` 了：分片、秒传、断点续传一次讲透",
-      "summary": "作者 涛涛ing",
+      "title": "从 17 到 88 tok/s：8GB 显卡跑 Qwen4-35B 的 Basalt 部署实录",
+      "summary": "作者 用户660532427558",
       "sources": [
         {
           "id": "src-juejin",
           "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7719736821846163497"
+          "url": "https://juejin.cn/post/7720103820781436970"
         }
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "144 热度",
-      "popularityScore": 144,
-      "publishedAt": "2026-12-19T14:07:58.158Z"
+      "heatLabel": "153 热度",
+      "popularityScore": 153,
+      "publishedAt": "2026-12-19T18:23:45.657Z"
     },
     {
-      "id": "src-juejin-15389132862c",
+      "id": "src-juejin-9d1d602288cc",
       "category": "news",
       "sourceId": "src-juejin",
       "rank": 18,
-      "title": "Skydive 真有 26 倍那么牛：最快档一周只够用 2.7 小时",
-      "summary": "作者 ENCI",
+      "title": "不预测下一个词：JEPA 全景拆解，从 I-JEPA 到 H-JEPA",
+      "summary": "作者 Cosolar",
       "sources": [
         {
           "id": "src-juejin",
           "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7719736821845983273"
+          "url": "https://juejin.cn/post/7720444547286056975"
         }
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
       "heatLabel": "144 热度",
       "popularityScore": 144,
-      "publishedAt": "2026-12-19T14:07:58.158Z"
+      "publishedAt": "2026-12-19T18:23:45.657Z"
+    },
+    {
+      "id": "src-juejin-206e230eb270",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 19,
+      "title": "太强了！狂揽18万Star，Orca这个开源工具同时让多AI Agent组队帮你干活！",
+      "summary": "作者 狂师",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7720133947695530024"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "144 热度",
+      "popularityScore": 144,
+      "publishedAt": "2026-12-19T18:23:45.657Z"
     },
     {
       "id": "src-juejin-216824a3f282",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 19,
+      "rank": 20,
       "title": "Vue3 实现输入框 AI 灰色补全（Ghost Text）：防抖、AbortController 取消与 Tab 采纳",
       "summary": "作者 程序员付杰",
       "sources": [
@@ -381,27 +401,7 @@
       "sourceType": "hotrank",
       "heatLabel": "144 热度",
       "popularityScore": 144,
-      "publishedAt": "2026-12-19T14:07:58.158Z"
-    },
-    {
-      "id": "src-juejin-e76a4de9933e",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 20,
-      "title": "从 17 到 88 tok/s：8GB 显卡跑 Qwen4-35B 的 Basalt 部署实录",
-      "summary": "作者 用户660532427558",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7720103820781436970"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "135 热度",
-      "popularityScore": 135,
-      "publishedAt": "2026-12-19T14:07:58.158Z"
+      "publishedAt": "2026-12-19T18:23:45.657Z"
     }
   ]
 }
