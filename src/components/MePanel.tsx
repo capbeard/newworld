@@ -491,7 +491,7 @@ export default function MePanel() {
     setFavFilter
   );
 
-  const appVersion = siteConfig?.appVersion || '2.2.0';
+  const appVersion = siteConfig?.appVersion || '2.3.0';
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig?.repoUrl);
   const safeGroupUrl = sanitizeHttpsUrl(
     siteConfig?.telegramGroupUrl || siteConfig?.telegramFeedbackUrl

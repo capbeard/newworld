@@ -31,6 +31,7 @@ import {
   savePrefs,
   toggleFavorite
 } from '@/lib/storage';
+import { formatGitHubStars } from '@/lib/format';
 import { formatRelativeTime } from '@/lib/time';
 import { useSwipeNavigation } from '@/lib/useSwipeTabs';
 import { sanitizeHttpsUrl } from '@/lib/url';
@@ -53,13 +54,6 @@ const OnboardingModal = lazy(() => import('./OnboardingModal'));
 type AppsTab = 'trending' | 'sources' | 'enhancements';
 
 const APPS_PAGE_SIZE = 20;
-
-function formatCompactCount(num?: number): string | null {
-  if (typeof num !== 'number' || num <= 0) return null;
-  if (num >= 100000000) return `${(num / 100000000).toFixed(1)}亿`;
-  if (num >= 10000) return `${(num / 10000).toFixed(1)}万`;
-  return num.toLocaleString();
-}
 
 function formatShortDate(iso?: string): string {
   if (!iso) return '';
@@ -405,7 +399,7 @@ export default function AppsHub() {
       app.versionDate || app.updatedAt || primary?.releasedAt || primary?.lastCheckedAt;
     const shortDate = formatShortDate(timeSource);
     const sizeText = formatPackageSize(primary?.sizeBytes);
-    const starsText = formatCompactCount(app.stars);
+    const starsText = formatGitHubStars(app.stars);
     const rawVersion = primary?.version || app.latestVersion || '';
     const versionText = rawVersion
       ? `版本 ${/^v/i.test(rawVersion) ? rawVersion : `v${rawVersion}`}`
@@ -453,16 +447,18 @@ export default function AppsHub() {
             <div className="min-w-0 space-y-1">
               <div className="flex items-center gap-1.5 flex-wrap">
                 <h2 className="text-sm font-semibold">{app.name}</h2>
-                <span
-                  className="px-2 py-0.5 rounded-full text-xs font-medium border"
-                  style={{
-                    backgroundColor: catMeta.bg,
-                    color: catMeta.fg,
-                    borderColor: catMeta.border
-                  }}
-                >
-                  {catMeta.label}
-                </span>
+                {selectedCategory === 'all' && (
+                  <span
+                    className="px-2 py-0.5 rounded-full text-xs font-medium border"
+                    style={{
+                      backgroundColor: catMeta.bg,
+                      color: catMeta.fg,
+                      borderColor: catMeta.border
+                    }}
+                  >
+                    {catMeta.label}
+                  </span>
+                )}
                 {app.isOfficial && (
                   <span
                     className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-xs border"
@@ -497,14 +493,18 @@ export default function AppsHub() {
 
           {starsText && (
             <span
-              className="shrink-0 px-2 py-0.5 rounded-full border text-[11px] font-medium nw-num"
+              className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-medium nw-num"
               style={{
                 backgroundColor: 'var(--nw-surface)',
                 borderColor: 'var(--nw-border)',
                 color: 'var(--nw-muted)'
               }}
+              title={`GitHub 星标 ${starsText}`}
             >
-              {starsText} 星
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.42.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+              </svg>
+              <span>{starsText}</span>
             </span>
           )}
         </div>

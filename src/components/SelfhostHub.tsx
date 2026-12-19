@@ -28,6 +28,7 @@ import {
   savePrefs,
   toggleFavorite
 } from '@/lib/storage';
+import { formatDockerPulls, formatGitHubStars } from '@/lib/format';
 import { formatRelativeTime } from '@/lib/time';
 import { useSwipeTabs } from '@/lib/useSwipeTabs';
 import { sanitizeHttpsUrl } from '@/lib/url';
@@ -60,13 +61,6 @@ const USE_CASE_ORDER: UseCaseId[] = [
 ];
 
 const SELFHOST_TABS: readonly SelfhostTab[] = ['all', ...USE_CASE_ORDER];
-
-function formatCompactCount(num?: number): string | null {
-  if (typeof num !== 'number' || num <= 0) return null;
-  if (num >= 100000000) return `${(num / 100000000).toFixed(1)}亿`;
-  if (num >= 10000) return `${(num / 10000).toFixed(1)}万`;
-  return num.toLocaleString();
-}
 
 function formatImageSize(bytes?: number): string | null {
   if (typeof bytes !== 'number' || bytes <= 0) return null;
@@ -640,8 +634,8 @@ export default function SelfhostHub({ guidesMap }: Props) {
             const isExpanded = expandedId === project.canonicalId;
             const isFav = favKeys.has(project.canonicalId);
             const safeRepoUrl = sanitizeHttpsUrl(project.githubRepo || project.repoUrl);
-            const starsText = formatCompactCount(project.githubStars);
-            const pullsText = formatCompactCount(project.dockerPulls);
+            const starsText = formatGitHubStars(project.githubStars);
+            const pullsText = formatDockerPulls(project.dockerPulls);
             const imageSizeText = formatImageSize(project.imageSizeBytes);
             const shortDate = formatShortDate(project.updatedAt);
             const updatedLabel = project.updatedAt
@@ -672,22 +666,23 @@ export default function SelfhostHub({ guidesMap }: Props) {
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      {project.useCases.map((uc) => {
-                        const meta = USE_CASE_META[uc];
-                        return (
-                          <span
-                            key={uc}
-                            className="px-2 py-0.5 rounded-full text-xs font-medium border"
-                            style={{
-                              backgroundColor: meta.bg,
-                              color: meta.fg,
-                              borderColor: meta.border
-                            }}
-                          >
-                            {meta.label}
-                          </span>
-                        );
-                      })}
+                      {activeTab === 'all' &&
+                        project.useCases.map((uc) => {
+                          const meta = USE_CASE_META[uc];
+                          return (
+                            <span
+                              key={uc}
+                              className="px-2 py-0.5 rounded-full text-xs font-medium border"
+                              style={{
+                                backgroundColor: meta.bg,
+                                color: meta.fg,
+                                borderColor: meta.border
+                              }}
+                            >
+                              {meta.label}
+                            </span>
+                          );
+                        })}
                       <h2 className="text-sm font-semibold">{project.name}</h2>
                       {project.isOfficialImage && (
                         <span

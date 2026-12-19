@@ -2,14 +2,16 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronRight, ExternalLink, RefreshCw, RotateCcw } from 'lucide-react';
 import { fetchFeedArchive, fetchFeedLatest } from '@/lib/data';
 import { STORAGE_CHANGE_EVENT, getDefaultPrefs, getFavorites, getPrefs } from '@/lib/storage';
+import { formatDockerPulls, formatGitHubStars } from '@/lib/format';
 import { formatRelativeTime } from '@/lib/time';
 import { useSwipeTabs } from '@/lib/useSwipeTabs';
 import { sanitizeAvatarSrc, sanitizeHttpsUrl, sanitizeSafeHref } from '@/lib/url';
-import type {
-  FavoriteRecord,
-  FeedCategory,
-  FeedItem,
-  UserPrefs
+import {
+  APP_CATEGORY_META,
+  type FavoriteRecord,
+  type FeedCategory,
+  type FeedItem,
+  type UserPrefs
 } from '@/types/contract';
 
 const FEED_PAGE_SIZE = 20;
@@ -37,11 +39,59 @@ function formatShortDate(iso?: string): string {
   return d.toISOString().slice(0, 10);
 }
 
-function formatCompactCount(num?: number): string | null {
-  if (typeof num !== 'number' || num <= 0) return null;
-  if (num >= 100000000) return `${(num / 100000000).toFixed(1)}亿`;
-  if (num >= 10000) return `${(num / 10000).toFixed(1)}万`;
-  return num.toLocaleString();
+const CATEGORY_STYLE_BY_LABEL: Record<string, { bg: string; fg: string; border: string }> =
+  Object.fromEntries(
+    Object.values(APP_CATEGORY_META).map((m) => [m.label, { bg: m.bg, fg: m.fg, border: m.border }])
+  );
+
+function extractCardPills(item: FeedItem): {
+  pills: Array<{
+    label: string;
+    mono?: boolean;
+    style?: { bg: string; fg: string; border: string };
+  }>;
+  extraNotes: string[];
+} {
+  const pills: Array<{
+    label: string;
+    mono?: boolean;
+    style?: { bg: string; fg: string; border: string };
+  }> = [];
+  const extraNotes: string[] = [];
+  if (item.category !== 'app' && item.category !== 'docker') {
+    return { pills, extraNotes };
+  }
+
+  for (const raw of item.keyPoints || []) {
+    const kp = String(raw || '').trim();
+    if (!kp) continue;
+    if (/^(?:避坑提醒|避坑)[：:]/.test(kp)) {
+      extraNotes.push(kp.replace(/^避坑提醒[：:]/, '避坑：'));
+      continue;
+    }
+    const verMatch = kp.match(/^(?:最新版本|当前版本|版本与包体|版本)[：:]\s*(v?[\d.][\w.+-]*)/i);
+    if (verMatch?.[1]) {
+      const v = /^v/i.test(verMatch[1]) ? verMatch[1] : `v${verMatch[1]}`;
+      pills.push({ label: `版本 ${v}` });
+      continue;
+    }
+    const catMatch = kp.match(/^(?:软件分类|分类)[：:]\s*(.+)/);
+    if (catMatch?.[1]) {
+      const catName = catMatch[1].trim();
+      pills.push({ label: catName, style: CATEGORY_STYLE_BY_LABEL[catName] });
+      continue;
+    }
+    const sizeMatch = kp.match(/^(?:包体|体积)[：:\s]*([\d.]+\s*(?:KB|MB|GB))/i);
+    if (sizeMatch?.[1]) {
+      pills.push({ label: `体积 ${sizeMatch[1]}` });
+      continue;
+    }
+    const imgMatch = kp.match(/^(?:镜像标识|镜像)[：:]\s*([^\s·]+)/);
+    if (imgMatch?.[1]) {
+      pills.push({ label: imgMatch[1], mono: true });
+    }
+  }
+  return { pills, extraNotes };
 }
 
 function formatBodySummary(raw?: string, title?: string): string {
@@ -571,35 +621,22 @@ export default function DiscoverFeed() {
               item.category === 'news' || item.category === 'app'
                 ? formatFullBody(item.detail || item.summary || item.updateSummary, item.title)
                 : bodySummary;
-            const versionPoints =
-              item.category === 'app' || item.category === 'docker'
-                ? (item.keyPoints || []).filter(Boolean).slice(0, 3)
-                : [];
+            const { pills: metaPills, extraNotes } = extractCardPills(item);
             const canExpand =
-              item.category === 'news'
+              (item.category === 'news' || item.category === 'app')
                 ? fullBody.length > 0 &&
                   (fullBody.length > bodySummary.length ||
                     bodySummary.endsWith('…') ||
                     bodySummary.length >= 90)
-                : item.category === 'app' &&
-                  Boolean(
-                    (fullBody && fullBody.length > bodySummary.length) ||
-                      versionPoints.length > 0 ||
-                      item.background
-                  );
+                : extraNotes.length > 0;
             const followState =
               item.category === 'app' || item.category === 'docker'
                 ? getItemFollowState(item, followLookup)
                 : null;
-            const heatBadge =
-              item.heatLabel ||
-              (item.category === 'app' && formatCompactCount(item.stars)
-                ? `${formatCompactCount(item.stars)} 星`
-                : item.category === 'docker' && formatCompactCount(item.pulls)
-                  ? `${formatCompactCount(item.pulls)} 拉取`
-                  : item.category === 'docker' && formatCompactCount(item.stars)
-                    ? `${formatCompactCount(item.stars)} 星`
-                    : '');
+            const ghStarsText = formatGitHubStars(item.stars);
+            const dockerPullsText =
+              item.category === 'docker' ? formatDockerPulls(item.pulls) : null;
+            const newsHeatBadge = item.category === 'news' ? item.heatLabel || '' : '';
 
             return (
               <article
@@ -634,51 +671,127 @@ export default function DiscoverFeed() {
                       </span>
                     )}
 
-                    {showAvatar ? (
-                      <img
-                        src={safeAvatar}
-                        alt={primarySource?.name || '来源头像'}
-                        loading="lazy"
-                        referrerPolicy="no-referrer"
-                        onError={() =>
-                          setHiddenImages((prev) => ({ ...prev, [avatarKey]: true }))
-                        }
-                        className="w-5 h-5 rounded-full object-cover shrink-0 border"
-                        style={{
-                          borderColor: 'var(--nw-border)',
-                          backgroundColor: '#ffffff'
-                        }}
-                      />
+                    {safeSourceLink && safeSourceLink.external ? (
+                      <a
+                        href={safeSourceLink.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 min-w-0 hover:underline underline-offset-4"
+                        style={{ color: 'var(--nw-muted)' }}
+                        title={`前往来源：${primarySource?.name || '原帖'}`}
+                      >
+                        {showAvatar ? (
+                          <img
+                            src={safeAvatar}
+                            alt={primarySource?.name || '来源头像'}
+                            loading="lazy"
+                            referrerPolicy="no-referrer"
+                            onError={() =>
+                              setHiddenImages((prev) => ({ ...prev, [avatarKey]: true }))
+                            }
+                            className="w-5 h-5 rounded-full object-cover shrink-0 border"
+                            style={{
+                              borderColor: 'var(--nw-border)',
+                              backgroundColor: '#ffffff'
+                            }}
+                          />
+                        ) : (
+                          <span
+                            className="w-5 h-5 rounded-full shrink-0 inline-flex items-center justify-center text-xs font-semibold border"
+                            style={{
+                              backgroundColor: 'var(--nw-surface)',
+                              borderColor: 'var(--nw-border)',
+                              color: 'var(--nw-muted)'
+                            }}
+                          >
+                            {(primarySource?.name || '源').slice(0, 1)}
+                          </span>
+                        )}
+                        <span className="text-xs truncate">{primarySource?.name || '外部来源'}</span>
+                        <ExternalLink size={11} className="shrink-0 opacity-70" />
+                      </a>
                     ) : (
+                      <div className="inline-flex items-center gap-1.5 min-w-0">
+                        {showAvatar ? (
+                          <img
+                            src={safeAvatar}
+                            alt={primarySource?.name || '来源头像'}
+                            loading="lazy"
+                            referrerPolicy="no-referrer"
+                            onError={() =>
+                              setHiddenImages((prev) => ({ ...prev, [avatarKey]: true }))
+                            }
+                            className="w-5 h-5 rounded-full object-cover shrink-0 border"
+                            style={{
+                              borderColor: 'var(--nw-border)',
+                              backgroundColor: '#ffffff'
+                            }}
+                          />
+                        ) : (
+                          <span
+                            className="w-5 h-5 rounded-full shrink-0 inline-flex items-center justify-center text-xs font-semibold border"
+                            style={{
+                              backgroundColor: 'var(--nw-surface)',
+                              borderColor: 'var(--nw-border)',
+                              color: 'var(--nw-muted)'
+                            }}
+                          >
+                            {(primarySource?.name || '源').slice(0, 1)}
+                          </span>
+                        )}
+                        <span className="text-xs truncate" style={{ color: 'var(--nw-muted)' }}>
+                          {primarySource?.name || '外部来源'}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="shrink-0 flex items-center gap-1">
+                    {newsHeatBadge && (
                       <span
-                        className="w-5 h-5 rounded-full shrink-0 inline-flex items-center justify-center text-xs font-semibold border"
+                        className="px-2 py-0.5 rounded-full border text-[11px] font-medium nw-num"
                         style={{
                           backgroundColor: 'var(--nw-surface)',
                           borderColor: 'var(--nw-border)',
                           color: 'var(--nw-muted)'
                         }}
                       >
-                        {(primarySource?.name || '源').slice(0, 1)}
+                        {newsHeatBadge}
                       </span>
                     )}
-
-                    <span className="text-xs truncate" style={{ color: 'var(--nw-muted)' }}>
-                      {primarySource?.name || '外部来源'}
-                    </span>
+                    {(item.category === 'app' || item.category === 'docker') && ghStarsText && (
+                      <span
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-medium nw-num"
+                        style={{
+                          backgroundColor: 'var(--nw-surface)',
+                          borderColor: 'var(--nw-border)',
+                          color: 'var(--nw-muted)'
+                        }}
+                        title={`GitHub 星标 ${ghStarsText}`}
+                      >
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.42.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                        </svg>
+                        <span>{ghStarsText}</span>
+                      </span>
+                    )}
+                    {item.category === 'docker' && dockerPullsText && (
+                      <span
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-medium nw-num"
+                        style={{
+                          backgroundColor: 'var(--nw-surface)',
+                          borderColor: 'var(--nw-border)',
+                          color: 'var(--nw-muted)'
+                        }}
+                        title={`Docker Hub 拉取 ${dockerPullsText}`}
+                      >
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="#2496ED" aria-hidden="true">
+                          <path d="M13.98 11.08h2.12v2.09h-2.12v-2.09Zm-2.9 0h2.12v2.09h-2.12v-2.09Zm-2.91 0h2.12v2.09H8.17v-2.09Zm-2.9 0h2.12v2.09H5.27v-2.09Zm2.9-2.85h2.12v2.09H8.17V8.23Zm2.91 0h2.12v2.09h-2.12V8.23Zm2.9 0h2.12v2.09h-2.12V8.23Zm-2.9-2.86h2.12v2.09h-2.12V5.37Zm10.74 6.66c-.45-.3-1.48-.41-2.28-.26-.1-.76-.52-1.42-1.31-2.02l-.45-.3-.29.45c-.37.57-.49 1.38-.42 2.04.04.35.16.71.36 1.01-.34.19-.76.33-1.18.39H2.28l-.07.4c-.16.95-.03 1.91.36 2.8.56 1.24 1.49 2.13 2.74 2.68 1.42.62 3.16.86 5.01.86 1.65 0 3.31-.26 4.78-.89 1.22-.52 2.27-1.26 3.09-2.23.96-1.13 1.54-2.51 1.79-3.95l.19-.01c.71 0 1.43-.28 1.88-.93.26-.37.4-.8.45-1.22l-.1-.64-.58-.16Z" />
+                        </svg>
+                        <span>{dockerPullsText}</span>
+                      </span>
+                    )}
                   </div>
-
-                  {heatBadge && (
-                    <span
-                      className="shrink-0 px-2 py-0.5 rounded-full border text-[11px] font-medium nw-num"
-                      style={{
-                        backgroundColor: 'var(--nw-surface)',
-                        borderColor: 'var(--nw-border)',
-                        color: 'var(--nw-muted)'
-                      }}
-                    >
-                      {heatBadge}
-                    </span>
-                  )}
                 </div>
 
                 {showImg && (
@@ -711,29 +824,43 @@ export default function DiscoverFeed() {
                       {isExpanded ? fullBody : bodySummary}
                     </p>
                   )}
-                  {versionPoints.length > 0 && (
-                    <ul
-                      className="rounded-xl border px-3 py-2 space-y-1 text-xs"
+                  {metaPills.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                      {metaPills.map((pill, idx) => (
+                        <span
+                          key={idx}
+                          className={`px-2 py-0.5 rounded-full border text-[11px] font-medium nw-num truncate max-w-full ${
+                            pill.mono ? 'font-mono' : ''
+                          }`}
+                          style={
+                            pill.style
+                              ? {
+                                  backgroundColor: pill.style.bg,
+                                  color: pill.style.fg,
+                                  borderColor: pill.style.border
+                                }
+                              : {
+                                  backgroundColor: 'var(--nw-surface)',
+                                  borderColor: 'var(--nw-border)',
+                                  color: 'var(--nw-muted)'
+                                }
+                          }
+                        >
+                          {pill.label}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  {isExpanded && extraNotes.length > 0 && (
+                    <p
+                      className="rounded-xl border px-3 py-2 text-xs leading-relaxed"
                       style={{
                         backgroundColor: 'var(--nw-surface)',
                         borderColor: 'var(--nw-border)',
                         color: 'var(--nw-muted)'
                       }}
                     >
-                      {versionPoints.map((kp, idx) => (
-                        <li key={idx} className="flex items-start gap-1.5 leading-snug">
-                          <span
-                            className="mt-1.5 w-1 h-1 rounded-full shrink-0"
-                            style={{ backgroundColor: 'var(--nw-gold)' }}
-                          />
-                          <span className={isExpanded ? 'leading-relaxed' : 'line-clamp-1'}>{kp}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {item.category === 'app' && isExpanded && item.background && (
-                    <p className="text-[11px] leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
-                      {item.background}
+                      {extraNotes.join('\n')}
                     </p>
                   )}
                 </div>
@@ -746,30 +873,16 @@ export default function DiscoverFeed() {
                     {formatRelativeTime(item.publishedAt)} · {formatShortDate(item.publishedAt)}
                   </span>
 
-                  <div className="flex items-center gap-3 shrink-0">
-                    {targetLink && (
-                      <a
-                        href={targetLink.href}
-                        className="inline-flex items-center gap-0.5 font-medium hover:underline underline-offset-4"
-                        style={{ color: 'var(--nw-text)' }}
-                      >
-                        <span>{targetLink.label}</span>
-                        <ChevronRight size={13} />
-                      </a>
-                    )}
-                    {safeSourceLink && safeSourceLink.external && (
-                      <a
-                        href={safeSourceLink.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-0.5 hover:underline underline-offset-4"
-                        style={{ color: targetLink ? 'var(--nw-muted)' : 'var(--nw-text)' }}
-                      >
-                        <span>原帖</span>
-                        <ExternalLink size={11} />
-                      </a>
-                    )}
-                  </div>
+                  {targetLink && (
+                    <a
+                      href={targetLink.href}
+                      className="shrink-0 inline-flex items-center gap-0.5 font-medium hover:underline underline-offset-4"
+                      style={{ color: 'var(--nw-text)' }}
+                    >
+                      <span>{targetLink.label}</span>
+                      <ChevronRight size={13} />
+                    </a>
+                  )}
                 </div>
               </article>
             );

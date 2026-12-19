@@ -155,13 +155,6 @@ function cleanVersionNumber(rawVer) {
   return s;
 }
 
-function formatCompactStat(num) {
-  if (typeof num !== 'number' || num <= 0) return '';
-  if (num >= 100000000) return `${(num / 100000000).toFixed(1)}亿`;
-  if (num >= 10000) return `${(num / 10000).toFixed(1)}万`;
-  return num.toLocaleString();
-}
-
 function buildUpdateSummary(item, rawUpdateSummary) {
   const rawDirty = /<[a-z!/]|&lt;|&#/i.test(String(rawUpdateSummary || ''));
   if (!rawDirty && typeof item.updateSummary === 'string' && item.updateSummary.trim().length >= 8) {
@@ -197,11 +190,68 @@ function stripLeadingTitle(text, title) {
   return rest.length >= 16 ? rest : cleanText;
 }
 
+const BOILERPLATE_PATTERNS = [
+  /可点击下方[「『]?获取[」』]?跳转详情页[，,]?\s*或点击[「『]?原帖[」』]?查看完整\s*Release\s*说明[。.]?/giu,
+  /由\s*GitHub\s*Releases\s*配置化订阅源自动生成动态提示[。.]?/giu,
+  /来自\s*GitHub\s*Releases\s*官方仓库动态[，,]?\s*支持跳转核对变更说明[。.]?/giu,
+  /按高星热度(?:阈值)?与(?:发布时间|最近发布)自动追踪(?:热门)?开源\s*(?:iOS|安卓)\s*应用(?:动态)?[。.]?/giu,
+  /按\s*GitHub\s*星标与\s*Docker\s*Hub\s*拉取双榜热度追踪热门私服容器更新[。.]?/giu,
+  /由公开频道动态自动提炼摘要与要点[，,]?\s*不搬运长篇原文或广告内容[。.]?/giu,
+  /点击(?:右下角|底部)[「『]?(?:前往)?原帖[」』]?查看(?:该频道完整动态上下文|完整原帖|完整原文|开发者讨论)[。.]?/giu,
+  /原文已保留外部来源跳转[，,]?\s*可在底部点击前往原帖核对上下文[。.]?/giu,
+  /仅索引标题与原站入口[，,]?\s*点击底部[「『]?前往原帖[」』]?查看完整原帖[。.]?/giu,
+  /本站仅保留标题与外链跳转[，,]?\s*不抓取搬运原帖正文[。.]?/giu,
+  /已按时效性与热门降噪规则过滤低互动或促销杂讯[，,]?\s*不搬运全文[。.]?/giu,
+  /已按每\s*\d+\s*小时降频与合规词过滤[，,]?\s*仅收录工具讨论标题并外链回原站[。.]?/giu,
+  /已过滤求职\/问答\/交易等生活水帖[，,]?\s*保留开发工具与软件工程热门讨论[。.]?/giu,
+  /由\s*Docker\s*Hub\s*配置化订阅源监测镜像更新动态[。.]?/giu,
+  /建议结合只读目录挂载与反代安全使用[，,]?\s*前往私服可复制\s*Compose[。.]?/giu,
+  /可在下方联动私服容器卡一键复制\s*AI\s*部署提示词或\s*Compose[。.]?/giu,
+  /支持进入应用页核对更新记录与下载直链[。.]?/giu,
+  /点击下方(?:前往应用页)?获取(?:\s*APK)?\s*直链[。.]?/giu,
+  /可跳转官方\s*Release\s*页面核对变更日志[。.]?/giu,
+  /，?\s*仅作标题跳转/giu,
+  /GitHub\s*开源版本持续更新/giu,
+  /来自关注频道的热门科技动态/giu,
+  /来自\s*V2EX\s*今日全站热门榜精选技术讨论[。.]?/giu,
+  /来自\s*[^，。]+?\s*热门科技流摘要[，,]?\s*点击底部[「『]?前往原帖[」』]?查看完整原文[。.]?/giu
+];
+
+function stripChannelFooters(text) {
+  let out = String(text || '');
+  out = out.replace(/(?:\s*[·•|｜\-—]?\s*)?(?:科技圈\s*[·•]?\s*)?(?:在花频道|茶馆(?:聊天)?)\s*[·•|｜]?\s*(?:社区讨论\s*[·•|｜]?\s*)?投稿(?:通道)?[\s\S]*$/iu, '');
+  out = out.replace(/(?:\s*[·•|｜]?\s*)?投稿\s+频道[\s\S]*$/iu, '');
+  out = out.replace(
+    /\s*(?:官方)?(?:群组|频道|标签|交流群|投稿|商务|赞助)\s*[:：]\s*(?:@\S+|#\S+)(?:\s*(?:(?:官方)?(?:群组|频道|标签|交流群|投稿|商务|赞助)\s*[:：]\s*)?(?:@\S+|#\S+))*[\s….\u2026]*$/giu,
+    ''
+  );
+  out = out.replace(/\s+(?:标签|频道|群组|官方群组)\s*[:：]\s*[\s\S]*$/iu, '');
+  out = out.replace(/\s+via\s+[\w\u4e00-\u9fa5@_-]+\s*$/iu, '');
+  out = out.replace(/(?:\s+(?:@[A-Za-z0-9_]{4,}|#[\w\u4e00-\u9fa5_-]+)){2,}[\s….\u2026]*$/u, '');
+  out = out.replace(/(?:\s*#\S+)+\s*$/u, '');
+  return out.replace(/[·•|｜\-—\s]+$/g, '').replace(/^[·•|｜\-—\s]+/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function stripBoilerplateText(text) {
+  let out = String(text || '');
+  for (const re of BOILERPLATE_PATTERNS) {
+    out = out.replace(re, ' ');
+  }
+  return out
+    .replace(/[（(][^）)]*(?:Stars|次拉取|拉取)[^）)]*[）)]/giu, '')
+    .replace(/^.+?（(?:iOS|安卓开源)）(?:同步新版本[^：:]*|保持活跃维护)[：:]\s*/u, '')
+    .replace(/\s+/g, ' ')
+    .replace(/[·•|｜\-—，,、\s]+$/g, '')
+    .trim();
+}
+
 function summarizePostText(rawText) {
-  const clean = stripEmoji(rawText.replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim());
+  const clean = stripChannelFooters(
+    stripEmoji(rawText.replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim())
+  );
   const sentences = clean
     .split(/(?<=[。！？!?])/)
-    .map((s) => s.trim())
+    .map((s) => stripChannelFooters(s.trim()))
     .filter((s) => s.length >= 6);
 
   const first = sentences[0] || clean.slice(0, 48);
@@ -213,26 +263,21 @@ function summarizePostText(rawText) {
   } else {
     body = clean.slice(title.length).replace(/^[。！？!?:：，,;；\s…\-—]+/, '').trim();
   }
-  body = stripLeadingTitle(body, title);
-  const fullDetail = (body && body.length >= 16 ? body : clean !== first ? clean : '').slice(0, 1600);
-  const summary =
-    (body && body.length >= 16 ? body : clean !== first ? clean : '点击右下角「原帖」查看该频道完整动态上下文。').slice(0, 140);
+  body = stripChannelFooters(stripLeadingTitle(body, title));
+  const fullDetail = (body && body.length >= 12 ? body : clean !== first ? clean : '').slice(0, 1600);
+  const summary = fullDetail.slice(0, 140);
   const updateSource = (sentences[1] || body || clean).replace(/[。！？!?]+$/, '');
-  const updateSummary = stripLeadingTitle(updateSource, title).slice(0, 56) || '来自关注频道的热门科技动态';
-  const keyPoints = (sentences.length >= 2 ? sentences.slice(1, 4) : sentences.slice(0, 3)).map((s) =>
-    s.slice(0, 90)
-  );
-  if (keyPoints.length < 2) {
-    keyPoints.push('原文已保留外部来源跳转，可在底部点击前往原帖核对上下文。');
-  }
+  const updateSummary = stripChannelFooters(stripLeadingTitle(updateSource, title)).slice(0, 56);
+  const keyPoints = (sentences.length >= 2 ? sentences.slice(1, 4) : sentences.slice(0, 3))
+    .map((s) => s.slice(0, 90))
+    .filter((s) => s.length >= 6);
 
   return {
     title,
     updateSummary,
     summary,
     ...(fullDetail ? { detail: fullDetail } : {}),
-    keyPoints,
-    background: '由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。'
+    ...(keyPoints.length > 0 ? { keyPoints } : {})
   };
 }
 
@@ -271,18 +316,18 @@ function parseTelegramChannelHtml(html, channel, adKeywords, limit = 20, minView
     if (plain.length < 24) continue;
     if (hasBlockedKeyword(plain, adKeywords)) continue;
 
-    const { title, updateSummary, summary, detail, keyPoints, background } = summarizePostText(plain);
+    const { title, updateSummary, summary, detail, keyPoints } = summarizePostText(plain);
     const publishedAt = timeMatch?.[1] || new Date().toISOString();
+    if (!title || (plain.length < 24 && !summary)) continue;
 
     results.push({
       id: `tg-${postPath.replace(/\//g, '-')}`,
       category: 'news',
       title,
-      updateSummary,
+      ...(updateSummary ? { updateSummary } : {}),
       summary,
       ...(detail ? { detail } : {}),
-      keyPoints,
-      background,
+      ...(keyPoints ? { keyPoints } : {}),
       sources: [
         {
           id: channel.id,
@@ -358,11 +403,7 @@ function parseRssFeedXml(xml, feedCfg, excludeKeywords, limit = 5, maxAgeHours =
       updateSummary,
       summary,
       ...(detail ? { detail } : {}),
-      keyPoints: [
-        plain.slice(0, 90) || title,
-        `来自 ${feedCfg.name} 热门科技流摘要，点击底部「前往原帖」查看完整原文。`
-      ],
-      background: '已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。',
+      ...(plain ? { keyPoints: [plain.slice(0, 90)] } : {}),
       sources: [{ id: feedCfg.id, name: feedCfg.name, url }],
       ...(avatar ? { sourceAvatar: avatar } : {}),
       sourceType: 'rss',
@@ -413,13 +454,8 @@ async function fetchPojie52HotItems(hrCfg, excludeKeywords, existingItems) {
       id: `pojie52-${shortUrlHash(title)}`,
       category: 'news',
       title,
-      updateSummary: `吾爱破解今日热榜第 ${rank} 位${author ? ` · 作者 ${author}` : ''} · 仅作标题跳转`,
-      summary: `吾爱破解今日热榜（第 ${rank} 位${author ? ` · 作者 ${author}` : ''}）：${title}。本站仅保留标题与外链跳转，不抓取搬运原帖正文。`,
-      keyPoints: [
-        `热榜排名：今日第 ${rank} 位${author ? `（发帖人：${author}）` : ''}`,
-        '仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。'
-      ],
-      background: '已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。',
+      updateSummary: `今日热榜第 ${rank} 位${author ? ` · 作者 ${author}` : ''}`,
+      summary: `今日热榜第 ${rank} 位${author ? ` · 作者 ${author}` : ''}`,
       sources: [{ id: 'src-52pojie', name: hrCfg.name || '吾爱破解今日热榜', url }],
       sourceAvatar: avatar,
       sourceType: 'hotrank',
@@ -466,15 +502,8 @@ async function fetchV2exHotItems(hrCfg, excludeKeywords) {
       category: 'news',
       title,
       updateSummary,
-      summary: plainContent
-        ? `V2EX 热议（${heatLabel}）：${plainContent.slice(0, 120)}`
-        : `V2EX 今日热门话题「${title}」（${heatLabel}），点击前往原帖查看开发者讨论。`,
+      summary: plainContent ? plainContent.slice(0, 120) : `${nodeTitle || '技术'}节点热议 · ${replies} 条回复`,
       ...(plainContent ? { detail: plainContent.slice(0, 1600) } : {}),
-      keyPoints: [
-        `节点与热度：${nodeTitle || '技术讨论'} · 累计 ${replies} 条回复`,
-        plainContent ? plainContent.slice(0, 96) : '来自 V2EX 今日全站热门榜精选技术讨论。'
-      ],
-      background: '已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。',
       sources: [{ id: 'src-v2ex-hot', name: hrCfg.name || 'V2EX 技术社区', url }],
       sourceAvatar: avatar,
       sourceType: 'hotrank',
@@ -523,17 +552,12 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
 
     const rawDesc = stripEmoji(app.summary || '').trim();
     const catLabel = APP_CATEGORY_LABELS[app.category] || '实用软件';
-    const richDesc =
-      sizeMb && rawDesc.length > 0 && rawDesc.length < 70
-        ? `${rawDesc}（包体约 ${sizeMb}）`
-        : rawDesc || `GitHub 高星开源 iOS 应用${sizeMb ? `，安装包体积约 ${sizeMb}` : ''}，点击下方获取直链。`;
-    const detailText = [
-      rawDesc,
-      cleanVer ? `最新版本：v${cleanVer}${sizeMb ? `（包体 ${sizeMb}）` : ''}` : '',
-      ch?.label ? `发布渠道：${ch.label}` : ''
-    ]
-      .filter(Boolean)
-      .join('\n');
+    const richDesc = rawDesc || `开源 iOS 应用`;
+    const keyPoints = [
+      ...(cleanVer ? [`版本：v${cleanVer}`] : []),
+      `分类：${catLabel}`,
+      ...(sizeMb ? [`体积：${sizeMb}`] : [])
+    ];
 
     generated.push({
       id: `rel-ios-${app.canonicalId}-${cleanVer || 'latest'}`,
@@ -542,13 +566,8 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
       title: `${stripEmoji(app.name)}${cleanVer ? ` v${cleanVer}` : ''} 发布更新`,
       updateSummary: `${cleanVer ? `v${cleanVer} · ` : ''}${cleanAppSummary || 'GitHub 开源 iOS 应用新版本'}`.slice(0, 48),
       summary: richDesc.slice(0, 140),
-      ...(detailText ? { detail: detailText } : {}),
-      keyPoints: [
-        cleanVer ? `当前版本：v${cleanVer}${sizeMb ? ` · 包体 ${sizeMb}` : ''}` : 'GitHub 开源版本持续更新',
-        `软件分类：${catLabel}`,
-        ch?.label ? `发布渠道：${ch.label}，可前往应用页获取直链` : '支持进入应用页核对更新记录与下载直链'
-      ],
-      background: '按高星热度与发布时间自动追踪热门开源 iOS 应用动态。',
+      ...(rawDesc.length > 140 ? { detail: rawDesc } : {}),
+      keyPoints,
       sources: [
         {
           id: 'src-ios-catalog',
@@ -592,17 +611,12 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
 
     const rawDesc = stripEmoji(app.summary || '').trim();
     const catLabel = APP_CATEGORY_LABELS[app.category] || '实用软件';
-    const richDesc =
-      sizeMb && rawDesc.length > 0 && rawDesc.length < 70
-        ? `${rawDesc}（APK 体积约 ${sizeMb}）`
-        : rawDesc || `开源安卓项目持续维护更新${sizeMb ? `，APK 约 ${sizeMb}` : ''}，可点击获取直链。`;
-    const detailText = [
-      rawDesc,
-      `版本与包体：${verLabel}${sizeMb ? `（${sizeMb}）` : ''}`,
-      ch?.label ? `发布渠道：${ch.label}` : ''
-    ]
-      .filter(Boolean)
-      .join('\n');
+    const richDesc = rawDesc || `开源安卓应用`;
+    const keyPoints = [
+      ...(cleanVer ? [`版本：${verLabel}`] : []),
+      `分类：${catLabel}`,
+      ...(sizeMb ? [`体积：${sizeMb}`] : [])
+    ];
 
     generated.push({
       id: `rel-android-${app.canonicalId}-${cleanVer || String(app.updatedAt).slice(0, 10)}`,
@@ -611,13 +625,8 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
       title: `${stripEmoji(app.name)} ${verLabel} 同步动态`,
       updateSummary: `${verLabel} · ${cleanAppSummary || '安卓高星开源项目维护更新'}`.slice(0, 48),
       summary: richDesc.slice(0, 140),
-      ...(detailText ? { detail: detailText } : {}),
-      keyPoints: [
-        `版本与包体：${verLabel}${sizeMb ? ` · ${sizeMb}` : ''}`,
-        `软件分类：${catLabel}`,
-        ch?.label ? `渠道来源：${ch.label}，支持跳转应用页下载` : '点击下方获取 APK 直链'
-      ],
-      background: '按高星热度阈值与最近发布自动追踪安卓高星开源应用。',
+      ...(rawDesc.length > 140 ? { detail: rawDesc } : {}),
+      keyPoints,
       sources: [
         {
           id: 'src-android-catalog',
@@ -663,22 +672,19 @@ function buildCatalogReleaseItems(iosData, androidData, dockerData, defaultAvata
         ? `${(d.imageSizeBytes / (1024 * 1024)).toFixed(1)} MB`
         : '';
 
+    const keyPoints = [
+      `镜像：${d.dockerImage || d.name}`,
+      ...(imgSizeMb ? [`体积：${imgSizeMb}`] : []),
+      ...(Array.isArray(d.pitfalls) && d.pitfalls[0] ? [`避坑：${stripEmoji(d.pitfalls[0])}`] : [])
+    ];
+
     generated.push({
       id: `rel-docker-${d.id}-${String(d.updatedAt).slice(0, 10)}`,
       category: 'docker',
       title: `${stripEmoji(d.name)}${verStr} 容器项目动态`,
       updateSummary: `${verStr ? `${verStr.trim()} · ` : ''}${cleanDockerSummary}`.slice(0, 48),
-      summary: `${stripEmoji(d.summary)}（${stars > 0 ? `${stars.toLocaleString()} Stars` : '开源容器'}${pulls > 0 ? ` / ${pulls.toLocaleString()} 拉取` : ''}）`,
-      keyPoints: [
-        `镜像标识：${d.dockerImage || d.name}${imgSizeMb ? ` · 体积 ${imgSizeMb}` : ''}`,
-        stars > 0 || pulls > 0
-          ? `生态指标：${stars > 0 ? `${stars.toLocaleString()} Stars` : ''}${stars > 0 && pulls > 0 ? ' · ' : ''}${pulls > 0 ? `${formatCompactStat(pulls) || pulls} 次拉取` : ''}`
-          : '持续同步 Docker Hub 最新镜像标签',
-        Array.isArray(d.pitfalls) && d.pitfalls[0]
-          ? `避坑提醒：${stripEmoji(d.pitfalls[0])}`
-          : '可在下方联动私服容器卡一键复制 AI 部署提示词或 Compose。'
-      ],
-      background: '按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。',
+      summary: cleanDockerSummary,
+      keyPoints,
       sources: [
         {
           id: 'src-docker-catalog',
@@ -835,25 +841,57 @@ function sanitizeFeedItem(item, lookup, metricsIndex) {
     typeof item.popularityScore === 'number' ? item.popularityScore : metaStat?.popularityScore;
 
   const resolvedAvatar = resolveFallbackAvatar({ ...item, category, sources: cleanSources }, lookup);
-  const cleanedTitle = cleanHtmlText(String(item.title || ''));
+  const cleanedTitle = stripChannelFooters(cleanHtmlText(String(item.title || '')));
   const rawCleanSummary = cleanHtmlText(String(item.summary || ''));
   let cleanedSummary =
     item.sourceType === 'telegram' ? stripLeadingTitle(rawCleanSummary, cleanedTitle) : rawCleanSummary;
-  if (category === 'app') {
-    cleanedSummary = cleanedSummary
-      .replace(/^.+?（(?:iOS|安卓开源)）(?:同步新版本[^：:]*|保持活跃维护)[：:]\s*/u, '')
-      .trim();
-  }
+  cleanedSummary = stripBoilerplateText(stripChannelFooters(cleanedSummary));
+
+  const cleanedDetail = item.detail
+    ? stripBoilerplateText(stripChannelFooters(cleanHtmlText(String(item.detail))))
+    : '';
 
   let cleanedKeyPoints = Array.isArray(item.keyPoints)
-    ? item.keyPoints.map((k) => cleanHtmlText(String(k))).filter(Boolean)
+    ? item.keyPoints
+        .map((k) => stripBoilerplateText(stripChannelFooters(cleanHtmlText(String(k)))))
+        .filter(Boolean)
     : undefined;
   if (category === 'app' && Array.isArray(cleanedKeyPoints)) {
-    const catText = `软件分类：${metaStat?.categoryLabel || '实用软件'}`;
-    const mapped = cleanedKeyPoints.map((kp) =>
-      /^(?:GitHub\s*星标|项目热度)[：:]/i.test(kp) ? catText : kp
-    );
-    cleanedKeyPoints = [...new Set(mapped)];
+    const normalized = [];
+    for (const kp of cleanedKeyPoints) {
+      if (/^(?:GitHub\s*星标|项目热度)[：:]/i.test(kp)) {
+        normalized.push(`分类：${metaStat?.categoryLabel || '实用软件'}`);
+        continue;
+      }
+      if (/^(?:发布渠道|渠道来源|支持进入应用页|点击下方)/i.test(kp)) continue;
+      if (/^来自\s*GitHub\s*Releases/i.test(kp)) continue;
+      const verMatch = kp.match(/(?:当前版本|最新版本|版本与包体|版本)[：:]\s*(v?[\d.][\w.+-]*)/i);
+      if (verMatch?.[1]) {
+        normalized.push(`版本：${verMatch[1].startsWith('v') ? verMatch[1] : `v${verMatch[1]}`}`);
+      }
+      const sizeMatch = kp.match(/(?:包体|体积)[：:\s]*([\d.]+\s*(?:KB|MB|GB))/i);
+      if (sizeMatch?.[1]) {
+        normalized.push(`体积：${sizeMatch[1]}`);
+      }
+      const catMatch = kp.match(/(?:软件分类|分类)[：:]\s*(.+)/);
+      if (catMatch?.[1]) {
+        normalized.push(`分类：${catMatch[1].trim()}`);
+      }
+    }
+    cleanedKeyPoints = [...new Set(normalized)];
+  } else if (category === 'docker' && Array.isArray(cleanedKeyPoints)) {
+    const normalized = [];
+    for (const kp of cleanedKeyPoints) {
+      if (/^(?:生态指标|持续同步)/i.test(kp)) continue;
+      const imgMatch = kp.match(/(?:镜像标识|镜像)[：:]\s*([^\s·]+)/);
+      if (imgMatch?.[1]) normalized.push(`镜像：${imgMatch[1]}`);
+      const sizeMatch = kp.match(/体积\s*([\d.]+\s*(?:KB|MB|GB))/i);
+      if (sizeMatch?.[1]) normalized.push(`体积：${sizeMatch[1]}`);
+      if (/^(?:避坑提醒|避坑)[：:]/.test(kp)) {
+        normalized.push(kp.replace(/^避坑提醒[：:]/, '避坑：'));
+      }
+    }
+    cleanedKeyPoints = [...new Set(normalized)];
   }
 
   const next = {
@@ -861,13 +899,15 @@ function sanitizeFeedItem(item, lookup, metricsIndex) {
     category,
     title: cleanedTitle,
     summary: cleanedSummary,
-    ...(item.detail ? { detail: cleanHtmlText(String(item.detail)) } : {}),
-    ...(cleanedKeyPoints ? { keyPoints: cleanedKeyPoints } : {}),
-    ...(item.background ? { background: cleanHtmlText(String(item.background)) } : {}),
+    ...(cleanedDetail && cleanedDetail !== cleanedSummary ? { detail: cleanedDetail } : {}),
+    ...(cleanedKeyPoints && cleanedKeyPoints.length > 0 ? { keyPoints: cleanedKeyPoints } : {}),
     sources: cleanSources
   };
+  delete next.background;
+  if (!cleanedDetail || cleanedDetail === cleanedSummary) delete next.detail;
+  if (!cleanedKeyPoints || cleanedKeyPoints.length === 0) delete next.keyPoints;
   if (typeof item.updateSummary === 'string' && item.updateSummary.trim()) {
-    const cleanedUpdate = cleanHtmlText(item.updateSummary);
+    const cleanedUpdate = stripBoilerplateText(stripChannelFooters(cleanHtmlText(item.updateSummary)));
     next.updateSummary =
       item.sourceType === 'telegram' ? stripLeadingTitle(cleanedUpdate, cleanedTitle) : cleanedUpdate;
   }
@@ -992,19 +1032,12 @@ async function main() {
         category: itemCategory,
         ...(gh.platform ? { platform: gh.platform } : {}),
         title: `${gh.ownerRepo.split('/')[1]} v${cleanRelVer} 发布更新`,
-        updateSummary: `v${cleanRelVer} 正式发布，点击查看变更日志或一键获取`,
-        summary: `开源项目 ${gh.ownerRepo} 在 GitHub 发布新版本 v${cleanRelVer}，可跳转官方 Release 页面核对变更日志。`,
-        detail: `开源项目 ${gh.ownerRepo} 在 GitHub 发布新版本 v${cleanRelVer}。\n${stat?.categoryLabel ? `软件分类：${stat.categoryLabel}\n` : ''}可点击下方「获取」跳转详情页，或点击「原帖」查看完整 Release 说明。`,
+        updateSummary: `v${cleanRelVer} 正式发布`,
+        summary: `开源项目 ${gh.ownerRepo} 发布新版本 v${cleanRelVer}。`,
         keyPoints: [
-          `最新版本：v${cleanRelVer}`,
-          ...(itemCategory === 'app'
-            ? [`软件分类：${stat?.categoryLabel || '效率工具'}`]
-            : typeof info.stars === 'number' || stat?.stars
-              ? [`GitHub 星标：${(info.stars ?? stat?.stars ?? 0).toLocaleString()} Stars`]
-              : []),
-          '来自 GitHub Releases 官方仓库动态，支持跳转核对变更说明。'
+          `版本：v${cleanRelVer}`,
+          ...(itemCategory === 'app' ? [`分类：${stat?.categoryLabel || '效率工具'}`] : [])
         ],
-        background: '由 GitHub Releases 配置化订阅源自动生成动态提示。',
         sources: [{ id: gh.id, name: gh.name, url: info.releaseUrl }],
         sourceAvatar: isValidAvatar(gh.avatarUrl)
           ? gh.avatarUrl
@@ -1030,14 +1063,9 @@ async function main() {
         id: `dhub-${hub.id}-${info.updatedAt.slice(0, 10)}`,
         category: 'docker',
         title: `${hub.dockerHubRepo} 容器镜像同步更新`,
-        updateSummary: `官方镜像同步构建 · 累计拉取 ${formatCompactStat(pulls) || '活跃'}`,
-        summary: `Docker Hub 仓库 ${hub.dockerHubRepo} 推送了最新镜像构建（当前累计拉取 ${pulls.toLocaleString()} 次）。`,
-        keyPoints: [
-          `镜像标识：${hub.dockerHubRepo}`,
-          `累计拉取：${pulls.toLocaleString()} 次${stars > 0 ? ` · ${stars.toLocaleString()} Stars` : ''}`,
-          '建议结合只读目录挂载与反代安全使用，前往私服可复制 Compose。'
-        ],
-        background: '由 Docker Hub 配置化订阅源监测镜像更新动态。',
+        updateSummary: `官方镜像同步构建`,
+        summary: `Docker Hub 仓库 ${hub.dockerHubRepo} 推送了最新镜像构建。`,
+        keyPoints: [`镜像：${hub.dockerHubRepo}`],
         sources: [{ id: hub.id, name: hub.name, url: `https://hub.docker.com/r/${hub.dockerHubRepo}` }],
         sourceAvatar: isValidAvatar(hub.avatarUrl)
           ? hub.avatarUrl

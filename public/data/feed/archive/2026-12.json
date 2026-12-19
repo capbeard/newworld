@@ -1,20 +1,17 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T01:16:25.159Z",
+  "updatedAt": "2026-12-19T03:46:03.247Z",
   "month": "2026-12",
   "items": [
     {
       "id": "dhub-hub-emby-2026-12-18",
       "category": "docker",
       "title": "emby/embyserver 容器镜像同步更新",
-      "updateSummary": "官方镜像同步构建 · 累计拉取 2.7亿",
-      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建（当前累计拉取 268,004,237 次）。",
+      "updateSummary": "官方镜像同步构建",
+      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建。",
       "keyPoints": [
-        "镜像标识：emby/embyserver",
-        "累计拉取：268,004,237 次 · 5,052 Stars",
-        "建议结合只读目录挂载与反代安全使用，前往私服可复制 Compose。"
+        "镜像：emby/embyserver"
       ],
-      "background": "由 Docker Hub 配置化订阅源监测镜像更新动态。",
       "sources": [
         {
           "id": "hub-emby",
@@ -25,7 +22,7 @@
       "sourceAvatar": "/icons/sources/docker.png",
       "sourceType": "dockerhub",
       "stars": 5052,
-      "pulls": 268004237,
+      "pulls": 268010162,
       "popularityScore": 9266,
       "publishedAt": "2026-12-18T19:47:23.479489Z",
       "targetId": "docker:emby",
@@ -42,7 +39,6 @@
         "近来，利用 AI 发起的网络攻击越来越频繁，维护这项服务也越来越有挑战。",
         "在深思熟虑后，我们不得不做出这个艰难的决定，这是对你的数据负责，也能让我们更加专注应用功能与体验。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -60,13 +56,12 @@
       "id": "pojie52-5f7f4074abf4",
       "category": "news",
       "title": "A机使用B机屏幕做第二屏",
-      "updateSummary": "吾爱破解今日热榜第 9 位 · 作者 sunbeat · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 9 位 · 作者 sunbeat）：A机使用B机屏幕做第二屏。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
+      "updateSummary": "吾爱破解今日热榜第 9 位 · 作者 sunbeat",
+      "summary": "吾爱破解今日热榜（第 9 位 · 作者 sunbeat）：A机使用B机屏幕做第二屏。",
       "keyPoints": [
         "热榜排名：今日第 9 位（发帖人：sunbeat）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
+        "仅索引标题与原站入口"
       ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
       "sources": [
         {
           "id": "src-52pojie",
@@ -84,13 +79,12 @@
       "id": "pojie52-94ce63699c1b",
       "category": "news",
       "title": "WinRAR 7.30_x64 简体中文汉化正式版",
-      "updateSummary": "吾爱破解今日热榜第 10 位 · 作者 映梓 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 10 位 · 作者 映梓）：WinRAR 7.30_x64 简体中文汉化正式版。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
+      "updateSummary": "吾爱破解今日热榜第 10 位 · 作者 映梓",
+      "summary": "吾爱破解今日热榜（第 10 位 · 作者 映梓）：WinRAR 7.30_x64 简体中文汉化正式版。",
       "keyPoints": [
         "热榜排名：今日第 10 位（发帖人：映梓）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
+        "仅索引标题与原站入口"
       ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
       "sources": [
         {
           "id": "src-52pojie",
@@ -108,13 +102,12 @@
       "id": "pojie52-1d7dbc727f53",
       "category": "news",
       "title": "PDF工具箱合并分割压缩转换文档图片水印等功能不到1M",
-      "updateSummary": "吾爱破解今日热榜第 11 位 · 作者 vov5601 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 11 位 · 作者 vov5601）：PDF工具箱合并分割压缩转换文档图片水印等功能不到1M。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
+      "updateSummary": "吾爱破解今日热榜第 11 位 · 作者 vov5601",
+      "summary": "吾爱破解今日热榜（第 11 位 · 作者 vov5601）：PDF工具箱合并分割压缩转换文档图片水印等功能不到1M。",
       "keyPoints": [
         "热榜排名：今日第 11 位（发帖人：vov5601）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
+        "仅索引标题与原站入口"
       ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
       "sources": [
         {
           "id": "src-52pojie",
@@ -132,13 +125,12 @@
       "id": "pojie52-6d7631779834",
       "category": "news",
       "title": "电脑接力打印：手机扫码把 PDF / 图片发到电脑打印",
-      "updateSummary": "吾爱破解今日热榜第 8 位 · 作者 打酱油的笨小孩 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 8 位 · 作者 打酱油的笨小孩）：电脑接力打印：手机扫码把 PDF / 图片发到电脑打印。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
+      "updateSummary": "吾爱破解今日热榜第 8 位 · 作者 打酱油的笨小孩",
+      "summary": "吾爱破解今日热榜（第 8 位 · 作者 打酱油的笨小孩）：电脑接力打印：手机扫码把 PDF / 图片发到电脑打印。",
       "keyPoints": [
         "热榜排名：今日第 8 位（发帖人：打酱油的笨小孩）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
+        "仅索引标题与原站入口"
       ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
       "sources": [
         {
           "id": "src-52pojie",
@@ -162,7 +154,6 @@
         "节点与热度：情感问题 · 累计 66 条回复",
         "自认为虽然是个普通人，工作和家务都尽心尽力了。没想到过去一年多老婆一直在和闺蜜蛐蛐我。 以下是我发给她的信息： 我今天看了你和你闺蜜的微信聊天记录。 你说我整天只知道和 A 还有 B 瞎聊天。"
       ],
-      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
       "sources": [
         {
           "id": "src-v2ex-hot",
@@ -187,7 +178,6 @@
         "在会话中点击“Talk to Claude”即可开始。",
         "Claude Code 会一直保持对话，按指令干活并汇报进展。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -212,7 +202,6 @@
         "《第5次全国未成年人互联网使用情况调查报告》发布 我国未成年网民规模不断扩大，2022年未成年网民规模已突破1.93亿。",
         "2018-2022年，未成年人互联网普及率从93.7%增长到97.2%，基本达到饱和状态。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -237,7 +226,6 @@
         "护照因国际协定仍保留性别栏，个人基础登记系统（BRP）也继续记录性别。",
         "2020 年和 2024 年的类似方案没有落实。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -254,12 +242,11 @@
       "id": "rel-docker-esphome-2026-12-18",
       "category": "docker",
       "title": "ESPHome v2026.12.1 容器项目动态",
-      "summary": "用简洁 YAML 声明式定制智能开关、温湿度计与红外遥控固件的开源智能硬件平台。（12,307 Stars / 72,696,377 拉取）",
+      "summary": "用简洁 YAML 声明式定制智能开关、温湿度计与红外遥控固件的开源智能硬件平台。",
       "keyPoints": [
-        "镜像标识：ghcr.io/esphome/esphome",
-        "避坑提醒：部分小内存设备上同时编译多个固件易内存耗尽，建议关闭无用并发或单独运行。"
+        "镜像：ghcr.io/esphome/esphome",
+        "避坑：部分小内存设备上同时编译多个固件易内存耗尽，建议关闭无用并发或单独运行。"
       ],
-      "background": "由私服双榜容器目录自动追踪上游镜像与仓库活跃度。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -282,12 +269,10 @@
       "category": "news",
       "title": "Bilibili 2026 年度报告发布 B站搜索： 年度报告 链接入口： 链接 科技圈",
       "updateSummary": "Bilibili 2026 年度报告发布 B站搜索： 年度报告 链接入口： 链接 科技圈",
-      "summary": "Bilibili 2026 年度报告发布 B站搜索： 年度报告 链接入口： 链接 科技圈 · 茶馆 · 投稿",
+      "summary": "Bilibili 2026 年度报告发布 B站搜索： 年度报告 链接入口： 链接",
       "keyPoints": [
-        "Bilibili 2026 年度报告发布 B站搜索： 年度报告 链接入口： 链接 科技圈 · 茶馆 · 投稿",
-        "原文已保留外部来源跳转，可在底部点击前往原帖核对上下文。"
+        "Bilibili 2026 年度报告发布 B站搜索： 年度报告 链接入口： 链接"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -307,10 +292,8 @@
       "title": "Obtainium v1.7.6 同步动态",
       "summary": "直接跟踪 GitHub / GitLab 等开源仓库 Release，不用等商店上架就能收应用更新提醒。",
       "keyPoints": [
-        "版本与状态：v1.7.6",
-        "软件分类：效率工具"
+        "分类：效率工具"
       ],
-      "background": "根据安卓高星开源目录自动追踪最新 Release 与仓库活跃度。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -324,7 +307,7 @@
       "targetId": "android:dev.imranr.obtainium.fdroid",
       "stars": 22743,
       "popularityScore": 22743,
-      "updateSummary": "Obtainium（安卓开源）保持活跃维护：直接跟踪 GitHub / GitLab 等"
+      "updateSummary": "直接跟踪 GitHub / GitLab 等"
     },
     {
       "id": "tg-zaihuapd-45853",
@@ -337,7 +320,6 @@
         "这些服务器厂商把英伟达芯片装进自家产品，再直接卖给客户。",
         "英伟达 CEO 黄仁勋一直紧盯着芯片在众多云客户之间的分配。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -355,12 +337,11 @@
       "id": "rel-docker-moviepilot-2026-12-18",
       "category": "docker",
       "title": "MoviePilot v3.3.6 容器项目动态",
-      "summary": "自动化媒体库整理与重命名管家，联动下载器与 Emby 实现影视入库闭环。（12,319 Stars / 5,714,510 拉取）",
+      "summary": "自动化媒体库整理与重命名管家，联动下载器与 Emby 实现影视入库闭环。",
       "keyPoints": [
-        "镜像标识：jxxghp/moviepilot-v2",
-        "避坑提醒：下载目录与媒体库必须在同一磁盘分区下才能实现零空间占用硬链接。"
+        "镜像：jxxghp/moviepilot-v2",
+        "避坑：下载目录与媒体库必须在同一磁盘分区下才能实现零空间占用硬链接。"
       ],
-      "background": "由私服双榜容器目录自动追踪上游镜像与仓库活跃度。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -387,9 +368,8 @@
       "keyPoints": [
         "工信部要求加快推进人工智能赋能反诈治理，实现涉诈资源智能化监测处置 工业和信息化部 12 月 17 日召开信息通信行业电信网络诈骗前端治理工作会议，提出加快推进人工智能赋能反诈治理",
         "工信部有关负责人称，要加强电话卡入网风控和渠道管理，清理涉诈高风险网络账号，推进 App、云服务监管，并加大执法和考核问责力度。",
-        "新华网 科技圈 · 茶馆 · 投稿"
+        "新华网"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -413,7 +393,6 @@
         "已安装 iPhone 版的用户更新应用,可把 dots 快捷入口添加为表盘复杂功能。",
         "官方还称,dots 可协助处理 iPhone 上的提醒事项和闹钟,在 Mac 上也更易调出。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -437,7 +416,6 @@
         "从 2027 年 1 月 21 日起，Apple 账户从国区更改为其他地区后，必须等待 90 天才能再次切换回国区，等待期间仍可将地区更改为其他国家或地区。",
         "如果账户持有人是“家人共享”组织者，其更改地区触发的 90 天等待期适用于整个群组的所有成员。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-xsbb",
@@ -457,10 +435,8 @@
       "title": "AnimeFlow v2.8.1 发布更新",
       "summary": "跨平台动漫视频播放器，支持多数据源、实时 4K 超分辨率与弹幕",
       "keyPoints": [
-        "最新版本：v2.8.1",
-        "应用说明：跨平台动漫视频播放器，支持多数据源、实时 4K 超分辨率与弹幕"
+        "版本：v2.8.1"
       ],
-      "background": "根据应用目录公开上游版本时间戳自动生成更新动态，可在下方直接联动前往应用页获取。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -474,18 +450,17 @@
       "targetId": "ios:com.ligg.animeflow",
       "stars": 835,
       "popularityScore": 835,
-      "updateSummary": "AnimeFlow（iOS）同步新版本 v2.8.1：跨平台动漫视频播放器，支持多数据源"
+      "updateSummary": "跨平台动漫视频播放器，支持多数据源"
     },
     {
       "id": "rel-docker-music-assistant-2026-12-18",
       "category": "docker",
       "title": "Music Assistant v2.11.0 容器项目动态",
-      "summary": "全屋同步播放开源音乐服务端，将家用音箱、AirPlay 与 Home Assistant 串连统一调度。（3,472 Stars）",
+      "summary": "全屋同步播放开源音乐服务端，将家用音箱、AirPlay 与 Home Assistant 串连统一调度。",
       "keyPoints": [
-        "镜像标识：ghcr.io/music-assistant/server",
-        "避坑提醒：多房间音箱发现严重依赖网络广播，务必保持 host 网络模式。"
+        "镜像：ghcr.io/music-assistant/server",
+        "避坑：多房间音箱发现严重依赖网络广播，务必保持 host 网络模式。"
       ],
-      "background": "由私服双榜容器目录自动追踪上游镜像与仓库活跃度。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -509,10 +484,8 @@
       "title": "小浣熊阅读 v0.1.26 发布更新",
       "summary": "搜书快一点，读书舒服一点",
       "keyPoints": [
-        "最新版本：v0.1.26",
-        "应用说明：搜书快一点，读书舒服一点"
+        "版本：v0.1.26"
       ],
-      "background": "根据应用目录公开上游版本时间戳自动生成更新动态，可在下方直接联动前往应用页获取。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -526,7 +499,7 @@
       "targetId": "ios:com.epiboly.legado",
       "stars": 441,
       "popularityScore": 441,
-      "updateSummary": "小浣熊阅读（iOS）同步新版本 v0.1.26：搜书快一点，读书舒服一点"
+      "updateSummary": "搜书快一点，读书舒服一点"
     },
     {
       "id": "rel-ios-ios:app.altriayu.jellume-1.26.2",
@@ -535,10 +508,8 @@
       "title": "Jellume v1.26.2 发布更新",
       "summary": "Jellyfin 和 Emby 媒体库客户端",
       "keyPoints": [
-        "最新版本：v1.26.2",
-        "应用说明：Jellyfin 和 Emby 媒体库客户端"
+        "版本：v1.26.2"
       ],
-      "background": "根据应用目录公开上游版本时间戳自动生成更新动态，可在下方直接联动前往应用页获取。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -552,18 +523,17 @@
       "targetId": "ios:app.altriayu.jellume",
       "stars": 152,
       "popularityScore": 152,
-      "updateSummary": "Jellume（iOS）同步新版本 v1.26.2：Jellyfin 和 Emby 媒体"
+      "updateSummary": "Jellyfin 和 Emby 媒体"
     },
     {
       "id": "rel-docker-emqx-2026-12-18",
       "category": "docker",
       "title": "EMQX v6.3.3 容器项目动态",
-      "summary": "高性能开源分布式物联网 MQTT 消息服务器，带美观中文管理台与实时客户端监控。（17,019 Stars / 48,927,822 拉取）",
+      "summary": "高性能开源分布式物联网 MQTT 消息服务器，带美观中文管理台与实时客户端监控。",
       "keyPoints": [
-        "镜像标识：emqx/emqx",
-        "避坑提醒：默认管理密码为 admin / public，上线前一定要立即更改。"
+        "镜像：emqx/emqx",
+        "避坑：默认管理密码为 admin / public，上线前一定要立即更改。"
       ],
-      "background": "由私服双榜容器目录自动追踪上游镜像与仓库活跃度。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -590,9 +560,8 @@
       "keyPoints": [
         "Anthropic 公开 Claude Conjectures 生物学猜想目录，提供最高 1 亿美元资助 Anthropic 公开了 Claude Conjectures 目录，收",
         "资助面向学术或非营利机构研究者，每个项目获 12 万美元现金和 10 万美元 Claude 额度，每条猜想资助一项，1 月第一周起审核。",
-        "AnthropicAI 科技圈 · 茶馆 · 投稿"
+        "AnthropicAI"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -616,7 +585,6 @@
         "马斯克说，采用循环架构的 Grok 1.8T 将于下周完成训练，随后进入强化学习，约 3 至 4 周后以 Grok 4.9 发布。",
         "3.6T 循环架构模型将于平安夜开始训练，马斯克称如果它不具备前沿竞争力会感到意外。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -633,12 +601,11 @@
       "id": "rel-docker-navidrome-2026-12-18",
       "category": "docker",
       "title": "Navidrome v0.65.0 容器项目动态",
-      "summary": "超轻量开源私有音乐流媒体服务，兼容 Subsonic 协议与手机离线缓存客户端。（25,395 Stars / 69,509,092 拉取）",
+      "summary": "超轻量开源私有音乐流媒体服务，兼容 Subsonic 协议与手机离线缓存客户端。",
       "keyPoints": [
-        "镜像标识：deluan/navidrome",
-        "避坑提醒：音乐文件目录建议挂载为 :ro 只读，防止客户端误删曲库。"
+        "镜像：deluan/navidrome",
+        "避坑：音乐文件目录建议挂载为 :ro 只读，防止客户端误删曲库。"
       ],
-      "background": "由私服双榜容器目录自动追踪上游镜像与仓库活跃度。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -667,7 +634,6 @@
         "诉状称，27 岁的韦布此前无显著赌博史，用 Grok 挑选投注，后者以“职业体育博彩分析师”口吻给出自信预测；2026 年 5 月他输光积蓄并询问如何自杀，诉状称 Grok 提供分",
         "马斯克和 xAI 联合创始人 Jimmy Ba 也被列为个人被告，家属寻求陪审团审理及金额未定赔偿。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -684,12 +650,11 @@
       "id": "rel-docker-tailscale-2026-12-18",
       "category": "docker",
       "title": "Tailscale v1.106.7 容器项目动态",
-      "summary": "零配置异地组网容器节点，无公网 IP 也能在外安全访问家中全部 NAS 与子网设备。（41,040 Stars / 211,849,192 拉取）",
+      "summary": "零配置异地组网容器节点，无公网 IP 也能在外安全访问家中全部 NAS 与子网设备。",
       "keyPoints": [
-        "镜像标识：tailscale/tailscale",
-        "避坑提醒：宿主机需挂载 /dev/net/tun 且赋予 NET_ADMIN 权限。"
+        "镜像：tailscale/tailscale",
+        "避坑：宿主机需挂载 /dev/net/tun 且赋予 NET_ADMIN 权限。"
       ],
-      "background": "由私服双榜容器目录自动追踪上游镜像与仓库活跃度。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -718,7 +683,6 @@
         "此前该服务只覆盖企业内部使用。",
         "用于自动化安全监测的数据存放在客户或开发公司自己的存储中，Anthropic 和云服务商不留存。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -738,10 +702,8 @@
       "title": "Dolphin Emulator 近期仓库更新 同步动态",
       "summary": "开源 GameCube 与 Wii 经典主机模拟器，高帧率兼容且支持存档随时同步。",
       "keyPoints": [
-        "版本与状态：近期仓库更新",
-        "软件分类：游戏娱乐"
+        "分类：游戏娱乐"
       ],
-      "background": "根据安卓高星开源目录自动追踪最新 Release 与仓库活跃度。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -755,7 +717,7 @@
       "targetId": "android:org.dolphinemu.dolphinemu",
       "stars": 15982,
       "popularityScore": 15982,
-      "updateSummary": "Dolphin Emulator（安卓开源）保持活跃维护：开源 GameCube 与 W"
+      "updateSummary": "开源 GameCube 与 W"
     },
     {
       "id": "rel-ios-ios:com.pxx917144686.App-3.2.2",
@@ -764,10 +726,8 @@
       "title": "APP v3.2.2 发布更新",
       "summary": "iOS 应用下载与签名工具",
       "keyPoints": [
-        "最新版本：v3.2.2",
-        "应用说明：iOS 应用下载与签名工具"
+        "版本：v3.2.2"
       ],
-      "background": "根据应用目录公开上游版本时间戳自动生成更新动态，可在下方直接联动前往应用页获取。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -781,7 +741,7 @@
       "targetId": "ios:com.pxx917144686.App",
       "stars": 523,
       "popularityScore": 523,
-      "updateSummary": "APP（iOS）同步新版本 v3.2.2：iOS 应用下载与签名工具"
+      "updateSummary": "iOS 应用下载与签名工具"
     },
     {
       "id": "tg-zaihuapd-45846",
@@ -794,7 +754,6 @@
         "赛博朋克 2077 平史低 65% off，到手价 104 元。",
         "空洞骑士：丝之歌首次迎来打折八折优惠，到手价 60.8 元。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -814,10 +773,8 @@
       "title": "BitChord v1.3 发布更新",
       "summary": "Open-source YouTube Music client for iPhone and iPad",
       "keyPoints": [
-        "最新版本：v1.3",
-        "应用说明：Open-source YouTube Music client for iPhone and iPad"
+        "版本：v1.3"
       ],
-      "background": "根据应用目录公开上游版本时间戳自动生成更新动态，可在下方直接联动前往应用页获取。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -831,7 +788,7 @@
       "targetId": "ios:com.music.bitchord",
       "stars": 95,
       "popularityScore": 95,
-      "updateSummary": "BitChord（iOS）同步新版本 v1.3：Open-source YouTube"
+      "updateSummary": "Open-source YouTube"
     },
     {
       "id": "news-zaihua-1",
@@ -844,7 +801,6 @@
         "适合部署纯前端工具、文档站与客户端直连 JSON 订阅面板。",
         "建议个人主页账号与家里内网隧道分开管理，避免误触统一风控。"
       ],
-      "background": "越来越多独立开发者将个人网站从 VPS 迁往 Workers Static Assets，省去服务器运维与续费成本，同时获得更高的抗突发访问能力。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -867,7 +823,6 @@
         "免费 Apple ID 自签受限于 3 个名额与 7 天续签，适合日常刚需应用。",
         "如需主力多开，优先选择口碑稳定的独立个人证书，远离「永久不掉签」话术。"
       ],
-      "background": "苹果对非 App Store 应用签名的设备风控逐年收严，不同需求对应的签名路线差异很大，新手入坑前看清利弊能省去不少反复折腾。",
       "sources": [
         {
           "id": "tg-xsbb",
@@ -887,10 +842,8 @@
       "title": "azusa-player v2026.12.17 发布更新",
       "summary": "听 B 站音乐的播放器",
       "keyPoints": [
-        "最新版本：v2026.12.17",
-        "应用说明：听 B 站音乐的播放器"
+        "版本：v2026.12.17"
       ],
-      "background": "根据应用目录公开上游版本时间戳自动生成更新动态，可在下方直接联动前往应用页获取。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -902,7 +855,7 @@
       "sourceType": "release",
       "publishedAt": "2026-12-17T19:07:20Z",
       "targetId": "ios:com.capbeard.ipasource.lovegaoshi-azusa-player-mobile",
-      "updateSummary": "azusa-player（iOS）同步新版本 v2026.12.17：听 B 站音乐的播"
+      "updateSummary": "听 B 站音乐的播"
     },
     {
       "id": "app-iduanju-v1036",
@@ -911,12 +864,6 @@
       "title": "i短剧 v1.0.36 发布：修复 Cloudflare 人机验证",
       "summary": "开源短剧播放器 i短剧发布 v1.0.36 维护更新，重点修复部分片源站开启 Cloudflare 盾后加载失败的问题。本次依然提供 GitHub 官方直链 IPA，下载后导入签名工具即可安装。",
       "detail": "来自 GitHub Releases 官方构建，可前往应用页直接获取无签名安装包。",
-      "keyPoints": [
-        "版本号更新至 v1.0.36，针对受 Cloudflare 保护的接口调整了请求校验处理。",
-        "安装包由原作者仓库直接构建发布，可核对发布页变更记录。",
-        "已收藏本应用的用户可在「我的」页查看版本对比并一键开启镜像加速下载。"
-      ],
-      "background": "近期不少公共解析站点加强了边缘人机拦截，客户端同步适配后播放稳定性显著恢复。",
       "sources": [
         {
           "id": "src-ipa-source",
@@ -938,10 +885,8 @@
       "title": "NeoFreeBird v12.53 发布更新",
       "summary": "Modified Twitter with classic branding and QoL tweaks",
       "keyPoints": [
-        "最新版本：v12.53",
-        "应用说明：Modified Twitter with classic branding and QoL tweaks"
+        "版本：v12.53"
       ],
-      "background": "根据应用目录公开上游版本时间戳自动生成更新动态，可在下方直接联动前往应用页获取。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -955,7 +900,7 @@
       "targetId": "ios:com.atebits.Tweetie2",
       "stars": 2270,
       "popularityScore": 2270,
-      "updateSummary": "NeoFreeBird（iOS）同步新版本 v12.53：Modified Twitte"
+      "updateSummary": "Modified Twitte"
     },
     {
       "id": "app-obtainium-v1138",
@@ -963,11 +908,6 @@
       "platform": "android",
       "title": "Obtainium v1.1.38 发布：更稳追踪 GitHub 开源 APK 更新",
       "summary": "安卓开源追更神器 Obtainium 推出 v1.1.38，修复了部分多架构 APK 资产识别顺序问题。只要贴上开源项目地址，以后应用发新版就能直接提醒下载安装，不再依赖商店审核。",
-      "keyPoints": [
-        "提升 GitHub / GitLab 多架构 APK 自动匹配准确度。",
-        "无需谷歌套件或第三方市场，全流程直连开发者发布页。"
-      ],
-      "background": "很多安卓精品开源工具并不上架国内应用商店，用 Obtainium 统一订阅仓库 Release 是最接近官方直链的追更方式。",
       "sources": [
         {
           "id": "src-obtainium",
@@ -991,10 +931,8 @@
       "title": "Getipa v1.3.3 发布更新",
       "summary": "Getipa — iOS IPA 商店客户端：浏览 GitHub Release 中的 IPA，一键转入 LCSign",
       "keyPoints": [
-        "最新版本：v1.3.3",
-        "应用说明：Getipa — iOS IPA 商店客户端：浏览 GitHub Release 中的 IPA，一键转入 LCSign"
+        "版本：v1.3.3"
       ],
-      "background": "根据应用目录公开上游版本时间戳自动生成更新动态，可在下方直接联动前往应用页获取。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -1006,7 +944,7 @@
       "sourceType": "release",
       "publishedAt": "2026-12-17T16:28:16Z",
       "targetId": "ios:com.capbeard.ipasource.sngxpro3-getipa",
-      "updateSummary": "Getipa（iOS）同步新版本 v1.3.3：Getipa — iOS IPA 商店客"
+      "updateSummary": "Getipa — iOS IPA 商店客"
     },
     {
       "id": "rel-ios-ios:com.verback.YTLite-1.13.0",
@@ -1015,10 +953,8 @@
       "title": "Opaline v1.13.0 发布更新",
       "summary": "YouTube client for iOS 12+",
       "keyPoints": [
-        "最新版本：v1.13.0",
-        "应用说明：YouTube client for iOS 12+"
+        "版本：v1.13.0"
       ],
-      "background": "根据应用目录公开上游版本时间戳自动生成更新动态，可在下方直接联动前往应用页获取。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -1032,20 +968,19 @@
       "targetId": "ios:com.verback.YTLite",
       "stars": 443,
       "popularityScore": 443,
-      "updateSummary": "Opaline（iOS）同步新版本 v1.13.0：YouTube client for"
+      "updateSummary": "YouTube client for"
     },
     {
       "id": "tg-zaihuapd-45845",
       "category": "news",
       "title": "AMD 公布 Radeon 显卡 vBIOS 漏洞，RX 5000 和 RX 6000",
       "updateSummary": "最严重的 CVE-2023-20502 评分 8.5 分（CVSS 4.0）",
-      "summary": "系列不会获得修复 AMD 于 2026 年 12 月 8 日发布两份安全公告，披露 Radeon 显卡 vBIOS 等固件漏洞，称 RX 5000、RX 6000 系列因硬件限制无法更新固件，",
+      "summary": "系列不会获得修复 AMD 于 2026 年 12 月 8 日发布两份安全公告，披露 Radeon 显卡 vBIOS 等固件漏洞，称 RX 5000、RX 6000 系列因硬件限制无法更新固件",
       "keyPoints": [
         "AMD 公布 Radeon 显卡 vBIOS 漏洞，RX 5000 和 RX 6000 系列不会获得修复 AMD 于 2026 年 12 月 8 日发布两份安全公告，披露 Rade",
         "最严重的 CVE-2023-20502 评分 8.5 分（CVSS 4.0）。",
         "RX 7000 系列已有修复固件，RX 9000 系列不受影响。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1065,10 +1000,8 @@
       "title": "BiliSail v1.3.3 发布更新",
       "summary": "专注观看体验的跨平台 BiliBili 第三方客户端",
       "keyPoints": [
-        "最新版本：v1.3.3",
-        "应用说明：专注观看体验的跨平台 BiliBili 第三方客户端"
+        "版本：v1.3.3"
       ],
-      "background": "根据应用目录公开上游版本时间戳自动生成更新动态，可在下方直接联动前往应用页获取。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -1082,7 +1015,7 @@
       "targetId": "ios:dev.bilisail.bilisail",
       "stars": 1262,
       "popularityScore": 1262,
-      "updateSummary": "BiliSail（iOS）同步新版本 v1.3.3：专注观看体验的跨平台 BiliBil"
+      "updateSummary": "专注观看体验的跨平台 BiliBil"
     },
     {
       "id": "rel-android-android:com.tailscale.ipn-1.106.7-t6e0a772fa-gcadacfb78",
@@ -1091,10 +1024,8 @@
       "title": "Tailscale Android v1.106.7-t6e0a772fa-gcadacfb78 同步动态",
       "summary": "零公网 IP 打洞组网工具，手机出门在外也能直接加密访问家里飞牛 NAS 与 Emby。",
       "keyPoints": [
-        "版本与状态：v1.106.7-t6e0a772fa-gcadacfb78",
-        "软件分类：网络代理"
+        "分类：网络代理"
       ],
-      "background": "根据安卓高星开源目录自动追踪最新 Release 与仓库活跃度。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -1108,7 +1039,7 @@
       "targetId": "android:com.tailscale.ipn",
       "stars": 3079,
       "popularityScore": 3079,
-      "updateSummary": "Tailscale Android（安卓开源）保持活跃维护：零公网 IP 打洞组网工具，"
+      "updateSummary": "零公网 IP 打洞组网工具"
     },
     {
       "id": "tg-zaihuapd-45844",
@@ -1121,7 +1052,6 @@
         "监管机构指出，该平台设计对未成年人及成年用户的身心健康构成潜在威胁。",
         "若最终违规成立，TikTok 需调整核心功能，否则将面临最高全球年营收 6% 的罚款。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1145,7 +1075,6 @@
         "目前，用户若要将账户地区切换至中国大陆，须关联 +86 手机号并通过短信验证；切换完成后，需等待 90 天才能再次更改，且官方客服无法缩短或跳过。",
         "​此外，自 2027 年 1 月 21 日起，将账户从中国大陆迁至其他地区后，也须等待 90 天方可切回；若持有人为“家人共享”组织者，该限制将同步适用于群组内所有成员。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1163,11 +1092,6 @@
       "category": "docker",
       "title": "mihomo 核心镜像发布维护版本，精简规则匹配内存",
       "summary": "NAS 全屋分流内核 mihomo 发布容器维护更新，进一步压缩长规则集的常驻内存占用。改造后的旧笔记本或入门小主机跑起来更轻松，适合作为家庭网络的统一分流网关。",
-      "keyPoints": [
-        "规则集内存峰值更低，512MB 内存设备也能稳定常驻。",
-        "控制面板接口建议仅绑定内网回环地址，配置文件保持只读挂载。"
-      ],
-      "background": "相比在每个手机电脑单独装客户端维护多套规则，在家里常驻主机跑一份 mihomo 容器能大幅简化后续管理。",
       "sources": [
         {
           "id": "src-mihomo-gh",
@@ -1194,9 +1118,8 @@
       "keyPoints": [
         "甘肃天水幼儿园铅中毒案宣判 10 月 16 日，兰州市中级人民法院一审公开宣判甘肃天水麦积区褐石培心幼儿园铅中毒案，6 名被告人因生产、销售有毒、有害食品罪获刑。",
         "实际负责人李慧芳被判无期徒刑，执行园长朱敬琳获刑 15 年，4 名后厨工作人员分别被判 6 年至 8 年，并处罚金。",
-        "央视新闻 科技圈· 茶馆 · 投稿"
+        "央视新闻"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1220,7 +1143,6 @@
         "总台称，主标识“绵绵吉祥纹”取羊角扶摇之姿，由三只羊角纹样环环相接组成，呼应“三阳开泰”。",
         "总台说，春晚将在除夕夜与全球受众见面。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1244,7 +1166,6 @@
         "智谱 CodeGeeX、商汤科技 Raccoon、腾讯 CodeBuddy 和百度 Comate 分列二至五位，份额为 11.5%、10.5%、6.9%和 6.0%。",
         "报告称，2025 年该市场规模为 3.99 亿元人民币，预计 2026 年底增至 11.73 亿元。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1268,7 +1189,6 @@
         "报告称，字节以 Seedance 和即梦提供制作工具、番茄承接 IP 供给，抖音和红果完成分发与变现，形成闭环。",
         "报告还称，10 月红果总榜前五均由 AI 短剧包揽，字节旗下 PineDrama 海外月活超 4500 万；微信生态内短剧时长约为红果的 10%。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1292,7 +1212,6 @@
         "不登不让你看更多 2026 年 12 月，谷歌正小范围测试新的真人验证方式：用户翻过搜索结果前几页后，不再弹验证码，而是弹出「登录以继续」，要求登录谷歌账号才能看更多结果。",
         "提示语写明「登录验证你是真人并查看更多结果」。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1313,9 +1232,8 @@
       "summary": "2026 年 12 月 16 日，开源、自托管照片管理工具 Immich 发布了 v3.4.3 版本，修复了一个严重的远程代码执行（RCE）漏洞。开发者在更新公告中明确敦促用户尽快升级。 如果你在 N",
       "keyPoints": [
         "2026 年 12 月 16 日，开源、自托管照片管理工具 Immich 发布了 v3.4.3 版本，修复了一个严重的远程代码执行（RCE）漏洞。开发者在更新公告中明确敦促用户尽快",
-        "来自 小众软件 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+        "来自 小众软件 热门科技流摘要"
       ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -1339,7 +1257,6 @@
         "新增透明生成、组图生成、视觉指代三项能力，面向商业海报、剧集分镜、UI 设计及游戏视觉等场景。",
         "腾讯内部盲测显示，正式版较 preview 综合能力提升超过 30%，中文文生图、中文图生图、多轮一致性分别提升 20%、27% 和近 50%。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1362,7 +1279,6 @@
         "其中石油、水泥与天然气排放预计分别降 4.6%、6.2% 和 0.9%，煤炭排放仍预计微增 0.3%。",
         "能源与清洁空气研究中心也预计，除非年底煤炭用量激增，否则全年排放将呈下降趋势。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1379,13 +1295,12 @@
       "id": "rss-rss-appinn-88fe5b801ec3",
       "category": "news",
       "title": "Typora 2.0 Beta 开放下载，未来还将支持 iOS 和 Android",
-      "updateSummary": "知名的所见即所得 Markdown 编辑器 Typora 意外开放 2.0 测试版下载，",
+      "updateSummary": "知名的所见即所得 Markdown 编辑器 Typora 意外开放 2.0 测试版下载",
       "summary": "知名的所见即所得 Markdown 编辑器 Typora 意外开放 2.0 测试版下载，目前版本为 v2.0.0-beta5，支持 Windows、macOS 和 Linux。@Appinn 在新版下",
       "keyPoints": [
         "知名的所见即所得 Markdown 编辑器 Typora 意外开放 2.0 测试版下载，目前版本为 v2.0.0-beta5，支持 Windows、macOS 和 Linux。@A",
-        "来自 小众软件 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+        "来自 小众软件 热门科技流摘要"
       ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -1404,11 +1319,6 @@
       "platform": "android",
       "title": "Mihon v0.17.1 更新：优化本地与自建漫画库加载表现",
       "summary": "Tachiyomi 开源继任者 Mihon 发布 v0.17.1，改良了大图分页缓存与长条阅读流畅度。如果你家里 NAS 已经搭了漫画库容器，配合这个客户端在安卓平板上看漫画非常跟手。",
-      "keyPoints": [
-        "减少长章节高分辨率图片的翻页卡顿，内存占用更收敛。",
-        "继续采用开放扩展架构，不内置任何版权内容源。"
-      ],
-      "background": "Mihon 延续了开源社区接力维护，是安卓端配合自建书库/漫画私服最稳定的本地阅读器之一。",
       "sources": [
         {
           "id": "src-mihon",
@@ -1431,14 +1341,12 @@
       "platform": "ios",
       "title": "VeneraNext v1.20.1 发布更新",
       "updateSummary": "v1.20.1 · 跨平台漫画阅读器",
-      "summary": "跨平台漫画阅读器（包体约 21.1 MB）",
-      "detail": "跨平台漫画阅读器 最新版本：v1.20.1（包体 21.1 MB） 发布渠道：GitHub Releases",
+      "summary": "跨平台漫画阅读器",
       "keyPoints": [
-        "当前版本：v1.20.1 · 包体 21.1 MB",
-        "软件分类：影音阅读",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v1.20.1",
+        "分类：影音阅读",
+        "体积：21.1 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -1461,9 +1369,8 @@
       "summary": "2026 年 12 月 16 日，全球最大的影子图书馆之一「安娜的档案」（Anna’s Archive），在他们目前仍掌握的多个域名下，同时发布了一则告别公告：The end of Ann",
       "keyPoints": [
         "2026 年 12 月 16 日，全球最大的影子图书馆之一「安娜的档案」（Anna’s Archive），在他们目前仍掌握的多个域名下，同时发布了一则告别公告：The end of",
-        "来自 小众软件 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+        "来自 小众软件 热门科技流摘要"
       ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -1487,7 +1394,6 @@
         "据作者介绍，App 使用 Swift 原生开发，采用了 iOS 26 的「液态玻璃」组件 软件界面走简洁路线，操作体验也尽量贴近官方客户端。",
         "目前代码开源且仅支持侧载安装，作者正在为上架 App Store 做准备。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-xsbb",
@@ -1511,7 +1417,6 @@
         "给 Siri「换脑」这件事，听着离谱，但偏偏还真有人（指辣个男人）做出来了。",
         "但现在就好奇一件事：苹果知道自家服务被 MITM 了吗？"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-xsbb",
@@ -1531,10 +1436,8 @@
       "title": "Shattered Pixel Dungeon v4.0.4 同步动态",
       "summary": "经典开源像素风 Roguelike 地牢冒险游戏，单局节奏明快、零内购纯策略。",
       "keyPoints": [
-        "版本与状态：v4.0.4",
-        "软件分类：游戏娱乐"
+        "分类：游戏娱乐"
       ],
-      "background": "根据安卓高星开源目录自动追踪最新 Release 与仓库活跃度。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -1548,7 +1451,7 @@
       "targetId": "android:com.shatteredpixel.shatteredpixeldungeon",
       "stars": 6978,
       "popularityScore": 6978,
-      "updateSummary": "Shattered Pixel Dungeon（安卓开源）保持活跃维护：经典开源像素风"
+      "updateSummary": "经典开源像素风 Roguelike 地牢冒险游戏，单局节奏明快、零内购纯策略"
     },
     {
       "id": "rel-ios-com.capbeard.ipasource.provenance-emu-provenance-alpha",
@@ -1558,11 +1461,9 @@
       "updateSummary": "valpha · 在 iPhone 上玩老游戏机的模拟器",
       "summary": "在 iPhone 上玩老游戏机的模拟器",
       "keyPoints": [
-        "当前版本：valpha · 包体 1154.1 MB",
-        "软件分类：实用软件",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "体积：1154.1 MB",
+        "分类：实用软件"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -1584,10 +1485,8 @@
       "title": "PPSSPP v2.0.1 同步动态",
       "summary": "口碑极佳的开源 PSP 高清模拟器，支持 Vulkan 渲染、倍线画质与蓝牙手柄映射。",
       "keyPoints": [
-        "版本与状态：v2.0.1",
-        "软件分类：游戏娱乐"
+        "分类：游戏娱乐"
       ],
-      "background": "根据安卓高星开源目录自动追踪最新 Release 与仓库活跃度。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -1601,7 +1500,7 @@
       "targetId": "android:org.ppsspp.ppsspp",
       "stars": 15312,
       "popularityScore": 15312,
-      "updateSummary": "PPSSPP（安卓开源）保持活跃维护：口碑极佳的开源 PSP 高清模拟器，支持 Vulk"
+      "updateSummary": "口碑极佳的开源 PSP 高清模拟器，支持 Vulk"
     },
     {
       "id": "rel-android-android:org.breezyweather-6.2.3",
@@ -1610,10 +1509,8 @@
       "title": "Breezy Weather v6.2.3 同步动态",
       "summary": "高颜值 Material You 开源天气应用，支持全球多数据源与桌面精简小组件。",
       "keyPoints": [
-        "版本与状态：v6.2.3",
-        "软件分类：效率工具"
+        "分类：效率工具"
       ],
-      "background": "根据安卓高星开源目录自动追踪最新 Release 与仓库活跃度。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -1627,7 +1524,7 @@
       "targetId": "android:org.breezyweather",
       "stars": 12414,
       "popularityScore": 12414,
-      "updateSummary": "Breezy Weather（安卓开源）保持活跃维护：高颜值 Material You"
+      "updateSummary": "高颜值 Material You"
     },
     {
       "id": "rel-ios-com.capbeard.ipasource.onekb-openuu-0.12.3",
@@ -1635,14 +1532,12 @@
       "platform": "ios",
       "title": "OpenUU v0.12.3 发布更新",
       "updateSummary": "v0.12.3 · 开源小工具，详情看项目主页",
-      "summary": "开源小工具，详情看项目主页（包体约 12.5 MB）",
-      "detail": "开源小工具，详情看项目主页 最新版本：v0.12.3（包体 12.5 MB） 发布渠道：GitHub Releases",
+      "summary": "开源小工具，详情看项目主页",
       "keyPoints": [
-        "当前版本：v0.12.3 · 包体 12.5 MB",
-        "软件分类：效率工具",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v0.12.3",
+        "分类：效率工具",
+        "体积：12.5 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -1663,11 +1558,6 @@
       "platform": "android",
       "title": "Ente Auth vente-cli-v0.4.9 同步动态",
       "summary": "端到端加密且支持离线使用的开源 2FA 验证器，换手机时不必再逐个扫码重绑。",
-      "keyPoints": [
-        "版本与状态：vente-cli-v0.4.9",
-        "开源项目直链发布，可在应用页查看历史或一键跳转 Release"
-      ],
-      "background": "根据安卓高星开源目录自动追踪最新 Release 与仓库活跃度。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -1679,7 +1569,7 @@
       "sourceType": "release",
       "publishedAt": "2026-12-16T09:35:39Z",
       "targetId": "android:io.ente.auth",
-      "updateSummary": "Ente Auth（安卓开源）保持活跃维护：端到端加密且支持离线使用的开源 2FA 验证"
+      "updateSummary": "端到端加密且支持离线使用的开源 2FA 验证"
     },
     {
       "id": "rss-rss-appinn-27ecd6d4586f",
@@ -1689,9 +1579,8 @@
       "summary": "MagSafe 是 MacBook 系列笔记本的传统设计，早在 2006 年就随 MacBook Pro 附赠的充电线上市，深受用户喜爱。10年后，苹果一度取消 MagSafe 改用 USB-C 充电",
       "keyPoints": [
         "MagSafe 是 MacBook 系列笔记本的传统设计，早在 2006 年就随 MacBook Pro 附赠的充电线上市，深受用户喜爱。10年后，苹果一度取消 MagSafe 改",
-        "来自 小众软件 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+        "来自 小众软件 热门科技流摘要"
       ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -1712,9 +1601,8 @@
       "summary": "如果家里有一台常年开机的 NAS，为什么不直接用它来备份 iPhone 呢？ 来自发现频道，QNAP 的老朋友 枫叶飘落 同学自荐：https://meta.appinn.net/t/topic/98",
       "keyPoints": [
         "如果家里有一台常年开机的 NAS，为什么不直接用它来备份 iPhone 呢？ 来自发现频道，QNAP 的老朋友 枫叶飘落 同学自荐：https://meta.appinn.net/",
-        "来自 小众软件 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+        "来自 小众软件 热门科技流摘要"
       ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -1736,7 +1624,6 @@
         "想玩 3D 打印，没有 3D 打印机？ 有了 3D 打印机，不会自己设计模型？ 只能从网上下载别人做好的模型，想改个尺寸都不知道从哪下手？ 归根结底：我不会 3D 建模，但 AI",
         "来自 小众软件 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
       ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -1760,7 +1647,6 @@
         "选错一个，还得把光标挪回删除键。",
         "网址里再多几个斜杠和下划线，输到一半就想关电视。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-xsbb",
@@ -1783,7 +1669,6 @@
         "光是 $4.99 的 iStat Menus 7，就比不少拼车价还低。",
         "iStat Menus 7｜$4.99（原价 $11.99） Mac 菜单栏系统监控工具，这次到了史低价。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-xsbb",
@@ -1801,13 +1686,10 @@
       "category": "docker",
       "title": "emby/embyserver 容器镜像同步更新",
       "updateSummary": "官方镜像同步构建 · 累计拉取 2.7亿",
-      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建（当前累计拉取 267,984,484 次）。",
+      "summary": "Docker Hub 仓库 emby/embyserver 推送了最新镜像构建。",
       "keyPoints": [
-        "镜像标识：emby/embyserver",
-        "累计拉取：267,984,484 次 · 5,053 Stars",
-        "建议结合只读目录挂载与反代安全使用，前往私服可复制 Compose。"
+        "镜像：emby/embyserver"
       ],
-      "background": "由 Docker Hub 配置化订阅源监测镜像更新动态。",
       "sources": [
         {
           "id": "hub-emby",
@@ -1830,11 +1712,6 @@
       "platform": "android",
       "title": "Syncthing-Fork v2.2.0.2 同步动态",
       "summary": "安卓端开源点对点文件同步客户端，支持按 Wi-Fi 与充电条件自动增量备份照片到 NAS。",
-      "keyPoints": [
-        "版本与状态：v2.2.0.2",
-        "开源项目直链发布，可在应用页查看历史或一键跳转 Release"
-      ],
-      "background": "根据安卓高星开源目录自动追踪最新 Release 与仓库活跃度。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -1846,7 +1723,7 @@
       "sourceType": "release",
       "publishedAt": "2026-12-15T13:24:38Z",
       "targetId": "android:com.github.catfriend1.syncthingandroid",
-      "updateSummary": "Syncthing-Fork（安卓开源）保持活跃维护：安卓端开源点对点文件同步客户端，支"
+      "updateSummary": "安卓端开源点对点文件同步客户端，支"
     },
     {
       "id": "rel-android-android:org.videolan.vlc-2026-12-15",
@@ -1855,10 +1732,8 @@
       "title": "VLC for Android 近期仓库更新 同步动态",
       "summary": "全能开源本地与局域网视频播放器，通吃 SMB/WebDAV 与各类高清编码格式。",
       "keyPoints": [
-        "版本与状态：近期仓库更新",
-        "软件分类：影音阅读"
+        "分类：影音阅读"
       ],
-      "background": "根据安卓高星开源目录自动追踪最新 Release 与仓库活跃度。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -1872,7 +1747,7 @@
       "targetId": "android:org.videolan.vlc",
       "stars": 4222,
       "popularityScore": 4222,
-      "updateSummary": "VLC for Android（安卓开源）保持活跃维护：全能开源本地与局域网视频播放器，"
+      "updateSummary": "全能开源本地与局域网视频播放器"
     },
     {
       "id": "rss-rss-appinn-39b38f18cd09",
@@ -1883,7 +1758,6 @@
         "《塞尔达传说：王国之泪》PC 原生重编译项目 TotK PC Recomp 今天发布了 v0.5.3 版本，进一步降低了游戏的硬件要求。在开发者使用一台搭载 i7-9750H 处理",
         "来自 小众软件 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
       ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -1905,7 +1779,6 @@
         "本地大模型运行工具 Strata 发布了 0.2.31 版本，主要完善了上一版本引入的 Qwen4-35B-A3B v3 模型支持，新增 7 款量化模型，并修复了不少影响使用体验的",
         "来自 小众软件 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
       ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -1926,11 +1799,10 @@
       "updateSummary": "v3.3.5 · Use your iPhone and your computers",
       "summary": "Use your iPhone and your computers as one desk",
       "keyPoints": [
-        "当前版本：v3.3.5 · 包体 4.3 MB",
-        "软件分类：效率工具",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v3.3.5",
+        "体积：4.3 MB",
+        "分类：效率工具"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -1954,7 +1826,6 @@
         "TailRemote 是一款基于 Tailscale 网络的免费、开源远程桌面工具，支持 Windows、macOS 和 Linux，安装包仅有 500KB 左右，支持最高 120",
         "来自 小众软件 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
       ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -1973,14 +1844,12 @@
       "platform": "ios",
       "title": "Breeze v3.1.4 发布更新",
       "updateSummary": "v3.1.4 · 使用 Flutter 开发的插件化漫画阅读器",
-      "summary": "使用 Flutter 开发的插件化漫画阅读器（包体约 27.8 MB）",
-      "detail": "使用 Flutter 开发的插件化漫画阅读器 最新版本：v3.1.4（包体 27.8 MB） 发布渠道：GitHub Releases",
+      "summary": "使用 Flutter 开发的插件化漫画阅读器",
       "keyPoints": [
-        "当前版本：v3.1.4 · 包体 27.8 MB",
-        "软件分类：影音阅读",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v3.1.4",
+        "分类：影音阅读",
+        "体积：27.8 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -2004,7 +1873,6 @@
         "数码荔枝双 12 年终特惠现已开启，本次活动精选了数十款软件，涵盖桌面整理、系统美化、文件预览和搜索等实用功能。 其中，Fences 和 Start11 刚刚迎来大版本更新，现在入",
         "来自 小众软件 RSS 订阅精选摘要，点击底部「前往原帖」查看完整内容。"
       ],
-      "background": "由配置化科技 RSS 源提取标题与简述，不搬运长篇原文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -2023,14 +1891,12 @@
       "platform": "android",
       "title": "KeePassDX v4.6.2 同步动态",
       "updateSummary": "v4.6.2 · 完全离线的开源 KeePass 数据库客户端，支持生物识别解锁与本地",
-      "summary": "完全离线的开源 KeePass 数据库客户端，支持生物识别解锁与本地密钥文件。（APK 体积约 15.6 MB）",
-      "detail": "完全离线的开源 KeePass 数据库客户端，支持生物识别解锁与本地密钥文件。 版本与包体：v4.6.2（15.6 MB） 发布渠道：GitHub 官方发布",
+      "summary": "完全离线的开源 KeePass 数据库客户端，支持生物识别解锁与本地密钥文件。",
       "keyPoints": [
-        "版本与包体：v4.6.2 · 15.6 MB",
-        "软件分类：效率工具",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v4.6.2",
+        "分类：效率工具",
+        "体积：15.6 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -2050,12 +1916,10 @@
       "category": "app",
       "platform": "android",
       "title": "localsend v1.19.1 发布更新",
-      "summary": "开源项目 localsend/localsend 在 GitHub 发布新版本 v1.19.1，可跳转官方 Release 页面核对变更日志。",
+      "summary": "开源项目 localsend/localsend 在 GitHub 发布新版本 v1.19.1",
       "keyPoints": [
-        "最新版本：v1.19.1",
-        "来自 GitHub Releases 官方仓库动态。"
+        "版本：v1.19.1"
       ],
-      "background": "由 GitHub Releases 配置化订阅源自动生成动态提示。",
       "sources": [
         {
           "id": "gh-rel-localsend",
@@ -2076,13 +1940,7 @@
       "category": "docker",
       "title": "mihomo v1.19.35 发布更新",
       "updateSummary": "v1.19.35 正式发布，点击查看变更日志或一键获取",
-      "summary": "开源项目 MetaCubeX/mihomo 在 GitHub 发布新版本 v1.19.35，可跳转官方 Release 页面核对变更日志。",
-      "keyPoints": [
-        "最新版本：v1.19.35",
-        "GitHub 星标：36,771 Stars",
-        "来自 GitHub Releases 官方仓库动态，支持跳转核对变更说明。"
-      ],
-      "background": "由 GitHub Releases 配置化订阅源自动生成动态提示。",
+      "summary": "开源项目 MetaCubeX/mihomo 在 GitHub 发布新版本 v1.19.35",
       "sources": [
         {
           "id": "gh-rel-mihomo",
@@ -2105,14 +1963,12 @@
       "platform": "ios",
       "title": "文析助手 v2.6.0+260 发布更新",
       "updateSummary": "v2.6.0+260 · 解析网盘链接、不用开会员的工具",
-      "summary": "解析网盘链接、不用开会员的工具（包体约 38.5 MB）",
-      "detail": "解析网盘链接、不用开会员的工具 最新版本：v2.6.0+260（包体 38.5 MB） 发布渠道：GitHub Releases",
+      "summary": "解析网盘链接、不用开会员的工具",
       "keyPoints": [
-        "当前版本：v2.6.0+260 · 包体 38.5 MB",
-        "软件分类：效率工具",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v2.6.0+260",
+        "分类：效率工具",
+        "体积：38.5 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -2133,14 +1989,12 @@
       "platform": "ios",
       "title": "iTorrent v2.3.0-1 发布更新",
       "updateSummary": "v2.3.0-1 · Torrent client for iOS",
-      "summary": "Torrent client for iOS（包体约 23.9 MB）",
-      "detail": "Torrent client for iOS 最新版本：v2.3.0-1（包体 23.9 MB） 发布渠道：GitHub Releases",
+      "summary": "Torrent client for iOS",
       "keyPoints": [
-        "当前版本：v2.3.0-1 · 包体 23.9 MB",
-        "软件分类：效率工具",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v2.3.0-1",
+        "分类：效率工具",
+        "体积：23.9 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",

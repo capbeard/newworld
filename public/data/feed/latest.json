@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T01:16:25.187Z",
+  "updatedAt": "2026-12-19T03:46:03.258Z",
   "archives": [
     "2026-12",
     "2026-11",
@@ -11,17 +11,444 @@
   ],
   "items": [
     {
+      "id": "pojie52-9ddb5e93e8a4",
+      "category": "news",
+      "title": "手机打印 v2.6.0",
+      "updateSummary": "今日热榜第 1 位 · 作者 ymwm",
+      "summary": "今日热榜第 1 位 · 作者 ymwm",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #1",
+      "popularityScore": 3050,
+      "publishedAt": "2026-12-19T03:42:50.691Z"
+    },
+    {
+      "id": "pojie52-25c5241e16d0",
+      "category": "news",
+      "title": "PDF 密码移除工具 v1.3.0",
+      "updateSummary": "今日热榜第 2 位 · 作者 TunnyCheung",
+      "summary": "今日热榜第 2 位 · 作者 TunnyCheung",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #2",
+      "popularityScore": 2900,
+      "publishedAt": "2026-12-19T03:42:50.691Z"
+    },
+    {
+      "id": "pojie52-078cbfaeefcc",
+      "category": "news",
+      "title": "视频号下载器V1.03",
+      "updateSummary": "今日热榜第 3 位 · 作者 zlufeng",
+      "summary": "今日热榜第 3 位 · 作者 zlufeng",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #3",
+      "popularityScore": 2750,
+      "publishedAt": "2026-12-19T03:42:50.691Z"
+    },
+    {
+      "id": "pojie52-0a457b09ad99",
+      "category": "news",
+      "title": "柠檬刷题 — 本地离线题库软件",
+      "updateSummary": "今日热榜第 5 位 · 作者 qiaofei",
+      "summary": "今日热榜第 5 位 · 作者 qiaofei",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #5",
+      "popularityScore": 2450,
+      "publishedAt": "2026-12-19T03:42:50.691Z"
+    },
+    {
+      "id": "pojie52-b90499cf00d4",
+      "category": "news",
+      "title": "【2026-12-15更新】【免越狱】iOS任意版本号APP下载v8.5",
+      "updateSummary": "今日热榜第 6 位 · 作者 Time丨Brand",
+      "summary": "今日热榜第 6 位 · 作者 Time丨Brand",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #6",
+      "popularityScore": 2300,
+      "publishedAt": "2026-12-19T03:42:50.691Z"
+    },
+    {
+      "id": "pojie52-6d7631779834",
+      "category": "news",
+      "title": "电脑接力打印：手机扫码把 PDF / 图片发到电脑打印",
+      "updateSummary": "今日热榜第 7 位 · 作者 打酱油的笨小孩",
+      "summary": "今日热榜第 7 位 · 作者 打酱油的笨小孩",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #7",
+      "popularityScore": 2150,
+      "publishedAt": "2026-12-19T03:42:50.691Z"
+    },
+    {
+      "id": "pojie52-94ce63699c1b",
+      "category": "news",
+      "title": "WinRAR 7.30_x64 简体中文汉化正式版",
+      "updateSummary": "今日热榜第 8 位 · 作者 映梓",
+      "summary": "今日热榜第 8 位 · 作者 映梓",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #8",
+      "popularityScore": 2000,
+      "publishedAt": "2026-12-19T03:42:50.691Z"
+    },
+    {
+      "id": "pojie52-1d7dbc727f53",
+      "category": "news",
+      "title": "PDF工具箱合并分割压缩转换文档图片水印等功能不到1M",
+      "updateSummary": "今日热榜第 9 位 · 作者 vov5601",
+      "summary": "今日热榜第 9 位 · 作者 vov5601",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #9",
+      "popularityScore": 1850,
+      "publishedAt": "2026-12-19T03:42:50.691Z"
+    },
+    {
+      "id": "pojie52-3a7158c2402a",
+      "category": "news",
+      "title": "电视TV软件TVBee助手 v1.0.0",
+      "updateSummary": "今日热榜第 10 位 · 作者 科技小白兔",
+      "summary": "今日热榜第 10 位 · 作者 科技小白兔",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #10",
+      "popularityScore": 1700,
+      "publishedAt": "2026-12-19T03:42:50.691Z"
+    },
+    {
+      "id": "pojie52-56b2b3e92582",
+      "category": "news",
+      "title": "Everything 1.5.0.1426b 简体中文完全汉化绿色版(高亮搜索关键词)",
+      "updateSummary": "今日热榜第 11 位 · 作者 映梓",
+      "summary": "今日热榜第 11 位 · 作者 映梓",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #11",
+      "popularityScore": 1550,
+      "publishedAt": "2026-12-19T03:42:50.691Z"
+    },
+    {
+      "id": "pojie52-ebce119dfc44",
+      "category": "news",
+      "title": "紫罗兰工具箱 VioletToolBox v3.7.0",
+      "updateSummary": "今日热榜第 12 位 · 作者 jiuyuejks",
+      "summary": "今日热榜第 12 位 · 作者 jiuyuejks",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #12",
+      "popularityScore": 1400,
+      "publishedAt": "2026-12-19T03:42:50.691Z"
+    },
+    {
+      "id": "pojie52-d6afe0a0ae84",
+      "category": "news",
+      "title": "手机自动点击器 v2.2",
+      "updateSummary": "今日热榜第 13 位 · 作者 caoyisheng",
+      "summary": "今日热榜第 13 位 · 作者 caoyisheng",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #13",
+      "popularityScore": 1250,
+      "publishedAt": "2026-12-19T03:42:50.691Z"
+    },
+    {
+      "id": "pojie52-cc95098b4a46",
+      "category": "news",
+      "title": "一款轻量运维小工具",
+      "updateSummary": "今日热榜第 14 位 · 作者 hfol85",
+      "summary": "今日热榜第 14 位 · 作者 hfol85",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #14",
+      "popularityScore": 1100,
+      "publishedAt": "2026-12-19T03:42:50.691Z"
+    },
+    {
+      "id": "pojie52-2453e2b2bced",
+      "category": "news",
+      "title": "C盘清理助手v3",
+      "updateSummary": "今日热榜第 15 位 · 作者 SevenAge",
+      "summary": "今日热榜第 15 位 · 作者 SevenAge",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #15",
+      "popularityScore": 950,
+      "publishedAt": "2026-12-19T03:42:50.691Z"
+    },
+    {
+      "id": "pojie52-b7794f131016",
+      "category": "news",
+      "title": "青蛙截图OCR v1.2.0 - 截图/标注/OCR/翻译/长截图/录屏，700KB 单文件",
+      "updateSummary": "今日热榜第 16 位 · 作者 淹死的青蛙",
+      "summary": "今日热榜第 16 位 · 作者 淹死的青蛙",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #16",
+      "popularityScore": 800,
+      "publishedAt": "2026-12-19T03:42:50.691Z"
+    },
+    {
+      "id": "pojie52-ed9b758dc46d",
+      "category": "news",
+      "title": "系统优化维护清理工具 MangoDisk v3.0.1",
+      "updateSummary": "今日热榜第 17 位 · 作者 心开始の未来",
+      "summary": "今日热榜第 17 位 · 作者 心开始の未来",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #17",
+      "popularityScore": 650,
+      "publishedAt": "2026-12-19T03:42:50.691Z"
+    },
+    {
+      "id": "pojie52-d192cecc5a64",
+      "category": "news",
+      "title": "重复文件扫描助手 V2.7",
+      "updateSummary": "今日热榜第 18 位 · 作者 jone1992",
+      "summary": "今日热榜第 18 位 · 作者 jone1992",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #18",
+      "popularityScore": 500,
+      "publishedAt": "2026-12-19T03:42:50.691Z"
+    },
+    {
+      "id": "pojie52-0c7d97cc2ff5",
+      "category": "news",
+      "title": "万能之安卓遥控windows",
+      "updateSummary": "今日热榜第 19 位 · 作者 Mainos",
+      "summary": "今日热榜第 19 位 · 作者 Mainos",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #19",
+      "popularityScore": 400,
+      "publishedAt": "2026-12-19T03:42:50.691Z"
+    },
+    {
+      "id": "pojie52-9e84a3153ed2",
+      "category": "news",
+      "title": "吾爱电脑减肥器-图片-软件-重复-查找-删除 v261213",
+      "updateSummary": "今日热榜第 20 位 · 作者 稻草人888",
+      "summary": "今日热榜第 20 位 · 作者 稻草人888",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #20",
+      "popularityScore": 400,
+      "publishedAt": "2026-12-19T03:42:50.691Z"
+    },
+    {
+      "id": "pojie52-76a21f97b551",
+      "category": "news",
+      "title": "益友证件照智能处理工具 V1.0.9免安装版",
+      "updateSummary": "今日热榜第 21 位 · 作者 hrbbuild",
+      "summary": "今日热榜第 21 位 · 作者 hrbbuild",
+      "sources": [
+        {
+          "id": "src-52pojie",
+          "name": "吾爱破解今日热榜",
+          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/52pojie.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "热榜 #21",
+      "popularityScore": 400,
+      "publishedAt": "2026-12-19T03:42:50.691Z"
+    },
+    {
+      "id": "tg-zaihuapd-45874",
+      "category": "news",
+      "title": "Anthropic 否认训练 Claude 破坏用户工作，承认曾隐形设限 Anthrop",
+      "updateSummary": "针对网上流传的过时 Fable 5 系统卡截图，Anthropic 说明，Fable 5",
+      "summary": "针对网上流传的过时 Fable 5 系统卡截图，Anthropic 说明，Fable 5 在 6 月上线曾对部分大模型研究请求加了不可见限制，这是一个错误，已于 6 月 10 日撤销。 现在这类请求会被明确拒绝或回退，并向用户显示提示。 Anthropic 确认训练 Fable",
+      "detail": "针对网上流传的过时 Fable 5 系统卡截图，Anthropic 说明，Fable 5 在 6 月上线曾对部分大模型研究请求加了不可见限制，这是一个错误，已于 6 月 10 日撤销。 现在这类请求会被明确拒绝或回退，并向用户显示提示。 Anthropic 确认训练 Fable 5.2 时把大模型研究能力定在接近 Opus 5.5…",
+      "keyPoints": [
+        "针对网上流传的过时 Fable 5 系统卡截图，Anthropic 说明，Fable 5 在 6 月上线曾对部分大模型研究请求加了不可见限制，这是一个错误，已于 6 月 10 日撤",
+        "现在这类请求会被明确拒绝或回退，并向用户显示提示。",
+        "Anthropic 确认训练 Fable 5.2 时把大模型研究能力定在接近 Opus 5.5…"
+      ],
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45874"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "popularityScore": 4920,
+      "heatLabel": "4,920 阅读",
+      "publishedAt": "2026-12-19T02:45:55+00:00"
+    },
+    {
+      "id": "tg-zaihuapd-45873",
+      "category": "news",
+      "title": "ChatGPT Windows 桌面应用上线 Skydive，Plus 和 Busine",
+      "updateSummary": "官方称，当天起向 Windows 和 Mac 上的 Plus 与 Business St",
+      "summary": "官方称，当天起向 Windows 和 Mac 上的 Plus 与 Business Standard 用户推送限时试用，每周最多 1 小时，免费且不占用套餐用量，截至明年 1 月 2 日。 官方没有公布 Skydive 的具体功能。 ChatGPT",
+      "keyPoints": [
+        "官方称，当天起向 Windows 和 Mac 上的 Plus 与 Business Standard 用户推送限时试用，每周最多 1 小时，免费且不占用套餐用量，截至明年 1 月",
+        "官方没有公布 Skydive 的具体功能。",
+        "ChatGPT"
+      ],
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45873"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "popularityScore": 6480,
+      "heatLabel": "6,480 阅读",
+      "publishedAt": "2026-12-19T02:03:01+00:00"
+    },
+    {
       "id": "rel-docker-magpie-2026-12-19",
       "category": "docker",
       "title": "Magpie v0.1.6712 容器项目动态",
       "updateSummary": "v0.1.6712 · 开源 AI 网关，把已订阅的 AI 套餐登录态汇成一个池子，转成",
-      "summary": "开源 AI 网关，把已订阅的 AI 套餐登录态汇成一个池子，转成标准 API 给各种 Agent 共用。（50,231 Stars）",
+      "summary": "开源 AI 网关，把已订阅的 AI 套餐登录态汇成一个池子，转成标准 API 给各种 Agent 共用。",
       "keyPoints": [
-        "镜像标识：ghcr.io/yetone/magpie",
-        "生态指标：50,231 Stars",
-        "避坑提醒：config 目录里存着各供应商账号的登录态，等同凭据，备份与迁移时按密钥文件对待，不要公开分享。"
+        "镜像：ghcr.io/yetone/magpie",
+        "避坑：config 目录里存着各供应商账号的登录态，等同凭据，备份与迁移时按密钥文件对待，不要公开分享。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -42,13 +469,11 @@
       "category": "docker",
       "title": "Tailscale v1.106.7 容器项目动态",
       "updateSummary": "v1.106.7 · 零配置异地组网容器节点，无公网 IP 也能在外安全访问家中全部 N",
-      "summary": "零配置异地组网容器节点，无公网 IP 也能在外安全访问家中全部 NAS 与子网设备。（41,111 Stars / 212,255,980 拉取）",
+      "summary": "零配置异地组网容器节点，无公网 IP 也能在外安全访问家中全部 NAS 与子网设备。",
       "keyPoints": [
-        "镜像标识：tailscale/tailscale · 体积 65.1 MB",
-        "生态指标：41,111 Stars · 2.1亿 次拉取",
-        "避坑提醒：宿主机需挂载 /dev/net/tun 且赋予 NET_ADMIN 权限。"
+        "镜像：tailscale/tailscale",
+        "避坑：宿主机需挂载 /dev/net/tun 且赋予 NET_ADMIN 权限。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -70,13 +495,11 @@
       "category": "docker",
       "title": "Immich v3.4.3 容器项目动态",
       "updateSummary": "v3.4.3 · 高口碑开源自建手机照片与视频自动备份相册，支持 AI 人脸识别与地图时",
-      "summary": "高口碑开源自建手机照片与视频自动备份相册，支持 AI 人脸识别与地图时间轴。（121,866 Stars / 33,734,886 拉取）",
+      "summary": "高口碑开源自建手机照片与视频自动备份相册，支持 AI 人脸识别与地图时间轴。",
       "keyPoints": [
-        "镜像标识：ghcr.io/immich-app/immich-server · 体积 620.9 MB",
-        "生态指标：121,866 Stars · 3373.5万 次拉取",
-        "避坑提醒：Immich 迭代极快，升级前务必仔细阅读 Release Breaking Changes 说明。"
+        "镜像：ghcr.io/immich-app/immich-server",
+        "避坑：Immich 迭代极快，升级前务必仔细阅读 Release Breaking Changes 说明。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -94,17 +517,38 @@
       "guideSlug": "idle-device-server"
     },
     {
+      "id": "tg-zaihuapd-45872",
+      "category": "news",
+      "title": "工信部等三部门联合调查有关车辆刹车踏板支架断裂问题 针对网络反映的“尊界 V800 汽车",
+      "updateSummary": "有关情况将及时公布",
+      "summary": "有关情况将及时公布。 新华社 尊界汽车发布声明，称积极响应、完全服从并将全力配合工信部等三部门联合调查组有关车辆刹车踏板支架断裂问题的调查工作，坚决维护消费者合法权益，坚决维护新能源汽车产业发展大局。",
+      "keyPoints": [
+        "有关情况将及时公布。",
+        "新华社 尊界汽车发布声明，称积极响应、完全服从并将全力配合工信部等三部门联合调查组有关车辆刹车踏板支架断裂问题的调查工作，坚决维护消费者合法权益，坚决维护新能源汽车产业发展大局。"
+      ],
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45872"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "popularityScore": 8430,
+      "heatLabel": "8,430 阅读",
+      "publishedAt": "2026-12-19T01:10:33+00:00"
+    },
+    {
       "id": "rel-docker-anythingllm-2026-12-19",
       "category": "docker",
       "title": "AnythingLLM v1.21.0 容器项目动态",
       "updateSummary": "v1.21.0 · 开箱即用的开源私有文档知识库对话应用，拖入 PDF/Word 即可结",
-      "summary": "开箱即用的开源私有文档知识库对话应用，拖入 PDF/Word 即可结合本地模型检索问答。（69,393 Stars / 5,647,942 拉取）",
+      "summary": "开箱即用的开源私有文档知识库对话应用，拖入 PDF/Word 即可结合本地模型检索问答。",
       "keyPoints": [
-        "镜像标识：mintplexlabs/anythingllm · 体积 1101.9 MB",
-        "生态指标：69,393 Stars · 564.8万 次拉取",
-        "避坑提醒：镜像默认非 root 用户运行，宿主挂载目录需注意 chmod/chown 权限。"
+        "镜像：mintplexlabs/anythingllm",
+        "避坑：镜像默认非 root 用户运行，宿主挂载目录需注意 chmod/chown 权限。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -126,13 +570,11 @@
       "category": "docker",
       "title": "Paperless-ngx v3.6.2 容器项目动态",
       "updateSummary": "v3.6.2 · 开源家庭文档电子化归档中心，自动 OCR 识别发票、合同与扫描件并支持",
-      "summary": "开源家庭文档电子化归档中心，自动 OCR 识别发票、合同与扫描件并支持全文搜索。（49,448 Stars / 43,207,093 拉取）",
+      "summary": "开源家庭文档电子化归档中心，自动 OCR 识别发票、合同与扫描件并支持全文搜索。",
       "keyPoints": [
-        "镜像标识：ghcr.io/paperless-ngx/paperless-ngx · 体积 813.0 MB",
-        "生态指标：49,448 Stars · 4320.7万 次拉取",
-        "避坑提醒：中文识别需设置 PAPERLESS_OCR_LANGUAGE=chi_sim+eng。"
+        "镜像：ghcr.io/paperless-ngx/paperless-ngx",
+        "避坑：中文识别需设置 PAPERLESS_OCR_LANGUAGE=chi_sim+eng。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -154,13 +596,11 @@
       "category": "docker",
       "title": "n8n v3.6.6 容器项目动态",
       "updateSummary": "v3.6.6 · 高星开源可视化工作流与 AI Agent 自动化引擎，轻松串接 Web",
-      "summary": "高星开源可视化工作流与 AI Agent 自动化引擎，轻松串接 Webhook、TG 与大模型。（214,606 Stars / 302,314,325 拉取）",
+      "summary": "高星开源可视化工作流与 AI Agent 自动化引擎，轻松串接 Webhook、TG 与大模型。",
       "keyPoints": [
-        "镜像标识：docker.n8n.io/n8nio/n8n · 体积 320.2 MB",
-        "生态指标：214,606 Stars · 3.0亿 次拉取",
-        "避坑提醒：纯 HTTP 下部分现代浏览器会拦截 n8n 登录 cookie，外网使用请走 HTTPS 或设置 N8N_SECURE_COOKIE=false（仅限内网）。"
+        "镜像：docker.n8n.io/n8nio/n8n",
+        "避坑：纯 HTTP 下部分现代浏览器会拦截 n8n 登录 cookie，外网使用请走 HTTPS 或设置 N8N_SECURE_COOKIE=false（仅限内网）。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -182,13 +622,11 @@
       "category": "docker",
       "title": "Home Assistant v2026.12.2 容器项目动态",
       "updateSummary": "v2026.12.2 · 开源全屋智能中枢，把米家等不同品牌设备统一接入本地自动化。",
-      "summary": "开源全屋智能中枢，把米家等不同品牌设备统一接入本地自动化。（93,006 Stars / 815,001,412 拉取）",
+      "summary": "开源全屋智能中枢，把米家等不同品牌设备统一接入本地自动化。",
       "keyPoints": [
-        "镜像标识：ghcr.io/home-assistant/home-assistant · 体积 809.4 MB",
-        "生态指标：93,006 Stars · 8.2亿 次拉取",
-        "避坑提醒：局域网设备发现（mDNS/SSDP）通常需要开启 network_mode: host。"
+        "镜像：ghcr.io/home-assistant/home-assistant",
+        "避坑：局域网设备发现（mDNS/SSDP）通常需要开启 network_mode: host。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -210,13 +648,11 @@
       "category": "docker",
       "title": "Gitea v28.5.0 容器项目动态",
       "updateSummary": "v28.5.0 · 极轻量的自建开源 Git 代码托管与 CI 平台，占用极低内存即可替",
-      "summary": "极轻量的自建开源 Git 代码托管与 CI 平台，占用极低内存即可替代私有 GitHub。（59,702 Stars / 401,199,863 拉取）",
+      "summary": "极轻量的自建开源 Git 代码托管与 CI 平台，占用极低内存即可替代私有 GitHub。",
       "keyPoints": [
-        "镜像标识：gitea/gitea · 体积 67.8 MB",
-        "生态指标：59,702 Stars · 4.0亿 次拉取",
-        "避坑提醒：SSH 克隆端口若改映射为 222，配置页面的 SSH 端口也需同步填写 222。"
+        "镜像：gitea/gitea",
+        "避坑：SSH 克隆端口若改映射为 222，配置页面的 SSH 端口也需同步填写 222。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -238,13 +674,11 @@
       "category": "docker",
       "title": "Nextcloud v35.0.4 容器项目动态",
       "updateSummary": "v35.0.4 · 功能最完整的开源私有云盘与协同办公套件，支持文档编辑、日历、通讯录与",
-      "summary": "功能最完整的开源私有云盘与协同办公套件，支持文档编辑、日历、通讯录与相册同步。（37,891 Stars / 1,055,223,811 拉取）",
+      "summary": "功能最完整的开源私有云盘与协同办公套件，支持文档编辑、日历、通讯录与相册同步。",
       "keyPoints": [
-        "镜像标识：nextcloud · 体积 348.5 MB",
-        "生态指标：37,891 Stars · 10.6亿 次拉取",
-        "避坑提醒：生产建议搭配独立 PostgreSQL 或 MariaDB，避免 SQLite 在多端同步时锁库卡顿。"
+        "镜像：nextcloud",
+        "避坑：生产建议搭配独立 PostgreSQL 或 MariaDB，避免 SQLite 在多端同步时锁库卡顿。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -262,17 +696,37 @@
       "guideSlug": "idle-device-server"
     },
     {
+      "id": "tg-zaihuapd-45871",
+      "category": "news",
+      "title": "2027 年全国硕士研究生招生考试今日开始，我们一“研”为定",
+      "updateSummary": "2027 年全国硕士研究生招生考试今日开始，我们一“研”为定",
+      "summary": "",
+      "keyPoints": [
+        "2027 年全国硕士研究生招生考试今日开始，我们一“研”为定！"
+      ],
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45871"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
+      "sourceType": "telegram",
+      "popularityScore": 8300,
+      "heatLabel": "8,300 阅读",
+      "publishedAt": "2026-12-19T00:46:07+00:00"
+    },
+    {
       "id": "rel-docker-dify-2026-12-19",
       "category": "docker",
       "title": "Dify v1.21.0 容器项目动态",
       "updateSummary": "v1.21.0 · 开源企业级 LLM 应用与 AI 工作流编排平台，可视化搭建 RAG",
-      "summary": "开源企业级 LLM 应用与 AI 工作流编排平台，可视化搭建 RAG 知识库与 Agent。（163,302 Stars / 18,061,408 拉取）",
+      "summary": "开源企业级 LLM 应用与 AI 工作流编排平台，可视化搭建 RAG 知识库与 Agent。",
       "keyPoints": [
-        "镜像标识：langgenius/dify-web · 体积 142.5 MB",
-        "生态指标：163,302 Stars · 1806.1万 次拉取",
-        "避坑提醒：生产使用官方仓库完整 docker-compose.yaml，单镜像仅含前端无法独立运行。"
+        "镜像：langgenius/dify-web",
+        "避坑：生产使用官方仓库完整 docker-compose.yaml，单镜像仅含前端无法独立运行。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -294,13 +748,11 @@
       "category": "docker",
       "title": "Grafana v13.4.0 容器项目动态",
       "updateSummary": "v13.4.0 · 业界标准的开源可观测性与服务器指标可视化大屏面板，图表美观扩展插件极",
-      "summary": "业界标准的开源可观测性与服务器指标可视化大屏面板，图表美观扩展插件极多。（78,609 Stars / 70,607,597 拉取）",
+      "summary": "业界标准的开源可观测性与服务器指标可视化大屏面板，图表美观扩展插件极多。",
       "keyPoints": [
-        "镜像标识：grafana/grafana-oss · 体积 335.7 MB",
-        "生态指标：78,609 Stars · 7060.8万 次拉取",
-        "避坑提醒：Grafana 容器内部以 uid 472 运行，挂载宿主机目录如无写权限会启动退出。"
+        "镜像：grafana/grafana-oss",
+        "避坑：Grafana 容器内部以 uid 472 运行，挂载宿主机目录如无写权限会启动退出。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -318,497 +770,15 @@
       "guideSlug": "vps-beginner"
     },
     {
-      "id": "pojie52-9ddb5e93e8a4",
-      "category": "news",
-      "title": "手机打印 v2.6.0",
-      "updateSummary": "吾爱破解今日热榜第 1 位 · 作者 ymwm · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 1 位 · 作者 ymwm）：手机打印 v2.6.0。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 1 位（发帖人：ymwm）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #1",
-      "popularityScore": 3050,
-      "publishedAt": "2026-12-19T00:20:57.965Z"
-    },
-    {
-      "id": "pojie52-25c5241e16d0",
-      "category": "news",
-      "title": "PDF 密码移除工具 v1.3.0",
-      "updateSummary": "吾爱破解今日热榜第 2 位 · 作者 TunnyCheung · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 2 位 · 作者 TunnyCheung）：PDF 密码移除工具 v1.3.0。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 2 位（发帖人：TunnyCheung）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #2",
-      "popularityScore": 2900,
-      "publishedAt": "2026-12-19T00:20:57.965Z"
-    },
-    {
-      "id": "pojie52-0a457b09ad99",
-      "category": "news",
-      "title": "柠檬刷题 — 本地离线题库软件",
-      "updateSummary": "吾爱破解今日热榜第 3 位 · 作者 qiaofei · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 3 位 · 作者 qiaofei）：柠檬刷题 — 本地离线题库软件。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 3 位（发帖人：qiaofei）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #3",
-      "popularityScore": 2750,
-      "publishedAt": "2026-12-19T00:20:57.965Z"
-    },
-    {
-      "id": "pojie52-b90499cf00d4",
-      "category": "news",
-      "title": "【2026-12-15更新】【免越狱】iOS任意版本号APP下载v8.5",
-      "updateSummary": "吾爱破解今日热榜第 4 位 · 作者 Time丨Brand · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 4 位 · 作者 Time丨Brand）：【2026-12-15更新】【免越狱】iOS任意版本号APP下载v8.5。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 4 位（发帖人：Time丨Brand）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #4",
-      "popularityScore": 2600,
-      "publishedAt": "2026-12-19T00:20:57.965Z"
-    },
-    {
-      "id": "pojie52-6d7631779834",
-      "category": "news",
-      "title": "电脑接力打印：手机扫码把 PDF / 图片发到电脑打印",
-      "updateSummary": "吾爱破解今日热榜第 5 位 · 作者 打酱油的笨小孩 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 5 位 · 作者 打酱油的笨小孩）：电脑接力打印：手机扫码把 PDF / 图片发到电脑打印。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 5 位（发帖人：打酱油的笨小孩）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #5",
-      "popularityScore": 2450,
-      "publishedAt": "2026-12-19T00:20:57.965Z"
-    },
-    {
-      "id": "pojie52-ebce119dfc44",
-      "category": "news",
-      "title": "紫罗兰工具箱 VioletToolBox v3.7.0",
-      "updateSummary": "吾爱破解今日热榜第 6 位 · 作者 jiuyuejks · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 6 位 · 作者 jiuyuejks）：紫罗兰工具箱 VioletToolBox v3.7.0。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 6 位（发帖人：jiuyuejks）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #6",
-      "popularityScore": 2300,
-      "publishedAt": "2026-12-19T00:20:57.965Z"
-    },
-    {
-      "id": "pojie52-d192cecc5a64",
-      "category": "news",
-      "title": "重复文件扫描助手 V2.7",
-      "updateSummary": "吾爱破解今日热榜第 7 位 · 作者 jone1992 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 7 位 · 作者 jone1992）：重复文件扫描助手 V2.7。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 7 位（发帖人：jone1992）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #7",
-      "popularityScore": 2150,
-      "publishedAt": "2026-12-19T00:20:57.965Z"
-    },
-    {
-      "id": "pojie52-0c7d97cc2ff5",
-      "category": "news",
-      "title": "万能之安卓遥控windows",
-      "updateSummary": "吾爱破解今日热榜第 8 位 · 作者 Mainos · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 8 位 · 作者 Mainos）：万能之安卓遥控windows。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 8 位（发帖人：Mainos）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #8",
-      "popularityScore": 2000,
-      "publishedAt": "2026-12-19T00:20:57.965Z"
-    },
-    {
-      "id": "pojie52-9e84a3153ed2",
-      "category": "news",
-      "title": "吾爱电脑减肥器-图片-软件-重复-查找-删除 v261213",
-      "updateSummary": "吾爱破解今日热榜第 9 位 · 作者 稻草人888 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 9 位 · 作者 稻草人888）：吾爱电脑减肥器-图片-软件-重复-查找-删除 v261213。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 9 位（发帖人：稻草人888）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #9",
-      "popularityScore": 1850,
-      "publishedAt": "2026-12-19T00:20:57.965Z"
-    },
-    {
-      "id": "pojie52-76a21f97b551",
-      "category": "news",
-      "title": "益友证件照智能处理工具 V1.0.9免安装版",
-      "updateSummary": "吾爱破解今日热榜第 10 位 · 作者 hrbbuild · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 10 位 · 作者 hrbbuild）：益友证件照智能处理工具 V1.0.9免安装版。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 10 位（发帖人：hrbbuild）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #10",
-      "popularityScore": 1700,
-      "publishedAt": "2026-12-19T00:20:57.965Z"
-    },
-    {
-      "id": "pojie52-b8fe98093207",
-      "category": "news",
-      "title": "桌牌排序工具（支持长桌、条桌、圆桌）",
-      "updateSummary": "吾爱破解今日热榜第 11 位 · 作者 xianhuishi · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 11 位 · 作者 xianhuishi）：桌牌排序工具（支持长桌、条桌、圆桌）。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 11 位（发帖人：xianhuishi）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #11",
-      "popularityScore": 1550,
-      "publishedAt": "2026-12-19T00:20:57.965Z"
-    },
-    {
-      "id": "pojie52-94967cef32f4",
-      "category": "news",
-      "title": "高德地图谷歌版，版本号：17.02.2.2014",
-      "updateSummary": "吾爱破解今日热榜第 12 位 · 作者 炮崽 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 12 位 · 作者 炮崽）：高德地图谷歌版，版本号：17.02.2.2014。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 12 位（发帖人：炮崽）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #12",
-      "popularityScore": 1400,
-      "publishedAt": "2026-12-19T00:20:57.965Z"
-    },
-    {
-      "id": "pojie52-d634b85fd75c",
-      "category": "news",
-      "title": "(更新）拍照图片去底灰漂白工具1.3，增加橡皮擦，去除批量20张限制",
-      "updateSummary": "吾爱破解今日热榜第 13 位 · 作者 chengxin952 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 13 位 · 作者 chengxin952）：(更新）拍照图片去底灰漂白工具1.3，增加橡皮擦，去除批量20张限制。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 13 位（发帖人：chengxin952）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #13",
-      "popularityScore": 1250,
-      "publishedAt": "2026-12-19T00:20:57.965Z"
-    },
-    {
-      "id": "pojie52-77e01d1da19d",
-      "category": "news",
-      "title": "软件一键改名工具1.5.3",
-      "updateSummary": "吾爱破解今日热榜第 14 位 · 作者 jone1992 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 14 位 · 作者 jone1992）：软件一键改名工具1.5.3。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 14 位（发帖人：jone1992）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #14",
-      "popularityScore": 1100,
-      "publishedAt": "2026-12-19T00:20:57.965Z"
-    },
-    {
-      "id": "pojie52-c63e6dd5416a",
-      "category": "news",
-      "title": "QuickReplay 1.5.5 海康大华监控查看回放工具",
-      "updateSummary": "吾爱破解今日热榜第 15 位 · 作者 koogg · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 15 位 · 作者 koogg）：QuickReplay 1.5.5 海康大华监控查看回放工具。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 15 位（发帖人：koogg）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #15",
-      "popularityScore": 950,
-      "publishedAt": "2026-12-19T00:20:57.965Z"
-    },
-    {
-      "id": "pojie52-959013c42d95",
-      "category": "news",
-      "title": "微信视频号下载助手 wx_channel V5.7.23",
-      "updateSummary": "吾爱破解今日热榜第 16 位 · 作者 星峰 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 16 位 · 作者 星峰）：微信视频号下载助手 wx_channel V5.7.23。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 16 位（发帖人：星峰）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #16",
-      "popularityScore": 800,
-      "publishedAt": "2026-12-19T00:20:57.965Z"
-    },
-    {
-      "id": "pojie52-1503cb7020d0",
-      "category": "news",
-      "title": "局域网IP扫描V1.30，跨网段扫描_端口扫描_系统端口查看_修改本地IP_WIFI密码查看",
-      "updateSummary": "吾爱破解今日热榜第 17 位 · 作者 chenhuxiang · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 17 位 · 作者 chenhuxiang）：局域网IP扫描V1.30，跨网段扫描_端口扫描_系统端口查看_修改本地IP_WIFI密码查看。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 17 位（发帖人：chenhuxiang）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #17",
-      "popularityScore": 650,
-      "publishedAt": "2026-12-19T00:20:57.965Z"
-    },
-    {
-      "id": "pojie52-784667982c78",
-      "category": "news",
-      "title": "foobar2000 2.26.3 简体中文汉化绿色单文件版",
-      "updateSummary": "吾爱破解今日热榜第 18 位 · 作者 映梓 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 18 位 · 作者 映梓）：foobar2000 2.26.3 简体中文汉化绿色单文件版。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 18 位（发帖人：映梓）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #18",
-      "popularityScore": 500,
-      "publishedAt": "2026-12-19T00:20:57.965Z"
-    },
-    {
-      "id": "pojie52-24008991794f",
-      "category": "news",
-      "title": "浏览器收藏夹整合助手 v1.0.0",
-      "updateSummary": "吾爱破解今日热榜第 19 位 · 作者 Rongerr · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 19 位 · 作者 Rongerr）：浏览器收藏夹整合助手 v1.0.0。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 19 位（发帖人：Rongerr）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #19",
-      "popularityScore": 400,
-      "publishedAt": "2026-12-19T00:20:57.965Z"
-    },
-    {
-      "id": "pojie52-022daff0840d",
-      "category": "news",
-      "title": "[更新] 局域网题库练习与考试系统 4 天迭代：2.6....",
-      "updateSummary": "吾爱破解今日热榜第 20 位 · 作者 wuzhenggggg · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 20 位 · 作者 wuzhenggggg）：[更新] 局域网题库练习与考试系统 4 天迭代：2.6....。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 20 位（发帖人：wuzhenggggg）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #20",
-      "popularityScore": 400,
-      "publishedAt": "2026-12-19T00:20:57.965Z"
-    },
-    {
       "id": "rel-docker-it-tools-2026-12-19",
       "category": "docker",
       "title": "IT-Tools v2024.10.22-7ca5933 容器项目动态",
       "updateSummary": "v2024.10.22-7ca5933 · 极受欢迎的开源开发者百宝箱，内置 JSON ",
-      "summary": "极受欢迎的开源开发者百宝箱，内置 JSON 格式化、加解密、正则与网络小工具。（41,528 Stars / 31,177,682 拉取）",
+      "summary": "极受欢迎的开源开发者百宝箱，内置 JSON 格式化、加解密、正则与网络小工具。",
       "keyPoints": [
-        "镜像标识：ghcr.io/corentinth/it-tools · 体积 21.5 MB",
-        "生态指标：41,528 Stars · 3117.8万 次拉取",
-        "避坑提醒：所有运算均在用户浏览器本地执行，不保存数据，非常适合内网备查。"
+        "镜像：ghcr.io/corentinth/it-tools",
+        "避坑：所有运算均在用户浏览器本地执行，不保存数据，非常适合内网备查。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -830,13 +800,11 @@
       "category": "docker",
       "title": "Netdata v2.13.1 容器项目动态",
       "updateSummary": "v2.13.1 · 秒级粒度的实时服务器 CPU/内存/磁盘/网络性能监测仪表盘，开箱零",
-      "summary": "秒级粒度的实时服务器 CPU/内存/磁盘/网络性能监测仪表盘，开箱零配置自动出图。（81,948 Stars / 535,413,178 拉取）",
+      "summary": "秒级粒度的实时服务器 CPU/内存/磁盘/网络性能监测仪表盘，开箱零配置自动出图。",
       "keyPoints": [
-        "镜像标识：netdata/netdata · 体积 715.9 MB",
-        "生态指标：81,948 Stars · 5.4亿 次拉取",
-        "避坑提醒：19999 面板会暴露详尽进程与硬件信息，不建议直接挂在公网而不加鉴权。"
+        "镜像：netdata/netdata",
+        "避坑：19999 面板会暴露详尽进程与硬件信息，不建议直接挂在公网而不加鉴权。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -858,13 +826,11 @@
       "category": "docker",
       "title": "Ollama v0.40.23 容器项目动态",
       "updateSummary": "v0.40.23 · 最受欢迎的开源本地大模型运行引擎，一条命令拉取并运行 Qwen /",
-      "summary": "最受欢迎的开源本地大模型运行引擎，一条命令拉取并运行 Qwen / DeepSeek / Llama。（190,655 Stars / 215,307,983 拉取）",
+      "summary": "最受欢迎的开源本地大模型运行引擎，一条命令拉取并运行 Qwen / DeepSeek / Llama。",
       "keyPoints": [
-        "镜像标识：ollama/ollama · 体积 3317.5 MB",
-        "生态指标：190,655 Stars · 2.2亿 次拉取",
-        "避坑提醒：11434 端口默认无登录认证，切勿绑定 0.0.0.0 直接暴露到公网。"
+        "镜像：ollama/ollama",
+        "避坑：11434 端口默认无登录认证，切勿绑定 0.0.0.0 直接暴露到公网。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -886,13 +852,11 @@
       "category": "docker",
       "title": "Uptime Kuma v2.5.13 容器项目动态",
       "updateSummary": "v2.5.13 · 颜值与实用兼备的开源网站/容器在线监控面板，支持 Telegram ",
-      "summary": "颜值与实用兼备的开源网站/容器在线监控面板，支持 Telegram 等多渠道告警。（95,700 Stars / 219,632,887 拉取）",
+      "summary": "颜值与实用兼备的开源网站/容器在线监控面板，支持 Telegram 等多渠道告警。",
       "keyPoints": [
-        "镜像标识：louislam/uptime-kuma · 体积 516.6 MB",
-        "生态指标：95,700 Stars · 2.2亿 次拉取",
-        "避坑提醒：不要直接将管理面板裸露公网，建议仅在内网或反代鉴权后访问。"
+        "镜像：louislam/uptime-kuma",
+        "避坑：不要直接将管理面板裸露公网，建议仅在内网或反代鉴权后访问。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -914,13 +878,11 @@
       "category": "docker",
       "title": "Caddy v2.11.9 容器项目动态",
       "updateSummary": "v2.11.9 · 原生极简配置自动签发全自动 HTTPS 证书的现代 Web 服务器与",
-      "summary": "原生极简配置自动签发全自动 HTTPS 证书的现代 Web 服务器与反向代理。（80,226 Stars / 809,734,794 拉取）",
+      "summary": "原生极简配置自动签发全自动 HTTPS 证书的现代 Web 服务器与反向代理。",
       "keyPoints": [
-        "镜像标识：caddy · 体积 80.1 MB",
-        "生态指标：80,226 Stars · 8.1亿 次拉取",
-        "避坑提醒：务必持久化挂载 /data 目录保存已签发的证书，否则重启会触发 Let's Encrypt 限频。"
+        "镜像：caddy",
+        "避坑：务必持久化挂载 /data 目录保存已签发的证书，否则重启会触发 Let's Encrypt 限频。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -942,13 +904,11 @@
       "category": "docker",
       "title": "Vaultwarden v1.37.5 容器项目动态",
       "updateSummary": "v1.37.5 · 轻量开源私有密码库（兼容 Bitwarden 客户端），自己掌控全平",
-      "summary": "轻量开源私有密码库（兼容 Bitwarden 客户端），自己掌控全平台账号密码。（72,849 Stars / 381,379,363 拉取）",
+      "summary": "轻量开源私有密码库（兼容 Bitwarden 客户端），自己掌控全平台账号密码。",
       "keyPoints": [
-        "镜像标识：vaultwarden/server · 体积 99.2 MB",
-        "生态指标：72,849 Stars · 3.8亿 次拉取",
-        "避坑提醒：Vaultwarden 必须经由 HTTPS 访问，局域网纯 HTTP 下浏览器插件会拒绝登录。"
+        "镜像：vaultwarden/server",
+        "避坑：Vaultwarden 必须经由 HTTPS 访问，局域网纯 HTTP 下浏览器插件会拒绝登录。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -970,13 +930,11 @@
       "category": "docker",
       "title": "Jellyfin v12.4 容器项目动态",
       "updateSummary": "v12.4 · 完全免费开源的家庭影院服务端，无会员收费墙，插件生态丰富。",
-      "summary": "完全免费开源的家庭影院服务端，无会员收费墙，插件生态丰富。（60,668 Stars / 495,878,104 拉取）",
+      "summary": "完全免费开源的家庭影院服务端，无会员收费墙，插件生态丰富。",
       "keyPoints": [
-        "镜像标识：jellyfin/jellyfin · 体积 725.7 MB",
-        "生态指标：60,668 Stars · 5.0亿 次拉取",
-        "避坑提醒：国内刮削 TMDB 海报墙如超时，需给宿主环境配置网络代理或反代镜像。"
+        "镜像：jellyfin/jellyfin",
+        "避坑：国内刮削 TMDB 海报墙如超时，需给宿主环境配置网络代理或反代镜像。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -998,13 +956,11 @@
       "category": "docker",
       "title": "Frigate NVR v0.18.4 容器项目动态",
       "updateSummary": "v0.18.4 · 结合本地实时 AI 目标识别（人形/车辆/宠物检测）的开源智能监控录",
-      "summary": "结合本地实时 AI 目标识别（人形/车辆/宠物检测）的开源智能监控录像服务器，深度集成 HA。（38,740 Stars / 7,469,999 拉取）",
+      "summary": "结合本地实时 AI 目标识别（人形/车辆/宠物检测）的开源智能监控录像服务器，深度集成 HA。",
       "keyPoints": [
-        "镜像标识：ghcr.io/blakeblackshear/frigate · 体积 597.3 MB",
-        "生态指标：38,740 Stars · 747.0万 次拉取",
-        "避坑提醒：未配置够大的 shm_size 会导致多路高清 RTSP 摄像头流解码崩溃。"
+        "镜像：ghcr.io/blakeblackshear/frigate",
+        "避坑：未配置够大的 shm_size 会导致多路高清 RTSP 摄像头流解码崩溃。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -1022,186 +978,16 @@
       "guideSlug": "idle-device-server"
     },
     {
-      "id": "pojie52-1d7dbc727f53",
-      "category": "news",
-      "title": "PDF工具箱合并分割压缩转换文档图片水印等功能不到1M",
-      "updateSummary": "吾爱破解今日热榜第 6 位 · 作者 vov5601 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 6 位 · 作者 vov5601）：PDF工具箱合并分割压缩转换文档图片水印等功能不到1M。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 6 位（发帖人：vov5601）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #6",
-      "popularityScore": 2300,
-      "publishedAt": "2026-12-18T18:06:53.631Z"
-    },
-    {
-      "id": "pojie52-56b2b3e92582",
-      "category": "news",
-      "title": "Everything 1.5.0.1426b 简体中文完全汉化绿色版(高亮搜索关键词)",
-      "updateSummary": "吾爱破解今日热榜第 7 位 · 作者 映梓 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 7 位 · 作者 映梓）：Everything 1.5.0.1426b 简体中文完全汉化绿色版(高亮搜索关键词)。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 7 位（发帖人：映梓）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #7",
-      "popularityScore": 2150,
-      "publishedAt": "2026-12-18T18:06:53.631Z"
-    },
-    {
-      "id": "pojie52-2453e2b2bced",
-      "category": "news",
-      "title": "C盘清理助手v3",
-      "updateSummary": "吾爱破解今日热榜第 8 位 · 作者 SevenAge · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 8 位 · 作者 SevenAge）：C盘清理助手v3。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 8 位（发帖人：SevenAge）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #8",
-      "popularityScore": 2000,
-      "publishedAt": "2026-12-18T18:06:53.631Z"
-    },
-    {
-      "id": "pojie52-b7794f131016",
-      "category": "news",
-      "title": "青蛙截图OCR v1.2.0 - 截图/标注/OCR/翻译/长截图/录屏，700KB 单文件",
-      "updateSummary": "吾爱破解今日热榜第 9 位 · 作者 淹死的青蛙 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 9 位 · 作者 淹死的青蛙）：青蛙截图OCR v1.2.0 - 截图/标注/OCR/翻译/长截图/录屏，700KB 单文件。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 9 位（发帖人：淹死的青蛙）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #9",
-      "popularityScore": 1850,
-      "publishedAt": "2026-12-18T18:06:53.631Z"
-    },
-    {
-      "id": "pojie52-50a602050ac6",
-      "category": "news",
-      "title": "百度网盘 8.11.2.101 绿色版",
-      "updateSummary": "吾爱破解今日热榜第 16 位 · 作者 xjzhangjun · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 16 位 · 作者 xjzhangjun）：百度网盘 8.11.2.101 绿色版。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 16 位（发帖人：xjzhangjun）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #16",
-      "popularityScore": 800,
-      "publishedAt": "2026-12-18T18:06:53.631Z"
-    },
-    {
-      "id": "pojie52-8840e8a6408b",
-      "category": "news",
-      "title": "千千静听 TTPlayer 5.7.9 社区绿色典藏版(2026.11.28)",
-      "updateSummary": "吾爱破解今日热榜第 17 位 · 作者 映梓 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 17 位 · 作者 映梓）：千千静听 TTPlayer 5.7.9 社区绿色典藏版(2026.11.28)。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 17 位（发帖人：映梓）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #17",
-      "popularityScore": 650,
-      "publishedAt": "2026-12-18T18:06:53.631Z"
-    },
-    {
-      "id": "pojie52-5c6a5483660d",
-      "category": "news",
-      "title": "红果短剧谷歌版，版本号：7.4.7.68",
-      "updateSummary": "吾爱破解今日热榜第 18 位 · 作者 炮崽 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 18 位 · 作者 炮崽）：红果短剧谷歌版，版本号：7.4.7.68。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 18 位（发帖人：炮崽）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #18",
-      "popularityScore": 500,
-      "publishedAt": "2026-12-18T18:06:53.631Z"
-    },
-    {
       "id": "tg-zaihuapd-45870",
       "category": "news",
       "title": "DeepSeek 开放 Security 模型 API 申请，要求企业实缴注册资本不低于",
       "updateSummary": "调用价格与 deepseek-flash 相同，单账号总并发上限为 5000",
-      "summary": "调用价格与 deepseek-flash 相同，单账号总并发上限为 5000。 申请须知称，申请方需说明如何落实实名制；出现账号外借、转售等违规，DeepSeek 有权扣除保证金或撤销许可。 模型思维链已加密。 科技圈 · 茶馆 · 投稿",
-      "detail": "调用价格与 deepseek-flash 相同，单账号总并发上限为 5000。 申请须知称，申请方需说明如何落实实名制；出现账号外借、转售等违规，DeepSeek 有权扣除保证金或撤销许可。 模型思维链已加密。 科技圈 · 茶馆 · 投稿",
+      "summary": "调用价格与 deepseek-flash 相同，单账号总并发上限为 5000。 申请须知称，申请方需说明如何落实实名制；出现账号外借、转售等违规，DeepSeek 有权扣除保证金或撤销许可。 模型思维链已加密。",
       "keyPoints": [
         "调用价格与 deepseek-flash 相同，单账号总并发上限为 5000。",
         "申请须知称，申请方需说明如何落实实名制；出现账号外借、转售等违规，DeepSeek 有权扣除保证金或撤销许可。",
         "模型思维链已加密。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1211,8 +997,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 9400,
-      "heatLabel": "9,400 阅读",
+      "popularityScore": 13400,
+      "heatLabel": "1.3万 阅读",
       "publishedAt": "2026-12-18T17:24:26+00:00"
     },
     {
@@ -1220,13 +1006,11 @@
       "category": "docker",
       "title": "Open WebUI v0.14.2 容器项目动态",
       "updateSummary": "v0.14.2 · 开源本地大模型与 API 对话面板，支持 Ollama 与多种 Op",
-      "summary": "开源本地大模型与 API 对话面板，支持 Ollama 与多种 OpenAI 兼容接口。（161,457 Stars / 1,210,012 拉取）",
+      "summary": "开源本地大模型与 API 对话面板，支持 Ollama 与多种 OpenAI 兼容接口。",
       "keyPoints": [
-        "镜像标识：ghcr.io/open-webui/open-webui · 体积 4725.1 MB",
-        "生态指标：161,457 Stars · 121.0万 次拉取",
-        "避坑提醒：首次启动注册的第一个账号默认成为管理员，部署后尽快完成初始化。"
+        "镜像：ghcr.io/open-webui/open-webui",
+        "避坑：首次启动注册的第一个账号默认成为管理员，部署后尽快完成初始化。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -1248,14 +1032,12 @@
       "category": "news",
       "title": "LongCat-2.5 发布：1.6 万亿参数原生多模态模型 LongCat 团队发布",
       "updateSummary": "模型把视觉信号编码为多级离散 token，与文本统一处理，可完成视觉编程等任务",
-      "summary": "模型把视觉信号编码为多级离散 token，与文本统一处理，可完成视觉编程等任务。 官网已可试用并接入 API，GitHub 与 HuggingFace 版本尚未开放。 LongCat 科技圈· 茶馆 · 投稿",
-      "detail": "模型把视觉信号编码为多级离散 token，与文本统一处理，可完成视觉编程等任务。 官网已可试用并接入 API，GitHub 与 HuggingFace 版本尚未开放。 LongCat 科技圈· 茶馆 · 投稿",
+      "summary": "模型把视觉信号编码为多级离散 token，与文本统一处理，可完成视觉编程等任务。 官网已可试用并接入 API，GitHub 与 HuggingFace 版本尚未开放。 LongCat",
       "keyPoints": [
         "模型把视觉信号编码为多级离散 token，与文本统一处理，可完成视觉编程等任务。",
         "官网已可试用并接入 API，GitHub 与 HuggingFace 版本尚未开放。",
-        "LongCat 科技圈· 茶馆 · 投稿"
+        "LongCat"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1265,8 +1047,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 9430,
-      "heatLabel": "9,430 阅读",
+      "popularityScore": 12700,
+      "heatLabel": "1.3万 阅读",
       "publishedAt": "2026-12-18T17:04:15+00:00"
     },
     {
@@ -1274,14 +1056,12 @@
       "category": "news",
       "title": "Anthropic 在 GitHub 开源 Rust 风格语言 Rattle, 目标调试",
       "updateSummary": "Rattle 主打端到端验证,可一直验证到目标处理器上运行的可执行字节",
-      "summary": "Rattle 主打端到端验证,可一直验证到目标处理器上运行的可执行字节。 项目称,目标是调试构建比 Rust 快 10 倍,增量模式下从修改到生成二进制不到 100 毫秒。 GitHub 科技圈 · 茶馆 · 投稿",
-      "detail": "Rattle 主打端到端验证,可一直验证到目标处理器上运行的可执行字节。 项目称,目标是调试构建比 Rust 快 10 倍,增量模式下从修改到生成二进制不到 100 毫秒。 GitHub 科技圈 · 茶馆 · 投稿",
+      "summary": "Rattle 主打端到端验证,可一直验证到目标处理器上运行的可执行字节。 项目称,目标是调试构建比 Rust 快 10 倍,增量模式下从修改到生成二进制不到 100 毫秒。 GitHub",
       "keyPoints": [
         "Rattle 主打端到端验证,可一直验证到目标处理器上运行的可执行字节。",
         "项目称,目标是调试构建比 Rust 快 10 倍,增量模式下从修改到生成二进制不到 100 毫秒。",
-        "GitHub 科技圈 · 茶馆 · 投稿"
+        "GitHub"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1291,8 +1071,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 10700,
-      "heatLabel": "1.1万 阅读",
+      "popularityScore": 13500,
+      "heatLabel": "1.4万 阅读",
       "publishedAt": "2026-12-18T16:29:15+00:00"
     },
     {
@@ -1301,13 +1081,12 @@
       "title": "OpenAI 发布 GPT-Live-1.2，ChatGPT 语音支持全双工实时视频 O",
       "updateSummary": "Plus、Pro、Business 和 Enterprise 用户默认使用该模型，视频与",
       "summary": "Plus、Pro、Business 和 Enterprise 用户默认使用该模型，视频与屏幕共享在 iOS 和 Android 上提供。 Free 和 Go 用户默认使用 GPT-Live-1.2 Quip。 开发者可在 API 中使用该模型及视频功能。 ChatGPT 新增 1",
-      "detail": "Plus、Pro、Business 和 Enterprise 用户默认使用该模型，视频与屏幕共享在 iOS 和 Android 上提供。 Free 和 Go 用户默认使用 GPT-Live-1.2 Quip。 开发者可在 API 中使用该模型及视频功能。 ChatGPT 新增 15 种语音，总计 41 种。 OpenAI 科技圈 · 茶馆 · 投稿",
+      "detail": "Plus、Pro、Business 和 Enterprise 用户默认使用该模型，视频与屏幕共享在 iOS 和 Android 上提供。 Free 和 Go 用户默认使用 GPT-Live-1.2 Quip。 开发者可在 API 中使用该模型及视频功能。 ChatGPT 新增 15 种语音，总计 41 种。 OpenAI",
       "keyPoints": [
         "Plus、Pro、Business 和 Enterprise 用户默认使用该模型，视频与屏幕共享在 iOS 和 Android 上提供。",
         "Free 和 Go 用户默认使用 GPT-Live-1.2 Quip。",
         "开发者可在 API 中使用该模型及视频功能。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1317,8 +1096,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 10800,
-      "heatLabel": "1.1万 阅读",
+      "popularityScore": 13100,
+      "heatLabel": "1.3万 阅读",
       "publishedAt": "2026-12-18T16:03:55+00:00"
     },
     {
@@ -1327,14 +1106,12 @@
       "platform": "ios",
       "title": "dsh-Go v2.1.1 发布更新",
       "updateSummary": "v2.1.1 · 在手机上用 DeepSeek 编程助手",
-      "summary": "在手机上用 DeepSeek 编程助手（包体约 159.6 MB）",
-      "detail": "在手机上用 DeepSeek 编程助手 最新版本：v2.1.1（包体 159.6 MB） 发布渠道：GitHub Releases",
+      "summary": "在手机上用 DeepSeek 编程助手",
       "keyPoints": [
-        "当前版本：v2.1.1 · 包体 159.6 MB",
-        "软件分类：效率工具",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v2.1.1",
+        "分类：效率工具",
+        "体积：159.6 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -1361,7 +1138,6 @@
         "Helium 定价为每百万输入 token 1.50 美元、每百万输出 token 7.50 美元，支持 100 万 token 上下文窗口，今日起在 Gemini API、Goo",
         "Google"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1371,8 +1147,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 11200,
-      "heatLabel": "1.1万 阅读",
+      "popularityScore": 13300,
+      "heatLabel": "1.3万 阅读",
       "publishedAt": "2026-12-18T15:49:51+00:00"
     },
     {
@@ -1383,10 +1159,8 @@
       "summary": "2026年12月18日，就在刚刚，开源、自托管照片管理工具 Immich 迎来了 4.0 大版本更新。距离 3.0 发布刚刚过去5个月。 Immich 是目前非常流行的 Google Photos 替代品，可以部署在自己的 NAS、家庭服务器上，实现手机照片自动备份、人脸识别、A",
       "detail": "2026年12月18日，就在刚刚，开源、自托管照片管理工具 Immich 迎来了 4.0 大版本更新。距离 3.0 发布刚刚过去5个月。 Immich 是目前非常流行的 Google Photos 替代品，可以部署在自己的 NAS、家庭服务器上，实现手机照片自动备份、人脸识别、AI 智能搜索、地图相册等功能。 如何升级到 Immich 4.0？ 官方提供了 升级指南 ，有 AI Agent 的同学，可以直接交给它。 古法手动升级方案：升级前请先备份数据库和照片，并将手机客户端更新至 3.x 或 4.x 版本。 进入 Immich 部署目录，停止服务： docker compose down 修改 .env 文件中的版本号： IMMICH_VERSION=v4 升级 PostgreSQL 19（可选） Immich 4.0 推荐使用 PostgreSQL 19，但并未强制要求升级。 这次官方提供了专用的数据库升级镜像，已经测试支持从 PostgreSQL 14、15、16、17、18 直接迁移至 19。 只需要修改 docker-compose.yml 中 database 服务的镜像地址： image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade 即可。它会保留原有的数据库配置和数据目录，启动后将自动完成数据库迁移。 新增缓存目录（推荐） 官方建议在 docker-compose.yml 中 immich-server 服务的 volumes 下新增： - ./cache:/cache 该目录未来将用于保存可以重新下载的缓存数据，建议放在 SSD 上。 启动 Immich 完成上述修改后，执行： docker compose pull docker compose up -d 升级数据库期间可能会出现短暂的连接错误，无需担心。 另外，Immich 4.0 默认启用了第二代机器学习模型，机器学习服务需要联网重新下载模型，请耐心等待。 下面是本次 Immich 4 的新增内容： 图库扫描速度提升 14 倍 对于在 NAS 中保存了大量照片的用户，这可能是本次更新最实用的功能。 Immich 使用 Rust 重写了外部图库的文件扫描模块，在图库内容没有变化的情况下，官方测试的重新扫描结果如下： 100 万个文件：提速 12.9 倍 500 万个文件：提速 14.1 倍 1000 万个文件：旧版本无法完成扫描，新版本可以 除了速度提升，扫描过程的内存占用也显著降低。 自建相册，也能使用官方云备份了 Immich 4.0 进一步开放了 FUTO Backups 云备份服务的集成。 FUTO Backups 的特点： 端到端加密，保护备份内容的隐私。 直接集成在 Immich 中。 也可以独立部署，用于备份其他数据。 内测期间免费。 这项服务在 Immich 3.4 中已经开始测试，目前正式价格尚未公布，官方希望定价能够与 Backblaze B2 竞争。 其他新功能 断点续传 ：服务器支持可恢复的文件上传，对大体积视频尤其有用。 Passkey 登录 ：手机客户端支持通行密钥。 Ultra HDR ：支持 Ultra HDR 图片，以及相机 RAW 文件的 HDR 预览。 AVIF ：手机客户端新增 AVIF 图片解码支持。 相册置顶 ：终于可以将常用相册固定在列表顶部了。 批量标签管理 ：网页端支持批量修改照片标签。 智能搜索 ：新安装的实例默认使用 SigLIP 2 模型。 消息通知 ：通过 Apprise 支持第三方通知服务。 此外还有大量性能优化、错误修复，以及安全性改进。 获取 官网 GitHub Immich 依旧是一个独立的自托管相册工具，如果你使用的 NAS 里带有相册",
       "keyPoints": [
-        "2026年12月18日，就在刚刚，开源、自托管照片管理工具 Immich 迎来了 4.0 大版本更新。距离 3.0 发布刚刚过去5个月。 Immich 是目前非常流行的 Googl",
-        "来自 小众软件推荐 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+        "2026年12月18日，就在刚刚，开源、自托管照片管理工具 Immich 迎来了 4.0 大版本更新。距离 3.0 发布刚刚过去5个月。 Immich 是目前非常流行的 Googl"
       ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -1411,7 +1185,6 @@
         "该模型激活参数仅为旗舰 K3.1 Pro（总参数 2.8 万亿、激活参数 1040 亿）的几分之一，旨在对标 DeepSeek 同类模型的推理速度与低成本，并尽可能保留 K3 的核",
         "新款 Flash 模型已完成阿里平头哥等国产芯片的推理适配，也可在英伟达 H 系列芯片上高效运行，从而腾出更多 B 系列算力用于训练下一代旗舰模型。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1421,8 +1194,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 11600,
-      "heatLabel": "1.2万 阅读",
+      "popularityScore": 13600,
+      "heatLabel": "1.4万 阅读",
       "publishedAt": "2026-12-18T15:25:15+00:00"
     },
     {
@@ -1430,13 +1203,11 @@
       "category": "docker",
       "title": "Traefik v3.8.3 容器项目动态",
       "updateSummary": "v3.8.3 · 面向容器原生的自动发现反向代理与负载均衡网关，写好标签即可自动接入路由",
-      "summary": "面向容器原生的自动发现反向代理与负载均衡网关，写好标签即可自动接入路由与证书。（66,021 Stars / 3,641,643,661 拉取）",
+      "summary": "面向容器原生的自动发现反向代理与负载均衡网关，写好标签即可自动接入路由与证书。",
       "keyPoints": [
-        "镜像标识：traefik · 体积 2364.6 MB",
-        "生态指标：66,021 Stars · 36.4亿 次拉取",
-        "避坑提醒：Dashboard 默认无强鉴权，生产部署务必关闭 insecure 模式或加 BasicAuth。"
+        "镜像：traefik",
+        "避坑：Dashboard 默认无强鉴权，生产部署务必关闭 insecure 模式或加 BasicAuth。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -1458,13 +1229,11 @@
       "category": "docker",
       "title": "wg-easy v15.5.0 容器项目动态",
       "updateSummary": "v15.5.0 · 带可视化网页管理界面的 WireGuard VPN 一键部署方案，手",
-      "summary": "带可视化网页管理界面的 WireGuard VPN 一键部署方案，手机扫码即可连回家里内网。（27,789 Stars / 10,144,314 拉取）",
+      "summary": "带可视化网页管理界面的 WireGuard VPN 一键部署方案，手机扫码即可连回家里内网。",
       "keyPoints": [
-        "镜像标识：ghcr.io/wg-easy/wg-easy · 体积 46.8 MB",
-        "生态指标：27,789 Stars · 1014.4万 次拉取",
-        "避坑提醒：新版本管理密码需使用 bcrypt 哈希（PASSWORD_HASH），不再支持明文。"
+        "镜像：ghcr.io/wg-easy/wg-easy",
+        "避坑：新版本管理密码需使用 bcrypt 哈希（PASSWORD_HASH），不再支持明文。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -1486,13 +1255,11 @@
       "category": "docker",
       "title": "Memos v26.11.3 容器项目动态",
       "updateSummary": "v26.11.3 · 极简隐私优先的开源碎片化笔记与随手记工具，单 SQLite 文件即",
-      "summary": "极简隐私优先的开源碎片化笔记与随手记工具，单 SQLite 文件即可秒级启动备份。（65,181 Stars / 14,541,976 拉取）",
+      "summary": "极简隐私优先的开源碎片化笔记与随手记工具，单 SQLite 文件即可秒级启动备份。",
       "keyPoints": [
-        "镜像标识：neosmemo/memos · 体积 29.8 MB",
-        "生态指标：65,181 Stars · 1454.2万 次拉取",
-        "避坑提醒：跨大版本升级（如 0.21 到新版）前务必先冷备份 memos_prod.db 数据库。"
+        "镜像：neosmemo/memos",
+        "避坑：跨大版本升级（如 0.21 到新版）前务必先冷备份 memos_prod.db 数据库。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -1514,14 +1281,12 @@
       "category": "news",
       "title": "英伟达要求核查下游客户并上报疑似出口管制违规 英伟达要求租用其芯片的云公司上报疑似出口管",
       "updateSummary": "文件是在美国 11 月 19 日生效的限制中国企业远程访问先进 AI 芯片的规则之后提供",
-      "summary": "文件是在美国 11 月 19 日生效的限制中国企业远程访问先进 AI 芯片的规则之后提供的。 黄仁勋 12 月 3 日在参议院作证时称,芯片商几乎不可能知道芯片在数层之后由谁使用。 TNW | Nvidia 科技圈 · 茶馆 · 投稿",
-      "detail": "文件是在美国 11 月 19 日生效的限制中国企业远程访问先进 AI 芯片的规则之后提供的。 黄仁勋 12 月 3 日在参议院作证时称,芯片商几乎不可能知道芯片在数层之后由谁使用。 TNW | Nvidia 科技圈 · 茶馆 · 投稿",
+      "summary": "文件是在美国 11 月 19 日生效的限制中国企业远程访问先进 AI 芯片的规则之后提供的。 黄仁勋 12 月 3 日在参议院作证时称,芯片商几乎不可能知道芯片在数层之后由谁使用。 TNW | Nvidia",
       "keyPoints": [
         "文件是在美国 11 月 19 日生效的限制中国企业远程访问先进 AI 芯片的规则之后提供的。",
         "黄仁勋 12 月 3 日在参议院作证时称,芯片商几乎不可能知道芯片在数层之后由谁使用。",
-        "TNW | Nvidia 科技圈 · 茶馆 · 投稿"
+        "TNW | Nvidia"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1531,8 +1296,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 12800,
-      "heatLabel": "1.3万 阅读",
+      "popularityScore": 14300,
+      "heatLabel": "1.4万 阅读",
       "publishedAt": "2026-12-18T14:24:50+00:00"
     },
     {
@@ -1540,13 +1305,11 @@
       "category": "news",
       "title": "北海道东方海域发生 7.2 级地震，别海町最大震度 5 强 NHK 报道，北京时间 12",
       "updateSummary": "NHK 称，日本沿岸可能出现轻微海面变动，但不必担心受灾",
-      "summary": "NHK 称，日本沿岸可能出现轻微海面变动，但不必担心受灾。 NHK ニュース 科技圈 · 茶馆 · 投稿",
-      "detail": "NHK 称，日本沿岸可能出现轻微海面变动，但不必担心受灾。 NHK ニュース 科技圈 · 茶馆 · 投稿",
+      "summary": "NHK 称，日本沿岸可能出现轻微海面变动，但不必担心受灾。 NHK ニュース",
       "keyPoints": [
         "NHK 称，日本沿岸可能出现轻微海面变动，但不必担心受灾。",
-        "NHK ニュース 科技圈 · 茶馆 · 投稿"
+        "NHK ニュース"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1556,21 +1319,20 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 13900,
-      "heatLabel": "1.4万 阅读",
+      "popularityScore": 15200,
+      "heatLabel": "1.5万 阅读",
       "publishedAt": "2026-12-18T13:42:45+00:00"
     },
     {
       "id": "pojie52-27df92d49527",
       "category": "news",
       "title": "图片PDF扫描件批量矫正倾斜工具",
-      "updateSummary": "吾爱破解今日热榜第 1 位 · 作者 Lss666888 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 1 位 · 作者 Lss666888）：图片PDF扫描件批量矫正倾斜工具。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
+      "updateSummary": "吾爱破解今日热榜第 1 位 · 作者 Lss666888",
+      "summary": "吾爱破解今日热榜（第 1 位 · 作者 Lss666888）：图片PDF扫描件批量矫正倾斜工具。",
       "keyPoints": [
         "热榜排名：今日第 1 位（发帖人：Lss666888）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
+        "仅索引标题与原站入口"
       ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
       "sources": [
         {
           "id": "src-52pojie",
@@ -1585,40 +1347,15 @@
       "publishedAt": "2026-12-18T13:36:33.990Z"
     },
     {
-      "id": "pojie52-078cbfaeefcc",
-      "category": "news",
-      "title": "视频号下载器V1.03",
-      "updateSummary": "吾爱破解今日热榜第 4 位 · 作者 zlufeng · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 4 位 · 作者 zlufeng）：视频号下载器V1.03。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 4 位（发帖人：zlufeng）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #4",
-      "popularityScore": 2600,
-      "publishedAt": "2026-12-18T13:36:33.990Z"
-    },
-    {
       "id": "pojie52-5f7f4074abf4",
       "category": "news",
       "title": "A机使用B机屏幕做第二屏",
-      "updateSummary": "吾爱破解今日热榜第 9 位 · 作者 sunbeat · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 9 位 · 作者 sunbeat）：A机使用B机屏幕做第二屏。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
+      "updateSummary": "吾爱破解今日热榜第 9 位 · 作者 sunbeat",
+      "summary": "吾爱破解今日热榜（第 9 位 · 作者 sunbeat）：A机使用B机屏幕做第二屏。",
       "keyPoints": [
         "热榜排名：今日第 9 位（发帖人：sunbeat）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
+        "仅索引标题与原站入口"
       ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
       "sources": [
         {
           "id": "src-52pojie",
@@ -1633,88 +1370,15 @@
       "publishedAt": "2026-12-18T13:36:33.990Z"
     },
     {
-      "id": "pojie52-94ce63699c1b",
-      "category": "news",
-      "title": "WinRAR 7.30_x64 简体中文汉化正式版",
-      "updateSummary": "吾爱破解今日热榜第 10 位 · 作者 映梓 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 10 位 · 作者 映梓）：WinRAR 7.30_x64 简体中文汉化正式版。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 10 位（发帖人：映梓）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #10",
-      "popularityScore": 1700,
-      "publishedAt": "2026-12-18T13:36:33.990Z"
-    },
-    {
-      "id": "pojie52-3a7158c2402a",
-      "category": "news",
-      "title": "电视TV软件TVBee助手 v1.0.0",
-      "updateSummary": "吾爱破解今日热榜第 12 位 · 作者 科技小白兔 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 12 位 · 作者 科技小白兔）：电视TV软件TVBee助手 v1.0.0。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 12 位（发帖人：科技小白兔）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #12",
-      "popularityScore": 1400,
-      "publishedAt": "2026-12-18T13:36:33.990Z"
-    },
-    {
-      "id": "pojie52-d6afe0a0ae84",
-      "category": "news",
-      "title": "手机自动点击器 v2.2",
-      "updateSummary": "吾爱破解今日热榜第 14 位 · 作者 caoyisheng · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 14 位 · 作者 caoyisheng）：手机自动点击器 v2.2。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 14 位（发帖人：caoyisheng）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #14",
-      "popularityScore": 1100,
-      "publishedAt": "2026-12-18T13:36:33.990Z"
-    },
-    {
       "id": "pojie52-ebb3a7b86a5d",
       "category": "news",
       "title": "VMProtect Ultimate3.12.0.2889",
-      "updateSummary": "吾爱破解今日热榜第 15 位 · 作者 1241039461 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 15 位 · 作者 1241039461）：VMProtect Ultimate3.12.0.2889。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
+      "updateSummary": "吾爱破解今日热榜第 15 位 · 作者 1241039461",
+      "summary": "吾爱破解今日热榜（第 15 位 · 作者 1241039461）：VMProtect Ultimate3.12.0.2889。",
       "keyPoints": [
         "热榜排名：今日第 15 位（发帖人：1241039461）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
+        "仅索引标题与原站入口"
       ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
       "sources": [
         {
           "id": "src-52pojie",
@@ -1729,65 +1393,15 @@
       "publishedAt": "2026-12-18T13:36:33.990Z"
     },
     {
-      "id": "pojie52-cc95098b4a46",
-      "category": "news",
-      "title": "一款轻量运维小工具",
-      "updateSummary": "吾爱破解今日热榜第 16 位 · 作者 hfol85 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 16 位 · 作者 hfol85）：一款轻量运维小工具。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 16 位（发帖人：hfol85）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #16",
-      "popularityScore": 800,
-      "publishedAt": "2026-12-18T13:36:33.990Z"
-    },
-    {
-      "id": "pojie52-ed9b758dc46d",
-      "category": "news",
-      "title": "系统优化维护清理工具 MangoDisk v3.0.1",
-      "updateSummary": "吾爱破解今日热榜第 19 位 · 作者 心开始の未来 · 仅作标题跳转",
-      "summary": "吾爱破解今日热榜（第 19 位 · 作者 心开始の未来）：系统优化维护清理工具 MangoDisk v3.0.1。本站仅保留标题与外链跳转，不抓取搬运原帖正文。",
-      "keyPoints": [
-        "热榜排名：今日第 19 位（发帖人：心开始の未来）",
-        "仅索引标题与原站入口，点击底部「前往原帖」查看完整原帖。"
-      ],
-      "background": "已按每 4 小时降频与合规词过滤，仅收录工具讨论标题并外链回原站。",
-      "sources": [
-        {
-          "id": "src-52pojie",
-          "name": "吾爱破解今日热榜",
-          "url": "https://www.52pojie.cn/forum.php?mod=guide&view=hot"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/52pojie.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "热榜 #19",
-      "popularityScore": 400,
-      "publishedAt": "2026-12-18T13:36:33.990Z"
-    },
-    {
       "id": "rel-docker-portainer-2026-12-18",
       "category": "docker",
       "title": "Portainer CE v2.45.6 容器项目动态",
       "updateSummary": "v2.45.6 · 老牌可视化 Docker 容器与栈管理网页面板，查看日志、重启升级和",
-      "summary": "老牌可视化 Docker 容器与栈管理网页面板，查看日志、重启升级和进终端不用背命令。（39,009 Stars / 1,621,168,583 拉取）",
+      "summary": "老牌可视化 Docker 容器与栈管理网页面板，查看日志、重启升级和进终端不用背命令。",
       "keyPoints": [
-        "镜像标识：portainer/portainer-ce · 体积 46.7 MB",
-        "生态指标：39,009 Stars · 16.2亿 次拉取",
-        "避坑提醒：启动后若超过 5 分钟未注册管理员，容器会自我锁定保护需重启。"
+        "镜像：portainer/portainer-ce",
+        "避坑：启动后若超过 5 分钟未注册管理员，容器会自我锁定保护需重启。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -1810,13 +1424,12 @@
       "title": "美国以国家安全为由调查路由器制造商TP-Link 美国当局正在评估路由器制造商TP-Li",
       "updateSummary": "TP-Link在美国家用和小型企业路由器市场中占据约65%的份额，是亚马逊上的畅销品牌",
       "summary": "TP-Link在美国家用和小型企业路由器市场中占据约65%的份额，是亚马逊上的畅销品牌。 该公司设备与网络攻击事件相关联，还被国防部和其他联邦机构使用。 这引发了对潜在安全漏洞的担忧，美国正考虑禁止美国家庭和机构使用TP-Link路由器。 该公司于1996年在中国创立。 2022",
-      "detail": "TP-Link在美国家用和小型企业路由器市场中占据约65%的份额，是亚马逊上的畅销品牌。 该公司设备与网络攻击事件相关联，还被国防部和其他联邦机构使用。 这引发了对潜在安全漏洞的担忧，美国正考虑禁止美国家庭和机构使用TP-Link路由器。 该公司于1996年在中国创立。 2022年，TP-Link（联洲）从中国TP-LINK（普联技术）分拆，目前总部位于美国。 华尔街日报 投稿 频道…",
+      "detail": "TP-Link在美国家用和小型企业路由器市场中占据约65%的份额，是亚马逊上的畅销品牌。 该公司设备与网络攻击事件相关联，还被国防部和其他联邦机构使用。 这引发了对潜在安全漏洞的担忧，美国正考虑禁止美国家庭和机构使用TP-Link路由器。 该公司于1996年在中国创立。 2022年，TP-Link（联洲）从中国TP-LINK（普联技术）分拆，目前总部位于美国。",
       "keyPoints": [
         "TP-Link在美国家用和小型企业路由器市场中占据约65%的份额，是亚马逊上的畅销品牌。",
         "该公司设备与网络攻击事件相关联，还被国防部和其他联邦机构使用。",
         "这引发了对潜在安全漏洞的担忧，美国正考虑禁止美国家庭和机构使用TP-Link路由器。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1826,8 +1439,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 14600,
-      "heatLabel": "1.5万 阅读",
+      "popularityScore": 15800,
+      "heatLabel": "1.6万 阅读",
       "publishedAt": "2026-12-18T12:36:17+00:00"
     },
     {
@@ -1836,14 +1449,11 @@
       "platform": "ios",
       "title": "MyDouyin vmobile-v0.4.4 发布更新",
       "updateSummary": "vmobile-v0.4.4 · 开源原生抖音桌面客户端 & 红果短剧电脑版（macOS",
-      "summary": "开源原生抖音桌面客户端 & 红果短剧电脑版（macOS / Windows）｜Go + MyGo 非 Electron、（包体约 18.2 MB）",
-      "detail": "开源原生抖音桌面客户端 & 红果短剧电脑版（macOS / Windows）｜Go + MyGo 非 Electron、 最新版本：vmobile-v0.4.4（包体 18.2 MB） 发布渠道：GitHub Releases",
+      "summary": "开源原生抖音桌面客户端 & 红果短剧电脑版（macOS / Windows）｜Go + MyGo 非 Electron",
       "keyPoints": [
-        "当前版本：vmobile-v0.4.4 · 包体 18.2 MB",
-        "软件分类：影音阅读",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "分类：影音阅读",
+        "体积：18.2 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -1862,14 +1472,11 @@
       "id": "tg-zaihuapd-45861",
       "category": "news",
       "title": "Codex CLI 0.179.0 新增了 2026 年度回顾 打开 /usage，在菜",
-      "updateSummary": "科技圈 · 茶馆 · 投稿",
-      "summary": "单中选择「Watch 2026 recap」，即可观看你的年度使用动画。 科技圈 · 茶馆 · 投稿",
-      "detail": "Codex CLI 0.179.0 新增了 2026 年度回顾 打开 /usage，在菜单中选择「Watch 2026 recap」，即可观看你的年度使用动画。 科技圈 · 茶馆 · 投稿",
+      "updateSummary": "单中选择「Watch 2026 recap」，即可观看你的年度使用动画",
+      "summary": "单中选择「Watch 2026 recap」，即可观看你的年度使用动画。",
       "keyPoints": [
-        "科技圈 · 茶馆 · 投稿",
-        "原文已保留外部来源跳转，可在底部点击前往原帖核对上下文。"
+        "Codex CLI 0.179.0 新增了 2026 年度回顾 打开 /usage，在菜单中选择「Watch 2026 recap」，即可观看你的年度使用动画。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1879,8 +1486,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 14400,
-      "heatLabel": "1.4万 阅读",
+      "popularityScore": 15500,
+      "heatLabel": "1.6万 阅读",
       "publishedAt": "2026-12-18T12:10:53+00:00"
     },
     {
@@ -1888,14 +1495,12 @@
       "category": "news",
       "title": "密码学研究者联名呼吁 Anthropic 与 OpenAI 开放模型用于漏洞研究 一批密",
       "updateSummary": "两家公司此前称 AI 已暴露部分常用密码学的缺陷，并限制模型用于相关安全研究",
-      "summary": "两家公司此前称 AI 已暴露部分常用密码学的缺陷，并限制模型用于相关安全研究。 研究者说，攻击者可用其他模型寻找同样漏洞，限制防御方反而让攻击者占优。 cryptography-letter.ai 科技圈· 茶馆 · 投稿",
-      "detail": "两家公司此前称 AI 已暴露部分常用密码学的缺陷，并限制模型用于相关安全研究。 研究者说，攻击者可用其他模型寻找同样漏洞，限制防御方反而让攻击者占优。 cryptography-letter.ai 科技圈· 茶馆 · 投稿",
+      "summary": "两家公司此前称 AI 已暴露部分常用密码学的缺陷，并限制模型用于相关安全研究。 研究者说，攻击者可用其他模型寻找同样漏洞，限制防御方反而让攻击者占优。 cryptography-letter.ai",
       "keyPoints": [
         "两家公司此前称 AI 已暴露部分常用密码学的缺陷，并限制模型用于相关安全研究。",
         "研究者说，攻击者可用其他模型寻找同样漏洞，限制防御方反而让攻击者占优。",
-        "cryptography-letter.ai 科技圈· 茶馆 · 投稿"
+        "cryptography-letter.ai"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1905,8 +1510,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 15300,
-      "heatLabel": "1.5万 阅读",
+      "popularityScore": 16300,
+      "heatLabel": "1.6万 阅读",
       "publishedAt": "2026-12-18T11:28:37+00:00"
     },
     {
@@ -1917,10 +1522,8 @@
       "summary": "免费高速订阅节点 【书籍分享】 电子书资源分享 【影视分享】 观影视界[GyWEB] 【影视分享】 115影视资源分享频道 【资源分享】 小声逼逼 【小说分享】 番茄七猫 | 爽文穿越 |玄幻神怪 | txt小说 【小说分享】 音文拾光 精选小说音乐 分享推荐 Powered b",
       "detail": "免费高速订阅节点 【书籍分享】 电子书资源分享 【影视分享】 观影视界[GyWEB] 【影视分享】 115影视资源分享频道 【资源分享】 小声逼逼 【小说分享】 番茄七猫 | 爽文穿越 |玄幻神怪 | txt小说 【小说分享】 音文拾光 精选小说音乐 分享推荐 Powered by @Summer_Clear_Sky_Bot",
       "keyPoints": [
-        "#互推 【小说分享】 万卷书屋/小说推荐/禁忌书屋 【炒币资讯】 币圈快讯 【节点分享】 免费高速订阅节点 【书籍分享】 电子书资源分享 【影视分享】 观影视界[GyWEB] 【影",
-        "原文已保留外部来源跳转，可在底部点击前往原帖核对上下文。"
+        "#互推 【小说分享】 万卷书屋/小说推荐/禁忌书屋 【炒币资讯】 币圈快讯 【节点分享】 免费高速订阅节点 【书籍分享】 电子书资源分享 【影视分享】 观影视界[GyWEB] 【影"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-xsbb",
@@ -1930,8 +1533,8 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
       "sourceType": "telegram",
-      "popularityScore": 4510,
-      "heatLabel": "4,510 阅读",
+      "popularityScore": 4840,
+      "heatLabel": "4,840 阅读",
       "publishedAt": "2026-12-18T11:00:11+00:00"
     },
     {
@@ -1942,9 +1545,8 @@
       "summary": "先说一个很多人都经历过的场景：iPhone手机弹出”存储空间不足”，你打开设置一看，照片和视频占了大头。想清理，舍不得删；想备份，iCloud免费只有5GB，升级要按月付费；用",
       "keyPoints": [
         "先说一个很多人都经历过的场景：iPhone手机弹出”存储空间不足”，你打开设置一看，照片和视频占了大头。想清理，舍不得删；想备份，iCloud免费只有5GB，升级要按月付费；用",
-        "来自 小众软件推荐 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+        "来自 小众软件推荐 热门科技流摘要"
       ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -1963,14 +1565,11 @@
       "category": "news",
       "title": "徐直军称华为 2026 年营收有望首次突破 1 万亿元，昇腾发货量已超百万 据华为心声社",
       "updateSummary": "徐直军说，2026 年昇腾发货量已突破百万，超出年初预期",
-      "summary": "徐直军说，2026 年昇腾发货量已突破百万，超出年初预期。 他预计，未来 5 年昇腾有望实现 10 倍增长，昇腾芯片将接近每年更新一代，每代算力翻倍。 新浪财经 科技圈· 茶馆 · 投稿",
-      "detail": "徐直军说，2026 年昇腾发货量已突破百万，超出年初预期。 他预计，未来 5 年昇腾有望实现 10 倍增长，昇腾芯片将接近每年更新一代，每代算力翻倍。 新浪财经 科技圈· 茶馆 · 投稿",
+      "summary": "徐直军说，2026 年昇腾发货量已突破百万，超出年初预期。 他预计，未来 5 年昇腾有望实现 10 倍增长，昇腾芯片将接近每年更新一代，每代算力翻倍。",
       "keyPoints": [
         "徐直军说，2026 年昇腾发货量已突破百万，超出年初预期。",
-        "他预计，未来 5 年昇腾有望实现 10 倍增长，昇腾芯片将接近每年更新一代，每代算力翻倍。",
-        "新浪财经 科技圈· 茶馆 · 投稿"
+        "他预计，未来 5 年昇腾有望实现 10 倍增长，昇腾芯片将接近每年更新一代，每代算力翻倍。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -1980,8 +1579,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 15100,
-      "heatLabel": "1.5万 阅读",
+      "popularityScore": 16000,
+      "heatLabel": "1.6万 阅读",
       "publishedAt": "2026-12-18T10:37:12+00:00"
     },
     {
@@ -1990,14 +1589,12 @@
       "platform": "ios",
       "title": "Hentai-Park v0.17.4 发布更新",
       "updateSummary": "v0.17.4 · 成人内容聚合客户端",
-      "summary": "成人内容聚合客户端（包体约 18.7 MB）",
-      "detail": "成人内容聚合客户端 最新版本：v0.17.4（包体 18.7 MB） 发布渠道：GitHub Releases",
+      "summary": "成人内容聚合客户端",
       "keyPoints": [
-        "当前版本：v0.17.4 · 包体 18.7 MB",
-        "软件分类：效率工具",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v0.17.4",
+        "分类：效率工具",
+        "体积：18.7 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -2018,13 +1615,12 @@
       "title": "Via 浏览器 云同步将于 2027 年 1 月 31 日停止服务 请前往站点下载已备份",
       "updateSummary": "近来，利用 AI 发起的网络攻击越来越频繁，维护这项服务也越来越有挑战",
       "summary": "近来，利用 AI 发起的网络攻击越来越频繁，维护这项服务也越来越有挑战。 在深思熟虑后，我们不得不做出这个艰难的决定，这是对你的数据负责，也能让我们更加专注应用功能与体验。 如果你想继续在不同设备间同步数据，可以使用更为稳定可靠的 WebDAV 同步。 它支持自动同步，能同步的数",
-      "detail": "近来，利用 AI 发起的网络攻击越来越频繁，维护这项服务也越来越有挑战。 在深思熟虑后，我们不得不做出这个艰难的决定，这是对你的数据负责，也能让我们更加专注应用功能与体验。 如果你想继续在不同设备间同步数据，可以使用更为稳定可靠的 WebDAV 同步。 它支持自动同步，能同步的数据类型也更多。 谢谢你一直以来对 Via 的支持。 请在服务停止前，从下方选择你使用的服务器，下载书签数据以避免不必要的损失: 国内服务器 全球服务器 via 白隐Hakuin 科技圈 · 茶馆 · 投稿",
+      "detail": "近来，利用 AI 发起的网络攻击越来越频繁，维护这项服务也越来越有挑战。 在深思熟虑后，我们不得不做出这个艰难的决定，这是对你的数据负责，也能让我们更加专注应用功能与体验。 如果你想继续在不同设备间同步数据，可以使用更为稳定可靠的 WebDAV 同步。 它支持自动同步，能同步的数据类型也更多。 谢谢你一直以来对 Via 的支持。 请在服务停止前，从下方选择你使用的服务器，下载书签数据以避免不必要的损失: 国内服务器 全球服务器",
       "keyPoints": [
         "近来，利用 AI 发起的网络攻击越来越频繁，维护这项服务也越来越有挑战。",
         "在深思熟虑后，我们不得不做出这个艰难的决定，这是对你的数据负责，也能让我们更加专注应用功能与体验。",
         "如果你想继续在不同设备间同步数据，可以使用更为稳定可靠的 WebDAV 同步。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -2034,8 +1630,8 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 16100,
-      "heatLabel": "1.6万 阅读",
+      "popularityScore": 16900,
+      "heatLabel": "1.7万 阅读",
       "publishedAt": "2026-12-18T09:27:47+00:00"
     },
     {
@@ -2046,10 +1642,8 @@
       "summary": "苹果在 2026 年 12 月 15 日更新了 Apple 账户（原 Apple ID）的 转区支持文档 ，宣布从 2027 年 1 月 21 日起，进一步限制中国大陆 Apple 账户的跨区操作。 如果你将 Apple 账户从中国大陆转至其他国家或地区，90 天内将无法转回中国",
       "detail": "苹果在 2026 年 12 月 15 日更新了 Apple 账户（原 Apple ID）的 转区支持文档 ，宣布从 2027 年 1 月 21 日起，进一步限制中国大陆 Apple 账户的跨区操作。 如果你将 Apple 账户从中国大陆转至其他国家或地区，90 天内将无法转回中国大陆。 90 天冷却期 此前，苹果已经对转入中国大陆的 Apple 账户做出了两项限制： 必须绑定并验证 +86 手机号码。 转入中国大陆后，90 天内不得再次转区。 而从明年 1 月 21 日开始，转出中国大陆也将有 90 天的限制。 不过，两者还是有一点区别的： 国区 → 美区 → 国区：需要等待 90 天。 国区 → 美区 → 日区：不受此次新增限制。 美区 → 国区 → 任何其他地区：需要等待 90 天。 苹果特别强调， Apple 支持 无法缩短或解除等待期。 另外，如果你是家庭共享组织者，这一限制也将适用于家庭共享群组中的所有成员。 转区，是真的转区 很多同学可能认为，Apple 账户转区就是换个 App Store，下载一些国区没有上架的应用。 但实际上，Apple 账户转区还涉及 iCloud 数据的跨境迁移。 由于中国大陆的 iCloud 服务由云上贵州运营，苹果明确表示，当你将 Apple 账户从中国大陆更改至其他国家或地区时，即表示同意： 云上贵州将你的 iCloud 内容传输至苹果位于中国大陆以外的服务器。 云上贵州随后删除其服务器上保存的相关内容。 当然，反复转区本身也是一件相当麻烦的事情。 你可能需要清空账户余额、取消订阅并等待到期、退出家庭共享，以及准备新地区支持的付款方式。 苹果甚至建议，在转区之前，提前下载已经购买的应用、音乐、电影和图书，因为这些内容可能在新的地区无法重新下载。 还能切换 App Store 账户吗？ 可以。 更改同一个 Apple 账户的国家或地区，与在 App Store 中登录不同地区的 Apple 账户，是两回事。 如果你已经拥有国区、美区两个 Apple 账户，平时只是通过切换 App Store 登录账户来下载应用，这次新规并不涉及这种操作。 你甚至可以继续使用国区账户登录 iCloud，同时使用美区账户登录「媒体与购买项目」。 所以，对于只是想下载几个其他地区应用的同学，单独使用一个外区 Apple 账户，依旧是比较省事的办法。 原文：https://www.appinn.com/apple-account-china-region-change-90-days/ [ 点击前往获取链接 ] 2026 青小蛙 for 小众软件 | 加入我们 | 投稿 | 订阅指南 点击这里留言、和原作者一起评论",
       "keyPoints": [
-        "苹果在 2026 年 12 月 15 日更新了 Apple 账户（原 Apple ID）的 转区支持文档 ，宣布从 2027 年 1 月 21 日起，进一步限制中国大陆 Apple",
-        "来自 小众软件推荐 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+        "苹果在 2026 年 12 月 15 日更新了 Apple 账户（原 Apple ID）的 转区支持文档 ，宣布从 2027 年 1 月 21 日起，进一步限制中国大陆 Apple"
       ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -2071,10 +1665,8 @@
       "summary": "本周 赛博领鸡蛋 Epic 送出 2 款游戏：电脑端可领取《沙石镇时光 / My Time at Sandrock》；手机端可领取《The Dark Meadow》。 《沙石镇时光 / My Time at Sandrock》 玩家在荒漠小镇沙石镇接手一间工坊，通过采集资源、制作",
       "detail": "本周 赛博领鸡蛋 Epic 送出 2 款游戏：电脑端可领取《沙石镇时光 / My Time at Sandrock》；手机端可领取《The Dark Meadow》。 《沙石镇时光 / My Time at Sandrock》 玩家在荒漠小镇沙石镇接手一间工坊，通过采集资源、制作机器和设备来扩建工坊与家园。除了种植、烹饪和养殖，也可以到沙漠废墟寻找旧世界的遗物、与怪物战斗，或通过任务和日常互动增进与镇民的关系。游戏支持单人游玩和在线合作。 喜欢做东西、种种地，再和镇民聊聊天的话，可以试试这款。 Steam 评价： 总体评价：多半好评（9872 篇，79% 好评） 最近评价：特别好评（112 篇，81% 好评） 发行日期：2023 年 11 月 2 日（电脑版） 是否支持中文：是 限免地址： https://store.epicgames.com/zh-CN/p/my-time-at-sandrock 《The Dark Meadow》 这是一款以废弃医院为舞台的恐怖动作冒险游戏。玩家在医院醒来后，通过触屏手势探索走廊和房间，用弩远程攻击、用剑近身战斗，并搜集散落的纸条来弄清自己为何被困。探索中也能找到物品和金钱，用来添置更好的装备。 喜欢在废弃医院里边找线索边打怪的话，可以试试这款。 发行日期：未知（Android 版）；2011 年 10 月 6 日（iOS 版） Android 版： https://store.epicgames.com/zh-CN/p/the-dark-meadow-android-a2569a iOS 版： https://store.epicgames.com/zh-CN/p/the-dark-meadow-ios-ec424d [ 点击前往获取链接 ] 2026 青小蛙 for 小众软件 | 加入我们 | 投稿 | 订阅指南 点击这里留言、和原作者一起评论",
       "keyPoints": [
-        "本周 赛博领鸡蛋 Epic 送出 2 款游戏：电脑端可领取《沙石镇时光 / My Time at Sandrock》；手机端可领取《The Dark Meadow》。 《沙石镇时光",
-        "来自 小众软件推荐 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+        "本周 赛博领鸡蛋 Epic 送出 2 款游戏：电脑端可领取《沙石镇时光 / My Time at Sandrock》；手机端可领取《The Dark Meadow》。 《沙石镇时光"
       ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -2093,13 +1685,11 @@
       "category": "docker",
       "title": "AList v3.70.0 容器项目动态",
       "updateSummary": "v3.70.0 · 高星开源多网盘与本地存储聚合文件列表神器，支持 WebDAV、在线播",
-      "summary": "高星开源多网盘与本地存储聚合文件列表神器，支持 WebDAV、在线播放与离线管理。（50,543 Stars / 10,888,295 拉取）",
+      "summary": "高星开源多网盘与本地存储聚合文件列表神器，支持 WebDAV、在线播放与离线管理。",
       "keyPoints": [
-        "镜像标识：xhofe/alist · 体积 102.6 MB",
-        "生态指标：50,543 Stars · 1088.8万 次拉取",
-        "避坑提醒：部分第三方网盘接口频繁变动，留意账号授权 token 有效期并开启只读保护。"
+        "镜像：xhofe/alist",
+        "避坑：部分第三方网盘接口频繁变动，留意账号授权 token 有效期并开启只读保护。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -2121,13 +1711,8 @@
       "category": "news",
       "title": "没想到过去一年多老婆一直在和闺蜜蛐蛐我，想离婚了。",
       "updateSummary": "自认为虽然是个普通人，工作和家务都尽心尽力了",
-      "summary": "V2EX 热议（121 回复 · 情感问题）：自认为虽然是个普通人，工作和家务都尽心尽力了。没想到过去一年多老婆一直在和闺蜜蛐蛐我。 以下是我发给她的信息： 我今天看了你和你闺蜜的微信聊天记录。 你说我整天只知道和 A 还有 B 瞎聊天。A，之前我就跟他聊的不多，除了去他家当面聊。B",
+      "summary": "自认为虽然是个普通人，工作和家务都尽心尽力了。没想到过去一年多老婆一直在和闺蜜蛐蛐我。 以下是我发给她的信息： 我今天看了你和你闺蜜的微信聊天记录。 你说我整天只知道和 A 还有 B 瞎聊天。A，之前我就跟他聊的不多，除了去他家当面聊。B",
       "detail": "自认为虽然是个普通人，工作和家务都尽心尽力了。没想到过去一年多老婆一直在和闺蜜蛐蛐我。 以下是我发给她的信息： 我今天看了你和你闺蜜的微信聊天记录。 你说我整天只知道和 A 还有 B 瞎聊天。A，之前我就跟他聊的不多，除了去他家当面聊。B 是因为他在搞 XX 工作，我想着以后可能会一起干活，而且两家的孩子年龄很相近，可以一起玩。 你说我妈没有把我们兄弟俩教好。你之前说，你妈把你哥教得很好。你哥又抽烟又喝酒，做饭都是他丈母娘做。他回家也不教育浩浩，随便他用 iPad，浩浩眼睛都搞近视了。你妈把他教的再好，也没见他戒烟戒酒和做饭、用心带娃。 你还嫌我最近话多。之前我一个人做某事的时候，你嫌我不说话。话少你不爽，话多你也不爽。 你还嫌我应激。无论是当面还是背着，永远都在贬低我。你叫我怎么不应激。 我不知道这样的婚姻有什么意义，和一个自己瞧不起的人生活在一起。 我不接受当面凑合、内心鄙夷对方的婚姻。不如取消开饭店的计划，尽快办理离婚手续，彼此眼不见心不烦，过好自己的日子。",
-      "keyPoints": [
-        "节点与热度：情感问题 · 累计 121 条回复",
-        "自认为虽然是个普通人，工作和家务都尽心尽力了。没想到过去一年多老婆一直在和闺蜜蛐蛐我。 以下是我发给她的信息： 我今天看了你和你闺蜜的微信聊天记录。 你说我整天只知道和 A 还有 B 瞎聊天。"
-      ],
-      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
       "sources": [
         {
           "id": "src-v2ex-hot",
@@ -2137,8 +1722,8 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "121 回复 · 情感问题",
-      "popularityScore": 3425,
+      "heatLabel": "133 回复 · 情感问题",
+      "popularityScore": 3725,
       "publishedAt": "2026-12-18T08:29:35.000Z"
     },
     {
@@ -2147,14 +1732,12 @@
       "platform": "android",
       "title": "sing-box (SFA) v1.14.10 同步动态",
       "updateSummary": "v1.14.10 · sing-box 官方开源安卓客户端，通用规则核心与低内存占用兼顾",
-      "summary": "sing-box 官方开源安卓客户端，通用规则核心与低内存占用兼顾。（APK 体积约 35.5 MB）",
-      "detail": "sing-box 官方开源安卓客户端，通用规则核心与低内存占用兼顾。 版本与包体：v1.14.10（35.5 MB） 发布渠道：GitHub 官方发布",
+      "summary": "sing-box 官方开源安卓客户端，通用规则核心与低内存占用兼顾。",
       "keyPoints": [
-        "版本与包体：v1.14.10 · 35.5 MB",
-        "软件分类：网络代理",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v1.14.10",
+        "分类：网络代理",
+        "体积：35.5 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -2181,7 +1764,6 @@
         "Claude Code 会一直保持对话，按指令干活并汇报进展。",
         "云端和本地会话都能用，目前以 Beta 形式向 Pro、Max、Ultra 和 Team 套餐用户开放。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -2191,7 +1773,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 16600,
+      "popularityScore": 17300,
       "heatLabel": "1.7万 阅读",
       "publishedAt": "2026-12-18T08:19:59+00:00"
     },
@@ -2203,10 +1785,8 @@
       "summary": "青小蛙表示也是第一次听微软说，建议重装系统的。 12 月 16 日，微软更新了 Windows 11 已知问题公告 ，确认今年 10 月份的一次 系统更新 ，导致部分用户无法安装 12 月份的安全更新，甚至可能影响今后的系统更新。 如果自动修复失败，微软给出的解决方案是： 重新安",
       "detail": "青小蛙表示也是第一次听微软说，建议重装系统的。 12 月 16 日，微软更新了 Windows 11 已知问题公告 ，确认今年 10 月份的一次 系统更新 ，导致部分用户无法安装 12 月份的安全更新，甚至可能影响今后的系统更新。 如果自动修复失败，微软给出的解决方案是： 重新安装 Windows 11。 不过对于不更新党来说，这算是个好消息：再也不会更新了。 10 月份埋下的雷 10 月 28 日，微软发布了 Windows 11 可选预览更新 KB5127936 ，其中包括自定义文件资源管理器右键菜单等新功能。 直到 12 月 8 日，微软发布今年最后一次例行安全更新 KB5135566，部分用户才发现问题： 更新可以正常下载，甚至安装进度已经达到 99%，最终却显示错误代码 0x800f081f 。 随后，微软在 12 月 10 日、11 日连续发布了两次紧急更新，部分受影响的用户依旧无法安装。 涉及以下三个 Windows 11 版本： Windows 11 24H2 Windows 11 25H2 Windows 11 26H2 微软建议：重装系统 目前，微软已经通过 Windows Update 提供了自动修复机制。 但！ 如果自动修复失败，微软建议用户使用 Windows 11 自带的修复性重装功能。 虽然不理解，但微软都建议重装系统了，这事肯定不小 。 具体操作： 打开 Windows 设置。 进入「系统 → 恢复」。 找到「使用 Windows 更新修复问题」。 点击「立即重新安装」。 Windows 将重新下载并安装系统，修复系统文件和组件，同时保留用户已经安装的软件、个人文件以及系统设置。 完成后，重启电脑，再次检查更新。 注意，不要误点同一页面中的「重置此电脑」，否则你将自己引起比微软更大的麻烦。 操作 个人文件 已安装软件 系统设置 使用 Windows 更新修复问题 保留 保留 保留 重置此电脑（保留我的文件） 保留 删除 重置 重置此电脑（删除所有内容） 删除 删除 重置 不过，如果你没安装过可选更新 KB5127936 ，或者没遇到任何问题，可以不管它。 原文： 只是比较离谱的是，Windows Update 装不上更新，微软给出的解决方案，竟然是重装系统。这招，我小时候就从网管那学过啊。 [ 点击前往获取链接 ] 2026 青小蛙 for 小众软件 | 加入我们 | 投稿 | 订阅指南 点击这里留言、和原作者一起评论",
       "keyPoints": [
-        "青小蛙表示也是第一次听微软说，建议重装系统的。 12 月 16 日，微软更新了 Windows 11 已知问题公告 ，确认今年 10 月份的一次 系统更新 ，导致部分用户无法安装",
-        "来自 小众软件推荐 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+        "青小蛙表示也是第一次听微软说，建议重装系统的。 12 月 16 日，微软更新了 Windows 11 已知问题公告 ，确认今年 10 月份的一次 系统更新 ，导致部分用户无法安装"
       ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -2226,14 +1806,11 @@
       "platform": "ios",
       "title": "Provenance valpha 发布更新",
       "updateSummary": "valpha · 在 iPhone 上玩老游戏机的模拟器",
-      "summary": "在 iPhone 上玩老游戏机的模拟器（包体约 1154.1 MB）",
-      "detail": "在 iPhone 上玩老游戏机的模拟器 最新版本：valpha（包体 1154.1 MB） 发布渠道：GitHub Releases",
+      "summary": "在 iPhone 上玩老游戏机的模拟器",
       "keyPoints": [
-        "当前版本：valpha · 包体 1154.1 MB",
-        "软件分类：游戏娱乐",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "分类：游戏娱乐",
+        "体积：1154.1 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -2260,7 +1837,6 @@
         "2018-2022年，未成年人互联网普及率从93.7%增长到97.2%，基本达到饱和状态。",
         "未成年人用网低龄化趋势明显，过去5年小学阶段的未成年人互联网普及率从89.5%提升至95.1%。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -2270,7 +1846,7 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/VRgAYcVQ-BFpPIQ5lF5webS35LA-QHyXo_GGwWvb9WVfiPvryEENSwGwWd3p6eOzpstd71ydW33nSXvST3pS1D31OzYdAqx8aAw9mTNGFu5z5qTkeECe-p1fTVyqaHLEqcNLzpnIKHwmeq0hIyZDMqKK0J_SbPGM3MK80kpbxvsURLnpoRU_y5SfGiQVKeIgNRuQmkZICh2iAPIdD3mEv3hAt5HYWRwJjssw9W8jivJEGYXFk9TpuPWBP5nWzbHsBLU_LQMKrqZedB_HWGfhC54E_J2MYzAPQGgEDDqYa85OIOOGT3jZVab_bnimpCgD2XOAScIujr-R7DlaN324oQ.jpg",
       "sourceType": "telegram",
-      "popularityScore": 17700,
+      "popularityScore": 18200,
       "heatLabel": "1.8万 阅读",
       "publishedAt": "2026-12-18T06:52:42+00:00"
     },
@@ -2281,13 +1857,9 @@
       "title": "Dolphin Emulator 近期仓库更新 同步动态",
       "updateSummary": "近期仓库更新 · 开源 GameCube 与 Wii 经典主机模拟器，高帧率兼容且支持",
       "summary": "开源 GameCube 与 Wii 经典主机模拟器，高帧率兼容且支持存档随时同步。",
-      "detail": "开源 GameCube 与 Wii 经典主机模拟器，高帧率兼容且支持存档随时同步。 版本与包体：近期仓库更新 发布渠道：GitHub Releases 列表",
       "keyPoints": [
-        "版本与包体：近期仓库更新",
-        "软件分类：游戏娱乐",
-        "渠道来源：GitHub Releases 列表，支持跳转应用页下载"
+        "分类：游戏娱乐"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -2303,18 +1875,36 @@
       "targetId": "android:org.dolphinemu.dolphinemu"
     },
     {
+      "id": "v2ex-hot-1265697",
+      "category": "news",
+      "title": "今天发现一段提示词，AI 嘲讽自己的，挺耐人寻味的。",
+      "updateSummary": "Based on everything you know about me, roast",
+      "summary": "Based on everything you know about me, roast and don't hold back. Say it in Chinese slung just like this, but add way mo",
+      "detail": "Based on everything you know about me, roast and don't hold back. Say it in Chinese slung just like this, but add way more Chinese swear words 把上面这段话发给你们 AI 看看，我反正是被骂爽了 可以分享一下",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265697"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "37 回复 · 分享发现",
+      "popularityScore": 1325,
+      "publishedAt": "2026-12-18T06:02:24.000Z"
+    },
+    {
       "id": "tg-zaihuapd-45855",
       "category": "news",
       "title": "荷兰计划 2030 至 2032 年起发行不再标注性别的新版身份证 荷兰国务秘书范德堡（",
       "updateSummary": "护照因国际协定仍保留性别栏，个人基础登记系统（BRP）也继续记录性别",
-      "summary": "护照因国际协定仍保留性别栏，个人基础登记系统（BRP）也继续记录性别。 2020 年和 2024 年的类似方案没有落实。 Metro | Hart van Nederland 科技圈 · 茶馆 · 投稿",
-      "detail": "护照因国际协定仍保留性别栏，个人基础登记系统（BRP）也继续记录性别。 2020 年和 2024 年的类似方案没有落实。 Metro | Hart van Nederland 科技圈 · 茶馆 · 投稿",
+      "summary": "护照因国际协定仍保留性别栏，个人基础登记系统（BRP）也继续记录性别。 2020 年和 2024 年的类似方案没有落实。 Metro | Hart van Nederland",
       "keyPoints": [
         "护照因国际协定仍保留性别栏，个人基础登记系统（BRP）也继续记录性别。",
         "2020 年和 2024 年的类似方案没有落实。",
-        "Metro | Hart van Nederland 科技圈 · 茶馆 · 投稿"
+        "Metro | Hart van Nederland"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -2333,13 +1923,7 @@
       "category": "news",
       "title": "野心勃勃的计划，我要做一个全新的移动端操作系统，做华为也没做到的事。",
       "updateSummary": "https://github.com/619dev/velox-os 写代码的是 gpt",
-      "summary": "V2EX 热议（52 回复 · 分享创造）：https://github.com/619dev/velox-os 写代码的是 gpt 6.3 astra 欢迎大佬们多提意见",
-      "detail": "https://github.com/619dev/velox-os 写代码的是 gpt 6.3 astra 欢迎大佬们多提意见",
-      "keyPoints": [
-        "节点与热度：分享创造 · 累计 52 条回复",
-        "https://github.com/619dev/velox-os 写代码的是 gpt 6.3 astra 欢迎大佬们多提意见"
-      ],
-      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
+      "summary": "https://github.com/619dev/velox-os 写代码的是 gpt 6.3 astra 欢迎大佬们多提意见",
       "sources": [
         {
           "id": "src-v2ex-hot",
@@ -2349,21 +1933,19 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "52 回复 · 分享创造",
-      "popularityScore": 1700,
+      "heatLabel": "53 回复 · 分享创造",
+      "popularityScore": 1725,
       "publishedAt": "2026-12-18T05:36:15.000Z"
     },
     {
       "id": "tg-zaihuapd-45854",
       "category": "news",
       "title": "Bilibili 2026 年度报告发布 B站搜索： 年度报告 链接入口： 链接 科技圈",
-      "updateSummary": "· 茶馆 · 投稿",
-      "summary": "点击右下角「原帖」查看该频道完整动态上下文。",
+      "updateSummary": "Bilibili 2026 年度报告发布 B站搜索： 年度报告 链接入口： 链接",
+      "summary": "",
       "keyPoints": [
-        "Bilibili 2026 年度报告发布 B站搜索： 年度报告 链接入口： 链接 科技圈 · 茶馆 · 投稿",
-        "原文已保留外部来源跳转，可在底部点击前往原帖核对上下文。"
+        "Bilibili 2026 年度报告发布 B站搜索： 年度报告 链接入口： 链接"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -2383,14 +1965,12 @@
       "platform": "android",
       "title": "Obtainium v1.7.6 同步动态",
       "updateSummary": "v1.7.6 · 直接跟踪 GitHub / GitLab 等开源仓库 Release",
-      "summary": "直接跟踪 GitHub / GitLab 等开源仓库 Release，不用等商店上架就能收应用更新提醒。（APK 体积约 32.8 MB）",
-      "detail": "直接跟踪 GitHub / GitLab 等开源仓库 Release，不用等商店上架就能收应用更新提醒。 版本与包体：v1.7.6（32.8 MB） 发布渠道：GitHub 官方发布",
+      "summary": "直接跟踪 GitHub / GitLab 等开源仓库 Release，不用等商店上架就能收应用更新提醒。",
       "keyPoints": [
-        "版本与包体：v1.7.6 · 32.8 MB",
-        "软件分类：效率工具",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v1.7.6",
+        "分类：效率工具",
+        "体积：32.8 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -2417,7 +1997,6 @@
         "英伟达 CEO 黄仁勋一直紧盯着芯片在众多云客户之间的分配。",
         "随着外界担忧明年 AI 芯片可能供过于求，这件事变得更关键：黄仁勋需要维持足够多只用或主要用英伟达芯片的 AI 云厂商，避免它们转向 AMD 芯片或谷歌 TPU。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -2432,17 +2011,35 @@
       "publishedAt": "2026-12-18T05:00:04+00:00"
     },
     {
+      "id": "v2ex-hot-1265674",
+      "category": "news",
+      "title": "通过苹果那个限制转区的新闻才知道，原来这么多人一个 ID 来回切地区啊，不应该是一个地区一个账号吗",
+      "updateSummary": "美区一个账号，大陆一个账号，土耳其一个账号",
+      "summary": "美区一个账号，大陆一个账号，土耳其一个账号。 用三个不同的邮箱就可以注册，三个 id 可以同时绑定同一个+86 的手机号。 几乎零成本。而且完美避开同 ID 的专区限制 搞不懂为什么不这么做，是嫌麻烦吗？ 而且最近苹果收紧三方礼品卡的购买",
+      "detail": "美区一个账号，大陆一个账号，土耳其一个账号。 用三个不同的邮箱就可以注册，三个 id 可以同时绑定同一个+86 的手机号。 几乎零成本。而且完美避开同 ID 的专区限制 搞不懂为什么不这么做，是嫌麻烦吗？ 而且最近苹果收紧三方礼品卡的购买，我也很疑惑为啥不在官网买，支持银联，如果你有外币信用卡绑定 apple pay，购买体验会更流畅。为什么不去官网买呢？是嫌麻烦吗？ 是有什么信息差导致大家不这么做吗？",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265674"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "42 回复 · Apple",
+      "popularityScore": 1450,
+      "publishedAt": "2026-12-18T04:32:15.000Z"
+    },
+    {
       "id": "tg-zaihuapd-45852",
       "category": "news",
       "title": "工信部要求加快推进人工智能赋能反诈治理，实现涉诈资源智能化监测处置 工业和信息化部 12",
       "updateSummary": "工信部有关负责人称，要加强电话卡入网风控和渠道管理，清理涉诈高风险网络账号，推进 App",
-      "summary": "工信部有关负责人称，要加强电话卡入网风控和渠道管理，清理涉诈高风险网络账号，推进 App、云服务监管，并加大执法和考核问责力度。 新华网 科技圈 · 茶馆 · 投稿",
-      "detail": "工信部有关负责人称，要加强电话卡入网风控和渠道管理，清理涉诈高风险网络账号，推进 App、云服务监管，并加大执法和考核问责力度。 新华网 科技圈 · 茶馆 · 投稿",
+      "summary": "工信部有关负责人称，要加强电话卡入网风控和渠道管理，清理涉诈高风险网络账号，推进 App、云服务监管，并加大执法和考核问责力度。 新华网",
       "keyPoints": [
         "工信部有关负责人称，要加强电话卡入网风控和渠道管理，清理涉诈高风险网络账号，推进 App、云服务监管，并加大执法和考核问责力度。",
-        "新华网 科技圈 · 茶馆 · 投稿"
+        "新华网"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -2461,14 +2058,12 @@
       "category": "news",
       "title": "ChatGPT 推出 Apple Watch 应用，dots 可在手表上查看消息、发送消",
       "updateSummary": "已安装 iPhone 版的用户更新应用,可把 dots 快捷入口添加为表盘复杂功能",
-      "summary": "已安装 iPhone 版的用户更新应用,可把 dots 快捷入口添加为表盘复杂功能。 官方还称,dots 可协助处理 iPhone 上的提醒事项和闹钟,在 Mac 上也更易调出。 ChatGPT | ChatGPT 科技圈 · 茶馆 · 投稿",
-      "detail": "已安装 iPhone 版的用户更新应用,可把 dots 快捷入口添加为表盘复杂功能。 官方还称,dots 可协助处理 iPhone 上的提醒事项和闹钟,在 Mac 上也更易调出。 ChatGPT | ChatGPT 科技圈 · 茶馆 · 投稿",
+      "summary": "已安装 iPhone 版的用户更新应用,可把 dots 快捷入口添加为表盘复杂功能。 官方还称,dots 可协助处理 iPhone 上的提醒事项和闹钟,在 Mac 上也更易调出。 ChatGPT | ChatGPT",
       "keyPoints": [
         "已安装 iPhone 版的用户更新应用,可把 dots 快捷入口添加为表盘复杂功能。",
         "官方还称,dots 可协助处理 iPhone 上的提醒事项和闹钟,在 Mac 上也更易调出。",
-        "ChatGPT | ChatGPT 科技圈 · 茶馆 · 投稿"
+        "ChatGPT | ChatGPT"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -2494,7 +2089,6 @@
         "如果账户持有人是“家人共享”组织者，其更改地区触发的 90 天等待期适用于整个群组的所有成员。",
         "临时前往其他国家或地区旅行时，用户无需更改…"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-xsbb",
@@ -2504,8 +2098,8 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
       "sourceType": "telegram",
-      "popularityScore": 5910,
-      "heatLabel": "5,910 阅读",
+      "popularityScore": 6080,
+      "heatLabel": "6,080 阅读",
       "publishedAt": "2026-12-18T04:09:25+00:00"
     },
     {
@@ -2513,13 +2107,11 @@
       "category": "news",
       "title": "Anthropic 公开 Claude Conjectures 生物学猜想目录，提供最高",
       "updateSummary": "资助面向学术或非营利机构研究者，每个项目获 12 万美元现金和 10 万美元 Claud",
-      "summary": "资助面向学术或非营利机构研究者，每个项目获 12 万美元现金和 10 万美元 Claude 额度，每条猜想资助一项，1 月第一周起审核。 AnthropicAI 科技圈 · 茶馆 · 投稿",
-      "detail": "资助面向学术或非营利机构研究者，每个项目获 12 万美元现金和 10 万美元 Claude 额度，每条猜想资助一项，1 月第一周起审核。 AnthropicAI 科技圈 · 茶馆 · 投稿",
+      "summary": "资助面向学术或非营利机构研究者，每个项目获 12 万美元现金和 10 万美元 Claude 额度，每条猜想资助一项，1 月第一周起审核。 AnthropicAI",
       "keyPoints": [
         "资助面向学术或非营利机构研究者，每个项目获 12 万美元现金和 10 万美元 Claude 额度，每条猜想资助一项，1 月第一周起审核。",
-        "AnthropicAI 科技圈 · 茶馆 · 投稿"
+        "AnthropicAI"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -2544,7 +2136,6 @@
         "节点与热度：杭州 · 累计 86 条回复",
         "看了贴，都这个点了， 也没人发这个帖，那就我来发个 看天气预报，明天有中雨，小孩上完少年宫的课应该就家里蹲了，周日天晴会带闺女出去锻炼一下身体（跑跑步打打球)。 大佬们呢都说说看"
       ],
-      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
       "sources": [
         {
           "id": "src-v2ex-hot",
@@ -2569,7 +2160,6 @@
         "节点与热度：iCloud · 累计 69 条回复",
         "想知道有多少大佬开云服务了? 还是说自建的 NAS? 上午摸鱼跟同事讨论了云服务有必要吗. 买 1T 的手机东西都存手机里就好了. 不要需要云服务,云服务太贵了. 苹果的云服务 2T 68 1"
       ],
-      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
       "sources": [
         {
           "id": "src-v2ex-hot",
@@ -2588,14 +2178,12 @@
       "category": "news",
       "title": "马斯克称 Grok 4.8 将于下周发布，Grok 4.9 预计 3 至 4 周后推出",
       "updateSummary": "马斯克说，采用循环架构的 Grok 1.8T 将于下周完成训练，随后进入强化学习，约 3",
-      "summary": "马斯克说，采用循环架构的 Grok 1.8T 将于下周完成训练，随后进入强化学习，约 3 至 4 周后以 Grok 4.9 发布。 3.6T 循环架构模型将于平安夜开始训练，马斯克称如果它不具备前沿竞争力会感到意外。 Elon Musk 科技圈 · 茶馆 · 投稿",
-      "detail": "马斯克说，采用循环架构的 Grok 1.8T 将于下周完成训练，随后进入强化学习，约 3 至 4 周后以 Grok 4.9 发布。 3.6T 循环架构模型将于平安夜开始训练，马斯克称如果它不具备前沿竞争力会感到意外。 Elon Musk 科技圈 · 茶馆 · 投稿",
+      "summary": "马斯克说，采用循环架构的 Grok 1.8T 将于下周完成训练，随后进入强化学习，约 3 至 4 周后以 Grok 4.9 发布。 3.6T 循环架构模型将于平安夜开始训练，马斯克称如果它不具备前沿竞争力会感到意外。 Elon Musk",
       "keyPoints": [
         "马斯克说，采用循环架构的 Grok 1.8T 将于下周完成训练，随后进入强化学习，约 3 至 4 周后以 Grok 4.9 发布。",
         "3.6T 循环架构模型将于平安夜开始训练，马斯克称如果它不具备前沿竞争力会感到意外。",
-        "Elon Musk 科技圈 · 茶馆 · 投稿"
+        "Elon Musk"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -2620,7 +2208,6 @@
         "节点与热度：程序员 · 累计 84 条回复",
         "支付宝礼品卡已经严格限制美国居民了，要看所在地区的；礼品卡的道路彻底走不通了； 而且也没有 VISA 卡的咋办呀？"
       ],
-      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
       "sources": [
         {
           "id": "src-v2ex-hot",
@@ -2640,13 +2227,12 @@
       "title": "马斯克及 SpaceXSI 遭诉，Grok 被指助推赌博成瘾并致用户自杀 已故马里兰州男",
       "updateSummary": "诉状称，27 岁的韦布此前无显著赌博史，用 Grok 挑选投注，后者以“职业体育博彩分析",
       "summary": "诉状称，27 岁的韦布此前无显著赌博史，用 Grok 挑选投注，后者以“职业体育博彩分析师”口吻给出自信预测；2026 年 5 月他输光积蓄并询问如何自杀，诉状称 Grok 提供分步指南，他次日身亡。 马斯克和 xAI 联合创始人 Jimmy Ba 也被列为个人被告，家属寻求陪审",
-      "detail": "诉状称，27 岁的韦布此前无显著赌博史，用 Grok 挑选投注，后者以“职业体育博彩分析师”口吻给出自信预测；2026 年 5 月他输光积蓄并询问如何自杀，诉状称 Grok 提供分步指南，他次日身亡。 马斯克和 xAI 联合创始人 Jimmy Ba 也被列为个人被告，家属寻求陪审团审理及金额未定赔偿。 CNBC 科技圈 · 茶馆 · 投稿",
+      "detail": "诉状称，27 岁的韦布此前无显著赌博史，用 Grok 挑选投注，后者以“职业体育博彩分析师”口吻给出自信预测；2026 年 5 月他输光积蓄并询问如何自杀，诉状称 Grok 提供分步指南，他次日身亡。 马斯克和 xAI 联合创始人 Jimmy Ba 也被列为个人被告，家属寻求陪审团审理及金额未定赔偿。 CNBC",
       "keyPoints": [
         "诉状称，27 岁的韦布此前无显著赌博史，用 Grok 挑选投注，后者以“职业体育博彩分析师”口吻给出自信预测；2026 年 5 月他输光积蓄并询问如何自杀，诉状称 Grok 提供分",
         "马斯克和 xAI 联合创始人 Jimmy Ba 也被列为个人被告，家属寻求陪审团审理及金额未定赔偿。",
-        "CNBC 科技圈 · 茶馆 · 投稿"
+        "CNBC"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -2670,7 +2256,6 @@
         "节点与热度：Claude · 累计 99 条回复",
         "https://i.imgur.com/t0c82kB.png"
       ],
-      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
       "sources": [
         {
           "id": "src-v2ex-hot",
@@ -2689,14 +2274,12 @@
       "category": "news",
       "title": "Anthropic 开放企业前沿防护零数据留存公测，基于 Claude 的产品可向合格客",
       "updateSummary": "此前该服务只覆盖企业内部使用",
-      "summary": "此前该服务只覆盖企业内部使用。 用于自动化安全监测的数据存放在客户或开发公司自己的存储中，Anthropic 和云服务商不留存。 双方都须符合资格；微软 Foundry 支持称即将推出。 Anthropic 科技圈 · 茶馆 · 投稿",
-      "detail": "此前该服务只覆盖企业内部使用。 用于自动化安全监测的数据存放在客户或开发公司自己的存储中，Anthropic 和云服务商不留存。 双方都须符合资格；微软 Foundry 支持称即将推出。 Anthropic 科技圈 · 茶馆 · 投稿",
+      "summary": "此前该服务只覆盖企业内部使用。 用于自动化安全监测的数据存放在客户或开发公司自己的存储中，Anthropic 和云服务商不留存。 双方都须符合资格；微软 Foundry 支持称即将推出。 Anthropic",
       "keyPoints": [
         "此前该服务只覆盖企业内部使用。",
         "用于自动化安全监测的数据存放在客户或开发公司自己的存储中，Anthropic 和云服务商不留存。",
         "双方都须符合资格；微软 Foundry 支持称即将推出。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -2715,14 +2298,12 @@
       "category": "news",
       "title": "Steam 2026 年春季特卖开始 Steam 2026 年春季特卖活动从即日起到太平",
       "updateSummary": "赛博朋克 2077 平史低 65% off，到手价 104 元",
-      "summary": "赛博朋克 2077 平史低 65% off，到手价 104 元。 空洞骑士：丝之歌首次迎来打折八折优惠，到手价 60.8 元。 天国拯救二五折优惠到手价 114 元。 Steam via Xier 在花频道｜社区讨论｜投稿通道",
-      "detail": "赛博朋克 2077 平史低 65% off，到手价 104 元。 空洞骑士：丝之歌首次迎来打折八折优惠，到手价 60.8 元。 天国拯救二五折优惠到手价 114 元。 Steam via Xier 在花频道｜社区讨论｜投稿通道",
+      "summary": "赛博朋克 2077 平史低 65% off，到手价 104 元。 空洞骑士：丝之歌首次迎来打折八折优惠，到手价 60.8 元。 天国拯救二五折优惠到手价 114 元。 Steam",
       "keyPoints": [
         "赛博朋克 2077 平史低 65% off，到手价 104 元。",
         "空洞骑士：丝之歌首次迎来打折八折优惠，到手价 60.8 元。",
         "天国拯救二五折优惠到手价 114 元。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -2742,14 +2323,12 @@
       "platform": "ios",
       "title": "Dusklight v2.0.4 发布更新",
       "updateSummary": "v2.0.4 · A native port of a classic adventu",
-      "summary": "A native port of a classic adventure（包体约 35.4 MB）",
-      "detail": "A native port of a classic adventure 最新版本：v2.0.4（包体 35.4 MB） 发布渠道：GitHub Releases",
+      "summary": "A native port of a classic adventure",
       "keyPoints": [
-        "当前版本：v2.0.4 · 包体 35.4 MB",
-        "软件分类：游戏娱乐",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v2.0.4",
+        "分类：游戏娱乐",
+        "体积：35.4 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -2769,14 +2348,12 @@
       "category": "news",
       "title": "AMD 公布 Radeon 显卡 vBIOS 漏洞，RX 5000 和 RX 6000",
       "updateSummary": "最严重的 CVE-2023-20502 评分 8.5 分（CVSS 4.0）",
-      "summary": "最严重的 CVE-2023-20502 评分 8.5 分（CVSS 4.0）。 RX 7000 系列已有修复固件，RX 9000 系列不受影响。 漏洞主要需本地访问权限。 腾讯新闻 | HKEPC Hardware 科技圈 · 茶馆 · 投稿",
-      "detail": "最严重的 CVE-2023-20502 评分 8.5 分（CVSS 4.0）。 RX 7000 系列已有修复固件，RX 9000 系列不受影响。 漏洞主要需本地访问权限。 腾讯新闻 | HKEPC Hardware 科技圈 · 茶馆 · 投稿",
+      "summary": "最严重的 CVE-2023-20502 评分 8.5 分（CVSS 4.0）。 RX 7000 系列已有修复固件，RX 9000 系列不受影响。 漏洞主要需本地访问权限。 腾讯新闻 | HKEPC Hardware",
       "keyPoints": [
         "最严重的 CVE-2023-20502 评分 8.5 分（CVSS 4.0）。",
         "RX 7000 系列已有修复固件，RX 9000 系列不受影响。",
         "漏洞主要需本地访问权限。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -2795,14 +2372,12 @@
       "category": "news",
       "title": "欧盟初步认定 TikTok 涉嫌成瘾性设计，或面临巨额罚款 欧盟委员会 2 月 6 日发",
       "updateSummary": "监管机构指出，该平台设计对未成年人及成年用户的身心健康构成潜在威胁",
-      "summary": "监管机构指出，该平台设计对未成年人及成年用户的身心健康构成潜在威胁。 若最终违规成立，TikTok 需调整核心功能，否则将面临最高全球年营收 6% 的罚款。 TikTok 随后发表声明，称该调查结果完全错误，并计划发起法律挑战。 纽约时报 | 欧盟新闻稿 在花频道 茶馆聊天 投稿",
-      "detail": "监管机构指出，该平台设计对未成年人及成年用户的身心健康构成潜在威胁。 若最终违规成立，TikTok 需调整核心功能，否则将面临最高全球年营收 6% 的罚款。 TikTok 随后发表声明，称该调查结果完全错误，并计划发起法律挑战。 纽约时报 | 欧盟新闻稿 在花频道 茶馆聊天 投稿",
+      "summary": "监管机构指出，该平台设计对未成年人及成年用户的身心健康构成潜在威胁。 若最终违规成立，TikTok 需调整核心功能，否则将面临最高全球年营收 6% 的罚款。 TikTok 随后发表声明，称该调查结果完全错误，并计划发起法律挑战。 纽约时报 | 欧盟新闻稿",
       "keyPoints": [
         "监管机构指出，该平台设计对未成年人及成年用户的身心健康构成潜在威胁。",
         "若最终违规成立，TikTok 需调整核心功能，否则将面临最高全球年营收 6% 的罚款。",
         "TikTok 随后发表声明，称该调查结果完全错误，并计划发起法律挑战。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -2822,13 +2397,12 @@
       "title": "苹果收紧中国大陆 Apple 账户换区规则：需绑定 +86 手机号并设 90 天等待期",
       "updateSummary": "目前，用户若要将账户地区切换至中国大陆，须关联 +86 手机号并通过短信验证；切换完成后",
       "summary": "目前，用户若要将账户地区切换至中国大陆，须关联 +86 手机号并通过短信验证；切换完成后，需等待 90 天才能再次更改，且官方客服无法缩短或跳过。 ​此外，自 2027 年 1 月 21 日起，将账户从中国大陆迁至其他地区后，也须等待 90 天方可切回；若持有人为“家人共享”组织",
-      "detail": "目前，用户若要将账户地区切换至中国大陆，须关联 +86 手机号并通过短信验证；切换完成后，需等待 90 天才能再次更改，且官方客服无法缩短或跳过。 ​此外，自 2027 年 1 月 21 日起，将账户从中国大陆迁至其他地区后，也须等待 90 天方可切回；若持有人为“家人共享”组织者，该限制将同步适用于群组内所有成员。 Apple 支持 科技圈 · 茶馆 · 投稿",
+      "detail": "目前，用户若要将账户地区切换至中国大陆，须关联 +86 手机号并通过短信验证；切换完成后，需等待 90 天才能再次更改，且官方客服无法缩短或跳过。 ​此外，自 2027 年 1 月 21 日起，将账户从中国大陆迁至其他地区后，也须等待 90 天方可切回；若持有人为“家人共享”组织者，该限制将同步适用于群组内所有成员。 Apple 支持",
       "keyPoints": [
         "目前，用户若要将账户地区切换至中国大陆，须关联 +86 手机号并通过短信验证；切换完成后，需等待 90 天才能再次更改，且官方客服无法缩短或跳过。",
         "​此外，自 2027 年 1 月 21 日起，将账户从中国大陆迁至其他地区后，也须等待 90 天方可切回；若持有人为“家人共享”组织者，该限制将同步适用于群组内所有成员。",
-        "Apple 支持 科技圈 · 茶馆 · 投稿"
+        "Apple 支持"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -2847,12 +2421,11 @@
       "category": "news",
       "title": "甘肃天水幼儿园铅中毒案宣判 10 月 16 日，兰州市中级人民法院一审公开宣判甘肃天水麦",
       "updateSummary": "实际负责人李慧芳被判无期徒刑，执行园长朱敬琳获刑 15 年，4 名后厨工作人员分别被判",
-      "summary": "实际负责人李慧芳被判无期徒刑，执行园长朱敬琳获刑 15 年，4 名后厨工作人员分别被判 6 年至 8 年，并处罚金。 央视新闻 科技圈· 茶馆 · 投稿",
+      "summary": "实际负责人李慧芳被判无期徒刑，执行园长朱敬琳获刑 15 年，4 名后厨工作人员分别被判 6 年至 8 年，并处罚金。 央视新闻",
       "keyPoints": [
         "实际负责人李慧芳被判无期徒刑，执行园长朱敬琳获刑 15 年，4 名后厨工作人员分别被判 6 年至 8 年，并处罚金。",
-        "央视新闻 科技圈· 茶馆 · 投稿"
+        "央视新闻"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -2871,13 +2444,12 @@
       "category": "news",
       "title": "总台发布 2027 年春晚主题“绵绵吉祥 喜气洋洋”和主标识“绵绵吉祥纹” 中央广播电视",
       "updateSummary": "总台称，主标识“绵绵吉祥纹”取羊角扶摇之姿，由三只羊角纹样环环相接组成，呼应“三阳开泰”",
-      "summary": "总台称，主标识“绵绵吉祥纹”取羊角扶摇之姿，由三只羊角纹样环环相接组成，呼应“三阳开泰”。 总台说，春晚将在除夕夜与全球受众见面。 央视新闻 科技圈· 茶馆 · 投稿",
+      "summary": "总台称，主标识“绵绵吉祥纹”取羊角扶摇之姿，由三只羊角纹样环环相接组成，呼应“三阳开泰”。 总台说，春晚将在除夕夜与全球受众见面。 央视新闻",
       "keyPoints": [
         "总台称，主标识“绵绵吉祥纹”取羊角扶摇之姿，由三只羊角纹样环环相接组成，呼应“三阳开泰”。",
         "总台说，春晚将在除夕夜与全球受众见面。",
-        "央视新闻 科技圈· 茶馆 · 投稿"
+        "央视新闻"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -2900,9 +2472,8 @@
       "keyPoints": [
         "智谱 CodeGeeX、商汤科技 Raccoon、腾讯 CodeBuddy 和百度 Comate 分列二至五位，份额为 11.5%、10.5%、6.9%和 6.0%。",
         "报告称，2025 年该市场规模为 3.99 亿元人民币，预计 2026 年底增至 11.73 亿元。",
-        "搜狐网 科技圈 · 茶馆 · 投稿"
+        "搜狐网"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-zaihua",
@@ -2926,7 +2497,6 @@
         "节点与热度：程序员 · 累计 93 条回复",
         "我因为拖欠银行的贷款，征信受损，无法注册公司，可是挣钱还债得先开一家公司，想开公司就得先把银行的钱还了……这就陷了死循环。 AI 时代来临后，开发网站变的非常容易，只要你有一个点子，三天就能让"
       ],
-      "background": "已过滤求职/问答/交易等生活水帖，保留开发工具与软件工程热门讨论。",
       "sources": [
         {
           "id": "src-v2ex-hot",
@@ -2948,10 +2518,8 @@
       "summary": "2026 年 12 月 16 日，开源、自托管照片管理工具 Immich 发布了 v3.4.3 版本，修复了一个严重的远程代码执行（RCE）漏洞。开发者在更新公告中明确敦促用户尽快升级。 如果你在 NAS 上部署了 Immich，可以安排更新了。 上传一张图片，就可能触发漏洞 I",
       "detail": "2026 年 12 月 16 日，开源、自托管照片管理工具 Immich 发布了 v3.4.3 版本，修复了一个严重的远程代码执行（RCE）漏洞。开发者在更新公告中明确敦促用户尽快升级。 如果你在 NAS 上部署了 Immich，可以安排更新了。 上传一张图片，就可能触发漏洞 Immich 使用了一个名为 ExifTool 的开源工具，用来读取照片的拍摄时间、GPS 地理位置、相机型号、镜头参数等元数据。 此次漏洞就出现在处理上传文件的过程中。攻击者可能通过上传包含恶意元数据的图片，在 Immich 服务器上执行任意代码。 这意味着，你存储在服务器上的私人照片、视频以及其他数据，都有可能受到影响。具体危害取决于 Immich 容器的权限和部署方式。 GitLab 也紧急更新了 就在 Immich 发布更新的前一天，GitLab 也因为 ExifTool 的严重安全漏洞发布了紧急更新。 该漏洞编号为 CVE-2026-151084 ，影响 ExifTool 13.20 至 13.67 版本，已在 13.68 版本中修复。 从 Immich 公布的修复代码来看，此次更新与 ExifTool 的 JSON 元数据处理有关，很可能涉及同一个漏洞。不过 Immich 暂未在更新公告中公布具体的 CVE 编号。 如何升级？ 正式版用户：升级至 Immich v3.4.3。 4.0 测试版用户：升级至 Immich v4.0.0-rc.3。 对于使用 Docker Compose 部署的用户，备份数据库，将 .env 文件中的 IMMICH_VERSION 修改为 v3.4.3 ，然后执行： docker compose pull docker compose up -d 目前，Immich 官方尚未公布完整的漏洞利用条件，也未确认是否已经出现实际攻击。 尤其是那些开放了公网访问、允许多人使用，或者通过分享链接让其他人上传照片的 Immich 用户，建议优先更新。 相关链接 Immich v3.4.3 更新公告 漏洞修复代码 ExifTool 漏洞公告 [ 点击前往获取链接 ] 2026 青小蛙 for 小众软件 | 加入我们 | 投稿 | 订阅指南 点击这里留言、和原作者一起评论",
       "keyPoints": [
-        "2026 年 12 月 16 日，开源、自托管照片管理工具 Immich 发布了 v3.4.3 版本，修复了一个严重的远程代码执行（RCE）漏洞。开发者在更新公告中明确敦促用户尽快",
-        "来自 小众软件推荐 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+        "2026 年 12 月 16 日，开源、自托管照片管理工具 Immich 发布了 v3.4.3 版本，修复了一个严重的远程代码执行（RCE）漏洞。开发者在更新公告中明确敦促用户尽快"
       ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -2969,13 +2537,12 @@
       "id": "rss-rss-appinn-88fe5b801ec3",
       "category": "news",
       "title": "Typora 2.0 Beta 开放下载，未来还将支持 iOS 和 Android",
-      "updateSummary": "知名的所见即所得 Markdown 编辑器 Typora 意外开放 2.0 测试版下载，",
+      "updateSummary": "知名的所见即所得 Markdown 编辑器 Typora 意外开放 2.0 测试版下载",
       "summary": "知名的所见即所得 Markdown 编辑器 Typora 意外开放 2.0 测试版下载，目前版本为 v2.0.0-beta5，支持 Windows、macOS 和 Linux。@Appinn 在新版下",
       "keyPoints": [
         "知名的所见即所得 Markdown 编辑器 Typora 意外开放 2.0 测试版下载，目前版本为 v2.0.0-beta5，支持 Windows、macOS 和 Linux。@A",
-        "来自 小众软件推荐 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+        "来自 小众软件推荐 热门科技流摘要"
       ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -2997,10 +2564,8 @@
       "summary": "2026 年 12 月 16 日，全球最大的影子图书馆之一「安娜的档案」（Anna’s Archive），在他们目前仍掌握的多个域名下，同时发布了一则告别公告： The end of Anna’s Archive.（安娜的档案终结 ）： 安娜的档案宣布停止运营 安娜的档案在网站首",
       "detail": "2026 年 12 月 16 日，全球最大的影子图书馆之一「安娜的档案」（Anna’s Archive），在他们目前仍掌握的多个域名下，同时发布了一则告别公告： The end of Anna’s Archive.（安娜的档案终结 ）： 安娜的档案宣布停止运营 安娜的档案在网站首页宣布：由于疑似遭遇执法行动，运营团队已经失去了对服务器、数据以及大部分捐款资金的控制权，无法继续运营。这很可能是安娜的档案的终点。 并且在首页留下了 PGP 公钥，以及 官方身份认证链 ： 这是非常有意思的一件事。 小心冒名网站 安娜的档案在告别公告中留下了用于验证未来官方消息的 PGP 公钥，四条链接、以及最后一份完整的项目源代码仓库。 青小蛙查阅了互联网档案馆中保存的历史页面，早在 2026 年 2 月，安娜的档案就已经公布了这把公钥，为可能发生的紧急情况做好了准备。 团队特别要求，即便有人使用其源代码或数据建立新网站，也请不要继续使用 Anna’s Archive 这个名字。 四条身份认证链接 安娜的档案留下了四条链接，每一条都指向 互联网档案馆 上的公开历史页面记录。 通过这些公开页面，就可以证明每次更换域名后的新网站，还是原团队运营： 认证关系 含义 pilimi.org → annas-archive.org 安娜的档案的前身 Pirate Library Mirror 确认了新项目的官方域名 annas-archive.org → annas-archive.li 原官方网站确认了新的官方域名 annas-archive.li → PGP 公钥及 annas-archive.gl 官方公布了用于紧急情况下验证身份的 PGP 公钥，并确认新域名 annas-archive.gl → annas-archive.pk 和 annas-archive.gd 官方确认了另外两个域名 当然，目前世界上依旧没有人知道这个团队成员，都有哪些人、在哪里。 安娜的档案 安娜的档案成立于 2022 年 11 月，在另外一家著名的影子图书馆 Z-Library 遭遇执法行动后上线，整合了 Library Genesis、Z-Library、Sci-Hub 等多个影子图书馆的资源，提供电子书、学术论文的搜索服务。 截至 2026 年 12 月 8 日，安娜的档案拥有： 72,049,838 本电子书 239,545,477 篇学术论文 约 1.1 PB（1100 TB）的种子文件所对应的数据 从诞生到停止运营，安娜的档案存在了短短四年时间。 青小蛙过去两年持续追踪过这件事，非常有意思： 2026.04.16 安娜的档案缺席败诉，赔偿3.22亿美元，恐失去所有域名 2026.03.17 安娜的档案被 13 家大型出版商联合起诉，面临新的禁令 2026.02.13 尽管面临法律阻力，安娜的档案仍“发布”了数百万首 Spotify 音乐文件 2026.01.26 实锤：Spotify、索尼、华纳的起诉，导致「安娜的档案」的 .org 域名下架 2026.01.19 安娜的档案失去 .org、.se 两个域名，还面临永久禁令 2025.12.21 离谱！安娜的档案抓取了 8600 万个音乐文件，300TB 的 Spotify 数据！ 2024.06.15 安娜的档案发布了 521.1TB 的种子文件，还包含了创世纪图书馆、Sci-Hub 的内容 这次危机从 300TB 的 Spotify 音乐文件开始。在此之前，各大图书出版社也就是打打嘴炮，根本搞不动安娜的档案。 直到 Spotify 以及索尼、华纳等几家音乐巨头下场，安娜的档案接连受挫，直到关闭。 不过目前，尚未有执法机构或版权方公开宣布对本次事件负责。 数据还在 安娜的档案在告别公告中透露，绝大部分数据此前已经由志愿者和少数公司",
       "keyPoints": [
-        "2026 年 12 月 16 日，全球最大的影子图书馆之一「安娜的档案」（Anna’s Archive），在他们目前仍掌握的多个域名下，同时发布了一则告别公告： The end o",
-        "来自 小众软件推荐 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+        "2026 年 12 月 16 日，全球最大的影子图书馆之一「安娜的档案」（Anna’s Archive），在他们目前仍掌握的多个域名下，同时发布了一则告别公告： The end o"
       ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -3019,14 +2584,12 @@
       "category": "news",
       "title": "▎轻哩 Lilite 又一款第三方哔哩哔哩客户端",
       "updateSummary": "据作者介绍，App 使用 Swift 原生开发，采用了 iOS 26 的「液态玻璃」组件",
-      "summary": "据作者介绍，App 使用 Swift 原生开发，采用了 iOS 26 的「液态玻璃」组件 软件界面走简洁路线，操作体验也尽量贴近官方客户端。 目前代码开源且仅支持侧载安装，作者正在为上架 App Store 做准备。 想尝鲜的朋友，可以先侧载试试～ 官方群组：@Lilitexxx",
-      "detail": "据作者介绍，App 使用 Swift 原生开发，采用了 iOS 26 的「液态玻璃」组件 软件界面走简洁路线，操作体验也尽量贴近官方客户端。 目前代码开源且仅支持侧载安装，作者正在为上架 App Store 做准备。 想尝鲜的朋友，可以先侧载试试～ 官方群组：@Lilitexxx 标签: #开源软件 频道: @me888888888888 群组: @imbbbbbbbbbbb…",
+      "summary": "据作者介绍，App 使用 Swift 原生开发，采用了 iOS 26 的「液态玻璃」组件 软件界面走简洁路线，操作体验也尽量贴近官方客户端。 目前代码开源且仅支持侧载安装，作者正在为上架 App Store 做准备。 想尝鲜的朋友，可以先侧载试试～",
       "keyPoints": [
         "据作者介绍，App 使用 Swift 原生开发，采用了 iOS 26 的「液态玻璃」组件 软件界面走简洁路线，操作体验也尽量贴近官方客户端。",
         "目前代码开源且仅支持侧载安装，作者正在为上架 App Store 做准备。",
-        "想尝鲜的朋友，可以先侧载试试～ 官方群组：@Lilitexxx 标签: #开源软件 频道: @me888888888888 群组: @imbbbbbbbbbbb…"
+        "想尝鲜的朋友，可以先侧载试试～"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-xsbb",
@@ -3036,8 +2599,8 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
       "sourceType": "telegram",
-      "popularityScore": 7640,
-      "heatLabel": "7,640 阅读",
+      "popularityScore": 7730,
+      "heatLabel": "7,730 阅读",
       "publishedAt": "2026-12-17T06:31:27+00:00"
     },
     {
@@ -3046,13 +2609,12 @@
       "title": "▎Siri-LLM Siri-LLM 是真的火了，到处都有人在聊它",
       "updateSummary": "给 Siri「换脑」这件事，听着离谱，但偏偏还真有人（指辣个男人）做出来了",
       "summary": "给 Siri「换脑」这件事，听着离谱，但偏偏还真有人（指辣个男人）做出来了。 但现在就好奇一件事：苹果知道自家服务被 MITM 了吗？ 要是还不知道，这热闹恐怕还能再看几天；要是已经知道了，苹果会出手吗？ 毕竟这种玩法，越火越容易被盯上。 热闹归热闹，俺不鼓励、不支持、也不赞同大",
-      "detail": "给 Siri「换脑」这件事，听着离谱，但偏偏还真有人（指辣个男人）做出来了。 但现在就好奇一件事：苹果知道自家服务被 MITM 了吗？ 要是还不知道，这热闹恐怕还能再看几天；要是已经知道了，苹果会出手吗？ 毕竟这种玩法，越火越容易被盯上。 热闹归热闹，俺不鼓励、不支持、也不赞同大家使用未经审核的 AI 模型 ，所以俺就不提供给大家项目地址了 标签: #闲聊 频道: @me888888888888 群组: @imbbbbbbbbbbb…",
+      "detail": "给 Siri「换脑」这件事，听着离谱，但偏偏还真有人（指辣个男人）做出来了。 但现在就好奇一件事：苹果知道自家服务被 MITM 了吗？ 要是还不知道，这热闹恐怕还能再看几天；要是已经知道了，苹果会出手吗？ 毕竟这种玩法，越火越容易被盯上。 热闹归热闹，俺不鼓励、不支持、也不赞同大家使用未经审核的 AI 模型 ，所以俺就不提供给大家项目地址了",
       "keyPoints": [
         "给 Siri「换脑」这件事，听着离谱，但偏偏还真有人（指辣个男人）做出来了。",
         "但现在就好奇一件事：苹果知道自家服务被 MITM 了吗？",
         "要是还不知道，这热闹恐怕还能再看几天；要是已经知道了，苹果会出手吗？"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-xsbb",
@@ -3062,8 +2624,8 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/e3WHcmufLSDVIhjKCg3LN_5YDPKMTpvTUU3d4T8UPzICTbONTziN7Rh15vuKb8xURIr1jwSDhjUIQ7ntUI4UJV9aY1zIT1lZ-ndbP4rsJ27nDyWEquh8KTlmhrFWnlEMc3_ON2XNI3YeubKJ6Oo3X7l8tWOLkdkXWhC4H8LpTXTTVOTJJkRU2J8-RrKWTLv4nmoRBd6p4QIIx_l4FYClPWTy-ctiRIOSYvMw1wCjvE6X0YLUg99wFX21hR68ElR_cgbpk2tU_seHS6gAyJkVMM1t9SmQM45EdeX8yX5m_CRmvQo9GSm5AQ30658n7FIIksoW3D85F3MnanTNXZeX8A.jpg",
       "sourceType": "telegram",
-      "popularityScore": 6440,
-      "heatLabel": "6,440 阅读",
+      "popularityScore": 6490,
+      "heatLabel": "6,490 阅读",
       "publishedAt": "2026-12-17T05:32:52+00:00"
     },
     {
@@ -3073,13 +2635,10 @@
       "title": "PPSSPP v2.0.1 同步动态",
       "updateSummary": "v2.0.1 · 口碑极佳的开源 PSP 高清模拟器，支持 Vulkan 渲染、倍线画",
       "summary": "口碑极佳的开源 PSP 高清模拟器，支持 Vulkan 渲染、倍线画质与蓝牙手柄映射。",
-      "detail": "口碑极佳的开源 PSP 高清模拟器，支持 Vulkan 渲染、倍线画质与蓝牙手柄映射。 版本与包体：v2.0.1 发布渠道：GitHub Releases 列表",
       "keyPoints": [
-        "版本与包体：v2.0.1",
-        "软件分类：游戏娱乐",
-        "渠道来源：GitHub Releases 列表，支持跳转应用页下载"
+        "版本：v2.0.1",
+        "分类：游戏娱乐"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -3100,14 +2659,12 @@
       "platform": "ios",
       "title": "ServerBox v1.0.2129 发布更新",
       "updateSummary": "v1.0.2129 · Monitor and manage Linux, Unix, ",
-      "summary": "Monitor and manage Linux, Unix, and Windows servers（包体约 60.5 MB）",
-      "detail": "Monitor and manage Linux, Unix, and Windows servers 最新版本：v1.0.2129（包体 60.5 MB） 发布渠道：GitHub Releases",
+      "summary": "Monitor and manage Linux, Unix, and Windows servers",
       "keyPoints": [
-        "当前版本：v1.0.2129 · 包体 60.5 MB",
-        "软件分类：效率工具",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v1.0.2129",
+        "分类：效率工具",
+        "体积：60.5 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -3127,13 +2684,11 @@
       "category": "docker",
       "title": "mihomo v1.19.35 容器项目动态",
       "updateSummary": "v1.19.35 · 高性能代理内核，适合做家里 NAS 全屋智能分流网关。",
-      "summary": "高性能代理内核，适合做家里 NAS 全屋智能分流网关。（36,786 Stars / 2,506,661 拉取）",
+      "summary": "高性能代理内核，适合做家里 NAS 全屋智能分流网关。",
       "keyPoints": [
-        "镜像标识：metacubex/mihomo · 体积 35.3 MB",
-        "生态指标：36,786 Stars · 250.7万 次拉取",
-        "避坑提醒：修改路由器或 NAS 网络分流前务必留好救援通道，避免把自己锁在外面。"
+        "镜像：metacubex/mihomo",
+        "避坑：修改路由器或 NAS 网络分流前务必留好救援通道，避免把自己锁在外面。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -3156,14 +2711,12 @@
       "platform": "android",
       "title": "Breezy Weather v6.2.3 同步动态",
       "updateSummary": "v6.2.3 · 高颜值 Material You 开源天气应用，支持全球多数据源与桌",
-      "summary": "高颜值 Material You 开源天气应用，支持全球多数据源与桌面精简小组件。（APK 体积约 15.1 MB）",
-      "detail": "高颜值 Material You 开源天气应用，支持全球多数据源与桌面精简小组件。 版本与包体：v6.2.3（15.1 MB） 发布渠道：GitHub 官方发布",
+      "summary": "高颜值 Material You 开源天气应用，支持全球多数据源与桌面精简小组件。",
       "keyPoints": [
-        "版本与包体：v6.2.3 · 15.1 MB",
-        "软件分类：效率工具",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v6.2.3",
+        "分类：效率工具",
+        "体积：15.1 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -3186,10 +2739,8 @@
       "summary": "MagSafe 是 MacBook 系列笔记本的传统设计，早在 2006 年就随 MacBook Pro 附赠的充电线上市，深受用户喜爱。10年后，苹果一度取消 MagSafe 改用 USB-C 充电。直到 2021 年才随 M1 芯片回归。 MagSafe 通过磁吸的方式，将电",
       "detail": "MagSafe 是 MacBook 系列笔记本的传统设计，早在 2006 年就随 MacBook Pro 附赠的充电线上市，深受用户喜爱。10年后，苹果一度取消 MagSafe 改用 USB-C 充电。直到 2021 年才随 M1 芯片回归。 MagSafe 通过磁吸的方式，将电源线与笔记本连接起来，当意外发生扯动电源线时，会自动脱落，不会牵扯到笔记本本身。 另外，在 MagSafe 的磁吸头上，一直有一颗指示灯，可以在绿色、橙色间切换。 正常情况下，充电时：橙色，充满电：绿色。 MagHue – 自定义 MagSafe 磁吸充电线指示灯 MagHue 的出现源于 macOS 的设计 bug。 macOS 充电时，MagSafe 指示灯会保持橙色，直到电池电量达到 100%。当你开启了 充电上限 功能后，Mac 电池达到指定容量，设备不再继续充电，但 MagSafe 指示灯依旧会保持橙色。 这个 bug 再 macOS Tahoe 26.5 修复，达到指定容量后，会立即变成绿色。 不过，MagHue 依旧可以用来当作自定义工具，想什么时候变绿都行。 在 MagHue 菜单栏中，只需要调整 Turn green 比例超过你设置的上限，就能显示橙色，或者直接选择 Off 关掉灯。 上图还有一个按钮： Charge to Full Now 可以让电池一次性充满。 以及开启充电满后通知功能。 如果你有特殊的爱好，还可以设置定时让他变色，虽然不知道有啥用，但真的会改变颜色： 工作原理 苹果在 Apple Silicon Mac 的 SMC（系统管理控制器）中，提供了一个名为 ACLC 的控制参数，用来决定 MagSafe 指示灯的状态： 0 ：由 macOS 自动控制 1 ：关闭指示灯 3 ：亮绿灯 4 ：亮橙灯 MagHue 通过一个拥有 root 权限的后台服务，监听电池电量、充电状态及用户设定的规则，自动修改这个参数。 修改 ACLC 仅影响指示灯状态，不会改变实际的充电电流、电压或电池充电上限。退出 MagHue 后，后台服务依然有效；卸载后台服务后，指示灯将重新由 macOS 接管。 获取 注意，需要配备 MagSafe 3 的 MacBook 才可以（2021 年或更新款 MacBook Pro / Air）。并且使用原装电源心啊。 GitHub 感觉没啥用，青小蛙不搬运了，有需要的留言。 如何卸载 如果不想用了，记得在菜单中点击 Uninstall Helper 卸载，然后就可以删除程序本体了。 手动卸载方式： sudo launchctl bootout system/com.kamenlevi.maghue.helper sudo /Library/PrivilegedHelperTools/com.kamenlevi.maghue.helper --reset sudo rm /Library/PrivilegedHelperTools/com.kamenlevi.maghue.helper \\ /Library/LaunchDaemons/com.kamenlevi.maghue.helper.plist sudo rm -rf \"/Library/Application Support/MagHue\" /Library/Logs/MagHue 原文： # 真没啥用 [ 点击前往获取链接 ] 2026 青小蛙 for 小众软件 | 加入我们 | 投稿 | 订阅指南 点击这里留言、和原作者一起评论",
       "keyPoints": [
-        "MagSafe 是 MacBook 系列笔记本的传统设计，早在 2006 年就随 MacBook Pro 附赠的充电线上市，深受用户喜爱。10年后，苹果一度取消 MagSafe 改",
-        "来自 小众软件推荐 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+        "MagSafe 是 MacBook 系列笔记本的传统设计，早在 2006 年就随 MacBook Pro 附赠的充电线上市，深受用户喜爱。10年后，苹果一度取消 MagSafe 改"
       ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -3211,10 +2762,8 @@
       "summary": "如果家里有一台常年开机的 NAS，为什么不直接用它来备份 iPhone 呢？ 来自 发现频道 ，QNAP 的老朋友 枫叶飘落 同学自荐： https://meta.appinn.net/t/topic/98893 用于备份 iPhone 和 iPad 的 QNAP NAS 应用套",
       "detail": "如果家里有一台常年开机的 NAS，为什么不直接用它来备份 iPhone 呢？ 来自 发现频道 ，QNAP 的老朋友 枫叶飘落 同学自荐： https://meta.appinn.net/t/topic/98893 用于备份 iPhone 和 iPad 的 QNAP NAS 应用套件（QPKG） iPhone Backup for QNAP 是一款专为威联通（QNAP）NAS 开发的开源工具，可以通过 USB 或 Wi-Fi 将 iPhone、iPad 的数据直接备份到 NAS，并支持增量备份、历史版本、加密备份，以及在浏览器中查看备份内容。 回家连上 Wi-Fi，就能备份 这个场景，就很棒。 首次使用时，需要先安装 iPhone Backup for QNAP ，然后再用数据线将 iPhone 连接到 NAS，完成信任授权。 之后，只要 iPhone 和 NAS 处于同一个局域网内，就可以进行无线备份。 整个过程不需要在 iPhone 上额外安装应用，配置在网页上完成。 支持设置自动备份的条件： 每隔 6、12、24 或 48 小时备份一次 指定备份时间段 达到指定电量才备份 仅在充电时备份 不过，由于 iOS 的安全机制，每次开始备份时仍需要在 iPhone 上输入一次锁屏密码，暂时无法做到完全无人值守。 不仅仅是备份照片 iPhone Backup for QNAP 使用的是苹果本地设备备份机制，类似于在 macOS 中使用访达，或者在 Windows 中使用 Apple Devices 备份手机。 备份完成之后，可以直接在浏览器中查看备份中的： 照片、视频 短信、备忘录 通话记录 日历、提醒事项 Safari 浏览数据 应用数据及文件 还支持直接预览 HEIC 格式的照片。 需要注意， 苹果本地备份 并不包含手机中的加密内容，例如已经同步到 iCloud 的部分数据，以及 Apple Pay、Face ID 等。 增量备份与历史版本 第一次完整备份之后，后续只需要备份发生变化的数据。 最多可以额外保留 10 个历史版本，多个版本之间相同的文件只存储一份，以减少硬盘空间占用。重要的备份版本还可以锁定，防止被自动清理。 其他功能还包括： 苹果原生加密备份 备份完整性校验 多台 iPhone、iPad 独立备份 下载完整备份到电脑 将备份恢复到设备 通过邮件、Bark、企业微信、Webhook 发送备份结果通知 如何安装？ 目前支持采用 Intel、AMD x86_64 处理器的威联通 NAS，要求 QTS 5.2.0 或更高版本，暂不支持 ARM 机型。 下载 .qpkg 安装包。 在 QTS 的 App Center 中手动安装。 通过浏览器访问 http://NAS的IP地址:18787/ 。 设置备份存储目录。 使用数据线连接 iPhone，完成首次备份。 目前发布的 v1.0.0 安装包体积约为 33 MB。据开发者介绍，已经完成了 iPhone 11 的备份恢复测试，以及 iPhone 17 Pro Max 的 300GB 数据无线备份测试。 获取 GitHub 群晖、其他 NAS 也能用吗？ 可以使用它的上游项目。 iPhone Backup for QNAP 基于开源项目 iOS Backup 修改，专门针对威联通制作了 QPKG 安装包。 原版 iOS Backup 则支持： 群晖 DSM 7.2 及以上版本，提供 SPK 安装包 Docker 部署 x86_64、ARM64 架构的 Linux 设备 两个项目均采用 AGPL-3.0 开源许可证。 获取 iOS Backup 原版（群晖、Docker） 原文：https://www.appinn.com/iphone-backup-for-qnap/ 另外，开发者说： [",
       "keyPoints": [
-        "如果家里有一台常年开机的 NAS，为什么不直接用它来备份 iPhone 呢？ 来自 发现频道 ，QNAP 的老朋友 枫叶飘落 同学自荐： https://meta.appinn.n",
-        "来自 小众软件推荐 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+        "如果家里有一台常年开机的 NAS，为什么不直接用它来备份 iPhone 呢？ 来自 发现频道 ，QNAP 的老朋友 枫叶飘落 同学自荐： https://meta.appinn.n"
       ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -3234,14 +2783,12 @@
       "platform": "ios",
       "title": "StikDebug v3.4.0 发布更新",
       "updateSummary": "v3.4.0 · On-device JIT enabler and device t",
-      "summary": "On-device JIT enabler and device toolbox.（包体约 16.6 MB）",
-      "detail": "On-device JIT enabler and device toolbox. 最新版本：v3.4.0（包体 16.6 MB） 发布渠道：GitHub Releases",
+      "summary": "On-device JIT enabler and device toolbox.",
       "keyPoints": [
-        "当前版本：v3.4.0 · 包体 16.6 MB",
-        "软件分类：效率工具",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v3.4.0",
+        "分类：效率工具",
+        "体积：16.6 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -3262,14 +2809,12 @@
       "platform": "ios",
       "title": "AniCh v1.5.31 发布更新",
       "updateSummary": "v1.5.31 · 支持超分辨率的在线动漫弹幕播放器",
-      "summary": "支持超分辨率的在线动漫弹幕播放器（包体约 39.7 MB）",
-      "detail": "支持超分辨率的在线动漫弹幕播放器 最新版本：v1.5.31（包体 39.7 MB） 发布渠道：GitHub Releases",
+      "summary": "支持超分辨率的在线动漫弹幕播放器",
       "keyPoints": [
-        "当前版本：v1.5.31 · 包体 39.7 MB",
-        "软件分类：影音阅读",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v1.5.31",
+        "分类：影音阅读",
+        "体积：39.7 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -3292,9 +2837,8 @@
       "summary": "想玩 3D 打印，没有 3D 打印机？ 有了 3D 打印机，不会自己设计模型？ 只能从网上下载别人做好的模型，想改个尺寸都不知道从哪下手？ 归根结底：我不会 3D 建模，但 AI 会啊！ Sculta",
       "keyPoints": [
         "想玩 3D 打印，没有 3D 打印机？ 有了 3D 打印机，不会自己设计模型？ 只能从网上下载别人做好的模型，想改个尺寸都不知道从哪下手？ 归根结底：我不会 3D 建模，但 AI",
-        "来自 小众软件推荐 热门科技流摘要，点击底部「前往原帖」查看完整原文。"
+        "来自 小众软件推荐 热门科技流摘要"
       ],
-      "background": "已按时效性与热门降噪规则过滤低互动或促销杂讯，不搬运全文。",
       "sources": [
         {
           "id": "rss-appinn",
@@ -3314,14 +2858,12 @@
       "platform": "ios",
       "title": "Erosion-CN v1.0.11 发布更新",
       "updateSummary": "v1.0.11 · iOS / iPadOS 系统配置与 MobileGestalt 研",
-      "summary": "iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱（包体约 6.8 MB）",
-      "detail": "iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱 最新版本：v1.0.11（包体 6.8 MB） 发布渠道：GitHub Releases",
+      "summary": "iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱",
       "keyPoints": [
-        "当前版本：v1.0.11 · 包体 6.8 MB",
-        "软件分类：效率工具",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v1.0.11",
+        "分类：效率工具",
+        "体积：6.8 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -3348,7 +2890,6 @@
         "网址里再多几个斜杠和下划线，输到一半就想关电视。",
         "有的时候装个 App 也折腾。"
       ],
-      "background": "由公开频道动态自动提炼摘要与要点，不搬运长篇原文或广告内容。",
       "sources": [
         {
           "id": "tg-xsbb",
@@ -3368,14 +2909,12 @@
       "platform": "ios",
       "title": "TwinDesk v3.3.5 发布更新",
       "updateSummary": "v3.3.5 · Use your iPhone and your computers",
-      "summary": "Use your iPhone and your computers as one desk（包体约 4.3 MB）",
-      "detail": "Use your iPhone and your computers as one desk 最新版本：v3.3.5（包体 4.3 MB） 发布渠道：GitHub Releases",
+      "summary": "Use your iPhone and your computers as one desk",
       "keyPoints": [
-        "当前版本：v3.3.5 · 包体 4.3 MB",
-        "软件分类：效率工具",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v3.3.5",
+        "分类：效率工具",
+        "体积：4.3 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -3395,13 +2934,11 @@
       "category": "docker",
       "title": "Syncthing v2.2.0 容器项目动态",
       "updateSummary": "v2.2.0 · 开源点对点跨设备文件同步工具，电脑手机与 NAS 自动增量备份不经第三",
-      "summary": "开源点对点跨设备文件同步工具，电脑手机与 NAS 自动增量备份不经第三方。（91,825 Stars / 157,369,003 拉取）",
+      "summary": "开源点对点跨设备文件同步工具，电脑手机与 NAS 自动增量备份不经第三方。",
       "keyPoints": [
-        "镜像标识：syncthing/syncthing · 体积 20.3 MB",
-        "生态指标：91,825 Stars · 1.6亿 次拉取",
-        "避坑提醒：务必在 Web 管理页设置界面账号密码后再开放远程访问。"
+        "镜像：syncthing/syncthing",
+        "避坑：务必在 Web 管理页设置界面账号密码后再开放远程访问。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -3424,14 +2961,12 @@
       "platform": "ios",
       "title": "Andarium v1.3 发布更新",
       "updateSummary": "v1.3 · Android on iPhone and iPad",
-      "summary": "Android on iPhone and iPad（包体约 1215.1 MB）",
-      "detail": "Android on iPhone and iPad 最新版本：v1.3（包体 1215.1 MB） 发布渠道：GitHub Releases",
+      "summary": "Android on iPhone and iPad",
       "keyPoints": [
-        "当前版本：v1.3 · 包体 1215.1 MB",
-        "软件分类：效率工具",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v1.3",
+        "分类：效率工具",
+        "体积：1215.1 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -3452,14 +2987,12 @@
       "platform": "ios",
       "title": "Pikapika v1.8.31 发布更新",
       "updateSummary": "v1.8.31 · Ad-free Bika manga client for iOS",
-      "summary": "Ad-free Bika manga client for iOS and other platforms（包体约 21.2 MB）",
-      "detail": "Ad-free Bika manga client for iOS and other platforms 最新版本：v1.8.31（包体 21.2 MB） 发布渠道：GitHub Releases",
+      "summary": "Ad-free Bika manga client for iOS and other platforms",
       "keyPoints": [
-        "当前版本：v1.8.31 · 包体 21.2 MB",
-        "软件分类：影音阅读",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v1.8.31",
+        "分类：影音阅读",
+        "体积：21.2 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -3479,13 +3012,11 @@
       "category": "docker",
       "title": "qBittorrent vrelease-5.3.1 容器项目动态",
       "updateSummary": "vrelease-5.3.1 · 经典开源全能下载工具（LinuxServer 镜像版）",
-      "summary": "经典开源全能下载工具（LinuxServer 镜像版），自带 WebUI 方便 24 小时挂机。（42,839 Stars / 351,351,808 拉取）",
+      "summary": "经典开源全能下载工具（LinuxServer 镜像版），自带 WebUI 方便 24 小时挂机。",
       "keyPoints": [
-        "镜像标识：lscr.io/linuxserver/qbittorrent · 体积 97.4 MB",
-        "生态指标：42,839 Stars · 3.5亿 次拉取",
-        "避坑提醒：新版初始管理员密码为随机生成，需在容器启动日志里查看。"
+        "镜像：lscr.io/linuxserver/qbittorrent",
+        "避坑：新版初始管理员密码为随机生成，需在容器启动日志里查看。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -3507,13 +3038,11 @@
       "category": "docker",
       "title": "Nginx Proxy Manager v2.17.1 容器项目动态",
       "updateSummary": "v2.17.1 · 带可视界面的图形化反向代理工具，点点鼠标自动签发与续期 Let's ",
-      "summary": "带可视界面的图形化反向代理工具，点点鼠标自动签发与续期 Let's Encrypt 证书。（35,073 Stars / 312,725,030 拉取）",
+      "summary": "带可视界面的图形化反向代理工具，点点鼠标自动签发与续期 Let's Encrypt 证书。",
       "keyPoints": [
-        "镜像标识：jc21/nginx-proxy-manager · 体积 471.6 MB",
-        "生态指标：35,073 Stars · 3.1亿 次拉取",
-        "避坑提醒：代理 Open WebUI 或 Vaultwarden 等应用时务必开启 Websockets Support。"
+        "镜像：jc21/nginx-proxy-manager",
+        "避坑：代理 Open WebUI 或 Vaultwarden 等应用时务必开启 Websockets Support。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -3536,14 +3065,12 @@
       "platform": "ios",
       "title": "LiveContainer+SideStore v3.8.15 发布更新",
       "updateSummary": "v3.8.15 · Run iOS apps without actually inst",
-      "summary": "Run iOS apps without actually installing them!（包体约 21.0 MB）",
-      "detail": "Run iOS apps without actually installing them! 最新版本：v3.8.15（包体 21.0 MB） 发布渠道：GitHub Releases",
+      "summary": "Run iOS apps without actually installing them!",
       "keyPoints": [
-        "当前版本：v3.8.15 · 包体 21.0 MB",
-        "软件分类：效率工具",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v3.8.15",
+        "分类：效率工具",
+        "体积：21.0 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -3564,14 +3091,12 @@
       "platform": "ios",
       "title": "Kazumi v2.5.0 发布更新",
       "updateSummary": "v2.5.0 · 基于自定义规则的番剧采集APP，支持流媒体在线观看、弹幕与实时超分辨",
-      "summary": "基于自定义规则的番剧采集APP，支持流媒体在线观看、弹幕与实时超分辨率，使用 Flutter 实现。（包体约 29.2 MB）",
-      "detail": "基于自定义规则的番剧采集APP，支持流媒体在线观看、弹幕与实时超分辨率，使用 Flutter 实现。 最新版本：v2.5.0（包体 29.2 MB） 发布渠道：GitHub Releases",
+      "summary": "基于自定义规则的番剧采集APP，支持流媒体在线观看、弹幕与实时超分辨率，使用 Flutter 实现。",
       "keyPoints": [
-        "当前版本：v2.5.0 · 包体 29.2 MB",
-        "软件分类：影音阅读",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v2.5.0",
+        "分类：影音阅读",
+        "体积：29.2 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -3592,14 +3117,12 @@
       "platform": "android",
       "title": "Karing v1.2.28.3100 同步动态",
       "updateSummary": "v1.2.28.3100 · 支持 Clash 与 sing-box 规则兼容的轻量开源",
-      "summary": "支持 Clash 与 sing-box 规则兼容的轻量开源网络工具，配置迁移成本低。（APK 体积约 103.2 MB）",
-      "detail": "支持 Clash 与 sing-box 规则兼容的轻量开源网络工具，配置迁移成本低。 版本与包体：v1.2.28.3100（103.2 MB） 发布渠道：GitHub 官方发布",
+      "summary": "支持 Clash 与 sing-box 规则兼容的轻量开源网络工具，配置迁移成本低。",
       "keyPoints": [
-        "版本与包体：v1.2.28.3100 · 103.2 MB",
-        "软件分类：网络代理",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v1.2.28.3100",
+        "分类：网络代理",
+        "体积：103.2 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -3619,15 +3142,12 @@
       "category": "app",
       "platform": "android",
       "title": "localsend v1.19.1 发布更新",
-      "updateSummary": "v1.19.1 正式发布，点击查看变更日志或一键获取",
-      "summary": "开源项目 localsend/localsend 在 GitHub 发布新版本 v1.19.1，可跳转官方 Release 页面核对变更日志。",
-      "detail": "开源项目 localsend/localsend 在 GitHub 发布新版本 v1.19.1。 软件分类：效率工具 可点击下方「获取」跳转详情页，或点击「原帖」查看完整 Release 说明。",
+      "updateSummary": "v1.19.1 正式发布",
+      "summary": "开源项目 localsend/localsend 发布新版本 v1.19.1。",
       "keyPoints": [
-        "最新版本：v1.19.1",
-        "软件分类：效率工具",
-        "来自 GitHub Releases 官方仓库动态，支持跳转核对变更说明。"
+        "版本：v1.19.1",
+        "分类：效率工具"
       ],
-      "background": "由 GitHub Releases 配置化订阅源自动生成动态提示。",
       "sources": [
         {
           "id": "gh-rel-localsend",
@@ -3637,8 +3157,8 @@
       ],
       "sourceAvatar": "https://github.com/localsend.png?size=64",
       "sourceType": "release",
-      "stars": 104734,
-      "popularityScore": 104734,
+      "stars": 104748,
+      "popularityScore": 104748,
       "publishedAt": "2026-12-12T13:22:09Z",
       "targetId": "android:org.localsend.localsend_app"
     },
@@ -3646,15 +3166,8 @@
       "id": "ghrel-gh-rel-mihomo-1.19.35",
       "category": "docker",
       "title": "mihomo v1.19.35 发布更新",
-      "updateSummary": "v1.19.35 正式发布，点击查看变更日志或一键获取",
-      "summary": "开源项目 MetaCubeX/mihomo 在 GitHub 发布新版本 v1.19.35，可跳转官方 Release 页面核对变更日志。",
-      "detail": "开源项目 MetaCubeX/mihomo 在 GitHub 发布新版本 v1.19.35。 可点击下方「获取」跳转详情页，或点击「原帖」查看完整 Release 说明。",
-      "keyPoints": [
-        "最新版本：v1.19.35",
-        "GitHub 星标：36,786 Stars",
-        "来自 GitHub Releases 官方仓库动态，支持跳转核对变更说明。"
-      ],
-      "background": "由 GitHub Releases 配置化订阅源自动生成动态提示。",
+      "updateSummary": "v1.19.35 正式发布",
+      "summary": "开源项目 MetaCubeX/mihomo 发布新版本 v1.19.35。",
       "sources": [
         {
           "id": "gh-rel-mihomo",
@@ -3664,8 +3177,8 @@
       ],
       "sourceAvatar": "https://github.com/MetaCubeX.png?size=64",
       "sourceType": "release",
-      "stars": 36786,
-      "popularityScore": 36786,
+      "stars": 36788,
+      "popularityScore": 36788,
       "publishedAt": "2026-12-12T09:47:27Z",
       "targetId": "docker:mihomo",
       "guideSlug": "ai-connect-server",
@@ -3677,14 +3190,12 @@
       "platform": "android",
       "title": "Clash Meta for Android v2.11.38 同步动态",
       "updateSummary": "v2.11.38 · 开源安卓代理客户端，原生支持 mihomo 规则与最新分流协议，配",
-      "summary": "开源安卓代理客户端，原生支持 mihomo 规则与最新分流协议，配置与桌面/NAS 互通。（APK 体积约 45.6 MB）",
-      "detail": "开源安卓代理客户端，原生支持 mihomo 规则与最新分流协议，配置与桌面/NAS 互通。 版本与包体：v2.11.38（45.6 MB） 发布渠道：GitHub 官方发布",
+      "summary": "开源安卓代理客户端，原生支持 mihomo 规则与最新分流协议，配置与桌面/NAS 互通。",
       "keyPoints": [
-        "版本与包体：v2.11.38 · 45.6 MB",
-        "软件分类：网络代理",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v2.11.38",
+        "分类：网络代理",
+        "体积：45.6 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -3706,13 +3217,10 @@
       "title": "Notesnook v3.4.15 同步动态",
       "updateSummary": "v3.4.15 · 端到端加密开源笔记工具，支持 Markdown 排版、笔记本分层与跨",
       "summary": "端到端加密开源笔记工具，支持 Markdown 排版、笔记本分层与跨端同步。",
-      "detail": "端到端加密开源笔记工具，支持 Markdown 排版、笔记本分层与跨端同步。 版本与包体：v3.4.15 发布渠道：GitHub Releases 列表",
       "keyPoints": [
-        "版本与包体：v3.4.15",
-        "软件分类：效率工具",
-        "渠道来源：GitHub Releases 列表，支持跳转应用页下载"
+        "版本：v3.4.15",
+        "分类：效率工具"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -3733,14 +3241,12 @@
       "platform": "android",
       "title": "SD Maid SE v2.3.0-rc0 同步动态",
       "updateSummary": "v2.3.0-rc0 · 专注系统残留与大文件清理的开源工具，支持 Shizuku 协同",
-      "summary": "专注系统残留与大文件清理的开源工具，支持 Shizuku 协同扫描，无流氓弹窗。（APK 体积约 17.5 MB）",
-      "detail": "专注系统残留与大文件清理的开源工具，支持 Shizuku 协同扫描，无流氓弹窗。 版本与包体：v2.3.0-rc0（17.5 MB） 发布渠道：GitHub 官方发布",
+      "summary": "专注系统残留与大文件清理的开源工具，支持 Shizuku 协同扫描，无流氓弹窗。",
       "keyPoints": [
-        "版本与包体：v2.3.0-rc0 · 17.5 MB",
-        "软件分类：效率工具",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v2.3.0-rc0",
+        "分类：效率工具",
+        "体积：17.5 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -3761,14 +3267,12 @@
       "platform": "android",
       "title": "Bitwarden v2026.12.0-bwpm 同步动态",
       "updateSummary": "v2026.12.0-bwpm · 开源跨平台密码管理器官方安卓客户端，可无缝连接自建 ",
-      "summary": "开源跨平台密码管理器官方安卓客户端，可无缝连接自建 Vaultwarden 私服。（APK 体积约 95.8 MB）",
-      "detail": "开源跨平台密码管理器官方安卓客户端，可无缝连接自建 Vaultwarden 私服。 版本与包体：v2026.12.0-bwpm（95.8 MB） 发布渠道：GitHub 官方发布",
+      "summary": "开源跨平台密码管理器官方安卓客户端，可无缝连接自建 Vaultwarden 私服。",
       "keyPoints": [
-        "版本与包体：v2026.12.0-bwpm · 95.8 MB",
-        "软件分类：效率工具",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v2026.12.0-bwpm",
+        "分类：效率工具",
+        "体积：95.8 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -3791,10 +3295,8 @@
       "updateSummary": "v1.14.9 · sing-box 官方开源安卓客户端，通用规则核心与低内存占用兼顾。",
       "summary": "sing-box 官方开源安卓客户端，通用规则核心与低内存占用兼顾。",
       "keyPoints": [
-        "版本与状态：v1.14.9",
-        "软件分类：网络代理"
+        "分类：网络代理"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -3815,14 +3317,12 @@
       "platform": "ios",
       "title": "Feather v2.10.1 发布更新",
       "updateSummary": "v2.10.1 · On-device signing application",
-      "summary": "On-device signing application（包体约 13.5 MB）",
-      "detail": "On-device signing application 最新版本：v2.10.1（包体 13.5 MB） 发布渠道：GitHub Releases",
+      "summary": "On-device signing application",
       "keyPoints": [
-        "当前版本：v2.10.1 · 包体 13.5 MB",
-        "软件分类：效率工具",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v2.10.1",
+        "分类：效率工具",
+        "体积：13.5 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -3843,14 +3343,12 @@
       "platform": "ios",
       "title": "Spotube v6.2.0 发布更新",
       "updateSummary": "v6.2.0 · 免费听音乐的 App",
-      "summary": "免费听音乐的 App（包体约 45.5 MB）",
-      "detail": "免费听音乐的 App 最新版本：v6.2.0（包体 45.5 MB） 发布渠道：GitHub Releases",
+      "summary": "免费听音乐的 App",
       "keyPoints": [
-        "当前版本：v6.2.0 · 包体 45.5 MB",
-        "软件分类：影音阅读",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v6.2.0",
+        "分类：影音阅读",
+        "体积：45.5 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -3871,14 +3369,12 @@
       "platform": "ios",
       "title": "Mornye v5.5.1 发布更新",
       "updateSummary": "v5.5.1 · Hi-res music player with downloads",
-      "summary": "Hi-res music player with downloads（包体约 34.5 MB）",
-      "detail": "Hi-res music player with downloads 最新版本：v5.5.1（包体 34.5 MB） 发布渠道：GitHub Releases",
+      "summary": "Hi-res music player with downloads",
       "keyPoints": [
-        "当前版本：v5.5.1 · 包体 34.5 MB",
-        "软件分类：影音阅读",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v5.5.1",
+        "分类：影音阅读",
+        "体积：34.5 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -3899,14 +3395,12 @@
       "platform": "ios",
       "title": "Aidoku v0.9.1 发布更新",
       "updateSummary": "v0.9.1 · Free and open source manga reader",
-      "summary": "Free and open source manga reader for iOS and iPadOS（包体约 14.3 MB）",
-      "detail": "Free and open source manga reader for iOS and iPadOS 最新版本：v0.9.1（包体 14.3 MB） 发布渠道：GitHub Releases",
+      "summary": "Free and open source manga reader for iOS and iPadOS",
       "keyPoints": [
-        "当前版本：v0.9.1 · 包体 14.3 MB",
-        "软件分类：影音阅读",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v0.9.1",
+        "分类：影音阅读",
+        "体积：14.3 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -3927,14 +3421,12 @@
       "platform": "ios",
       "title": "iPadn v2.3.5 发布更新",
       "updateSummary": "v2.3.5 · 下载 App Store 的历史版本与已下架应用",
-      "summary": "下载 App Store 的历史版本与已下架应用（包体约 47.7 MB）",
-      "detail": "下载 App Store 的历史版本与已下架应用 最新版本：v2.3.5（包体 47.7 MB） 发布渠道：GitHub Releases",
+      "summary": "下载 App Store 的历史版本与已下架应用",
       "keyPoints": [
-        "当前版本：v2.3.5 · 包体 47.7 MB",
-        "软件分类：效率工具",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v2.3.5",
+        "分类：效率工具",
+        "体积：47.7 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -3955,14 +3447,12 @@
       "platform": "ios",
       "title": "Nuvio v1.0.1 发布更新",
       "updateSummary": "v1.0.1 · Open-source media client for your",
-      "summary": "Open-source media client for your own sources（包体约 66.7 MB）",
-      "detail": "Open-source media client for your own sources 最新版本：v1.0.1（包体 66.7 MB） 发布渠道：GitHub Releases",
+      "summary": "Open-source media client for your own sources",
       "keyPoints": [
-        "当前版本：v1.0.1 · 包体 66.7 MB",
-        "软件分类：影音阅读",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v1.0.1",
+        "分类：影音阅读",
+        "体积：66.7 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -3984,13 +3474,10 @@
       "title": "Joplin v3.7.24 同步动态",
       "updateSummary": "v3.7.24 · 老牌开源 Markdown 笔记工具，支持对接 WebDAV 或 N",
       "summary": "老牌开源 Markdown 笔记工具，支持对接 WebDAV 或 Nextcloud 实现私服知识库同步。",
-      "detail": "老牌开源 Markdown 笔记工具，支持对接 WebDAV 或 Nextcloud 实现私服知识库同步。 版本与包体：v3.7.24 发布渠道：GitHub Releases 列表",
       "keyPoints": [
-        "版本与包体：v3.7.24",
-        "软件分类：效率工具",
-        "渠道来源：GitHub Releases 列表，支持跳转应用页下载"
+        "版本：v3.7.24",
+        "分类：效率工具"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -4011,14 +3498,12 @@
       "platform": "android",
       "title": "Hiddify v5.9.15 同步动态",
       "updateSummary": "v5.9.15 · 跨平台开源智能代理客户端，界面新手友好，内置延迟优选与一键订阅导入。",
-      "summary": "跨平台开源智能代理客户端，界面新手友好，内置延迟优选与一键订阅导入。（APK 体积约 64.1 MB）",
-      "detail": "跨平台开源智能代理客户端，界面新手友好，内置延迟优选与一键订阅导入。 版本与包体：v5.9.15（64.1 MB） 发布渠道：GitHub 官方发布",
+      "summary": "跨平台开源智能代理客户端，界面新手友好，内置延迟优选与一键订阅导入。",
       "keyPoints": [
-        "版本与包体：v5.9.15 · 64.1 MB",
-        "软件分类：网络代理",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v5.9.15",
+        "分类：网络代理",
+        "体积：64.1 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -4040,13 +3525,10 @@
       "title": "Mindustry v160.8 同步动态",
       "updateSummary": "v160.8 · 高星开源工厂自动化与塔防沙盒游戏，支持局域网联机与跨平台存档。",
       "summary": "高星开源工厂自动化与塔防沙盒游戏，支持局域网联机与跨平台存档。",
-      "detail": "高星开源工厂自动化与塔防沙盒游戏，支持局域网联机与跨平台存档。 版本与包体：v160.8 发布渠道：GitHub Releases 列表",
       "keyPoints": [
-        "版本与包体：v160.8",
-        "软件分类：游戏娱乐",
-        "渠道来源：GitHub Releases 列表，支持跳转应用页下载"
+        "版本：v160.8",
+        "分类：游戏娱乐"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -4067,14 +3549,12 @@
       "platform": "ios",
       "title": "Animeko v6.4.1 发布更新",
       "updateSummary": "v6.4.1 · 一站式弹幕追番平台",
-      "summary": "一站式弹幕追番平台（包体约 46.4 MB）",
-      "detail": "一站式弹幕追番平台 最新版本：v6.4.1（包体 46.4 MB） 发布渠道：GitHub Releases",
+      "summary": "一站式弹幕追番平台",
       "keyPoints": [
-        "当前版本：v6.4.1 · 包体 46.4 MB",
-        "软件分类：影音阅读",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v6.4.1",
+        "分类：影音阅读",
+        "体积：46.4 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -4095,14 +3575,12 @@
       "platform": "ios",
       "title": "UTM v5.0.9-2 发布更新",
       "updateSummary": "v5.0.9-2 · Virtual machines for iOS",
-      "summary": "Virtual machines for iOS（包体约 143.7 MB）",
-      "detail": "Virtual machines for iOS 最新版本：v5.0.9-2（包体 143.7 MB） 发布渠道：GitHub Releases",
+      "summary": "Virtual machines for iOS",
       "keyPoints": [
-        "当前版本：v5.0.9-2 · 包体 143.7 MB",
-        "软件分类：效率工具",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v5.0.9-2",
+        "分类：效率工具",
+        "体积：143.7 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -4123,14 +3601,12 @@
       "platform": "ios",
       "title": "PiliPlus v2.2.1 发布更新",
       "updateSummary": "v2.2.1 · 使用Flutter开发的BiliBili第三方客户端",
-      "summary": "使用Flutter开发的BiliBili第三方客户端（包体约 23.9 MB）",
-      "detail": "使用Flutter开发的BiliBili第三方客户端 最新版本：v2.2.1（包体 23.9 MB） 发布渠道：GitHub Releases",
+      "summary": "使用Flutter开发的BiliBili第三方客户端",
       "keyPoints": [
-        "当前版本：v2.2.1 · 包体 23.9 MB",
-        "软件分类：影音阅读",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v2.2.1",
+        "分类：影音阅读",
+        "体积：23.9 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -4151,14 +3627,12 @@
       "platform": "ios",
       "title": "GestaltX v1.1.1 发布更新",
       "updateSummary": "v1.1.1 · 改手机地区和机型标识的工具",
-      "summary": "改手机地区和机型标识的工具（包体约 6.5 MB）",
-      "detail": "改手机地区和机型标识的工具 最新版本：v1.1.1（包体 6.5 MB） 发布渠道：GitHub Releases",
+      "summary": "改手机地区和机型标识的工具",
       "keyPoints": [
-        "当前版本：v1.1.1 · 包体 6.5 MB",
-        "软件分类：效率工具",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v1.1.1",
+        "分类：效率工具",
+        "体积：6.5 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -4179,14 +3653,12 @@
       "platform": "android",
       "title": "NewPipe v0.29.3 同步动态",
       "updateSummary": "v0.29.3 · 轻量级开源视频前端，支持后台播放、画中画及本地订阅，无需登录账号。",
-      "summary": "轻量级开源视频前端，支持后台播放、画中画及本地订阅，无需登录账号。（APK 体积约 16.2 MB）",
-      "detail": "轻量级开源视频前端，支持后台播放、画中画及本地订阅，无需登录账号。 版本与包体：v0.29.3（16.2 MB） 发布渠道：GitHub 官方发布",
+      "summary": "轻量级开源视频前端，支持后台播放、画中画及本地订阅，无需登录账号。",
       "keyPoints": [
-        "版本与包体：v0.29.3 · 16.2 MB",
-        "软件分类：影音阅读",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v0.29.3",
+        "分类：影音阅读",
+        "体积：16.2 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -4207,14 +3679,12 @@
       "platform": "android",
       "title": "CloudStream v4.9.1 同步动态",
       "updateSummary": "v4.9.1 · 开源插件化安卓影音前端框架，支持扩展源聚合检索、字幕加载与局域网投屏",
-      "summary": "开源插件化安卓影音前端框架，支持扩展源聚合检索、字幕加载与局域网投屏。（APK 体积约 72.5 MB）",
-      "detail": "开源插件化安卓影音前端框架，支持扩展源聚合检索、字幕加载与局域网投屏。 版本与包体：v4.9.1（72.5 MB） 发布渠道：GitHub 官方发布",
+      "summary": "开源插件化安卓影音前端框架，支持扩展源聚合检索、字幕加载与局域网投屏。",
       "keyPoints": [
-        "版本与包体：v4.9.1 · 72.5 MB",
-        "软件分类：影音阅读",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v4.9.1",
+        "分类：影音阅读",
+        "体积：72.5 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -4235,14 +3705,12 @@
       "platform": "ios",
       "title": "Husk v3.4 发布更新",
       "updateSummary": "v3.4 · Android app launcher for iOS",
-      "summary": "Android app launcher for iOS（包体约 135.7 MB）",
-      "detail": "Android app launcher for iOS 最新版本：v3.4（包体 135.7 MB） 发布渠道：GitHub Releases",
+      "summary": "Android app launcher for iOS",
       "keyPoints": [
-        "当前版本：v3.4 · 包体 135.7 MB",
-        "软件分类：效率工具",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v3.4",
+        "分类：效率工具",
+        "体积：135.7 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -4263,14 +3731,12 @@
       "platform": "ios",
       "title": "Madeira v0.2.0 发布更新",
       "updateSummary": "v0.2.0 · Windows PC games on your iPhone",
-      "summary": "Windows PC games on your iPhone（包体约 177.8 MB）",
-      "detail": "Windows PC games on your iPhone 最新版本：v0.2.0（包体 177.8 MB） 发布渠道：GitHub Releases",
+      "summary": "Windows PC games on your iPhone",
       "keyPoints": [
-        "当前版本：v0.2.0 · 包体 177.8 MB",
-        "软件分类：游戏娱乐",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v0.2.0",
+        "分类：游戏娱乐",
+        "体积：177.8 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -4291,14 +3757,12 @@
       "platform": "android",
       "title": "v2rayNG v2.3.15 同步动态",
       "updateSummary": "v2.3.15 · 安卓端高星开源 Xray-core 客户端，支持多协议配置导入与分应",
-      "summary": "安卓端高星开源 Xray-core 客户端，支持多协议配置导入与分应用代理分流。（APK 体积约 31.0 MB）",
-      "detail": "安卓端高星开源 Xray-core 客户端，支持多协议配置导入与分应用代理分流。 版本与包体：v2.3.15（31.0 MB） 发布渠道：GitHub 官方发布",
+      "summary": "安卓端高星开源 Xray-core 客户端，支持多协议配置导入与分应用代理分流。",
       "keyPoints": [
-        "版本与包体：v2.3.15 · 31.0 MB",
-        "软件分类：网络代理",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v2.3.15",
+        "分类：网络代理",
+        "体积：31.0 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -4319,14 +3783,12 @@
       "platform": "android",
       "title": "Mihon v0.21.3 同步动态",
       "updateSummary": "v0.21.3 · Tachiyomi 正统开源继任漫画阅读器，阅读器体验干净顺滑，支持",
-      "summary": "Tachiyomi 正统开源继任漫画阅读器，阅读器体验干净顺滑，支持自建漫画源扩展。（APK 体积约 26.5 MB）",
-      "detail": "Tachiyomi 正统开源继任漫画阅读器，阅读器体验干净顺滑，支持自建漫画源扩展。 版本与包体：v0.21.3（26.5 MB） 发布渠道：GitHub 官方发布",
+      "summary": "Tachiyomi 正统开源继任漫画阅读器，阅读器体验干净顺滑，支持自建漫画源扩展。",
       "keyPoints": [
-        "版本与包体：v0.21.3 · 26.5 MB",
-        "软件分类：影音阅读",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v0.21.3",
+        "分类：影音阅读",
+        "体积：26.5 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -4346,13 +3808,11 @@
       "category": "docker",
       "title": "NextChat v2.16.1 容器项目动态",
       "updateSummary": "v2.16.1 · 轻量跨平台开源 ChatGPT/Claude/Gemini 网页端前",
-      "summary": "轻量跨平台开源 ChatGPT/Claude/Gemini 网页端前端，单容器秒起零数据库负担。（88,972 Stars / 3,407,873 拉取）",
+      "summary": "轻量跨平台开源 ChatGPT/Claude/Gemini 网页端前端，单容器秒起零数据库负担。",
       "keyPoints": [
-        "镜像标识：yidadaa/chatgpt-next-web · 体积 62.8 MB",
-        "生态指标：88,972 Stars · 340.8万 次拉取",
-        "避坑提醒：公网部署必须设置环境变量 CODE 访问密码。"
+        "镜像：yidadaa/chatgpt-next-web",
+        "避坑：公网部署必须设置环境变量 CODE 访问密码。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -4375,14 +3835,12 @@
       "platform": "ios",
       "title": "Asspp v4.2.0 发布更新",
       "updateSummary": "v4.2.0 · The ultimate multi-region App Stor",
-      "summary": "The ultimate multi-region App Store manager（包体约 15.7 MB）",
-      "detail": "The ultimate multi-region App Store manager 最新版本：v4.2.0（包体 15.7 MB） 发布渠道：GitHub Releases",
+      "summary": "The ultimate multi-region App Store manager",
       "keyPoints": [
-        "当前版本：v4.2.0 · 包体 15.7 MB",
-        "软件分类：效率工具",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v4.2.0",
+        "分类：效率工具",
+        "体积：15.7 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -4403,14 +3861,12 @@
       "platform": "ios",
       "title": "AltStore v2.3.1 发布更新",
       "updateSummary": "v2.3.1 · Sideload non-notarized apps with A",
-      "summary": "Sideload non-notarized apps with AltServer.（包体约 38.7 MB）",
-      "detail": "Sideload non-notarized apps with AltServer. 最新版本：v2.3.1（包体 38.7 MB） 发布渠道：GitHub Releases",
+      "summary": "Sideload non-notarized apps with AltServer.",
       "keyPoints": [
-        "当前版本：v2.3.1 · 包体 38.7 MB",
-        "软件分类：效率工具",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v2.3.1",
+        "分类：效率工具",
+        "体积：38.7 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -4431,14 +3887,12 @@
       "platform": "android",
       "title": "Material Files v1.7.5 同步动态",
       "updateSummary": "v1.7.5 · 遵循 Material Design 的开源文件管理器，原生支持 F",
-      "summary": "遵循 Material Design 的开源文件管理器，原生支持 FTP / SFTP / SMB 与压缩包浏览。（APK 体积约 10.4 MB）",
-      "detail": "遵循 Material Design 的开源文件管理器，原生支持 FTP / SFTP / SMB 与压缩包浏览。 版本与包体：v1.7.5（10.4 MB） 发布渠道：GitHub 官方发布",
+      "summary": "遵循 Material Design 的开源文件管理器，原生支持 FTP / SFTP / SMB 与压缩包浏览。",
       "keyPoints": [
-        "版本与包体：v1.7.5 · 10.4 MB",
-        "软件分类：效率工具",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v1.7.5",
+        "分类：效率工具",
+        "体积：10.4 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -4459,14 +3913,12 @@
       "platform": "android",
       "title": "Aegis Authenticator v3.4.3 同步动态",
       "updateSummary": "v3.4.3 · 安全开源的两步验证令牌管理工具，支持加密自动备份与从其他验证器一键迁",
-      "summary": "安全开源的两步验证令牌管理工具，支持加密自动备份与从其他验证器一键迁移。（APK 体积约 6.6 MB）",
-      "detail": "安全开源的两步验证令牌管理工具，支持加密自动备份与从其他验证器一键迁移。 版本与包体：v3.4.3（6.6 MB） 发布渠道：GitHub 官方发布",
+      "summary": "安全开源的两步验证令牌管理工具，支持加密自动备份与从其他验证器一键迁移。",
       "keyPoints": [
-        "版本与包体：v3.4.3 · 6.6 MB",
-        "软件分类：效率工具",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v3.4.3",
+        "分类：效率工具",
+        "体积：6.6 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -4487,14 +3939,12 @@
       "platform": "android",
       "title": "App Manager v4.1.1 同步动态",
       "updateSummary": "v4.1.1 · 全能开源安卓应用包与权限审计工具，可导出 APK、检查组件详情与备份",
-      "summary": "全能开源安卓应用包与权限审计工具，可导出 APK、检查组件详情与备份数据。（APK 体积约 27.0 MB）",
-      "detail": "全能开源安卓应用包与权限审计工具，可导出 APK、检查组件详情与备份数据。 版本与包体：v4.1.1（27.0 MB） 发布渠道：GitHub 官方发布",
+      "summary": "全能开源安卓应用包与权限审计工具，可导出 APK、检查组件详情与备份数据。",
       "keyPoints": [
-        "版本与包体：v4.1.1 · 27.0 MB",
-        "软件分类：效率工具",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v4.1.1",
+        "分类：效率工具",
+        "体积：27.0 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -4514,13 +3964,11 @@
       "category": "docker",
       "title": "Flowise v3.1.4 容器项目动态",
       "updateSummary": "v3.1.4 · 拖拽式开源 AI 智能体与 LangChain 流程编排面板，几分钟搭",
-      "summary": "拖拽式开源 AI 智能体与 LangChain 流程编排面板，几分钟搭出定制问答助手。（55,622 Stars / 7,743,663 拉取）",
+      "summary": "拖拽式开源 AI 智能体与 LangChain 流程编排面板，几分钟搭出定制问答助手。",
       "keyPoints": [
-        "镜像标识：flowiseai/flowise · 体积 1476.2 MB",
-        "生态指标：55,622 Stars · 774.4万 次拉取",
-        "避坑提醒：公网访问必须设置登录账号密码环境变量，否则任何人都能查看流程图与密钥。"
+        "镜像：flowiseai/flowise",
+        "避坑：公网访问必须设置登录账号密码环境变量，否则任何人都能查看流程图与密钥。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -4543,14 +3991,12 @@
       "platform": "android",
       "title": "KOReader v2026.07.1 同步动态",
       "updateSummary": "v2026.07.1 · 面向墨水屏与大屏安卓设备优化的开源文档阅读器，PDF 重排与排",
-      "summary": "面向墨水屏与大屏安卓设备优化的开源文档阅读器，PDF 重排与排版能力强。（APK 体积约 27.7 MB）",
-      "detail": "面向墨水屏与大屏安卓设备优化的开源文档阅读器，PDF 重排与排版能力强。 版本与包体：v2026.07.1（27.7 MB） 发布渠道：GitHub 官方发布",
+      "summary": "面向墨水屏与大屏安卓设备优化的开源文档阅读器，PDF 重排与排版能力强。",
       "keyPoints": [
-        "版本与包体：v2026.07.1 · 27.7 MB",
-        "软件分类：影音阅读",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v2026.07.1",
+        "分类：影音阅读",
+        "体积：27.7 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -4570,13 +4016,11 @@
       "category": "docker",
       "title": "File Browser v2.63.23 容器项目动态",
       "updateSummary": "v2.63.23 · 极简极快的开源网页版文件管理器，几秒搭建一个带用户权限与分享链接的",
-      "summary": "极简极快的开源网页版文件管理器，几秒搭建一个带用户权限与分享链接的文件站。（35,802 Stars / 208,038,991 拉取）",
+      "summary": "极简极快的开源网页版文件管理器，几秒搭建一个带用户权限与分享链接的文件站。",
       "keyPoints": [
-        "镜像标识：filebrowser/filebrowser · 体积 44.6 MB",
-        "生态指标：35,802 Stars · 2.1亿 次拉取",
-        "避坑提醒：宿主机未提前 touch filebrowser.db 时 Docker 会把它建成一个文件夹导致启动失败。"
+        "镜像：filebrowser/filebrowser",
+        "避坑：宿主机未提前 touch filebrowser.db 时 Docker 会把它建成一个文件夹导致启动失败。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -4599,14 +4043,12 @@
       "platform": "ios",
       "title": "EhPanda v2.8.1 发布更新",
       "updateSummary": "v2.8.1 · An unofficial E-Hentai App for iOS",
-      "summary": "An unofficial E-Hentai App for iOS built with SwiftUI & TCA（包体约 7.0 MB）",
-      "detail": "An unofficial E-Hentai App for iOS built with SwiftUI & TCA 最新版本：v2.8.1（包体 7.0 MB） 发布渠道：GitHub Releases",
+      "summary": "An unofficial E-Hentai App for iOS built with SwiftUI & TCA",
       "keyPoints": [
-        "当前版本：v2.8.1 · 包体 7.0 MB",
-        "软件分类：影音阅读",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v2.8.1",
+        "分类：影音阅读",
+        "体积：7.0 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -4627,14 +4069,12 @@
       "platform": "ios",
       "title": "yidaRule v1.4.4 发布更新",
       "updateSummary": "v1.4.4 · 益达规则配套 App",
-      "summary": "益达规则配套 App（包体约 35.6 MB）",
-      "detail": "益达规则配套 App 最新版本：v1.4.4（包体 35.6 MB） 发布渠道：GitHub Releases",
+      "summary": "益达规则配套 App",
       "keyPoints": [
-        "当前版本：v1.4.4 · 包体 35.6 MB",
-        "软件分类：实用软件",
-        "发布渠道：GitHub Releases，可前往应用页获取直链"
+        "版本：v1.4.4",
+        "分类：实用软件",
+        "体积：35.6 MB"
       ],
-      "background": "按高星热度与发布时间自动追踪热门开源 iOS 应用动态。",
       "sources": [
         {
           "id": "src-ios-catalog",
@@ -4656,13 +4096,9 @@
       "title": "Legado 阅读 近期仓库更新 同步动态",
       "updateSummary": "近期仓库更新 · 知名开源自定义书源小说阅读器，支持规则导入、本地 TXT/EPUB",
       "summary": "知名开源自定义书源小说阅读器，支持规则导入、本地 TXT/EPUB 与朗读。",
-      "detail": "知名开源自定义书源小说阅读器，支持规则导入、本地 TXT/EPUB 与朗读。 版本与包体：近期仓库更新 发布渠道：GitHub Releases 列表",
       "keyPoints": [
-        "版本与包体：近期仓库更新",
-        "软件分类：影音阅读",
-        "渠道来源：GitHub Releases 列表，支持跳转应用页下载"
+        "分类：影音阅读"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -4682,13 +4118,11 @@
       "category": "docker",
       "title": "MinIO vRELEASE.2025-10-15T17-29-55Z 容器项目动态",
       "updateSummary": "vRELEASE.2025-10-15T17-29-55Z · 高性能开源 S3 兼容对",
-      "summary": "高性能开源 S3 兼容对象存储服务器，常用于笔记同步、备份归档与图片托管后端。（61,217 Stars）",
+      "summary": "高性能开源 S3 兼容对象存储服务器，常用于笔记同步、备份归档与图片托管后端。",
       "keyPoints": [
-        "镜像标识：minio/minio",
-        "生态指标：61,217 Stars",
-        "避坑提醒：控制台 9001 与 API 9000 端口分离，反代绑定域名前看清两者对应关系。"
+        "镜像：minio/minio",
+        "避坑：控制台 9001 与 API 9000 端口分离，反代绑定域名前看清两者对应关系。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -4710,14 +4144,12 @@
       "platform": "android",
       "title": "NekoBox for Android v1.4.2 同步动态",
       "updateSummary": "v1.4.2 · 基于 sing-box 内核的通用开源代理工具，支持多种现代传输协议",
-      "summary": "基于 sing-box 内核的通用开源代理工具，支持多种现代传输协议与路由规则。（APK 体积约 14.5 MB）",
-      "detail": "基于 sing-box 内核的通用开源代理工具，支持多种现代传输协议与路由规则。 版本与包体：v1.4.2（14.5 MB） 发布渠道：GitHub 官方发布",
+      "summary": "基于 sing-box 内核的通用开源代理工具，支持多种现代传输协议与路由规则。",
       "keyPoints": [
-        "版本与包体：v1.4.2 · 14.5 MB",
-        "软件分类：网络代理",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v1.4.2",
+        "分类：网络代理",
+        "体积：14.5 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -4737,13 +4169,11 @@
       "category": "docker",
       "title": "One API v0.6.10 容器项目动态",
       "updateSummary": "v0.6.10 · 开源大模型接口管理与多渠道分发网关，把各家 AI 接口统一转成标准 ",
-      "summary": "开源大模型接口管理与多渠道分发网关，把各家 AI 接口统一转成标准 OpenAI 格式。（37,588 Stars / 1,639,641 拉取）",
+      "summary": "开源大模型接口管理与多渠道分发网关，把各家 AI 接口统一转成标准 OpenAI 格式。",
       "keyPoints": [
-        "镜像标识：justsong/one-api · 体积 24.7 MB",
-        "生态指标：37,588 Stars · 164.0万 次拉取",
-        "避坑提醒：初始 root 默认密码为 123456，部署上线第一步必须马上修改。"
+        "镜像：justsong/one-api",
+        "避坑：初始 root 默认密码为 123456，部署上线第一步必须马上修改。"
       ],
-      "background": "按 GitHub 星标与 Docker Hub 拉取双榜热度追踪热门私服容器更新。",
       "sources": [
         {
           "id": "src-docker-catalog",
@@ -4767,13 +4197,10 @@
       "title": "RetroArch v1.22.2 同步动态",
       "updateSummary": "v1.22.2 · 老牌开源多机种复古游戏前端，一份软件搞定 FC/GBA/PSP 等经",
       "summary": "老牌开源多机种复古游戏前端，一份软件搞定 FC/GBA/PSP 等经典模拟器核心。",
-      "detail": "老牌开源多机种复古游戏前端，一份软件搞定 FC/GBA/PSP 等经典模拟器核心。 版本与包体：v1.22.2 发布渠道：GitHub Releases 列表",
       "keyPoints": [
-        "版本与包体：v1.22.2",
-        "软件分类：游戏娱乐",
-        "渠道来源：GitHub Releases 列表，支持跳转应用页下载"
+        "版本：v1.22.2",
+        "分类：游戏娱乐"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -4795,13 +4222,9 @@
       "title": "Kotatsu 近期仓库更新 同步动态",
       "updateSummary": "近期仓库更新 · 自带开源多站点目录的漫画阅读器，支持离线缓存、夜间配色与多设备进度同",
       "summary": "自带开源多站点目录的漫画阅读器，支持离线缓存、夜间配色与多设备进度同步。",
-      "detail": "自带开源多站点目录的漫画阅读器，支持离线缓存、夜间配色与多设备进度同步。 版本与包体：近期仓库更新 发布渠道：GitHub Releases 列表",
       "keyPoints": [
-        "版本与包体：近期仓库更新",
-        "软件分类：影音阅读",
-        "渠道来源：GitHub Releases 列表，支持跳转应用页下载"
+        "分类：影音阅读"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -4822,14 +4245,12 @@
       "platform": "android",
       "title": "Shizuku v13.6.0 同步动态",
       "updateSummary": "v13.6.0 · 通过无线调试向其他工具提供高权限系统 API 的开源基础设施，无需",
-      "summary": "通过无线调试向其他工具提供高权限系统 API 的开源基础设施，无需 Root 即可使用。（APK 体积约 2.5 MB）",
-      "detail": "通过无线调试向其他工具提供高权限系统 API 的开源基础设施，无需 Root 即可使用。 版本与包体：v13.6.0（2.5 MB） 发布渠道：GitHub 官方发布",
+      "summary": "通过无线调试向其他工具提供高权限系统 API 的开源基础设施，无需 Root 即可使用。",
       "keyPoints": [
-        "版本与包体：v13.6.0 · 2.5 MB",
-        "软件分类：效率工具",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v13.6.0",
+        "分类：效率工具",
+        "体积：2.5 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -4850,14 +4271,12 @@
       "platform": "android",
       "title": "Termux v0.118.3 同步动态",
       "updateSummary": "v0.118.3 · 安卓最强开源 Linux 终端与软件包环境，直接运行 SSH、Py",
-      "summary": "安卓最强开源 Linux 终端与软件包环境，直接运行 SSH、Python 与 Git 工具链。（APK 体积约 33.5 MB）",
-      "detail": "安卓最强开源 Linux 终端与软件包环境，直接运行 SSH、Python 与 Git 工具链。 版本与包体：v0.118.3（33.5 MB） 发布渠道：GitHub 官方发布",
+      "summary": "安卓最强开源 Linux 终端与软件包环境，直接运行 SSH、Python 与 Git 工具链。",
       "keyPoints": [
-        "版本与包体：v0.118.3 · 33.5 MB",
-        "软件分类：效率工具",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v0.118.3",
+        "分类：效率工具",
+        "体积：33.5 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
@@ -4878,14 +4297,12 @@
       "platform": "android",
       "title": "Seal v1.13.1 同步动态",
       "updateSummary": "v1.13.1 · 基于 yt-dlp 的开源 Material You 视频与音频下载",
-      "summary": "基于 yt-dlp 的开源 Material You 视频与音频下载器，支持字幕与自定义参数。（APK 体积约 41.1 MB）",
-      "detail": "基于 yt-dlp 的开源 Material You 视频与音频下载器，支持字幕与自定义参数。 版本与包体：v1.13.1（41.1 MB） 发布渠道：GitHub 官方发布",
+      "summary": "基于 yt-dlp 的开源 Material You 视频与音频下载器，支持字幕与自定义参数。",
       "keyPoints": [
-        "版本与包体：v1.13.1 · 41.1 MB",
-        "软件分类：影音阅读",
-        "渠道来源：GitHub 官方发布，支持跳转应用页下载"
+        "版本：v1.13.1",
+        "分类：影音阅读",
+        "体积：41.1 MB"
       ],
-      "background": "按高星热度阈值与最近发布自动追踪安卓高星开源应用。",
       "sources": [
         {
           "id": "src-android-catalog",
