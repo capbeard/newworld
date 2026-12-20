@@ -8,7 +8,7 @@ import {
   readJsonSafe,
   sleep,
   stripEmoji,
-  writeJsonPretty
+  writeCatalogWithSplitNotes
 } from './lib.mjs';
 
 async function main() {
@@ -148,7 +148,7 @@ async function main() {
     });
   }
 
-  await writeJsonPretty(targetPath, {
+  await writeCatalogWithSplitNotes(targetPath, {
     version: 3,
     updatedAt: nowIso,
     items: nextItems

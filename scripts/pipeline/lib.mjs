@@ -21,6 +21,45 @@ export async function writeJsonPretty(filePath, data) {
   await fs.writeFile(filePath, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
 }
 
+export async function writeCatalogWithSplitNotes(fullJsonPath, payload) {
+  await writeJsonPretty(fullJsonPath, payload);
+  const dir = path.dirname(fullJsonPath);
+  const base = path.basename(fullJsonPath, '.json');
+  const items = Array.isArray(payload?.items) ? payload.items : [];
+  const notes = {};
+  const slimItems = items.map((item) => {
+    if (!item || typeof item !== 'object') return item;
+    const { releaseNotes, ...rest } = item;
+    const rawId = String(rest.canonicalId || rest.id || '').trim();
+    const normalizedId = rawId && !rawId.includes(':') ? `${base}:${rawId}` : rawId;
+    if (typeof releaseNotes === 'string' && releaseNotes.trim()) {
+      if (normalizedId) notes[normalizedId] = releaseNotes.trim();
+      return { ...rest, hasReleaseNotes: true };
+    }
+    return rest;
+  });
+  const indexPath = path.join(dir, `${base}-index.json`);
+  const notesPath = path.join(dir, `${base}-notes.json`);
+  await fs.writeFile(
+    indexPath,
+    JSON.stringify({
+      version: payload?.version || 3,
+      updatedAt: payload?.updatedAt || new Date().toISOString(),
+      items: slimItems
+    }),
+    'utf8'
+  );
+  await fs.writeFile(
+    notesPath,
+    JSON.stringify({
+      version: payload?.version || 3,
+      updatedAt: payload?.updatedAt || new Date().toISOString(),
+      notes
+    }),
+    'utf8'
+  );
+}
+
 export function stripEmoji(input) {
   if (typeof input !== 'string') return '';
   return input

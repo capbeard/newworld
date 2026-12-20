@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Bookmark,
   Copy,
@@ -6,7 +6,7 @@ import {
   ExternalLink,
   ShieldCheck
 } from 'lucide-react';
-import { deriveGitHubRepoUrl } from '@/lib/data';
+import { deriveGitHubRepoUrl, fetchReleaseNotesForItem } from '@/lib/data';
 import { applyMirrorUrl, compareVersions } from '@/lib/mirror';
 import { findMatchingFavorite, isAppFavorited, recordDownloadFavorite } from '@/lib/storage';
 import { formatGitHubStars } from '@/lib/format';
@@ -77,7 +77,29 @@ export default function AppCard({
   showDownloadedBanner = false
 }: Props) {
   const [expanded, setExpanded] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
+  const [lazyNotes, setLazyNotes] = useState<string | undefined>(undefined);
+  const [loadingNotes, setLoadingNotes] = useState(false);
   const [iconFailed, setIconFailed] = useState(false);
+
+  const resolvedNotes = app.releaseNotes || lazyNotes;
+
+  useEffect(() => {
+    if (!expanded || resolvedNotes || !app.hasReleaseNotes) return;
+    if (app.platform !== 'ios' && app.platform !== 'android') return;
+    let active = true;
+    setLoadingNotes(true);
+    void fetchReleaseNotesForItem(app.platform, app.canonicalId)
+      .then((text) => {
+        if (active && text) setLazyNotes(text);
+      })
+      .finally(() => {
+        if (active) setLoadingNotes(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [expanded, resolvedNotes, app.hasReleaseNotes, app.platform, app.canonicalId]);
 
   const primary = app.channels[0];
   const catMeta = APP_CATEGORY_META[app.category] || APP_CATEGORY_META.other;
@@ -191,11 +213,15 @@ export default function AppCard({
       onClick={(e) => {
         if ((e.target as HTMLElement | null)?.closest('a, button, input, pre, code')) return;
         if (typeof window !== 'undefined' && window.getSelection()?.toString().trim()) return;
-        setExpanded((prev) => !prev);
+        setExpanded((prev) => {
+          const next = !prev;
+          if (next) setHasOpened(true);
+          return next;
+        });
       }}
       className={`border cursor-pointer space-y-2.5 ${
         nested ? 'rounded-xl p-3' : 'nw-card nw-card-press p-4'
-      }`}
+      } ${showDownloadedBanner && hasUpdate ? 'nw-card-updatable' : ''}`}
       style={
         nested
           ? { backgroundColor: 'var(--nw-surface)', borderColor: 'var(--nw-border)' }
@@ -455,30 +481,41 @@ export default function AppCard({
         </div>
       </div>
 
-      {/* 展开当前版更新说明（Markdown 渲染，中文优先） */}
-      {expanded && (
-        <div
-          className="pt-2.5 border-t space-y-2 text-xs"
-          style={{ borderColor: 'var(--nw-border)' }}
-        >
-          <div className="font-semibold" style={{ color: 'var(--nw-text)' }}>
-            更新说明
-          </div>
-          <ReleaseNotesView text={app.releaseNotes} />
-
-          {resolvedRepoUrl && (
-            <a
-              href={resolvedRepoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 underline underline-offset-4"
-              style={{ color: 'var(--nw-muted)' }}
+      {/* 展开当前版更新说明（平滑过渡 + 按需懒加载 + Markdown 渲染） */}
+      {hasOpened && (
+        <div className="nw-collapse" data-open={expanded ? 'true' : 'false'}>
+          <div className="nw-collapse-inner">
+            <div
+              className="pt-2.5 border-t space-y-2 text-xs nw-fade-in"
+              style={{ borderColor: 'var(--nw-border)' }}
             >
-              <span>前往官方仓库</span>
-              <ExternalLink size={11} />
-            </a>
-          )}
+              <div className="font-semibold" style={{ color: 'var(--nw-text)' }}>
+                更新说明
+              </div>
+              {loadingNotes ? (
+                <div className="space-y-1.5 py-1 animate-pulse">
+                  <div className="h-3 w-4/5 rounded" style={{ backgroundColor: 'var(--nw-surface)' }} />
+                  <div className="h-3 w-3/5 rounded" style={{ backgroundColor: 'var(--nw-surface)' }} />
+                </div>
+              ) : (
+                <ReleaseNotesView text={resolvedNotes} />
+              )}
+
+              {resolvedRepoUrl && (
+                <a
+                  href={resolvedRepoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center gap-1 underline underline-offset-4"
+                  style={{ color: 'var(--nw-muted)' }}
+                >
+                  <span>前往官方仓库</span>
+                  <ExternalLink size={11} />
+                </a>
+              )}
+            </div>
+          </div>
         </div>
       )}
     </article>

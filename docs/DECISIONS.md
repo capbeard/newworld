@@ -206,3 +206,9 @@
 - 秀儿按源过滤：`"自荐"` 放回全局 `adKeywords` 保护默认四源（0 命中）；`tg-jianjiao`（`pureAdFilterOnly`）修正「无广告/去广告/跳过视频广告」误杀并增加 1 页 `?before=` 翻页兜底，稳定产出 20 条干净内容。
 - 站内引导弹窗与兼容路由：设置页三套新手引导改为站内 `OnboardingModal` 弹窗（移除全部 `/guides/` 外跳链接，零首访强弹）；旧 `/me` 默认重定向至 `/settings`（带 `filter=updatable|downloaded` 跳 `/favorites`）；本地存储启动主动清除残留 `t.me` / `telegram` 自定义源。
 - 统一可更新卡片与精简排序：抽取 `DockerCard.tsx` 与 `SelfhostHub` / `FavoritesPanel` 共用；`AppCard` / `DockerCard` 统一使用金色 `可更新` 胶囊与 `已下载 vX → 最新 vY` 对比行；收藏页直接按统一卡片格式渲染（可更新置顶 + 收藏时间倒序）；应用页删除 `按热度 / 按时间` 切换按钮；`sw.js` 升级至 `nw-cache-v33`。
+
+## 2026-12-20 (v4.3.0)：UI 美化与性能优化（对比度/平滑展开/暖金锚点/JSON 拆离/图片缓存）
+
+- UI 美化：浅色模式 `--nw-muted` 加深至 `#525c6e`、`--nw-gold` 加深至 `#a6741b` 提升强光可读性；新增原生 CSS Grid `.nw-collapse` 平滑展开过渡（兼容 `prefers-reduced-motion`）；收藏页待更新卡片增加 `.nw-card-updatable` 3px 暖金左侧强调条。
+- 数据拆离与按需加载：管线 `writeCatalogWithSplitNotes` 保留全量 `ios/android/docker.json` 兼容，同步产出紧凑 `*-index.json`（总首屏 `628.2KB → 278.1KB`，减重 **56%**）与规范化 `*-notes.json` 字典；前端与 `AppLayout.astro` 全局徽章检查全部改拉 `*-index.json`，点击展开卡片时通过 `fetchReleaseNotesForItem` 按需懒加载并内存缓存（并发去重）。
+- SW 缓存升级：`sw.js` 升级 `nw-cache-v34` 预缓存 `*-index.json`，新增 `nw-img-v1` 有限容量（`120` 条 FIFO）跨源图标/头像缓存（纯前端 Cache API，不触碰服务端代理红线）。

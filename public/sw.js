@@ -1,4 +1,6 @@
-const CACHE_NAME = 'nw-cache-v33';
+const CACHE_NAME = 'nw-cache-v34';
+const IMG_CACHE_NAME = 'nw-img-v1';
+const MAX_IMG_ENTRIES = 120;
 const APP_SHELL = [
   '/',
   '/apps',
@@ -15,10 +17,23 @@ const APP_SHELL = [
   '/data/config/site.json',
   '/data/feed/sources.json',
   '/data/feed/latest.json',
-  '/data/apps/ios.json',
-  '/data/apps/android.json',
-  '/data/apps/docker.json'
+  '/data/apps/ios-index.json',
+  '/data/apps/android-index.json',
+  '/data/apps/docker-index.json'
 ];
+
+async function trimImageCache(cache, maxEntries) {
+  try {
+    const keys = await cache.keys();
+    if (keys.length <= maxEntries) return;
+    const excess = keys.length - maxEntries;
+    for (let i = 0; i < excess; i++) {
+      await cache.delete(keys[i]);
+    }
+  } catch {
+    // ignore trim errors
+  }
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -31,7 +46,11 @@ self.addEventListener('activate', (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_NAME && key !== IMG_CACHE_NAME)
+            .map((key) => caches.delete(key))
+        )
       )
       .then(() => self.clients.claim())
   );
@@ -56,6 +75,31 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+
+  // 有限容量图标与外链头像缓存（纯前端 Cache API，不经服务端代理）
+  if (
+    request.destination === 'image' &&
+    url.protocol === 'https:' &&
+    !(url.origin === self.location.origin && url.pathname.startsWith('/icons/'))
+  ) {
+    event.respondWith(
+      caches.open(IMG_CACHE_NAME).then((cache) =>
+        cache.match(request).then((cached) => {
+          const networkPromise = fetch(request)
+            .then((response) => {
+              if (response && (response.ok || response.type === 'opaque')) {
+                cache.put(request, response.clone()).then(() => trimImageCache(cache, MAX_IMG_ENTRIES));
+              }
+              return response;
+            })
+            .catch(() => cached);
+          return cached || networkPromise;
+        })
+      )
+    );
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
 
   // HTML 导航强制 Network-First，避免旧 HTML 引用已淘汰的 hashed JS

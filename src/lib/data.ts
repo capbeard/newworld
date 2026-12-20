@@ -29,7 +29,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandRight: '世界',
   slogan: '推开门，就是新世界',
   curatorName: 'capbeard',
-  appVersion: '4.2.0',
+  appVersion: '4.3.0',
   repoUrl: 'https://github.com/capbeard/newworld',
   telegramChannelUrl: '',
   telegramFeedbackUrl: '',
@@ -521,13 +521,63 @@ export function deriveGitHubOwner(rawUrl?: string): string | undefined {
   return match?.[1];
 }
 
+type NotesScope = 'ios' | 'android' | 'docker';
+const releaseNotesCache: Partial<Record<NotesScope, Record<string, string>>> = {};
+const releaseNotesInflight: Partial<Record<NotesScope, Promise<Record<string, string>>>> = {};
+
+function clearReleaseNotesCache(scope: NotesScope): void {
+  delete releaseNotesCache[scope];
+  delete releaseNotesInflight[scope];
+}
+
+export async function fetchReleaseNotesForItem(
+  scope: NotesScope,
+  canonicalId: string
+): Promise<string | undefined> {
+  if (!canonicalId) return undefined;
+  const lookupNote = (dict: Record<string, string>): string | undefined =>
+    dict[canonicalId] || dict[canonicalId.replace(/^(ios|android|docker):/, '')];
+
+  const cached = releaseNotesCache[scope];
+  if (cached) return lookupNote(cached);
+
+  let pending = releaseNotesInflight[scope];
+  if (!pending) {
+    pending = fetchJsonWithTimeout<{ notes?: Record<string, unknown> }>(`apps/${scope}-notes.json`)
+      .then((res) => {
+        const dict: Record<string, string> = {};
+        if (res?.notes && typeof res.notes === 'object') {
+          for (const [k, v] of Object.entries(res.notes)) {
+            if (typeof v === 'string' && v.trim()) dict[k] = v.trim();
+          }
+        }
+        releaseNotesCache[scope] = dict;
+        return dict;
+      })
+      .catch(() => ({}))
+      .finally(() => {
+        delete releaseNotesInflight[scope];
+      });
+    releaseNotesInflight[scope] = pending;
+  }
+  const resolved = await pending;
+  return lookupNote(resolved);
+}
+
 async function fetchPlatformApps(
   platform: 'ios' | 'android',
   bypassCache = false
 ): Promise<AppsResponse> {
-  const relPath = platform === 'android' ? 'apps/android.json' : 'apps/ios.json';
+  if (bypassCache) clearReleaseNotesCache(platform);
+  const indexPath = platform === 'android' ? 'apps/android-index.json' : 'apps/ios-index.json';
+  const fallbackPath = platform === 'android' ? 'apps/android.json' : 'apps/ios.json';
   const label = platform === 'android' ? '安卓应用' : 'iOS 应用';
-  const raw = await fetchJsonWithTimeout<unknown>(relPath, { bypassCache });
+  let raw: unknown;
+  try {
+    raw = await fetchJsonWithTimeout<unknown>(indexPath, { bypassCache });
+  } catch {
+    raw = await fetchJsonWithTimeout<unknown>(fallbackPath, { bypassCache });
+  }
   assertCompatibleList(raw, label);
 
   const items: AppEntry[] = raw.items
@@ -574,6 +624,10 @@ async function fetchPlatformApps(
         iconUrl: sanitizeHttpsUrl(typeof item.iconUrl === 'string' ? item.iconUrl : undefined),
         summary,
         releaseNotes,
+        hasReleaseNotes:
+          typeof item.hasReleaseNotes === 'boolean'
+            ? item.hasReleaseNotes
+            : Boolean(releaseNotes),
         category: classifyAppCategory(name, summary, item.category),
         featured: platform === 'ios' ? Boolean(item.featured) : false,
         isOfficial,
@@ -822,6 +876,10 @@ function normalizeDockerProject(raw: Record<string, unknown>): DockerProject {
       typeof raw.isOfficialImage === 'boolean' ? raw.isOfficialImage : undefined,
     latestVersion: typeof raw.latestVersion === 'string' ? raw.latestVersion : undefined,
     releaseNotes,
+    hasReleaseNotes:
+      typeof raw.hasReleaseNotes === 'boolean'
+        ? raw.hasReleaseNotes
+        : Boolean(releaseNotes),
     releasePublishedAt,
     hardware: typeof raw.hardware === 'string' && raw.hardware ? raw.hardware : undefined,
     compose: typeof raw.compose === 'string' && raw.compose ? raw.compose : undefined,
@@ -841,11 +899,16 @@ function normalizeDockerProject(raw: Record<string, unknown>): DockerProject {
 }
 
 export async function fetchDockerProjects(bypassCache = false): Promise<DockerProjectsResponse> {
+  if (bypassCache) clearReleaseNotesCache('docker');
   let raw: unknown;
   try {
-    raw = await fetchJsonWithTimeout<unknown>('apps/docker.json', { bypassCache });
+    raw = await fetchJsonWithTimeout<unknown>('apps/docker-index.json', { bypassCache });
   } catch {
-    raw = await fetchJsonWithTimeout<unknown>('projects/docker.json', { bypassCache });
+    try {
+      raw = await fetchJsonWithTimeout<unknown>('apps/docker.json', { bypassCache });
+    } catch {
+      raw = await fetchJsonWithTimeout<unknown>('projects/docker.json', { bypassCache });
+    }
   }
   assertCompatibleList(raw, '私服容器');
 

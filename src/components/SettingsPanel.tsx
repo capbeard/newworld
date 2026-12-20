@@ -334,7 +334,7 @@ export default function SettingsPanel() {
     setCheckingUpdate(true);
     try {
       const currentVer =
-        document.body?.getAttribute('data-app-version') || siteConfig?.appVersion || '4.2.0';
+        document.body?.getAttribute('data-app-version') || siteConfig?.appVersion || '4.3.0';
       const latest = await fetchJsonWithTimeout<SiteConfig>('config/site.json', {
         bypassCache: true
       });
@@ -371,7 +371,7 @@ export default function SettingsPanel() {
     return `当前：${activeMirrorObj?.name || '自动镜像'}（自动择优）`;
   }, [mirrorTesting, prefs.mirror, activeMirrorObj]);
 
-  const appVersion = siteConfig?.appVersion || '4.2.0';
+  const appVersion = siteConfig?.appVersion || '4.3.0';
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig?.repoUrl);
   const safeGroupUrl = sanitizeHttpsUrl(
     siteConfig?.telegramGroupUrl || siteConfig?.telegramFeedbackUrl

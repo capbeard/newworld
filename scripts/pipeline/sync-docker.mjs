@@ -7,7 +7,7 @@ import {
   fetchGitHubLatestReleaseOnly,
   readJsonSafe,
   stripEmoji,
-  writeJsonPretty
+  writeCatalogWithSplitNotes
 } from './lib.mjs';
 
 async function main() {
@@ -158,7 +158,7 @@ async function main() {
     items: nextItems
   };
 
-  await writeJsonPretty(targetAppsDocker, payload);
+  await writeCatalogWithSplitNotes(targetAppsDocker, payload);
 
   console.log(
     `[sync-docker] wrote ${nextItems.length} containers (GitHub stars synced: ${ghSynced}, Docker Hub pulls synced: ${hubSynced}, releases refreshed: ${relRefreshed}/${relCalls})`

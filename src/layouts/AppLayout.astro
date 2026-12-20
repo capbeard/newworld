@@ -447,9 +447,9 @@ const navItems = [
             });
 
             Promise.all([
-              needIos ? fetchBadgeCatalog('apps/ios.json', 'ios') : Promise.resolve({}),
-              needAndroid ? fetchBadgeCatalog('apps/android.json', 'android') : Promise.resolve({}),
-              needDocker ? fetchBadgeCatalog('apps/docker.json', 'docker') : Promise.resolve({})
+              needIos ? fetchBadgeCatalog('apps/ios-index.json', 'ios') : Promise.resolve({}),
+              needAndroid ? fetchBadgeCatalog('apps/android-index.json', 'android') : Promise.resolve({}),
+              needDocker ? fetchBadgeCatalog('apps/docker-index.json', 'docker') : Promise.resolve({})
             ]).then(function (maps) {
               var merged = Object.assign({}, maps[0], maps[1], maps[2]);
               if (Object.keys(merged).length === 0) return;

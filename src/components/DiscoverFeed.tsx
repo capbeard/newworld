@@ -662,13 +662,17 @@ export default function DiscoverFeed() {
                       {item.title}
                     </h2>
 
-                    {isExpanded && fullBody && (
-                      <p
-                        className="text-xs leading-relaxed whitespace-pre-line pt-0.5"
-                        style={{ color: 'var(--nw-muted)' }}
-                      >
-                        {fullBody}
-                      </p>
+                    {fullBody && (
+                      <div className="nw-collapse" data-open={isExpanded ? 'true' : 'false'}>
+                        <div className="nw-collapse-inner">
+                          <p
+                            className="text-xs leading-relaxed whitespace-pre-line pt-0.5"
+                            style={{ color: 'var(--nw-muted)' }}
+                          >
+                            {fullBody}
+                          </p>
+                        </div>
+                      </div>
                     )}
 
                     <div

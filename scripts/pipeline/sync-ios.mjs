@@ -11,7 +11,7 @@ import {
   readJsonSafe,
   sleep,
   stripEmoji,
-  writeJsonPretty
+  writeCatalogWithSplitNotes
 } from './lib.mjs';
 
 function isSafeHttpsGitHubUrl(url) {
@@ -324,7 +324,7 @@ async function main() {
     finalItems.push(rest);
   }
 
-  await writeJsonPretty(iosPath, {
+  await writeCatalogWithSplitNotes(iosPath, {
     version: 3,
     updatedAt: nowIso,
     items: finalItems

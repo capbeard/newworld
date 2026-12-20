@@ -172,6 +172,7 @@ export interface AppEntry {
   iconUrl?: string;
   summary: string;
   releaseNotes?: string;
+  hasReleaseNotes?: boolean;
   category: AppCategory;
   featured: boolean;
   isOfficial?: boolean;
@@ -231,6 +232,7 @@ export interface DockerProject {
   isOfficialImage?: boolean;
   latestVersion?: string;
   releaseNotes?: string;
+  hasReleaseNotes?: boolean;
   releasePublishedAt?: string;
   hardware?: string;
   compose?: string;

@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Bookmark, Copy, ExternalLink, ShieldCheck } from 'lucide-react';
-import { deriveDockerHubUrl, deriveGitHubOwner } from '@/lib/data';
+import { deriveDockerHubUrl, deriveGitHubOwner, fetchReleaseNotesForItem } from '@/lib/data';
 import { formatDockerPulls } from '@/lib/format';
 import { compareVersions } from '@/lib/mirror';
 import { formatRelativeTime } from '@/lib/time';
@@ -60,6 +60,31 @@ export default function DockerCard({
   onCopy
 }: Props) {
   const [iconFailed, setIconFailed] = useState(false);
+  const [hasOpened, setHasOpened] = useState(isExpanded);
+  const [lazyNotes, setLazyNotes] = useState<string | undefined>(undefined);
+  const [loadingNotes, setLoadingNotes] = useState(false);
+
+  const resolvedNotes = project.releaseNotes || lazyNotes;
+
+  useEffect(() => {
+    if (isExpanded) setHasOpened(true);
+  }, [isExpanded]);
+
+  useEffect(() => {
+    if (!isExpanded || resolvedNotes || !project.hasReleaseNotes) return;
+    let active = true;
+    setLoadingNotes(true);
+    void fetchReleaseNotesForItem('docker', project.canonicalId)
+      .then((text) => {
+        if (active && text) setLazyNotes(text);
+      })
+      .finally(() => {
+        if (active) setLoadingNotes(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [isExpanded, resolvedNotes, project.hasReleaseNotes, project.canonicalId]);
 
   const safeRepoUrl = sanitizeHttpsUrl(project.githubRepo || project.repoUrl);
   const owner = project.author || deriveGitHubOwner(safeRepoUrl);
@@ -122,7 +147,9 @@ export default function DockerCard({
         }
         onToggleExpand();
       }}
-      className="nw-card nw-card-press border p-4 space-y-2.5 cursor-pointer"
+      className={`nw-card nw-card-press border p-4 space-y-2.5 cursor-pointer ${
+        showDownloadedBanner && hasUpdate ? 'nw-card-updatable' : ''
+      }`}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-start gap-2.5 min-w-0 flex-1">
@@ -317,148 +344,159 @@ export default function DockerCard({
         </button>
       </div>
 
-      {/* 展开详情：更新说明优先，其后 AI 部署词 / Compose / 避坑 */}
-      {isExpanded && (
-        <div
-          className="pt-3 border-t space-y-3"
-          style={{ borderColor: 'var(--nw-border)' }}
-        >
-          <div className="space-y-1.5 text-xs">
-            <div className="font-semibold" style={{ color: 'var(--nw-text)' }}>
-              最新更新说明
-            </div>
-            <ReleaseNotesView text={project.releaseNotes} />
-            <div className="flex items-center gap-3 flex-wrap pt-0.5">
-              {safeRepoUrl && (
-                <a
-                  href={safeRepoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 underline underline-offset-4"
-                  style={{ color: 'var(--nw-muted)' }}
-                >
-                  <span>GitHub 仓库</span>
-                  <ExternalLink size={11} />
-                </a>
-              )}
-              {safeDockerHubUrl && (
-                <a
-                  href={safeDockerHubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 underline underline-offset-4"
-                  style={{ color: 'var(--nw-muted)' }}
-                >
-                  <span>Docker Hub</span>
-                  <ExternalLink size={11} />
-                </a>
-              )}
-            </div>
-          </div>
-
-          <div
-            className="p-3 rounded-xl border space-y-1.5"
-            style={{
-              backgroundColor: 'var(--nw-surface)',
-              borderColor: 'var(--nw-border)'
-            }}
-          >
-            <div className="flex items-center justify-between gap-2 text-xs">
-              <span className="font-semibold">AI 一句话部署词</span>
-              <button
-                type="button"
-                onClick={() => onCopy(project.aiPrompt, `已复制 ${project.name} AI 提示词`)}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded border text-xs shrink-0"
-                style={{
-                  borderColor: 'var(--nw-border)',
-                  color: 'var(--nw-text)'
-                }}
-              >
-                <Copy size={11} />
-                <span>复制</span>
-              </button>
-            </div>
-            <p className="text-xs leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
-              {project.aiPrompt}
-            </p>
-          </div>
-
-          <div
-            className="flex flex-wrap items-center gap-1.5 text-[11px]"
-            style={{ color: 'var(--nw-muted)' }}
-          >
-            <span
-              className="px-2 py-0.5 rounded border"
+      {/* 展开详情：平滑过渡 + 按需懒加载更新说明，其后 AI 部署词 / Compose / 避坑 */}
+      {hasOpened && (
+        <div className="nw-collapse" data-open={isExpanded ? 'true' : 'false'}>
+          <div className="nw-collapse-inner">
+            <div
+              className="pt-3 border-t space-y-3 nw-fade-in"
               style={{ borderColor: 'var(--nw-border)' }}
             >
-              难度：{DIFFICULTY_LABELS[project.difficulty]}
-            </span>
-            {project.hardware && (
-              <span
-                className="px-2 py-0.5 rounded border"
-                style={{ borderColor: 'var(--nw-border)' }}
-              >
-                硬件：{project.hardware}
-              </span>
-            )}
-            {project.dockerImage && (
-              <span
-                className="px-2 py-0.5 rounded border font-mono truncate max-w-full"
-                style={{ borderColor: 'var(--nw-border)' }}
-              >
-                {project.dockerImage}
-              </span>
-            )}
-          </div>
-
-          {project.compose && (
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-medium">docker-compose.yml</span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    onCopy(project.compose!, `已复制 ${project.name} Compose 配置`)
-                  }
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-medium"
-                  style={{
-                    backgroundColor: 'var(--nw-surface)',
-                    borderColor: 'var(--nw-border)',
-                    color: 'var(--nw-text)'
-                  }}
-                >
-                  <Copy size={12} />
-                  <span>复制 Compose</span>
-                </button>
+              <div className="space-y-1.5 text-xs">
+                <div className="font-semibold" style={{ color: 'var(--nw-text)' }}>
+                  最新更新说明
+                </div>
+                {loadingNotes ? (
+                  <div className="space-y-1.5 py-1 animate-pulse">
+                    <div className="h-3 w-4/5 rounded" style={{ backgroundColor: 'var(--nw-surface)' }} />
+                    <div className="h-3 w-3/5 rounded" style={{ backgroundColor: 'var(--nw-surface)' }} />
+                  </div>
+                ) : (
+                  <ReleaseNotesView text={resolvedNotes} />
+                )}
+                <div className="flex items-center gap-3 flex-wrap pt-0.5">
+                  {safeRepoUrl && (
+                    <a
+                      href={safeRepoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 underline underline-offset-4"
+                      style={{ color: 'var(--nw-muted)' }}
+                    >
+                      <span>GitHub 仓库</span>
+                      <ExternalLink size={11} />
+                    </a>
+                  )}
+                  {safeDockerHubUrl && (
+                    <a
+                      href={safeDockerHubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 underline underline-offset-4"
+                      style={{ color: 'var(--nw-muted)' }}
+                    >
+                      <span>Docker Hub</span>
+                      <ExternalLink size={11} />
+                    </a>
+                  )}
+                </div>
               </div>
-              <pre
-                className="p-3 rounded-xl border text-xs overflow-x-auto font-mono leading-relaxed"
+
+              <div
+                className="p-3 rounded-xl border space-y-1.5"
                 style={{
-                  backgroundColor: 'var(--nw-bg)',
-                  borderColor: 'var(--nw-border)',
-                  color: 'var(--nw-muted)'
+                  backgroundColor: 'var(--nw-surface)',
+                  borderColor: 'var(--nw-border)'
                 }}
               >
-                {project.compose}
-              </pre>
-            </div>
-          )}
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-semibold">AI 一句话部署词</span>
+                  <button
+                    type="button"
+                    onClick={() => onCopy(project.aiPrompt, `已复制 ${project.name} AI 提示词`)}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded border text-xs shrink-0"
+                    style={{
+                      borderColor: 'var(--nw-border)',
+                      color: 'var(--nw-text)'
+                    }}
+                  >
+                    <Copy size={11} />
+                    <span>复制</span>
+                  </button>
+                </div>
+                <p className="text-xs leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
+                  {project.aiPrompt}
+                </p>
+              </div>
 
-          {project.pitfalls && project.pitfalls.length > 0 && (
-            <div className="space-y-1">
-              <div className="text-xs font-medium">避坑清单</div>
-              <ul
-                className="list-disc pl-4 space-y-1 text-xs"
+              <div
+                className="flex flex-wrap items-center gap-1.5 text-[11px]"
                 style={{ color: 'var(--nw-muted)' }}
               >
-                {project.pitfalls.map((tip, idx) => (
-                  <li key={idx} className="leading-relaxed">
-                    {tip}
-                  </li>
-                ))}
-              </ul>
+                <span
+                  className="px-2 py-0.5 rounded border"
+                  style={{ borderColor: 'var(--nw-border)' }}
+                >
+                  难度：{DIFFICULTY_LABELS[project.difficulty]}
+                </span>
+                {project.hardware && (
+                  <span
+                    className="px-2 py-0.5 rounded border"
+                    style={{ borderColor: 'var(--nw-border)' }}
+                  >
+                    硬件：{project.hardware}
+                  </span>
+                )}
+                {project.dockerImage && (
+                  <span
+                    className="px-2 py-0.5 rounded border font-mono truncate max-w-full"
+                    style={{ borderColor: 'var(--nw-border)' }}
+                  >
+                    {project.dockerImage}
+                  </span>
+                )}
+              </div>
+
+              {project.compose && (
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-medium">docker-compose.yml</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onCopy(project.compose!, `已复制 ${project.name} Compose 配置`)
+                      }
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-medium"
+                      style={{
+                        backgroundColor: 'var(--nw-surface)',
+                        borderColor: 'var(--nw-border)',
+                        color: 'var(--nw-text)'
+                      }}
+                    >
+                      <Copy size={12} />
+                      <span>复制 Compose</span>
+                    </button>
+                  </div>
+                  <pre
+                    className="p-3 rounded-xl border text-xs overflow-x-auto font-mono leading-relaxed"
+                    style={{
+                      backgroundColor: 'var(--nw-bg)',
+                      borderColor: 'var(--nw-border)',
+                      color: 'var(--nw-muted)'
+                    }}
+                  >
+                    {project.compose}
+                  </pre>
+                </div>
+              )}
+
+              {project.pitfalls && project.pitfalls.length > 0 && (
+                <div className="space-y-1">
+                  <div className="text-xs font-medium">避坑清单</div>
+                  <ul
+                    className="list-disc pl-4 space-y-1 text-xs"
+                    style={{ color: 'var(--nw-muted)' }}
+                  >
+                    {project.pitfalls.map((tip, idx) => (
+                      <li key={idx} className="leading-relaxed">
+                        {tip}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
-          )}
+          </div>
         </div>
       )}
     </article>
