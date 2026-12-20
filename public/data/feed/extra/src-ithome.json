@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T22:06:27.669Z",
+  "updatedAt": "2026-12-20T00:56:13.267Z",
   "sourceId": "src-ithome",
   "items": [
     {
@@ -20,7 +20,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 3100,
-      "publishedAt": "2026-12-19T22:06:31.696Z"
+      "publishedAt": "2026-12-20T00:56:16.997Z"
     },
     {
       "id": "src-ithome-e732d1804371",
@@ -39,7 +39,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 3000,
-      "publishedAt": "2026-12-19T22:06:31.696Z"
+      "publishedAt": "2026-12-20T00:56:16.997Z"
     },
     {
       "id": "src-ithome-f606272e888d",
@@ -58,7 +58,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2900,
-      "publishedAt": "2026-12-19T22:06:31.696Z"
+      "publishedAt": "2026-12-20T00:56:16.997Z"
     },
     {
       "id": "src-ithome-44fb8ff55d3d",
@@ -77,51 +77,13 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2800,
-      "publishedAt": "2026-12-19T22:06:31.696Z"
-    },
-    {
-      "id": "src-ithome-e519aa8e2eba",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 5,
-      "title": "检验全过程留痕：央视披露尊界 V800 调查细节，启用“一南一北”两大检验机构",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/385.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2700,
-      "publishedAt": "2026-12-19T22:06:31.696Z"
-    },
-    {
-      "id": "src-ithome-9fac53b5fb8f",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 6,
-      "title": "尊界汽车召回计划公布：支持免费上门取送车、制动系统终身质保等",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/398.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2600,
-      "publishedAt": "2026-12-19T22:06:31.696Z"
+      "publishedAt": "2026-12-20T00:56:16.997Z"
     },
     {
       "id": "src-ithome-0730d5ca1bf3",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 7,
+      "rank": 5,
       "title": "“男孩店内烧坏苹果 iPhone Duo 逃跑”登上热搜，店方已报警",
       "summary": "",
       "sources": [
@@ -133,33 +95,52 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2500,
-      "publishedAt": "2026-12-19T22:06:31.696Z"
+      "popularityScore": 2700,
+      "publishedAt": "2026-12-20T00:56:16.997Z"
     },
     {
-      "id": "src-ithome-f18d8d6e6e2c",
+      "id": "src-ithome-e519aa8e2eba",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 8,
-      "title": "极端情况可能造成制动踏板功能失效：江淮召回 25321 辆尊界汽车，涉 S800、V800、V680",
+      "rank": 6,
+      "title": "检验全过程留痕：央视披露尊界 V800 调查细节，启用“一南一北”两大检验机构",
       "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/381.htm"
+          "url": "https://www.ithome.com/1/044/385.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2400,
-      "publishedAt": "2026-12-19T22:06:31.696Z"
+      "popularityScore": 2600,
+      "publishedAt": "2026-12-20T00:56:16.997Z"
+    },
+    {
+      "id": "src-ithome-9fac53b5fb8f",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 7,
+      "title": "尊界汽车召回计划公布：支持免费上门取送车、制动系统终身质保等",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/398.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
+      "popularityScore": 2500,
+      "publishedAt": "2026-12-20T00:56:16.997Z"
     },
     {
       "id": "src-ithome-367a95956c9c",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 9,
+      "rank": 8,
       "title": "全新蔚来 ET5T 正式发布：租电 17.08 万元、整车购买 27.88 万元起，2027 年 4 月交付",
       "summary": "",
       "sources": [
@@ -171,33 +152,33 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2300,
-      "publishedAt": "2026-12-19T22:06:31.696Z"
+      "popularityScore": 2400,
+      "publishedAt": "2026-12-20T00:56:16.997Z"
     },
     {
-      "id": "src-ithome-d99f6ef2f1a3",
+      "id": "src-ithome-f18d8d6e6e2c",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 10,
-      "title": "中汽协会回应尊界 V800 刹车踏板总成支架断裂调查结果：吸取经验教训，做好消费者权益保障",
+      "rank": 9,
+      "title": "极端情况可能造成制动踏板功能失效：江淮召回 25321 辆尊界汽车，涉 S800、V800、V680",
       "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/383.htm"
+          "url": "https://www.ithome.com/1/044/381.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2200,
-      "publishedAt": "2026-12-19T22:06:31.696Z"
+      "popularityScore": 2300,
+      "publishedAt": "2026-12-20T00:56:16.997Z"
     },
     {
       "id": "src-ithome-98df9bec65ed",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 11,
+      "rank": 10,
       "title": "顺丰同城回应“王自如团队同城急送订单遭掉包”：同一地点两单同时取件导致错送、物品已找回",
       "summary": "",
       "sources": [
@@ -209,8 +190,27 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
+      "popularityScore": 2200,
+      "publishedAt": "2026-12-20T00:56:16.997Z"
+    },
+    {
+      "id": "src-ithome-d99f6ef2f1a3",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 11,
+      "title": "中汽协会回应尊界 V800 刹车踏板总成支架断裂调查结果：吸取经验教训，做好消费者权益保障",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/383.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
       "popularityScore": 2100,
-      "publishedAt": "2026-12-19T22:06:31.696Z"
+      "publishedAt": "2026-12-20T00:56:16.997Z"
     },
     {
       "id": "src-ithome-4a1a676c091b",
@@ -229,7 +229,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2000,
-      "publishedAt": "2026-12-19T22:06:31.696Z"
+      "publishedAt": "2026-12-20T00:56:16.997Z"
     }
   ]
 }

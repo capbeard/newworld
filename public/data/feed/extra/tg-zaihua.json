@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-19T22:06:27.669Z",
+  "updatedAt": "2026-12-20T00:56:13.267Z",
   "sourceId": "tg-zaihua",
   "items": [
     {
@@ -19,9 +19,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 19500,
-      "heatLabel": "19.5K",
-      "popularityScore": 19500,
+      "views": 19700,
+      "heatLabel": "19.7K",
+      "popularityScore": 19700,
       "publishedAt": "2026-12-18T17:24:26+00:00",
       "rank": 1
     },
@@ -40,9 +40,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 18000,
-      "heatLabel": "18K",
-      "popularityScore": 18000,
+      "views": 18300,
+      "heatLabel": "18.3K",
+      "popularityScore": 18300,
       "publishedAt": "2026-12-19T01:10:33+00:00",
       "rank": 2
     },
@@ -68,6 +68,27 @@
       "rank": 3
     },
     {
+      "id": "tg-zaihuapd-45881",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "ChatGPT Windows 桌面应用上线 Skydive，Plus 和 Business Standard 用户可限时免费试用每周一小时 ChatGPT 官方账号 12 月 18 日宣布，Skydive 登陆 ChatGPT Windows 桌面应用。 官方称，当天起向 Windows 和 Mac 上的 Plus 与 Business Standard 用户推送限时试用，每周最多 1 小时，免费且不占用套餐用量，截至明年 1 月 2 日。官方没有公布 Skydive 的具体功能。 ChatGPT…",
+      "summary": "",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45881"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceType": "telegram",
+      "views": 17600,
+      "heatLabel": "17.6K",
+      "popularityScore": 17600,
+      "publishedAt": "2026-12-19T06:32:18+00:00",
+      "rank": 4
+    },
+    {
       "id": "tg-zaihuapd-45868",
       "category": "news",
       "sourceId": "tg-zaihua",
@@ -87,27 +108,6 @@
       "heatLabel": "17.5K",
       "popularityScore": 17500,
       "publishedAt": "2026-12-18T16:29:15+00:00",
-      "rank": 4
-    },
-    {
-      "id": "tg-zaihuapd-45881",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "ChatGPT Windows 桌面应用上线 Skydive，Plus 和 Business Standard 用户可限时免费试用每周一小时 ChatGPT 官方账号 12 月 18 日宣布，Skydive 登陆 ChatGPT Windows 桌面应用。 官方称，当天起向 Windows 和 Mac 上的 Plus 与 Business Standard 用户推送限时试用，每周最多 1 小时，免费且不占用套餐用量，截至明年 1 月 2 日。官方没有公布 Skydive 的具体功能。 ChatGPT…",
-      "summary": "",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45881"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
-      "sourceType": "telegram",
-      "views": 17100,
-      "heatLabel": "17.1K",
-      "popularityScore": 17100,
-      "publishedAt": "2026-12-19T06:32:18+00:00",
       "rank": 5
     },
     {
@@ -126,11 +126,32 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 16900,
-      "heatLabel": "16.9K",
-      "popularityScore": 16900,
+      "views": 17200,
+      "heatLabel": "17.2K",
+      "popularityScore": 17200,
       "publishedAt": "2026-12-19T02:45:55+00:00",
       "rank": 6
+    },
+    {
+      "id": "tg-zaihuapd-45882",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "三部门联合调查组发布“尊界 V800 事件”调查结果：制动踏板“结构强度设计”存在问题，江淮将依法召回 今天，工业和信息化部、中央网信办、市场监管总局联合成立的调查组公布了“尊界 V800 事件”的调查结果。结果显示，制动踏板“结构强度设计”存在问题，是导致此次断裂的原因。 江淮汽车已对相关制动踏板总成支架进行了设计改进和试验验证，制定了尊界V800等车型召回方案，将履行召回法定义务。 人民日报 更新：江淮汽车称诚恳接受调查结论，立即启动召回工作。",
+      "summary": "",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45882"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceType": "telegram",
+      "views": 16800,
+      "heatLabel": "16.8K",
+      "popularityScore": 16800,
+      "publishedAt": "2026-12-19T09:00:17+00:00",
+      "rank": 7
     },
     {
       "id": "tg-zaihuapd-45867",
@@ -152,27 +173,6 @@
       "heatLabel": "16.6K",
       "popularityScore": 16600,
       "publishedAt": "2026-12-18T16:03:55+00:00",
-      "rank": 7
-    },
-    {
-      "id": "tg-zaihuapd-45882",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "三部门联合调查组发布“尊界 V800 事件”调查结果：制动踏板“结构强度设计”存在问题，江淮将依法召回 今天，工业和信息化部、中央网信办、市场监管总局联合成立的调查组公布了“尊界 V800 事件”的调查结果。结果显示，制动踏板“结构强度设计”存在问题，是导致此次断裂的原因。 江淮汽车已对相关制动踏板总成支架进行了设计改进和试验验证，制定了尊界V800等车型召回方案，将履行召回法定义务。 人民日报 更新：江淮汽车称诚恳接受调查结论，立即启动召回工作。",
-      "summary": "",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45882"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
-      "sourceType": "telegram",
-      "views": 16200,
-      "heatLabel": "16.2K",
-      "popularityScore": 16200,
-      "publishedAt": "2026-12-19T09:00:17+00:00",
       "rank": 8
     },
     {
@@ -191,9 +191,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 16100,
-      "heatLabel": "16.1K",
-      "popularityScore": 16100,
+      "views": 16500,
+      "heatLabel": "16.5K",
+      "popularityScore": 16500,
       "publishedAt": "2026-12-19T06:25:29+00:00",
       "rank": 9
     },
@@ -213,9 +213,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 16000,
-      "heatLabel": "16K",
-      "popularityScore": 16000,
+      "views": 16400,
+      "heatLabel": "16.4K",
+      "popularityScore": 16400,
       "publishedAt": "2026-12-19T05:44:48+00:00",
       "rank": 10
     },
@@ -235,9 +235,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 16000,
-      "heatLabel": "16K",
-      "popularityScore": 16000,
+      "views": 16400,
+      "heatLabel": "16.4K",
+      "popularityScore": 16400,
       "publishedAt": "2026-12-19T03:34:02+00:00",
       "rank": 11
     },
@@ -257,9 +257,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 15700,
-      "heatLabel": "15.7K",
-      "popularityScore": 15700,
+      "views": 16200,
+      "heatLabel": "16.2K",
+      "popularityScore": 16200,
       "publishedAt": "2026-12-19T05:34:55+00:00",
       "rank": 12
     },
@@ -279,33 +279,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 15700,
-      "heatLabel": "15.7K",
-      "popularityScore": 15700,
+      "views": 16100,
+      "heatLabel": "16.1K",
+      "popularityScore": 16100,
       "publishedAt": "2026-12-19T04:18:55+00:00",
       "rank": 13
-    },
-    {
-      "id": "tg-zaihuapd-45877",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "苹果将 iPhone 6s Plus 和 iPhone XS Max 列入过时产品名单",
-      "summary": "苹果 12 月 17 日更新支持文档，把 iPhone 6s Plus 和 iPhone XS Max 列入过时（Obsolete）产品名单，不再提供硬件维修，也不再向服务商供应维修部件。\n\n按苹果的规则，产品停售五年后进入复古名单，七年后进入过时名单。尺寸较小的 iPhone ",
-      "detail": "苹果 12 月 17 日更新支持文档，把 iPhone 6s Plus 和 iPhone XS Max 列入过时（Obsolete）产品名单，不再提供硬件维修，也不再向服务商供应维修部件。\n\n按苹果的规则，产品停售五年后进入复古名单，七年后进入过时名单。尺寸较小的 iPhone 6s 和 iPhone XS 因销售时间更长，目前仍在复古名单上，苹果门店和授权服务商在有配件时仍可维修。\n\nMacRumors",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45877"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
-      "sourceType": "telegram",
-      "views": 15400,
-      "heatLabel": "15.4K",
-      "popularityScore": 15400,
-      "publishedAt": "2026-12-19T05:03:55+00:00",
-      "rank": 14
     },
     {
       "id": "tg-zaihuapd-45884",
@@ -323,10 +301,32 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 15100,
-      "heatLabel": "15.1K",
-      "popularityScore": 15100,
+      "views": 15900,
+      "heatLabel": "15.9K",
+      "popularityScore": 15900,
       "publishedAt": "2026-12-19T10:32:29+00:00",
+      "rank": 14
+    },
+    {
+      "id": "tg-zaihuapd-45877",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "苹果将 iPhone 6s Plus 和 iPhone XS Max 列入过时产品名单",
+      "summary": "苹果 12 月 17 日更新支持文档，把 iPhone 6s Plus 和 iPhone XS Max 列入过时（Obsolete）产品名单，不再提供硬件维修，也不再向服务商供应维修部件。\n\n按苹果的规则，产品停售五年后进入复古名单，七年后进入过时名单。尺寸较小的 iPhone ",
+      "detail": "苹果 12 月 17 日更新支持文档，把 iPhone 6s Plus 和 iPhone XS Max 列入过时（Obsolete）产品名单，不再提供硬件维修，也不再向服务商供应维修部件。\n\n按苹果的规则，产品停售五年后进入复古名单，七年后进入过时名单。尺寸较小的 iPhone 6s 和 iPhone XS 因销售时间更长，目前仍在复古名单上，苹果门店和授权服务商在有配件时仍可维修。\n\nMacRumors",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45877"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceType": "telegram",
+      "views": 15900,
+      "heatLabel": "15.9K",
+      "popularityScore": 15900,
+      "publishedAt": "2026-12-19T05:03:55+00:00",
       "rank": 15
     },
     {
@@ -345,9 +345,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 14200,
-      "heatLabel": "14.2K",
-      "popularityScore": 14200,
+      "views": 15100,
+      "heatLabel": "15.1K",
+      "popularityScore": 15100,
       "publishedAt": "2026-12-19T11:44:57+00:00",
       "rank": 16
     },
@@ -367,9 +367,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 14100,
-      "heatLabel": "14.1K",
-      "popularityScore": 14100,
+      "views": 14800,
+      "heatLabel": "14.8K",
+      "popularityScore": 14800,
       "publishedAt": "2026-12-19T10:20:56+00:00",
       "rank": 17
     },
@@ -389,9 +389,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 12400,
-      "heatLabel": "12.4K",
-      "popularityScore": 12400,
+      "views": 13600,
+      "heatLabel": "13.6K",
+      "popularityScore": 13600,
       "publishedAt": "2026-12-19T13:16:42+00:00",
       "rank": 18
     },
@@ -411,9 +411,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 11400,
-      "heatLabel": "11.4K",
-      "popularityScore": 11400,
+      "views": 13000,
+      "heatLabel": "13K",
+      "popularityScore": 13000,
       "publishedAt": "2026-12-19T14:17:54+00:00",
       "rank": 19
     },
@@ -432,9 +432,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 10300,
-      "heatLabel": "10.3K",
-      "popularityScore": 10300,
+      "views": 12400,
+      "heatLabel": "12.4K",
+      "popularityScore": 12400,
       "publishedAt": "2026-12-19T14:51:06+00:00",
       "rank": 20
     }
