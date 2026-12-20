@@ -1,27 +1,27 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T13:17:59.832Z",
+  "updatedAt": "2026-12-20T18:21:40.564Z",
   "sourceId": "tg-zaihua",
   "items": [
     {
-      "id": "tg-zaihuapd-45882",
+      "id": "tg-zaihuapd-45888",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "三部门联合调查组发布“尊界 V800 事件”调查结果：制动踏板“结构强度设计”存在问题，江淮将依法召回 今天，工业和信息化部、中央网信办、市场监管总局联合成立的调查组公布了“尊界 V800 事件”的调查结果。结果显示，制动踏板“结构强度设计”存在问题，是导致此次断裂的原因。 江淮汽车已对相关制动踏板总成支架进行了设计改进和试验验证，制定了尊界V800等车型召回方案，将履行召回法定义务。 人民日报 更新：江淮汽车称诚恳接受调查结论，立即启动召回工作。",
-      "summary": "",
+      "title": "TrendForce：翻新内存手机渗透率明年或达 9% TrendForce 预计，手机市场翻新内存渗透率将从 2026 年的约 3%—4%升至 2027 年的 7%—9%",
+      "summary": "内存合约价持续上涨，促使手机品牌在入门及低价机型中采用成本较低的翻新内存，现阶段主要用于售价低于 1299 元的 4G 手机。 TrendForce 指出，翻新内存的采购和质量一致性存在不确定性，可能影响产品可靠性、缩短设备寿命，并增加售后成本。 TrendForce",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45882"
+          "url": "https://t.me/zaihuapd/45888"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 20000,
-      "heatLabel": "20K",
-      "popularityScore": 20000,
-      "publishedAt": "2026-12-19T09:00:17+00:00",
+      "views": 20200,
+      "heatLabel": "20.2K",
+      "popularityScore": 20200,
+      "publishedAt": "2026-12-19T14:51:06+00:00",
       "rank": 1
     },
     {
@@ -38,54 +38,55 @@
           "url": "https://t.me/zaihuapd/45885"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 19300,
-      "heatLabel": "19.3K",
-      "popularityScore": 19300,
+      "views": 20100,
+      "heatLabel": "20.1K",
+      "popularityScore": 20100,
       "publishedAt": "2026-12-19T11:44:57+00:00",
       "rank": 2
     },
     {
-      "id": "tg-zaihuapd-45888",
+      "id": "tg-zaihuapd-45882",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "TrendForce：翻新内存手机渗透率明年或达 9% TrendForce 预计，手机市场翻新内存渗透率将从 2026 年的约 3%—4%升至 2027 年的 7%—9%",
-      "summary": "内存合约价持续上涨，促使手机品牌在入门及低价机型中采用成本较低的翻新内存，现阶段主要用于售价低于 1299 元的 4G 手机。 TrendForce 指出，翻新内存的采购和质量一致性存在不确定性，可能影响产品可靠性、缩短设备寿命，并增加售后成本。 TrendForce",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45888"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
-      "sourceType": "telegram",
-      "views": 19200,
-      "heatLabel": "19.2K",
-      "popularityScore": 19200,
-      "publishedAt": "2026-12-19T14:51:06+00:00",
-      "rank": 3
-    },
-    {
-      "id": "tg-zaihuapd-45881",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "ChatGPT Windows 桌面应用上线 Skydive，Plus 和 Business Standard 用户可限时免费试用每周一小时 ChatGPT 官方账号 12 月 18 日宣布，Skydive 登陆 ChatGPT Windows 桌面应用。 官方称，当天起向 Windows 和 Mac 上的 Plus 与 Business Standard 用户推送限时试用，每周最多 1 小时，免费且不占用套餐用量，截至明年 1 月 2 日。官方没有公布 Skydive 的具体功能。 ChatGPT…",
+      "title": "三部门联合调查组发布“尊界 V800 事件”调查结果：制动踏板“结构强度设计”存在问题，江淮将依法召回 今天，工业和信息化部、中央网信办、市场监管总局联合成立的调查组公布了“尊界 V800 事件”的调查结果。结果显示，制动踏板“结构强度设计”存在问题，是导致此次断裂的原因。 江淮汽车已对相关制动踏板总成支架进行了设计改进和试验验证，制定了尊界V800等车型召回方案，将履行召回法定义务。 人民日报 更新：江淮汽车称诚恳接受调查结论，立即启动召回工作。",
       "summary": "",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45881"
+          "url": "https://t.me/zaihuapd/45882"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 18900,
-      "heatLabel": "18.9K",
-      "popularityScore": 18900,
-      "publishedAt": "2026-12-19T06:32:18+00:00",
+      "views": 20000,
+      "heatLabel": "20K",
+      "popularityScore": 20000,
+      "publishedAt": "2026-12-19T09:00:17+00:00",
+      "rank": 3
+    },
+    {
+      "id": "tg-zaihuapd-45886",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "微软调整 Windows 驱动认证：2027 年下半年起生产驱动须经 WHCP 签名",
+      "summary": "微软宣布调整 Windows 驱动认证要求。自 2027 年下半年起，面向零售 Windows 设备的正式驱动须通过硬件实验室套件（HLK）测试，并经由 Windows 硬件兼容性计划（WHCP）签名；Attestation 签名仅保留用于测试与预发布验证。\n\n微软计划在 202",
+      "detail": "微软宣布调整 Windows 驱动认证要求。自 2027 年下半年起，面向零售 Windows 设备的正式驱动须通过硬件实验室套件（HLK）测试，并经由 Windows 硬件兼容性计划（WHCP）签名；Attestation 签名仅保留用于测试与预发布验证。\n\n微软计划在 2028 年上半年逐步弃用非即插即用（non-PnP）软件驱动的 Attestation 签名，新合作伙伴自 2027 年下半年开始过渡。已签名并安装的驱动不受影响，零售设备未来如何对待 Attestation 签名驱动尚待确定。\n\nMicrosoft",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45886"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
+      "sourceType": "telegram",
+      "views": 19800,
+      "heatLabel": "19.8K",
+      "popularityScore": 19800,
+      "publishedAt": "2026-12-19T13:16:42+00:00",
       "rank": 4
     },
     {
@@ -102,35 +103,13 @@
           "url": "https://t.me/zaihuapd/45887"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 18800,
-      "heatLabel": "18.8K",
-      "popularityScore": 18800,
+      "views": 19700,
+      "heatLabel": "19.7K",
+      "popularityScore": 19700,
       "publishedAt": "2026-12-19T14:17:54+00:00",
       "rank": 5
-    },
-    {
-      "id": "tg-zaihuapd-45886",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "微软调整 Windows 驱动认证：2027 年下半年起生产驱动须经 WHCP 签名",
-      "summary": "微软宣布调整 Windows 驱动认证要求。自 2027 年下半年起，面向零售 Windows 设备的正式驱动须通过硬件实验室套件（HLK）测试，并经由 Windows 硬件兼容性计划（WHCP）签名；Attestation 签名仅保留用于测试与预发布验证。\n\n微软计划在 202",
-      "detail": "微软宣布调整 Windows 驱动认证要求。自 2027 年下半年起，面向零售 Windows 设备的正式驱动须通过硬件实验室套件（HLK）测试，并经由 Windows 硬件兼容性计划（WHCP）签名；Attestation 签名仅保留用于测试与预发布验证。\n\n微软计划在 2028 年上半年逐步弃用非即插即用（non-PnP）软件驱动的 Attestation 签名，新合作伙伴自 2027 年下半年开始过渡。已签名并安装的驱动不受影响，零售设备未来如何对待 Attestation 签名驱动尚待确定。\n\nMicrosoft",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45886"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
-      "sourceType": "telegram",
-      "views": 18800,
-      "heatLabel": "18.8K",
-      "popularityScore": 18800,
-      "publishedAt": "2026-12-19T13:16:42+00:00",
-      "rank": 6
     },
     {
       "id": "tg-zaihuapd-45883",
@@ -146,35 +125,34 @@
           "url": "https://t.me/zaihuapd/45883"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 18300,
-      "heatLabel": "18.3K",
-      "popularityScore": 18300,
+      "views": 19000,
+      "heatLabel": "19K",
+      "popularityScore": 19000,
       "publishedAt": "2026-12-19T10:20:56+00:00",
-      "rank": 7
+      "rank": 6
     },
     {
-      "id": "tg-zaihuapd-45880",
+      "id": "tg-zaihuapd-45881",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "腾讯 WorkBuddy 内置模型接入阿里 Qwen4-Max，订阅用户优先调用",
-      "summary": "腾讯 WorkBuddy 12 月 19 日宣布，内置模型接入阿里最新一代千问大模型 Qwen4-Max。该模型拥有 2.4 万亿参数，具备原生视觉能力，支持百万 token 上下文窗口。\n\n因资源紧张，目前订阅用户优先调用，腾讯称有资源后将逐步向所有用户开放。界面显示，Qwen",
-      "detail": "腾讯 WorkBuddy 12 月 19 日宣布，内置模型接入阿里最新一代千问大模型 Qwen4-Max。该模型拥有 2.4 万亿参数，具备原生视觉能力，支持百万 token 上下文窗口。\n\n因资源紧张，目前订阅用户优先调用，腾讯称有资源后将逐步向所有用户开放。界面显示，Qwen4-Max 消耗速度为 0.53 倍率。\n\nIT之家",
+      "title": "ChatGPT Windows 桌面应用上线 Skydive，Plus 和 Business Standard 用户可限时免费试用每周一小时 ChatGPT 官方账号 12 月 18 日宣布，Skydive 登陆 ChatGPT Windows 桌面应用。 官方称，当天起向 Windows 和 Mac 上的 Plus 与 Business Standard 用户推送限时试用，每周最多 1 小时，免费且不占用套餐用量，截至明年 1 月 2 日。官方没有公布 Skydive 的具体功能。 ChatGPT…",
+      "summary": "",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45880"
+          "url": "https://t.me/zaihuapd/45881"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 17700,
-      "heatLabel": "17.7K",
-      "popularityScore": 17700,
-      "publishedAt": "2026-12-19T06:25:29+00:00",
-      "rank": 8
+      "views": 18900,
+      "heatLabel": "18.9K",
+      "popularityScore": 18900,
+      "publishedAt": "2026-12-19T06:32:18+00:00",
+      "rank": 7
     },
     {
       "id": "tg-zaihuapd-45890",
@@ -189,13 +167,13 @@
           "url": "https://t.me/zaihuapd/45890"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 16000,
-      "heatLabel": "16K",
-      "popularityScore": 16000,
+      "views": 17700,
+      "heatLabel": "17.7K",
+      "popularityScore": 17700,
       "publishedAt": "2026-12-20T00:01:47+00:00",
-      "rank": 9
+      "rank": 8
     },
     {
       "id": "tg-zaihuapd-45892",
@@ -211,12 +189,34 @@
           "url": "https://t.me/zaihuapd/45892"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 14900,
-      "heatLabel": "14.9K",
-      "popularityScore": 14900,
+      "views": 16700,
+      "heatLabel": "16.7K",
+      "popularityScore": 16700,
       "publishedAt": "2026-12-20T03:02:50+00:00",
+      "rank": 9
+    },
+    {
+      "id": "tg-zaihuapd-45894",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "苹果据称最快明年让 Siri 更像智能体 苹果据称最快明年推出更主动的 Siri，让它更像能替用户执行任务的智能体",
+      "summary": "彭博记者 Mark Gurman 在 Power On 中称，Siri 已在 iOS 27 实现个性化，但仍缺少主动代为操作的能力；苹果可能最早 2027 年让 Siri 朝智能体方向转变。 为此苹果也在改进内部流程：iOS 28 首个开发周期把常规的四周编码、四周整合，改为六周",
+      "detail": "彭博记者 Mark Gurman 在 Power On 中称，Siri 已在 iOS 27 实现个性化，但仍缺少主动代为操作的能力；苹果可能最早 2027 年让 Siri 朝智能体方向转变。 为此苹果也在改进内部流程：iOS 28 首个开发周期把常规的四周编码、四周整合，改为六周编码探索加两周收敛，给工程师更多时间创新。 9To5Mac",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45894"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
+      "sourceType": "telegram",
+      "views": 16300,
+      "heatLabel": "16.3K",
+      "popularityScore": 16300,
+      "publishedAt": "2026-12-20T04:23:34+00:00",
       "rank": 10
     },
     {
@@ -233,35 +233,13 @@
           "url": "https://t.me/zaihuapd/45893"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 14300,
-      "heatLabel": "14.3K",
-      "popularityScore": 14300,
+      "views": 16300,
+      "heatLabel": "16.3K",
+      "popularityScore": 16300,
       "publishedAt": "2026-12-20T03:36:09+00:00",
       "rank": 11
-    },
-    {
-      "id": "tg-zaihuapd-45894",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "苹果据称最快明年让 Siri 更像智能体 苹果据称最快明年推出更主动的 Siri，让它更像能替用户执行任务的智能体",
-      "summary": "彭博记者 Mark Gurman 在 Power On 中称，Siri 已在 iOS 27 实现个性化，但仍缺少主动代为操作的能力；苹果可能最早 2027 年让 Siri 朝智能体方向转变。 为此苹果也在改进内部流程：iOS 28 首个开发周期把常规的四周编码、四周整合，改为六周",
-      "detail": "彭博记者 Mark Gurman 在 Power On 中称，Siri 已在 iOS 27 实现个性化，但仍缺少主动代为操作的能力；苹果可能最早 2027 年让 Siri 朝智能体方向转变。 为此苹果也在改进内部流程：iOS 28 首个开发周期把常规的四周编码、四周整合，改为六周编码探索加两周收敛，给工程师更多时间创新。 9To5Mac",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45894"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
-      "sourceType": "telegram",
-      "views": 14200,
-      "heatLabel": "14.2K",
-      "popularityScore": 14200,
-      "publishedAt": "2026-12-20T04:23:34+00:00",
-      "rank": 12
     },
     {
       "id": "tg-zaihuapd-45897",
@@ -276,13 +254,13 @@
           "url": "https://t.me/zaihuapd/45897"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 13200,
-      "heatLabel": "13.2K",
-      "popularityScore": 13200,
+      "views": 16100,
+      "heatLabel": "16.1K",
+      "popularityScore": 16100,
       "publishedAt": "2026-12-20T07:22:17+00:00",
-      "rank": 13
+      "rank": 12
     },
     {
       "id": "tg-zaihuapd-45896",
@@ -298,13 +276,13 @@
           "url": "https://t.me/zaihuapd/45896"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 12900,
-      "heatLabel": "12.9K",
-      "popularityScore": 12900,
+      "views": 15700,
+      "heatLabel": "15.7K",
+      "popularityScore": 15700,
       "publishedAt": "2026-12-20T07:08:14+00:00",
-      "rank": 14
+      "rank": 13
     },
     {
       "id": "tg-zaihuapd-45895",
@@ -320,34 +298,35 @@
           "url": "https://t.me/zaihuapd/45895"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 12800,
-      "heatLabel": "12.8K",
-      "popularityScore": 12800,
+      "views": 15400,
+      "heatLabel": "15.4K",
+      "popularityScore": 15400,
       "publishedAt": "2026-12-20T06:23:11+00:00",
-      "rank": 15
+      "rank": 14
     },
     {
-      "id": "tg-zaihuapd-45898",
+      "id": "tg-zaihuapd-45901",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "英特尔计划裁员超过21,000人 据一位知情人士透露，英特尔本周将宣布裁员20%以上的计划，旨在消除这家陷入困境的芯片制造商的官僚作风",
-      "summary": "这位不愿透露姓名的知情人士表示，此举是精简管理、重建工程驱动型文化努力的一部分。这将是新任首席执行官Lip-Bu Tan上个月上任以来的首次重大重组。截至2024年底，英特尔拥有10.89万名员工，低于前一年的12.48万名。 新浪科技",
+      "title": "Emby 字幕转换接口曝未授权参数注入，可致远程代码执行",
+      "summary": "GitHub 安全通告披露，Emby Server 的未授权字幕转换接口存在参数注入漏洞，攻击者可通过特制请求向 ffmpeg 注入参数。该问题可进一步影响内置 AC-4 解码器，造成堆越界写，并实现任意文件写入或控制流劫持。\n\n通告称，在 Emby Server 4.10.2.",
+      "detail": "GitHub 安全通告披露，Emby Server 的未授权字幕转换接口存在参数注入漏洞，攻击者可通过特制请求向 ffmpeg 注入参数。该问题可进一步影响内置 AC-4 解码器，造成堆越界写，并实现任意文件写入或控制流劫持。\n\n通告称，在 Emby Server 4.10.2.0 上已验证无凭据的确定性利用链，可创建或截断服务用户可写路径下的文件，并通过重置配置进入启动向导、获取管理员权限，最终以服务用户身份执行代码。受影响范围包括任何可访问 HTTP 端口的部署。",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45898"
+          "url": "https://t.me/zaihuapd/45901"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 10400,
-      "heatLabel": "10.4K",
-      "popularityScore": 10400,
-      "publishedAt": "2026-12-20T09:08:04+00:00",
-      "rank": 16
+      "views": 15000,
+      "heatLabel": "15K",
+      "popularityScore": 15000,
+      "publishedAt": "2026-12-20T11:18:04+00:00",
+      "rank": 15
     },
     {
       "id": "tg-zaihuapd-45899",
@@ -362,12 +341,34 @@
           "url": "https://t.me/zaihuapd/45899"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 10100,
-      "heatLabel": "10.1K",
-      "popularityScore": 10100,
+      "views": 14600,
+      "heatLabel": "14.6K",
+      "popularityScore": 14600,
       "publishedAt": "2026-12-20T09:46:34+00:00",
+      "rank": 16
+    },
+    {
+      "id": "tg-zaihuapd-45902",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Google 发布 Gemini Helium，面向高吞吐量与多步骤任务 Google 发布 Gemini Helium，主打高吞吐量工作负载、并行子智能体和复杂多步骤任务",
+      "summary": "Google 称，在默认思考设置下，Helium 达到 Hydrogen 的最高智能水平，同时输出 token 减少逾 40%；内部实时编程测试中，中等思考模式成本预计降低 20% 至 30%。 Helium 定价为每百万输入 token 1.50 美元、每百万输出 token ",
+      "detail": "Google 称，在默认思考设置下，Helium 达到 Hydrogen 的最高智能水平，同时输出 token 减少逾 40%；内部实时编程测试中，中等思考模式成本预计降低 20% 至 30%。 Helium 定价为每百万输入 token 1.50 美元、每百万输出 token 7.50 美元，支持 100 万 token 上下文窗口，今日起在…",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45902"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
+      "sourceType": "telegram",
+      "views": 14100,
+      "heatLabel": "14.1K",
+      "popularityScore": 14100,
+      "publishedAt": "2026-12-20T11:48:04+00:00",
       "rank": 17
     },
     {
@@ -384,56 +385,55 @@
           "url": "https://t.me/zaihuapd/45900"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 8750,
-      "heatLabel": "8.8K",
-      "popularityScore": 8750,
+      "views": 14100,
+      "heatLabel": "14.1K",
+      "popularityScore": 14100,
       "publishedAt": "2026-12-20T10:38:14+00:00",
       "rank": 18
     },
     {
-      "id": "tg-zaihuapd-45901",
+      "id": "tg-zaihuapd-45898",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "Emby 字幕转换接口曝未授权参数注入，可致远程代码执行",
-      "summary": "GitHub 安全通告披露，Emby Server 的未授权字幕转换接口存在参数注入漏洞，攻击者可通过特制请求向 ffmpeg 注入参数。该问题可进一步影响内置 AC-4 解码器，造成堆越界写，并实现任意文件写入或控制流劫持。\n\n通告称，在 Emby Server 4.10.2.",
-      "detail": "GitHub 安全通告披露，Emby Server 的未授权字幕转换接口存在参数注入漏洞，攻击者可通过特制请求向 ffmpeg 注入参数。该问题可进一步影响内置 AC-4 解码器，造成堆越界写，并实现任意文件写入或控制流劫持。\n\n通告称，在 Emby Server 4.10.2.0 上已验证无凭据的确定性利用链，可创建或截断服务用户可写路径下的文件，并通过重置配置进入启动向导、获取管理员权限，最终以服务用户身份执行代码。受影响范围包括任何可访问 HTTP 端口的部署。",
+      "title": "英特尔计划裁员超过21,000人 据一位知情人士透露，英特尔本周将宣布裁员20%以上的计划，旨在消除这家陷入困境的芯片制造商的官僚作风",
+      "summary": "这位不愿透露姓名的知情人士表示，此举是精简管理、重建工程驱动型文化努力的一部分。这将是新任首席执行官Lip-Bu Tan上个月上任以来的首次重大重组。截至2024年底，英特尔拥有10.89万名员工，低于前一年的12.48万名。 新浪科技",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45901"
+          "url": "https://t.me/zaihuapd/45898"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 8160,
-      "heatLabel": "8.2K",
-      "popularityScore": 8160,
-      "publishedAt": "2026-12-20T11:18:04+00:00",
+      "views": 14100,
+      "heatLabel": "14.1K",
+      "popularityScore": 14100,
+      "publishedAt": "2026-12-20T09:08:04+00:00",
       "rank": 19
     },
     {
-      "id": "tg-zaihuapd-45902",
+      "id": "tg-zaihuapd-45903",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "Google 发布 Gemini Helium，面向高吞吐量与多步骤任务 Google 发布 Gemini Helium，主打高吞吐量工作负载、并行子智能体和复杂多步骤任务",
-      "summary": "Google 称，在默认思考设置下，Helium 达到 Hydrogen 的最高智能水平，同时输出 token 减少逾 40%；内部实时编程测试中，中等思考模式成本预计降低 20% 至 30%。 Helium 定价为每百万输入 token 1.50 美元、每百万输出 token ",
-      "detail": "Google 称，在默认思考设置下，Helium 达到 Hydrogen 的最高智能水平，同时输出 token 减少逾 40%；内部实时编程测试中，中等思考模式成本预计降低 20% 至 30%。 Helium 定价为每百万输入 token 1.50 美元、每百万输出 token 7.50 美元，支持 100 万 token 上下文窗口，今日起在…",
+      "title": "OpenAI 研究称员工在 Codex 会话测验中，近半数情况下不清楚智能体做了什么",
+      "summary": "OpenAI 发布研究《Staying in the loop》称在关于自己近期 Codex 会话的测验中，研究人员 43%的情况下表示不知道智能体做了什么。94 名研究员回答 540 道选择题，尝试作答的正确率为 45%。\n\n研究分析了 4 月至 11 月的 15 万个内部上下",
+      "detail": "OpenAI 发布研究《Staying in the loop》称在关于自己近期 Codex 会话的测验中，研究人员 43%的情况下表示不知道智能体做了什么。94 名研究员回答 540 道选择题，尝试作答的正确率为 45%。\n\n研究分析了 4 月至 11 月的 15 万个内部上下文窗口。Codex 在最终回答中只提及不到一半的设计决策。OpenAI 称，许多实验风险较低,重要结果会有额外检查。\n\nThe Next Web | OpenAI",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45902"
+          "url": "https://t.me/zaihuapd/45903"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 6540,
-      "heatLabel": "6.5K",
-      "popularityScore": 6540,
-      "publishedAt": "2026-12-20T11:48:04+00:00",
+      "views": 3470,
+      "heatLabel": "3.5K",
+      "popularityScore": 3470,
+      "publishedAt": "2026-12-20T16:56:48+00:00",
       "rank": 20
     }
   ]

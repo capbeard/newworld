@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T13:17:59.832Z",
+  "updatedAt": "2026-12-20T18:21:40.564Z",
   "sourceId": "src-juejin",
   "items": [
     {
@@ -20,8 +20,8 @@
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
       "heatLabel": "1.2K 热度",
-      "popularityScore": 1188,
-      "publishedAt": "2026-12-20T13:18:10.947Z"
+      "popularityScore": 1215,
+      "publishedAt": "2026-12-20T18:21:46.125Z"
     },
     {
       "id": "src-juejin-25ff2521034a",
@@ -39,9 +39,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "729 热度",
-      "popularityScore": 729,
-      "publishedAt": "2026-12-20T13:18:10.947Z"
+      "heatLabel": "792 热度",
+      "popularityScore": 792,
+      "publishedAt": "2026-12-20T18:21:46.125Z"
     },
     {
       "id": "src-juejin-a46f4731d2e2",
@@ -59,35 +59,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "531 热度",
-      "popularityScore": 531,
-      "publishedAt": "2026-12-20T13:18:10.947Z"
-    },
-    {
-      "id": "src-juejin-cbf4d9e5f4a9",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 4,
-      "title": "估值 75 亿美元的 Jev，才 3 个月就不火了？",
-      "summary": "作者 蝎子莱莱爱打怪",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7720318537223340032"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "315 热度",
-      "popularityScore": 315,
-      "publishedAt": "2026-12-20T13:18:10.947Z"
+      "heatLabel": "576 热度",
+      "popularityScore": 576,
+      "publishedAt": "2026-12-20T18:21:46.125Z"
     },
     {
       "id": "src-juejin-fffb07a723a9",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 5,
+      "rank": 4,
       "title": "曾经的天才程序员，如今沦为了不会写代码的废物",
       "summary": "作者 大数据技术派",
       "sources": [
@@ -99,9 +79,29 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "315 热度",
-      "popularityScore": 315,
-      "publishedAt": "2026-12-20T13:18:10.947Z"
+      "heatLabel": "360 热度",
+      "popularityScore": 360,
+      "publishedAt": "2026-12-20T18:21:46.125Z"
+    },
+    {
+      "id": "src-juejin-cbf4d9e5f4a9",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 5,
+      "title": "估值 75 亿美元的 Jev，才 3 个月就不火了？",
+      "summary": "作者 蝎子莱莱爱打怪",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7720318537223340032"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "342 热度",
+      "popularityScore": 342,
+      "publishedAt": "2026-12-20T18:21:46.125Z"
     },
     {
       "id": "src-juejin-f7f32e2a862e",
@@ -119,35 +119,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "243 热度",
-      "popularityScore": 243,
-      "publishedAt": "2026-12-20T13:18:10.947Z"
-    },
-    {
-      "id": "src-juejin-70056f1a24a0",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 7,
-      "title": "想做京东 App 里那种下拉筛选？ux-dropdown 可以直接拿来用",
-      "summary": "作者 前端梦工厂",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7720151528858042406"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "243 热度",
-      "popularityScore": 243,
-      "publishedAt": "2026-12-20T13:18:10.947Z"
+      "heatLabel": "261 热度",
+      "popularityScore": 261,
+      "publishedAt": "2026-12-20T18:21:46.125Z"
     },
     {
       "id": "src-juejin-e76a4de9933e",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 8,
+      "rank": 7,
       "title": "从 17 到 88 tok/s：8GB 显卡跑 Qwen4-35B 的 Basalt 部署实录",
       "summary": "作者 用户660532427558",
       "sources": [
@@ -159,9 +139,29 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "243 热度",
-      "popularityScore": 243,
-      "publishedAt": "2026-12-20T13:18:10.947Z"
+      "heatLabel": "261 热度",
+      "popularityScore": 261,
+      "publishedAt": "2026-12-20T18:21:46.125Z"
+    },
+    {
+      "id": "src-juejin-16f4cc7ed7b8",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 8,
+      "title": "不用买 $99 苹果证书，我做了一个工具解决 Electron 跨平台应用内自动更新",
+      "summary": "作者 PZRvm",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7720145818411171882"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "252 热度",
+      "popularityScore": 252,
+      "publishedAt": "2026-12-20T18:21:46.125Z"
     },
     {
       "id": "src-juejin-108ee501916f",
@@ -179,9 +179,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "234 热度",
-      "popularityScore": 234,
-      "publishedAt": "2026-12-20T13:18:10.947Z"
+      "heatLabel": "243 热度",
+      "popularityScore": 243,
+      "publishedAt": "2026-12-20T18:21:46.125Z"
     },
     {
       "id": "src-juejin-206e230eb270",
@@ -199,9 +199,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "207 热度",
-      "popularityScore": 207,
-      "publishedAt": "2026-12-20T13:18:10.947Z"
+      "heatLabel": "225 热度",
+      "popularityScore": 225,
+      "publishedAt": "2026-12-20T18:21:46.125Z"
     },
     {
       "id": "src-juejin-9d1d602288cc",
@@ -219,95 +219,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "198 热度",
-      "popularityScore": 198,
-      "publishedAt": "2026-12-20T13:18:10.947Z"
-    },
-    {
-      "id": "src-juejin-f59fd76ec169",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 12,
-      "title": "还在用 Jenkins？快来试试这款简而轻的自动化部署工具吧！",
-      "summary": "作者 皮皮林551",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7720135306116481039"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "198 热度",
-      "popularityScore": 198,
-      "publishedAt": "2026-12-20T13:18:10.947Z"
-    },
-    {
-      "id": "src-juejin-16f4cc7ed7b8",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 13,
-      "title": "不用买 $99 苹果证书，我做了一个工具解决 Electron 跨平台应用内自动更新",
-      "summary": "作者 PZRvm",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7720145818411171882"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "198 热度",
-      "popularityScore": 198,
-      "publishedAt": "2026-12-20T13:18:10.947Z"
-    },
-    {
-      "id": "src-juejin-958be9c1ab2f",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 14,
-      "title": "Dart 3.14 修了一个 DNS Rebinding 安全问题，把 iOS 无线调试给修坏了",
-      "summary": "作者 恋猫de小郭",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7720151528859172902"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "171 热度",
-      "popularityScore": 171,
-      "publishedAt": "2026-12-20T13:18:10.947Z"
-    },
-    {
-      "id": "src-juejin-949c4395b7c0",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 15,
-      "title": "AIX 把工具链从 Rust 换成 MoonBit，Wasm 体积降 90.6%",
-      "summary": "作者 前端之虎陈随易",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7720135306116988943"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "171 热度",
-      "popularityScore": 171,
-      "publishedAt": "2026-12-20T13:18:10.947Z"
+      "heatLabel": "207 热度",
+      "popularityScore": 207,
+      "publishedAt": "2026-12-20T18:21:46.125Z"
     },
     {
       "id": "src-juejin-b5fd646434c6",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 16,
+      "rank": 12,
       "title": "如何稳定的用Codex CLI、Claude Code、Antigravity CLI？",
       "summary": "作者 周末程序猿",
       "sources": [
@@ -319,35 +239,35 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "162 热度",
-      "popularityScore": 162,
-      "publishedAt": "2026-12-20T13:18:10.947Z"
+      "heatLabel": "189 热度",
+      "popularityScore": 189,
+      "publishedAt": "2026-12-20T18:21:46.125Z"
     },
     {
-      "id": "src-juejin-8cf191ed93ad",
+      "id": "src-juejin-958be9c1ab2f",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 17,
-      "title": "vibe coding 做小游戏上线篇：真正的瓶颈在 38 天备案和严格审核",
-      "summary": "作者 ZzT",
+      "rank": 13,
+      "title": "Dart 3.14 修了一个 DNS Rebinding 安全问题，把 iOS 无线调试给修坏了",
+      "summary": "作者 恋猫de小郭",
       "sources": [
         {
           "id": "src-juejin",
           "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7720206215183220774"
+          "url": "https://juejin.cn/post/7720151528859172902"
         }
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "162 热度",
-      "popularityScore": 162,
-      "publishedAt": "2026-12-20T13:18:10.947Z"
+      "heatLabel": "189 热度",
+      "popularityScore": 189,
+      "publishedAt": "2026-12-20T18:21:46.125Z"
     },
     {
       "id": "src-juejin-9495cdb9eb97",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 18,
+      "rank": 14,
       "title": "给娃做个 AI 陪写作业助手：LangChain4j 入门（十六）：一键部署",
       "summary": "作者 AI童先生",
       "sources": [
@@ -359,15 +279,35 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "162 热度",
-      "popularityScore": 162,
-      "publishedAt": "2026-12-20T13:18:10.947Z"
+      "heatLabel": "171 热度",
+      "popularityScore": 171,
+      "publishedAt": "2026-12-20T18:21:46.125Z"
+    },
+    {
+      "id": "src-juejin-8cf191ed93ad",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 15,
+      "title": "vibe coding 做小游戏上线篇：真正的瓶颈在 38 天备案和严格审核",
+      "summary": "作者 ZzT",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7720206215183220774"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "171 热度",
+      "popularityScore": 171,
+      "publishedAt": "2026-12-20T18:21:46.125Z"
     },
     {
       "id": "src-juejin-16a554cc1be1",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 19,
+      "rank": 16,
       "title": "大促库存扣减实战：MySQL + RocketMQ 事务消息，怎么做到不超卖、不丢消息、不怕重复？",
       "summary": "作者 Rain的Java大神之路",
       "sources": [
@@ -379,15 +319,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "153 热度",
-      "popularityScore": 153,
-      "publishedAt": "2026-12-20T13:18:10.947Z"
+      "heatLabel": "162 热度",
+      "popularityScore": 162,
+      "publishedAt": "2026-12-20T18:21:46.125Z"
     },
     {
       "id": "src-juejin-1a8e7d498cee",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 20,
+      "rank": 17,
       "title": "别再直接导 CSV 了：运营打开全是乱码，我踩了6个坑",
       "summary": "作者 kyriewen",
       "sources": [
@@ -399,9 +339,69 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
+      "heatLabel": "162 热度",
+      "popularityScore": 162,
+      "publishedAt": "2026-12-20T18:21:46.125Z"
+    },
+    {
+      "id": "src-juejin-aa5d34239dde",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 18,
+      "title": "ChatGPT 变笨了吗？社区 6 种「降智」检测法，我整理成了一张表（附糖果题答案）",
+      "summary": "作者 afumu",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7720539858326650890"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "153 热度",
+      "popularityScore": 153,
+      "publishedAt": "2026-12-20T18:21:46.125Z"
+    },
+    {
+      "id": "src-juejin-1610acecfa00",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 19,
+      "title": "用天气接口做一个实时天气页面（JS 实战，附完整代码）",
+      "summary": "作者 用户2514801322274",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7720151342279442474"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "153 热度",
+      "popularityScore": 153,
+      "publishedAt": "2026-12-20T18:21:46.125Z"
+    },
+    {
+      "id": "src-juejin-a2fcec95601a",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 20,
+      "title": "Bun 1.5 发布：TypeScript 能编译成原生程序，启动快 4.7 倍",
+      "summary": "作者 前端之虎陈随易",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7720607429013454886"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
       "heatLabel": "144 热度",
       "popularityScore": 144,
-      "publishedAt": "2026-12-20T13:18:10.947Z"
+      "publishedAt": "2026-12-20T18:21:46.125Z"
     }
   ]
 }
