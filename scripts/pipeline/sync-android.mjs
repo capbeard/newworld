@@ -68,7 +68,24 @@ async function main() {
     const isApk = /\.apk($|\?)/i.test(url);
     if (isApk) apkSynced += 1;
 
-    const version = rel?.latestVersion || prev.latestVersion || prevChannel?.version;
+    const version = (() => {
+      if (rel?.assetUrl && rel?.latestVersion) return rel.latestVersion;
+      if (!isApk && rel?.latestVersion) return rel.latestVersion;
+      const m = url.match(/\/releases\/download\/([^/]+)\//i);
+      if (m && m[1]) {
+        const decoded = (() => {
+          try {
+            return decodeURIComponent(m[1]).trim();
+          } catch {
+            return m[1].trim();
+          }
+        })();
+        if (/\d/.test(decoded) && !/^(?:alpha|beta|nightly|latest|canary|edge|dev)$/i.test(decoded)) {
+          return decoded.replace(/^v/i, '');
+        }
+      }
+      return rel?.latestVersion || prev.latestVersion || prevChannel?.version;
+    })();
     const updatedAt = rel?.publishedAt || rel?.updatedAt || ghRepo?.pushedAt || prev.versionDate || prev.updatedAt || nowIso;
     const releaseNotes = rel?.releaseNotes || prev.releaseNotes || undefined;
     const cleanName = stripEmoji(spec.name);

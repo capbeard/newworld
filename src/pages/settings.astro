@@ -1,0 +1,13 @@
+---
+import AppLayout from '@/layouts/AppLayout.astro';
+import SettingsPanel from '@/components/SettingsPanel';
+---
+
+<AppLayout
+  title="新世界 · 设置"
+  description="镜像加速测速、新手引导、外观偏好与备份恢复。"
+  activeTab="settings"
+  subtitle="推开门，就是新世界"
+>
+  <SettingsPanel client:load />
+</AppLayout>

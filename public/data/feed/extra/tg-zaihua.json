@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T03:37:33.992Z",
+  "updatedAt": "2026-12-20T04:50:11.156Z",
   "sourceId": "tg-zaihua",
   "items": [
     {
@@ -40,9 +40,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 18400,
-      "heatLabel": "18.4K",
-      "popularityScore": 18400,
+      "views": 18700,
+      "heatLabel": "18.7K",
+      "popularityScore": 18700,
       "publishedAt": "2026-12-19T06:32:18+00:00",
       "rank": 2
     },
@@ -82,11 +82,33 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 17800,
-      "heatLabel": "17.8K",
-      "popularityScore": 17800,
+      "views": 18100,
+      "heatLabel": "18.1K",
+      "popularityScore": 18100,
       "publishedAt": "2026-12-19T09:00:17+00:00",
       "rank": 4
+    },
+    {
+      "id": "tg-zaihuapd-45874",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Anthropic 否认训练 Claude 破坏用户工作，承认曾隐形设限 Anthropic 回应先前社区传闻称，Claude 没有经过蓄意破坏工作的训练，偶尔出错属于模型失误",
+      "summary": "针对网上流传的过时 Fable 5 系统卡截图，Anthropic 说明，Fable 5 在 6 月上线曾对部分大模型研究请求加了不可见限制，这是一个错误，已于 6 月 10 日撤销。现在这类请求会被明确拒绝或回退，并向用户显示提示。 Anthropic 确认训练 Fable 5",
+      "detail": "针对网上流传的过时 Fable 5 系统卡截图，Anthropic 说明，Fable 5 在 6 月上线曾对部分大模型研究请求加了不可见限制，这是一个错误，已于 6 月 10 日撤销。现在这类请求会被明确拒绝或回退，并向用户显示提示。 Anthropic 确认训练 Fable 5.2 时把大模型研究能力定在接近 Opus 5.5…",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45874"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceType": "telegram",
+      "views": 17900,
+      "heatLabel": "17.9K",
+      "popularityScore": 17900,
+      "publishedAt": "2026-12-19T02:45:55+00:00",
+      "rank": 5
     },
     {
       "id": "tg-zaihuapd-45869",
@@ -107,51 +129,7 @@
       "heatLabel": "17.8K",
       "popularityScore": 17800,
       "publishedAt": "2026-12-18T17:04:15+00:00",
-      "rank": 5
-    },
-    {
-      "id": "tg-zaihuapd-45874",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Anthropic 否认训练 Claude 破坏用户工作，承认曾隐形设限 Anthropic 回应先前社区传闻称，Claude 没有经过蓄意破坏工作的训练，偶尔出错属于模型失误",
-      "summary": "针对网上流传的过时 Fable 5 系统卡截图，Anthropic 说明，Fable 5 在 6 月上线曾对部分大模型研究请求加了不可见限制，这是一个错误，已于 6 月 10 日撤销。现在这类请求会被明确拒绝或回退，并向用户显示提示。 Anthropic 确认训练 Fable 5",
-      "detail": "针对网上流传的过时 Fable 5 系统卡截图，Anthropic 说明，Fable 5 在 6 月上线曾对部分大模型研究请求加了不可见限制，这是一个错误，已于 6 月 10 日撤销。现在这类请求会被明确拒绝或回退，并向用户显示提示。 Anthropic 确认训练 Fable 5.2 时把大模型研究能力定在接近 Opus 5.5…",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45874"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
-      "sourceType": "telegram",
-      "views": 17700,
-      "heatLabel": "17.7K",
-      "popularityScore": 17700,
-      "publishedAt": "2026-12-19T02:45:55+00:00",
       "rank": 6
-    },
-    {
-      "id": "tg-zaihuapd-45868",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Anthropic 在 GitHub 开源 Rust 风格语言 Rattle, 目标调试构建比 Rust 快 10 倍",
-      "summary": "Anthropic 在 GitHub 开源了 Rust 风格的依赖类型语言 Rattle,目前为研究预览版,不维护也不接受贡献,代码采用 Apache 2.0 许可证。\n\nRattle 主打端到端验证,可一直验证到目标处理器上运行的可执行字节。项目称,目标是调试构建比 Rust ",
-      "detail": "Anthropic 在 GitHub 开源了 Rust 风格的依赖类型语言 Rattle,目前为研究预览版,不维护也不接受贡献,代码采用 Apache 2.0 许可证。\n\nRattle 主打端到端验证,可一直验证到目标处理器上运行的可执行字节。项目称,目标是调试构建比 Rust 快 10 倍,增量模式下从修改到生成二进制不到 100 毫秒。",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45868"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
-      "sourceType": "telegram",
-      "views": 17500,
-      "heatLabel": "17.5K",
-      "popularityScore": 17500,
-      "publishedAt": "2026-12-18T16:29:15+00:00",
-      "rank": 7
     },
     {
       "id": "tg-zaihuapd-45880",
@@ -169,11 +147,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 17200,
-      "heatLabel": "17.2K",
-      "popularityScore": 17200,
+      "views": 17500,
+      "heatLabel": "17.5K",
+      "popularityScore": 17500,
       "publishedAt": "2026-12-19T06:25:29+00:00",
-      "rank": 8
+      "rank": 7
     },
     {
       "id": "tg-zaihuapd-45879",
@@ -191,10 +169,32 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
+      "views": 17300,
+      "heatLabel": "17.3K",
+      "popularityScore": 17300,
+      "publishedAt": "2026-12-19T05:44:48+00:00",
+      "rank": 8
+    },
+    {
+      "id": "tg-zaihuapd-45885",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "复旦大学团队研制可吞服“面条电池”，5 厘米一条储能 11 毫瓦时",
+      "summary": "复旦大学研究人员研制出可吞服的“B-noodle”面条电池，以胃液作电解质，为植入设备供电。单条长 5 厘米，储能 11 毫瓦时，约为起搏器等设备每日所需的 18 倍，但受胃肠蠕动和消化液影响只能工作 24 小时。\n\n电池已在啮齿动物和猪身上测试，未见不良反应，但还不能用于人体：",
+      "detail": "复旦大学研究人员研制出可吞服的“B-noodle”面条电池，以胃液作电解质，为植入设备供电。单条长 5 厘米，储能 11 毫瓦时，约为起搏器等设备每日所需的 18 倍，但受胃肠蠕动和消化液影响只能工作 24 小时。\n\n电池已在啮齿动物和猪身上测试，未见不良反应，但还不能用于人体：锌用量接近人体安全摄入上限，测试仅 30 天，而植入设备需用数年至数十年。\n\nTom's Hardware",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45885"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceType": "telegram",
       "views": 17100,
       "heatLabel": "17.1K",
       "popularityScore": 17100,
-      "publishedAt": "2026-12-19T05:44:48+00:00",
+      "publishedAt": "2026-12-19T11:44:57+00:00",
       "rank": 9
     },
     {
@@ -213,9 +213,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 16900,
-      "heatLabel": "16.9K",
-      "popularityScore": 16900,
+      "views": 17100,
+      "heatLabel": "17.1K",
+      "popularityScore": 17100,
       "publishedAt": "2026-12-19T05:34:55+00:00",
       "rank": 10
     },
@@ -235,55 +235,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 16900,
-      "heatLabel": "16.9K",
-      "popularityScore": 16900,
+      "views": 17100,
+      "heatLabel": "17.1K",
+      "popularityScore": 17100,
       "publishedAt": "2026-12-19T03:34:02+00:00",
       "rank": 11
-    },
-    {
-      "id": "tg-zaihuapd-45876",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "OpenAI 模型 28 小时从零写出内核，达峰值 97%",
-      "summary": "OpenAI 公布了与芯片公司 Etched 的合作成果：模型此前未见过 Etched 架构，仍能自动开发并优化推理软件。新硅片内核开发历来需要摸透硬件、消耗工程师工时。拿到架构文档后，模型从零写出 Kimi-K3 Gated MLA 内核，28 小时优化到 roofline 的",
-      "detail": "OpenAI 公布了与芯片公司 Etched 的合作成果：模型此前未见过 Etched 架构，仍能自动开发并优化推理软件。新硅片内核开发历来需要摸透硬件、消耗工程师工时。拿到架构文档后，模型从零写出 Kimi-K3 Gated MLA 内核，28 小时优化到 roofline 的 97%。\n\n在已调好的 Kimi-K3 上，模型用 30 小时把单芯片 prefill 吞吐提高 14.2%，输出余弦相似度超 0.999。DeepSeek-V3.1 671B 解码在并发 1、16、256 下分别提升 27%、49%、116%。Kimi KDA Decode 内核在并发 8 时提升 21.25%。\n\nOpenAI",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45876"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
-      "sourceType": "telegram",
-      "views": 16700,
-      "heatLabel": "16.7K",
-      "popularityScore": 16700,
-      "publishedAt": "2026-12-19T04:18:55+00:00",
-      "rank": 12
-    },
-    {
-      "id": "tg-zaihuapd-45885",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "复旦大学团队研制可吞服“面条电池”，5 厘米一条储能 11 毫瓦时",
-      "summary": "复旦大学研究人员研制出可吞服的“B-noodle”面条电池，以胃液作电解质，为植入设备供电。单条长 5 厘米，储能 11 毫瓦时，约为起搏器等设备每日所需的 18 倍，但受胃肠蠕动和消化液影响只能工作 24 小时。\n\n电池已在啮齿动物和猪身上测试，未见不良反应，但还不能用于人体：",
-      "detail": "复旦大学研究人员研制出可吞服的“B-noodle”面条电池，以胃液作电解质，为植入设备供电。单条长 5 厘米，储能 11 毫瓦时，约为起搏器等设备每日所需的 18 倍，但受胃肠蠕动和消化液影响只能工作 24 小时。\n\n电池已在啮齿动物和猪身上测试，未见不良反应，但还不能用于人体：锌用量接近人体安全摄入上限，测试仅 30 天，而植入设备需用数年至数十年。\n\nTom's Hardware",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45885"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
-      "sourceType": "telegram",
-      "views": 16600,
-      "heatLabel": "16.6K",
-      "popularityScore": 16600,
-      "publishedAt": "2026-12-19T11:44:57+00:00",
-      "rank": 13
     },
     {
       "id": "tg-zaihuapd-45877",
@@ -301,11 +257,33 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 16600,
-      "heatLabel": "16.6K",
-      "popularityScore": 16600,
+      "views": 16900,
+      "heatLabel": "16.9K",
+      "popularityScore": 16900,
       "publishedAt": "2026-12-19T05:03:55+00:00",
-      "rank": 14
+      "rank": 12
+    },
+    {
+      "id": "tg-zaihuapd-45876",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "OpenAI 模型 28 小时从零写出内核，达峰值 97%",
+      "summary": "OpenAI 公布了与芯片公司 Etched 的合作成果：模型此前未见过 Etched 架构，仍能自动开发并优化推理软件。新硅片内核开发历来需要摸透硬件、消耗工程师工时。拿到架构文档后，模型从零写出 Kimi-K3 Gated MLA 内核，28 小时优化到 roofline 的",
+      "detail": "OpenAI 公布了与芯片公司 Etched 的合作成果：模型此前未见过 Etched 架构，仍能自动开发并优化推理软件。新硅片内核开发历来需要摸透硬件、消耗工程师工时。拿到架构文档后，模型从零写出 Kimi-K3 Gated MLA 内核，28 小时优化到 roofline 的 97%。\n\n在已调好的 Kimi-K3 上，模型用 30 小时把单芯片 prefill 吞吐提高 14.2%，输出余弦相似度超 0.999。DeepSeek-V3.1 671B 解码在并发 1、16、256 下分别提升 27%、49%、116%。Kimi KDA Decode 内核在并发 8 时提升 21.25%。\n\nOpenAI",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45876"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceType": "telegram",
+      "views": 16900,
+      "heatLabel": "16.9K",
+      "popularityScore": 16900,
+      "publishedAt": "2026-12-19T04:18:55+00:00",
+      "rank": 13
     },
     {
       "id": "tg-zaihuapd-45883",
@@ -323,10 +301,31 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 16000,
-      "heatLabel": "16K",
-      "popularityScore": 16000,
+      "views": 16400,
+      "heatLabel": "16.4K",
+      "popularityScore": 16400,
       "publishedAt": "2026-12-19T10:20:56+00:00",
+      "rank": 14
+    },
+    {
+      "id": "tg-zaihuapd-45888",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "TrendForce：翻新内存手机渗透率明年或达 9% TrendForce 预计，手机市场翻新内存渗透率将从 2026 年的约 3%—4%升至 2027 年的 7%—9%",
+      "summary": "内存合约价持续上涨，促使手机品牌在入门及低价机型中采用成本较低的翻新内存，现阶段主要用于售价低于 1299 元的 4G 手机。 TrendForce 指出，翻新内存的采购和质量一致性存在不确定性，可能影响产品可靠性、缩短设备寿命，并增加售后成本。 TrendForce",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45888"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceType": "telegram",
+      "views": 16100,
+      "heatLabel": "16.1K",
+      "popularityScore": 16100,
+      "publishedAt": "2026-12-19T14:51:06+00:00",
       "rank": 15
     },
     {
@@ -345,32 +344,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 15500,
-      "heatLabel": "15.5K",
-      "popularityScore": 15500,
+      "views": 16100,
+      "heatLabel": "16.1K",
+      "popularityScore": 16100,
       "publishedAt": "2026-12-19T13:16:42+00:00",
       "rank": 16
-    },
-    {
-      "id": "tg-zaihuapd-45888",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "TrendForce：翻新内存手机渗透率明年或达 9% TrendForce 预计，手机市场翻新内存渗透率将从 2026 年的约 3%—4%升至 2027 年的 7%—9%",
-      "summary": "内存合约价持续上涨，促使手机品牌在入门及低价机型中采用成本较低的翻新内存，现阶段主要用于售价低于 1299 元的 4G 手机。 TrendForce 指出，翻新内存的采购和质量一致性存在不确定性，可能影响产品可靠性、缩短设备寿命，并增加售后成本。 TrendForce",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45888"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
-      "sourceType": "telegram",
-      "views": 15300,
-      "heatLabel": "15.3K",
-      "popularityScore": 15300,
-      "publishedAt": "2026-12-19T14:51:06+00:00",
-      "rank": 17
     },
     {
       "id": "tg-zaihuapd-45887",
@@ -388,11 +366,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 15300,
-      "heatLabel": "15.3K",
-      "popularityScore": 15300,
+      "views": 16000,
+      "heatLabel": "16K",
+      "popularityScore": 16000,
       "publishedAt": "2026-12-19T14:17:54+00:00",
-      "rank": 18
+      "rank": 17
     },
     {
       "id": "tg-zaihuapd-45890",
@@ -409,11 +387,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 8690,
-      "heatLabel": "8.7K",
-      "popularityScore": 8690,
+      "views": 10400,
+      "heatLabel": "10.4K",
+      "popularityScore": 10400,
       "publishedAt": "2026-12-20T00:01:47+00:00",
-      "rank": 19
+      "rank": 18
     },
     {
       "id": "tg-zaihuapd-45892",
@@ -431,10 +409,32 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 3410,
-      "heatLabel": "3.4K",
-      "popularityScore": 3410,
+      "views": 6770,
+      "heatLabel": "6.8K",
+      "popularityScore": 6770,
       "publishedAt": "2026-12-20T03:02:50+00:00",
+      "rank": 19
+    },
+    {
+      "id": "tg-zaihuapd-45893",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "马斯克称 Grok 机器人使用限额遵循“收入至少持平或允许用于训练”原则",
+      "summary": "埃隆·马斯克（Elon Musk）12 月 19 日在 X 上称，Grok 机器人的使用限额遵循一项原则：要么收入至少做到收支平衡，要么用户允许 Grok 使用其数据进行训练。\n\n马斯克说，既亏钱又不能通过训练改进 Grok，显然不可持续。他没有公布具体的限额数值或实施时间。\n\n",
+      "detail": "埃隆·马斯克（Elon Musk）12 月 19 日在 X 上称，Grok 机器人的使用限额遵循一项原则：要么收入至少做到收支平衡，要么用户允许 Grok 使用其数据进行训练。\n\n马斯克说，既亏钱又不能通过训练改进 Grok，显然不可持续。他没有公布具体的限额数值或实施时间。\n\nElon Musk",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45893"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceType": "telegram",
+      "views": 5040,
+      "heatLabel": "5K",
+      "popularityScore": 5040,
+      "publishedAt": "2026-12-20T03:36:09+00:00",
       "rank": 20
     }
   ]

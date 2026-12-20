@@ -185,23 +185,6 @@ export interface AppEntry {
   channels: Channel[];
 }
 
-export interface IosAwjPost {
-  id: string;
-  title: string;
-  publishedAt: string;
-  url: string;
-}
-
-export interface IosAwjResponse {
-  version: number;
-  updatedAt: string;
-  channelName: string;
-  channelUrl: string;
-  previewAvailable: boolean;
-  statusMessage?: string;
-  items: IosAwjPost[];
-}
-
 export interface AppsResponse {
   version: number;
   updatedAt: string;
@@ -242,6 +225,7 @@ export interface DockerProject {
   repoUrl?: string;
   githubStars?: number;
   dockerImage?: string;
+  dockerHubUrl?: string;
   dockerPulls?: number;
   imageSizeBytes?: number;
   isOfficialImage?: boolean;
@@ -289,7 +273,7 @@ export interface FavoriteRecord {
   snapshot: FavoriteSnapshot;
 }
 
-export type CustomSourceKind = 'altsource' | 'telegram' | 'fdroid' | 'newworld';
+export type CustomSourceKind = 'altsource' | 'fdroid' | 'newworld';
 
 export interface CustomSource {
   id: string;
@@ -324,6 +308,7 @@ export interface UserPrefs {
     feedbackUrl: string;
   };
   enabledFeedSources?: string[];
+  feedSourcesVersion?: number;
   botRemindersEnabled: boolean;
 }
 

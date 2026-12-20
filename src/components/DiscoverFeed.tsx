@@ -13,7 +13,7 @@ import {
   fetchFeedLatest,
   fetchFeedSources
 } from '@/lib/data';
-import { dedupeCrossSourceItems } from '@/lib/feedDedupe';
+import { dedupeCrossSourceItems, normalizeFeedTitle } from '@/lib/feedDedupe';
 import {
   STORAGE_CHANGE_EVENT,
   clearHiddenFeedIds,
@@ -35,8 +35,6 @@ import type {
 } from '@/types/contract';
 
 const PAGE_SIZE = 25;
-
-type SortMode = 'heat' | 'time';
 
 function SourceAvatar({
   src,
@@ -172,9 +170,8 @@ export default function DiscoverFeed() {
   const [error, setError] = useState<string | null>(null);
 
   const [activeTab, setActiveTab] = useState<string>('all');
-  const [sortMode, setSortMode] = useState<SortMode>('time');
-  const [hiddenIds, setHiddenIds] = useState<string[]>([]);
-  const [lastHiddenId, setLastHiddenId] = useState<string | null>(null);
+  const [hiddenIds, setHiddenIds] = useState<string[]>(() => getHiddenFeedIds());
+  const [lastHiddenItem, setLastHiddenItem] = useState<{ id: string; titleKey: string } | null>(null);
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [showSourceSheet, setShowSourceSheet] = useState(false);
@@ -184,8 +181,8 @@ export default function DiscoverFeed() {
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const fetchedExtrasRef = useRef<Set<string>>(new Set());
 
-  const showToast = useCallback((msg: string, undoHiddenId?: string) => {
-    setLastHiddenId(undoHiddenId || null);
+  const showToast = useCallback((msg: string, undoItem?: { id: string; titleKey: string }) => {
+    setLastHiddenItem(undoItem || null);
     setToastMsg(msg);
   }, []);
 
@@ -193,10 +190,10 @@ export default function DiscoverFeed() {
     if (!toastMsg) return;
     const t = setTimeout(() => {
       setToastMsg(null);
-      setLastHiddenId(null);
-    }, lastHiddenId ? 3600 : 2200);
+      setLastHiddenItem(null);
+    }, lastHiddenItem ? 3600 : 2200);
     return () => clearTimeout(t);
-  }, [toastMsg, lastHiddenId]);
+  }, [toastMsg, lastHiddenItem]);
 
   const syncPrefs = useCallback(() => {
     setPrefs(getPrefs());
@@ -355,27 +352,40 @@ export default function DiscoverFeed() {
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [activeTab, sortMode]);
+  }, [activeTab]);
 
   const hiddenSet = useMemo(() => new Set(hiddenIds), [hiddenIds]);
+
+  const isItemHidden = useCallback(
+    (it: FeedItem) => {
+      if (hiddenSet.has(it.id)) return true;
+      const tKey = normalizeFeedTitle(it.title);
+      return Boolean(tKey && hiddenSet.has(`title:${tKey}`));
+    },
+    [hiddenSet]
+  );
 
   const orderedItems = useMemo(() => {
     const allEnabledItems: FeedItem[] = [];
     for (const it of defaultItems) {
-      if (enabledSourceIds.has(getSourceId(it)) && !hiddenSet.has(it.id)) {
+      if (enabledSourceIds.has(getSourceId(it)) && !isItemHidden(it)) {
         allEnabledItems.push(it);
       }
     }
     for (const src of optionalSources) {
       if (enabledSourceIds.has(src.id) && extraItemsMap[src.id]) {
         for (const it of extraItemsMap[src.id]) {
-          if (!hiddenSet.has(it.id)) allEnabledItems.push(it);
+          if (!isItemHidden(it)) allEnabledItems.push(it);
         }
       }
     }
 
+    if (allEnabledItems.length === 0 && defaultItems.length > 0 && hiddenIds.length === 0) {
+      allEnabledItems.push(...defaultItems);
+    }
+
     if (activeTab === 'all') {
-      // 综合：仅做最新时间混排 + 跨源标题相似度去重 + 单源轮转打散，不做跨源热度混排
+      // 综合：纯最新时间倒序 + 跨源标题相似度去重 + 单源轮转打散
       const byTime = [...allEnabledItems].sort((a, b) =>
         String(b.publishedAt).localeCompare(String(a.publishedAt))
       );
@@ -384,17 +394,12 @@ export default function DiscoverFeed() {
     }
 
     const filtered = allEnabledItems.filter((it) => getSourceId(it) === activeTab);
-    if (sortMode === 'time') {
-      return [...filtered].sort((a, b) =>
-        String(b.publishedAt).localeCompare(String(a.publishedAt))
-      );
-    }
-    return [...filtered].sort(
-      (a, b) =>
-        (a.rank || 999) - (b.rank || 999) ||
-        (b.popularityScore || 0) - (a.popularityScore || 0)
-    );
-  }, [defaultItems, optionalSources, extraItemsMap, enabledSourceIds, hiddenSet, activeTab, sortMode]);
+    return [...filtered].sort((a, b) => {
+      const tDiff = String(b.publishedAt).localeCompare(String(a.publishedAt));
+      if (tDiff !== 0) return tDiff;
+      return (a.rank || 999) - (b.rank || 999);
+    });
+  }, [defaultItems, optionalSources, extraItemsMap, enabledSourceIds, hiddenIds.length, isItemHidden, activeTab]);
 
   const displayedItems = useMemo(
     () => orderedItems.slice(0, visibleCount),
@@ -441,17 +446,18 @@ export default function DiscoverFeed() {
     showToast('已恢复默认 4 个软件精选源');
   };
 
-  const handleHideItem = (id: string) => {
-    const next = hideFeedItem(id);
+  const handleHideItem = (item: FeedItem) => {
+    const titleKey = normalizeFeedTitle(item.title);
+    const next = hideFeedItem(item.id, titleKey);
     setHiddenIds(next);
-    showToast('已隐藏该条内容', id);
+    showToast('已隐藏该条内容', { id: item.id, titleKey });
   };
 
   const handleUndoHide = () => {
-    if (!lastHiddenId) return;
-    const next = unhideFeedItem(lastHiddenId);
+    if (!lastHiddenItem) return;
+    const next = unhideFeedItem(lastHiddenItem.id, lastHiddenItem.titleKey);
     setHiddenIds(next);
-    setLastHiddenId(null);
+    setLastHiddenItem(null);
     setToastMsg('已恢复显示');
   };
 
@@ -541,22 +547,6 @@ export default function DiscoverFeed() {
         </div>
 
         <div className="shrink-0 flex items-center gap-1">
-          {activeTab !== 'all' && (
-            <button
-              type="button"
-              aria-label="切换排序方式"
-              onClick={() => setSortMode((s) => (s === 'heat' ? 'time' : 'heat'))}
-              className="px-2 py-1 rounded-full border text-[11px] font-medium transition-colors"
-              style={{
-                backgroundColor: 'var(--nw-surface)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-text)'
-              }}
-            >
-              {sortMode === 'heat' ? '热度' : '最新'}
-            </button>
-          )}
-
           <button
             type="button"
             aria-label="管理订阅来源"
@@ -778,7 +768,7 @@ export default function DiscoverFeed() {
                       title="隐藏此条"
                       onClick={(e) => {
                         e.stopPropagation();
-                        handleHideItem(item.id);
+                        handleHideItem(item);
                       }}
                       className="p-1 rounded-md transition-opacity opacity-55 hover:opacity-100"
                       style={{ color: 'var(--nw-muted)' }}
@@ -868,7 +858,7 @@ export default function DiscoverFeed() {
                   type="button"
                   aria-label="不感兴趣"
                   title="隐藏此条"
-                  onClick={() => handleHideItem(item.id)}
+                  onClick={() => handleHideItem(item)}
                   className="shrink-0 mt-0.5 p-1 rounded-md transition-opacity opacity-50 hover:opacity-100"
                   style={{ color: 'var(--nw-muted)' }}
                 >
@@ -1134,7 +1124,7 @@ export default function DiscoverFeed() {
                       color: 'var(--nw-text)'
                     }}
                   >
-                    恢复隐藏（{hiddenIds.length}）
+                    恢复隐藏（{hiddenIds.filter((x) => !x.startsWith('title:')).length || hiddenIds.length}）
                   </button>
                 )}
               </div>
@@ -1162,7 +1152,7 @@ export default function DiscoverFeed() {
           style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-text)' }}
         >
           <span>{toastMsg}</span>
-          {lastHiddenId && (
+          {lastHiddenItem && (
             <button
               type="button"
               onClick={handleUndoHide}

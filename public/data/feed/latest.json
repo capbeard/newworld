@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T03:37:33.992Z",
+  "updatedAt": "2026-12-20T04:50:11.156Z",
   "archives": [],
   "items": [
     {
@@ -21,7 +21,7 @@
       "sourceType": "hotrank",
       "heatLabel": "15 赞 · 2 评",
       "popularityScore": 740,
-      "publishedAt": "2026-12-20T03:37:39.491Z"
+      "publishedAt": "2026-12-20T04:50:15.712Z"
     },
     {
       "id": "src-sspai-6d3fd4769618",
@@ -41,7 +41,7 @@
       "sourceType": "hotrank",
       "heatLabel": "16 赞 · 6 评",
       "popularityScore": 900,
-      "publishedAt": "2026-12-20T03:37:39.491Z"
+      "publishedAt": "2026-12-20T04:50:15.712Z"
     },
     {
       "id": "src-sspai-e76577ad89ee",
@@ -61,7 +61,7 @@
       "sourceType": "hotrank",
       "heatLabel": "17 赞 · 19 评",
       "popularityScore": 1420,
-      "publishedAt": "2026-12-20T03:37:39.491Z"
+      "publishedAt": "2026-12-20T04:50:15.712Z"
     },
     {
       "id": "src-sspai-7f6221647e4c",
@@ -81,7 +81,7 @@
       "sourceType": "hotrank",
       "heatLabel": "10 赞 · 1 评",
       "popularityScore": 540,
-      "publishedAt": "2026-12-20T03:37:39.491Z"
+      "publishedAt": "2026-12-20T04:50:15.712Z"
     },
     {
       "id": "src-sspai-786954114c00",
@@ -101,7 +101,7 @@
       "sourceType": "hotrank",
       "heatLabel": "17 赞 · 6 评",
       "popularityScore": 860,
-      "publishedAt": "2026-12-20T03:37:39.491Z"
+      "publishedAt": "2026-12-20T04:50:15.712Z"
     },
     {
       "id": "src-sspai-455f98909c17",
@@ -121,7 +121,7 @@
       "sourceType": "hotrank",
       "heatLabel": "34 赞 · 13 评",
       "popularityScore": 1460,
-      "publishedAt": "2026-12-20T03:37:39.491Z"
+      "publishedAt": "2026-12-20T04:50:15.712Z"
     },
     {
       "id": "src-sspai-f12168723240",
@@ -141,7 +141,7 @@
       "sourceType": "hotrank",
       "heatLabel": "5 赞 · 3 评",
       "popularityScore": 460,
-      "publishedAt": "2026-12-20T03:37:39.491Z"
+      "publishedAt": "2026-12-20T04:50:15.712Z"
     },
     {
       "id": "rss-rss-landian-ecf77b4bb3fe",
@@ -598,25 +598,6 @@
       "sourceType": "rss",
       "popularityScore": 780,
       "publishedAt": "2026-12-18T01:00:00.000Z"
-    },
-    {
-      "id": "rss-rss-landian-daa403952c51",
-      "category": "news",
-      "sourceId": "rss-landian",
-      "rank": 18,
-      "title": "经过用户反馈后谷歌改变计划 Gmail邮箱保留第三方地址发送邮件功能",
-      "summary": "#软件资讯 经过用户反馈后谷歌改变计划，Gmail 邮箱保留第三方地址发送邮件功能。谷歌原定于 2027 年 1 月停用第三方地址发信功能，在很多用户反对后现在谷歌决定保留功能。此前已经配置过该功能的用户无需调整设置，以前的设置将继续工作。",
-      "sources": [
-        {
-          "id": "rss-landian",
-          "name": "蓝点网",
-          "url": "https://www.landian.news/archives/156144.html"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/landian.png",
-      "sourceType": "rss",
-      "popularityScore": 720,
-      "publishedAt": "2026-12-18T00:30:00.000Z"
     },
     {
       "id": "rss-rss-appinn-826f5b815842",

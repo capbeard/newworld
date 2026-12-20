@@ -19,6 +19,7 @@ import {
   type SiteConfig,
   type UserPrefs
 } from '@/types/contract';
+import ReleaseNotesView from '../ReleaseNotesView';
 
 interface Props {
   app: AppEntry;
@@ -126,7 +127,6 @@ export default function AppCard({
       : `v${rawVersion}`
     : '';
   const sizeText = formatCompactSize(primary?.sizeBytes);
-  const metaLeft = [versionText, sizeText].filter(Boolean).join(' · ');
 
   const timeSource =
     app.versionDate || app.updatedAt || primary?.releasedAt || primary?.lastCheckedAt;
@@ -214,18 +214,6 @@ export default function AppCard({
           <div className="min-w-0 space-y-0.5">
             <div className="flex items-center gap-1.5 flex-wrap">
               <h2 className="text-sm font-semibold leading-snug">{app.name}</h2>
-              {showCategoryBadge && (
-                <span
-                  className="px-1.5 py-0.5 rounded-full text-[10px] font-medium border"
-                  style={{
-                    backgroundColor: catMeta.bg,
-                    color: catMeta.fg,
-                    borderColor: catMeta.border
-                  }}
-                >
-                  {catMeta.label}
-                </span>
-              )}
               {app.isOfficial && (
                 <span
                   className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] border"
@@ -283,16 +271,51 @@ export default function AppCard({
         )}
       </div>
 
-      {/* 元信息行（去汉字，日期右对齐弱色） */}
-      {(metaLeft || dateRight) && (
-        <div
-          className="flex items-center justify-between gap-3 text-[11px] nw-num"
-          style={{ color: 'var(--nw-muted)' }}
-        >
-          <span className="truncate">{metaLeft || '—'}</span>
-          {dateRight && <span className="shrink-0 opacity-80 text-right">{dateRight}</span>}
+      {/* 元信息行：分类胶囊 + 版本胶囊 + 体积胶囊，日期右对齐弱色（与应用/私服统一） */}
+      <div
+        className="flex items-center justify-between gap-2 text-[10px] nw-num"
+        style={{ color: 'var(--nw-muted)' }}
+      >
+        <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
+          {showCategoryBadge && (
+            <span
+              className="px-1.5 py-0.5 rounded-full font-medium border leading-none"
+              style={{
+                backgroundColor: catMeta.bg,
+                color: catMeta.fg,
+                borderColor: catMeta.border
+              }}
+            >
+              {catMeta.label}
+            </span>
+          )}
+          {versionText && (
+            <span
+              className="px-2 py-0.5 rounded-full border leading-none"
+              style={{
+                backgroundColor: nested ? 'var(--nw-card)' : 'var(--nw-surface)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            >
+              {versionText}
+            </span>
+          )}
+          {sizeText && (
+            <span
+              className="px-2 py-0.5 rounded-full border leading-none"
+              style={{
+                backgroundColor: nested ? 'var(--nw-card)' : 'var(--nw-surface)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-muted)'
+              }}
+            >
+              {sizeText}
+            </span>
+          )}
         </div>
-      )}
+        {dateRight && <span className="shrink-0 opacity-80 text-right text-[11px]">{dateRight}</span>}
+      </div>
 
       {/* 直接操作栏：收藏 / 复制 / (iOS .ipa 转 LCSign) / 下载或发布页 */}
       <div
@@ -392,15 +415,9 @@ export default function AppCard({
             )}
           </div>
         </div>
-
-        {lcSignHref && (
-          <p className="text-[10px] text-right" style={{ color: 'var(--nw-muted)' }}>
-            未装LCSign请复制直链
-          </p>
-        )}
       </div>
 
-      {/* 展开当前版更新说明 */}
+      {/* 展开当前版更新说明（Markdown 渲染，中文优先） */}
       {expanded && (
         <div
           className="pt-2.5 border-t space-y-2 text-xs"
@@ -409,16 +426,7 @@ export default function AppCard({
           <div className="font-semibold" style={{ color: 'var(--nw-text)' }}>
             更新说明
           </div>
-          {app.releaseNotes ? (
-            <p
-              className="leading-relaxed whitespace-pre-line break-words"
-              style={{ color: 'var(--nw-muted)' }}
-            >
-              {app.releaseNotes}
-            </p>
-          ) : (
-            <p style={{ color: 'var(--nw-muted)' }}>暂无更新说明</p>
-          )}
+          <ReleaseNotesView text={app.releaseNotes} />
 
           {resolvedRepoUrl && (
             <a

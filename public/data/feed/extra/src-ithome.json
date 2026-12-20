@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T03:37:33.992Z",
+  "updatedAt": "2026-12-20T04:50:11.156Z",
   "sourceId": "src-ithome",
   "items": [
     {
@@ -20,7 +20,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 3100,
-      "publishedAt": "2026-12-20T03:37:39.843Z"
+      "publishedAt": "2026-12-20T04:50:16.021Z"
     },
     {
       "id": "src-ithome-367a95956c9c",
@@ -39,32 +39,13 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 3000,
-      "publishedAt": "2026-12-20T03:37:39.843Z"
-    },
-    {
-      "id": "src-ithome-9fac53b5fb8f",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 3,
-      "title": "尊界汽车召回计划公布：支持免费上门取送车、制动系统终身质保等",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/398.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2900,
-      "publishedAt": "2026-12-20T03:37:39.843Z"
+      "publishedAt": "2026-12-20T04:50:16.021Z"
     },
     {
       "id": "src-ithome-98df9bec65ed",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 4,
+      "rank": 3,
       "title": "顺丰同城回应“王自如团队同城急送订单遭掉包”：同一地点两单同时取件导致错送、物品已找回",
       "summary": "",
       "sources": [
@@ -76,33 +57,14 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2800,
-      "publishedAt": "2026-12-20T03:37:39.843Z"
-    },
-    {
-      "id": "src-ithome-4a1a676c091b",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 5,
-      "title": "江淮汽车：经初步评估，召回尊界车辆对公司当期经营业绩不产生重大影响",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/406.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2700,
-      "publishedAt": "2026-12-20T03:37:39.843Z"
+      "popularityScore": 2900,
+      "publishedAt": "2026-12-20T04:50:16.021Z"
     },
     {
       "id": "src-ithome-b43bc6d3044f",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 6,
+      "rank": 4,
       "title": "全系立减 1200+ 元：iPhone 18 Pro / Pro Max / Duo 京东 8758 元起",
       "summary": "",
       "sources": [
@@ -114,33 +76,14 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2600,
-      "publishedAt": "2026-12-20T03:37:39.843Z"
-    },
-    {
-      "id": "src-ithome-f98fedcce7e6",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 7,
-      "title": "腾讯 WorkBuddy 接入阿里最新一代千问大模型 Qwen4-Max，未来面向所有用户开放",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/423.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2500,
-      "publishedAt": "2026-12-20T03:37:39.843Z"
+      "popularityScore": 2800,
+      "publishedAt": "2026-12-20T04:50:16.021Z"
     },
     {
       "id": "src-ithome-bf16283dee46",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 8,
+      "rank": 5,
       "title": "某国产旗舰手机电池方案曝光：12000mAh 单电芯 + 100W 快充",
       "summary": "",
       "sources": [
@@ -152,14 +95,14 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2400,
-      "publishedAt": "2026-12-20T03:37:39.843Z"
+      "popularityScore": 2700,
+      "publishedAt": "2026-12-20T04:50:16.021Z"
     },
     {
       "id": "src-ithome-3ce21d6a2576",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 9,
+      "rank": 6,
       "title": "DeepSeek 更新自研分布式文件系统 3FS，首次公开系统论文",
       "summary": "",
       "sources": [
@@ -171,14 +114,52 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2300,
-      "publishedAt": "2026-12-20T03:37:39.843Z"
+      "popularityScore": 2600,
+      "publishedAt": "2026-12-20T04:50:16.021Z"
+    },
+    {
+      "id": "src-ithome-dc58b374d79c",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 7,
+      "title": "尊界 V800 调查结果发布：网友留言“沉冤得雪”，懂车帝测试负责人东门健男回应一个字“唉”",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/676.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
+      "popularityScore": 2500,
+      "publishedAt": "2026-12-20T04:50:16.021Z"
+    },
+    {
+      "id": "src-ithome-955443ce13d8",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 8,
+      "title": "华为鸿蒙 HarmonyOS 再度颁奖，IT之家大魔导上台",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/613.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
+      "popularityScore": 2400,
+      "publishedAt": "2026-12-20T04:50:16.021Z"
     },
     {
       "id": "src-ithome-0f21cf737f79",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 10,
+      "rank": 9,
       "title": "小米 REDMI Note 18 Pro Max 规格曝光：天玑 7550-Ultra 处理器、10080mAh 大电池",
       "summary": "",
       "sources": [
@@ -190,14 +171,14 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2200,
-      "publishedAt": "2026-12-20T03:37:39.843Z"
+      "popularityScore": 2300,
+      "publishedAt": "2026-12-20T04:50:16.021Z"
     },
     {
       "id": "src-ithome-046b2416dbfa",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 11,
+      "rank": 10,
       "title": "寄相机手机却收到电源线：王自如称自家团队的同城急送订单竟遭掉包，顺丰致歉",
       "summary": "",
       "sources": [
@@ -209,14 +190,14 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2100,
-      "publishedAt": "2026-12-20T03:37:39.843Z"
+      "popularityScore": 2200,
+      "publishedAt": "2026-12-20T04:50:16.021Z"
     },
     {
       "id": "src-ithome-948a9454b3bb",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 12,
+      "rank": 11,
       "title": "消息称荣耀 X90 Pro Max 采用“微阔屏”设计，暂定 12 月登场",
       "summary": "",
       "sources": [
@@ -228,8 +209,27 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
+      "popularityScore": 2100,
+      "publishedAt": "2026-12-20T04:50:16.021Z"
+    },
+    {
+      "id": "src-ithome-c60999387126",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 12,
+      "title": "月之暗面首款 Flash 级模型：Kimi K3.2 Flash 曝光，保留百万上下文",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/543.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
       "popularityScore": 2000,
-      "publishedAt": "2026-12-20T03:37:39.843Z"
+      "publishedAt": "2026-12-20T04:50:16.021Z"
     }
   ]
 }

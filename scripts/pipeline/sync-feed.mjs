@@ -599,92 +599,19 @@ function dedupeCrossSourceItems(items, threshold = 0.62) {
   return kept.map((entry) => entry.item);
 }
 
-async function syncIosAwjChannel(cfg, excludeKeywords, nowIso) {
-  const awjCfg = cfg?.iosAwjChannel || {
-    handle: 'iOSAWJ',
-    name: 'iOSAWJ 软件分享',
-    channelUrl: 'https://t.me/iOSAWJ',
-    limit: 25
-  };
-  const outPath = path.join(DATA_DIR, 'apps', 'iosawj.json');
-  const handle = String(awjCfg.handle || 'iOSAWJ').replace(/^@/, '');
-  const previewUrl = `https://t.me/s/${handle}`;
-  const channelUrl = `https://t.me/${handle}`;
-
-  let html = '';
-  let redirectedToClient = false;
-  try {
-    const res = await fetch(previewUrl, {
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36',
-        'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8'
-      },
-      redirect: 'follow'
-    });
-    if (res.ok) {
-      const finalUrl = String(res.url || '');
-      if (!finalUrl.includes('/s/')) {
-        redirectedToClient = true;
-      } else {
-        html = await res.text();
-      }
-    }
-  } catch {
-    redirectedToClient = true;
-  }
-
-  const blocks = html ? html.split('<div class="tgme_widget_message_wrap').slice(1) : [];
-  if (redirectedToClient || blocks.length === 0) {
-    await writeJsonPretty(outPath, {
-      version: 3,
-      updatedAt: nowIso,
-      channelName: awjCfg.name || handle,
-      channelUrl,
-      previewAvailable: false,
-      statusMessage:
-        't.me/s/iOSAWJ 当前未开启 Telegram 网页预览（自动跳转至客户端页面），免登管线无法读取历史帖子，仅保留原频道入口。',
-      items: []
-    });
-    console.log(`[sync-feed] iOSAWJ preview unavailable (redirected=${redirectedToClient}, blocks=${blocks.length})`);
-    return;
-  }
-
-  const softwareHintRe = /(iOS|iPad|IPA|App|软件|应用|工具|版本|v\d+\.\d+|更新|开源|插件|播放器)/i;
-  const items = [];
-  const seen = new Set();
-  for (const block of blocks.reverse()) {
-    if (items.length >= (awjCfg.limit || 25)) break;
-    const postMatch = block.match(/data-post="([^"]+)"/);
-    const timeMatch = block.match(/datetime="([^"]+)"/);
-    const textMatch = block.match(/<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/);
-    const postId = postMatch?.[1];
-    if (!postId || seen.has(postId)) continue;
-    const lines = parseTelegramHtmlToLines(textMatch?.[1] || '');
-    const joined = stripChannelFooters(lines).join(' ').trim();
-    if (!joined || hasBlockedKeyword(joined, excludeKeywords)) continue;
-    if (!softwareHintRe.test(joined)) continue;
-    const title = cleanHtmlText(lines[0] || joined).slice(0, 80);
-    if (!title || title.length < 3) continue;
-    seen.add(postId);
-    items.push({
-      id: `iosawj-${postId.replace(/[^a-zA-Z0-9_-]/g, '-')}`,
-      title,
-      publishedAt: timeMatch?.[1] || nowIso,
-      url: `https://t.me/${postId}`
-    });
-  }
-
-  await writeJsonPretty(outPath, {
-    version: 3,
-    updatedAt: nowIso,
-    channelName: awjCfg.name || handle,
-    channelUrl,
-    previewAvailable: true,
-    items
-  });
-  console.log(`[sync-feed] iOSAWJ parsed ${items.length} software posts`);
-}
+const PURE_AD_ONLY_KEYWORDS = [
+  '推广', '广告', '返利', '领券', '私信领取', '加群领', '赞助商', '优惠码',
+  '下单立减', '拼多多', '淘宝口令', '京东红包', '带货', '恰饭',
+  '破解版', '注册机', '激活码', '会员解锁', 'VIP解锁', '去授权', '白嫖会员',
+  '内购破解', '破解', '已破解', '破解VIP', '破解软件', '软件库', '老司机',
+  '修改版', 'VIP会员版', '免登录',
+  '机场', '一元机场', '1元100G', '性价比机场', '返佣', '分站代理', '诚招分站',
+  '三网优化', '专线节点', '不限速', '流媒体', '立即点击注册', 'VPN软件', '节点订阅',
+  '成人AV', '成人影片', '去马赛克', '番号', 'AV封面', '女优', '色情', '黄网',
+  '里番', '福利姬', '萝莉', '幼女', '偷拍', '约炮', '嫖娼', '无码', '涩图',
+  '瑟图', '黄片', '三级片', '乱伦', '嫩模', '少妇', '人妻', '外围', '福利群',
+  '小姐姐', '抽奖活动', '福利活动', '月卡注册码', '兑换码'
+];
 
 async function main() {
   const cfg = await readJsonSafe(path.join(PIPELINE_DIR, 'sources.config.json'));
@@ -726,7 +653,10 @@ async function main() {
     const sourceExtraRules = Array.isArray(srcCfg.sourceExcludeKeywords)
       ? srcCfg.sourceExcludeKeywords
       : [];
-    const mergedExclude = [...new Set([...excludeKeywords, ...sourceExtraRules])];
+    // pureAdFilterOnly (e.g. tg-jianjiao): allow developer/user self-recommendations (自荐), block only pure ads/diversion.
+    const mergedExclude = srcCfg.pureAdFilterOnly
+      ? [...new Set([...PURE_AD_ONLY_KEYWORDS, ...sourceExtraRules])]
+      : [...new Set([...excludeKeywords, ...sourceExtraRules])];
 
     const { items, avatar } = await fetchDiscoverSource(srcCfg, mergedExclude, cachedItems);
     const safeAvatar = isValidAvatar(avatar) ? avatar : srcCfg.avatarUrl;
@@ -816,8 +746,6 @@ async function main() {
     updatedAt: nowIso,
     items: sourcesManifest
   });
-
-  await syncIosAwjChannel(cfg, excludeKeywords, nowIso);
 
   console.log(
     `[sync-feed] wrote ${defaultItems.length} default items (cross-source deduped: ${dedupedCount}) + ${sourcesManifest.filter((s) => s.group === 'optional').length} optional shards (${summaryStats.join(', ')})`

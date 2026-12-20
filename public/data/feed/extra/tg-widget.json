@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T03:37:33.992Z",
+  "updatedAt": "2026-12-20T04:50:11.156Z",
   "sourceId": "tg-widget",
   "items": [
     {
@@ -40,9 +40,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
       "sourceType": "telegram",
-      "views": 3910,
+      "views": 3930,
       "heatLabel": "3.9K",
-      "popularityScore": 3910,
+      "popularityScore": 3930,
       "publishedAt": "2026-12-16T12:26:49+00:00",
       "rank": 2
     },
@@ -62,9 +62,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
       "sourceType": "telegram",
-      "views": 3670,
+      "views": 3700,
       "heatLabel": "3.7K",
-      "popularityScore": 3670,
+      "popularityScore": 3700,
       "publishedAt": "2026-12-16T12:25:44+00:00",
       "rank": 3
     },
@@ -84,9 +84,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
       "sourceType": "telegram",
-      "views": 3470,
+      "views": 3490,
       "heatLabel": "3.5K",
-      "popularityScore": 3470,
+      "popularityScore": 3490,
       "publishedAt": "2026-12-17T12:10:32+00:00",
       "rank": 4
     },
@@ -105,11 +105,33 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
       "sourceType": "telegram",
-      "views": 3320,
+      "views": 3340,
       "heatLabel": "3.3K",
-      "popularityScore": 3320,
+      "popularityScore": 3340,
       "publishedAt": "2026-12-17T12:10:23+00:00",
       "rank": 5
+    },
+    {
+      "id": "tg-WidgetChannel-6361",
+      "category": "news",
+      "sourceId": "tg-widget",
+      "title": "zippic",
+      "summary": "在线图片压缩工具，支持 JPG、PNG、WebP、GIF、AVIF、JXL、APNG 及 RAW 等格式，可批量处理图片、自定义压缩质量和尺寸，还集成图片裁剪、HEIC 转换、PSD 转换、GIF 制作、视频转 GIF、视频裁剪及网格切割等工具，完全本地化处理，免费使用，无需注册",
+      "detail": "在线图片压缩工具，支持 JPG、PNG、WebP、GIF、AVIF、JXL、APNG 及 RAW 等格式，可批量处理图片、自定义压缩质量和尺寸，还集成图片裁剪、HEIC 转换、PSD 转换、GIF 制作、视频转 GIF、视频裁剪及网格切割等工具，完全本地化处理，免费使用，无需注册。",
+      "sources": [
+        {
+          "id": "tg-widget",
+          "name": "Widget 软件分享",
+          "url": "https://t.me/WidgetChannel/6361"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
+      "sourceType": "telegram",
+      "views": 3030,
+      "heatLabel": "3K",
+      "popularityScore": 3030,
+      "publishedAt": "2026-12-17T12:10:21+00:00",
+      "rank": 6
     },
     {
       "id": "tg-WidgetChannel-6349",
@@ -131,28 +153,6 @@
       "heatLabel": "3K",
       "popularityScore": 3030,
       "publishedAt": "2026-12-16T12:25:41+00:00",
-      "rank": 6
-    },
-    {
-      "id": "tg-WidgetChannel-6361",
-      "category": "news",
-      "sourceId": "tg-widget",
-      "title": "zippic",
-      "summary": "在线图片压缩工具，支持 JPG、PNG、WebP、GIF、AVIF、JXL、APNG 及 RAW 等格式，可批量处理图片、自定义压缩质量和尺寸，还集成图片裁剪、HEIC 转换、PSD 转换、GIF 制作、视频转 GIF、视频裁剪及网格切割等工具，完全本地化处理，免费使用，无需注册",
-      "detail": "在线图片压缩工具，支持 JPG、PNG、WebP、GIF、AVIF、JXL、APNG 及 RAW 等格式，可批量处理图片、自定义压缩质量和尺寸，还集成图片裁剪、HEIC 转换、PSD 转换、GIF 制作、视频转 GIF、视频裁剪及网格切割等工具，完全本地化处理，免费使用，无需注册。",
-      "sources": [
-        {
-          "id": "tg-widget",
-          "name": "Widget 软件分享",
-          "url": "https://t.me/WidgetChannel/6361"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
-      "sourceType": "telegram",
-      "views": 3000,
-      "heatLabel": "3K",
-      "popularityScore": 3000,
-      "publishedAt": "2026-12-17T12:10:21+00:00",
       "rank": 7
     },
     {
@@ -171,9 +171,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
       "sourceType": "telegram",
-      "views": 2930,
-      "heatLabel": "2.9K",
-      "popularityScore": 2930,
+      "views": 2970,
+      "heatLabel": "3K",
+      "popularityScore": 2970,
       "publishedAt": "2026-12-18T12:21:36+00:00",
       "rank": 8
     },
@@ -192,9 +192,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
       "sourceType": "telegram",
-      "views": 2280,
+      "views": 2310,
       "heatLabel": "2.3K",
-      "popularityScore": 2280,
+      "popularityScore": 2310,
       "publishedAt": "2026-12-18T12:21:15+00:00",
       "rank": 9
     },
@@ -213,9 +213,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
       "sourceType": "telegram",
-      "views": 1420,
-      "heatLabel": "1.4K",
-      "popularityScore": 1420,
+      "views": 1490,
+      "heatLabel": "1.5K",
+      "popularityScore": 1490,
       "publishedAt": "2026-12-19T12:21:44+00:00",
       "rank": 10
     },
@@ -235,9 +235,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
       "sourceType": "telegram",
-      "views": 1240,
-      "heatLabel": "1.2K",
-      "popularityScore": 1240,
+      "views": 1300,
+      "heatLabel": "1.3K",
+      "popularityScore": 1300,
       "publishedAt": "2026-12-19T12:21:42+00:00",
       "rank": 11
     }

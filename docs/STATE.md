@@ -1,40 +1,35 @@
 # STATE — 新世界当前状态
 
-更新：2026-12-20 10:44 +07（Antigravity · v4.0.0 四页定版重构 + 管线跨源去重与 Release 正文/发布时间全量刷新）
+更新：2026-12-20 11:56 +07（Antigravity · v4.1.0 验收修正 + 五栏重构 + 统一胶囊规范 + Markdown 更新说明）
 
 - 线上：https://newworld.finn199502.workers.dev（隔离CF账号 Workers Static Assets，不绑主域名）
-- 仓库：capbeard/newworld main（版本 `4.0.0`；`ENABLE_PIPELINE=true` 定时管线已开启，Secrets 已接入）
-- 本轮完成清单（v4.0.0 全部按 2026-12-19 23:08 定版指令落地）：
-  1. **发现页**：
-     - 彻底移除吾爱破解源（`src-52pojie`），默认收敛为 4 源（小众软件 / 异次元 / 蓝点网 / 少数派，闭环 `51` 条 = `10+16+18+7`）。
-     - `综合` 改为纯时间混排 + 跨源标题相似度去重（2-gram Dice >= 0.62）+ 单源轮转打散，隐藏跨源热度按钮；`热度 / 最新` 仅单源内可切。
-     - 来源级广告规则扩充（`自荐 / 周年 / 小说` 等）；卡片新增「不感兴趣」隐藏（`nw:hidden-feed:v1`）+ Toast 撤销 + 来源抽屉恢复。
-     - 移除右下角悬浮刷新按钮，接入下拉刷新与点击当前底栏图标刷新；无阅读模式。
-  2. **应用页**：
-     - 删除「功能增强」页，仅保留「高星热门」与「我的软件源」。
-     - 新建统一 `<AppCard>` 复用在两类标签中；保留官方徽标，名称下方弱色作者行（iOS `164/164`、安卓 `56/56` 由 GitHub owner 推导；软件源补解析 AltSource `developerName` / F-Droid `authorName`）。
-     - 元信息去汉字（`v2.1.2 · 159.6MB`），日期右对齐弱色；图标可点跳官方仓库（无仓库不跳转）。
-     - 移除「获取」弹窗，直接上卡 `收藏 / 复制 / 下载`；安卓无 `.apk` 直链按钮显示「发布页」；仅 iOS `.ipa` 显示 `转 LCSign`（`loadcontroller://import?url=...&name=...`）+ 旁注「未装LCSign请复制直链」。
-     - 点击卡片展开当前版更新说明（AltSource `versionDescription` / F-Droid `whatsNew` / GitHub Release `body`）；卡片移除「怎么装」；「推荐源 + 添加社区源」合并为单卡。
-  3. **私服页**：
-     - 取消双榜，首 Tab 改名「热门容器」，仅按 `dockerPulls` 降序；无拉取量项目（MinIO / Magpie / Music Assistant）沉底并显示 `—`（零 `0` 冒充）。
-     - 名称前加 GitHub owner 头像（失败回退首字母），名称下弱色作者行（`59/59`）；缩小分类放进元信息行；日期用真实 Release `publishedAt` 右对齐弱色。
-     - AI 部署词收进展开详情；点击卡片依次展示「最新更新说明 → AI 一句话部署词 → Compose → 避坑清单」；修复 `sync-docker.mjs` 已有版本永不刷新的问题。
-     - 移除悬浮刷新按钮，接入下拉刷新与底栏刷新。
-  4. **我的页与全局布局**：
-     - 移除「我的软件源」与偏好设置中的「应用平台选择」。
-     - 「镜像下载加速」移至主列表外部，支持 3 镜像并发测速择优（实测 `GHProxy` `466ms`、`GHFast` 不可达、`GitHub 镜像站` 超时）、剔除失败项、全败回退直连及手动覆盖。
-     - 「新手引导（含怎么装）」移至主列表外部（iOS 怎么装 / 安卓怎么装 / 私服入门 + 重置弹窗）。
-     - 移除「检查更新」菜单行，底部版本号 `新世界 v4.0.0 · 点击检查更新` 可点触发检测；打开网页自动对比 `data-app-version` 与最新 `site.json` 提示刷新。
-     - 底栏升级高不透明 `.nw-tabbar` + 实底渐变遮罩防透字不遮挡；`sw.js` 升级至 `nw-cache-v31`。
-  5. **TG 频道与数据卡点诚实说明**：
-     - 删除自填 TG 频道功能（表单输入 `t.me/` 直接拦截提示）。
-     - 预置 `t.me/iOSAWJ` 专用解析生成 `public/data/apps/iosawj.json`：**当前实测 `https://t.me/s/iOSAWJ` 自动 302 重定向至客户端页（未开启网页预览，0 条公开消息）**，页面诚实展示说明与 `打开频道` 外链，零假数据。
-     - 实测更新说明覆盖率：iOS `160/164`、安卓 `49/56`、私服 `56/59`（`releasePublishedAt: 57/59`）；少量未命中系上游仓库无 GitHub Release，卡片按规则显示「暂无更新说明 + 官方仓库链接」。
+- 仓库：capbeard/newworld main（版本 `4.1.0`；`ENABLE_PIPELINE=true` 定时管线已开启，Secrets 已接入）
+- 本轮完成清单（逐项落实 v4.0.0 验收修正 + 补充）：
+  1. **通用问题全部修复**：
+     - **发现隐藏持久化**：`hideFeedItem` 同时写入 `id` 与 `title:<normalizedTitle>` 指纹（`nw:hidden-feed:v1`），刷新后绝不回弹。
+     - **副标题残留清理**：全站 5 页统一为口号「推开门，就是新世界」，彻底清除「功能增强」「双榜」「我的软件源」副标题及 description 残留。
+     - **私服作者行补全**：`docker.json` 59/59 齐全（含 `Sonarr / nextcloud / jellyfin` 等），由 `githubRepo` 推导；`sw.js` 升级至 `nw-cache-v32`，运行时 `/data/*.json` 改为 **Network-First** 杜绝旧缓存回弹。
+     - **新手引导移外部**：移除应用页与私服页所有站内自动弹窗（`OnboardingModal` / `RoadmapGuideSheet`），改为设置页内联展开（`dialogCount = 0`）。
+     - **首载综合正常显示**：新增 `feedSourcesVersion: 4` 自动淘汰旧版 `enabledFeedSources` 残留，首载稳定展示全部默认 4 源（`25 / 50` 条）。
+     - **下载 / LCSign 版本与卡片一致**：修复 `sync-ios.mjs` 仅更新版本号未同步 `.ipa` 资产 URL 的 Bug，并加 URL tag 对齐校验；实测 iOS `164/164`、安卓 `56/56` 均为 **0 处版本错位**（`dsh-Go` 已对齐 `v2.1.2`）。
+     - **镜像测速与开关一致**：点击 `测速` 后自动应用最快可用镜像并同步开关为 `已开`、状态行显示当前生效源；关闭后清空高亮并显示 `当前：官方直连`（实测 `GHProxy 镜像 77ms` 自动生效）。
+     - **Markdown 更新说明**：新增纯 React `src/components/ReleaseNotesView.tsx`（零 `dangerouslySetInnerHTML`），渲染标题/列表/加粗/代码/安全外链，不露出 `##` 标记，官方中文说明优先、无中文保留英文。
+  2. **发现页**：
+     - 放宽秀儿科技（`tg-jianjiao`）过滤：启用 `pureAdFilterOnly`，保留优质自荐贴（恢复至 `8` 条：`LiLite 轻哩`、`RosyRead/RosyPlay`、`yuSnip`、`SiriLLM` 等），继续拦截机场/破解/抽奖等纯广告。
+     - 取消所有 `热度 / 最新` 排序开关，`综合` 只按最新时间倒序 + 跨源去重 + 单源轮转打散。
+     - 默认精选 4 源开启（小众软件 / 异次元 / 蓝点网 / 少数派），其余 11 个可选源默认关闭。
+  3. **应用页**：
+     - 分类标签缩小放进元信息行，版本号与包体积各自呈现为胶囊标签（与应用/私服统一）。
+     - 删除「未装LCSign请复制直链」提示。
+     - 第二个标签改名「自定义源」；彻底移除 Telegram 频道源功能与 `t.me/iOSAWJ` 预置（已删 `public/data/apps/iosawj.json`）；「软件源订阅」默认折叠、点击展开；内部应用统一复用 `<AppCard>`。
+  4. **私服页**：
+     - 版本/体积胶囊标签同应用；保留点图标跳 GitHub 仓库；展开详情新增 `Docker Hub` 链接（`dockerHubUrl` 覆盖 `58/59`）。
+  5. **底栏五页重构（发现 / 应用 / 私服 / 收藏 / 设置）**：
+     - 新增独立 `src/pages/favorites.astro`（顶部 `已收藏 / 已下载 / 可更新` 三格统计 + 直接展开的收藏列表）与 `src/pages/settings.astro`（纯设置项：镜像加速、内联新手引导、偏好设置、提醒更新、备份恢复、标准入口、底部版本号检查更新）。
+     - 原 `/me` 自动重定向至 `/favorites` 或 `/settings`，兼容旧书签不 404。
 - 验收：
-  - `npm run build`：49 文件 `0 error / 0 warning / 0 hint`，`13` 页构建成功；`dist/index.html` 中 `beacon.min.js === 1`；全站与数据零 emoji。
-  - 390×844 本地预览浏览器真机验收（深色 + 浅色）：四页全部项 PASS，零横向溢出（`375.2px`），底栏不遮挡不透字，零应用控制台报错。
+  - `npm run build`：54 文件 `0 error / 0 warning / 0 hint`，`15` 页构建成功；`beacon.min.js === 1`；零 emoji；5 页副标题全为口号且无残留词；iOS/安卓版本错位 `0` 处；私服 `59/59` 作者齐全、`58/59` 带 `Docker Hub` 链接。
+  - 390×844 本地预览浏览器真机复验：五栏整齐单行、隐藏刷新不回来、版本与下载/LCSign 一致、Markdown 渲染无 `##`、镜像测速应用一致、内联新手引导零弹窗、零应用控制台报错。
 - 待办：
-  1. Muse 线上 390px 复验 v4.0.0 改动
-  2. 推进原生 App（iOS SwiftUI / Capacitor 过渡）路线落地
+  1. Muse 线上 390px 复验 `v4.1.0`
 - 分工：Antigravity 负责前端与开源管线；Muse 负责线上验收与运维发布；站长拍板

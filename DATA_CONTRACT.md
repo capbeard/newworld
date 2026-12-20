@@ -23,8 +23,7 @@
   apps/
     ios.json                 # iOS 应用索引（含 author / repoUrl / releaseNotes）
     android.json             # 安卓应用索引（含 author / repoUrl / releaseNotes，只收高星热门）
-    iosawj.json              # 预置 t.me/iOSAWJ 软件帖只读索引（无直链/无下载）
-    docker.json              # 私服容器索引（含 author / releaseNotes / releasePublishedAt，按拉取排序）
+    docker.json              # 私服容器索引（含 author / releaseNotes / releasePublishedAt / dockerHubUrl，按拉取排序）
 ```
 
 ### 2. 构建期静态内容（Markdown）
@@ -177,6 +176,7 @@ src/content/guides/<slug>.md
 | `githubRepo` / `repoUrl` | `string` | 否 | GitHub 仓库地址 |
 | `githubStars` | `number` | 否 | GitHub 星标数 |
 | `dockerImage` | `string` | 否 | Docker Hub 镜像名（如 `emby/embyserver`） |
+| `dockerHubUrl` | `string` | 否 | Docker Hub 仓库链接（由 `dockerHubRepo` / `dockerImage` 推导，展开详情展示） |
 | `dockerPulls` | `number` | 否 | Docker Hub 总拉取量（整数；无数据时省略，前端显示 `—` 不冒充 `0`） |
 | `isOfficialImage` | `boolean` | 否 | 是否 Docker 官方镜像（展示官方徽章） |
 | `latestVersion` | `string` | 否 | 最新稳定版本标签（每轮管线强制刷新） |

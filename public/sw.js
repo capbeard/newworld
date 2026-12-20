@@ -1,9 +1,10 @@
-const CACHE_NAME = 'nw-cache-v31';
+const CACHE_NAME = 'nw-cache-v32';
 const APP_SHELL = [
   '/',
   '/apps',
   '/selfhost',
-  '/me',
+  '/favorites',
+  '/settings',
   '/manifest.webmanifest?v=20',
   '/icons/favicon-32.png?v=20',
   '/icons/icon-192.png?v=20',
@@ -16,9 +17,7 @@ const APP_SHELL = [
   '/data/feed/latest.json',
   '/data/apps/ios.json',
   '/data/apps/android.json',
-  '/data/apps/iosawj.json',
-  '/data/apps/docker.json',
-  '/data/selfhost/roadmap.json'
+  '/data/apps/docker.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -129,7 +128,32 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 运行时 JSON 与其他同源 GET 走 stale-while-revalidate
+  // 运行时 JSON 改为 Network-First（确保发版后立即拿到最新数据，避免旧作者/旧版本/旧信息流回弹）
+  if (url.pathname.startsWith('/data/') && url.pathname.endsWith('.json')) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        fetch(request)
+          .then((response) => {
+            if (response && response.ok) {
+              cache.put(url.pathname, response.clone());
+            }
+            return response;
+          })
+          .catch(() =>
+            cache.match(url.pathname).then((cached) => {
+              if (cached) return cached;
+              return new Response(JSON.stringify({ error: 'offline' }), {
+                status: 503,
+                headers: { 'Content-Type': 'application/json; charset=utf-8' }
+              });
+            })
+          )
+      )
+    );
+    return;
+  }
+
+  // 其他同源 GET 走 stale-while-revalidate
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) =>
       cache.match(request).then((cached) => {

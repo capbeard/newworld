@@ -1,0 +1,13 @@
+---
+import AppLayout from '@/layouts/AppLayout.astro';
+import FavoritesPanel from '@/components/FavoritesPanel';
+---
+
+<AppLayout
+  title="新世界 · 收藏"
+  description="管理个人收藏、已下载版本记录与待更新提醒。"
+  activeTab="favorites"
+  subtitle="推开门，就是新世界"
+>
+  <FavoritesPanel client:load />
+</AppLayout>

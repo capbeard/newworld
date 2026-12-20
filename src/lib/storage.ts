@@ -34,7 +34,6 @@ const VALID_FAVORITE_TYPES = new Set<FavoriteType>([
 
 const VALID_SOURCE_KINDS = new Set<CustomSourceKind>([
   'altsource',
-  'telegram',
   'fdroid',
   'newworld'
 ]);
@@ -425,16 +424,17 @@ export function getPrefs(): UserPrefs {
   };
 
   const appIcon: AppIconTheme = raw.appIcon === 'piggy' ? 'piggy' : 'pro';
-  const enabledFeedSources = Array.isArray(raw.enabledFeedSources)
-    ? [
-        ...new Set(
-          raw.enabledFeedSources
-            .filter((s): s is string => typeof s === 'string')
-            .map((s) => s.trim())
-            .filter((s) => /^[a-z0-9-]+$/i.test(s))
-        )
-      ]
-    : undefined;
+  const enabledFeedSources =
+    raw.feedSourcesVersion === 4 && Array.isArray(raw.enabledFeedSources)
+      ? [
+          ...new Set(
+            raw.enabledFeedSources
+              .filter((s): s is string => typeof s === 'string')
+              .map((s) => s.trim())
+              .filter((s) => /^[a-z0-9-]+$/i.test(s))
+          )
+        ]
+      : undefined;
 
   return {
     theme,
@@ -458,7 +458,9 @@ export function getPrefs(): UserPrefs {
       channelUrl: validHttps(tgRaw.channelUrl),
       feedbackUrl: validHttps(tgRaw.feedbackUrl)
     },
-    ...(enabledFeedSources && enabledFeedSources.length > 0 ? { enabledFeedSources } : {}),
+    ...(enabledFeedSources && enabledFeedSources.length > 0
+      ? { enabledFeedSources, feedSourcesVersion: 4 }
+      : { feedSourcesVersion: 4 }),
     botRemindersEnabled:
       typeof raw.botRemindersEnabled === 'boolean'
         ? raw.botRemindersEnabled
@@ -498,8 +500,10 @@ export function savePrefs(partial: Partial<UserPrefs>): UserPrefs {
       next.enabledFeedSources = [
         ...new Set(partial.enabledFeedSources.filter((s) => /^[a-z0-9-]+$/i.test(s)))
       ];
+      next.feedSourcesVersion = 4;
     } else {
       delete next.enabledFeedSources;
+      next.feedSourcesVersion = 4;
     }
   }
   writeJson(STORAGE_KEYS.prefs, next);
@@ -553,7 +557,7 @@ export function getCustomSources(): CustomSource[] {
   if (!Array.isArray(raw)) return [];
   return raw
     .map(normalizeCustomSource)
-    .filter((item): item is CustomSource => item !== null && item.kind !== 'telegram' && !isTelegramUrl(item.url));
+    .filter((item): item is CustomSource => item !== null && !isTelegramUrl(item.url));
 }
 
 export function addCustomSource(
@@ -567,10 +571,10 @@ export function addCustomSource(
   if (!isSafeHttpsUrl(trimmed)) {
     return { ok: false, error: '只允许添加 https:// 开头的安全源地址' };
   }
-  if (isTelegramUrl(trimmed) || opts?.kind === 'telegram') {
+  if (isTelegramUrl(trimmed)) {
     return {
       ok: false,
-      error: '已取消自填 TG 频道功能（网页跨域无法抓取软件地址），请直接使用下方预置频道入口'
+      error: '不支持添加 Telegram 频道链接，请粘贴 https:// JSON 软件源地址'
     };
   }
 
@@ -614,16 +618,24 @@ export function getHiddenFeedIds(): string[] {
   return raw.filter((id): id is string => typeof id === 'string' && id.trim().length > 0);
 }
 
-export function hideFeedItem(id: string): string[] {
-  const clean = id.trim();
-  if (!clean) return getHiddenFeedIds();
-  const next = [clean, ...getHiddenFeedIds().filter((x) => x !== clean)].slice(0, 300);
+export function hideFeedItem(id: string, titleFingerprint?: string): string[] {
+  const keysToAdd: string[] = [];
+  const cleanId = id.trim();
+  if (cleanId) keysToAdd.push(cleanId);
+  const cleanTitle = (titleFingerprint || '').trim();
+  if (cleanTitle) keysToAdd.push(`title:${cleanTitle}`);
+  if (keysToAdd.length === 0) return getHiddenFeedIds();
+  const prev = getHiddenFeedIds().filter((x) => !keysToAdd.includes(x));
+  const next = [...keysToAdd, ...prev].slice(0, 600);
   writeJson(STORAGE_KEYS.hiddenFeed, next);
   return next;
 }
 
-export function unhideFeedItem(id: string): string[] {
-  const next = getHiddenFeedIds().filter((x) => x !== id);
+export function unhideFeedItem(id: string, titleFingerprint?: string): string[] {
+  const removeSet = new Set<string>([id.trim()]);
+  const cleanTitle = (titleFingerprint || '').trim();
+  if (cleanTitle) removeSet.add(`title:${cleanTitle}`);
+  const next = getHiddenFeedIds().filter((x) => !removeSet.has(x));
   writeJson(STORAGE_KEYS.hiddenFeed, next);
   return next;
 }

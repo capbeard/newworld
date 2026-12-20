@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T03:34:36.171Z",
+  "updatedAt": "2026-12-20T04:47:25.375Z",
   "items": [
     {
       "canonicalId": "com.local.STV",
@@ -18,10 +18,11 @@
           "version": "1.0.36-release",
           "sizeBytes": 55789135,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-12-16T11:47:10Z"
+          "releasedAt": "2026-12-16T11:47:10Z",
+          "releaseUrl": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.36-release"
         }
       ],
-      "latestVersion": "1.0.36",
+      "latestVersion": "1.0.36-release",
       "versionDate": "2026-12-16T11:47:10Z",
       "updatedAt": "2026-12-16T11:47:10Z",
       "stars": 1158,
@@ -45,10 +46,11 @@
           "version": "1.3.75-109",
           "sizeBytes": 10187955,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-12-15T09:06:59Z"
+          "releasedAt": "2026-12-15T09:06:59Z",
+          "releaseUrl": "https://github.com/a54731037/HG-ios/releases/tag/v1.3.75-109"
         }
       ],
-      "latestVersion": "1.3.75",
+      "latestVersion": "1.3.75-109",
       "versionDate": "2026-12-15T09:06:59Z",
       "updatedAt": "2026-12-15T09:06:59Z",
       "stars": 35,
@@ -68,11 +70,12 @@
         {
           "kind": "official",
           "label": "GitHub Releases",
-          "url": "https://github.com/juzinailao/XMGO/releases/download/v0.1.0/XMGO.ipa",
+          "url": "https://github.com/juzinailao/XMGO/releases/download/v0.1.1/XMGO.ipa",
           "version": "0.1.1",
-          "sizeBytes": 27988910,
+          "sizeBytes": 29110128,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-12-19T12:01:39Z"
+          "releasedAt": "2026-12-19T12:01:39Z",
+          "releaseUrl": "https://github.com/juzinailao/XMGO/releases/tag/v0.1.1"
         }
       ],
       "latestVersion": "0.1.1",
@@ -99,13 +102,14 @@
           "version": "0.12.3",
           "sizeBytes": 13090463,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-12-16T10:44:20Z"
+          "releasedAt": "2026-12-16T10:44:20Z",
+          "releaseUrl": "https://github.com/onekb/OpenUU/releases/tag/v0.12.3"
         }
       ],
       "latestVersion": "0.12.3",
       "versionDate": "2026-12-16T10:44:20Z",
       "updatedAt": "2026-12-16T10:44:20Z",
-      "stars": 3183,
+      "stars": 3185,
       "releaseNotes": "### English\n\n**Upgrading from v0.12.1?** Update the **host** for multi-pass post-motion text refinement, ultra-long GOP (no periodic keyframe pulses), deterministic clipboard paste barriers, and Linux KDE Wayland startup fixes. Update the **controller** for Windows D3D11VA hardware decode, pre-connection clipboard catch-up on Paste, mobile pinch-zoom cursor alignment, and HarmonyOS NEXT system Tailscale. Update **both ends** for QUIC BBR congestion control and cross-subnet private IP direct probing. WebGL2 upscaling and sharpening are live online and in `OpenUU-v0.12.3-Web-Client.zip`.\n\n#### 1. Multi-pass post-motion text refinement, ultra-long GOP & QUIC BBR\n\n- **6-pass post-motion residual text refinement (macOS, Windows, and Linux Hosts).** After fast scrolling, window dragging, or app switching stops (`160–250 ms`), Hosts re-encode the final static frame across up to **6 progressive P-frame residual passes** at the active frame cadence. Refinement terminates early as soon as an encoded pass drops below `512 B` and then drops to **`0 fps` complete silence** (also removing the Windows Host's previous unconditional `250 ms` idle re-encode loop on static desktops), restoring crisp...",
       "author": "onekb",
       "repoUrl": "https://github.com/onekb/OpenUU"
@@ -126,7 +130,8 @@
           "version": "1.0.1",
           "sizeBytes": 4079832,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-11-29T12:17:52Z"
+          "releasedAt": "2026-11-29T12:17:52Z",
+          "releaseUrl": "https://github.com/gideonsenku/Relay/releases/tag/v1.0.1"
         }
       ],
       "latestVersion": "1.0.1",
@@ -153,13 +158,14 @@
           "version": "1.1.1",
           "sizeBytes": 6774794,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-11-13T16:46:05Z"
+          "releasedAt": "2026-11-13T16:46:05Z",
+          "releaseUrl": "https://github.com/huami1314/GestaltX/releases/tag/v1.1.1"
         }
       ],
       "latestVersion": "1.1.1",
       "versionDate": "2026-11-13T16:46:05Z",
       "updatedAt": "2026-11-13T16:46:05Z",
-      "stars": 10013,
+      "stars": 10014,
       "releaseNotes": "English | 简体中文\n\nBuild `11140102`.\n\n### Added\n\n- App Audio Library: replace notification sounds with custom audio. Apps not shown in the list can use the capture guide to obtain their notification-sound paths.\n- Pairing & Device Connection: used to obtain required paths.\n\n### Changed\n\n- Case-insensitive cache UUID comparison (#131)\n- Reject trailing text in date fields (#132)\n- Share-inbox fallback (#133)\n- Validate backup metadata filenames (#134)\n- Reduce cache descriptor string-scan allocations (#135)\n- Reuse one preview snapshot for field search (#136)\n- Preserve field edits over layout presets (#137)\n- Preserve existing plist keys when editing fields (#138)\n- Reduce allocations in exact plist comparisons (#139)\n- Traverse document differences once (#140)\n- Fix Face ID failing after enabling Apple Intelligence (#128)\n- Add missing localization for #128 (#146)\n- Pairing paths are migrated when a reinstall moves the app data container.\n\n### Fixed\n\n- Fix pairing failure in side-loaded release builds.\n- Add the missing Face ID recovery localization strings.\n- Fix audio file selection in side-loaded builds.\n- Refresh captured sounds immediately and cache the app audio list.\n- Show Lo...",
       "author": "huami1314",
       "repoUrl": "https://github.com/huami1314/GestaltX"
@@ -180,7 +186,8 @@
           "version": "1.6.2",
           "sizeBytes": 3603023,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-08-04T15:56:48Z"
+          "releasedAt": "2026-08-04T15:56:48Z",
+          "releaseUrl": "https://github.com/gholts/sphere./releases/tag/v1.6.2"
         }
       ],
       "latestVersion": "1.6.2",
@@ -207,7 +214,8 @@
           "version": "1.4.3",
           "sizeBytes": 4734393,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2025-12-23T03:22:11Z"
+          "releasedAt": "2025-12-23T03:22:11Z",
+          "releaseUrl": "https://github.com/nowubh/Clash-Dash/releases/tag/v1.4.3"
         }
       ],
       "latestVersion": "1.4.3",
@@ -234,7 +242,8 @@
           "version": "3.7.1",
           "sizeBytes": 2677959,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-11-28T13:50:56Z"
+          "releasedAt": "2026-11-28T13:50:56Z",
+          "releaseUrl": "https://github.com/yfgqh/gitvault/releases/tag/v3.7.1"
         }
       ],
       "latestVersion": "3.7.1",
@@ -257,14 +266,15 @@
         {
           "kind": "official",
           "label": "GitHub Releases",
-          "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
+          "url": "https://github.com/Provenance-Emu/Provenance/releases/download/3.3.0/Provenance-3.3.0-iOS.ipa",
           "version": "3.3.0",
-          "sizeBytes": 1210114859,
+          "sizeBytes": 1076407494,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-03-14T02:17:44Z"
+          "releasedAt": "2026-03-14T02:17:44Z",
+          "releaseUrl": "https://github.com/Provenance-Emu/Provenance/releases/tag/3.3.0"
         }
       ],
-      "latestVersion": "alpha",
+      "latestVersion": "3.3.0",
       "versionDate": "2026-03-14T02:17:44Z",
       "updatedAt": "2026-03-14T02:17:44Z",
       "stars": 6440,
@@ -288,13 +298,14 @@
           "version": "6.2.0",
           "sizeBytes": 47659467,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-12-08T03:28:41Z"
+          "releasedAt": "2026-12-08T03:28:41Z",
+          "releaseUrl": "https://github.com/team-spotube/spotube/releases/tag/v6.2.0"
         }
       ],
       "latestVersion": "6.2.0",
       "versionDate": "2026-12-08T03:28:41Z",
       "updatedAt": "2026-12-08T03:28:41Z",
-      "stars": 51434,
+      "stars": 51433,
       "releaseNotes": "# **Spotube 6.2.0 is out** \n\n## Highlights\n\n **Crossfade**: blend tracks into each other (2–12 s). Off by default, under Settings › Playback.\n **Smart transitions**: skips silence between tracks, follows a track's own fade-out and plays albums without gaps. On by default.\n **Loudness normalization**: Quiet, Normal or Loud, so tracks play at a similar volume. Off by default.\n **10-band equalizer** with presets, the same on every platform\n **Audio output picker**: choose where the sound goes, with a separate EQ curve per output\n **Playlist import/export**: M3U8, JSPF and CSV\n **Plugins**: a guided first-run tutorial, plus a WebSocket API for plugin developers\n\n### Features\n\n- Context menus, queue actions, alternative track search, scroll/sheet/download fixes\n- **playlist**: Single & bulk playlist import/export (M3U8, JSPF, CSV) (#3288)\n- **player**: 10-band equalizer on all platforms (#3289)\n- **player**: Crossfade between tracks on all platforms (#3291)\n- **player**: Smart transitions, loudness normalization and audio output switching (#3295)\n- **github**: Add support for fetching custom social preview images from GitHub repositories\n- **audio**: Add support for accessing current au...",
       "author": "team-spotube",
       "repoUrl": "https://github.com/team-spotube/spotube"
@@ -311,14 +322,15 @@
         {
           "kind": "official",
           "label": "GitHub Releases",
-          "url": "https://github.com/orz12/PiliPalaX/releases/download/1.1.2-beta%2B187/Pili-1.1.2-beta.ipa",
+          "url": "https://github.com/orz12/PiliPalaX/releases/download/1.1.0%2B175/Pili-1.1.0%2B175.ipa",
           "version": "1.1.0+175",
-          "sizeBytes": 19877549,
+          "sizeBytes": 19763205,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2024-12-22T23:36:34Z"
+          "releasedAt": "2024-12-22T23:36:34Z",
+          "releaseUrl": "https://github.com/orz12/PiliPalaX/releases/tag/1.1.0%2B175"
         }
       ],
-      "latestVersion": "1.1.2-beta+187",
+      "latestVersion": "1.1.0+175",
       "versionDate": "2024-12-22T23:36:34Z",
       "updatedAt": "2024-12-22T23:36:34Z",
       "releaseNotes": "## 1.1.0+175\n\n### Since last beta (1.0.22-beta.12+174)\n\n#### 功能\n+ 新增听视频功能\n+ 应用内视频小窗\n+ 支持关闭播放器内锁定键和截图键\n+ 应用主题新增调色板风格设置(Thanks @bggRGjQaUbCoE)\n+ 新增手动播放模式预加载\n+ 新增自定义播放器中部手势功能，可用于全屏、视频小窗等（之前修改过全屏手势方向的需要重新设置）\n+ 播放器全屏新增更多按钮\n\n#### 修复\n+ 修复个人主页用户信息一闪而过，关注、私信、搜索按钮失效\n+ 观看记录接口更新，修复无法搜索\n+ 修复点击返回主页键视频仍在后台播放且没有通知\n+ 修复开启自动pip且生效期间，点击暂停会退出pip\n+ 登录接口更新，修复不能请求短信验证码（-105或闪退），新增登录风控时短信验证\n+ app端推荐接口更新（修复已关注标识、“不感兴趣”功能）\n\n#### 优化\n+ 更换pip插件为fl_pip，解决返回主页APP卡死问题\n+ 个人主页改为tabView布局，后续上线设置默认tab\n+ 视频手势逻辑优化，操作更流畅\n+ 弹幕性能优化，新增海量模式，弹幕可重叠显示\n+ 优化亮度调节，如有问题可到播放器设置开启调节系统亮度权限\n+ 字幕尺寸随视频缩放，解决半屏字幕过大的问题\n+ 视频简介显示在标题下方，默认展开\n+ “我的”弹窗布局优化\n+ 更新搜索接口，优化搜索结果可能较少的问题\n+ 主页导航栏可以设置横屏自动切换侧栏\n+ 其他UI细节优化",
@@ -338,15 +350,15 @@
           "kind": "official",
           "label": "GitHub Releases",
           "url": "https://github.com/mabDc/eso/releases/download/ESO-1.22.3-12203/eso.ipa",
-          "version": "ESO-1.23.6-12306",
+          "version": "ESO-1.22.3-12203",
           "sizeBytes": 92856064,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2023-09-06T13:14:52Z"
+          "releasedAt": "2022-03-04T11:39:33Z"
         }
       ],
-      "latestVersion": "1.22.3",
-      "versionDate": "2023-09-06T13:14:52Z",
-      "updatedAt": "2023-09-06T13:14:52Z",
+      "latestVersion": "ESO-1.22.3-12203",
+      "versionDate": "2022-03-04T11:39:33Z",
+      "updatedAt": "2022-03-04T11:39:33Z",
       "stars": 1760,
       "releaseNotes": "### 2023.9.6\n- add 更换音频播放器。增加系统状态栏标签，响应系统事件。\n- fix 修复备份文件编码问题\n- add 选取备份文件增添可以使用系统文件管理器\n- 暂时移除搜索界面历史\n- 规则和js文本编辑框添加撤销和重做（划掉。旧版flutter不支持）\n- 目录分页加载\n- 调试时多页目录只加载一页\n\n### 2023.4.22\n- fix 书架分组自动保存\n- fix 新发现瀑布流。标识符改成`@@DiscoverRule:`，其用来分隔js和json\n- fix 备份，如果写入本地失败 依旧会尝试写入云端\n- fix 文件管理器，内置文件管理器增加【新建文件夹】、【使用系统管理器打开】，统一背景选择、字体选择等几处文件选择器\n- \n\n### 2023.4.21\n- 调整 书架\n- 增加书架分组功能，默认分组为【全部】，长按分组修改\n\n### 2023.4.16\n- 更新版本号\n- webview超时改为30s\n- 翻页动画完善。\n- 滚动效果更像真的\n- 增加选项【背景图随动画移动】，关闭后背景图固定位置而不移动，某些翻页效果下更舒服。\n- js增加jsencrypt用于rsa编码，可以使用`require(\"jsencrypt\")`或`require(\"jsencrypt.min\")`\n\n### 2023.4.13\n- 修改音频ui\n- 修改发现ui\n### 2023.4.6\n- 完善主题 图标颜色在按钮和开关也生效\n- 可复制简介（测试性）\n- 完善规则调试，可以输入`搜索::类别::关键字`或者`发现::一级分类名::二级分类名`开始对特定规则测试。默认类别名称使用`默认`二字做标识符。\n### 2023.4.2\n- add 支持搜索规则多种类型，写起来和发现一样，用起来也和发现一样，形如\n ```\n 书名::http://x.com/?key=$keyword&type=bookname\n 作者::http://x.com/?key=$keyword&type=zuozhe\n ```\n- 增加删除空白规则功能，在规则管理->更多中，判定条件是地址为空或名称为空",
       "author": "mabDc",
@@ -368,13 +380,14 @@
           "version": "2.6.0+260",
           "sizeBytes": 40347377,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-12-05T09:08:01Z"
+          "releasedAt": "2026-12-05T09:08:01Z",
+          "releaseUrl": "https://github.com/z7786/wenxi/releases/tag/v2.6.0%2B260"
         }
       ],
       "latestVersion": "2.6.0+260",
       "versionDate": "2026-12-05T09:08:01Z",
       "updatedAt": "2026-12-05T09:08:01Z",
-      "stars": 2949,
+      "stars": 2951,
       "releaseNotes": "- 播放保留双指缩放，三指和四指触摸立即撤回本轮变换。播放器新增字幕文字颜色设置，同目录下一集可延续手动音轨和内嵌字幕选择。\n- WebDAV 上传成功后清理 Android 文件选择器的缓存副本，失败时保留供重试。FTP、SMB 支持文件浏览、上传、下载和分类备份恢复。\n- 收藏恢复后显示内容和分类，缺少账号的收藏可从收藏页关联后打开。\n- 整文件夹下载按文件夹显示整体进度，点击后查看和管理各个文件，重启后保留分组。\n- 夸克账号下载优先使用快传，实验性功能新增默认开启的“夸克下载新接口”开关，关闭后重新取链和失败重试使用普通接口。\n- 更新夸克与 UC 游客下载受限提示，引导登录对应网盘并重新解析分享链接后下载。\n- 推荐资源预览支持文件下载与转存，优化搜索及解析页面的操作体验。\n- 优化播放器横竖屏切换、双击暂停和画面控制，改进下载管理布局。\n- 修复文件夹上传、跨盘传输和 Android 局域网传输的兼容问题。\n\n包含 Android ARM64 APK、Windows x64/ARM64 安装版与便携版、macOS Apple 芯片/Intel DMG 与 ZIP，以及 iOS ARM64 IPA。iOS IPA 需自行签名，macOS 为未公证测试包。校验值见 `SHA256SUMS.txt`。\n\n各平台产物来自同一源码提交 `a2d9f036608aab9079f560b9b7a861eaf2c095f5`，由 GitHub Actions 构建并通过对应检查。Android 签名与上一版一致。尚未进行全部平台真机覆盖安装验收。",
       "author": "z7786",
       "repoUrl": "https://github.com/z7786/wenxi"
@@ -395,7 +408,8 @@
           "version": "1.6.8",
           "sizeBytes": 21844544,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-05-25T10:26:26Z"
+          "releasedAt": "2026-05-25T10:26:26Z",
+          "releaseUrl": "https://github.com/MoonTechLab/Selene/releases/tag/v1.6.8"
         }
       ],
       "latestVersion": "1.6.8",
@@ -418,18 +432,19 @@
         {
           "kind": "official",
           "label": "GitHub Releases",
-          "url": "https://github.com/whykang/ssts--Android/releases/download/v6.0/ssts-ios-6.0-unsigned.ipa",
-          "version": "6.0",
-          "sizeBytes": 8471925,
+          "url": "https://github.com/whykang/ssts--Android/releases/download/v6.1/ssts-ios-6.1-unsigned.ipa",
+          "version": "6.1",
+          "sizeBytes": 17141317,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-12-08T08:15:39Z"
+          "releasedAt": "2026-12-20T03:59:50Z",
+          "releaseUrl": "https://github.com/whykang/ssts--Android/releases/tag/v6.1"
         }
       ],
-      "latestVersion": "6.0",
-      "versionDate": "2026-12-08T08:15:39Z",
-      "updatedAt": "2026-12-08T08:15:39Z",
-      "stars": 1374,
-      "releaseNotes": "# 随身听书 6.0（Android / iOS）\n\n## 下载与电子书插件\n\n- **Android 6.0**（Android 7.0 及以上）：ssts-v6.0.apk\n- **iOS 6.0 插件版**（iOS 15 及以上，未签名，需自行签名安装）：ssts-ios-6.0-unsigned.ipa\n- **ebook 电子书插件合集**（9 个书源供参考）：电子书插件直链\n\n电子书插件导入地址：\n\n```text\nhttps://gitee.com/whykan/ssxz/raw/master/ebook.zip\n```\n\n在“插件”页选择“从网址导入”，粘贴上述地址即可；也可下载 ZIP 后从文件导入。书源可用性受网站访问限制及规则变化影响。\n\n## 新增功能\n\n- 新增**网盘支持显示电子书**，并增加**电子书插件支持**，提供 9 个电子书书源供参考。\n- 新增**单曲循环 / 列表循环**切换，每本书独立记忆，默认顺序播放，并支持云同步。\n- 新增**详细听书统计页面**，支持按书排行、24 小时时段、星期分布、连续打卡与 12 周热力图，并修复热力图星期标签对齐。\n- 新增**首次预缓存延迟**设置，默认播放满 2 分钟后开始；试听选书时不立刻下载，也不误删旧缓存。\n- 新增**外部打开 / 导入单本电子书**，支持 TXT / EPUB / PDF / MOBI / AZW3 / AZW。\n- 新增**书架书籍信息编辑**功能，支持编辑书名、作者和演播。\n\n## 修复与优化\n\n- 修复**本地音频与网盘章节排序错乱**，支持中文数字、全角数字、上 / 中 / 下分集、去后缀与忽略大小写。\n- 修复**插件版 iOS 本地文件夹无法选择**的问题。\n- 修复**“已下载”列表不同步书架最新封面**的问题。\n- 修复**定时按集关闭**播完重开后仍从上一集重播的 Bug。\n- 修复**Android 13 无封面时通知栏播放器背景发白**的问题。\n- 优化**倍速滑块与刻度对齐**，修复**安卓书签 / 已下载页居中错位**的问题。\n\n本次附件提供 Android APK 和插件版 iOS 未签名 IPA，iOS 安装前需要自行签名。",
+      "latestVersion": "6.1",
+      "versionDate": "2026-12-20T03:59:50Z",
+      "updatedAt": "2026-12-20T03:59:50Z",
+      "stars": 1375,
+      "releaseNotes": "为了更好的持续维护本软件，本版本开始加入了 pro 用户专属功能。\n\n### 播放体验\n\n- 全新设计播放界面，优化操作布局与视觉效果。\n- 新增播放器主题，支持经典、沉浸、黑胶、极简、文稿五种风格，经典模式免费，其他主题为 **Pro 专属**。\n- 新增高级音效，提供多种听感选择。**【Pro】**\n- 新增智能识别并跳过片头片尾，保留手动设置。**【Pro】**\n- 优化跳过静音算法，减少轻声、呼吸声及句尾被误删的问题。\n- 新增通知栏按钮布局，支持默认、听书、切集三种模式。\n- 优化循环播放按钮及章节切换体验。\n\n### 智能文稿\n\n- 新增音频文稿识别功能，支持普通话、粤语、英语、日语及自动识别。\n- 支持文稿实时滚动、同步高亮、点击文字跳转播放。\n- 支持文稿搜索及全书搜索。\n- 支持优先读取已有字幕和内嵌歌词，不消耗识别次数。\n- 支持打开文稿时自动识别，可手动关闭。\n- 支持 HLS 分段点播音频识别，优先识别当前播放位置附近的内容。\n- 识别模型按需下载。\n- 普通用户可免费体验 3 次文稿识别。\n- 无限次文稿识别。**【Pro】**\n\n### 网盘与阅读\n\n- 新增迅雷云盘支持。\n- 优化网盘登录页面及显示适配。\n- 优化网盘在线播放稳定性。\n- 增强 EPUB 电子书解析能力，提升本地及网盘电子书兼容性。\n\n### 界面优化\n\n- 优化书架首页、迷你播放器及底部导航栏。\n- 优化章节目录、定时关闭、倍速和音量弹窗。\n- 精简设置页面，减少冗余说明。\n- 优化小屏幕及大字号显示效果。\n\n### 性能优化与问题修复\n\n- 优化应用启动速度，减少启动白屏时间。\n- 优化页面加载及列表滚动流畅度。\n- 修复按集定时关闭可能导致的闪退问题。\n- 修复部分音源反复加载、暂停及循环重试问题。\n- 修复朗读过程中异常暂停及崩溃问题。\n- 优化后台播放稳定性。\n- 修复其他已知问题，提升整体使用体验。",
       "author": "whykang",
       "repoUrl": "https://github.com/whykang/ssts--Android"
     },
@@ -445,14 +460,15 @@
         {
           "kind": "official",
           "label": "GitHub Releases",
-          "url": "https://github.com/lovegaoshi/azusa-player-mobile/releases/download/master-build-2026-12-16/APM.ipa",
+          "url": "https://github.com/lovegaoshi/azusa-player-mobile/releases/download/v4.4.3/APM.ipa",
           "version": "4.4.3",
-          "sizeBytes": 39018004,
+          "sizeBytes": 38498243,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-11-22T16:37:02Z"
+          "releasedAt": "2026-11-22T16:37:02Z",
+          "releaseUrl": "https://github.com/lovegaoshi/azusa-player-mobile/releases/tag/v4.4.3"
         }
       ],
-      "latestVersion": "2026.12.19",
+      "latestVersion": "4.4.3",
       "versionDate": "2026-11-22T16:37:02Z",
       "updatedAt": "2026-11-22T16:37:02Z",
       "stars": 1410,
@@ -476,7 +492,8 @@
           "version": "3.8.2",
           "sizeBytes": 8061957,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-12-11T17:11:25Z"
+          "releasedAt": "2026-12-11T17:11:25Z",
+          "releaseUrl": "https://github.com/zxsos/HGhubX/releases/tag/v3.8.2"
         }
       ],
       "latestVersion": "3.8.2",
@@ -502,7 +519,8 @@
           "version": "1.4.4",
           "sizeBytes": 37340273,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-06-12T17:30:21Z"
+          "releasedAt": "2026-06-12T17:30:21Z",
+          "releaseUrl": "https://github.com/xiaohucode/yidaRule/releases/tag/1.4.4"
         }
       ],
       "latestVersion": "1.4.4",
@@ -525,17 +543,18 @@
         {
           "kind": "official",
           "label": "GitHub Releases",
-          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.17.2/HentaiPark-0.17.2-93-ios-arm64-unsigned.ipa",
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
           "version": "0.15.6",
-          "sizeBytes": 19575055,
+          "sizeBytes": 18053575,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-12-05T19:42:57Z"
+          "releasedAt": "2026-12-05T19:42:57Z",
+          "releaseUrl": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.6"
         }
       ],
-      "latestVersion": "0.17.4",
+      "latestVersion": "0.15.6",
       "versionDate": "2026-12-05T19:42:57Z",
       "updatedAt": "2026-12-05T19:42:57Z",
-      "stars": 20481,
+      "stars": 20505,
       "releaseNotes": "## 中文\n\n### 新功能\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\n\n### 修复\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\n\n### 插件更新\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\n\n### 注意事项\n- 如果旧版应用提示“软件版本信息无效”，请从本次 GitHub 发布页下载适合设备的安装包并覆盖安装。\n\n## English\n\n### New\n- On Android, play all videos from a Pornhub creator in their original order, or resume the queue and playback position from your library. In incognito mode, your queue position is kept only for the current session.\n\n### Fixes\n- Opening the license page no longer switches the interface to English. Worldbook terms now update when the app follows a system language change.\n- Fixed an error that reported invalid version information when checking for app updates.\n- Fixed playback links failing to load for some AI dramas on Windows and restored the original error message when a site request fails.\n- Fixed a Windows shutdown hang that could occur after opening a site.\n- Windows shortcuts, the taskbar, the title bar and the installer now show the app icon.\n\n### Plugin...",
       "author": "twobirdsfly",
       "repoUrl": "https://github.com/twobirdsfly/Hentai-Park"
@@ -552,17 +571,18 @@
         {
           "kind": "official",
           "label": "GitHub Releases",
-          "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.0/dsh-go-2.1.0-ios-unsigned.ipa",
+          "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.2/dsh-go-2.1.2-ios-unsigned.ipa",
           "version": "2.1.2",
-          "sizeBytes": 167368416,
+          "sizeBytes": 170557456,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-12-19T00:58:31Z"
+          "releasedAt": "2026-12-19T00:58:31Z",
+          "releaseUrl": "https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v2.1.2"
         }
       ],
       "latestVersion": "2.1.2",
       "versionDate": "2026-12-19T00:58:31Z",
       "updatedAt": "2026-12-19T00:58:31Z",
-      "stars": 65773,
+      "stars": 65888,
       "releaseNotes": "**手机安装：只需下载 `dsh-go-2.1.2-arm64.apk`。**\n\n**Windows 桌面端一键安装包（推荐）：下载 `dsh-go-windows-x64-2.1.2-setup.exe`**（66.4 MiB，含四步安装向导、应用内自动更新与全新水晶成员轮盘）；免安装便携版：`dsh-go-windows-x64-2.1.2.zip`（97.9 MiB）。\n\n`update.json` 和 `SHA256SUMS` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n**Install on your phone: download `dsh-go-2.1.2-arm64.apk`.**\n\n**Windows Desktop one-click installer (recommended): download `dsh-go-windows-x64-2.1.2-setup.exe`** (66.4 MiB, includes the 4-step setup wizard, in-app auto-updater, and v2 crystal member dial); portable archive: `dsh-go-windows-x64-2.1.2.zip` (97.9 MiB).\n\n`update.json` and `SHA256SUMS` support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.\n\n 喜欢 DSH Go 的话，给仓库点个 Star 支持一下 · Like DSH Go? Star the repository — it really helps.\n\n### 中文\n\n这是 `2.1.1` 之后的一次体验精修与底层解耦更新：为 Windows 桌面端补齐一键安装器、四步首启向导与应用内自更新，彻底将 Agent 扫描与连接控制面从 `dsh web` 解耦，带来手机与桌面双端一致的默认启动项与蜂巢群管改名能力，并全新升级了单环水晶成员轮盘。\n\n如果 DSH Go 帮到了你，欢迎去 GitHub 给仓库点一颗 Star 支持一下！\n\n#### 新功能\n\n- **Windows 桌面端一键安装器、首启向导与应用内自更新（`dsh-go-windows-x64-2.1.2-setup.exe` / 便携 `.zip`）。**\n - 新增 Inno Setup 一键安装包（支持免管理员静默覆盖升级与自动更新校验），同时继续提供解压即用的便携版压缩...",
       "author": "ccch1mneyyy",
       "repoUrl": "https://github.com/ccch1mneyyy/dsh-Go"
@@ -583,13 +603,14 @@
           "version": "2.6.3.1",
           "sizeBytes": 33973664,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-03-11T08:27:20Z"
+          "releasedAt": "2026-03-11T08:27:20Z",
+          "releaseUrl": "https://github.com/oneApp2020/OneApp/releases/tag/v2.6.3.1"
         }
       ],
       "latestVersion": "2.6.3.1",
       "versionDate": "2026-03-11T08:27:20Z",
       "updatedAt": "2026-03-11T08:27:20Z",
-      "stars": 994,
+      "stars": 995,
       "releaseNotes": "新版本上线啦！\n\n 全新分享口令功能上线，分享体验全面升级\n\n 登录验证码获取异常，支持邮箱验证\n\n 抽奖中奖可晒图，快乐一起分享\n\n 点播内容新增限免标识，福利一眼可见\n\n 永久会员专属 Icon 上线，尊贵身份展示\n\n 修复已知问题，全面提升稳定性与流畅度\n\n 下载后建议断网安装，若断网仍无法安装，请前往 官网下载最新安装包。\n 获取官网方式：发送邮件至 oneapp888@pm.me联系即可",
       "author": "oneApp2020",
       "repoUrl": "https://github.com/oneApp2020/OneApp"
@@ -606,11 +627,12 @@
         {
           "kind": "official",
           "label": "GitHub Releases",
-          "url": "https://github.com/sngxpro3/Getipa/releases/download/v1.3.1/Getipa-unsigned.ipa",
+          "url": "https://github.com/sngxpro3/Getipa/releases/download/v1.5.6/Getipa-unsigned.ipa",
           "version": "1.5.6",
-          "sizeBytes": 1805174,
+          "sizeBytes": 3195803,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-12-19T16:45:41Z"
+          "releasedAt": "2026-12-19T16:45:41Z",
+          "releaseUrl": "https://github.com/sngxpro3/Getipa/releases/tag/v1.5.6"
         }
       ],
       "latestVersion": "1.5.6",
@@ -633,11 +655,12 @@
         {
           "kind": "official",
           "label": "GitHub Releases",
-          "url": "https://github.com/owngoal-dev/TrollRecorder/releases/download/v4.8.1-3700/TRApp_4.8.1-3700.tipa",
+          "url": "https://github.com/owngoal-dev/TrollRecorder/releases/download/v4.8.2-3712/TRApp_4.8.2-3712.tipa",
           "version": "4.8.2-3712",
           "sizeBytes": 16388569,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-12-19T04:07:51Z"
+          "releasedAt": "2026-12-19T04:07:51Z",
+          "releaseUrl": "https://github.com/owngoal-dev/TrollRecorder/releases/tag/v4.8.2-3712"
         }
       ],
       "latestVersion": "4.8.2-3712",
@@ -664,7 +687,8 @@
           "version": "1.7.1",
           "sizeBytes": 28979681,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-12-07T20:01:14Z"
+          "releasedAt": "2026-12-07T20:01:14Z",
+          "releaseUrl": "https://github.com/NihilDigit/piko/releases/tag/v1.7.1"
         }
       ],
       "latestVersion": "1.7.1",
@@ -687,17 +711,17 @@
         {
           "kind": "official",
           "label": "GitHub Releases",
-          "url": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.1/mydouyin-ios-0.4.1-unsigned.ipa",
-          "version": "0.3.26",
+          "url": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.6/mydouyin-ios-0.4.6-unsigned.ipa",
+          "version": "mobile-v0.4.6",
           "sizeBytes": 19113654,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-12-19T17:49:43Z"
+          "releasedAt": "2026-12-19T17:53:46Z"
         }
       ],
       "latestVersion": "mobile-v0.4.6",
-      "versionDate": "2026-12-19T17:49:43Z",
-      "updatedAt": "2026-12-19T17:49:43Z",
-      "stars": 5426,
+      "versionDate": "2026-12-19T17:53:46Z",
+      "updatedAt": "2026-12-19T17:53:46Z",
+      "stars": 5435,
       "releaseNotes": "> [!TIP]\n> **下载 Android（手机 / 平板 / TV `.apk`）或 iOS（侧载 `.ipa`）？**\n> 桌面端与移动端已拆分独立发版，本页仅包含桌面端（macOS / Windows / Linux）与 Linux 伴侣安装包。\n> **点此直达移动端最新版（`mobile-latest`）下载 APK / IPA** · 官网全平台加速下载\n>\n> **Looking for Android APKs or iOS IPA?** Mobile builds are published separately on **`mobile-latest`**.\n\n- **桌面端浏览器式多标签页模式** 全新上线「多标签页模式」（可在「设置 → 外观」启用，支持顶部 / 侧边双布局与折叠切换）：同一窗口内平权多开任意模式与页面，支持中键 / 快捷键后台新建标签页、多标签同时播放与单标签独立静音 / 音量混合、标签分组与重命名、悬停预览、闲置标签休眠、会话跨重启恢复、新标签页聚合搜索与剪贴板链接直达，以及 `Ctrl+Tab` / `Ctrl+PgUp/PgDn` 快捷切页（#919）。同步优化视频播放侧栏展开按钮与 `Cmd/Ctrl+\\` 快捷切换。\n- **聚合直播、YouTube、红果、TikTok 与插件核心升级** **聚合直播（MyLive）** 全屏播放时悬停右边缘可呼出快速换台抽屉，一键切入其他已开播直播间无需退出全屏（#1105）。**YouTube** 评论区与楼中楼回复接入翻译功能（复用字幕翻译链路），同步修复含大量汉字的日文评论被误判为中文而跳过翻译的问题（#1125）。**红果短剧**「未看完」筛选改为仅统计和展开仍有未看集数的季、不再混入已看完的前季（#1107）；选集抽屉「追剧」按钮精确同步当前预览季状态，切换查看已追前季正确点亮「已追剧」（#1113）；桌面端与 iOS 端同步支持 MyLive 关注列表及红果匿名追剧列表/进度的文件导出与导入同步（#1110）。**TikTok** 作者主页关注切至 `/api/commit/follow/user/` 接口修复点击关注不生效（#1102）；**B 站** 空降助手服务器停服时给出清晰停服提示而非误报地址错误（#1108）。**插件运行时** 新增对未宣告 ALPN 却直出 HTTP/2 站点的自动回退 HTTP/1.1 能力，修复懂片帝等站点片单加载报 `malformed HTTP response`（#1109）；内置 **小红书插件** 升级至 `v0.2.7`（安全校验链 6 秒单次超时跳过与二维码登录失败具体原因提示，#1098）。\n- **系统媒体控制开关、界面缩放下探、窗口记忆与快捷键修复** 「设置 → 外观与播放」新增 **「启用系统媒...",
       "author": "margbug01",
       "repoUrl": "https://github.com/margbug01/MyDouyin"
@@ -718,7 +742,8 @@
           "version": "歌一刀2.3.0",
           "sizeBytes": 3836900,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-03-12T08:39:59Z"
+          "releasedAt": "2026-03-12T08:39:59Z",
+          "releaseUrl": "https://github.com/Mac-XK/KMusic/releases/tag/%E6%AD%8C%E4%B8%80%E5%88%802.3.0"
         }
       ],
       "latestVersion": "歌一刀2.3.0",
@@ -742,15 +767,15 @@
           "kind": "official",
           "label": "GitHub Releases",
           "url": "https://github.com/lcmovie/BiliSponsorBlock-ios/releases/download/v2.0.0/bili-9.10.0-BiliSponsorBlock.V2.0.0.ipa",
-          "version": "2.1.0",
+          "version": "2.0.0",
           "sizeBytes": 279835183,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-12-07T03:52:01Z"
+          "releasedAt": "2026-10-19T07:09:39Z"
         }
       ],
       "latestVersion": "2.0.0",
-      "versionDate": "2026-12-07T03:52:01Z",
-      "updatedAt": "2026-12-07T03:52:01Z",
+      "versionDate": "2026-10-19T07:09:39Z",
+      "updatedAt": "2026-10-19T07:09:39Z",
       "stars": 74,
       "releaseNotes": "## 主要更新\n\n- 默认片段服务器切换为 `https://bsb.prts.cc`，接入社区维护的新上游服务。\n- 自动迁移旧默认地址 `bsbsb.top` / `www.bsbsb.top`，保留独立自定义服务器配置。\n- “上游地址”更新为 BilibiliSponsorBlock/plugin。\n- 保留 2.0.0 的分类跳过、进度标记、跳过提示与撤销、播放器投稿面板、统计及关注验证。\n- 版本号更新为 **2.1.0**，继续从本仓库检查 iOS 稳定发行版。\n\n## 安装方式\n\n1. 下载 `BiliSponsorBlock-v2.1.0.dylib`。\n2. 移除旧版插件注入项，只保留本版本，再按原方式注入并重新签名安装。\n3. 完全退出并重开 App，在「设置 → 空降助手 → 版本号」确认显示 `2.1.0`。\n4. 按现有规则完成关注验证并开启总开关；检查服务器地址为 `https://bsb.prts.cc`。\n\n升级无需清除 App 数据。完整发行包内附安装说明及 SHA-256 校验信息。\n\n## 旧版更新提醒\n\n本发行版为 **iOS 插件**，标签为 `v2.1.0`，附件为 `.dylib`。\n\n2.0.0 用户可在「版本号 → 检查更新」手动刷新；自动检查有 6 小时缓存。Android 版本独立使用 `android-v…` 标签和 APK 附件，请分别下载。\n\n## 适配与验证说明\n\n- 架构：ARM64；最低系统：iOS 15.0。\n- 沿用 2.0.0 的播放器适配，主要验证基准为官方哔哩哔哩 iOS 9.10.0。\n- 本轮验证新服务的片段读取、版本筛选、严格编译、核心回归及 Mach-O 签名完整性。\n- 本轮未独立执行 iPhone 界面验收，也未向公共片段库发送测试投稿。\n- 静音和整片标记可提交，当前版本不自动静音或整片拦截；新上游新增分类不因切换服务器自动成为插件新功能。\n\n## 致谢\n\n- BilibiliSponsorBlock/plugin：社区维护的新上游项目。\n- BilibiliSponsorBlock/server：片段服务端。\n- PiliPlus：交互与提交方案参考。",
       "author": "lcmovie",
@@ -772,13 +797,14 @@
           "version": "0.2.5",
           "sizeBytes": 1621341,
           "lastCheckedAt": "2026-12-17T13:00:34Z",
-          "releasedAt": "2026-12-16T08:44:08Z"
+          "releasedAt": "2026-12-16T08:44:08Z",
+          "releaseUrl": "https://github.com/huami1314/Facet/releases/tag/v0.2.5"
         }
       ],
       "latestVersion": "0.2.5",
       "versionDate": "2026-12-16T08:44:08Z",
       "updatedAt": "2026-12-16T08:44:08Z",
-      "stars": 1377,
+      "stars": 1379,
       "releaseNotes": "English | 简体中文\n\n### Improved\n\n- **Auto-activate Sandbox Token**: Opening **About → Sandbox Token (blobswap)** now automatically activates and refreshes the transferable sandbox-extension token in the background once per session (without overwriting your clipboard or showing a popup), so you don't need to tap Activate every time you revisit the page.",
       "author": "huami1314",
       "repoUrl": "https://github.com/huami1314/Facet"
@@ -793,7 +819,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "2.9",
+      "latestVersion": "3.0.1",
       "versionDate": "2026-12-18T08:16:07Z",
       "updatedAt": "2026-12-18T08:16:07Z",
       "channels": [
@@ -801,11 +827,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/Ckxkx/account-atlas/releases/download/v2.9/Atlas.ipa",
-          "releaseUrl": "https://github.com/Ckxkx/account-atlas/releases",
+          "url": "https://github.com/Ckxkx/account-atlas/releases/download/v3.0.1/Atlas.ipa",
+          "releaseUrl": "https://github.com/Ckxkx/account-atlas/releases/tag/v3.0.1",
           "version": "3.0.1",
           "releasedAt": "2026-12-18T08:16:07Z",
-          "sizeBytes": 4960117,
+          "sizeBytes": 8885860,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -834,7 +860,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/Aidoku/Aidoku/releases/download/v0.9.1/Aidoku.ipa",
-          "releaseUrl": "https://github.com/Aidoku/Aidoku/releases",
+          "releaseUrl": "https://github.com/Aidoku/Aidoku/releases/tag/v0.9.1",
           "version": "0.9.1",
           "releasedAt": "2026-11-30T19:57:32Z",
           "sizeBytes": 15039389,
@@ -866,7 +892,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.8/airbeep-v3.0.8-unsigned.ipa",
-          "releaseUrl": "https://github.com/LinkPass888/AirBeep/releases",
+          "releaseUrl": "https://github.com/LinkPass888/AirBeep/releases/tag/v3.0.8",
           "version": "3.0.8",
           "releasedAt": "2026-12-15T01:37:36Z",
           "sizeBytes": 255858,
@@ -897,7 +923,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/Mak5er/AirCard-iOS/releases/download/v1.3.2/AirCard-iOS.ipa",
-          "releaseUrl": "https://github.com/Mak5er/AirCard-iOS/releases",
+          "releaseUrl": "https://github.com/Mak5er/AirCard-iOS/releases/tag/v1.3.2",
           "version": "1.3.2",
           "releasedAt": "2026-10-04T12:22:53Z",
           "sizeBytes": 4638147,
@@ -905,7 +931,7 @@
           "status": "ok"
         }
       ],
-      "stars": 2197,
+      "stars": 2196,
       "author": "Mak5er",
       "repoUrl": "https://github.com/Mak5er/AirCard-iOS",
       "releaseNotes": "## What's Changed in v1.3.2 \n\nThis update brings full feature parity with AirCard macOS v1.2.6, restores robust card discovery across all iOS versions, introduces automatic bank/network recognition with custom card nicknames, delivers an ultra-fast tunnel cache (0.02s connections), and completely resolves wallpaper flashing for Collections and Mercury wallpapers.\n\n### Wallet Card Discovery & Bank Identification\n• **Universal Wallet Log Parser**: Ported the proven `WalletScanParser` from AirCard macOS. Captures cards from `Dashboard loading (...): for SOO+`, `passIDs[InSession]`, `passIDs[global]`, and modern JSON NFC activations (`\"identifier\": \"HEX\"`).\n• **Automatic Bank & Network Detection**: Recognizes Visa, Mastercard, American Express, UnionPay, Discover, and JCB via applet AIDs during selection.\n• **Card Nicknames (Rename)**: Added a direct **Rename** button () so you can give your cards friendly names like *\"Monobank\"*, *\"Salary Card\"*, or *\"Revolut\"*, safely persisted in app settings.\n• **28-Character Fallback Token Matcher**: Restores dependable card discovery on devices where standard log patterns are redacted.\n\n### Ultra-Fast Tunnel Routing (from 10s to 0.02s!)\n• **Worki..."
@@ -920,7 +946,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "2.3.1",
+      "latestVersion": "2.3",
       "versionDate": "2026-09-30T20:16:23Z",
       "updatedAt": "2026-09-30T20:16:23Z",
       "channels": [
@@ -929,7 +955,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/altstoreio/AltStore/releases/download/v2.3/AltStore_Classic_Notarized_2_3.ipa",
-          "releaseUrl": "https://github.com/altstoreio/AltStore/releases",
+          "releaseUrl": "https://github.com/altstoreio/AltStore/releases/tag/v2.3",
           "version": "2.3",
           "releasedAt": "2026-09-30T20:16:23Z",
           "sizeBytes": 40616419,
@@ -937,7 +963,7 @@
           "status": "ok"
         }
       ],
-      "stars": 15287,
+      "stars": 15288,
       "author": "altstoreio",
       "repoUrl": "https://github.com/altstoreio/AltStore",
       "releaseNotes": "### New\n\nRemote AltServer\n* Supports sideloading apps without a computer\n* Install, refresh, and (de-)activate apps from anywhere with a WiFi connection\n* Tap “Set up Remote AltServer” in AltStore settings to get started\n* Thanks @jkcoxson and the entire SideStore team for making this possible!\n\nLiquid Glass UI\n* Updated design to fit at home on iOS 26\n\n### Improved\n\n* Includes `ALT_CLASSIC_VER` header with current build version when fetching sources\n* Uses app's tint color as background color when loading app icon\n* Improved error messages for better troubleshooting guidance\n* Raised minimum iOS version to 17.4\n\n### Fixed\n* Fixed unreadable text in light mode for some news alerts (thanks @partyknightsdev!)\n* Fixed showing empty text view for updates with no description\n* Fixed extra space above version description for app updates\n* Fixed category cells not being accessible with VoiceOver\n* Fixed My Apps tab badge count showing incorrect number of app updates\n* Fixed memory leak due to strong-reference cycle in news tab"
@@ -952,7 +978,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "1.3",
+      "latestVersion": "andarium-1.3",
       "versionDate": "2026-12-15T00:13:32Z",
       "updatedAt": "2026-12-15T00:13:32Z",
       "channels": [
@@ -961,7 +987,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/imxieyi/Kernarium/releases/download/andarium-1.3/Andarium-1.3-20.ipa",
-          "releaseUrl": "https://github.com/imxieyi/Kernarium/releases",
+          "releaseUrl": "https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.3",
           "version": "andarium-1.3",
           "releasedAt": "2026-12-15T00:13:32Z",
           "sizeBytes": 1274099672,
@@ -984,7 +1010,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "5.3.0",
+      "latestVersion": "5.3.0+261211",
       "versionDate": "2026-12-12T12:32:00Z",
       "updatedAt": "2026-12-12T12:32:00Z",
       "channels": [
@@ -993,7 +1019,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/AniBakaBaka/AniBaka/releases/download/5.3.0%2B261211/baka-5.3.0%2B261211-ios-unsigned.ipa",
-          "releaseUrl": "https://github.com/AniBakaBaka/AniBaka/releases",
+          "releaseUrl": "https://github.com/AniBakaBaka/AniBaka/releases/tag/5.3.0%2B261211",
           "version": "5.3.0+261211",
           "releasedAt": "2026-12-12T12:32:00Z",
           "sizeBytes": 23663604,
@@ -1001,7 +1027,7 @@
           "status": "ok"
         }
       ],
-      "stars": 785,
+      "stars": 786,
       "author": "AniBakaBaka",
       "repoUrl": "https://github.com/AniBakaBaka/AniBaka",
       "releaseNotes": "### 播放与选集\n\n- 修复片源倒序、缺集或穿插特别篇时，续播、上一集、下一集和 DLNA 投屏可能跳错集的问题。\n- 新增「切到后台时暂停播放」开关，默认开启。切到后台、切换剧集或关闭播放页时，都会保存当前进度。\n- 优化进度条拖动体验，拖动时预览目标位置，松手后跳转。短距离快进、快退或调整弹幕偏移后，弹幕会立即重新对时。\n- 修复快速连续选集时，较早的播放请求覆盖最后一次选择，或上一集的弹幕、片头片尾标注出现在当前集的问题。\n- 优化「一起看」的播放进度与房间状态同步。断线重连后恢复控制权限，聊天消息重复到达或中途漏收时会重新校准记录。\n\n### 追番与观看历史\n\n- 新增选集列表长按标记，可直接切换单集的「看过」状态。标记先保存在本机，已连接 Bangumi 时会同步到对应分集。（#44，@Yullieuli）\n- 单集看完的判定从 95% 调整为 90%。开启「播放完成自动点格子」后，达到该进度即可标记看过。（#44，@Yullieuli）\n- 优化播放页「追番」按钮，可直接选择想看、在看、看过、搁置或抛弃。修改后立即显示新状态，并保留原有评分、标签、短评和观看进度。（#44，@Yullieuli）\n- 优化追番列表，大量收藏可分页加载，剩余集数会结合本机标记和 Bangumi 进度计算。AniBaka 服务器暂时无法连接时，可查看上次缓存的收藏。（#44，@Yullieuli）\n- 修复 Bangumi 同步中断或返回不完整列表时可能误删收藏的问题。切换账号后，各账号的待同步修改分别保存。\n- 观看历史按番剧归并，可展开查看每一集的记录，也可按作品多选删除。切换播放源后，同一部番剧的记录仍可一起查看。（#44，@Yullieuli）\n\n### 搜索与播放源\n\n- 重做播放源选择面板，集中显示目标集数、搜索进度和可即播线路。多个来源指向同一视频地址时会合并展示，仍可手动选择来源与线路。\n- 优化自动换源。播放失败时先刷新当前地址，再尝试同一集的其他线路和匹配片源。手动选源优先，减少同名作品、不同季度之间的误匹配。\n- 聚合搜索现在会陆续显示各来源的结果。单个来源搜索失败时可直接重试，遇到站点验证时可在应用内打开验证页，完成后继续搜索。（#44，@Yullieuli）\n- 优化规则中心的订阅刷新与规则选择。同一规则出现在多个订阅中时，优先采用可下载的较新版本。\n\n### 下载与媒体库\n\n- 修复批量缓存可能选错集数或线路的问题。任务沿用提交时的选择，关闭选集面板或继续换源播放后，下载仍可在后台进行。\n- 优化 HLS 断点续传。重试时复用与当前播放列表匹配的已下载分片，修复部分按字节范围切片的视频下载不完整的问题。\n- 修复部分 HLS 片源预加载下一集时混用两集分片的问题。优化磁力链接与种子的边下边播，拖动进度时优先下载目标位置所需的数据。\n- 修..."
@@ -1016,7 +1042,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "1.5.31",
+      "latestVersion": "1.5.32",
       "versionDate": "2026-12-19T13:42:45Z",
       "updatedAt": "2026-12-19T13:42:45Z",
       "channels": [
@@ -1024,16 +1050,16 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/Sle2p/AniCh/releases/download/1.5.31/anich-ios-no_sign-1.5.31.ipa",
-          "releaseUrl": "https://github.com/Sle2p/AniCh/releases",
+          "url": "https://github.com/Sle2p/AniCh/releases/download/1.5.32/anich-ios-no_sign-1.5.32.ipa",
+          "releaseUrl": "https://github.com/Sle2p/AniCh/releases/tag/1.5.32",
           "version": "1.5.32",
           "releasedAt": "2026-12-19T13:42:45Z",
-          "sizeBytes": 41666992,
+          "sizeBytes": 41738581,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
       ],
-      "stars": 9482,
+      "stars": 9484,
       "author": "Sle2p",
       "repoUrl": "https://github.com/Sle2p/AniCh",
       "releaseNotes": "- 新增热度、评分排序\n- 新增季度筛选\n- 新增最近更新加载更多功能\n- 修复共享元素过渡动画异常的问题\n- 修复弹弹PLAY弹幕获取失败的问题\n- 重构反馈功能\n- 适配应用协议\n~~~\nanich://bangumi/32186\nanich://b/32186\nanich://play/32186/1\nanich://search/进击的巨人\nanich://site/bgm/454684\nanich://open?site=tmdb&id=224207\nani://b/32186\nanime://b/32186\nac://b/32186\nch://b/32186\n~~~"
@@ -1057,7 +1083,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.8.1/AnimeFlow-ios-2.8.1.ipa",
-          "releaseUrl": "https://github.com/openAnimeFlow/AnimeFlow/releases",
+          "releaseUrl": "https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.8.1",
           "version": "2.8.1",
           "releasedAt": "2026-12-18T04:09:18Z",
           "sizeBytes": 40083240,
@@ -1065,7 +1091,7 @@
           "status": "ok"
         }
       ],
-      "stars": 846,
+      "stars": 847,
       "author": "openAnimeFlow",
       "repoUrl": "https://github.com/openAnimeFlow/AnimeFlow",
       "releaseNotes": "## 更新内容\n\n# 2.8.1 更新\n\n## 新增\n\n- Mpv、ExoPlayer(android)、AVPlayer(ios/macos)播放器新增更多挡位的超分辨率选择\n- 播放页数据源弹窗站点列表支持鼠标滚轮滑动 #148 #68\n- 弹幕显示区域调节支持更细挡位 #145\n- 优化数据源获取成功率 #145\n- 播放器添加屏幕锁定按钮 #145\n- 支持导入本地字体 #143\n- 新增制作人列表页面 #140\n- 播放页数据源弹窗支持别名搜索 #140\n\n## 优化\n\n- 优化主页底部导航栏样式并支持拖动切换\n- 重新设计播放页剧集列表布局样式\n\n## 修复\n\n- 修复播放页简介区域部分设备滑动ui时的动画异常问题\n\n---\n\n## 下载\n- 每个设备的安装包后缀: ``苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)``\n- android分多个包: ``v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) ``\n- windows分多个包: ``.zip(解压直接使用)、.exe(安装后使用，推荐用这个) ``"
@@ -1089,7 +1115,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/open-ani/animeko/releases/download/v6.4.1/ani-6.4.1.ipa",
-          "releaseUrl": "https://github.com/open-ani/animeko/releases",
+          "releaseUrl": "https://github.com/open-ani/animeko/releases/tag/v6.4.1",
           "version": "6.4.1",
           "releasedAt": "2026-11-18T14:44:06Z",
           "sizeBytes": 48615556,
@@ -1097,7 +1123,7 @@
           "status": "ok"
         }
       ],
-      "stars": 22688,
+      "stars": 22691,
       "author": "open-ani",
       "repoUrl": "https://github.com/open-ani/animeko",
       "releaseNotes": "- 安全性修复，请桌面端用户立刻更新\n\n----\n\n**Full Changelog**: https://github.com/open-ani/animeko/compare/v6.4.0...v6.4.1\n\n[//]: # (ANI-SERVER-MAGIC-SEPARATOR)\n\n[//]: # (注意: api server 依赖这个特殊分隔符)\n\n[//]: # (对于所有可用的变量列表, 参考 CI release.yml 的 step release-notes)\n\n[github-win-x64]: https://github.com/open-ani/ani/releases/download/v6.4.1/ani-6.4.1-windows-x86_64.zip\n\n[github-win-aarch64]: https://github.com/open-ani/ani/releases/download/v6.4.1/ani-6.4.1-windows-aarch64.zip\n\n[github-mac-x64]: https://github.com/open-ani/ani/releases/download/v6.4.1/ani-6.4.1-macos-x86_64.dmg\n\n[github-mac-aarch64]: https://github.com/open-ani/ani/releases/download/v6.4.1/ani-6.4.1-macos-aarch64.dmg\n\n[github-android]: https://github.com/open-ani/ani/releases/download/v6.4.1/ani-6.4.1-universal.apk\n\n[github-android-arm64-v8a]: https://github.com/open-ani/ani/releases/download/v6.4.1/ani-6.4.1-arm64-v8a.apk\n\n[github-android-armeabi-v7a]: https://github.com/open-ani/ani/releases/download/v6.4.1/ani-6.4.1-armeabi-v7a.apk\n\n[github-android-x86_64]: https://github.com/open-ani/ani/releases/download/v6.4.1/ani-6.4.1-x86_64.apk\n\n[cf-win-x64]: https://d.myani.org/v6.4.1/ani-6.4.1-windows-x86_64.zip\n\n[cf-win-aarch64]: https://d.mya..."
@@ -1112,7 +1138,7 @@
       "category": "other",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "4.2.1",
+      "latestVersion": "1.15.11_4.2.1",
       "versionDate": "2026-12-14T01:12:11Z",
       "updatedAt": "2026-12-14T01:12:11Z",
       "channels": [
@@ -1120,11 +1146,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.1/Apollo-Reborn-4.2.1.ipa",
-          "releaseUrl": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases",
+          "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.1/Apollo-Reborn-4.2.1-NOEXTENSIONS.ipa",
+          "releaseUrl": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.2.1",
           "version": "1.15.11_4.2.1",
           "releasedAt": "2026-12-14T01:12:11Z",
-          "sizeBytes": 136008597,
+          "sizeBytes": 125751994,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -1144,7 +1170,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "3.2.2",
+      "latestVersion": "3.2.5",
       "versionDate": "2026-12-19T23:44:18Z",
       "updatedAt": "2026-12-19T23:44:18Z",
       "channels": [
@@ -1152,11 +1178,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/pxx917144686/APP/releases/download/3.2.2/APP_3.2.2.ipa",
-          "releaseUrl": "https://github.com/pxx917144686/APP/releases",
+          "url": "https://github.com/pxx917144686/APP/releases/download/3.2.5/APP_3.2.5.ipa",
+          "releaseUrl": "https://github.com/pxx917144686/APP/releases/tag/3.2.5",
           "version": "3.2.5",
           "releasedAt": "2026-12-19T23:44:18Z",
-          "sizeBytes": 75436904,
+          "sizeBytes": 70327636,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -1176,7 +1202,7 @@
       "category": "game",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "0.4.2",
+      "latestVersion": "ios-v0.4.2",
       "versionDate": "2026-08-15T23:21:28Z",
       "updatedAt": "2026-08-15T23:21:28Z",
       "channels": [
@@ -1184,11 +1210,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/0xjohnnydev/Applesauce/releases/download/ios-v0.4.2/Applesauce-iOS-unsigned.ipa",
-          "releaseUrl": "https://github.com/0xjohnnydev/Applesauce/releases",
+          "url": "https://github.com/0xjohnnydev/Applesauce/releases/download/ios-v0.4.2/Applesauce-iOS-trollstore-permanent-jit.ipa",
+          "releaseUrl": "https://github.com/0xjohnnydev/Applesauce/releases/tag/ios-v0.4.2",
           "version": "ios-v0.4.2",
           "releasedAt": "2026-08-15T23:21:28Z",
-          "sizeBytes": 41666853,
+          "sizeBytes": 41670530,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -1208,7 +1234,7 @@
       "category": "game",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "2.6.1-nightly.20261214.0451",
+      "latestVersion": "nightly-20261214",
       "versionDate": "2026-12-18T03:38:11Z",
       "updatedAt": "2026-12-18T03:38:11Z",
       "channels": [
@@ -1218,7 +1244,7 @@
           "label": "GitHub Releases",
           "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261214/ARMSX2-nightly-20261214-2eb73a3455-iOS-arm64.ipa",
           "releaseUrl": "https://github.com/ARMSX2/ARMSX2/releases",
-          "version": "3.0.4",
+          "version": "nightly-20261214",
           "releasedAt": "2026-12-18T03:38:11Z",
           "sizeBytes": 42483616,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
@@ -1239,7 +1265,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "4.2.0",
+      "latestVersion": "4.2.2",
       "versionDate": "2026-10-20T03:08:48Z",
       "updatedAt": "2026-10-20T03:08:48Z",
       "channels": [
@@ -1248,7 +1274,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/Lakr233/Asspp/releases/download/4.2.2/Asspp.ipa",
-          "releaseUrl": "https://github.com/Lakr233/Asspp/releases",
+          "releaseUrl": "https://github.com/Lakr233/Asspp/releases/tag/4.2.2",
           "version": "4.2.2",
           "releasedAt": "2026-10-20T03:08:48Z",
           "sizeBytes": 16458246,
@@ -1271,7 +1297,7 @@
       "category": "game",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "0.1.1014",
+      "latestVersion": "0.1.1023",
       "versionDate": "2026-12-19T12:40:38Z",
       "updatedAt": "2026-12-19T12:40:38Z",
       "channels": [
@@ -1279,11 +1305,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/thebcd69/bcd-games/releases/download/v0.1.1014/BCD.ipa",
-          "releaseUrl": "https://github.com/thebcd69/bcd-games/releases",
+          "url": "https://github.com/thebcd69/bcd-games/releases/download/v0.1.1023/BCD.ipa",
+          "releaseUrl": "https://github.com/thebcd69/bcd-games/releases/tag/v0.1.1023",
           "version": "0.1.1023",
           "releasedAt": "2026-12-19T12:40:38Z",
-          "sizeBytes": 240701010,
+          "sizeBytes": 266956739,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -1312,7 +1338,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/XIaodou0416/Beans-Music/releases/download/v1.6.6/Beans-unsigned.ipa",
-          "releaseUrl": "https://github.com/XIaodou0416/Beans-Music/releases",
+          "releaseUrl": "https://github.com/XIaodou0416/Beans-Music/releases/tag/v1.6.6",
           "version": "1.6.6",
           "releasedAt": "2026-09-06T12:41:32Z",
           "sizeBytes": 8761833,
@@ -1335,7 +1361,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "1.6.1",
+      "latestVersion": "1.6.1-1",
       "versionDate": "2026-12-07T09:18:13Z",
       "updatedAt": "2026-12-07T09:18:13Z",
       "channels": [
@@ -1344,7 +1370,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/KaiC5504/BiliFast/releases/download/v1.6.1-1/BiliFast-1.6.1-1.ipa",
-          "releaseUrl": "https://github.com/KaiC5504/BiliFast/releases",
+          "releaseUrl": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.6.1-1",
           "version": "1.6.1-1",
           "releasedAt": "2026-12-07T09:18:13Z",
           "sizeBytes": 19772825,
@@ -1367,7 +1393,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "1.3.3",
+      "latestVersion": "1.3.3+9",
       "versionDate": "2026-12-18T17:49:28Z",
       "updatedAt": "2026-12-18T17:49:28Z",
       "channels": [
@@ -1375,16 +1401,16 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.3%2B7/BiliSail-1.3.3%2B7-ios-arm64-unsigned.ipa",
-          "releaseUrl": "https://github.com/CKopoer/BiliSail/releases",
+          "url": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.3%2B9/BiliSail-1.3.3%2B9-ios-arm64-unsigned.ipa",
+          "releaseUrl": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.3%2B9",
           "version": "1.3.3+9",
           "releasedAt": "2026-12-18T17:49:28Z",
-          "sizeBytes": 48892563,
+          "sizeBytes": 48960715,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
       ],
-      "stars": 1279,
+      "stars": 1280,
       "author": "CKopoer",
       "repoUrl": "https://github.com/CKopoer/BiliSail",
       "releaseNotes": "> ** 重要提醒**\n>\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\n>\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐流 → 推荐来源」选择 **App 推荐**。\n\n**BiliSail 1.3.3+9 · 批量下载、楼中楼排序与多标签播放 **\n\n本次汇总自 1.3.3+7 以来的更新。批量下载时，其他分集可自动匹配可用画质和编码。iOS 支持自选下载目录，楼中楼回复可按「最新」或「最热」查看。多标签模式下，播放页现在铺满标签栏下方的空间。\n\n** 下载与离线播放**\n\n- **批量下载画质与编码** 批量下载投稿、分 P 或剧集时，除了当前选定画质的那一项，其余各项会自动匹配不高于所选画质的最高可用档位，同档优先使用所选编码。例如选了 4K HEVC，另一集只有 4K AV1 和 1080P HEVC 时，会下载 4K AV1。单项下载和当前分集仍按所选画质与编码下载，已有任务沿用原设置。\n- **iOS 自定义下载目录** 在「下载 → 下载设置 → 自定义下载目录」中，可通过系统「文件」选取文件夹。更改只对新任务生效。若授权失效，重新选择原文件夹并保存，再刷新列表或重试下载即可。\n- **iOS 相册导入提示** 授权后，兼容的合并视频会自动另存到「照片」。如果权限不足、格式不兼容或导入失败，可在「已完成」中查看提示，原文件仍可离线播放。需要保存到相册时，建议选择 H.264 视频和 AAC 音频，合并为 MP4。\n\n** 评论与收藏**\n\n- **楼中楼排序** 打开评论详情时默认显示最新回复，也可切换到「最热」。切换只刷新当前楼的回复，保留主评论区的排序和阅读位置，也会保留正在回复的对象和草稿。\n- **默认收藏夹** 视频还未收藏时，「收藏到」弹窗会预选默认收藏夹，点击「保存」才会提交。已收藏的视频只勾选实际所在的收藏夹。\n\n** 播放与弹幕**\n\n- **在线点播** 播放器会根据码率分段加载视频和音频，两条轨道各自从上次读到的位置继续加载，以减少部分线路返回 403 导致的播放失败。直播和本地播放保持原有方式。反馈 #244\n- **Android 小窗弹幕** 修复全屏播放切到系统小窗后，状态栏黑底可能遮住画面顶部和首行弹幕的问题。反馈 #240\n\n** 多标签与桌面操作**\n\n- **多标签播放布局** 打开视频、影视、直播或离线播放等标签时，播放页会隐藏侧栏和页面顶栏，去掉外边距，标题只在标签栏显示。切..."
@@ -1399,7 +1425,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "9.10.0",
+      "latestVersion": "2.0.0",
       "versionDate": "2026-12-07T03:52:01Z",
       "updatedAt": "2026-12-07T03:52:01Z",
       "channels": [
@@ -1409,7 +1435,7 @@
           "label": "GitHub Releases",
           "url": "https://github.com/lcmovie/BiliSponsorBlock-ios/releases/download/v2.0.0/bili-9.10.0-BiliSponsorBlock.V2.0.0.ipa",
           "releaseUrl": "https://github.com/lcmovie/BiliSponsorBlock-ios/releases",
-          "version": "2.1.0",
+          "version": "2.0.0",
           "releasedAt": "2026-12-07T03:52:01Z",
           "sizeBytes": 279835183,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
@@ -1440,7 +1466,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/maanya145/BitChord-iOS/releases/download/v1.3/BitChord-1.3-10.ipa",
-          "releaseUrl": "https://github.com/maanya145/BitChord-iOS/releases",
+          "releaseUrl": "https://github.com/maanya145/BitChord-iOS/releases/tag/v1.3",
           "version": "1.3",
           "releasedAt": "2026-12-18T00:13:37Z",
           "sizeBytes": 58283576,
@@ -1472,7 +1498,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/breeze-project-org/Breeze/releases/download/v3.1.4/Breeze-iOS-v3.1.4.ipa",
-          "releaseUrl": "https://github.com/breeze-project-org/Breeze/releases",
+          "releaseUrl": "https://github.com/breeze-project-org/Breeze/releases/tag/v3.1.4",
           "version": "3.1.4",
           "releasedAt": "2026-12-14T03:13:46Z",
           "sizeBytes": 29177806,
@@ -1504,7 +1530,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/Kianuni/Camlo/releases/download/v1.3.5/Camlo_v1.3.5_Bilingual.ipa",
-          "releaseUrl": "https://github.com/Kianuni/Camlo/releases",
+          "releaseUrl": "https://github.com/Kianuni/Camlo/releases/tag/v1.3.5",
           "version": "1.3.5",
           "releasedAt": "2026-12-12T13:40:42Z",
           "sizeBytes": 9566762,
@@ -1536,7 +1562,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/xmz28/CarWithin/releases/download/v1.2.0/CarWithin-1.2.0-unsigned.ipa",
-          "releaseUrl": "https://github.com/xmz28/CarWithin/releases",
+          "releaseUrl": "https://github.com/xmz28/CarWithin/releases/tag/v1.2.0",
           "version": "1.2.0",
           "releasedAt": "2026-12-15T07:00:37Z",
           "sizeBytes": 6662811,
@@ -1544,7 +1570,7 @@
           "status": "ok"
         }
       ],
-      "stars": 1847,
+      "stars": 1848,
       "author": "xmz28",
       "repoUrl": "https://github.com/xmz28/CarWithin",
       "releaseNotes": "## CarWithin iOS 1.2.0（28）\n\n- 新增副屏纯地图。停止投屏后，在「设置 → CarPlay → 画面」下方打开开关。手机保留完整 CarPlay，外接屏优先显示导航地图。等待地图或副屏断开时显示主屏，触控请在手机上操作。\n- BMS 悬浮窗新增竖版和「九号右下角」快捷布局。浏览器纯地图和原本支持电池卡片的仪表也能显示电池数据。\n- 改善九号 4.3 寸、5 寸和 7 寸的画面恢复与传输稳定性，优化极核 AE6 Pro 内存管理。本田 NS125LA 出画后可手动恢复仪表投屏页。\n- 新增达锂、天邦达只读实验档，改善陆行电量计断线重连。调整 iOS 16 本机 CarPlay 对时。\n\n### 使用提示\n\n- 所有外接投屏预设共用一个开关，默认关闭。只在手机上使用 CarPlay 时仍显示完整主屏。\n- 浏览器测试版已用苹果地图和高德地图验证。仪表能否出画取决于车机和导航应用，尚未逐车型实测。\n- 需要电池数据时，在「设置 → 电池与 BMS」开启读取和悬浮窗，再进入「BMS 卡片显示」调整布局。仅开启实时活动不会把电池卡片投到地图上。\n\n适用 iOS / iPadOS 16.0 及以上。下载 `CarWithin-1.2.0-unsigned.ipa` 后自行签名。覆盖安装请沿用原 Bundle ID 和兼容签名。\n\n## English\n\n- To show the navigation map on the external screen, stop projection and turn on Map only on secondary display below Display in CarPlay settings. The phone keeps the full touch interface. The main screen appears while waiting for the map or after the secondary stream disconnects.\n- BMS adds a vertical layout and a Ninebot bottom-right shortcut. The map can show battery data in the browser and on dashboards that already support the overlay.\n- Improved video recovery and streaming on 4.3, 5 and 7 inch Ninebot displays and memory use on ZEEHO AE6 Pro. Honda NS125LA users can restore the projection page..."
@@ -1559,7 +1585,7 @@
       "category": "other",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "1.2.9",
+      "latestVersion": "1.2.9+126-forked-engine",
       "versionDate": "2026-11-22T21:26:03Z",
       "updatedAt": "2026-11-22T21:26:03Z",
       "channels": [
@@ -1568,7 +1594,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/moffatman/chan/releases/download/v1.2.9%2B126-forked-engine/Chance.ipa",
-          "releaseUrl": "https://github.com/moffatman/chan/releases",
+          "releaseUrl": "https://github.com/moffatman/chan/releases/tag/v1.2.9%2B126-forked-engine",
           "version": "1.2.9+126-forked-engine",
           "releasedAt": "2026-11-22T21:26:03Z",
           "sizeBytes": 32818095,
@@ -1591,7 +1617,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "2.2.2",
+      "latestVersion": "2.2.3",
       "versionDate": "2026-12-18T13:23:52Z",
       "updatedAt": "2026-12-18T13:23:52Z",
       "channels": [
@@ -1599,11 +1625,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/Rone89/cilicili/releases/download/v2.2.2/bili-release-unsigned.ipa",
-          "releaseUrl": "https://github.com/Rone89/cilicili/releases",
+          "url": "https://github.com/Rone89/cilicili/releases/download/v2.2.3/bili-release-unsigned.ipa",
+          "releaseUrl": "https://github.com/Rone89/cilicili/releases/tag/v2.2.3",
           "version": "2.2.3",
           "releasedAt": "2026-12-18T13:23:52Z",
-          "sizeBytes": 24729521,
+          "sizeBytes": 25320689,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -1632,7 +1658,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/mengangs/Cloudn/releases/download/v1.4.2/Cloudn-v1.4.2.ipa",
-          "releaseUrl": "https://github.com/mengangs/Cloudn/releases",
+          "releaseUrl": "https://github.com/mengangs/Cloudn/releases/tag/v1.4.2",
           "version": "1.4.2",
           "releasedAt": "2026-11-14T07:41:19Z",
           "sizeBytes": 9034290,
@@ -1664,7 +1690,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/coolapk-desktop/coolapk-desktop/releases/download/v1.51.2/coolapk-v1.51.2-ios-arm64-unsigned.ipa",
-          "releaseUrl": "https://github.com/coolapk-desktop/coolapk-desktop/releases",
+          "releaseUrl": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.51.2",
           "version": "1.51.2",
           "releasedAt": "2026-12-12T03:08:55Z",
           "sizeBytes": 9382083,
@@ -1687,7 +1713,7 @@
       "category": "game",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "1.0",
+      "latestVersion": "1.0.1",
       "versionDate": "2026-10-13T01:28:21Z",
       "updatedAt": "2026-10-13T01:28:21Z",
       "channels": [
@@ -1696,7 +1722,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/d2r-mobile/d2r-mobile/releases/download/v1.0.1/D2RMobile-shell.ipa",
-          "releaseUrl": "https://github.com/d2r-mobile/d2r-mobile/releases",
+          "releaseUrl": "https://github.com/d2r-mobile/d2r-mobile/releases/tag/v1.0.1",
           "version": "1.0.1",
           "releasedAt": "2026-10-13T01:28:21Z",
           "sizeBytes": 4435542,
@@ -1728,7 +1754,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/aayush2622/Dartotsu/releases/download/v1.2.2/Dartotsu-iOS-v1.2.2.ipa",
-          "releaseUrl": "https://github.com/aayush2622/Dartotsu/releases",
+          "releaseUrl": "https://github.com/aayush2622/Dartotsu/releases/tag/v1.2.2",
           "version": "1.2.2",
           "releasedAt": "2026-11-24T18:50:07Z",
           "sizeBytes": 88947089,
@@ -1760,7 +1786,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/AhmedBafkir/DLiPA/releases/download/v1.4/DLiPA_v1.4.ipa",
-          "releaseUrl": "https://github.com/AhmedBafkir/DLiPA/releases",
+          "releaseUrl": "https://github.com/AhmedBafkir/DLiPA/releases/tag/v1.4",
           "version": "1.4",
           "releasedAt": "2026-08-03T08:46:29Z",
           "sizeBytes": 534245,
@@ -1792,7 +1818,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/moliango/doer/releases/download/v1.8.8.1/doer-unsigned.ipa",
-          "releaseUrl": "https://github.com/moliango/doer/releases",
+          "releaseUrl": "https://github.com/moliango/doer/releases/tag/v1.8.8.1",
           "version": "1.8.8.1",
           "releasedAt": "2026-11-17T09:01:54Z",
           "sizeBytes": 28504713,
@@ -1846,7 +1872,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "3.0.4",
+      "latestVersion": "3.0.6",
       "versionDate": "2026-12-19T04:20:14Z",
       "updatedAt": "2026-12-19T04:20:14Z",
       "channels": [
@@ -1854,11 +1880,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/81199000/DouDuo/releases/download/v3.0.4/DouDuo-3.0.4-unsigned.ipa",
-          "releaseUrl": "https://github.com/81199000/DouDuo/releases",
+          "url": "https://github.com/81199000/DouDuo/releases/download/v3.0.6/DouDuo-3.0.6-unsigned.ipa",
+          "releaseUrl": "https://github.com/81199000/DouDuo/releases/tag/v3.0.6",
           "version": "3.0.6",
           "releasedAt": "2026-12-19T04:20:14Z",
-          "sizeBytes": 22993980,
+          "sizeBytes": 24494370,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -1878,7 +1904,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "1.7.4",
+      "latestVersion": "1.8.4",
       "versionDate": "2026-12-18T14:13:18Z",
       "updatedAt": "2026-12-18T14:13:18Z",
       "channels": [
@@ -1886,11 +1912,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/kuroyukihime0/DSMgr/releases/download/v1.7.4/DSMgr-1.7.4.ipa",
-          "releaseUrl": "https://github.com/kuroyukihime0/DSMgr/releases",
+          "url": "https://github.com/kuroyukihime0/DSMgr/releases/download/v1.8.4/DSMgr-1.8.4.ipa",
+          "releaseUrl": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.8.4",
           "version": "1.8.4",
           "releasedAt": "2026-12-18T14:13:18Z",
-          "sizeBytes": 16075006,
+          "sizeBytes": 16349084,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -1919,7 +1945,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/MaftyManicEMU/DukeX/releases/download/v1.0.2/DukeX.v1.0.2.ipa",
-          "releaseUrl": "https://github.com/MaftyManicEMU/DukeX/releases",
+          "releaseUrl": "https://github.com/MaftyManicEMU/DukeX/releases/tag/v1.0.2",
           "version": "1.0.2",
           "releasedAt": "2026-06-30T12:21:27Z",
           "sizeBytes": 20345841,
@@ -1951,7 +1977,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/TwilitRealm/dusklight/releases/download/v2.0.4/Dusklight-v2.0.4-ios-arm64.ipa",
-          "releaseUrl": "https://github.com/TwilitRealm/dusklight/releases",
+          "releaseUrl": "https://github.com/TwilitRealm/dusklight/releases/tag/v2.0.4",
           "version": "2.0.4",
           "releasedAt": "2026-12-18T00:11:13Z",
           "sizeBytes": 37094188,
@@ -1959,7 +1985,7 @@
           "status": "ok"
         }
       ],
-      "stars": 6703,
+      "stars": 6704,
       "author": "TwilitRealm",
       "repoUrl": "https://github.com/TwilitRealm/dusklight",
       "releaseNotes": "**Player-facing**:\n\n* **Added**: Infinite Epona stamina cheat. (PR)\n* **Added**: Setting to disable hit stun freeze frames (PR)\n* **Added**: Setting to disable culling objects by distance (Commit)\n* **Fixed**: Crash when entering Malo Mart after completing the side-quest (PR)\n* **Fixed**: Crash for people in certain time zones. (PR, Aurora PR)\n\n**Developers/mod API**:\n\n* **Fixed**: `audio_res` music sample wave replacements not working. (PR)\n* **Changed**: We now compile against C++23. (PR)\n* **Fixed**: Compile warning from lacking `delete` overload for placement new (PR)\n* **Fixed**: Random spelling fix (PR)\n* **Fixed**: Fix Apple builds due to SDK version issues (PR)\n* **Fixed**: Skip `LOAD_COPYDATE` as it produced a warning on some discs (PR)\n* **Changed**: Disable Sentry crash reporting in release builds (PR)\n* **Changed**: Modding documentation now lives at a new site (PR)\n* **Fixed**: Android build (PR)\n* **Changed**: Endian helpers now rely on C++23 `std::byteswap` (PR)\n\nThanks to all contributors:\n\n* @GiorgioMendieta\n* @PJB3005\n* @SuperDude88\n* @TakaRikka\n\nFull history: https://github.com/TwilitRealm/dusklight/compare/v2.0.3...v2.0.4"
@@ -1983,7 +2009,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/yangokok886/dylix/releases/download/v1.1.4/Dylix-1.1.4-build284-opensource-unsigned.ipa",
-          "releaseUrl": "https://github.com/yangokok886/dylix/releases",
+          "releaseUrl": "https://github.com/yangokok886/dylix/releases/tag/v1.1.4",
           "version": "1.1.4",
           "releasedAt": "2026-11-22T07:30:21Z",
           "sizeBytes": 103764788,
@@ -1991,7 +2017,7 @@
           "status": "ok"
         }
       ],
-      "stars": 188,
+      "stars": 187,
       "author": "yangokok886",
       "repoUrl": "https://github.com/yangokok886/dylix",
       "releaseNotes": "# Dylix 1.1.4（284）\n\n1. 优化上下文与缓存：保留稳定请求前缀，完善缓存用量统计和长会话上下文处理，减少重复读取与循环执行。\n2. 完善会话交互：区分空消息续接与普通发送，支持任务执行中补充或修正消息，改进中断后的任务衔接。\n3. 修复项目关联：普通聊天、头文件导出和分享文件会话关联项目时继续使用原会话，保留聊天、附件与任务记录。\n4. 完善协议适配：调整 Anthropic 缓存标记及流式用量处理，保留原始会话证据，区分本地估算与服务商计费用量。\n5. 更新构建与启动配置：使用 Xcode 自带 iOS 27.2 SDK，修复新 SDK 下的场景启动配置，统一版本为 1.1.4（284）。\n\n配套 FLEX 插件版本保持 1.0.3。开源版不包含私有提示词上传服务、后端或个人凭据。\n\n验证范围与结果见 [1.1.4 发布验证](RELEASE_1.1.4_VALIDATION.md)。IPA 为待证书重签名安装包。"
@@ -2006,7 +2032,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "2.8.1",
+      "latestVersion": "3.1.0",
       "versionDate": "2026-11-30T09:08:57Z",
       "updatedAt": "2026-11-30T09:08:57Z",
       "channels": [
@@ -2014,11 +2040,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/EhPanda-Team/EhPanda/releases/download/v2.8.1/EhPanda.ipa",
-          "releaseUrl": "https://github.com/EhPanda-Team/EhPanda/releases",
+          "url": "https://github.com/EhPanda-Team/EhPanda/releases/download/3.1.0/EhPanda-AltStore.ipa",
+          "releaseUrl": "https://github.com/EhPanda-Team/EhPanda/releases/tag/3.1.0",
           "version": "3.1.0",
           "releasedAt": "2026-11-30T09:08:57Z",
-          "sizeBytes": 7352364,
+          "sizeBytes": 21045449,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -2038,7 +2064,7 @@
       "category": "game",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "2.1",
+      "latestVersion": "2.1.1",
       "versionDate": "2026-12-19T01:12:46Z",
       "updatedAt": "2026-12-19T01:12:46Z",
       "channels": [
@@ -2046,11 +2072,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1/EmuPC-2.1.ipa",
-          "releaseUrl": "https://github.com/yabdelsa2862-lab/EmuPC/releases",
+          "url": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1.1/EmuPC-2.1.1.ipa",
+          "releaseUrl": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1.1",
           "version": "2.1.1",
           "releasedAt": "2026-12-19T01:12:46Z",
-          "sizeBytes": 183854742,
+          "sizeBytes": 184092606,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -2079,7 +2105,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.11/Erosion_v1.0.11_Bilingual.ipa",
-          "releaseUrl": "https://github.com/Kianuni/Erosion-CN/releases",
+          "releaseUrl": "https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.11",
           "version": "1.0.11",
           "releasedAt": "2026-12-16T03:08:01Z",
           "sizeBytes": 7104594,
@@ -2087,7 +2113,7 @@
           "status": "ok"
         }
       ],
-      "stars": 3712,
+      "stars": 3713,
       "author": "Kianuni",
       "repoUrl": "https://github.com/Kianuni/Erosion-CN",
       "releaseNotes": "## Erosion-CN v1.0.11 (Build 36)\n\n> [!IMPORTANT]\n> **System Compatibility / 系统兼容性提示** \n> - **Supported / 完整支持**：`iOS / iPadOS 27.0 – 27.2.1` and `27.3 beta 1` (`24C503*`). \n> - **Patched / 已封堵**：Apple patched `worse_query` starting in **`iOS 27.3 beta 2` (`24C5049d+`)**. Do **NOT** update past `27.3 beta 1` if you rely on Erosion-CN.\n\n---\n\n### What's New / 更新内容\n\n1. **Streamlined Main UI Footers & Removed Technical Jargon Clutter / 全面精简主界面分组脚注与技术副标题** *(Thanks to @undef1ned-dev0 in #107)*\n - **Trimmed Verbose Section Footers & Internal Key Subtitles / 移除长段原理脚注与内部键名副标题**：Cleaned up multi-line technical essays and internal symbol/flag names across Home, Tweaks, Settings, MobileGestalt, Lock-Screen Config, Splash Ad Blocker, Cache Cleaner, and Diagnostics views; detailed notes remain accessible on demand via each item's `(i)` info popup.\n - **Removed `[Beta]` Prefix Clutter & Redundant Healthy-State Rows / 去除常驻测试标签与无异常占位行**：Stripped repetitive `[测试特性]` / `[测试]` prefixes across feature lists, and collapsed healthy dynamic-offset rows and permanently guarded high-risk experimental toggles from the main list by default (auto-surfacing on conflicts or when *Show Hidden Tweaks* is enabled;..."
@@ -2111,7 +2137,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/pwnapplehat/EscapeOS/releases/download/v0.3.2/EscapeOS-0.3.2.ipa",
-          "releaseUrl": "https://github.com/pwnapplehat/EscapeOS/releases",
+          "releaseUrl": "https://github.com/pwnapplehat/EscapeOS/releases/tag/v0.3.2",
           "version": "0.3.2",
           "releasedAt": "2026-11-11T14:19:37Z",
           "sizeBytes": 7683406,
@@ -2143,7 +2169,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/Leviidev/Fathom/releases/download/v1.0.0/Fathom.ipa",
-          "releaseUrl": "https://github.com/Leviidev/Fathom/releases",
+          "releaseUrl": "https://github.com/Leviidev/Fathom/releases/tag/v1.0.0",
           "version": "1.0.0",
           "releasedAt": "2026-09-14T23:13:23Z",
           "sizeBytes": 1175175,
@@ -2175,7 +2201,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/claration/feather/releases/download/v2.10.1/Feather.ipa",
-          "releaseUrl": "https://github.com/claration/feather/releases",
+          "releaseUrl": "https://github.com/claration/feather/releases/tag/v2.10.1",
           "version": "2.10.1",
           "releasedAt": "2026-12-09T05:49:34Z",
           "sizeBytes": 14207944,
@@ -2207,7 +2233,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/DonutWare/Fladder/releases/download/v0.12.1/Fladder-iOS-0.12.1.ipa",
-          "releaseUrl": "https://github.com/DonutWare/Fladder/releases",
+          "releaseUrl": "https://github.com/DonutWare/Fladder/releases/tag/v0.12.1",
           "version": "0.12.1",
           "releasedAt": "2026-11-20T18:51:46Z",
           "sizeBytes": 36768050,
@@ -2230,7 +2256,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "1.7.3",
+      "latestVersion": "1.7.3-464",
       "versionDate": "2026-12-16T19:00:49Z",
       "updatedAt": "2026-12-16T19:00:49Z",
       "channels": [
@@ -2239,7 +2265,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.3-464/GhostRemote-1.7.3-464.ipa",
-          "releaseUrl": "https://github.com/owngoal-dev/iGhostVT/releases",
+          "releaseUrl": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.3-464",
           "version": "1.7.3-464",
           "releasedAt": "2026-12-16T19:00:49Z",
           "sizeBytes": 7457780,
@@ -2271,7 +2297,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/download/v1.1.2/GlobalRefresh_1.1.2_2026112101_unsigned.ipa",
-          "releaseUrl": "https://github.com/Yoroin/GlobalRefresh-PiP/releases",
+          "releaseUrl": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/tag/v1.1.2",
           "version": "1.1.2",
           "releasedAt": "2026-11-20T10:21:33Z",
           "sizeBytes": 7878284,
@@ -2279,7 +2305,7 @@
           "status": "ok"
         }
       ],
-      "stars": 451,
+      "stars": 452,
       "author": "Yoroin",
       "repoUrl": "https://github.com/Yoroin/GlobalRefresh-PiP",
       "releaseNotes": "# 全局高刷 1.1.2（26.11.20）\n\n本版本提供正式版通用未签名 IPA，可通过牛蛙助手、AltStore、Sideloadly 等工具自行签名安装。\n\n构建号：`2026112101`\n\nIPA 文件：`GlobalRefresh_1.1.2_2026112101_unsigned.ipa`\n\nSHA-256：`776b590301dc70314323d8f5b0d3055d6d04e7b093b184d8c8d05eb363537e74`\n\n## 重新打包说明（26.11.21）\n\n构建号更新为 `2026112101`，恢复 iPhone 和 iPad 的图标文件索引，解决部分签名工具导入 IPA 后不显示应用图标的问题。主包 `Info.plist` 仍为 XML；程序、悬浮窗逻辑及图标资源均未改动。\n\n遇到签名工具内图标空白的用户，请下载新版附件后重新导入。已正常安装使用的用户无需仅为此重新安装。\n\n## 更新内容\n\n- \\* 修复 iOS 16 及以上悬浮窗关闭按钮偶尔重新出现的问题（即屏幕中间的水滴图标）\n- \\* 修复部分 iOS 15 设备无法启动悬浮窗的问题，恢复原生启动流程\n- 优化画中画并存，增加当前会话内的检查和有限补试；系统暂时挂起悬浮窗时，不再误判为关闭\n- 默认 VideoCall 与仅 PiP 保活组合的内容更新由 60fps 调整为 30fps，减少后台刷新开销\n- 优化小屏首页布局，避免启动按钮被底栏遮挡\n- 新增当前 App 的运存和线程数显示\n- 修复线程统计资源未释放、离开帧率演示页后刷新驱动未清理的问题；PlayerLayer 兼容方案改为在后台准备视频素材，避免阻塞界面\n- 支持导出和分享诊断日志；减少日志重复写盘，覆盖更新后保留已有退出记录和系统诊断\n- 优化快捷指令链接识别，保留原有入口；修复切换更新渠道时可能显示旧结果的问题，支持检测同版本的新构建\n\n## 来源与署名\n\n感谢 CaiWanFeng 提供原始 PiP 示例。本项目由 Yoroin 在此基础上继续开发和维护。\n\n原 Demo 项目：CaiWanFeng/PiP\n\n当前项目：Yoroin/GlobalRefresh-PiP\n\n基于本项目继续开发或分发时，请保留原作者、后续维护者及对应项目地址，并注明代码来源。\n\n## 自签说明\n\n此 IPA 不绑定个人证书，主程序和内嵌框架均未签名，也不含 `embedded.mobileprovision` 或 `_CodeSignature`。安装前请使用自己的 Apple ID 或证书签名。"
@@ -2294,7 +2320,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "1.3.1",
+      "latestVersion": "1.3.2",
       "versionDate": "2026-12-18T06:19:07Z",
       "updatedAt": "2026-12-18T06:19:07Z",
       "channels": [
@@ -2302,16 +2328,16 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/81199000/GuoDuo/releases/download/v1.3.1/GuoDuo-1.3.1-unsigned.ipa",
-          "releaseUrl": "https://github.com/81199000/GuoDuo/releases",
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v1.3.2/GuoDuo-1.3.2-unsigned.ipa",
+          "releaseUrl": "https://github.com/81199000/GuoDuo/releases/tag/v1.3.2",
           "version": "1.3.2",
           "releasedAt": "2026-12-18T06:19:07Z",
-          "sizeBytes": 11224717,
+          "sizeBytes": 11228658,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
       ],
-      "stars": 235,
+      "stars": 237,
       "author": "81199000",
       "repoUrl": "https://github.com/81199000/GuoDuo",
       "releaseNotes": "# 果多 1.3.2 · 发现页切换更快 · 锁屏卡片可关\n\n## 发现\n- 切回刚看过的频道或分类，直接显示上次的列表，不再转圈重新加载（下拉可刷新）。\n\n## 播放\n- 设置里新增「锁屏播放卡片」开关：关掉后播放时不再弹出灵动岛和锁屏 / 通知中心的播放卡片。\n\n## 关注不走失\n项目在 GitHub 81199000/GuoDuo，作者抖音 抖音 · 無為（抖音号 102071606），官网 oneduo.app 是长期固定入口。"
@@ -2326,7 +2352,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "5.6.4",
+      "latestVersion": "5.6.4+175",
       "versionDate": "2026-12-02T12:19:12Z",
       "updatedAt": "2026-12-02T12:19:12Z",
       "channels": [
@@ -2335,7 +2361,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/weiran/Hackers/releases/download/v5.6.4%2B175/Hackers.ipa",
-          "releaseUrl": "https://github.com/weiran/Hackers/releases",
+          "releaseUrl": "https://github.com/weiran/Hackers/releases/tag/v5.6.4%2B175",
           "version": "5.6.4+175",
           "releasedAt": "2026-12-02T12:19:12Z",
           "sizeBytes": 11420255,
@@ -2358,7 +2384,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "1.0",
+      "latestVersion": "1.6.6",
       "versionDate": "2026-11-30T15:21:19Z",
       "updatedAt": "2026-11-30T15:21:19Z",
       "channels": [
@@ -2367,7 +2393,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/pookjw/HermesEnabler/releases/download/1.6.6/HermesEnabler.ipa",
-          "releaseUrl": "https://github.com/pookjw/HermesEnabler/releases",
+          "releaseUrl": "https://github.com/pookjw/HermesEnabler/releases/tag/1.6.6",
           "version": "1.6.6",
           "releasedAt": "2026-11-30T15:21:19Z",
           "sizeBytes": 964996,
@@ -2399,7 +2425,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/Leviidev/Husk/releases/download/3.4/Husk.ipa",
-          "releaseUrl": "https://github.com/Leviidev/Husk/releases",
+          "releaseUrl": "https://github.com/Leviidev/Husk/releases/tag/3.4",
           "version": "3.4",
           "releasedAt": "2026-11-05T03:33:53Z",
           "sizeBytes": 142303569,
@@ -2407,7 +2433,7 @@
           "status": "ok"
         }
       ],
-      "stars": 3827,
+      "stars": 3828,
       "author": "Leviidev",
       "repoUrl": "https://github.com/Leviidev/Husk",
       "releaseNotes": "## What's new?\n\n3.4 is a compatibility release. About 97% of the 472 F-Droid apps we test now run, up from 85%. On the 169 Play Store apps we test, about 90% run, not counting apps with anti-tamper or fraud protection, which Husk doesn't try to bypass. All of these numbers are from testing on a Mac.\n\n### More Android apps\n- Microsoft Word opens (Excel and PowerPoint share its libraries)\n- Slack, Gmail, Teams, Deezer, Flipboard and Picsart get past the crashes that stopped them\n- More engines and frameworks start: React Native's new architecture, Qt 6 / QML, and apps using JavaScriptCore\n- libGDX and other OpenGL apps draw again (3.3 broke these)\n- Apps that keep secrets in Android's secure key store work better\n- Apps with big bundled databases open\n- UPnP and network discovery apps can start\n- Apps that declare their launch screen in a split APK can start\n\n### Looks better\n- Rounded buttons are proper pills instead of ellipses\n- Toolbars, window backgrounds and more color formats behave like they do on a phone\n\n### Less \"out of memory\"\n- Fewer `OutOfMemoryError: pthread_create` crashes on installs without extended address space\n- Unity games use less address space on sideloaded in..."
@@ -2422,7 +2448,7 @@
       "category": "game",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "0.2.5",
+      "latestVersion": "0.2.6",
       "versionDate": "2026-12-18T12:34:56Z",
       "updatedAt": "2026-12-18T12:34:56Z",
       "channels": [
@@ -2430,11 +2456,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/Absenti/iBuilder/releases/download/v0.2.5/iBuilder-0.2.5.ipa",
-          "releaseUrl": "https://github.com/Absenti/iBuilder/releases",
+          "url": "https://github.com/Absenti/iBuilder/releases/download/v0.2.6/iBuilder-0.2.6.ipa",
+          "releaseUrl": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.6",
           "version": "0.2.6",
           "releasedAt": "2026-12-18T12:34:56Z",
-          "sizeBytes": 112600837,
+          "sizeBytes": 112614912,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -2454,7 +2480,7 @@
       "category": "game",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "0.1.3",
+      "latestVersion": "0.1.3-alpha.6",
       "versionDate": "2026-11-06T05:45:57Z",
       "updatedAt": "2026-11-06T05:45:57Z",
       "channels": [
@@ -2464,7 +2490,7 @@
           "label": "GitHub Releases",
           "url": "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.6/iDeck-0.1.3-alpha.6-build145.ipa",
           "releaseUrl": "https://github.com/kuscholar/iDeck/releases",
-          "version": "0.1.3",
+          "version": "0.1.3-alpha.6",
           "releasedAt": "2026-11-06T05:45:57Z",
           "sizeBytes": 173835258,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
@@ -2494,7 +2520,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/mengangs/ipadn/releases/download/v2.3.5/iPadn-2.3.5-lite-unsigned.ipa",
-          "releaseUrl": "https://github.com/mengangs/ipadn/releases",
+          "releaseUrl": "https://github.com/mengangs/ipadn/releases/tag/v2.3.5",
           "version": "2.3.5",
           "releasedAt": "2026-11-23T15:22:43Z",
           "sizeBytes": 49971723,
@@ -2502,7 +2528,7 @@
           "status": "ok"
         }
       ],
-      "stars": 3732,
+      "stars": 3742,
       "author": "mengangs",
       "repoUrl": "https://github.com/mengangs/ipadn",
       "releaseNotes": "## iPadn 2.3.5\n\n**目录 / Contents**：[简体中文](#-核心修复与优化) · [TestFlight 说明与免责](#-testflight-实验性说明与免责声明) · [English](#english) · [TestFlight Notice](#testflight-experimental-notice--disclaimer)\n\n本次为 **v2.3.5** 稳定性修复与体验升级版：根治 **iOS 16.0–16.2 强链接符号闪退**、**iOS 27.2 beta 2 历史版本加载闪退** 与 **iPadOS 全屏/专业模式导航栏异常**；**TestFlight 现支持切换下载 Apple TV 等多平台测试包**并统一展示单色客户端标识，同时修复大型/多变体游戏误报「产物校验失败，已清理」及详情页顶部虚化异常；在「设置 › 外观与图标」开放**自定义全部 177 个 Apple 商店地区**（支持搜索筛选、勾选、拖拽排序与国旗展示）；并修复 FairPlay 高熵插件误拒、登录 `5020`/2FA 提示、未购免费应用首次获取旧版报错与「应用包」批量导入打断问题。安装包均未签名，请使用自用签名工具签名后安装。\n\n### 核心修复与优化\n\n- **修复 iOS 16/27 闪退与 iPadOS 专业模式导航异常**\n - 移除强链接 iOS 17+/18+ 的 `UnevenRoundedRectangle` 与全部 `.onGeometryChange` 调用，改用向后兼容路径与几何读取实现，根治 iOS 16.0 / 16.0.2 / 16.2 打开界面或卡片时因动态符号缺失导致的闪退。\n - 修复 iOS 27.2 beta 2 在应用详情页加载历史版本时偶发崩溃的问题（修正版本行布局优先级与骨架屏几何回调防抖阈值）。\n - 修复 iPadOS 全屏及开启「专业模式」后导航栏切换错乱、标题丢失与工具栏按钮跨标签泄露的问题，改为按当前活动标签隔离独立导航栈。\n- **TestFlight 支持 Apple TV 多平台下载、校验修复与顶部优化**\n - TestFlight 详情页新增多平台切换（如 `iOS` / `Apple TV`），支持直接下载 Apple TV（tvOS）测试包，并与同一应用的 iOS 测试包独立索引、互不覆盖。\n - 在「下载」「应用包」「存储空间」「包体详情」「解密详情」等全应用页面为 Apple TV 等非 iPhone 包并列展示单色客户端图标（紧邻单色 TestFlight 图标）；点击 TestFlight 任务与安装包详情均可查看来源、客户端与对应最低系统版本（如 `tvOS`）；Apple TV 测试包下载后与常规商店包一致不显示「安装」按钮且不触发自动安装。..."
@@ -2526,7 +2552,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/NexSideloading/iRAM-Plus/releases/download/v1.3.2/iRAM-Plus.ipa",
-          "releaseUrl": "https://github.com/NexSideloading/iRAM-Plus/releases",
+          "releaseUrl": "https://github.com/NexSideloading/iRAM-Plus/releases/tag/v1.3.2",
           "version": "1.3.2",
           "releasedAt": "2026-12-16T03:06:50Z",
           "sizeBytes": 4678509,
@@ -2557,7 +2583,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/copymuse/iReloc/releases/download/1.1.0/iReloc-v1.1.0.ipa",
-          "releaseUrl": "https://github.com/copymuse/iReloc/releases",
+          "releaseUrl": "https://github.com/copymuse/iReloc/releases/tag/1.1.0",
           "version": "1.1.0",
           "releasedAt": "2026-12-10T12:20:10Z",
           "sizeBytes": 6845016,
@@ -2565,7 +2591,7 @@
           "status": "ok"
         }
       ],
-      "stars": 1334,
+      "stars": 1335,
       "author": "copymuse",
       "repoUrl": "https://github.com/copymuse/iReloc",
       "releaseNotes": "- **Anti-Reselling & Disclaimer**: Added clear anti-reselling notices and legal disclaimers.\n- **Fixed Plaintext MFi-v3 Credential Exposure in IPA**: Removed plaintext `MFi/` files from the `.ipa` bundle and switched to encrypted embedded credential protection.\n- **Comprehensive AI-Assisted UI & UX Polish**: Refined the UI and interaction experience across all screens with AI assistance for a cleaner interface and smoother, friendlier interactions.\n- **Anti-Snapback & Background Keep-Alive Enhancements**: Eliminated void-fix gaps during live updates and soft reconnects, added high-authority distant NMEA output, smooth micro-drift, `CLBackgroundActivitySession` authorization guards, and expanded `gs-loc` anti-snapback rules.\n- **Copy & Localization Refinements**: Polished user-facing copy across all 6 languages into clear, plain guidance and added Settings navigation hints to the PiP refresh overlay."
@@ -2589,7 +2615,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/intraducine/iridium/releases/download/v0.2.0/Iridium-unsigned.ipa",
-          "releaseUrl": "https://github.com/intraducine/iridium/releases",
+          "releaseUrl": "https://github.com/intraducine/iridium/releases/tag/v0.2.0",
           "version": "0.2.0",
           "releasedAt": "2026-10-04T02:20:31Z",
           "sizeBytes": 399916792,
@@ -2621,7 +2647,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/XITRIX/iTorrent/releases/download/v2.3.0-1/iTorrent.ipa",
-          "releaseUrl": "https://github.com/XITRIX/iTorrent/releases",
+          "releaseUrl": "https://github.com/XITRIX/iTorrent/releases/tag/v2.3.0-1",
           "version": "2.3.0-1",
           "releasedAt": "2026-12-01T13:25:01Z",
           "sizeBytes": 25073464,
@@ -2644,7 +2670,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "1.26.2",
+      "latestVersion": "direct-v1.30.1+157-gcb0ba2691577",
       "versionDate": "2026-12-19T13:23:40Z",
       "updatedAt": "2026-12-19T13:23:40Z",
       "channels": [
@@ -2652,16 +2678,16 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.26.2%2B145-geaad8c226276/Jellume-1.26.2-ios-unsigned.ipa",
-          "releaseUrl": "https://github.com/eater-altria/Jellume/releases",
+          "url": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.30.1%2B157-gcb0ba2691577/Jellume-1.30.1-ios-unsigned.ipa",
+          "releaseUrl": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.30.1%2B157-gcb0ba2691577",
           "version": "direct-v1.30.1+157-gcb0ba2691577",
           "releasedAt": "2026-12-19T13:23:40Z",
-          "sizeBytes": 22552501,
+          "sizeBytes": 21904389,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
       ],
-      "stars": 156,
+      "stars": 157,
       "author": "eater-altria",
       "repoUrl": "https://github.com/eater-altria/Jellume",
       "releaseNotes": "## What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n* 默认关闭自定义弹幕 API 的 HTTP 弹窗提醒，新增编译开关 DANMAKU_HTTP_WARNING by @GQingL in https://github.com/eater-altria/Jellume/pull/6\n* 新增网络开关 by @GQingL in https://github.com/eater-altria/Jellume/pull/7\n* Android TV 使用 libdovi 在本地将杜比视界 Profile 7 转为 8.1 by @eater-altria in https://github.com/eater-altria/Jellume/pull/8\n* 统一各端网络设置入口，将 HTTP 连接提醒与电视代理放在同一页 by @eater-altria in https://github.com/eater-altria/Jellume/pull/9\n\n## New Contributors\n* @EkkoG made their first contribution in https://github.com/eater-altria/Jellume/pull/4\n* @eater-altria made their first contribution in https://github.com/eater-altria/Jellume/pull/5\n* @GQingL made their first contribution in https://github.com/eater-altria/Jellume/pull/6\n\n**Full Changelog**: https://github.com/eater-altria/Jellume/commits/direct-v1.30.1+157-gcb0ba2691577"
@@ -2685,7 +2711,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/Predidit/Kazumi/releases/download/2.5.0/Kazumi_ios_2.5.0_no_sign.ipa",
-          "releaseUrl": "https://github.com/Predidit/Kazumi/releases",
+          "releaseUrl": "https://github.com/Predidit/Kazumi/releases/tag/2.5.0",
           "version": "2.5.0",
           "releasedAt": "2026-12-13T11:51:25Z",
           "sizeBytes": 30666036,
@@ -2693,7 +2719,7 @@
           "status": "ok"
         }
       ],
-      "stars": 46531,
+      "stars": 46539,
       "author": "Predidit",
       "repoUrl": "https://github.com/Predidit/Kazumi",
       "releaseNotes": "- 现在追番页优先显示个人评分 (#2928) (@mority398)\n- 现在 windows 便携版支持自动更新 (#2437 #2744 #2881) (@liaman-li)\n- 新增 brotli 与 zstd 压缩流支持 (@Predidit)\n- 修复 Linux 平台的托盘功能 (@Predidit)\n- 修复倍速播放时弹幕缺失或重复的问题 (@Predidit)\n- 修复 Linux 平台部分视频源解析超时的问题 (@Predidit)\n- 修复部分使用站内代理地址的视频源无法播放的问题 (@koolcandy)"
@@ -2717,7 +2743,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.2.0/Kazumi_ios_v3.2.0_no_sign.ipa",
-          "releaseUrl": "https://github.com/LinkPass888/Kazumi-Swift/releases",
+          "releaseUrl": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.2.0",
           "version": "3.2.0",
           "releasedAt": "2026-12-16T09:38:22Z",
           "sizeBytes": 20629713,
@@ -2749,7 +2775,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/missuo/kumone/releases/download/v0.4.2/Kumone-iOS-0.4.2.ipa",
-          "releaseUrl": "https://github.com/missuo/kumone/releases",
+          "releaseUrl": "https://github.com/missuo/kumone/releases/tag/v0.4.2",
           "version": "0.4.2",
           "releasedAt": "2026-12-12T09:20:32Z",
           "sizeBytes": 4772249,
@@ -2781,7 +2807,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/LightNovelShelf/Flutter/releases/download/v1.13.3/app-ios-unsigned.ipa",
-          "releaseUrl": "https://github.com/LightNovelShelf/Flutter/releases",
+          "releaseUrl": "https://github.com/LightNovelShelf/Flutter/releases/tag/v1.13.3",
           "version": "1.13.3",
           "releasedAt": "2026-11-25T03:28:26Z",
           "sizeBytes": 11911212,
@@ -2813,7 +2839,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.80/LiLite-1.0.80-unsigned.ipa",
-          "releaseUrl": "https://github.com/liuliuya2333/LiLite/releases",
+          "releaseUrl": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.80",
           "version": "1.0.80",
           "releasedAt": "2026-12-16T09:35:29Z",
           "sizeBytes": 40195621,
@@ -2821,7 +2847,7 @@
           "status": "ok"
         }
       ],
-      "stars": 524,
+      "stars": 529,
       "author": "liuliuya2333",
       "repoUrl": "https://github.com/liuliuya2333/LiLite",
       "releaseNotes": "### 新功能\n\n- 首页 ASMR 频道（默认不显示，在 设置 › 外观与布局 › 导航布局 › 首页频道 里添加）：\n - 顶上是「全部收听」「随机」「定时关闭」和频道内搜索（搜 UP 主、触发音）；定时关闭开着时按钮上显示剩余时间。\n - 按触发音分类：推荐、助眠、耳语、敲击、口腔音、采耳、按摩、翻书、心跳、情景、白噪音；可按综合、最多播放、最新发布、最多收藏排序，按时长筛选。\n - 自动去掉和 ASMR 无关的视频（游戏实况、翻唱、测评之类），充电专属（只能试听）的不显示。\n - 点一下视频，就以听视频的方式从这一条开始连着听当前列表，锁屏也不停；正在听的那条封面角上显示「收听中」。长按或 ⋮ 菜单里可以「看视频」「加入待播」。\n - iPad 和 iPhone Duo 展开时按首页推荐那样的卡片排列。\n\n### 改进\n\n- 听视频起播更快：从头播时音频的索引和开头一次取回；在 Wi-Fi 下会预先取好前后各一个，切过去基本不用等（走流量、低数据模式不预取）。手机 Wi-Fi 实测点下到出声：视频页切听视频约 0.6–0.9 秒，自动连播到下一 P 约 0.5 秒。\n- 视频页播放器下面那排按钮换成官方的图标：字幕是「CC」框（开着字幕时是实心的），全屏是四角框，播放/暂停也换成官方那套。\n- iPhone Duo 展开竖着拿时，视频页（含番剧）收起状态栏，画面和弹幕顶到屏幕最上面，不再空着一条黑带。\n\n### 修复\n\n- 下拉刷新拉得远一点时，列表会上下抽一下（各个列表页都有）；刷新很快就回来时，收回刷新图标那一下也会跳。\n- 1.0.79 起在 App 里看视频时灵动岛一直显示正在播放：撤回了「前台播放也登记到控制中心和锁屏」，改回 1.0.78 的样子（开着后台播放离开 App 后才出现）。1.0.79 说明里关于杜比全景声空间音频（GitHub #55）的那条推测也随之作废。\n- 系统内核播放时，视频需要转码的情况下偶发的闪退。这是偶发问题，本机没能再次复现，是按崩溃日志做的修复。\n- 听视频页点「下一首」时，偶尔整个页面会收起来。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。"
@@ -2836,7 +2862,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "1.0.1",
+      "latestVersion": "1.1.3",
       "versionDate": "2026-11-29T21:20:14Z",
       "updatedAt": "2026-11-29T21:20:14Z",
       "channels": [
@@ -2844,11 +2870,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/mxhm11cr/LinuxRunner/releases/download/v1.0.1/LinuxRunner-1.0.1.ipa",
-          "releaseUrl": "https://github.com/mxhm11cr/LinuxRunner/releases",
+          "url": "https://github.com/mxhm11cr/LinuxRunner/releases/download/v1.1.3/LinuxRunner-1.1.3-build915.ipa",
+          "releaseUrl": "https://github.com/mxhm11cr/LinuxRunner/releases/tag/v1.1.3",
           "version": "1.1.3",
           "releasedAt": "2026-11-29T21:20:14Z",
-          "sizeBytes": 14646386,
+          "sizeBytes": 31815793,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -2868,7 +2894,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "3.8.15",
+      "latestVersion": "3.8.0",
       "versionDate": "2026-07-17T07:44:20Z",
       "updatedAt": "2026-07-17T07:44:20Z",
       "channels": [
@@ -2876,16 +2902,16 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer%2BSideStore.ipa",
-          "releaseUrl": "https://github.com/LiveContainer/LiveContainer/releases",
+          "url": "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer%2BSideStore.ipa",
+          "releaseUrl": "https://github.com/LiveContainer/LiveContainer/releases/tag/3.8.0",
           "version": "3.8.0",
           "releasedAt": "2026-07-17T07:44:20Z",
-          "sizeBytes": 22030240,
+          "sizeBytes": 35403538,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
       ],
-      "stars": 15664,
+      "stars": 15666,
       "author": "LiveContainer",
       "repoUrl": "https://github.com/LiveContainer/LiveContainer",
       "releaseNotes": "# This build is OUTDATED. Please use nightly version instead.\n\n# LiveContainer 3.8.0\n\n> [!Warning]\n> The standalone version requires **SideStore 0.6.2+** or **AltStore 2.2.1+** for installation.\n> To install LiveContainer with built-in SideStore (`LiveContainer+SideStore.ipa`), please use Impactor or iloader. See our installation guide for details.\n\n# New Features\n\n## Storage Management\n\n- Added a new storage management view with a breakdown of app bundles, containers, temporary files, app group data, tweaks, and other files. (Hidden apps' size is included in \"other\" section until unlocked)\n- Added per-app storage details, including app bundle size, container sizes, and last-used date.\n- Added actions to clean temporary files and caches, including guest app caches and LiveContainer's own caches.\n\n## Multiple LiveContainers\n- Added configurable launch priority for multiple LiveContainer instances, making shared-app shortcuts choose available instances in the order you prefer. (#1367)\n\n## Share to Apps in LiveContainer\nAdded a share extension to LiveContainer. When you share a URL or a file from iOS's share sheet, LiveContainer will ask which app you would like to open the URL/file i..."
@@ -2909,7 +2935,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/ChrisMack32/Locus/releases/download/v1.0.3/Locus-1.0.3.ipa",
-          "releaseUrl": "https://github.com/ChrisMack32/Locus/releases",
+          "releaseUrl": "https://github.com/ChrisMack32/Locus/releases/tag/v1.0.3",
           "version": "1.0.3",
           "releasedAt": "2026-11-22T04:17:20Z",
           "sizeBytes": 7152965,
@@ -2932,7 +2958,7 @@
       "category": "game",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "128.9955",
+      "latestVersion": "ios-jit-128.9955",
       "versionDate": "2026-12-10T00:24:34Z",
       "updatedAt": "2026-12-10T00:24:34Z",
       "channels": [
@@ -2941,7 +2967,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/lpfoj/lsx4/releases/download/ios-jit-128.9955/LSX4-JIT-128.9955.ipa",
-          "releaseUrl": "https://github.com/lpfoj/lsx4/releases",
+          "releaseUrl": "https://github.com/lpfoj/lsx4/releases/tag/ios-jit-128.9955",
           "version": "ios-jit-128.9955",
           "releasedAt": "2026-12-10T00:24:34Z",
           "sizeBytes": 77587720,
@@ -2973,7 +2999,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/willfaust/Madeira/releases/download/v0.2.0/Madeira-0.2.0.ipa",
-          "releaseUrl": "https://github.com/willfaust/Madeira/releases",
+          "releaseUrl": "https://github.com/willfaust/Madeira/releases/tag/v0.2.0",
           "version": "0.2.0",
           "releasedAt": "2026-11-04T03:29:04Z",
           "sizeBytes": 186400561,
@@ -2981,7 +3007,7 @@
           "status": "ok"
         }
       ],
-      "stars": 3521,
+      "stars": 3522,
       "author": "willfaust",
       "repoUrl": "https://github.com/willfaust/Madeira",
       "releaseNotes": "### New\n- **More stores.** Madeira has a new **GOG** section: sign in with GOG's own login page, see your library, download and update games with the DLC you own, verify and repair them, and play with Galaxy achievements and stats (Madeira stands in for GOG Galaxy). A new **EA app** section: sign in, see your library and download games without the EA app. A new **itch.io** store shows your itch.io games and free games, and downloads and installs them, .7z archives included. **Epic Games** now handles game downloads and cloud saves together.\n- **Store tabs.** With more than one store on the library page, a row of tabs at the top (All, Steam, Other, GOG, itch.io, Epic, EA) shows one store at a time. All is the page as before; the tab you pick is remembered.\n- **Steam:**\n - DLC downloads with the game, with a switch per DLC\n - beta branches, with beta codes\n - a Workshop page per game\n - achievements\n - choosing the game's language\n - downloading from a PC on the same network\n - faster repairs\n - a switch that turns Steam Cloud off\n- **A redesigned library.** Game details pages, a starting screen, and Settings split into pages. You can also turn on a zoomable grid in Settings › Appear..."
@@ -3005,7 +3031,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/Manic-EMU/ManicEMU/releases/download/v2.1.0/ManicEMU.v2.1.0.SideloadJIT.ipa",
-          "releaseUrl": "https://github.com/Manic-EMU/ManicEMU/releases",
+          "releaseUrl": "https://github.com/Manic-EMU/ManicEMU/releases/tag/v2.1.0",
           "version": "2.1.0",
           "releasedAt": "2026-12-16T01:25:41Z",
           "sizeBytes": 326348407,
@@ -3028,7 +3054,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "6.2.0",
+      "latestVersion": "6.2.0+53",
       "versionDate": "2026-11-09T08:34:00Z",
       "updatedAt": "2026-11-09T08:34:00Z",
       "channels": [
@@ -3037,7 +3063,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/EPXiaohua/MD3Music-iOS/releases/download/v6.2.0%2B53/MD3Music-3D-unsigned.ipa",
-          "releaseUrl": "https://github.com/EPXiaohua/MD3Music-iOS/releases",
+          "releaseUrl": "https://github.com/EPXiaohua/MD3Music-iOS/releases/tag/v6.2.0%2B53",
           "version": "6.2.0+53",
           "releasedAt": "2026-11-09T08:34:00Z",
           "sizeBytes": 59561466,
@@ -3069,7 +3095,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/999sian/melee-pc/releases/download/v0.4.2/Melee-iOS-arm64.ipa",
-          "releaseUrl": "https://github.com/999sian/melee-pc/releases",
+          "releaseUrl": "https://github.com/999sian/melee-pc/releases/tag/v0.4.2",
           "version": "0.4.2",
           "releasedAt": "2026-10-21T00:08:51Z",
           "sizeBytes": 10181174,
@@ -3100,11 +3126,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/youshen2/MeloX/releases/download/v1.6.1/MeloX-iOS-unsigned.ipa",
-          "releaseUrl": "https://github.com/youshen2/MeloX/releases",
+          "url": "https://github.com/youshen2/MeloX/releases/download/v1.6.1/MeloX-iOS-no-watch-unsigned.ipa",
+          "releaseUrl": "https://github.com/youshen2/MeloX/releases/tag/v1.6.1",
           "version": "1.6.1",
           "releasedAt": "2026-12-12T07:52:42Z",
-          "sizeBytes": 34588870,
+          "sizeBytes": 29975508,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -3133,7 +3159,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/abooodix0/SysMetricMeasurement/releases/download/v0.1.0/MetricMeasurement-v0.1.0.ipa",
-          "releaseUrl": "https://github.com/abooodix0/SysMetricMeasurement/releases",
+          "releaseUrl": "https://github.com/abooodix0/SysMetricMeasurement/releases/tag/v0.1.0",
           "version": "0.1.0",
           "releasedAt": "2026-12-06T01:48:29Z",
           "sizeBytes": 1333733,
@@ -3165,7 +3191,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/ResistanceTo/MiniWatts/releases/download/v1.7.1/MiniWatts-unsigned.ipa",
-          "releaseUrl": "https://github.com/ResistanceTo/MiniWatts/releases",
+          "releaseUrl": "https://github.com/ResistanceTo/MiniWatts/releases/tag/v1.7.1",
           "version": "1.7.1",
           "releasedAt": "2026-12-06T05:02:49Z",
           "sizeBytes": 3381818,
@@ -3173,7 +3199,7 @@
           "status": "ok"
         }
       ],
-      "stars": 672,
+      "stars": 673,
       "author": "ResistanceTo",
       "repoUrl": "https://github.com/ResistanceTo/MiniWatts",
       "releaseNotes": "Unsigned build — sign it with your own Apple ID before installing.\nhttps://github.com/ResistanceTo/MiniWatts#install\n\n## 修复\n\n- **电池能量可以直接输入。** 设置 → 电池能量 改成了数字输入框，保留两位小数（比如 36.59 Wh），输入后点键盘上方的\"完成\"即生效；旁边的 +/− 仍可微调。可输入范围放宽到 1–100 Wh，iPad 的电池也能填进去。以前只能按 0.1 Wh 一下地点，从 15 Wh 点到 36.6 Wh 要点 216 次。(#34)\n\n---\n\n## Fixes\n\n- **The battery energy can be typed.** Settings → Battery energy is a number field now, to two decimals (for example 36.59 Wh), applied when you tap Done above the keyboard; the +/− buttons are still there for small adjustments. The range is 1–100 Wh, so an iPad's battery fits too. It used to move 0.1 Wh a tap — 216 taps from 15 Wh to 36.6 Wh. (#34)\n\n**Full Changelog**: https://github.com/ResistanceTo/MiniWatts/compare/v1.7.0...v1.7.1"
@@ -3197,7 +3223,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/coflyn/Mori/releases/download/v4.9.0/Mori-v4.9.0-iOS-Unsigned.ipa",
-          "releaseUrl": "https://github.com/coflyn/Mori/releases",
+          "releaseUrl": "https://github.com/coflyn/Mori/releases/tag/v4.9.0",
           "version": "4.9.0",
           "releasedAt": "2026-12-16T23:25:27Z",
           "sizeBytes": 2293453,
@@ -3220,7 +3246,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "5.5.1",
+      "latestVersion": "5.5.5",
       "versionDate": "2026-12-18T19:04:29Z",
       "updatedAt": "2026-12-18T19:04:29Z",
       "channels": [
@@ -3228,16 +3254,16 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/mornyeapp/Mornye/releases/download/v5.5.1/Mornye-v5.5.1-ios-unsigned.ipa",
-          "releaseUrl": "https://github.com/mornyeapp/Mornye/releases",
+          "url": "https://github.com/mornyeapp/Mornye/releases/download/v5.5.5/Mornye-v5.5.5-ios-unsigned.ipa",
+          "releaseUrl": "https://github.com/mornyeapp/Mornye/releases/tag/v5.5.5",
           "version": "5.5.5",
           "releasedAt": "2026-12-18T19:04:29Z",
-          "sizeBytes": 36222344,
+          "sizeBytes": 39977719,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
       ],
-      "stars": 8718,
+      "stars": 8720,
       "author": "mornyeapp",
       "repoUrl": "https://github.com/mornyeapp/Mornye",
       "releaseNotes": "## What's New\n\n### Added\n\n- **Automatic backups to a folder you choose**: Turn on *Back up automatically* on the Backup page and pick a folder. Mornye saves a backup there daily or weekly when you open the app, keeps the newest 3 and leaves every other file in the folder alone. A folder outside the app keeps your backups when the app is removed or reinstalled. The page shows when the last backup was saved, or why it failed.\n- **Transcripts for podcasts and audiobooks**: Episodes and books now have a *Transcript* in the player, where songs have lyrics. Mornye uses the subtitles a show publishes in its feed or an SRT, VTT or LRC file beside the audio, and *Import Subtitles* opens one of your own. When there are none, *Transcribe on Device* writes them with the Whisper speech model, an optional 60 MB download, and the audio stays on your device. Timed lines light up as they are spoken, and your AI translation service can translate a transcript and show it beside the original. The round button over the text, where the lyrics options sit for songs, holds translation, chapters, text size and timing.\n- **Speed and pitch for each song**: Turn on *Remember for this song* in Speed and pitch..."
@@ -3261,7 +3287,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.4/MoviePilot-2.1.4-ios-legacy-unsigned.ipa",
-          "releaseUrl": "https://github.com/jxxghp/MoviePilot-App/releases",
+          "releaseUrl": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.4",
           "version": "2.1.4",
           "releasedAt": "2026-12-17T05:52:12Z",
           "sizeBytes": 30537621,
@@ -3284,7 +3310,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "1.3.3",
+      "latestVersion": "release-v1.3.3-2026-12-04",
       "versionDate": "2026-12-04T13:12:49Z",
       "updatedAt": "2026-12-04T13:12:49Z",
       "channels": [
@@ -3293,7 +3319,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/singleton-altman/MoviePilotLite/releases/download/release-v1.3.3-2026-12-04/ios-v1.3.3-2026-12-04.ipa",
-          "releaseUrl": "https://github.com/singleton-altman/MoviePilotLite/releases",
+          "releaseUrl": "https://github.com/singleton-altman/MoviePilotLite/releases/tag/release-v1.3.3-2026-12-04",
           "version": "release-v1.3.3-2026-12-04",
           "releasedAt": "2026-12-04T13:12:49Z",
           "sizeBytes": 37758545,
@@ -3325,7 +3351,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/dddevid/Musly/releases/download/v2.1.0/musly-ios.ipa",
-          "releaseUrl": "https://github.com/dddevid/Musly/releases",
+          "releaseUrl": "https://github.com/dddevid/Musly/releases/tag/v2.1.0",
           "version": "2.1.0",
           "releasedAt": "2026-12-08T16:59:41Z",
           "sizeBytes": 14410784,
@@ -3348,7 +3374,7 @@
       "category": "other",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "12.53",
+      "latestVersion": "7.5.0",
       "versionDate": "2026-12-17T18:53:24Z",
       "updatedAt": "2026-12-17T18:53:24Z",
       "channels": [
@@ -3356,16 +3382,16 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/NeoFreeBird/app/releases/download/v6.12.0/NeoFreeBird-sideloaded-Twitter_6.12.0_12.53.ipa",
-          "releaseUrl": "https://github.com/NeoFreeBird/app/releases",
+          "url": "https://github.com/NeoFreeBird/app/releases/download/v7.5.0/NeoFreeBird-sideloaded-Twitter_7.5.0_12.53.ipa",
+          "releaseUrl": "https://github.com/NeoFreeBird/app/releases/tag/v7.5.0",
           "version": "7.5.0",
           "releasedAt": "2026-12-17T18:53:24Z",
-          "sizeBytes": 307178053,
+          "sizeBytes": 307207635,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
       ],
-      "stars": 2289,
+      "stars": 2290,
       "author": "NeoFreeBird",
       "repoUrl": "https://github.com/NeoFreeBird/app",
       "releaseNotes": "# Version 7.5.0\n\n## New Features\n- Updated X to 12.53\n- Updated the “Copy Profile Details” menu to use the newer menu design\n- Added an option to download only audio from a video\n- Added an option to change the format of the date and time a user joined by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/409\n- Added an option to open the app to the “Following” tab by default\n\n## Fixes\n- Fixed basically all the login and tweeting issues. Do a fresh install if you have been experiencing issues (fixed by #383 and #387)\n- Fixed an Apple Account sign-in prompt showing up during some launches by @imkrin in https://github.com/NeoFreeBird/app/pull/384\n- Fixed share sheets showing up in the wrong places on iPads\n- Fixed the Tenor module not replacing GIPHY results\n- Fixed tracking params not being stripped from share sheet shares to other apps\n- Fixed the Twitter logo changing size when the startup zoom animation plays\n- Fixed Liquid Glass tab labels not hiding when the bar minimizes by @ph1leas-f0gg in https://github.com/NeoFreeBird/app/pull/403\n- docs: add BeamIPA (macOS & Windows) to sideloaded table by @nonenoobgamer-lab in https://github.com/NeoFreeBird/app/pull/386\n\n## Locali..."
@@ -3389,7 +3415,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/optimalabsistem/NusaNX/releases/download/NusaNX-0.4/NusaNX.0.4.ipa",
-          "releaseUrl": "https://github.com/optimalabsistem/NusaNX/releases",
+          "releaseUrl": "https://github.com/optimalabsistem/NusaNX/releases/tag/NusaNX-0.4",
           "version": "NusaNX-0.4",
           "releasedAt": "2026-12-13T03:28:35Z",
           "sizeBytes": 12293158,
@@ -3421,7 +3447,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/NuvioMedia/NuvioMobile/releases/download/1.0.1/nuvio-1.0.1-full-release.ipa",
-          "releaseUrl": "https://github.com/NuvioMedia/NuvioMobile/releases",
+          "releaseUrl": "https://github.com/NuvioMedia/NuvioMobile/releases/tag/1.0.1",
           "version": "1.0.1",
           "releasedAt": "2026-11-21T14:50:47Z",
           "sizeBytes": 69936384,
@@ -3453,7 +3479,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/verback2308/Opaline/releases/download/1.13.0/Opaline_1.13.0.ipa",
-          "releaseUrl": "https://github.com/verback2308/Opaline/releases",
+          "releaseUrl": "https://github.com/verback2308/Opaline/releases/tag/1.13.0",
           "version": "1.13.0",
           "releasedAt": "2026-12-17T15:44:58Z",
           "sizeBytes": 6760457,
@@ -3485,7 +3511,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/nekohasekai/open-screen-sharing/releases/download/v1.1.0/OpenScreenSharing.ipa",
-          "releaseUrl": "https://github.com/nekohasekai/open-screen-sharing/releases",
+          "releaseUrl": "https://github.com/nekohasekai/open-screen-sharing/releases/tag/v1.1.0",
           "version": "1.1.0",
           "releasedAt": "2026-12-13T16:22:29Z",
           "sizeBytes": 12223656,
@@ -3517,7 +3543,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/NearFrame/OpenParsec/releases/download/2.0.0/OpenParsec.ipa",
-          "releaseUrl": "https://github.com/NearFrame/OpenParsec/releases",
+          "releaseUrl": "https://github.com/NearFrame/OpenParsec/releases/tag/2.0.0",
           "version": "2.0.0",
           "releasedAt": "2026-11-13T07:02:53Z",
           "sizeBytes": 4445097,
@@ -3549,7 +3575,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/huami1314/orca-ios/releases/download/v0.1.10/Orca-iOS-v0.1.10-unsigned.ipa",
-          "releaseUrl": "https://github.com/huami1314/orca-ios/releases",
+          "releaseUrl": "https://github.com/huami1314/orca-ios/releases/tag/v0.1.10",
           "version": "0.1.10",
           "releasedAt": "2026-12-08T17:12:32Z",
           "sizeBytes": 15354937,
@@ -3581,7 +3607,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/MakrSas/orchard-ios/releases/download/v0.2/Orchard.ipa",
-          "releaseUrl": "https://github.com/MakrSas/orchard-ios/releases",
+          "releaseUrl": "https://github.com/MakrSas/orchard-ios/releases/tag/v0.2",
           "version": "0.2",
           "releasedAt": "2026-09-25T16:12:05Z",
           "sizeBytes": 18477287,
@@ -3612,7 +3638,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/g8row/PhotosBackup/releases/download/0.4.1/PhotosBackup.ipa",
-          "releaseUrl": "https://github.com/g8row/PhotosBackup/releases",
+          "releaseUrl": "https://github.com/g8row/PhotosBackup/releases/tag/0.4.1",
           "version": "0.4.1",
           "releasedAt": "2026-11-27T13:11:42Z",
           "sizeBytes": 2973509,
@@ -3635,7 +3661,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "1.8.31",
+      "latestVersion": "1.8.32",
       "versionDate": "2026-12-19T12:08:32Z",
       "updatedAt": "2026-12-19T12:08:32Z",
       "channels": [
@@ -3643,11 +3669,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/ComicSparks/pikapika/releases/download/v1.8.31/pikapika-v1.8.31-ios_nosign-flutter_3.38.4.ipa",
-          "releaseUrl": "https://github.com/ComicSparks/pikapika/releases",
+          "url": "https://github.com/ComicSparks/pikapika/releases/download/v1.8.32/pikapika-v1.8.32-ios_nosign-flutter_3.38.4.ipa",
+          "releaseUrl": "https://github.com/ComicSparks/pikapika/releases/tag/v1.8.32",
           "version": "1.8.32",
           "releasedAt": "2026-12-19T12:08:32Z",
-          "sizeBytes": 22234580,
+          "sizeBytes": 22241531,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -3676,7 +3702,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.1/PiliPlus_ios_2.2.1%2B5655.ipa",
-          "releaseUrl": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases",
+          "releaseUrl": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/2.2.1",
           "version": "2.2.1",
           "releasedAt": "2026-11-14T08:11:53Z",
           "sizeBytes": 25053075,
@@ -3699,7 +3725,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "2.4.1",
+      "latestVersion": "2.4.3",
       "versionDate": "2026-12-19T17:08:53Z",
       "updatedAt": "2026-12-19T17:08:53Z",
       "channels": [
@@ -3707,11 +3733,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/Duke486/PixAP/releases/download/v2.4.1/PixAP-iOS.ipa",
-          "releaseUrl": "https://github.com/Duke486/PixAP/releases",
+          "url": "https://github.com/Duke486/PixAP/releases/download/v2.4.3/PixAP-iOS.ipa",
+          "releaseUrl": "https://github.com/Duke486/PixAP/releases/tag/v2.4.3",
           "version": "2.4.3",
           "releasedAt": "2026-12-19T17:08:53Z",
-          "sizeBytes": 16942510,
+          "sizeBytes": 17129605,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -3740,7 +3766,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/Eslzzyl/Pixiv-SwiftUI/releases/download/v0.16.3/Pixiv-SwiftUI.ipa",
-          "releaseUrl": "https://github.com/Eslzzyl/Pixiv-SwiftUI/releases",
+          "releaseUrl": "https://github.com/Eslzzyl/Pixiv-SwiftUI/releases/tag/v0.16.3",
           "version": "0.16.3",
           "releasedAt": "2026-10-19T14:07:18Z",
           "sizeBytes": 10379203,
@@ -3772,7 +3798,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/playportdev/playport/releases/download/v0.5.0/Playport-0.5.0.ipa",
-          "releaseUrl": "https://github.com/playportdev/playport/releases",
+          "releaseUrl": "https://github.com/playportdev/playport/releases/tag/v0.5.0",
           "version": "0.5.0",
           "releasedAt": "2026-11-02T10:13:17Z",
           "sizeBytes": 413322913,
@@ -3835,7 +3861,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/liuchuancong/pure_live/releases/download/v3.1.19/PureLive-3.1.19-4108-ios-arm64-trollstore.ipa",
-          "releaseUrl": "https://github.com/liuchuancong/pure_live/releases",
+          "releaseUrl": "https://github.com/liuchuancong/pure_live/releases/tag/v3.1.19",
           "version": "3.1.19",
           "releasedAt": "2026-10-10T04:32:55Z",
           "sizeBytes": 66858114,
@@ -3865,11 +3891,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.6/Recon_Bolt-v2.6-Widgets.ipa",
-          "releaseUrl": "https://github.com/TMaume/Recon-Bolt-Revived/releases",
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.6/Recon_Bolt-v2.6-NoWidgets.ipa",
+          "releaseUrl": "https://github.com/TMaume/Recon-Bolt-Revived/releases/tag/v2.6",
           "version": "2.6",
           "releasedAt": "2026-12-15T00:56:58Z",
-          "sizeBytes": 242034478,
+          "sizeBytes": 118769055,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -3898,7 +3924,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/wm0104/RepoPocket/releases/download/v1.2.9/RepoPocket.ipa",
-          "releaseUrl": "https://github.com/wm0104/RepoPocket/releases",
+          "releaseUrl": "https://github.com/wm0104/RepoPocket/releases/tag/v1.2.9",
           "version": "1.2.9",
           "releasedAt": "2026-12-01T22:00:32Z",
           "sizeBytes": 13588573,
@@ -3930,7 +3956,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/TarbleFR/RewindBox/releases/download/0.0.11/RewindBox-0.0.11.ipa",
-          "releaseUrl": "https://github.com/TarbleFR/RewindBox/releases",
+          "releaseUrl": "https://github.com/TarbleFR/RewindBox/releases/tag/0.0.11",
           "version": "0.0.11",
           "releasedAt": "2026-11-10T19:41:55Z",
           "sizeBytes": 267033667,
@@ -3962,7 +3988,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/iam567/rich4-renew-app/releases/download/v1.4.2/rich4-1.4.2-unsigned.ipa",
-          "releaseUrl": "https://github.com/iam567/rich4-renew-app/releases",
+          "releaseUrl": "https://github.com/iam567/rich4-renew-app/releases/tag/v1.4.2",
           "version": "1.4.2",
           "releasedAt": "2026-12-08T15:01:47Z",
           "sizeBytes": 1544522042,
@@ -3994,7 +4020,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/seanhowarthdev/Roam-Control/releases/download/v0.9.9/RoamControl-0.9.9-Build105.ipa",
-          "releaseUrl": "https://github.com/seanhowarthdev/Roam-Control/releases",
+          "releaseUrl": "https://github.com/seanhowarthdev/Roam-Control/releases/tag/v0.9.9",
           "version": "0.9.9",
           "releasedAt": "2026-10-20T19:33:03Z",
           "sizeBytes": 4627321,
@@ -4017,7 +4043,7 @@
       "category": "game",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "2.2.2",
+      "latestVersion": "2.2.2-b70",
       "versionDate": "2026-11-10T17:40:40Z",
       "updatedAt": "2026-11-10T17:40:40Z",
       "channels": [
@@ -4026,7 +4052,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/ekomlenovic/rush_hour_ios_android/releases/download/v2.2.2-b70/rush-hours-unsigned.ipa",
-          "releaseUrl": "https://github.com/ekomlenovic/rush_hour_ios_android/releases",
+          "releaseUrl": "https://github.com/ekomlenovic/rush_hour_ios_android/releases/tag/v2.2.2-b70",
           "version": "2.2.2-b70",
           "releasedAt": "2026-11-10T17:40:40Z",
           "sizeBytes": 19091977,
@@ -4058,7 +4084,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/faroukbmiled/RyukSign/releases/download/v4.5.0/RyukSign.ipa",
-          "releaseUrl": "https://github.com/faroukbmiled/RyukSign/releases",
+          "releaseUrl": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.5.0",
           "version": "4.5.0",
           "releasedAt": "2026-12-15T21:48:57Z",
           "sizeBytes": 22798634,
@@ -4089,11 +4115,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/donbytyqi/scenebox/releases/download/v1.0.4/SceneBox-1.0.4.ipa",
-          "releaseUrl": "https://github.com/donbytyqi/scenebox/releases",
+          "url": "https://github.com/donbytyqi/scenebox/releases/download/v1.0.4/SceneBox-1.0.4-tvOS.ipa",
+          "releaseUrl": "https://github.com/donbytyqi/scenebox/releases/tag/v1.0.4",
           "version": "1.0.4",
           "releasedAt": "2026-09-23T15:44:54Z",
-          "sizeBytes": 30593765,
+          "sizeBytes": 29820367,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -4122,7 +4148,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/lollipopkit/ServerBox/releases/download/v1.0.2129/ServerBox_v1.0.2129_NoSign.ipa",
-          "releaseUrl": "https://github.com/lollipopkit/ServerBox/releases",
+          "releaseUrl": "https://github.com/lollipopkit/ServerBox/releases/tag/v1.0.2129",
           "version": "1.0.2129",
           "releasedAt": "2026-12-16T15:39:08Z",
           "sizeBytes": 63395874,
@@ -4145,7 +4171,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "1.0.6",
+      "latestVersion": "latest",
       "versionDate": "2026-10-08T13:11:34Z",
       "updatedAt": "2026-10-08T13:11:34Z",
       "channels": [
@@ -4154,7 +4180,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/xibrox/Shirox/releases/download/latest/Shirox.ipa",
-          "releaseUrl": "https://github.com/xibrox/Shirox/releases",
+          "releaseUrl": "https://github.com/xibrox/Shirox/releases/tag/latest",
           "version": "latest",
           "releasedAt": "2026-10-08T13:11:34Z",
           "sizeBytes": 27327422,
@@ -4177,7 +4203,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "0.7.0-20261027.1507+cd260851",
+      "latestVersion": "0.7.0-alpha",
       "versionDate": "2026-09-15T11:12:49Z",
       "updatedAt": "2026-09-15T11:12:49Z",
       "channels": [
@@ -4185,11 +4211,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/SideStore/SideStore/releases/download/nightly/SideStore.ipa",
-          "releaseUrl": "https://github.com/SideStore/SideStore/releases",
+          "url": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",
+          "releaseUrl": "https://github.com/SideStore/SideStore/releases/tag/0.7.0-alpha",
           "version": "0.7.0-alpha",
           "releasedAt": "2026-09-15T11:12:49Z",
-          "sizeBytes": 30681634,
+          "sizeBytes": 27770821,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -4218,7 +4244,7 @@
           "label": "GitHub Releases",
           "url": "https://github.com/akinal5765-byte/Silverphase/releases/download/v1.1.1/Silverphase-1.1.1-iOS-unsigned.ipa",
           "releaseUrl": "https://github.com/akinal5765-byte/Silverphase/releases",
-          "version": "macos-v1.4.6",
+          "version": "1.1.1",
           "releasedAt": "2026-12-05T03:10:20Z",
           "sizeBytes": 92284015,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
@@ -4249,7 +4275,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/June6699/dart_simple_live/releases/download/v1.13.4/ios_no_sign.ipa",
-          "releaseUrl": "https://github.com/June6699/dart_simple_live/releases",
+          "releaseUrl": "https://github.com/June6699/dart_simple_live/releases/tag/v1.13.4",
           "version": "1.13.4",
           "releasedAt": "2026-11-29T09:34:13Z",
           "sizeBytes": 31996317,
@@ -4271,7 +4297,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "0.3.18",
+      "latestVersion": "0.3.27",
       "versionDate": "2026-11-15T00:03:39Z",
       "updatedAt": "2026-11-15T00:03:39Z",
       "channels": [
@@ -4281,7 +4307,7 @@
           "label": "GitHub Releases",
           "url": "https://github.com/ishtiaq156/stats/releases/download/v0.3.27/Stats-v0.3.18-iOS.ipa",
           "releaseUrl": "https://github.com/ishtiaq156/stats/releases",
-          "version": "0.3.24",
+          "version": "0.3.27",
           "releasedAt": "2026-11-15T00:03:39Z",
           "sizeBytes": 2881745,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
@@ -4312,7 +4338,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/StikDebug/StikDebug/releases/download/3.4.0/StikDebug-3.4.0.ipa",
-          "releaseUrl": "https://github.com/StikDebug/StikDebug/releases",
+          "releaseUrl": "https://github.com/StikDebug/StikDebug/releases/tag/3.4.0",
           "version": "3.4.0",
           "releasedAt": "2026-12-16T06:07:23Z",
           "sizeBytes": 17399661,
@@ -4343,8 +4369,8 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.5.2/Swift-C001APK-v2.5.2-unsigned.ipa",
-          "releaseUrl": "https://github.com/AsrielXuwu/swift-c001apk/releases",
+          "url": "https://github.com/AsrielXuwu/swift-c001apk/releases/download/v2.5.2/Swift-C001APK-unsigned.ipa",
+          "releaseUrl": "https://github.com/AsrielXuwu/swift-c001apk/releases/tag/v2.5.2",
           "version": "2.5.2",
           "releasedAt": "2026-12-12T09:51:33Z",
           "sizeBytes": 10450528,
@@ -4407,7 +4433,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/ndgthuan/tdrive/releases/download/v3.1.9/TDrive-v3.1.9-ios-unsigned.ipa",
-          "releaseUrl": "https://github.com/ndgthuan/tdrive/releases",
+          "releaseUrl": "https://github.com/ndgthuan/tdrive/releases/tag/v3.1.9",
           "version": "3.1.9",
           "releasedAt": "2026-11-02T07:08:10Z",
           "sizeBytes": 36249723,
@@ -4439,7 +4465,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.4.15/TiebaPure-v1.4.15-unsigned.ipa",
-          "releaseUrl": "https://github.com/infinityf4p/TiebaPure-iOS/releases",
+          "releaseUrl": "https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.4.15",
           "version": "1.4.15",
           "releasedAt": "2026-10-10T06:07:37Z",
           "sizeBytes": 9347637,
@@ -4471,7 +4497,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/download/v1.7.0/tsumiru-v1.7.0-ios.ipa",
-          "releaseUrl": "https://github.com/Suwayomi/Suwayomi-Tsumiru/releases",
+          "releaseUrl": "https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/tag/v1.7.0",
           "version": "1.7.0",
           "releasedAt": "2026-12-09T05:08:14Z",
           "sizeBytes": 17464944,
@@ -4503,7 +4529,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.5/TwinDesk.ipa",
-          "releaseUrl": "https://github.com/InukaAsith/TwinDesk/releases",
+          "releaseUrl": "https://github.com/InukaAsith/TwinDesk/releases/tag/v3.3.5",
           "version": "3.3.5",
           "releasedAt": "2026-12-15T04:14:39Z",
           "sizeBytes": 4517062,
@@ -4511,7 +4537,7 @@
           "status": "ok"
         }
       ],
-      "stars": 6874,
+      "stars": 6901,
       "author": "InukaAsith",
       "repoUrl": "https://github.com/InukaAsith/TwinDesk",
       "releaseNotes": "## TwinDesk 3.3.5: Mesh mode reimagined, a reworked File Shelf, TwinDesk TV and more\n\nTwinDesk 3.3 rebuilds **Multi-device** around what each device can do: drag any screen onto any monitor, jump the pointer to a monitor with a shortcut, let one computer manage the others, and unlock them with your phone's fingerprint. The **File Shelf** holds files on their way somewhere, the **Deck** turns into a desk dashboard with coding agents, usage and build status, and **controllers**, **photos** and the **phone's internet** can now be shared too. iPhones connect over a USB cable, and **TwinDesk TV** brings your phone and computers to an Android TV. 3.3.5 makes an expired TwinDesk on the iPhone easy to bring back from the computer, adds Traditional Chinese everywhere, disconnect alerts, a backup of texts and calls, a Quick Settings tile, a new cursor portal editor, and fixes the clipboard on KDE Wayland, Linux input access, firewall and Full KVM checks, and Monitor 2's drop line.\n\n<details>\n<summary><b> What's new and fixed in 3.3.5</b> (26 changes)</summary>\n\n- **iPhone signing: an expired TwinDesk is easy to bring back.** TwinDesk iPhone on the computer says when TwinDesk or another app h..."
@@ -4566,16 +4592,16 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM.ipa",
-          "releaseUrl": "https://github.com/utmapp/UTM/releases",
+          "url": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM-HV.ipa",
+          "releaseUrl": "https://github.com/utmapp/UTM/releases/tag/v5.0.9-2",
           "version": "5.0.9-2",
           "releasedAt": "2026-11-18T09:03:04Z",
-          "sizeBytes": 150730029,
+          "sizeBytes": 150730267,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
       ],
-      "stars": 37408,
+      "stars": 37409,
       "author": "utmapp",
       "repoUrl": "https://github.com/utmapp/UTM",
       "releaseNotes": "## Highlights\n* (macOS) **DirectX graphics support for Windows**: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\n* **Vulkan 1.3 graphics support for Linux**: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\n* **Snapshots**: Save your VM at any point and go back to it later from the new Snapshots tab. Works with QEMU VMs on macOS and iOS 26, and with Apple Virtualization VMs on macOS 27.\n* (macOS) **Apple Virtualization on macOS 27**: Pass USB devices through to your VM, turn on Secure Boot for Linux, run a VM without saving changes, and let VMs talk to each other with new networking modes.\n* (macOS) **Smoother displays**: VMs now follow your display's refresh rate, so motion is fluid at up to 120 Hz on ProMotion displays.\n* **More reliable USB**: Fast external SSDs can now be shared with a VM, and disconnecting a drive no longer freezes UTM. On macOS, drives are safely unmounted before they are handed to a VM.\n* (iOS) **Better touch controls**: G..."
@@ -4590,7 +4616,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "1.20.1",
+      "latestVersion": "1.20.2",
       "versionDate": "2026-12-18T04:50:27Z",
       "updatedAt": "2026-12-18T04:50:27Z",
       "channels": [
@@ -4598,11 +4624,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.20.1/VeneraNext-ios-1.20.1%2B258.ipa",
-          "releaseUrl": "https://github.com/CyrilPeng/Venera-Next/releases",
+          "url": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.20.2/VeneraNext-ios-1.20.2%2B259.ipa",
+          "releaseUrl": "https://github.com/CyrilPeng/Venera-Next/releases/tag/v1.20.2",
           "version": "1.20.2",
           "releasedAt": "2026-12-18T04:50:27Z",
-          "sizeBytes": 22140462,
+          "sizeBytes": 22168163,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -4631,7 +4657,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/vrcm-team/VRCM/releases/download/1.1.6/VRCM-v1.1.6.ipa",
-          "releaseUrl": "https://github.com/vrcm-team/VRCM/releases",
+          "releaseUrl": "https://github.com/vrcm-team/VRCM/releases/tag/1.1.6",
           "version": "1.1.6",
           "releasedAt": "2026-11-16T13:50:14Z",
           "sizeBytes": 23232985,
@@ -4663,7 +4689,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
-          "releaseUrl": "https://github.com/huami1314/WCLab/releases",
+          "releaseUrl": "https://github.com/huami1314/WCLab/releases/tag/v2.0.5",
           "version": "2.0.5",
           "releasedAt": "2026-12-16T08:43:18Z",
           "sizeBytes": 1152643,
@@ -4671,7 +4697,7 @@
           "status": "ok"
         }
       ],
-      "stars": 1191,
+      "stars": 1192,
       "author": "huami1314",
       "repoUrl": "https://github.com/huami1314/WCLab",
       "releaseNotes": "- 修复：显式声明非空 `UILaunchScreen` 与 `UIApplicationSceneManifest`，防止部分签名工具重签后偶发全面屏上下黑边问题"
@@ -4686,7 +4712,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "0.9.74",
+      "latestVersion": "0.9.75",
       "versionDate": "2026-12-18T17:00:09Z",
       "updatedAt": "2026-12-18T17:00:09Z",
       "channels": [
@@ -4694,16 +4720,16 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.74/WQFiles.ipa",
-          "releaseUrl": "https://github.com/kolbicz/WQFiles/releases",
+          "url": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.75/WQFiles.ipa",
+          "releaseUrl": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.75",
           "version": "0.9.75",
           "releasedAt": "2026-12-18T17:00:09Z",
-          "sizeBytes": 4032978,
+          "sizeBytes": 4056626,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
       ],
-      "stars": 2270,
+      "stars": 2273,
       "author": "kolbicz",
       "repoUrl": "https://github.com/kolbicz/WQFiles",
       "releaseNotes": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See Signing: hotd0g.\n\n# Worse Query Files 0.9.75\n\nApp names and icons now work on the iOS 27.3 release. You can choose how far a search goes, including No Limit, and jump from a result to its folder. Deleting works in folders where only Rename did before. TrollStore users can update straight from the update banner.\n\n## New\n\n- **Search Limit (#114):** the search screen's ••• menu offers **1,000** (as before), **10,000**, **100,000** or **No Limit**. Picking a new limit runs the search again. Largest Files still lists the top 100 but looks through more files. When a search stops at the limit, its message points to this menu.\n- **Show in Folder (#114):** long-press a search result, in List or Ico..."
@@ -4727,7 +4753,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/Kianuni/WQGuard/releases/download/v1.3.7/WQGuard_v1.3.7.ipa",
-          "releaseUrl": "https://github.com/Kianuni/WQGuard/releases",
+          "releaseUrl": "https://github.com/Kianuni/WQGuard/releases/tag/v1.3.7",
           "version": "1.3.7",
           "releasedAt": "2026-12-14T06:27:38Z",
           "sizeBytes": 2790172,
@@ -4759,7 +4785,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/hseons/WQManager/releases/download/v0.7.1/WQManager-0.7.1.ipa",
-          "releaseUrl": "https://github.com/hseons/WQManager/releases",
+          "releaseUrl": "https://github.com/hseons/WQManager/releases/tag/v0.7.1",
           "version": "0.7.1",
           "releasedAt": "2026-12-10T10:02:06Z",
           "sizeBytes": 1725248,
@@ -4767,7 +4793,7 @@
           "status": "ok"
         }
       ],
-      "stars": 482,
+      "stars": 483,
       "author": "hseons",
       "repoUrl": "https://github.com/hseons/WQManager",
       "releaseNotes": "**备份加密，扫描提速，界面体验升级**\n\n- 备份默认加密，支持恢复密码、带密码导出和加密 Wi-Fi 迁移。\n- 优化应用扫描、大文件浏览与文件搜索速度。\n- 设置页重新分组，更新备份时间线、详情页及备份恢复进度界面，修复多处问题。\n\n感谢伙伴 @JoiHouse（钟意小屋）对本次功能开发、界面优化与问题修复的贡献！\n\n**升级提示**\n\n升级后请勿降回 0.7.0；Wi-Fi 迁移需要两台设备均为 0.7.1 或更高版本。请妥善保存恢复密码和导出密码，删除 App 会同时删除本机备份。\n\n**安装**\n\n0.7.1（构建 10），ldid 签名。重签安装时，请为主 App 和分享扩展保留 App Group `group.mumu.wqmanager`。\n\n| 文件 | 说明 |\n| --- | --- |\n| `WQManager-0.7.1.ipa` | 0.7.1 (build 10)，ldid 签名，`mumu.pduola.WQManager` |\n| `WQManager-0.7.1.ipa.sha256` | SHA-256 |\n| `WQManager-0.7.1-dSYM.zip` | 调试符号 |\n\n```\n30d7df06d6ed6f0270fd9fda59fc52395df2d73ecaa62aa88926066d9b374e63 WQManager-0.7.1.ipa\n```"
@@ -4791,7 +4817,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/MchinaMd57764/WQToolkit/releases/download/v1.0/WQToolkit-unsigned.ipa",
-          "releaseUrl": "https://github.com/MchinaMd57764/WQToolkit/releases",
+          "releaseUrl": "https://github.com/MchinaMd57764/WQToolkit/releases/tag/v1.0",
           "version": "1.0",
           "releasedAt": "2026-11-11T22:59:56Z",
           "sizeBytes": 4819436,
@@ -4823,7 +4849,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/suversal/WrapPin/releases/download/v1.0.29/WrapPin-Standard-1.0.29-build108-unsigned.ipa",
-          "releaseUrl": "https://github.com/suversal/WrapPin/releases",
+          "releaseUrl": "https://github.com/suversal/WrapPin/releases/tag/v1.0.29",
           "version": "1.0.29",
           "releasedAt": "2026-11-30T13:16:28Z",
           "sizeBytes": 7310602,
@@ -4846,7 +4872,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "21.50.4",
+      "latestVersion": "ytl-ipa7",
       "versionDate": "2026-12-17T02:05:44Z",
       "updatedAt": "2026-12-17T02:05:44Z",
       "channels": [
@@ -4854,11 +4880,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/youproextra-ipa3/YouProExtra_21.50.4_1.3.4.ipa",
-          "releaseUrl": "https://github.com/mrdrvt99/YouProEXTRA/releases",
+          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/ytl-ipa7/YouTubePlus_21.50.4_6.0.2.ipa",
+          "releaseUrl": "https://github.com/mrdrvt99/YouProEXTRA/releases/tag/ytl-ipa7",
           "version": "ytl-ipa7",
           "releasedAt": "2026-12-17T02:05:44Z",
-          "sizeBytes": 138099901,
+          "sizeBytes": 157818098,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -4887,7 +4913,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/mcxen/ZFeed/releases/download/v0.0.5/zfeed-v0.0.5-unsigned.ipa",
-          "releaseUrl": "https://github.com/mcxen/ZFeed/releases",
+          "releaseUrl": "https://github.com/mcxen/ZFeed/releases/tag/v0.0.5",
           "version": "0.0.5",
           "releasedAt": "2026-12-16T04:31:00Z",
           "sizeBytes": 16383437,
@@ -4919,7 +4945,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.3/zhihu-minus-minus-v0.10.3-unsigned.ipa",
-          "releaseUrl": "https://github.com/huamurui/zhihu-minus-minus/releases",
+          "releaseUrl": "https://github.com/huamurui/zhihu-minus-minus/releases/tag/v0.10.3",
           "version": "0.10.3",
           "releasedAt": "2026-12-16T15:01:43Z",
           "sizeBytes": 15361147,
@@ -4951,7 +4977,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/Aminark/legado-ios/releases/download/v0.1.26/legado-ios-v0.1.26-build41-unsigned.ipa",
-          "releaseUrl": "https://github.com/Aminark/legado-ios/releases",
+          "releaseUrl": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.26",
           "version": "0.1.26",
           "releasedAt": "2026-12-18T03:51:55Z",
           "sizeBytes": 32155485,
@@ -4983,7 +5009,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/OOIUa/hongguo-ios/releases/download/v0.2.2/Hongguo-iOS-0.2.2-unsigned.ipa",
-          "releaseUrl": "https://github.com/OOIUa/hongguo-ios/releases",
+          "releaseUrl": "https://github.com/OOIUa/hongguo-ios/releases/tag/v0.2.2",
           "version": "0.2.2",
           "releasedAt": "2026-12-16T15:32:44Z",
           "sizeBytes": 4545893,
@@ -5005,7 +5031,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "1.4.1",
+      "latestVersion": "release-1.4.1",
       "versionDate": "2026-07-23T18:28:15Z",
       "updatedAt": "2026-07-23T18:28:15Z",
       "channels": [
@@ -5014,7 +5040,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/Michael-128/qBitControl/releases/download/release-1.4.1/qBitControl.ipa",
-          "releaseUrl": "https://github.com/Michael-128/qBitControl/releases",
+          "releaseUrl": "https://github.com/Michael-128/qBitControl/releases/tag/release-1.4.1",
           "version": "release-1.4.1",
           "releasedAt": "2026-07-23T18:28:15Z",
           "sizeBytes": 4777720,
@@ -5036,7 +5062,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "4.3",
+      "latestVersion": "4.4",
       "versionDate": "2026-12-19T10:54:04Z",
       "updatedAt": "2026-12-19T10:54:04Z",
       "channels": [
@@ -5044,11 +5070,11 @@
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/Anyu1014/Antunes/releases/download/4.3/Antunes-4.3.ipa",
-          "releaseUrl": "https://github.com/Anyu1014/Antunes/releases",
+          "url": "https://github.com/Anyu1014/Antunes/releases/download/4.4/Antunes-4.4.ipa",
+          "releaseUrl": "https://github.com/Anyu1014/Antunes/releases/tag/4.4",
           "version": "4.4",
           "releasedAt": "2026-12-19T10:54:04Z",
-          "sizeBytes": 12277299,
+          "sizeBytes": 12488536,
           "lastCheckedAt": "2026-12-19T07:51:26.530Z",
           "status": "ok"
         }
@@ -5076,7 +5102,7 @@
           "action": "ipa",
           "label": "GitHub Releases",
           "url": "https://github.com/Starfallan/PiliNara/releases/download/2.2.1/PiliNara_ios_2.2.1%2B6286.ipa",
-          "releaseUrl": "https://github.com/Starfallan/PiliNara/releases",
+          "releaseUrl": "https://github.com/Starfallan/PiliNara/releases/tag/2.2.1",
           "version": "2.2.1",
           "releasedAt": "2026-12-09T05:20:14Z",
           "sizeBytes": 26751816,

@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bookmark,
   Copy,
@@ -10,22 +10,16 @@ import {
   X
 } from 'lucide-react';
 import {
+  deriveDockerHubUrl,
   deriveGitHubOwner,
   fetchDockerProjects,
-  fetchSelfhostRoadmap,
   fetchSiteConfig,
   sortDockerByPulls
 } from '@/lib/data';
-
-const OnboardingModal = lazy(() => import('./OnboardingModal'));
-const RoadmapGuideSheet = lazy(() => import('./selfhost/RoadmapGuideSheet'));
 import { searchGitHubRepos, type GitHubRepoHit } from '@/lib/githubSearch';
 import {
   STORAGE_CHANGE_EVENT,
-  getDefaultPrefs,
   getFavorites,
-  getPrefs,
-  savePrefs,
   toggleFavorite
 } from '@/lib/storage';
 import { formatDockerPulls } from '@/lib/format';
@@ -38,11 +32,9 @@ import {
   USE_CASE_META,
   type DockerProject,
   type GuideSummary,
-  type SelfhostRoadmapResponse,
-  type SiteConfig,
-  type UseCaseId,
-  type UserPrefs
+  type UseCaseId
 } from '@/types/contract';
+import ReleaseNotesView from './ReleaseNotesView';
 
 interface Props {
   guidesMap: Record<string, GuideSummary>;
@@ -80,12 +72,8 @@ function formatReleaseDate(iso?: string): string {
   return d.toISOString().slice(0, 10);
 }
 
-export default function SelfhostHub({ guidesMap }: Props) {
-  const [hydrated, setHydrated] = useState(false);
-  const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
-  const [siteConfig, setSiteConfig] = useState<SiteConfig | null>(null);
+export default function SelfhostHub(_props: Props) {
   const [projects, setProjects] = useState<DockerProject[]>([]);
-  const [roadmap, setRoadmap] = useState<SelfhostRoadmapResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -131,14 +119,12 @@ export default function SelfhostHub({ guidesMap }: Props) {
   }, [searchInput]);
 
   const syncLocalState = useCallback(() => {
-    setPrefs(getPrefs());
     const keys = new Set<string>();
     for (const f of getFavorites()) {
       keys.add(f.canonicalId);
       keys.add(`${f.type}:${f.id}`);
     }
     setFavKeys(keys);
-    setHydrated(true);
   }, []);
 
   useEffect(() => {
@@ -158,14 +144,11 @@ export default function SelfhostHub({ guidesMap }: Props) {
       else setLoading(true);
       setError(null);
       try {
-        const [cfg, res, roadmapRes] = await Promise.all([
+        const [, res] = await Promise.all([
           fetchSiteConfig(),
-          fetchDockerProjects(bypassCache),
-          fetchSelfhostRoadmap(bypassCache)
+          fetchDockerProjects(bypassCache)
         ]);
-        setSiteConfig(cfg);
         setProjects(res.items);
-        if (roadmapRes) setRoadmap(roadmapRes);
 
         if (!handledDeepLinkRef.current && typeof window !== 'undefined') {
           handledDeepLinkRef.current = true;
@@ -198,7 +181,7 @@ export default function SelfhostHub({ guidesMap }: Props) {
   const { pullDistance, readyToRefresh } = usePullToRefresh({
     tab: 'selfhost',
     onRefresh: () => loadProjects(true),
-    disabled: refreshing || (hydrated && prefs.onboarding.selfhost === 'pending')
+    disabled: refreshing
   });
 
   const copyText = async (text: string, msg: string) => {
@@ -659,6 +642,8 @@ export default function SelfhostHub({ guidesMap }: Props) {
             const isFav = favKeys.has(project.canonicalId);
             const safeRepoUrl = sanitizeHttpsUrl(project.githubRepo || project.repoUrl);
             const owner = project.author || deriveGitHubOwner(safeRepoUrl);
+            const safeDockerHubUrl =
+              sanitizeHttpsUrl(project.dockerHubUrl) || deriveDockerHubUrl(project.dockerImage);
             const ownerAvatarUrl = owner ? `https://github.com/${owner}.png?size=96` : undefined;
             const showAvatar = Boolean(ownerAvatarUrl && !failedIcons[project.canonicalId]);
             const pullsText =
@@ -672,7 +657,6 @@ export default function SelfhostHub({ guidesMap }: Props) {
                 : `v${rawVersion}`
               : '';
             const imageSizeText = formatImageSize(project.imageSizeBytes);
-            const metaParts = [versionText, imageSizeText].filter(Boolean).join(' · ');
             const releaseDateRight = formatReleaseDate(project.releasePublishedAt);
             const primaryUseCase = project.useCases[0] ? USE_CASE_META[project.useCases[0]] : null;
 
@@ -794,15 +778,15 @@ export default function SelfhostHub({ guidesMap }: Props) {
                   </span>
                 </div>
 
-                {/* 元信息行（去汉字 + 缩小分类进元信息 + Release 更新日期右对齐弱色） */}
+                {/* 元信息行：分类胶囊 + 版本胶囊 + 体积胶囊，Release 日期右对齐弱色（同应用） */}
                 <div
-                  className="flex items-center justify-between gap-2 text-[11px] nw-num"
+                  className="flex items-center justify-between gap-2 text-[10px] nw-num"
                   style={{ color: 'var(--nw-muted)' }}
                 >
                   <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
                     {primaryUseCase && (
                       <span
-                        className="px-1.5 py-0.5 rounded-full text-[10px] font-medium border leading-none"
+                        className="px-1.5 py-0.5 rounded-full font-medium border leading-none"
                         style={{
                           backgroundColor: primaryUseCase.bg,
                           color: primaryUseCase.fg,
@@ -812,9 +796,32 @@ export default function SelfhostHub({ guidesMap }: Props) {
                         {primaryUseCase.label}
                       </span>
                     )}
-                    <span className="truncate">{metaParts || '—'}</span>
+                    {versionText && (
+                      <span
+                        className="px-2 py-0.5 rounded-full border leading-none"
+                        style={{
+                          backgroundColor: 'var(--nw-surface)',
+                          borderColor: 'var(--nw-border)',
+                          color: 'var(--nw-text)'
+                        }}
+                      >
+                        {versionText}
+                      </span>
+                    )}
+                    {imageSizeText && (
+                      <span
+                        className="px-2 py-0.5 rounded-full border leading-none"
+                        style={{
+                          backgroundColor: 'var(--nw-surface)',
+                          borderColor: 'var(--nw-border)',
+                          color: 'var(--nw-muted)'
+                        }}
+                      >
+                        {imageSizeText}
+                      </span>
+                    )}
                   </div>
-                  <span className="shrink-0 opacity-80 text-right">
+                  <span className="shrink-0 opacity-80 text-right text-[11px]">
                     {releaseDateRight || '—'}
                   </span>
                 </div>
@@ -864,28 +871,33 @@ export default function SelfhostHub({ guidesMap }: Props) {
                       <div className="font-semibold" style={{ color: 'var(--nw-text)' }}>
                         最新更新说明
                       </div>
-                      {project.releaseNotes ? (
-                        <p
-                          className="leading-relaxed whitespace-pre-line break-words"
-                          style={{ color: 'var(--nw-muted)' }}
-                        >
-                          {project.releaseNotes}
-                        </p>
-                      ) : (
-                        <p style={{ color: 'var(--nw-muted)' }}>暂无更新说明</p>
-                      )}
-                      {safeRepoUrl && (
-                        <a
-                          href={safeRepoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 underline underline-offset-4"
-                          style={{ color: 'var(--nw-muted)' }}
-                        >
-                          <span>项目主页 / 仓库</span>
-                          <ExternalLink size={11} />
-                        </a>
-                      )}
+                      <ReleaseNotesView text={project.releaseNotes} />
+                      <div className="flex items-center gap-3 flex-wrap pt-0.5">
+                        {safeRepoUrl && (
+                          <a
+                            href={safeRepoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 underline underline-offset-4"
+                            style={{ color: 'var(--nw-muted)' }}
+                          >
+                            <span>GitHub 仓库</span>
+                            <ExternalLink size={11} />
+                          </a>
+                        )}
+                        {safeDockerHubUrl && (
+                          <a
+                            href={safeDockerHubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 underline underline-offset-4"
+                            style={{ color: 'var(--nw-muted)' }}
+                          >
+                            <span>Docker Hub</span>
+                            <ExternalLink size={11} />
+                          </a>
+                        )}
+                      </div>
                     </div>
 
                     <div
@@ -1024,42 +1036,6 @@ export default function SelfhostHub({ guidesMap }: Props) {
             )}
           </div>
         </div>
-      )}
-
-      {hydrated && prefs.onboarding.selfhost === 'pending' && roadmap && roadmap.steps.length > 0 && (
-        <Suspense fallback={null}>
-          <RoadmapGuideSheet
-            roadmap={roadmap}
-            guidesMap={guidesMap}
-            onCopy={(text, msg) => void copyText(text, msg)}
-            onFinish={() => {
-              savePrefs({ onboarding: { ...prefs.onboarding, selfhost: 'done' } });
-              setActiveTab('all');
-            }}
-            onSkip={() => {
-              savePrefs({ onboarding: { ...prefs.onboarding, selfhost: 'skipped' } });
-            }}
-          />
-        </Suspense>
-      )}
-
-      {hydrated &&
-        prefs.onboarding.selfhost === 'pending' &&
-        !loading &&
-        (!roadmap || roadmap.steps.length === 0) && (
-        <Suspense fallback={null}>
-          <OnboardingModal
-            flow="selfhost"
-            siteConfig={siteConfig}
-            onFinish={() => {
-              savePrefs({ onboarding: { ...prefs.onboarding, selfhost: 'done' } });
-              setActiveTab('all');
-            }}
-            onSkip={() => {
-              savePrefs({ onboarding: { ...prefs.onboarding, selfhost: 'skipped' } });
-            }}
-          />
-        </Suspense>
       )}
 
       {toastMsg && (

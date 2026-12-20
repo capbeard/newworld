@@ -63,13 +63,24 @@ async function main() {
       (Array.isArray(app.versions) && typeof app.versions[0]?.version === 'string'
         ? app.versions[0].version.trim()
         : '');
+    const dlUrl =
+      (typeof app.downloadURL === 'string' && app.downloadURL.trim()) ||
+      (Array.isArray(app.versions) && typeof app.versions[0]?.downloadURL === 'string'
+        ? app.versions[0].downloadURL.trim()
+        : '');
+    const sizeBytes =
+      typeof app.size === 'number' && app.size > 0
+        ? app.size
+        : Array.isArray(app.versions) && typeof app.versions[0]?.size === 'number' && app.versions[0].size > 0
+          ? app.versions[0].size
+          : undefined;
     const notes = cleanReleaseBody(
       (Array.isArray(app.versions) && app.versions[0]?.localizedDescription) ||
         app.versionDescription ||
         ''
     );
 
-    const info = { date, ver, notes };
+    const info = { date, ver, dlUrl, sizeBytes, notes };
     if (bid) byBundle.set(bid, info);
     if (name) byName.set(name, info);
   }
@@ -95,12 +106,15 @@ async function main() {
     const isLcSign = /lcsign/i.test(cleanName) || /lcsign/i.test(bid);
     const channels = Array.isArray(item.channels)
       ? item.channels.map((ch, idx) => {
+          const safeHitUrl = hit?.dlUrl && hit.dlUrl.startsWith('https://') ? hit.dlUrl : '';
           const nextCh =
-            idx === 0 && hit?.date
+            idx === 0 && hit && (hit.date || safeHitUrl)
               ? {
                   ...ch,
+                  ...(safeHitUrl ? { url: safeHitUrl } : {}),
+                  ...(hit.sizeBytes ? { sizeBytes: hit.sizeBytes } : {}),
                   ...(hit.ver ? { version: hit.ver } : {}),
-                  releasedAt: hit.date
+                  ...(hit.date ? { releasedAt: hit.date } : {})
                 }
               : { ...ch };
           if (isLcSign && nextCh.kind === 'official') {
@@ -214,6 +228,31 @@ async function main() {
   let notesEnriched = 0;
   const maxLocalRel = 12;
 
+  const hasChinese = (s) => ((String(s || '').match(/[\u4e00-\u9fff]/g) || []).length >= 12);
+
+  const alignVersionWithDownloadUrl = (entry) => {
+    const ch = Array.isArray(entry.channels) ? entry.channels[0] : null;
+    if (!ch || typeof ch.url !== 'string') return;
+    let urlTag = '';
+    const m = ch.url.match(/\/releases\/download\/([^/]+)\//i);
+    if (m && m[1]) {
+      try {
+        urlTag = decodeURIComponent(m[1]).trim();
+      } catch {
+        urlTag = m[1].trim();
+      }
+    }
+    if (!urlTag) return;
+    // Skip non-version rolling tags like "alpha", "nightly", "latest", "master-build-..."
+    if (/^(?:alpha|beta|nightly|latest|canary|edge|dev)$/i.test(urlTag)) return;
+    if (/^master-build/i.test(urlTag)) return;
+    if (!/\d/.test(urlTag)) return;
+    const normalizedTag = urlTag.replace(/^v/i, '');
+    entry.latestVersion = normalizedTag;
+    ch.version = normalizedTag;
+  };
+
+  let alignedCount = 0;
   const finalItems = [];
   for (const it of mergedItems) {
     const repo = it._resolvedRepo;
@@ -230,22 +269,52 @@ async function main() {
         const rel = await fetchGitHubLatestReleaseOnly(repo, 'ipa');
         relCalls += 1;
         if (rel?.releaseNotes) {
-          rest.releaseNotes = rel.releaseNotes;
+          // Prefer official Chinese release notes if already present and GitHub notes are pure English
+          if (!(hasChinese(rest.releaseNotes) && !hasChinese(rel.releaseNotes))) {
+            rest.releaseNotes = rel.releaseNotes;
+          }
         }
-        if (rel?.publishedAt) {
-          rest.versionDate = rel.publishedAt;
-          rest.updatedAt = rel.publishedAt;
-          if (Array.isArray(rest.channels) && rest.channels[0]) {
+        // Only bump card/channel version when we also get a matching .ipa asset URL!
+        if (rel?.assetUrl && Array.isArray(rest.channels) && rest.channels[0]) {
+          rest.channels[0] = {
+            ...rest.channels[0],
+            url: rel.assetUrl,
+            ...(rel.releaseUrl ? { releaseUrl: rel.releaseUrl } : {}),
+            ...(typeof rel.assetSize === 'number' && rel.assetSize > 0
+              ? { sizeBytes: rel.assetSize }
+              : {}),
+            ...(rel.latestVersion ? { version: rel.latestVersion } : {}),
+            ...(rel.publishedAt ? { releasedAt: rel.publishedAt } : {})
+          };
+          if (rel.latestVersion) rest.latestVersion = rel.latestVersion;
+          if (rel.publishedAt) {
+            rest.versionDate = rel.publishedAt;
+            rest.updatedAt = rel.publishedAt;
+          }
+        } else if (!rest.channels?.[0]?.url?.match(/\.ipa($|\?)/i) && rel?.latestVersion) {
+          // Non-.ipa page link can track latest release page safely
+          if (rel.releaseUrl && Array.isArray(rest.channels) && rest.channels[0]) {
             rest.channels[0] = {
               ...rest.channels[0],
-              releasedAt: rel.publishedAt,
-              ...(rel.latestVersion ? { version: rel.latestVersion } : {})
+              releaseUrl: rel.releaseUrl,
+              version: rel.latestVersion,
+              ...(rel.publishedAt ? { releasedAt: rel.publishedAt } : {})
             };
+          }
+          rest.latestVersion = rel.latestVersion;
+          if (rel.publishedAt) {
+            rest.versionDate = rel.publishedAt;
+            rest.updatedAt = rel.publishedAt;
           }
         }
         if (hasToken && relCalls % 10 === 0) await sleep(200);
       }
     }
+
+    const beforeVer = rest.latestVersion;
+    alignVersionWithDownloadUrl(rest);
+    if (rest.latestVersion !== beforeVer) alignedCount += 1;
+
     if (rest.releaseNotes) notesEnriched += 1;
     finalItems.push(rest);
   }
@@ -257,7 +326,7 @@ async function main() {
   });
 
   console.log(
-    `[sync-ios] wrote ${finalItems.length} iOS apps (lcsign matched: ${matchedCount}, AltGallery added: ${extraAdded}, GitHub stars enriched: ${ghMap.size}, releaseNotes: ${notesEnriched})`
+    `[sync-ios] wrote ${finalItems.length} iOS apps (lcsign matched: ${matchedCount}, AltGallery added: ${extraAdded}, GitHub stars enriched: ${ghMap.size}, releaseNotes: ${notesEnriched}, versions aligned: ${alignedCount})`
   );
 }
 

@@ -100,9 +100,19 @@ async function main() {
 
     const repoUrl = gh?.htmlUrl || spec.githubRepo || prev.githubRepo || prev.repoUrl || (spec.githubOwnerRepo ? `https://github.com/${spec.githubOwnerRepo}` : undefined);
     const author =
-      typeof spec.githubOwnerRepo === 'string' && spec.githubOwnerRepo.includes('/')
+      (typeof spec.githubOwnerRepo === 'string' && spec.githubOwnerRepo.includes('/')
         ? spec.githubOwnerRepo.split('/')[0].trim()
-        : undefined;
+        : undefined) ||
+      (typeof repoUrl === 'string'
+        ? repoUrl.match(/^https:\/\/github\.com\/([A-Za-z0-9_.-]+)\//i)?.[1]
+        : undefined);
+    const dockerHubUrl = (() => {
+      const repo = typeof spec.dockerHubRepo === 'string' ? spec.dockerHubRepo.trim() : '';
+      if (!repo) return undefined;
+      if (repo.startsWith('library/')) return `https://hub.docker.com/_/${repo.slice('library/'.length)}`;
+      if (repo.includes('/')) return `https://hub.docker.com/r/${repo}`;
+      return `https://hub.docker.com/_/${repo}`;
+    })();
 
     nextItems.push({
       canonicalId: spec.canonicalId,
@@ -116,6 +126,7 @@ async function main() {
       ...(repoUrl ? { githubRepo: repoUrl, repoUrl } : {}),
       ...(typeof stars === 'number' ? { githubStars: stars } : {}),
       dockerImage: spec.dockerImage,
+      ...(dockerHubUrl ? { dockerHubUrl } : {}),
       ...(typeof pulls === 'number' ? { dockerPulls: pulls } : {}),
       ...(typeof imageSizeBytes === 'number' ? { imageSizeBytes } : {}),
       isOfficialImage:

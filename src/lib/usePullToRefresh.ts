@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 export const TAB_REFRESH_EVENT = 'nw:tab-refresh';
 
-export type NavTabId = 'discover' | 'apps' | 'selfhost' | 'me';
+export type NavTabId = 'discover' | 'apps' | 'selfhost' | 'favorites' | 'settings';
 
 interface Options {
   tab: NavTabId;

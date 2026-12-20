@@ -43,7 +43,6 @@ import {
 import AppCard from './apps/AppCard';
 
 const CustomSourcesPanel = lazy(() => import('./apps/CustomSourcesPanel'));
-const OnboardingModal = lazy(() => import('./OnboardingModal'));
 
 type AppsTab = 'trending' | 'sources';
 
@@ -152,13 +151,10 @@ export default function AppsHub() {
     void loadData(false, platform);
   }, [hydrated, platform, loadData]);
 
-  const currentObKey = platform === 'android' ? 'appsAndroid' : 'appsIos';
-  const showOnboarding = hydrated && prefs.onboarding[currentObKey] === 'pending';
-
   const { pullDistance, readyToRefresh } = usePullToRefresh({
     tab: 'apps',
     onRefresh: () => loadData(true, platform),
-    disabled: refreshing || showOnboarding
+    disabled: refreshing
   });
 
   const copyText = async (text: string, msg: string) => {
@@ -306,7 +302,7 @@ export default function AppsHub() {
 
   const tabOptions: Array<{ id: AppsTab; label: string }> = [
     { id: 'trending', label: '高星热门' },
-    { id: 'sources', label: '我的软件源' }
+    { id: 'sources', label: '自定义源' }
   ];
 
   const primaryTabBarRef = useRef<HTMLDivElement | null>(null);
@@ -826,7 +822,7 @@ export default function AppsHub() {
         </div>
       )}
 
-      {/* Tab 2: 我的软件源 */}
+      {/* Tab 2: 自定义源 */}
       {!loading && !error && activeTab === 'sources' && (
         <Suspense fallback={null}>
           <CustomSourcesPanel
@@ -838,27 +834,6 @@ export default function AppsHub() {
             onToggleFavorite={handleToggleFav}
             onCopy={(text, msg) => void copyText(text, msg)}
             onToast={showToast}
-          />
-        </Suspense>
-      )}
-
-      {/* 首次四步新手引导弹窗 */}
-      {showOnboarding && (
-        <Suspense fallback={null}>
-          <OnboardingModal
-            flow={currentObKey}
-            siteConfig={siteConfig}
-            onFinish={() => {
-              savePrefs({
-                onboarding: { ...prefs.onboarding, [currentObKey]: 'done' }
-              });
-              setActiveTab('trending');
-            }}
-            onSkip={() => {
-              savePrefs({
-                onboarding: { ...prefs.onboarding, [currentObKey]: 'skipped' }
-              });
-            }}
           />
         </Suspense>
       )}

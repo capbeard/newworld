@@ -16,7 +16,6 @@ import type {
   FeedSource,
   FeedSourceCatalogItem,
   FeedSourcesResponse,
-  IosAwjResponse,
   SelfhostRoadmapResponse,
   SiteConfig,
   UseCaseId
@@ -30,7 +29,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandRight: '世界',
   slogan: '推开门，就是新世界',
   curatorName: 'capbeard',
-  appVersion: '4.0.0',
+  appVersion: '4.1.0',
   repoUrl: 'https://github.com/capbeard/newworld',
   telegramChannelUrl: '',
   telegramFeedbackUrl: '',
@@ -660,14 +659,26 @@ export function sortDockerByPulls(projects: DockerProject[]): DockerProject[] {
   });
 }
 
-export async function fetchIosAwjPosts(bypassCache = false): Promise<IosAwjResponse | null> {
-  try {
-    const raw = await fetchJsonWithTimeout<IosAwjResponse>('apps/iosawj.json', { bypassCache });
-    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.items)) return null;
-    return raw;
-  } catch {
-    return null;
+export function deriveDockerHubUrl(dockerImage?: string): string | undefined {
+  if (typeof dockerImage !== 'string') return undefined;
+  let img = dockerImage.trim().split(':')[0].trim();
+  if (!img) return undefined;
+  if (/^lscr\.io\//i.test(img)) {
+    img = img.replace(/^lscr\.io\//i, '');
+  } else if (/^(?:ghcr\.io|quay\.io|gcr\.io|registry\.|mcr\.microsoft\.com)/i.test(img)) {
+    return undefined;
   }
+  const parts = img.split('/').filter(Boolean);
+  if (parts.length === 1 && /^[a-z0-9_.-]+$/i.test(parts[0])) {
+    return `https://hub.docker.com/_/${parts[0]}`;
+  }
+  if (parts.length === 2 && parts[0] === 'library' && /^[a-z0-9_.-]+$/i.test(parts[1])) {
+    return `https://hub.docker.com/_/${parts[1]}`;
+  }
+  if (parts.length === 2 && /^[a-z0-9_.-]+$/i.test(parts[0]) && /^[a-z0-9_.-]+$/i.test(parts[1])) {
+    return `https://hub.docker.com/r/${parts[0]}/${parts[1]}`;
+  }
+  return undefined;
 }
 
 export async function fetchEnhancements(bypassCache = false): Promise<EnhancementsResponse> {
@@ -798,6 +809,9 @@ function normalizeDockerProject(raw: Record<string, unknown>): DockerProject {
     repoUrl,
     githubStars: typeof raw.githubStars === 'number' ? raw.githubStars : undefined,
     dockerImage: typeof raw.dockerImage === 'string' ? raw.dockerImage : undefined,
+    dockerHubUrl:
+      (typeof raw.dockerHubUrl === 'string' ? sanitizeHttpsUrl(raw.dockerHubUrl) : undefined) ||
+      deriveDockerHubUrl(typeof raw.dockerImage === 'string' ? raw.dockerImage : undefined),
     dockerPulls:
       typeof raw.dockerPulls === 'number' && raw.dockerPulls > 0 ? raw.dockerPulls : undefined,
     imageSizeBytes:
