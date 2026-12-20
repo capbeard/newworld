@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T18:21:40.564Z",
+  "updatedAt": "2026-12-20T22:22:16.373Z",
   "sourceId": "src-ithome",
   "items": [
     {
@@ -20,7 +20,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 3100,
-      "publishedAt": "2026-12-20T18:21:44.086Z"
+      "publishedAt": "2026-12-20T22:22:19.659Z"
     },
     {
       "id": "src-ithome-de163b363848",
@@ -39,7 +39,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 3000,
-      "publishedAt": "2026-12-20T18:21:44.086Z"
+      "publishedAt": "2026-12-20T22:22:19.659Z"
     },
     {
       "id": "src-ithome-3032e485f5b1",
@@ -58,7 +58,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2900,
-      "publishedAt": "2026-12-20T18:21:44.086Z"
+      "publishedAt": "2026-12-20T22:22:19.659Z"
     },
     {
       "id": "src-ithome-739a42573869",
@@ -77,7 +77,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2800,
-      "publishedAt": "2026-12-20T18:21:44.086Z"
+      "publishedAt": "2026-12-20T22:22:19.659Z"
     },
     {
       "id": "src-ithome-3b4c41a10462",
@@ -96,7 +96,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2700,
-      "publishedAt": "2026-12-20T18:21:44.086Z"
+      "publishedAt": "2026-12-20T22:22:19.659Z"
     },
     {
       "id": "src-ithome-22ca4c42f00f",
@@ -115,7 +115,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2600,
-      "publishedAt": "2026-12-20T18:21:44.086Z"
+      "publishedAt": "2026-12-20T22:22:19.659Z"
     },
     {
       "id": "src-ithome-7677fee7e28d",
@@ -134,7 +134,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2500,
-      "publishedAt": "2026-12-20T18:21:44.086Z"
+      "publishedAt": "2026-12-20T22:22:19.659Z"
     },
     {
       "id": "src-ithome-1f0c33f2c47c",
@@ -153,7 +153,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2400,
-      "publishedAt": "2026-12-20T18:21:44.086Z"
+      "publishedAt": "2026-12-20T22:22:19.659Z"
     },
     {
       "id": "src-ithome-01337e290afa",
@@ -172,7 +172,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2300,
-      "publishedAt": "2026-12-20T18:21:44.086Z"
+      "publishedAt": "2026-12-20T22:22:19.659Z"
     },
     {
       "id": "src-ithome-f10b7d2555d1",
@@ -191,7 +191,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2200,
-      "publishedAt": "2026-12-20T18:21:44.086Z"
+      "publishedAt": "2026-12-20T22:22:19.659Z"
     },
     {
       "id": "src-ithome-7ebad608cc3a",
@@ -210,26 +210,26 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2100,
-      "publishedAt": "2026-12-20T18:21:44.086Z"
+      "publishedAt": "2026-12-20T22:22:19.659Z"
     },
     {
-      "id": "src-ithome-6cb2f5b1083e",
+      "id": "src-ithome-0086f4f986b5",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 12,
-      "title": "22 岁青年在 Anthropic 总部外绝食近 26 天，要求给 Claude 加一行 AI 风险提示",
+      "title": "全颜色全容量大补货：华为 Pura X View 阔直板手机京东次日达",
       "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/652.htm"
+          "url": "https://www.ithome.com/1/044/816.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2000,
-      "publishedAt": "2026-12-20T18:21:44.086Z"
+      "publishedAt": "2026-12-20T22:22:19.659Z"
     }
   ]
 }

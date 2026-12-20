@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T18:21:40.564Z",
+  "updatedAt": "2026-12-20T22:22:16.373Z",
   "sourceId": "src-v2ex-hot",
   "items": [
     {
@@ -20,8 +20,8 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "60 评",
-      "popularityScore": 1900,
+      "heatLabel": "62 评",
+      "popularityScore": 1950,
       "publishedAt": "2026-12-20T05:37:12.000Z"
     },
     {
@@ -40,8 +40,8 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "39 评",
-      "popularityScore": 1375,
+      "heatLabel": "40 评",
+      "popularityScore": 1400,
       "publishedAt": "2026-12-20T02:14:30.000Z"
     },
     {
@@ -65,10 +65,31 @@
       "publishedAt": "2026-12-20T08:48:37.000Z"
     },
     {
-      "id": "v2ex-hot-1266032",
+      "id": "v2ex-hot-1266033",
       "category": "news",
       "sourceId": "src-v2ex-hot",
       "rank": 4,
+      "title": "自己做了个浏览器里能联机的搜打撤，想请 V 友帮忙试两局",
+      "summary": "最近做了个叫《奇袭阿克》的小游戏，俯视角，进地图翻箱子、打机甲，捡到好东西得坐电梯撤出来才算带回家。 画面用 Three.js 做的，联机走 WebSocket。电脑上用键鼠，手机上全靠两根大拇指。之前基本都是群里的朋友在玩，想找几位没接触",
+      "detail": "最近做了个叫《奇袭阿克》的小游戏，俯视角，进地图翻箱子、打机甲，捡到好东西得坐电梯撤出来才算带回家。 画面用 Three.js 做的，联机走 WebSocket。电脑上用键鼠，手机上全靠两根大拇指。之前基本都是群里的朋友在玩，想找几位没接触过这游戏的 V 友试试。 https://111.231.2.92/demo 这是我在上海的测试服，直接用 IP 访问。手机和电脑浏览器都能玩，免费，自己起个账号、设个密码就行。内测建议用个单独的密码。 我最想听听在手机上玩的人怎么说。边走边打的时候，有没有哪个键你老是按不到，或者老是按错？要是碰到了，顺手告诉我用的什么手机和浏览器就好。谢谢各位！",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1266033"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "19 评",
+      "popularityScore": 875,
+      "publishedAt": "2026-12-20T04:35:06.000Z"
+    },
+    {
+      "id": "v2ex-hot-1266032",
+      "category": "news",
+      "sourceId": "src-v2ex-hot",
+      "rank": 5,
       "title": "为了充分利用 Gemini Ultra 订阅，做了个工具利用 Google Drive 给电脑扩容 30T 的磁盘空间，性能极其强悍",
       "summary": "分享一下最近用 Go 写的一个开源工具 **Hollow**。 仓库地址：https://github.com/wspl/hollow 协议采用 MIT + NO CLAUDE License (MITNC-1.0)，支持 macOS / ",
       "detail": "分享一下最近用 Go 写的一个开源工具 **Hollow**。 仓库地址：https://github.com/wspl/hollow 协议采用 MIT + NO CLAUDE License (MITNC-1.0)，支持 macOS / Linux / Windows。 ### 背景 手上持有的 Gemini Ultra 20x 订阅附带了 30TB 的 Google Drive 空间，平日里基本上用不完。而 MacBook 的硬盘比金子还贵，而且现在即便是单独买 NVME SSD 价格也机器夸张。 以前遇到需要网盘挂载的这类需求一般是用 rclone，但是这玩意对于大量密集小文件特别是代码文件或者是目前 AI 最喜欢造一大堆临时副产物的场景下，压力巨大，上万甚至几十万个文件在国内这种网络环境下可能要传输将近一周才能传完。这其实也是大量云盘的硬伤，以前部署过 seafile 之类的也都是一毛一样的问题。 所以为了解决这个问题，我和 Gemini 一起，设计了一种适配高延迟介质的文件系统。配合本地缓存，让体验尽可能近似本地，但是又能充分利用云端云盘空间。配合 E2EE 也能确保数据不会被谷歌偷窥。 ### 核心设计 Hollow 在 Google Drive 上实际是通过文件块进行存储的，避免大量小文件带来的请求风暴。 - **本地元数据 + 打包聚合上传**：目录树、文件属性和块索引全部保存在本地 SQLite WAL 中，`ls`、`stat`、`rename`、`rm` 均以本地磁盘速度完成。写入先落本地 staging，后台按目录聚合打包成 16–64 MiB 的大包并发上传，附带内容去重、zstd 压缩和客户端 XChaCha20-Poly1305 端到端加密。 - **64 KiB 随机读写帧 + 自适应缓存**：大文件按 64 KiB 加密帧切分，随机读（如直接查询云端 SQLite / Parquet，或 `ffmpeg` 拖动视频）只通过 HTTP Range 拉取所需区间，不需要下载整包。本地缓存采用 DRAM + SSD 两层结构（S3-GDSF 策略），避免单次顺序读大文件把热缓存冲空。 - **增量元数据快照与灾备恢复**：元数据支持自动增量备份（全量基线 + 加密逻辑增量日志），日常单次增量通常在几 KB 到几十 KB。更换设备时只需要主密钥即可直接恢复完整目录树，无需重新下载数据文件。 ### 性能实测 为了排除公网波动，我们在本地高延迟模拟环境（800 ms RTT、25 req/s 配额、100 Mbps 带宽，Linux FUSE3，均开启端到端加密）下对比了几款常见工具，部分冷缓存测试结果如下： - **200 × 64 KiB 小文件上传**：Hollow 5.61 s / JuiceFS 10.56 s / Restic 12.02 s / rclone+crypt 24.28 s - **冷读 30 张缩略图（串行）**：Hollow 1.90 s / JuiceFS 24.22 s / rclone+crypt 24.21 s / Restic 24.20 s - **冷读 100 张缩略图（16 并发）**：Hollow 1.10 s / JuiceFS 5.68 s / rclone+crypt 7.27 s / Restic 16.10 s - **32 次 4 KiB 随机读（耗时 / 实际流量）**：Hollow 1.62 s (1.9 MiB) / JuiceFS 7.62 s (84.0 MiB) / rclone+crypt 12.42 s (100.1 MiB) - **直接对云端 64 MiB SQLite 执行 SELECT**：Hollow 2.43 s (仅拉取 192 ",
@@ -84,27 +105,6 @@
       "heatLabel": "18 评",
       "popularityScore": 850,
       "publishedAt": "2026-12-20T04:27:21.000Z"
-    },
-    {
-      "id": "v2ex-hot-1266033",
-      "category": "news",
-      "sourceId": "src-v2ex-hot",
-      "rank": 5,
-      "title": "自己做了个浏览器里能联机的搜打撤，想请 V 友帮忙试两局",
-      "summary": "最近做了个叫《奇袭阿克》的小游戏，俯视角，进地图翻箱子、打机甲，捡到好东西得坐电梯撤出来才算带回家。 画面用 Three.js 做的，联机走 WebSocket。电脑上用键鼠，手机上全靠两根大拇指。之前基本都是群里的朋友在玩，想找几位没接触",
-      "detail": "最近做了个叫《奇袭阿克》的小游戏，俯视角，进地图翻箱子、打机甲，捡到好东西得坐电梯撤出来才算带回家。 画面用 Three.js 做的，联机走 WebSocket。电脑上用键鼠，手机上全靠两根大拇指。之前基本都是群里的朋友在玩，想找几位没接触过这游戏的 V 友试试。 https://111.231.2.92/demo 这是我在上海的测试服，直接用 IP 访问。手机和电脑浏览器都能玩，免费，自己起个账号、设个密码就行。内测建议用个单独的密码。 我最想听听在手机上玩的人怎么说。边走边打的时候，有没有哪个键你老是按不到，或者老是按错？要是碰到了，顺手告诉我用的什么手机和浏览器就好。谢谢各位！",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1266033"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "18 评",
-      "popularityScore": 850,
-      "publishedAt": "2026-12-20T04:35:06.000Z"
     }
   ]
 }
