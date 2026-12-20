@@ -1,32 +1,13 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T06:17:24.838Z",
+  "updatedAt": "2026-12-20T13:17:59.832Z",
   "sourceId": "src-ithome",
   "items": [
-    {
-      "id": "src-ithome-0730d5ca1bf3",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 1,
-      "title": "“男孩店内烧坏苹果 iPhone Duo 逃跑”登上热搜，店方已报警",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/531.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 3100,
-      "publishedAt": "2026-12-20T06:17:27.474Z"
-    },
     {
       "id": "src-ithome-367a95956c9c",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 2,
+      "rank": 1,
       "title": "全新蔚来 ET5T 正式发布：租电 17.08 万元、整车购买 27.88 万元起，2027 年 4 月交付",
       "summary": "",
       "sources": [
@@ -38,52 +19,14 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 3000,
-      "publishedAt": "2026-12-20T06:17:27.474Z"
-    },
-    {
-      "id": "src-ithome-98df9bec65ed",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 3,
-      "title": "顺丰同城回应“王自如团队同城急送订单遭掉包”：同一地点两单同时取件导致错送、物品已找回",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/503.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2900,
-      "publishedAt": "2026-12-20T06:17:27.474Z"
-    },
-    {
-      "id": "src-ithome-b43bc6d3044f",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 4,
-      "title": "全系立减 1200+ 元：iPhone 18 Pro / Pro Max / Duo 京东 8758 元起",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/527.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2800,
-      "publishedAt": "2026-12-20T06:17:27.474Z"
+      "popularityScore": 3100,
+      "publishedAt": "2026-12-20T13:18:08.887Z"
     },
     {
       "id": "src-ithome-dc58b374d79c",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 5,
+      "rank": 2,
       "title": "尊界 V800 调查结果发布：网友留言“沉冤得雪”，懂车帝测试负责人东门健男回应一个字“唉”",
       "summary": "",
       "sources": [
@@ -95,109 +38,14 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2700,
-      "publishedAt": "2026-12-20T06:17:27.474Z"
-    },
-    {
-      "id": "src-ithome-bf16283dee46",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 6,
-      "title": "某国产旗舰手机电池方案曝光：12000mAh 单电芯 + 100W 快充",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/535.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2600,
-      "publishedAt": "2026-12-20T06:17:27.474Z"
-    },
-    {
-      "id": "src-ithome-3ce21d6a2576",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 7,
-      "title": "DeepSeek 更新自研分布式文件系统 3FS，首次公开系统论文",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/502.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2500,
-      "publishedAt": "2026-12-20T06:17:27.474Z"
-    },
-    {
-      "id": "src-ithome-955443ce13d8",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 8,
-      "title": "华为鸿蒙 HarmonyOS 再度颁奖，IT之家大魔导上台",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/613.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2400,
-      "publishedAt": "2026-12-20T06:17:27.474Z"
-    },
-    {
-      "id": "src-ithome-0f21cf737f79",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 9,
-      "title": "小米 REDMI Note 18 Pro Max 规格曝光：天玑 7550-Ultra 处理器、10080mAh 大电池",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/505.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2300,
-      "publishedAt": "2026-12-20T06:17:27.474Z"
-    },
-    {
-      "id": "src-ithome-046b2416dbfa",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 10,
-      "title": "寄相机手机却收到电源线：王自如称自家团队的同城急送订单竟遭掉包，顺丰致歉",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/489.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2200,
-      "publishedAt": "2026-12-20T06:17:27.474Z"
+      "popularityScore": 3000,
+      "publishedAt": "2026-12-20T13:18:08.887Z"
     },
     {
       "id": "src-ithome-de163b363848",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 11,
+      "rank": 3,
       "title": "特朗普说芯片不卖中国很荒唐",
       "summary": "",
       "sources": [
@@ -209,27 +57,179 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2100,
-      "publishedAt": "2026-12-20T06:17:27.474Z"
+      "popularityScore": 2900,
+      "publishedAt": "2026-12-20T13:18:08.887Z"
     },
     {
-      "id": "src-ithome-948a9454b3bb",
+      "id": "src-ithome-955443ce13d8",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 12,
-      "title": "消息称荣耀 X90 Pro Max 采用“微阔屏”设计，暂定 12 月登场",
+      "rank": 4,
+      "title": "华为鸿蒙 HarmonyOS 再度颁奖，IT之家大魔导上台",
       "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/532.htm"
+          "url": "https://www.ithome.com/1/044/613.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
+      "popularityScore": 2800,
+      "publishedAt": "2026-12-20T13:18:08.887Z"
+    },
+    {
+      "id": "src-ithome-3032e485f5b1",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 5,
+      "title": "连续一个月 GPS 小数点后 14 位丝毫不差：员工虚拟定位打卡被辞退，法院判公司不构成违法解除劳动合同",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/678.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
+      "popularityScore": 2700,
+      "publishedAt": "2026-12-20T13:18:08.887Z"
+    },
+    {
+      "id": "src-ithome-739a42573869",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 6,
+      "title": "再传尚界将退出鸿蒙智行，微博 CEO 王高飞在线吃瓜",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/688.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
+      "popularityScore": 2600,
+      "publishedAt": "2026-12-20T13:18:08.887Z"
+    },
+    {
+      "id": "src-ithome-3b4c41a10462",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 7,
+      "title": "华为星芒刘赫：只要不攻击其他消费者，不违反平台要求，大家说啥我都会看",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/692.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
+      "popularityScore": 2500,
+      "publishedAt": "2026-12-20T13:18:08.887Z"
+    },
+    {
+      "id": "src-ithome-0aa38f9ed0e4",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 8,
+      "title": "OpenAI GPT-6.3 Astra 学会汽修了，听声就能修",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/632.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
+      "popularityScore": 2400,
+      "publishedAt": "2026-12-20T13:18:08.887Z"
+    },
+    {
+      "id": "src-ithome-22ca4c42f00f",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 9,
+      "title": "小米 SU7 Ultra Extreme 现身北京通州亦庄经开区，消息称纽北赛道成绩明年公布",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/707.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
+      "popularityScore": 2300,
+      "publishedAt": "2026-12-20T13:18:08.887Z"
+    },
+    {
+      "id": "src-ithome-1f0c33f2c47c",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 10,
+      "title": "为躲避《GTA 6》更新断网一个月，PS5 玩家突然收到“游戏将在 15 分钟后到期”提示",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/636.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
+      "popularityScore": 2200,
+      "publishedAt": "2026-12-20T13:18:08.887Z"
+    },
+    {
+      "id": "src-ithome-7677fee7e28d",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 11,
+      "title": "再传尚界退出鸿蒙智行，华为智选车产品总监回应“确实是造谣”",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/700.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
+      "popularityScore": 2100,
+      "publishedAt": "2026-12-20T13:18:08.887Z"
+    },
+    {
+      "id": "src-ithome-7ebad608cc3a",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 12,
+      "title": "华为鸿蒙 HarmonyOS 系统扫码能力升级，支持微信小程序“一步直达”",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/044/661.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2000,
-      "publishedAt": "2026-12-20T06:17:27.474Z"
+      "publishedAt": "2026-12-20T13:18:08.887Z"
     }
   ]
 }

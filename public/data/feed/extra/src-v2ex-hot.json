@@ -1,94 +1,34 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T06:17:24.838Z",
+  "updatedAt": "2026-12-20T13:17:59.832Z",
   "sourceId": "src-v2ex-hot",
   "items": [
     {
-      "id": "v2ex-hot-1265956",
+      "id": "v2ex-hot-1266041",
       "category": "news",
       "sourceId": "src-v2ex-hot",
       "rank": 1,
-      "title": "大家跑本地模型吗？",
-      "summary": "都用啥配置机器，我有一台 64G 的 MBP M4PRO 可以吗？",
+      "title": "Anthropic 一出事，站里都静悄悄？",
+      "summary": "## 起因： https://x.com/Sam_McCandlish/status/2134118897267728668 https://www.anthropic.com/news/expanding-safeguards-ai-re",
+      "detail": "## 起因： https://x.com/Sam_McCandlish/status/2134118897267728668 https://www.anthropic.com/news/expanding-safeguards-ai-research Anthropic 联合创始人兼首席架构师 Sam McCandlish 发了个推文，以及 Anthropic 官网中写明： - 他们早在 6 月就悄悄削弱了付费用户使用的 Claude，却没告诉任何人（“在用户毫不知情的情况下触发安全防护机制，是错误的选择”） - 自 Fable 5.2 以来，他们一直在故意降低面向公众的模型在大语言模型研发中的运行速度 - 从下一代 Opus 开始，Claude 将全面拦截所有规模的大模型预训练研究，涵盖预训练数据、分词器、模型架构、优化器和 scaling，触发就在 App 里自动切回旧模型。但 Anthropic 内部研究模型完全不受影响 - 官网原文：“I also don’t want Claude to help authoritarian governments such as China’s close the gap with democracies.” —— 不希望 Claude 帮助像中国这样的独裁政府缩小与民主国家的差距。 ## 埃隆马斯克回复 https://i.imgur.com/tPk0vPv.png ## 有人给 Claude Code 提 PR 删除 了整个仓库 https://github.com/anthropics/rattle/pull/27 ## 基于 MIT + NO CLAUDE License (只拒绝 Claude 的 MIT 协议），虽然 ISO 参与者指出其违反了 ISO 规则，但有人测试后发现确实会让 Claude 停止阅读 https://github.com/the-shop/mitnc ## 以下信息来源不确定 图灵奖得主 LeCun 公开支持弃用 Claude Transformer 原论文作者之一痛斥其打压竞争 e/acc 创始人号召集体退订，喊话 FTC 反垄断 卡内基梅隆大学副教授退掉整个课题组的订阅 Hugging Face 工程师连个人带工作账号一起退 Nous Research 联合创始人转投 GPT-6.3",
       "sources": [
         {
           "id": "src-v2ex-hot",
           "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265956"
+          "url": "https://www.v2ex.com/t/1266041"
         }
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "37 评",
-      "popularityScore": 1325,
-      "publishedAt": "2026-12-19T11:56:02.000Z"
-    },
-    {
-      "id": "v2ex-hot-1265904",
-      "category": "news",
-      "sourceId": "src-v2ex-hot",
-      "rank": 2,
-      "title": "有人使用苹果 ID 来支付 Claude 订阅的吗？你们目前都怎么充值的？",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265904"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "27 评",
-      "popularityScore": 1075,
-      "publishedAt": "2026-12-19T07:02:41.000Z"
-    },
-    {
-      "id": "v2ex-hot-1265912",
-      "category": "news",
-      "sourceId": "src-v2ex-hot",
-      "rank": 3,
-      "title": "AlDente 限制充电上限，在 2026 是否仍然有使用价值",
-      "summary": "仅仅从电池健康角度，锂电池最理想 SOC 应该是 50%附近，而不是 20%~80%这个宽幅区间 类比电动汽车，我的特斯拉限额最低是 50%的而不是 80% 苹果虽然今年开放了限制，但 80%还是太高了，不够极致 笔记本对于基本不怎么出门，",
-      "detail": "仅仅从电池健康角度，锂电池最理想 SOC 应该是 50%附近，而不是 20%~80%这个宽幅区间 类比电动汽车，我的特斯拉限额最低是 50%的而不是 80% 苹果虽然今年开放了限制，但 80%还是太高了，不够极致 笔记本对于基本不怎么出门，长时间插电使用的，就像电车不怎么跑高速，自己有家桩，天天晚上能插上电 日常使用完全可以追求最合适的 SoC，有临时外出需求人工处理即可，把选择权握在自己手上 所以我认为 AlDente 它仍然有使用价值",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265912"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "25 评",
-      "popularityScore": 1025,
-      "publishedAt": "2026-12-19T07:41:08.000Z"
-    },
-    {
-      "id": "v2ex-hot-1265931",
-      "category": "news",
-      "sourceId": "src-v2ex-hot",
-      "rank": 4,
-      "title": "各位明早 GPT 重置了，你蹬完了吗？",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265931"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "19 评",
-      "popularityScore": 875,
-      "publishedAt": "2026-12-19T09:13:39.000Z"
+      "heatLabel": "57 评",
+      "popularityScore": 1825,
+      "publishedAt": "2026-12-20T05:37:12.000Z"
     },
     {
       "id": "v2ex-hot-1266006",
       "category": "news",
       "sourceId": "src-v2ex-hot",
-      "rank": 5,
+      "rank": 2,
       "title": "现在还有人使用 vim 吗？",
       "summary": "我是一般的编辑器基本不用了，vim 还在用，但用的也不多了。 不过现在用的插件基本都是 ai 写的，实现了插件自由",
       "sources": [
@@ -100,30 +40,92 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "18 评",
-      "popularityScore": 850,
+      "heatLabel": "32 评",
+      "popularityScore": 1200,
       "publishedAt": "2026-12-20T02:14:30.000Z"
     },
     {
-      "id": "v2ex-hot-1265933",
+      "id": "v2ex-hot-1266069",
       "category": "news",
       "sourceId": "src-v2ex-hot",
-      "rank": 6,
-      "title": "astra6.3 是我见过最有人味的模型",
-      "summary": "最近看到 anthropic 出了一个新的开源 repo，想让 ai 帮我了解一下，于是我把同一份提示词发给了三个模型，分别是 astra，carbon，opus，提示词是：“看下这个 https://github.com/anthropi",
-      "detail": "最近看到 anthropic 出了一个新的开源 repo，想让 ai 帮我了解一下，于是我把同一份提示词发给了三个模型，分别是 astra，carbon，opus，提示词是：“看下这个 https://github.com/anthropics/rattle 解释一下这是啥”，大家可以猜一下哪个模型对应哪个回答，答案在末尾，统一用的都是 claude code，通过 magpie 转接到三家模型的 API，商业 API 应该是基本不降智的，三个模型都没有拉取 repo，而是仅阅读了 README **以下是三个 AI 的回复** --- # 一号模型： > **人类输入** > > 看下这个 https://github.com/anthropics/rattle 解释一下这是啥 ## AI 回答 ### anthropics/rattle 简介 Rattle 是 Anthropic 发布的研究预览项目，这是一个**类 Rust 语法、依赖类型（dependently-typed）的编程语言和验证工具链**。它尚未正式发布，仅作研究预览，目前不维护，也不接受贡献。README 特别说明：它**没有经过安全审计**，不要用它部署或验证不可信/恶意代码。 #### 它想解决的三个问题 1. **正确性**：从头到尾验证程序，范围从源码一直到 x86 可执行文件的字节。默认保证内存安全，也能证明大型函数级属性，并明确列出对环境的假设。 2. **编译快**：调试构建速度比 Rust 快 10 倍，增量构建从编辑到生成可执行文件不到 100ms。 3. **生成的执行文件运行快**：表达力对标 Rust，定位是内核、驱动、运行时、分布式系统这类底层开发；自带完全验证的自托管 O3 后端，性能对标 LLVM O3。 README 里的设计动机是：现在大部分代码由 AI 编写，形式化验证因此变得关键；模型越强，越能帮人完成机械化证明。 #### 仓库里的三个部分 | 目录 | 是什么 | |---|---| | `rattle/` | Rattle 编译器、程序逻辑、标准库、示例 | | `antt/` | AnTT，一个用依赖类型论实现的形式化证明助手，用来写契约和证明 | | `x86-model/` | x86 处理器和 Linux 进程的形式化模型（Lean 和 AnTT 两版） | #### 亮点演示 - **已验证的编译器**：小型表达式语言编译到 x86 可执行文件，定理是“Linux 跑出来的字节会打印解释器的结果”。 - **已验证的 zlib**：解压速度约为 libdeflate 的 1.5 倍，三个实现都满足同一份 500 行规范，连 AVX-512 内联汇编都做了证明。 - **已验证的光线追踪器**：从物理实数证明到浮点、SIMD、线程。 - **AnTT 检查了几乎全部 Lean Mathlib**（23 万+ 条定理），还检查了一份关于广义黎曼猜想的 Lean 证明对应的 1.4GB AnTT 证明项（该证明尚未经过同行评审）。 - **x86 形式模型**：Linux 内核能启动到四核 shell，GCC、Python、Java、nginx、Doom 都能在上面跑，甚至 Lean 也能在模型里运行并检查证明。 #### 工作原理与限制 函数通过 `requires` / `ensures` 写契约（用 AnTT 写），编译器在 MIR（中间表示）上有完整形式语义，把契约变成 MIR 上的证明义务，再由经过验证的后端降到 x86。 我读完之后注意到几个明确的边界，README 也写在注意事项里： - **前端目前被信任**：表面语言还没有定义语义，所以“Rattle 源码 → MIR”这一步不在证明范围内。 - **编译器",
+      "rank": 3,
+      "title": "Codex 重置之后，GPT-6.3 Astra 被降智了...",
+      "summary": "知识库截止日期是 24 年 6 月.. 这是哪个版本的 luna ![codex 截图](https://pbs.twimg.com/media/HZ-FEE_bAAA7dmd?format=jpg&name=large)",
       "sources": [
         {
           "id": "src-v2ex-hot",
           "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265933"
+          "url": "https://www.v2ex.com/t/1266069"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "18 评",
+      "popularityScore": 850,
+      "publishedAt": "2026-12-20T08:48:37.000Z"
+    },
+    {
+      "id": "v2ex-hot-1265974",
+      "category": "news",
+      "sourceId": "src-v2ex-hot",
+      "rank": 4,
+      "title": "Mac book 硬盘盒有啥推荐买的吗？",
+      "summary": "mac mini 24 + 256，系统装在外置硬盘了。 之前买了绿联的硬盘盒，用了两年出现异常，老师系统 IO 卡死，触发 watchdog 重启。返厂修了一次用了段时间还是出现了同样的问题。特来求推荐或者有没有啥解决办法。硬盘坏道检测没",
+      "detail": "mac mini 24 + 256，系统装在外置硬盘了。 之前买了绿联的硬盘盒，用了两年出现异常，老师系统 IO 卡死，触发 watchdog 重启。返厂修了一次用了段时间还是出现了同样的问题。特来求推荐或者有没有啥解决办法。硬盘坏道检测没问题 想问下佬们有啥推荐的硬盘盒吗？",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265974"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "17 评",
+      "popularityScore": 825,
+      "publishedAt": "2026-12-19T14:22:54.000Z"
+    },
+    {
+      "id": "v2ex-hot-1266033",
+      "category": "news",
+      "sourceId": "src-v2ex-hot",
+      "rank": 5,
+      "title": "自己做了个浏览器里能联机的搜打撤，想请 V 友帮忙试两局",
+      "summary": "最近做了个叫《奇袭阿克》的小游戏，俯视角，进地图翻箱子、打机甲，捡到好东西得坐电梯撤出来才算带回家。 画面用 Three.js 做的，联机走 WebSocket。电脑上用键鼠，手机上全靠两根大拇指。之前基本都是群里的朋友在玩，想找几位没接触",
+      "detail": "最近做了个叫《奇袭阿克》的小游戏，俯视角，进地图翻箱子、打机甲，捡到好东西得坐电梯撤出来才算带回家。 画面用 Three.js 做的，联机走 WebSocket。电脑上用键鼠，手机上全靠两根大拇指。之前基本都是群里的朋友在玩，想找几位没接触过这游戏的 V 友试试。 https://111.231.2.92/demo 这是我在上海的测试服，直接用 IP 访问。手机和电脑浏览器都能玩，免费，自己起个账号、设个密码就行。内测建议用个单独的密码。 我最想听听在手机上玩的人怎么说。边走边打的时候，有没有哪个键你老是按不到，或者老是按错？要是碰到了，顺手告诉我用的什么手机和浏览器就好。谢谢各位！",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1266033"
         }
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
       "heatLabel": "16 评",
       "popularityScore": 800,
-      "publishedAt": "2026-12-19T09:33:40.000Z"
+      "publishedAt": "2026-12-20T04:35:06.000Z"
+    },
+    {
+      "id": "v2ex-hot-1266000",
+      "category": "news",
+      "sourceId": "src-v2ex-hot",
+      "rank": 6,
+      "title": "我的 claude 还有救吗",
+      "summary": "弹出完成验证以继续的框 打开网页弹出下面的提示 Continue on another device To verify your identity, we’ll need access to your camera. You can sc",
+      "detail": "弹出完成验证以继续的框 打开网页弹出下面的提示 Continue on another device To verify your identity, we’ll need access to your camera. You can scan the QR code with your phone’s camera to continue on your mobile device, or receive a secure link to switch devices. No app download is required. 手机上操作了一下要求拍什么政府的什么 ID 这个还有救吗?",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1266000"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "15 评",
+      "popularityScore": 775,
+      "publishedAt": "2026-12-20T01:38:41.000Z"
     }
   ]
 }

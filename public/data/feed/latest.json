@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T06:17:24.838Z",
+  "updatedAt": "2026-12-20T13:17:59.832Z",
   "archives": [],
   "items": [
     {
@@ -19,9 +19,9 @@
       ],
       "sourceAvatar": "/icons/sources/sspai.png",
       "sourceType": "hotrank",
-      "heatLabel": "15 赞 · 2 评",
-      "popularityScore": 740,
-      "publishedAt": "2026-12-20T06:17:27.238Z"
+      "heatLabel": "16 赞 · 2 评",
+      "popularityScore": 760,
+      "publishedAt": "2026-12-20T13:18:02.918Z"
     },
     {
       "id": "src-sspai-6d3fd4769618",
@@ -39,9 +39,9 @@
       ],
       "sourceAvatar": "/icons/sources/sspai.png",
       "sourceType": "hotrank",
-      "heatLabel": "16 赞 · 6 评",
-      "popularityScore": 900,
-      "publishedAt": "2026-12-20T06:17:27.238Z"
+      "heatLabel": "18 赞 · 6 评",
+      "popularityScore": 940,
+      "publishedAt": "2026-12-20T13:18:02.918Z"
     },
     {
       "id": "src-sspai-e76577ad89ee",
@@ -61,7 +61,7 @@
       "sourceType": "hotrank",
       "heatLabel": "17 赞 · 19 评",
       "popularityScore": 1420,
-      "publishedAt": "2026-12-20T06:17:27.238Z"
+      "publishedAt": "2026-12-20T13:18:02.918Z"
     },
     {
       "id": "src-sspai-7f6221647e4c",
@@ -81,7 +81,7 @@
       "sourceType": "hotrank",
       "heatLabel": "10 赞 · 1 评",
       "popularityScore": 540,
-      "publishedAt": "2026-12-20T06:17:27.238Z"
+      "publishedAt": "2026-12-20T13:18:02.918Z"
     },
     {
       "id": "src-sspai-786954114c00",
@@ -101,7 +101,7 @@
       "sourceType": "hotrank",
       "heatLabel": "17 赞 · 6 评",
       "popularityScore": 860,
-      "publishedAt": "2026-12-20T06:17:27.238Z"
+      "publishedAt": "2026-12-20T13:18:02.918Z"
     },
     {
       "id": "src-sspai-455f98909c17",
@@ -121,7 +121,7 @@
       "sourceType": "hotrank",
       "heatLabel": "34 赞 · 13 评",
       "popularityScore": 1460,
-      "publishedAt": "2026-12-20T06:17:27.238Z"
+      "publishedAt": "2026-12-20T13:18:02.918Z"
     },
     {
       "id": "src-sspai-f12168723240",
@@ -139,15 +139,91 @@
       ],
       "sourceAvatar": "/icons/sources/sspai.png",
       "sourceType": "hotrank",
-      "heatLabel": "5 赞 · 3 评",
-      "popularityScore": 460,
-      "publishedAt": "2026-12-20T06:17:27.238Z"
+      "heatLabel": "6 赞 · 6 评",
+      "popularityScore": 600,
+      "publishedAt": "2026-12-20T13:18:02.918Z"
+    },
+    {
+      "id": "rss-rss-appinn-251af5df4da9",
+      "category": "news",
+      "sourceId": "rss-appinn",
+      "rank": 1,
+      "title": "多所高校开始允许访问 Google、Gmail、维基百科、YouTube",
+      "summary": "从2026年5、6月份起，陆续有高校发布《关于开通国际学术资源访问专用通道的通知》： 以上两张图是 AI 整理，青小蛙逐一访问了一下，基本属于通稿，区别不大。 具体为： 师生在校园网（教育网）环境下完",
+      "sources": [
+        {
+          "id": "rss-appinn",
+          "name": "小众软件推荐",
+          "url": "https://www.appinn.com/cn-universities-allow-google-wikipedia-youtube/"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/appinn.png",
+      "sourceType": "rss",
+      "popularityScore": 1740,
+      "publishedAt": "2026-12-20T10:23:06.000Z"
+    },
+    {
+      "id": "rss-rss-appinn-a00d73b48387",
+      "category": "news",
+      "sourceId": "rss-appinn",
+      "rank": 2,
+      "title": "1Password 被曝自动填充信息泄露漏洞，升级后还需手动关闭一项设置",
+      "summary": "这次泄露的信息中，不包括密码。 2026 年 12 月 17 日，安全研究机构 Terra Security 公开了一个名为 1Leak 的 1Password 浏览器扩展漏洞。恶意网页可以在用户毫无",
+      "sources": [
+        {
+          "id": "rss-appinn",
+          "name": "小众软件推荐",
+          "url": "https://www.appinn.com/1password-autofill-leak/"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/appinn.png",
+      "sourceType": "rss",
+      "popularityScore": 1680,
+      "publishedAt": "2026-12-20T09:08:21.000Z"
+    },
+    {
+      "id": "rss-rss-landian-88bc56e5383c",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 1,
+      "title": "谨慎下载各类魔改固件：有网友下载的机顶盒固件存在SSH后门",
+      "summary": "#安全资讯 谨慎从网上下载各类魔改固件：蓝点网网友下载的机顶盒魔改固件暗藏 SSH 后门，可被攻击者远控。这个魔改版固件明面上提供更多功能，但也暗藏 SSH 后门，攻击者可以通过自己配置的密钥进行远程连接。机顶盒这类设备，大概率会被部署恶意",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156301.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 1740,
+      "publishedAt": "2026-12-20T07:30:00.000Z"
+    },
+    {
+      "id": "rss-rss-landian-deb41dd8cf77",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 2,
+      "title": "微软在.NET 11中提高指令集最低要求 部分老旧电脑更新软件后可能无法启动",
+      "summary": "#软件资讯 微软调整 .NET 11 CPU 指令集要求，部分 2013 年及之前的老旧设备可能会在软件更新后无法启动。具体来说 .NET 11 新要求包括 SSE3/SSSE3/SSE4.1/SSE4.2/POPCNT 等指令集支持。部分",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156300.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 1680,
+      "publishedAt": "2026-12-20T06:30:00.000Z"
     },
     {
       "id": "rss-rss-landian-7c6c8e296bbc",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 1,
+      "rank": 3,
       "title": "免费试用不消耗额度：ChatGPT Skydive电脑操作现已支持Plus订阅 每周1小时",
       "summary": "#人工智能 限时福利：OpenAI 向 ChatGPT Plus 用户推出 Skydive，每周可免费使用 1 小时，不占用 Codex 额度。此次活动截至 2027 年 1 月 3 日凌晨 2 点，到期后将无法使用，不需升级 ChatGP",
       "sources": [
@@ -159,14 +235,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1740,
+      "popularityScore": 1620,
       "publishedAt": "2026-12-20T05:30:00.000Z"
     },
     {
       "id": "rss-rss-appinn-24c901f7f28b",
       "category": "news",
       "sourceId": "rss-appinn",
-      "rank": 1,
+      "rank": 3,
       "title": "「大家都在用清华、中科大源」：重庆邮电大学开源镜像站面临停摆，出口带宽已被限制至 100Mbps",
       "summary": "重庆邮电大学开源软件镜像站近日发布了一则紧急求助公告：由于学校相关部门对镜像站的实际价值产生质疑，其出口带宽已被限制至 100Mbps，并面临彻底停摆的风险。 镜像站维护团队正在向校内外用户征集能够证",
       "sources": [
@@ -178,14 +254,14 @@
       ],
       "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
-      "popularityScore": 1740,
+      "popularityScore": 1620,
       "publishedAt": "2026-12-20T04:51:53.000Z"
     },
     {
       "id": "rss-rss-landian-ecf77b4bb3fe",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 2,
+      "rank": 4,
       "title": "Gemini Helium等模型命名被网友吐槽 谷歌承诺将改进命名提高辨识度",
       "summary": "#人工智能 Gemini Helium (氦) 等模型命名被网友吐槽，谷歌承诺将改进命名机制提高辨识度。谷歌最新推出的模型是 Gemini Helium，用于接替 Gemini 4 Hydrogen (氢)。谷歌还将名称中的 4 删除，称这",
       "sources": [
@@ -197,14 +273,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1680,
+      "popularityScore": 1560,
       "publishedAt": "2026-12-20T03:30:00.000Z"
     },
     {
       "id": "rss-rss-appinn-ed0c007d2762",
       "category": "news",
       "sourceId": "rss-appinn",
-      "rank": 2,
+      "rank": 4,
       "title": "每日赛博领鸡蛋（2026 圣诞特别版）",
       "summary": "Epic 圣诞送游戏活动又来了！今年圣诞活动期间，电脑端的每日神秘游戏通常在北京时间 0 点更换，一款只送 24 小时。免费领取后可保留在游戏库中。青小蛙会每天更新这篇文章。 最后更新：2026 年",
       "sources": [
@@ -216,14 +292,14 @@
       ],
       "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
-      "popularityScore": 1680,
+      "popularityScore": 1560,
       "publishedAt": "2026-12-20T03:15:44.000Z"
     },
     {
       "id": "rss-rss-landian-a2a8b307a4a6",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 3,
+      "rank": 5,
       "title": "助力开发者：Grok Build云端智能体新增macOS虚拟机 Linux则支持安卓模拟器",
       "summary": "#人工智能 Grok Build 新增云端 macOS 虚拟机，可以运行 Xcode 和 iOS 模拟器开发应用。该功能相当于为智能体分配独立的 macOS 虚拟机，智能体可以在虚拟机中完成开发和调试任务。Grok Build Linux ",
       "sources": [
@@ -235,14 +311,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1620,
+      "popularityScore": 1500,
       "publishedAt": "2026-12-20T02:30:00.000Z"
     },
     {
       "id": "rss-rss-landian-3c7cd1a758a0",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 4,
+      "rank": 6,
       "title": "曾宣传终身享用的88.com完美邮箱将在1月停止运营 未明确给出退款或补偿说明",
       "summary": "#行业资讯 曾以吉祥域名为卖点、宣传靓号一次购买终身享用的 88 完美邮箱宣布停服，用户需在 2027 年 1 月 18 日前导出数据并更换邮箱。后续用户注册的 @88 [.] com 邮箱将无法使用，对用户而言，需要依次去各个网站解绑换成",
       "sources": [
@@ -254,14 +330,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1560,
+      "popularityScore": 1440,
       "publishedAt": "2026-12-20T01:30:00.000Z"
     },
     {
       "id": "rss-rss-appinn-f9fc5317b2cd",
       "category": "news",
       "sourceId": "rss-appinn",
-      "rank": 3,
+      "rank": 5,
       "title": "替代 aria2：开源下载工具 Motrix 2.7.1，安全更新、装进群晖/飞牛、安装插件、接入 AI",
       "summary": "今年 8 月，在时隔三年后，老牌开源下载工具 Motrix 发布了 2.0 测试版。带来了重构的界面，还加入了 Server、CLI、插件系统，以及跨设备任务管理能力。当时的版本号还是 2.0.0-b",
       "sources": [
@@ -273,14 +349,14 @@
       ],
       "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
-      "popularityScore": 1620,
+      "popularityScore": 1500,
       "publishedAt": "2026-12-19T13:52:38.000Z"
     },
     {
       "id": "rss-rss-appinn-5605c5ceafb0",
       "category": "news",
       "sourceId": "rss-appinn",
-      "rank": 4,
+      "rank": 6,
       "title": "Immich v4 发布，开源、高性能自托管相册，GitHub 收获 122k 星",
       "summary": "2026年12月18日，就在刚刚，开源、自托管照片管理工具 Immich 迎来了 4.0 大版本更新。距离 3.0 发布刚刚过去5个月。 Immich 是目前非常流行的 Google Photos 替",
       "sources": [
@@ -292,14 +368,14 @@
       ],
       "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
-      "popularityScore": 1560,
+      "popularityScore": 1440,
       "publishedAt": "2026-12-18T15:25:41.000Z"
     },
     {
       "id": "rss-rss-appinn-f5d4ddfceabe",
       "category": "news",
       "sourceId": "rss-appinn",
-      "rank": 5,
+      "rank": 7,
       "title": "圣诞限免：免费获得 DearMob iPhone Manager，一键解决 iPhone 手机存储空间不足问题【Windows/Mac】",
       "summary": "先说一个很多人都经历过的场景：iPhone手机弹出”存储空间不足”，你打开设置一看，照片和视频占了大头。想清理，舍不得删；想备份，iCloud免费只有5GB，升级要按月付费；用",
       "sources": [
@@ -311,14 +387,14 @@
       ],
       "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
-      "popularityScore": 1500,
+      "popularityScore": 1380,
       "publishedAt": "2026-12-18T10:52:09.000Z"
     },
     {
       "id": "rss-rss-appinn-c6d36173e5bd",
       "category": "news",
       "sourceId": "rss-appinn",
-      "rank": 6,
+      "rank": 8,
       "title": "苹果进一步限制中国大陆 Apple 账户转区操作：双向 90 天冷却期",
       "summary": "苹果在 2026 年 12 月 15 日更新了 Apple 账户（原 Apple ID）的转区支持文档，宣布从 2027 年 1 月 21 日起，进一步限制中国大陆 Apple 账户的跨区操作。 如果",
       "sources": [
@@ -330,14 +406,14 @@
       ],
       "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
-      "popularityScore": 1440,
+      "popularityScore": 1320,
       "publishedAt": "2026-12-18T09:08:13.000Z"
     },
     {
       "id": "rss-rss-landian-47fb3140e826",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 5,
+      "rank": 7,
       "title": "[下载] 免费虚拟机软件VMware Workstation Pro 26H2版发布 增加更多系统支持",
       "summary": "#软件下载 博通免费虚拟机软件 VMware Workstation/Fusion Pro 26H2 版发布，新增支持 Windows 11 26H2 和 Fedora Linux 45 版。新版本还修复使用 USB-C 或雷电设备引起的蓝",
       "sources": [
@@ -349,14 +425,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1500,
+      "popularityScore": 1380,
       "publishedAt": "2026-12-18T09:00:11.000Z"
     },
     {
       "id": "rss-rss-appinn-1a0f9b51d069",
       "category": "news",
       "sourceId": "rss-appinn",
-      "rank": 7,
+      "rank": 9,
       "title": "本周赛博领鸡蛋（12.18~12.24）：《沙石镇时光》《The Dark Meadow》",
       "summary": "本周赛博领鸡蛋 Epic 送出 2 款游戏：电脑端可领取《沙石镇时光 / My Time at Sandrock》；手机端可领取《The Dark Meadow》。 《沙石镇时光 / My Time",
       "sources": [
@@ -368,14 +444,14 @@
       ],
       "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
-      "popularityScore": 1380,
+      "popularityScore": 1260,
       "publishedAt": "2026-12-18T08:43:47.000Z"
     },
     {
       "id": "rss-rss-appinn-4701a83610ce",
       "category": "news",
       "sourceId": "rss-appinn",
-      "rank": 8,
+      "rank": 10,
       "title": "10 月埋雷，12 月安全更新失败，微软建议用户重装系统[Windows 11]",
       "summary": "青小蛙表示也是第一次听微软说，建议重装系统的。 12 月 16 日，微软更新了 Windows 11 已知问题公告，确认今年 10 月份的一次系统更新，导致部分用户无法安装 12 月份的安全更新，甚至",
       "sources": [
@@ -387,14 +463,14 @@
       ],
       "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
-      "popularityScore": 1320,
+      "popularityScore": 1200,
       "publishedAt": "2026-12-18T08:02:19.000Z"
     },
     {
       "id": "rss-rss-landian-2be4e5430ac3",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 6,
+      "rank": 8,
       "title": "编程软件OpenCode桌面版放弃Electron 基于Rust重构大幅度提高性能",
       "summary": "#软件资讯 开源 AI 编程工具 OpenCode 桌面版放弃 Electron，使用 Rust 语言重构并大幅度提高性能。开发团队称部分特性性能提高 100 倍 (例如前端界面的首次绘制时间)，内存占用也大幅度下降。100 倍性能提升多少",
       "sources": [
@@ -406,14 +482,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1440,
+      "popularityScore": 1320,
       "publishedAt": "2026-12-18T08:00:00.000Z"
     },
     {
       "id": "rss-rss-landian-7df1eb3b5ff9",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 7,
+      "rank": 9,
       "title": "服务器提供商DMIT将全面下线154.x IP段 如用户未主动更换也将被强制更换",
       "summary": "#云计算 服务器提供商 DMIT 宣布清退所有 154.x IP 段，用户最好提前自行更换 IP，否则系统将为用户切换 IP。众所周知切换 IP 地址是个大事件，网站解析、业务连接、防火墙和白名单配置等都需要调整。如果用户没有主动调整，DM",
       "sources": [
@@ -425,14 +501,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1380,
+      "popularityScore": 1260,
       "publishedAt": "2026-12-18T07:30:00.000Z"
     },
     {
       "id": "rss-rss-landian-f0360c04649e",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 8,
+      "rank": 10,
       "title": "抖音国际版TikTok因成瘾性设计被欧盟重罚19.1亿欧元(约人民币137亿元) 要求停止无限滚动",
       "summary": "#行业资讯 抖音国际版 TikTok 因成瘾性设计被欧盟重罚 19.1 亿欧元，约合人民币 137 亿元。欧盟要求 TikTok 改变产品设计，包括停用无限滚动等关键功能、设置有效的使用休息机制、防止未成年人在夜间刷视频等。TikTok 表",
       "sources": [
@@ -444,14 +520,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1320,
+      "popularityScore": 1200,
       "publishedAt": "2026-12-18T07:00:00.000Z"
     },
     {
       "id": "rss-rss-landian-6c6fe54944d6",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 9,
+      "rank": 11,
       "title": "32GB服务器DDR5内存现货价格较高点下跌38% 但消费级桌面内存无明显变化",
       "summary": "#硬件设备 数据显示服务器使用的 32GB DDR5 RDIMM 内存条现货价格明显回落，较高点下跌 38%，周跌约 12.8%。集邦咨询提供的价格表显示，截至 12 月 7 日数据，该规格内存条平均报价 1,300 多美元，此前高点价格达",
       "sources": [
@@ -463,14 +539,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1260,
+      "popularityScore": 1140,
       "publishedAt": "2026-12-18T06:00:00.000Z"
     },
     {
       "id": "rss-rss-landian-a63663973dc1",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 10,
+      "rank": 12,
       "title": "[已修复] 安全实验室披露以色列间谍软件开发商利用微信零点击漏洞发起攻击",
       "summary": "#安全资讯 公民实验室披露微信零点击漏洞，以色列间谍软件开发商开发完整攻击链用于间谍行动。目前漏洞已经完成修复，所以公民实验室才会发布详细的技术报告。此次事件涉及微信服务器 2 个漏洞和微信安卓版 4 个漏洞，攻击者只需要向目标发送好友申请",
       "sources": [
@@ -482,14 +558,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1200,
+      "popularityScore": 1080,
       "publishedAt": "2026-12-18T05:30:00.000Z"
     },
     {
       "id": "rss-rss-landian-735b0f7e3e95",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 11,
+      "rank": 13,
       "title": "Windows 11更新安装到99%后失败 微软建议用户通过恢复功能重装系统",
       "summary": "#系统资讯 微软确认部分 Windows 11 安装 12 月更新失败，下载失败或安装到 99% 时出现 0x800f081f 错误代码。微软已经通过系统更新提供缓解方案，但如果缓解方案无效，微软建议用户重装系统。用户可以使用系统内置的立即",
       "sources": [
@@ -501,14 +577,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1140,
+      "popularityScore": 1020,
       "publishedAt": "2026-12-18T05:00:00.000Z"
     },
     {
       "id": "rss-rss-landian-cfe0a97c7cff",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 12,
+      "rank": 14,
       "title": "苹果调整中国大陆账户换区规则：转入国区后90天内不得再次换区",
       "summary": "#行业资讯 苹果调整 Apple Account 中国大陆换区规则：外区账号转入国区后 90 天内不得再次换区。此次调整不影响部分用户注册多个区域的账号，在 Apple App Store 里切换账号下载应用。换区指的是苹果账号里的区域 (",
       "sources": [
@@ -520,14 +596,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1080,
+      "popularityScore": 960,
       "publishedAt": "2026-12-18T04:00:00.000Z"
     },
     {
       "id": "rss-rss-landian-c6d93804265c",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 13,
+      "rank": 15,
       "title": "欧盟宣布接受阿里速卖通(AliExpress)整改方案 此前阿里被罚款5.5亿欧元",
       "summary": "#行业资讯 欧盟宣布接受阿里速卖通提交的整改方案，此前速卖通因违反数字服务法案，被欧盟罚款 5.5 亿欧元约合人民币 42.48 亿元。根据整改措施，速卖通将投入充足的人力资源识别平台上的违法商品、执行商家处罚政策、防止违规商家反复上架违规",
       "sources": [
@@ -539,14 +615,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1020,
+      "popularityScore": 900,
       "publishedAt": "2026-12-18T03:30:00.000Z"
     },
     {
       "id": "rss-rss-landian-0b049d3927b2",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 14,
+      "rank": 16,
       "title": "自托管相册服务Immich发布3.4.3安全更新 上传特制文件可能触发远程代码执行",
       "summary": "#软件资讯 开源自托管照片库应用 Immich 发布 3.4.3 安全更新修复远程代码执行漏洞。Immich 也使用 ExifTool 读取照片和视频的元数据，漏洞位于 ExifTool 组件中。攻击者可以上传特制恶意照片触发漏洞，严重时可",
       "sources": [
@@ -558,14 +634,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 960,
+      "popularityScore": 840,
       "publishedAt": "2026-12-18T03:00:00.000Z"
     },
     {
       "id": "rss-rss-landian-ecf9e71899b3",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 15,
+      "rank": 17,
       "title": "越来越多的OEM使用回收内存：预计明年会有5000万台新手机使用翻新芯片",
       "summary": "#手机数码 每 20 台新出售的智能手机里，就有 1 台使用回收并翻新的内存和存储芯片。市场研究机构 Counterpoint Research 称，2027 年全球约有 5000 万台新智能手机采用回收的存储芯片。使用回收芯片并非从明年开",
       "sources": [
@@ -577,84 +653,8 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 900,
-      "publishedAt": "2026-12-18T02:30:00.000Z"
-    },
-    {
-      "id": "rss-rss-landian-a5af3e0bf21c",
-      "category": "news",
-      "sourceId": "rss-landian",
-      "rank": 16,
-      "title": "百度文心智能体平台将在12月31日停服 用户需提前备份和提现",
-      "summary": "#网站应用 百度宣布关停文心智能体平台，该平台将在 12 月 31 日 0 时起关停，所有智能体和工作流都将无法使用。使用文心智能体平台的用户，应当尽早备份自己的智能体、工作流、数据和知识库等。依赖文心智能体平台处理业务或向用户提供服务的开",
-      "sources": [
-        {
-          "id": "rss-landian",
-          "name": "蓝点网",
-          "url": "https://www.landian.news/archives/156147.html"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/landian.png",
-      "sourceType": "rss",
-      "popularityScore": 840,
-      "publishedAt": "2026-12-18T02:00:00.000Z"
-    },
-    {
-      "id": "rss-rss-landian-19b12106b10e",
-      "category": "news",
-      "sourceId": "rss-landian",
-      "rank": 17,
-      "title": "A社推出Claude快捷登录功能 可一键登录其他网站和应用 但...你敢用吗？",
-      "summary": "#人工智能 A 社推出 Claude 快捷登录功能，方便 Claude 用户快捷登录其他网站或应用，但... 你敢用吗？快捷登录确实非常方便，无需单独在网站注册、收验证码、设置密码等。风险在于若上游账号被封，用户可能就无法登录了，到时候还得",
-      "sources": [
-        {
-          "id": "rss-landian",
-          "name": "蓝点网",
-          "url": "https://www.landian.news/archives/156146.html"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/landian.png",
-      "sourceType": "rss",
       "popularityScore": 780,
-      "publishedAt": "2026-12-18T01:30:00.000Z"
-    },
-    {
-      "id": "rss-rss-appinn-826f5b815842",
-      "category": "news",
-      "sourceId": "rss-appinn",
-      "rank": 9,
-      "title": "自建相册 Immich 紧急安全更新：上传图片可能触发远程代码执行漏洞",
-      "summary": "2026 年 12 月 16 日，开源、自托管照片管理工具 Immich 发布了 v3.4.3 版本，修复了一个严重的远程代码执行（RCE）漏洞。开发者在更新公告中明确敦促用户尽快升级。 如果你在 N",
-      "sources": [
-        {
-          "id": "rss-appinn",
-          "name": "小众软件推荐",
-          "url": "https://www.appinn.com/immich-3-4-3-rce-security-update/"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/appinn.png",
-      "sourceType": "rss",
-      "popularityScore": 1260,
-      "publishedAt": "2026-12-17T09:22:56.000Z"
-    },
-    {
-      "id": "rss-rss-appinn-88fe5b801ec3",
-      "category": "news",
-      "sourceId": "rss-appinn",
-      "rank": 10,
-      "title": "Typora 2.0 Beta 开放下载，未来还将支持 iOS 和 Android",
-      "summary": "知名的所见即所得 Markdown 编辑器 Typora 意外开放 2.0 测试版下载，目前版本为 v2.0.0-beta5，支持 Windows、macOS 和 Linux。@Appinn 在新版下",
-      "sources": [
-        {
-          "id": "rss-appinn",
-          "name": "小众软件推荐",
-          "url": "https://www.appinn.com/typora-2-0-beta-5-download/"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/appinn.png",
-      "sourceType": "rss",
-      "popularityScore": 1200,
-      "publishedAt": "2026-12-17T08:21:41.000Z"
+      "publishedAt": "2026-12-18T02:30:00.000Z"
     },
     {
       "id": "rss-rss-iplaysoft-28171980fe52",
