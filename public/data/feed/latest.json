@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T05:24:59.219Z",
+  "updatedAt": "2026-12-20T06:17:24.838Z",
   "archives": [],
   "items": [
     {
@@ -21,7 +21,7 @@
       "sourceType": "hotrank",
       "heatLabel": "15 赞 · 2 评",
       "popularityScore": 740,
-      "publishedAt": "2026-12-20T05:25:02.635Z"
+      "publishedAt": "2026-12-20T06:17:27.238Z"
     },
     {
       "id": "src-sspai-6d3fd4769618",
@@ -41,7 +41,7 @@
       "sourceType": "hotrank",
       "heatLabel": "16 赞 · 6 评",
       "popularityScore": 900,
-      "publishedAt": "2026-12-20T05:25:02.635Z"
+      "publishedAt": "2026-12-20T06:17:27.238Z"
     },
     {
       "id": "src-sspai-e76577ad89ee",
@@ -61,7 +61,7 @@
       "sourceType": "hotrank",
       "heatLabel": "17 赞 · 19 评",
       "popularityScore": 1420,
-      "publishedAt": "2026-12-20T05:25:02.635Z"
+      "publishedAt": "2026-12-20T06:17:27.238Z"
     },
     {
       "id": "src-sspai-7f6221647e4c",
@@ -81,7 +81,7 @@
       "sourceType": "hotrank",
       "heatLabel": "10 赞 · 1 评",
       "popularityScore": 540,
-      "publishedAt": "2026-12-20T05:25:02.635Z"
+      "publishedAt": "2026-12-20T06:17:27.238Z"
     },
     {
       "id": "src-sspai-786954114c00",
@@ -101,7 +101,7 @@
       "sourceType": "hotrank",
       "heatLabel": "17 赞 · 6 评",
       "popularityScore": 860,
-      "publishedAt": "2026-12-20T05:25:02.635Z"
+      "publishedAt": "2026-12-20T06:17:27.238Z"
     },
     {
       "id": "src-sspai-455f98909c17",
@@ -121,7 +121,7 @@
       "sourceType": "hotrank",
       "heatLabel": "34 赞 · 13 评",
       "popularityScore": 1460,
-      "publishedAt": "2026-12-20T05:25:02.635Z"
+      "publishedAt": "2026-12-20T06:17:27.238Z"
     },
     {
       "id": "src-sspai-f12168723240",
@@ -141,7 +141,26 @@
       "sourceType": "hotrank",
       "heatLabel": "5 赞 · 3 评",
       "popularityScore": 460,
-      "publishedAt": "2026-12-20T05:25:02.635Z"
+      "publishedAt": "2026-12-20T06:17:27.238Z"
+    },
+    {
+      "id": "rss-rss-landian-7c6c8e296bbc",
+      "category": "news",
+      "sourceId": "rss-landian",
+      "rank": 1,
+      "title": "免费试用不消耗额度：ChatGPT Skydive电脑操作现已支持Plus订阅 每周1小时",
+      "summary": "#人工智能 限时福利：OpenAI 向 ChatGPT Plus 用户推出 Skydive，每周可免费使用 1 小时，不占用 Codex 额度。此次活动截至 2027 年 1 月 3 日凌晨 2 点，到期后将无法使用，不需升级 ChatGP",
+      "sources": [
+        {
+          "id": "rss-landian",
+          "name": "蓝点网",
+          "url": "https://www.landian.news/archives/156298.html"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/landian.png",
+      "sourceType": "rss",
+      "popularityScore": 1740,
+      "publishedAt": "2026-12-20T05:30:00.000Z"
     },
     {
       "id": "rss-rss-appinn-24c901f7f28b",
@@ -166,7 +185,7 @@
       "id": "rss-rss-landian-ecf77b4bb3fe",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 1,
+      "rank": 2,
       "title": "Gemini Helium等模型命名被网友吐槽 谷歌承诺将改进命名提高辨识度",
       "summary": "#人工智能 Gemini Helium (氦) 等模型命名被网友吐槽，谷歌承诺将改进命名机制提高辨识度。谷歌最新推出的模型是 Gemini Helium，用于接替 Gemini 4 Hydrogen (氢)。谷歌还将名称中的 4 删除，称这",
       "sources": [
@@ -178,7 +197,7 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1740,
+      "popularityScore": 1680,
       "publishedAt": "2026-12-20T03:30:00.000Z"
     },
     {
@@ -204,7 +223,7 @@
       "id": "rss-rss-landian-a2a8b307a4a6",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 2,
+      "rank": 3,
       "title": "助力开发者：Grok Build云端智能体新增macOS虚拟机 Linux则支持安卓模拟器",
       "summary": "#人工智能 Grok Build 新增云端 macOS 虚拟机，可以运行 Xcode 和 iOS 模拟器开发应用。该功能相当于为智能体分配独立的 macOS 虚拟机，智能体可以在虚拟机中完成开发和调试任务。Grok Build Linux ",
       "sources": [
@@ -216,14 +235,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1680,
+      "popularityScore": 1620,
       "publishedAt": "2026-12-20T02:30:00.000Z"
     },
     {
       "id": "rss-rss-landian-3c7cd1a758a0",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 3,
+      "rank": 4,
       "title": "曾宣传终身享用的88.com完美邮箱将在1月停止运营 未明确给出退款或补偿说明",
       "summary": "#行业资讯 曾以吉祥域名为卖点、宣传靓号一次购买终身享用的 88 完美邮箱宣布停服，用户需在 2027 年 1 月 18 日前导出数据并更换邮箱。后续用户注册的 @88 [.] com 邮箱将无法使用，对用户而言，需要依次去各个网站解绑换成",
       "sources": [
@@ -235,7 +254,7 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1620,
+      "popularityScore": 1560,
       "publishedAt": "2026-12-20T01:30:00.000Z"
     },
     {
@@ -318,7 +337,7 @@
       "id": "rss-rss-landian-47fb3140e826",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 4,
+      "rank": 5,
       "title": "[下载] 免费虚拟机软件VMware Workstation Pro 26H2版发布 增加更多系统支持",
       "summary": "#软件下载 博通免费虚拟机软件 VMware Workstation/Fusion Pro 26H2 版发布，新增支持 Windows 11 26H2 和 Fedora Linux 45 版。新版本还修复使用 USB-C 或雷电设备引起的蓝",
       "sources": [
@@ -330,7 +349,7 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1560,
+      "popularityScore": 1500,
       "publishedAt": "2026-12-18T09:00:11.000Z"
     },
     {
@@ -375,7 +394,7 @@
       "id": "rss-rss-landian-2be4e5430ac3",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 5,
+      "rank": 6,
       "title": "编程软件OpenCode桌面版放弃Electron 基于Rust重构大幅度提高性能",
       "summary": "#软件资讯 开源 AI 编程工具 OpenCode 桌面版放弃 Electron，使用 Rust 语言重构并大幅度提高性能。开发团队称部分特性性能提高 100 倍 (例如前端界面的首次绘制时间)，内存占用也大幅度下降。100 倍性能提升多少",
       "sources": [
@@ -387,14 +406,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1500,
+      "popularityScore": 1440,
       "publishedAt": "2026-12-18T08:00:00.000Z"
     },
     {
       "id": "rss-rss-landian-7df1eb3b5ff9",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 6,
+      "rank": 7,
       "title": "服务器提供商DMIT将全面下线154.x IP段 如用户未主动更换也将被强制更换",
       "summary": "#云计算 服务器提供商 DMIT 宣布清退所有 154.x IP 段，用户最好提前自行更换 IP，否则系统将为用户切换 IP。众所周知切换 IP 地址是个大事件，网站解析、业务连接、防火墙和白名单配置等都需要调整。如果用户没有主动调整，DM",
       "sources": [
@@ -406,14 +425,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1440,
+      "popularityScore": 1380,
       "publishedAt": "2026-12-18T07:30:00.000Z"
     },
     {
       "id": "rss-rss-landian-f0360c04649e",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 7,
+      "rank": 8,
       "title": "抖音国际版TikTok因成瘾性设计被欧盟重罚19.1亿欧元(约人民币137亿元) 要求停止无限滚动",
       "summary": "#行业资讯 抖音国际版 TikTok 因成瘾性设计被欧盟重罚 19.1 亿欧元，约合人民币 137 亿元。欧盟要求 TikTok 改变产品设计，包括停用无限滚动等关键功能、设置有效的使用休息机制、防止未成年人在夜间刷视频等。TikTok 表",
       "sources": [
@@ -425,14 +444,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1380,
+      "popularityScore": 1320,
       "publishedAt": "2026-12-18T07:00:00.000Z"
     },
     {
       "id": "rss-rss-landian-6c6fe54944d6",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 8,
+      "rank": 9,
       "title": "32GB服务器DDR5内存现货价格较高点下跌38% 但消费级桌面内存无明显变化",
       "summary": "#硬件设备 数据显示服务器使用的 32GB DDR5 RDIMM 内存条现货价格明显回落，较高点下跌 38%，周跌约 12.8%。集邦咨询提供的价格表显示，截至 12 月 7 日数据，该规格内存条平均报价 1,300 多美元，此前高点价格达",
       "sources": [
@@ -444,14 +463,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1320,
+      "popularityScore": 1260,
       "publishedAt": "2026-12-18T06:00:00.000Z"
     },
     {
       "id": "rss-rss-landian-a63663973dc1",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 9,
+      "rank": 10,
       "title": "[已修复] 安全实验室披露以色列间谍软件开发商利用微信零点击漏洞发起攻击",
       "summary": "#安全资讯 公民实验室披露微信零点击漏洞，以色列间谍软件开发商开发完整攻击链用于间谍行动。目前漏洞已经完成修复，所以公民实验室才会发布详细的技术报告。此次事件涉及微信服务器 2 个漏洞和微信安卓版 4 个漏洞，攻击者只需要向目标发送好友申请",
       "sources": [
@@ -463,14 +482,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1260,
+      "popularityScore": 1200,
       "publishedAt": "2026-12-18T05:30:00.000Z"
     },
     {
       "id": "rss-rss-landian-735b0f7e3e95",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 10,
+      "rank": 11,
       "title": "Windows 11更新安装到99%后失败 微软建议用户通过恢复功能重装系统",
       "summary": "#系统资讯 微软确认部分 Windows 11 安装 12 月更新失败，下载失败或安装到 99% 时出现 0x800f081f 错误代码。微软已经通过系统更新提供缓解方案，但如果缓解方案无效，微软建议用户重装系统。用户可以使用系统内置的立即",
       "sources": [
@@ -482,14 +501,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1200,
+      "popularityScore": 1140,
       "publishedAt": "2026-12-18T05:00:00.000Z"
     },
     {
       "id": "rss-rss-landian-cfe0a97c7cff",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 11,
+      "rank": 12,
       "title": "苹果调整中国大陆账户换区规则：转入国区后90天内不得再次换区",
       "summary": "#行业资讯 苹果调整 Apple Account 中国大陆换区规则：外区账号转入国区后 90 天内不得再次换区。此次调整不影响部分用户注册多个区域的账号，在 Apple App Store 里切换账号下载应用。换区指的是苹果账号里的区域 (",
       "sources": [
@@ -501,14 +520,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1140,
+      "popularityScore": 1080,
       "publishedAt": "2026-12-18T04:00:00.000Z"
     },
     {
       "id": "rss-rss-landian-c6d93804265c",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 12,
+      "rank": 13,
       "title": "欧盟宣布接受阿里速卖通(AliExpress)整改方案 此前阿里被罚款5.5亿欧元",
       "summary": "#行业资讯 欧盟宣布接受阿里速卖通提交的整改方案，此前速卖通因违反数字服务法案，被欧盟罚款 5.5 亿欧元约合人民币 42.48 亿元。根据整改措施，速卖通将投入充足的人力资源识别平台上的违法商品、执行商家处罚政策、防止违规商家反复上架违规",
       "sources": [
@@ -520,14 +539,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1080,
+      "popularityScore": 1020,
       "publishedAt": "2026-12-18T03:30:00.000Z"
     },
     {
       "id": "rss-rss-landian-0b049d3927b2",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 13,
+      "rank": 14,
       "title": "自托管相册服务Immich发布3.4.3安全更新 上传特制文件可能触发远程代码执行",
       "summary": "#软件资讯 开源自托管照片库应用 Immich 发布 3.4.3 安全更新修复远程代码执行漏洞。Immich 也使用 ExifTool 读取照片和视频的元数据，漏洞位于 ExifTool 组件中。攻击者可以上传特制恶意照片触发漏洞，严重时可",
       "sources": [
@@ -539,14 +558,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 1020,
+      "popularityScore": 960,
       "publishedAt": "2026-12-18T03:00:00.000Z"
     },
     {
       "id": "rss-rss-landian-ecf9e71899b3",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 14,
+      "rank": 15,
       "title": "越来越多的OEM使用回收内存：预计明年会有5000万台新手机使用翻新芯片",
       "summary": "#手机数码 每 20 台新出售的智能手机里，就有 1 台使用回收并翻新的内存和存储芯片。市场研究机构 Counterpoint Research 称，2027 年全球约有 5000 万台新智能手机采用回收的存储芯片。使用回收芯片并非从明年开",
       "sources": [
@@ -558,14 +577,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 960,
+      "popularityScore": 900,
       "publishedAt": "2026-12-18T02:30:00.000Z"
     },
     {
       "id": "rss-rss-landian-a5af3e0bf21c",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 15,
+      "rank": 16,
       "title": "百度文心智能体平台将在12月31日停服 用户需提前备份和提现",
       "summary": "#网站应用 百度宣布关停文心智能体平台，该平台将在 12 月 31 日 0 时起关停，所有智能体和工作流都将无法使用。使用文心智能体平台的用户，应当尽早备份自己的智能体、工作流、数据和知识库等。依赖文心智能体平台处理业务或向用户提供服务的开",
       "sources": [
@@ -577,14 +596,14 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 900,
+      "popularityScore": 840,
       "publishedAt": "2026-12-18T02:00:00.000Z"
     },
     {
       "id": "rss-rss-landian-19b12106b10e",
       "category": "news",
       "sourceId": "rss-landian",
-      "rank": 16,
+      "rank": 17,
       "title": "A社推出Claude快捷登录功能 可一键登录其他网站和应用 但...你敢用吗？",
       "summary": "#人工智能 A 社推出 Claude 快捷登录功能，方便 Claude 用户快捷登录其他网站或应用，但... 你敢用吗？快捷登录确实非常方便，无需单独在网站注册、收验证码、设置密码等。风险在于若上游账号被封，用户可能就无法登录了，到时候还得",
       "sources": [
@@ -596,27 +615,8 @@
       ],
       "sourceAvatar": "/icons/sources/landian.png",
       "sourceType": "rss",
-      "popularityScore": 840,
-      "publishedAt": "2026-12-18T01:30:00.000Z"
-    },
-    {
-      "id": "rss-rss-landian-36c2777d9633",
-      "category": "news",
-      "sourceId": "rss-landian",
-      "rank": 17,
-      "title": "谷歌继续加强反爬虫策略：未登录用户只能查看3页搜索结果 之后必须登录",
-      "summary": "#行业资讯 谷歌搜索继续加强反 AI 和反爬虫滥用：未登录用户只能查看关键词搜索结果前 3 页。若用户想要查看第 4 页及之后的搜索结果，必须先登录账户，不过具体能看几页也取决于谷歌服务器的风控。此前谷歌也加密搜索结果中的链接，使用 /go",
-      "sources": [
-        {
-          "id": "rss-landian",
-          "name": "蓝点网",
-          "url": "https://www.landian.news/archives/156145.html"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/landian.png",
-      "sourceType": "rss",
       "popularityScore": 780,
-      "publishedAt": "2026-12-18T01:00:00.000Z"
+      "publishedAt": "2026-12-18T01:30:00.000Z"
     },
     {
       "id": "rss-rss-appinn-826f5b815842",

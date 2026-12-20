@@ -1,13 +1,108 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T05:24:59.219Z",
+  "updatedAt": "2026-12-20T06:17:24.838Z",
   "sourceId": "src-36kr",
   "items": [
+    {
+      "id": "src-36kr-c62a243176b4",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 1,
+      "title": "蔚来李斌：有信心实现全年Non-GAAP盈利",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4120105164148737?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 3100,
+      "publishedAt": "2026-12-20T06:17:29.688Z"
+    },
+    {
+      "id": "src-36kr-2f2bc6a3afa6",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 2,
+      "title": "韩文秀：2027年财政政策要从量和质两方面更好发力",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4120103240192260?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 3000,
+      "publishedAt": "2026-12-20T06:17:29.688Z"
+    },
+    {
+      "id": "src-36kr-6c468e701157",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 3,
+      "title": "韩文秀：关注就业结构性矛盾 加强对人工智能就业影响监测应对",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4120102555111688?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 2900,
+      "publishedAt": "2026-12-20T06:17:29.688Z"
+    },
+    {
+      "id": "src-36kr-e8ff4c471ce7",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 4,
+      "title": "韩文秀：要扎实有序化解地方政府债务风险",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4120101744070912?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 2800,
+      "publishedAt": "2026-12-20T06:17:29.688Z"
+    },
+    {
+      "id": "src-36kr-85161741b8e8",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 5,
+      "title": "明年国家将适当提高城乡居民基础养老金和退休人员基本养老金",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4120100989505795?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 2700,
+      "publishedAt": "2026-12-20T06:17:29.688Z"
+    },
     {
       "id": "src-36kr-b5d7dd05ed4e",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 1,
+      "rank": 6,
       "title": "OpenAI论文声称证明BSD猜想核心命题，覆盖所有秩情形",
       "summary": "",
       "sources": [
@@ -19,14 +114,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 3100,
-      "publishedAt": "2026-12-20T05:25:03.716Z"
+      "popularityScore": 2600,
+      "publishedAt": "2026-12-20T06:17:29.688Z"
     },
     {
       "id": "src-36kr-ebd89e4e1d5e",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 2,
+      "rank": 7,
       "title": "苹果CEO称AI应以人为中心，帮助用户拓展创造力",
       "summary": "",
       "sources": [
@@ -38,14 +133,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 3000,
-      "publishedAt": "2026-12-20T05:25:03.716Z"
+      "popularityScore": 2500,
+      "publishedAt": "2026-12-20T06:17:29.688Z"
     },
     {
       "id": "src-36kr-b1eefcc88d8a",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 3,
+      "rank": 8,
       "title": "恒瑞医药于12月18日斥资约1211.97万元回购26.66万股A股",
       "summary": "",
       "sources": [
@@ -57,14 +152,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2900,
-      "publishedAt": "2026-12-20T05:25:03.716Z"
+      "popularityScore": 2400,
+      "publishedAt": "2026-12-20T06:17:29.688Z"
     },
     {
       "id": "src-36kr-c36a7e61d8d0",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 4,
+      "rank": 9,
       "title": "泡泡玛特于12月18日斥资3994.3万港元回购29万股",
       "summary": "",
       "sources": [
@@ -76,14 +171,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2800,
-      "publishedAt": "2026-12-20T05:25:03.716Z"
+      "popularityScore": 2300,
+      "publishedAt": "2026-12-20T06:17:29.688Z"
     },
     {
       "id": "src-36kr-29f698f37672",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 5,
+      "rank": 10,
       "title": "蔚来李斌回应智驾收费话题：本质是一种商业决策和商业取舍",
       "summary": "",
       "sources": [
@@ -95,14 +190,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2700,
-      "publishedAt": "2026-12-20T05:25:03.716Z"
+      "popularityScore": 2200,
+      "publishedAt": "2026-12-20T06:17:29.688Z"
     },
     {
       "id": "src-36kr-ff084486131d",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 6,
+      "rank": 11,
       "title": "苹果CEO特努斯：不会急于调整战略 iPhone的发展远未到尽头",
       "summary": "",
       "sources": [
@@ -114,14 +209,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2600,
-      "publishedAt": "2026-12-20T05:25:03.716Z"
+      "popularityScore": 2100,
+      "publishedAt": "2026-12-20T06:17:29.688Z"
     },
     {
       "id": "src-36kr-16e57500420a",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 7,
+      "rank": 12,
       "title": "机构：中国AI核心产业规模将达2.1万亿元",
       "summary": "",
       "sources": [
@@ -133,14 +228,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2500,
-      "publishedAt": "2026-12-20T05:25:03.716Z"
+      "popularityScore": 2000,
+      "publishedAt": "2026-12-20T06:17:29.688Z"
     },
     {
       "id": "src-36kr-7c4b8ff87e69",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 8,
+      "rank": 13,
       "title": "比亚迪李云飞：Ti7将于明年2月中旬在澳洲上市",
       "summary": "",
       "sources": [
@@ -152,14 +247,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2400,
-      "publishedAt": "2026-12-20T05:25:03.716Z"
+      "popularityScore": 1900,
+      "publishedAt": "2026-12-20T06:17:29.688Z"
     },
     {
       "id": "src-36kr-3e9bc1e0898a",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 9,
+      "rank": 14,
       "title": "正牌官网也会藏“毒”？国家安全部提示",
       "summary": "",
       "sources": [
@@ -171,14 +266,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2300,
-      "publishedAt": "2026-12-20T05:25:03.716Z"
+      "popularityScore": 1800,
+      "publishedAt": "2026-12-20T06:17:29.688Z"
     },
     {
       "id": "src-36kr-f84a0114ae46",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 10,
+      "rank": 15,
       "title": "三次中止审核后植物医生撤回主板IPO申请，启动上市至今已近10年",
       "summary": "",
       "sources": [
@@ -190,14 +285,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2200,
-      "publishedAt": "2026-12-20T05:25:03.716Z"
+      "popularityScore": 1700,
+      "publishedAt": "2026-12-20T06:17:29.688Z"
     },
     {
       "id": "src-36kr-221d8a154479",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 11,
+      "rank": 16,
       "title": "近一周76只个股获机构调研 机器人概念股、千亿市值AI硬件龙头均获调研",
       "summary": "",
       "sources": [
@@ -209,14 +304,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2100,
-      "publishedAt": "2026-12-20T05:25:03.716Z"
+      "popularityScore": 1600,
+      "publishedAt": "2026-12-20T06:17:29.688Z"
     },
     {
       "id": "src-36kr-2750a75db29f",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 12,
+      "rank": 17,
       "title": "美国在线券商罗宾汉将智能体交易功能接入ChatGPT、Grok等平台",
       "summary": "",
       "sources": [
@@ -228,14 +323,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 1900,
-      "publishedAt": "2026-12-20T05:25:03.716Z"
+      "popularityScore": 1400,
+      "publishedAt": "2026-12-20T06:17:29.688Z"
     },
     {
       "id": "src-36kr-43d32a5a4cab",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 13,
+      "rank": 18,
       "title": "Claude iOS应用部分用户无法通过苹果账号登录",
       "summary": "",
       "sources": [
@@ -247,14 +342,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 1800,
-      "publishedAt": "2026-12-20T05:25:03.716Z"
+      "popularityScore": 1300,
+      "publishedAt": "2026-12-20T06:17:29.688Z"
     },
     {
       "id": "src-36kr-6c70baed3270",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 14,
+      "rank": 19,
       "title": "《复仇者联盟5》票房突破7亿",
       "summary": "",
       "sources": [
@@ -266,103 +361,8 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 1700,
-      "publishedAt": "2026-12-20T05:25:03.716Z"
-    },
-    {
-      "id": "src-36kr-cc6cd98ddaa5",
-      "category": "news",
-      "sourceId": "src-36kr",
-      "rank": 15,
-      "title": "国家级物流大数据平台“物流有数”发布",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-36kr",
-          "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4118921646526466?f=rss"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/36kr.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 1600,
-      "publishedAt": "2026-12-20T05:25:03.716Z"
-    },
-    {
-      "id": "src-36kr-e523e794eda6",
-      "category": "news",
-      "sourceId": "src-36kr",
-      "rank": 16,
-      "title": "本田在美国召回1634辆摩托车",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-36kr",
-          "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4118919836487688?f=rss"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/36kr.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 1500,
-      "publishedAt": "2026-12-20T05:25:03.716Z"
-    },
-    {
-      "id": "src-36kr-c95cc177fdef",
-      "category": "news",
-      "sourceId": "src-36kr",
-      "rank": 17,
-      "title": "贵州茅台：把市场稳定作为2027年工作的重中之重，保持渠道低库存、动销顺畅的良性态势",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-36kr",
-          "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4118878674882566?f=rss"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/36kr.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 1400,
-      "publishedAt": "2026-12-20T05:25:03.716Z"
-    },
-    {
-      "id": "src-36kr-c6bc7d816689",
-      "category": "news",
-      "sourceId": "src-36kr",
-      "rank": 18,
-      "title": "纳斯达克100指数年度调整下周一生效：Anthropic、通用汽车等5家公司获纳入",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-36kr",
-          "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4118780136542217?f=rss"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/36kr.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 1300,
-      "publishedAt": "2026-12-20T05:25:03.716Z"
-    },
-    {
-      "id": "src-36kr-9fbb3aa0705b",
-      "category": "news",
-      "sourceId": "src-36kr",
-      "rank": 19,
-      "title": "金饰克价微跌，周生生克价1110元",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-36kr",
-          "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4118772622856454?f=rss"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/36kr.svg",
-      "sourceType": "hotrank",
       "popularityScore": 1200,
-      "publishedAt": "2026-12-20T05:25:03.716Z"
+      "publishedAt": "2026-12-20T06:17:29.688Z"
     },
     {
       "id": "src-36kr-665a902abc0f",
@@ -381,7 +381,7 @@
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 1100,
-      "publishedAt": "2026-12-20T05:25:03.716Z"
+      "publishedAt": "2026-12-20T06:17:29.688Z"
     }
   ]
 }
