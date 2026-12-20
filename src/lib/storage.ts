@@ -16,6 +16,7 @@ export const STORAGE_KEYS = {
   favorites: 'nw:favorites:v3',
   prefs: 'nw:prefs:v3',
   customSources: 'nw:custom-sources:v3',
+  hiddenFeed: 'nw:hidden-feed:v1',
   legacyFavoritesV2: 'nw:favorites:v2',
   legacyPrefsV2: 'nw:prefs:v2',
   legacyCustomSourcesV2: 'nw:custom-sources:v2'
@@ -88,6 +89,7 @@ export function getDefaultPrefs(): UserPrefs {
     },
     mirror: {
       enabled: false,
+      mode: 'auto',
       activeMirrorId: 'ghfast',
       customPrefix: ''
     },
@@ -445,6 +447,7 @@ export function getPrefs(): UserPrefs {
     },
     mirror: {
       enabled: typeof mRaw.enabled === 'boolean' ? mRaw.enabled : defaults.mirror.enabled,
+      mode: mRaw.mode === 'manual' ? 'manual' : 'auto',
       activeMirrorId:
         typeof mRaw.activeMirrorId === 'string' && mRaw.activeMirrorId
           ? mRaw.activeMirrorId
@@ -532,6 +535,15 @@ function normalizeCustomSource(raw: unknown): CustomSource | null {
   };
 }
 
+function isTelegramUrl(rawUrl: string): boolean {
+  try {
+    const host = new URL(rawUrl).hostname.toLowerCase();
+    return host === 't.me' || host === 'telegram.me' || host === 'telegram.dog';
+  } catch {
+    return false;
+  }
+}
+
 export function getCustomSources(): CustomSource[] {
   let raw = readJson<unknown>(STORAGE_KEYS.customSources, null);
   if (!Array.isArray(raw)) {
@@ -541,7 +553,7 @@ export function getCustomSources(): CustomSource[] {
   if (!Array.isArray(raw)) return [];
   return raw
     .map(normalizeCustomSource)
-    .filter((item): item is CustomSource => item !== null);
+    .filter((item): item is CustomSource => item !== null && item.kind !== 'telegram' && !isTelegramUrl(item.url));
 }
 
 export function addCustomSource(
@@ -554,6 +566,12 @@ export function addCustomSource(
   }
   if (!isSafeHttpsUrl(trimmed)) {
     return { ok: false, error: '只允许添加 https:// 开头的安全源地址' };
+  }
+  if (isTelegramUrl(trimmed) || opts?.kind === 'telegram') {
+    return {
+      ok: false,
+      error: '已取消自填 TG 频道功能（网页跨域无法抓取软件地址），请直接使用下方预置频道入口'
+    };
   }
 
   const detected = detectCustomSourceKind(trimmed);
@@ -588,6 +606,30 @@ export function updateCustomSourceName(id: string, name: string): void {
 export function removeCustomSource(id: string): void {
   const next = getCustomSources().filter((s) => s.id !== id);
   writeJson(STORAGE_KEYS.customSources, next);
+}
+
+export function getHiddenFeedIds(): string[] {
+  const raw = readJson<unknown>(STORAGE_KEYS.hiddenFeed, []);
+  if (!Array.isArray(raw)) return [];
+  return raw.filter((id): id is string => typeof id === 'string' && id.trim().length > 0);
+}
+
+export function hideFeedItem(id: string): string[] {
+  const clean = id.trim();
+  if (!clean) return getHiddenFeedIds();
+  const next = [clean, ...getHiddenFeedIds().filter((x) => x !== clean)].slice(0, 300);
+  writeJson(STORAGE_KEYS.hiddenFeed, next);
+  return next;
+}
+
+export function unhideFeedItem(id: string): string[] {
+  const next = getHiddenFeedIds().filter((x) => x !== id);
+  writeJson(STORAGE_KEYS.hiddenFeed, next);
+  return next;
+}
+
+export function clearHiddenFeedIds(): void {
+  writeJson(STORAGE_KEYS.hiddenFeed, []);
 }
 
 export function exportBackupJson(): ExportPayloadV3 {

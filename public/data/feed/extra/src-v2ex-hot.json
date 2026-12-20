@@ -1,34 +1,13 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T00:56:13.267Z",
+  "updatedAt": "2026-12-20T03:37:33.992Z",
   "sourceId": "src-v2ex-hot",
   "items": [
-    {
-      "id": "v2ex-hot-1265858",
-      "category": "news",
-      "sourceId": "src-v2ex-hot",
-      "rank": 1,
-      "title": "NativeWarden，一个开源的跨平台 Bitwarden 原生桌面客户端",
-      "summary": "NativeWarden 是一个开源的跨平台 Bitwarden 原生桌面客户端，兼容 Bitwarden 官方服务与自建 Vaultwarden，支持 Passkey 和 SSH Agent。 那么我们是怎么做到既要跨平台，又要真原生的呢",
-      "detail": "NativeWarden 是一个开源的跨平台 Bitwarden 原生桌面客户端，兼容 Bitwarden 官方服务与自建 Vaultwarden，支持 Passkey 和 SSH Agent。 那么我们是怎么做到既要跨平台，又要真原生的呢？ 答案当然是用每个平台的原生技术栈分别写一遍啦（笑）。 macOS 版用 Swift 和 AppKit，Windows 版用 C++ 和 WinUI 3。界面上也尽量贴合各自系统的设计规范，不强求所有平台长得一模一样；各平台共用的核心逻辑则统一用 Rust 实现。 除了界面，我们也尽量接入了各平台的系统特性：macOS 上支持系统级 AutoFill，以及 Touch ID 和 Apple Watch 解锁；Windows 上则支持 Windows Hello 解锁。 另外，我们也做了配套的浏览器扩展。以防你不知道，浏览器扩展往往是拖慢网页加载的元凶，装得越多越明显。Bitwarden 官方扩展基本相当于在浏览器里塞了一个全量客户端；而 NativeWarden 的扩展非常轻量，本身不负责解密密码库，只和本地桌面端通信，把解密交给原生客户端来做。根据我们的 benchmark，启用 NativeWarden 扩展后的页面加载速度与裸浏览器相比，差距基本在误差噪声之内；而官方扩展则会在一定程度上拖慢页面加载。 应用还附带了 nw 命令行工具，方便接入终端工作流。 项目地址：https://github.com/hronro/nativewarden 顺便预告一下，Linux 支持也在计划中，稍后会发布。",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265858"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "41 评",
-      "popularityScore": 1425,
-      "publishedAt": "2026-12-19T02:25:17.000Z"
-    },
     {
       "id": "v2ex-hot-1265888",
       "category": "news",
       "sourceId": "src-v2ex-hot",
-      "rank": 2,
+      "rank": 1,
       "title": "@88.com 完美邮箱即将停止运营",
       "summary": "自 2027 年 1 月 18 日 24:00 起，88 完美邮箱产品与服务将正式停止运营。 在 2027 年 1 月 18 日 24:00 前，用户可登录您的邮件或网盘，自行留存邮件、附件、通讯录、网盘文件等数据 官方公告：https:/",
       "detail": "自 2027 年 1 月 18 日 24:00 起，88 完美邮箱产品与服务将正式停止运营。 在 2027 年 1 月 18 日 24:00 前，用户可登录您的邮件或网盘，自行留存邮件、附件、通讯录、网盘文件等数据 官方公告：https://www.88.com/notice/index.html",
@@ -41,55 +20,15 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "35 评",
-      "popularityScore": 1275,
+      "heatLabel": "36 评",
+      "popularityScore": 1300,
       "publishedAt": "2026-12-19T05:20:11.000Z"
-    },
-    {
-      "id": "v2ex-hot-1265929",
-      "category": "news",
-      "sourceId": "src-v2ex-hot",
-      "rank": 3,
-      "title": "尊界 V800 S800 等召回",
-      "summary": "今天周末都没人关注尊界 V800 S800 等车全部召回吗 我记得事情刚出的时候还找了检测机构检测说符合国标高于国标",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265929"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "30 评",
-      "popularityScore": 1150,
-      "publishedAt": "2026-12-19T09:05:30.000Z"
-    },
-    {
-      "id": "v2ex-hot-1265867",
-      "category": "news",
-      "sourceId": "src-v2ex-hot",
-      "rank": 4,
-      "title": "参考 https://edge.v2ex.com/t/1259198 规范做了个 ios 的液态玻璃",
-      "summary": "快去尝鲜,有修改意见也可以留言 https://v2-theme.yuy1n.io/t/liquid-glass",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265867"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "29 评",
-      "popularityScore": 1125,
-      "publishedAt": "2026-12-19T03:06:38.000Z"
     },
     {
       "id": "v2ex-hot-1265956",
       "category": "news",
       "sourceId": "src-v2ex-hot",
-      "rank": 5,
+      "rank": 2,
       "title": "大家跑本地模型吗？",
       "summary": "都用啥配置机器，我有一台 64G 的 MBP M4PRO 可以吗？",
       "sources": [
@@ -101,36 +40,15 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "28 评",
-      "popularityScore": 1100,
+      "heatLabel": "34 评",
+      "popularityScore": 1250,
       "publishedAt": "2026-12-19T11:56:02.000Z"
-    },
-    {
-      "id": "v2ex-hot-1265863",
-      "category": "news",
-      "sourceId": "src-v2ex-hot",
-      "rank": 6,
-      "title": "你们的 Claude 日常够用嘛",
-      "summary": "自从开通了 Claude、发现经常不够用啊、每天都在等额度恢复 ``` Accounts: 1 xxx@xxx.com ACTIVE · Max 5x ├ 5h: ───────────────────────────┃── 0% ├ 7d",
-      "detail": "自从开通了 Claude、发现经常不够用啊、每天都在等额度恢复 ``` Accounts: 1 xxx@xxx.com ACTIVE · Max 5x ├ 5h: ───────────────────────────┃── 0% ├ 7d: ━━━━━━━━━━━━━━━━━━━━━━━━━━━┃━━ 100% resets Dec 22 21:00 in 3d 9h └ Fable: ───────────────────────────┃── 0% resets Dec 22 21:00 in 3d 9h 2 xxx@xxx.com · Pro ├ 5h: ───────────────────────────┃── 0% └ 7d: ━━━━━━━━━━━━━━━━━━━━━━━━━━━┃━━ 100% resets 16:00 in 4h 20m 3 xxx@xxx.com · Pro ├ 5h: ───────────────────────────┃── 0% └ 7d: ━━━━━━━━━━━━━━━━━━━━━━━━━━━┃━━ 100% resets Dec 20 06:00 in 18h 20m ```",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265863"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "27 评",
-      "popularityScore": 1075,
-      "publishedAt": "2026-12-19T02:45:14.000Z"
     },
     {
       "id": "v2ex-hot-1265904",
       "category": "news",
       "sourceId": "src-v2ex-hot",
-      "rank": 7,
+      "rank": 3,
       "title": "有人使用苹果 ID 来支付 Claude 订阅的吗？你们目前都怎么充值的？",
       "summary": "",
       "sources": [
@@ -142,15 +60,15 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "24 评",
-      "popularityScore": 1000,
+      "heatLabel": "26 评",
+      "popularityScore": 1050,
       "publishedAt": "2026-12-19T07:02:41.000Z"
     },
     {
       "id": "v2ex-hot-1265912",
       "category": "news",
       "sourceId": "src-v2ex-hot",
-      "rank": 8,
+      "rank": 4,
       "title": "AlDente 限制充电上限，在 2026 是否仍然有使用价值",
       "summary": "仅仅从电池健康角度，锂电池最理想 SOC 应该是 50%附近，而不是 20%~80%这个宽幅区间 类比电动汽车，我的特斯拉限额最低是 50%的而不是 80% 苹果虽然今年开放了限制，但 80%还是太高了，不够极致 笔记本对于基本不怎么出门，",
       "detail": "仅仅从电池健康角度，锂电池最理想 SOC 应该是 50%附近，而不是 20%~80%这个宽幅区间 类比电动汽车，我的特斯拉限额最低是 50%的而不是 80% 苹果虽然今年开放了限制，但 80%还是太高了，不够极致 笔记本对于基本不怎么出门，长时间插电使用的，就像电车不怎么跑高速，自己有家桩，天天晚上能插上电 日常使用完全可以追求最合适的 SoC，有临时外出需求人工处理即可，把选择权握在自己手上 所以我认为 AlDente 它仍然有使用价值",
@@ -163,9 +81,50 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "22 评",
-      "popularityScore": 950,
+      "heatLabel": "24 评",
+      "popularityScore": 1000,
       "publishedAt": "2026-12-19T07:41:08.000Z"
+    },
+    {
+      "id": "v2ex-hot-1265885",
+      "category": "news",
+      "sourceId": "src-v2ex-hot",
+      "rank": 5,
+      "title": "2026 年度总结",
+      "summary": "基本延续前几年操作方式： - 只买卖 7 仙女的股票 - 一年只操作三次 目前收益 139% https://i.imgur.com/KukLHBW.jpeg 随着资金越来越多，感觉到我现在的操作方式越来越有问题： - 一次性下单太多，券商",
+      "detail": "基本延续前几年操作方式： - 只买卖 7 仙女的股票 - 一年只操作三次 目前收益 139% https://i.imgur.com/KukLHBW.jpeg 随着资金越来越多，感觉到我现在的操作方式越来越有问题： - 一次性下单太多，券商会自动拆单。虽然还没遇到过成交不了的情况，但是期间股价跌了，也没自动降低价格。 - 心理压力越来越大。14w 美元折合 RMB 就超过百万了，完全没有以前几万刀的轻松，患得患失。 以前一两万刀的时候的操作基本没有心理负担，看好哪个直接干进去，翻倍也容易，全是正反馈。 也请教一下论坛里佬们都怎么操作的？",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265885"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "20 评",
+      "popularityScore": 900,
+      "publishedAt": "2026-12-19T05:05:55.000Z"
+    },
+    {
+      "id": "v2ex-hot-1265931",
+      "category": "news",
+      "sourceId": "src-v2ex-hot",
+      "rank": 6,
+      "title": "各位明早 GPT 重置了，你蹬完了吗？",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265931"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "19 评",
+      "popularityScore": 875,
+      "publishedAt": "2026-12-19T09:13:39.000Z"
     }
   ]
 }

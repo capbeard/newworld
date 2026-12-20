@@ -3,10 +3,13 @@ import {
   DATA_DIR,
   PIPELINE_DIR,
   classifyAppCategoryNode,
+  cleanReleaseBody,
   extractGitHubOwnerRepo,
   fetchGitHubBatchRepos,
+  fetchGitHubLatestReleaseOnly,
   fetchJsonSafe,
   readJsonSafe,
+  sleep,
   stripEmoji,
   writeJsonPretty
 } from './lib.mjs';
@@ -60,8 +63,13 @@ async function main() {
       (Array.isArray(app.versions) && typeof app.versions[0]?.version === 'string'
         ? app.versions[0].version.trim()
         : '');
+    const notes = cleanReleaseBody(
+      (Array.isArray(app.versions) && app.versions[0]?.localizedDescription) ||
+        app.versionDescription ||
+        ''
+    );
 
-    const info = { date, ver };
+    const info = { date, ver, notes };
     if (bid) byBundle.set(bid, info);
     if (name) byName.set(name, info);
   }
@@ -113,6 +121,7 @@ async function main() {
       ...(isLcSign ? { isOfficial: false } : {}),
       ...(hit?.ver ? { latestVersion: hit.ver } : {}),
       ...(hit?.date ? { versionDate: hit.date, updatedAt: hit.date } : {}),
+      ...(hit?.notes ? { releaseNotes: hit.notes } : {}),
       channels
     };
   });
@@ -144,6 +153,7 @@ async function main() {
         : undefined;
     const rawDesc = stripEmoji(String(app.subtitle || app.localizedDescription || '')).slice(0, 110);
     const summary = rawDesc || `${rawName} 开源 iOS 应用（来自 GitHub Releases 公开直链）。`;
+    const releaseNotes = cleanReleaseBody(firstVer.localizedDescription || app.versionDescription || '');
     const iconUrl = typeof app.iconURL === 'string' && app.iconURL.startsWith('https://')
       ? app.iconURL.trim()
       : undefined;
@@ -159,6 +169,7 @@ async function main() {
       bundleId: bid,
       ...(iconUrl ? { iconUrl } : {}),
       summary,
+      ...(releaseNotes ? { releaseNotes } : {}),
       category: classifyAppCategoryNode(rawName, summary, app.category),
       featured: false,
       isOfficial: true,
@@ -194,18 +205,50 @@ async function main() {
     }
   }
 
-  const batchCap = process.env.GITHUB_TOKEN ? 160 : 64;
+  const hasToken = Boolean(process.env.GITHUB_TOKEN);
+  const batchCap = hasToken ? 160 : 64;
   const ghMap = await fetchGitHubBatchRepos(repoTargets.slice(0, batchCap), 8);
 
-  const finalItems = mergedItems.map((it) => {
+  // Enrich releaseNotes from GitHub Releases (all with GITHUB_TOKEN; up to 12 missing locally)
+  let relCalls = 0;
+  let notesEnriched = 0;
+  const maxLocalRel = 12;
+
+  const finalItems = [];
+  for (const it of mergedItems) {
     const repo = it._resolvedRepo;
     const { _resolvedRepo, githubOwnerRepo, ...rest } = it;
     const gh = repo ? ghMap.get(repo.toLowerCase()) : null;
     if (gh && typeof gh.stars === 'number') {
       rest.stars = gh.stars;
     }
-    return rest;
-  });
+    if (repo) {
+      const owner = repo.split('/')[0];
+      if (owner) rest.author = owner;
+      rest.repoUrl = `https://github.com/${repo}`;
+      if (hasToken || (!rest.releaseNotes && relCalls < maxLocalRel)) {
+        const rel = await fetchGitHubLatestReleaseOnly(repo, 'ipa');
+        relCalls += 1;
+        if (rel?.releaseNotes) {
+          rest.releaseNotes = rel.releaseNotes;
+        }
+        if (rel?.publishedAt) {
+          rest.versionDate = rel.publishedAt;
+          rest.updatedAt = rel.publishedAt;
+          if (Array.isArray(rest.channels) && rest.channels[0]) {
+            rest.channels[0] = {
+              ...rest.channels[0],
+              releasedAt: rel.publishedAt,
+              ...(rel.latestVersion ? { version: rel.latestVersion } : {})
+            };
+          }
+        }
+        if (hasToken && relCalls % 10 === 0) await sleep(200);
+      }
+    }
+    if (rest.releaseNotes) notesEnriched += 1;
+    finalItems.push(rest);
+  }
 
   await writeJsonPretty(iosPath, {
     version: 3,
@@ -214,7 +257,7 @@ async function main() {
   });
 
   console.log(
-    `[sync-ios] wrote ${finalItems.length} iOS apps (lcsign matched: ${matchedCount}, AltGallery added: ${extraAdded}, GitHub stars enriched: ${ghMap.size})`
+    `[sync-ios] wrote ${finalItems.length} iOS apps (lcsign matched: ${matchedCount}, AltGallery added: ${extraAdded}, GitHub stars enriched: ${ghMap.size}, releaseNotes: ${notesEnriched})`
   );
 }
 

@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Bookmark,
   Check,
-  ChevronDown,
-  ChevronUp,
   Copy,
   ExternalLink,
   MessageSquare,
@@ -11,16 +8,20 @@ import {
   Plus,
   Trash2
 } from 'lucide-react';
-import { detectCustomSourceKind, fetchAndParseAltSource } from '@/lib/altsource';
-import { addCustomSource, isAppFavorited, removeCustomSource } from '@/lib/storage';
+import { fetchAndParseAltSource } from '@/lib/altsource';
+import { fetchIosAwjPosts } from '@/lib/data';
+import { addCustomSource, removeCustomSource } from '@/lib/storage';
+import { formatRelativeTime } from '@/lib/time';
 import { sanitizeHttpsUrl } from '@/lib/url';
-import {
-  APP_CATEGORY_META,
-  type AppEntry,
-  type CustomSource,
-  type FavoriteRecord,
-  type SiteConfig
+import type {
+  AppEntry,
+  CustomSource,
+  FavoriteRecord,
+  IosAwjResponse,
+  SiteConfig,
+  UserPrefs
 } from '@/types/contract';
+import AppCard from './AppCard';
 
 interface SourceLoadState {
   loading: boolean;
@@ -32,10 +33,10 @@ interface SourceLoadState {
 
 interface Props {
   platform: 'ios' | 'android';
+  prefs: UserPrefs;
   siteConfig: SiteConfig | null;
   customSources: CustomSource[];
   favorites: FavoriteRecord[];
-  onSelectApp: (app: AppEntry) => void;
   onToggleFavorite: (e: React.MouseEvent, app: AppEntry) => void;
   onCopy: (text: string, msg: string) => void;
   onToast: (msg: string) => void;
@@ -43,10 +44,10 @@ interface Props {
 
 export default function CustomSourcesPanel({
   platform,
+  prefs,
   siteConfig,
   customSources,
   favorites,
-  onSelectApp,
   onToggleFavorite,
   onCopy,
   onToast
@@ -54,18 +55,12 @@ export default function CustomSourcesPanel({
   const [sourceStates, setSourceStates] = useState<Record<string, SourceLoadState>>({});
   const [selectedPresets, setSelectedPresets] = useState<Record<string, boolean>>({});
   const [addingPresets, setAddingPresets] = useState(false);
-  const [addFormOpen, setAddFormOpen] = useState(() => customSources.length === 0);
   const [sourceInput, setSourceInput] = useState('');
   const [sourceError, setSourceError] = useState<string | null>(null);
   const [addingSource, setAddingSource] = useState(false);
-  const [failedIcons, setFailedIcons] = useState<Record<string, boolean>>({});
+  const [awjData, setAwjData] = useState<IosAwjResponse | null>(null);
+  const [awjLoading, setAwjLoading] = useState(false);
   const autoLoadedIdsRef = useRef<Set<string>>(new Set());
-
-  useEffect(() => {
-    if (customSources.length === 0) {
-      setAddFormOpen(true);
-    }
-  }, [customSources.length]);
 
   const presetList = useMemo(() => {
     return (siteConfig?.presetSources || []).filter((p) => p.platform === platform);
@@ -75,43 +70,61 @@ export default function CustomSourcesPanel({
     return new Set(customSources.map((s) => s.url));
   }, [customSources]);
 
-  const loadCustomJsonSource = useCallback(async (src: CustomSource) => {
-    setSourceStates((prev) => ({
-      ...prev,
-      [src.id]: { ...prev[src.id], loading: true, expanded: true, errorMsg: undefined }
-    }));
-    const parsed = await fetchAndParseAltSource(src.url, platform);
-    if (parsed.ok) {
+  const loadCustomJsonSource = useCallback(
+    async (src: CustomSource) => {
+      setSourceStates((prev) => ({
+        ...prev,
+        [src.id]: { ...prev[src.id], loading: true, expanded: true, errorMsg: undefined }
+      }));
+      const parsed = await fetchAndParseAltSource(src.url, platform);
+      if (parsed.ok) {
+        setSourceStates((prev) => ({
+          ...prev,
+          [src.id]: {
+            loading: false,
+            expanded: true,
+            sourceName: parsed.sourceName,
+            apps: parsed.apps
+          }
+        }));
+        return parsed.apps.length;
+      }
       setSourceStates((prev) => ({
         ...prev,
         [src.id]: {
           loading: false,
           expanded: true,
-          sourceName: parsed.sourceName,
-          apps: parsed.apps
+          errorMsg: parsed.message
         }
       }));
-      return parsed.apps.length;
-    }
-    setSourceStates((prev) => ({
-      ...prev,
-      [src.id]: {
-        loading: false,
-        expanded: true,
-        errorMsg: parsed.message
-      }
-    }));
-    return 0;
-  }, [platform]);
+      return 0;
+    },
+    [platform]
+  );
 
   useEffect(() => {
     for (const src of customSources) {
-      if (src.kind === 'telegram') continue;
       if (autoLoadedIdsRef.current.has(src.id)) continue;
       autoLoadedIdsRef.current.add(src.id);
       void loadCustomJsonSource(src);
     }
   }, [customSources, loadCustomJsonSource]);
+
+  useEffect(() => {
+    if (platform !== 'ios') return;
+    let cancelled = false;
+    setAwjLoading(true);
+    void fetchIosAwjPosts(false)
+      .then((res) => {
+        if (!cancelled) setAwjData(res);
+      })
+      .finally(() => {
+        if (!cancelled) setAwjLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [platform]);
 
   const handleAddCheckedPresets = async () => {
     const checked = presetList.filter(
@@ -157,12 +170,6 @@ export default function CustomSourcesPanel({
 
     setSourceInput('');
     const created = res.source;
-
-    if (created.kind === 'telegram') {
-      onToast(`已添加频道源 ${created.name}（点击可前往原频道浏览）`);
-      return;
-    }
-
     setAddingSource(true);
     const count = await loadCustomJsonSource(created);
     setAddingSource(false);
@@ -175,38 +182,164 @@ export default function CustomSourcesPanel({
 
   return (
     <div className="space-y-3">
-      {customSources.length === 0 ? (
+      {/* 推荐源 + 添加社区源合并为同一张卡 */}
+      <section
+        className="nw-card border p-4 space-y-3.5"
+      >
+        {presetList.length > 0 && (
+          <div className="space-y-2.5">
+            <div className="space-y-0.5">
+              <h3 className="text-sm font-semibold">软件源订阅</h3>
+              <p className="text-xs" style={{ color: 'var(--nw-muted)' }}>
+                可直接勾选公开推荐源，或在下方粘贴自定义 JSON 源地址
+              </p>
+            </div>
+            <div className="space-y-2">
+              {presetList.map((preset) => {
+                const alreadyAdded = existingSourceUrls.has(preset.url);
+                const checked = Boolean(selectedPresets[preset.id]);
+                return (
+                  <label
+                    key={preset.id}
+                    className={`flex items-start gap-2.5 p-2.5 rounded-xl border text-xs ${
+                      alreadyAdded ? 'opacity-60' : 'cursor-pointer'
+                    }`}
+                    style={{
+                      backgroundColor: 'var(--nw-surface)',
+                      borderColor: checked ? 'var(--nw-gold-border)' : 'var(--nw-border)'
+                    }}
+                  >
+                    <button
+                      type="button"
+                      role="checkbox"
+                      aria-checked={alreadyAdded || checked}
+                      disabled={alreadyAdded}
+                      onClick={() =>
+                        setSelectedPresets((prev) => ({
+                          ...prev,
+                          [preset.id]: !prev[preset.id]
+                        }))
+                      }
+                      className="mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0"
+                      style={
+                        alreadyAdded || checked
+                          ? {
+                              backgroundColor: 'var(--nw-gold)',
+                              borderColor: 'var(--nw-gold)',
+                              color: 'var(--nw-gold-fg)'
+                            }
+                          : {
+                              backgroundColor: 'var(--nw-bg)',
+                              borderColor: 'var(--nw-border)'
+                            }
+                      }
+                    >
+                      {(alreadyAdded || checked) && <Check size={11} />}
+                    </button>
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold">{preset.name}</span>
+                        {alreadyAdded && (
+                          <span style={{ color: 'var(--nw-muted)' }}>已添加</span>
+                        )}
+                      </div>
+                      <p style={{ color: 'var(--nw-muted)' }}>{preset.summary}</p>
+                    </div>
+                  </label>
+                );
+              })}
+            </div>
+            {presetList.some((p) => !existingSourceUrls.has(p.url)) && (
+              <button
+                type="button"
+                disabled={
+                  addingPresets ||
+                  !presetList.some((p) => selectedPresets[p.id] && !existingSourceUrls.has(p.url))
+                }
+                onClick={() => void handleAddCheckedPresets()}
+                className="w-full py-2 rounded-xl text-xs font-semibold disabled:opacity-50"
+                style={{
+                  backgroundColor: 'var(--nw-gold)',
+                  color: 'var(--nw-gold-fg)'
+                }}
+              >
+                {addingPresets
+                  ? '正在添加并解析...'
+                  : `添加已勾选推荐源（${
+                      presetList.filter(
+                        (p) => selectedPresets[p.id] && !existingSourceUrls.has(p.url)
+                      ).length
+                    }）`}
+              </button>
+            )}
+          </div>
+        )}
+
         <div
-          className="rounded-2xl border p-4 space-y-2 text-xs"
-          style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+          className={presetList.length > 0 ? 'pt-3 border-t space-y-2' : 'space-y-2'}
+          style={{ borderColor: 'var(--nw-border)' }}
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-sm font-semibold">暂未添加自定义软件源</span>
-            <a
-              href="/me?submenu=sources"
-              className="shrink-0 font-medium underline underline-offset-4"
-              style={{ color: 'var(--nw-gold)' }}
-            >
-              去「我的」管理源 &rsaquo;
-            </a>
+            <span className="text-xs font-semibold">添加社区源（JSON）</span>
+            <span className="text-[11px]" style={{ color: 'var(--nw-muted)' }}>
+              {platform === 'android' ? 'F-Droid / 新世界 JSON' : 'AltSource / 新世界 JSON'}
+            </span>
           </div>
-          <p style={{ color: 'var(--nw-muted)' }}>
-            可直接勾选下方推荐公开源一键添加并自动展开，或跳转到「我的 → 软件源」统一管理。
+
+          <form noValidate onSubmit={handleAddSourceSubmit} className="flex gap-2">
+            <input
+              type="text"
+              inputMode="url"
+              value={sourceInput}
+              onChange={(e) => {
+                setSourceInput(e.target.value);
+                if (sourceError) setSourceError(null);
+              }}
+              placeholder={
+                platform === 'android'
+                  ? 'https://example.com/repo/index-v2.json'
+                  : 'https://example.com/apps.json'
+              }
+              className="flex-1 min-w-0 px-3 py-1.5 rounded-xl border text-xs outline-none"
+              style={{
+                backgroundColor: 'var(--nw-bg)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            />
+            <button
+              type="submit"
+              disabled={addingSource}
+              className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-medium disabled:opacity-60"
+              style={{
+                backgroundColor: 'var(--nw-surface)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            >
+              <Plus size={13} />
+              <span>{addingSource ? '解析中' : '添加'}</span>
+            </button>
+          </form>
+
+          {sourceError && <p className="text-xs text-red-400">{sourceError}</p>}
+
+          <p className="text-[11px] leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
+            仅支持浏览器端直连解析（无服务端代理）。不支持自填 Telegram 频道；若源不支持跨域预览，可一键复制地址粘贴到签名工具中使用。
           </p>
         </div>
-      ) : (
-        <div className="space-y-2.5">
-          {customSources.map((src) => {
-            const isTg = src.kind === 'telegram';
-            const detected = detectCustomSourceKind(src.url);
-            const st = sourceStates[src.id];
+      </section>
 
+      {/* 已添加软件源列表（统一 AppCard 格式） */}
+      {customSources.length > 0 && (
+        <div className="space-y-3">
+          {customSources.map((src) => {
+            const st = sourceStates[src.id];
             return (
               <div
                 key={src.id}
-                aria-expanded={!isTg ? Boolean(st?.expanded) : undefined}
+                aria-expanded={Boolean(st?.expanded)}
                 onClick={(e) => {
-                  if (isTg) return;
                   if (
                     (e.target as HTMLElement | null)?.closest(
                       'a, button, input, [data-nested-app-card]'
@@ -226,8 +359,7 @@ export default function CustomSourcesPanel({
                     void loadCustomJsonSource(src);
                   }
                 }}
-                className={`rounded-2xl border p-3.5 space-y-2.5 ${!isTg ? 'cursor-pointer' : ''}`}
-                style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+                className="nw-card border p-3.5 space-y-2.5 cursor-pointer"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-start gap-2.5 min-w-0">
@@ -239,7 +371,7 @@ export default function CustomSourcesPanel({
                         color: 'var(--nw-muted)'
                       }}
                     >
-                      {isTg ? <MessageSquare size={15} /> : <Package size={15} />}
+                      <Package size={15} />
                     </div>
                     <div className="min-w-0 space-y-0.5">
                       <div className="flex items-center gap-1.5 flex-wrap">
@@ -247,23 +379,17 @@ export default function CustomSourcesPanel({
                           {st?.sourceName || src.name}
                         </span>
                         <span
-                          className="px-2 py-0.5 rounded-full text-xs border"
+                          className="px-2 py-0.5 rounded-full text-[10px] border"
                           style={{
                             backgroundColor: 'var(--nw-surface)',
                             borderColor: 'var(--nw-border)',
                             color: 'var(--nw-muted)'
                           }}
                         >
-                          {isTg
-                            ? '频道动态 · 非直链源'
-                            : src.kind === 'fdroid'
-                              ? 'F-Droid JSON'
-                              : platform === 'android'
-                                ? '新世界 / F-Droid JSON'
-                                : 'AltSource JSON'}
+                          {src.kind === 'fdroid' ? 'F-Droid' : 'AltSource'}
                         </span>
                       </div>
-                      <p className="text-xs truncate" style={{ color: 'var(--nw-muted)' }}>
+                      <p className="text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
                         {src.url}
                       </p>
                     </div>
@@ -294,357 +420,158 @@ export default function CustomSourcesPanel({
                   </div>
                 </div>
 
-                {isTg ? (
-                  <div
-                    className="pt-2 border-t flex items-center justify-between gap-2 text-xs"
-                    style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
-                  >
-                    <span>附件下载请回 Telegram 原帖（不做中转镜像）</span>
-                    <a
-                      href={detected?.previewUrl || src.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border font-medium"
+                <div className="pt-2 border-t space-y-2" style={{ borderColor: 'var(--nw-border)' }}>
+                  <div className="text-xs" style={{ color: 'var(--nw-muted)' }}>
+                    {st?.loading
+                      ? '正在浏览器直连解析...'
+                      : st?.apps
+                        ? `已解析 ${st.apps.length} 款 · 点击头部${st.expanded ? '收起' : '展开'}`
+                        : st?.errorMsg
+                          ? `解析异常 · 点击${st.expanded ? '收起' : '查看详情'}`
+                          : '点击加载并展开应用列表'}
+                  </div>
+
+                  {st?.expanded && st.errorMsg && (
+                    <div
+                      className="p-2.5 rounded-xl border text-xs space-y-2"
                       style={{
                         backgroundColor: 'var(--nw-surface)',
-                        borderColor: 'var(--nw-border)',
-                        color: 'var(--nw-text)'
+                        borderColor: 'var(--nw-border)'
                       }}
                     >
-                      <span>打开频道</span>
-                      <ExternalLink size={11} />
-                    </a>
-                  </div>
-                ) : (
-                  <div className="pt-2 border-t space-y-2" style={{ borderColor: 'var(--nw-border)' }}>
-                    <div className="flex items-center justify-between gap-2 text-xs">
-                      <span style={{ color: 'var(--nw-muted)' }}>
-                        {st?.loading
-                          ? '正在浏览器直连解析...'
-                          : st?.apps
-                            ? `已解析 ${st.apps.length} 个应用 · 点击卡片${st.expanded ? '收起' : '展开'}`
-                            : st?.errorMsg
-                              ? `解析异常 · 点击卡片${st.expanded ? '收起' : '查看详情'}`
-                              : '点击卡片解析并展开应用列表'}
-                      </span>
-                    </div>
-
-                    {st?.expanded && st.errorMsg && (
-                      <div
-                        className="p-2.5 rounded-xl border text-xs space-y-2"
+                      <p style={{ color: 'var(--nw-muted)' }}>{st.errorMsg}</p>
+                      <button
+                        type="button"
+                        onClick={() => onCopy(src.url, '已复制源地址')}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs"
                         style={{
-                          backgroundColor: 'var(--nw-surface)',
-                          borderColor: 'var(--nw-border)'
+                          backgroundColor: 'var(--nw-card)',
+                          borderColor: 'var(--nw-border)',
+                          color: 'var(--nw-text)'
                         }}
                       >
-                        <p style={{ color: 'var(--nw-muted)' }}>{st.errorMsg}</p>
-                        <button
-                          type="button"
-                          onClick={() => onCopy(src.url, '已复制源地址')}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs"
-                          style={{
-                            backgroundColor: 'var(--nw-card)',
-                            borderColor: 'var(--nw-border)',
-                            color: 'var(--nw-text)'
-                          }}
-                        >
-                          <Copy size={11} />
-                          <span>一键复制源地址</span>
-                        </button>
-                      </div>
-                    )}
+                        <Copy size={11} />
+                        <span>一键复制源地址</span>
+                      </button>
+                    </div>
+                  )}
 
-                    {st?.expanded && st.apps && st.apps.length > 0 && (
-                      <div className="space-y-2">
-                        {st.apps.map((parsedApp) => {
-                          const safeIcon = sanitizeHttpsUrl(parsedApp.iconUrl);
-                          const showIcon = Boolean(safeIcon && !failedIcons[parsedApp.canonicalId]);
-                          const isFav = isAppFavorited(favorites, {
-                            canonicalId: parsedApp.canonicalId,
-                            name: parsedApp.name,
-                            url: sanitizeHttpsUrl(parsedApp.channels[0]?.url)
-                          });
-                          return (
-                            <div
-                              key={parsedApp.canonicalId}
-                              data-nested-app-card="true"
-                              className="rounded-xl border p-2.5 flex items-center justify-between gap-2 text-xs"
-                              style={{
-                                backgroundColor: 'var(--nw-surface)',
-                                borderColor: 'var(--nw-border)'
-                              }}
-                            >
-                              <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                                {showIcon ? (
-                                  <img
-                                    src={safeIcon}
-                                    alt={parsedApp.name}
-                                    loading="lazy"
-                                    referrerPolicy="no-referrer"
-                                    onError={() =>
-                                      setFailedIcons((prev) => ({
-                                        ...prev,
-                                        [parsedApp.canonicalId]: true
-                                      }))
-                                    }
-                                    className="w-9 h-9 rounded-xl border object-cover shrink-0"
-                                    style={{
-                                      borderColor: 'var(--nw-border)',
-                                      backgroundColor: 'var(--nw-card)'
-                                    }}
-                                  />
-                                ) : (
-                                  <div
-                                    className="w-9 h-9 rounded-xl border flex items-center justify-center text-xs font-bold shrink-0"
-                                    style={{
-                                      backgroundColor: 'var(--nw-card)',
-                                      borderColor: 'var(--nw-border)',
-                                      color: 'var(--nw-text)'
-                                    }}
-                                  >
-                                    {parsedApp.name.slice(0, 1).toUpperCase()}
-                                  </div>
-                                )}
-                                <div className="min-w-0 space-y-0.5 flex-1">
-                                  <div className="flex items-center gap-1.5 flex-wrap">
-                                    <span className="font-semibold truncate">{parsedApp.name}</span>
-                                    <span
-                                      className="px-1.5 py-0.5 rounded-full border text-xs"
-                                      style={{
-                                        backgroundColor: APP_CATEGORY_META[parsedApp.category].bg,
-                                        color: APP_CATEGORY_META[parsedApp.category].fg,
-                                        borderColor: APP_CATEGORY_META[parsedApp.category].border
-                                      }}
-                                    >
-                                      {APP_CATEGORY_META[parsedApp.category].label}
-                                    </span>
-                                  </div>
-                                  <div className="truncate" style={{ color: 'var(--nw-muted)' }}>
-                                    {parsedApp.latestVersion
-                                      ? `版本 ${/^v/i.test(parsedApp.latestVersion) ? parsedApp.latestVersion : `v${parsedApp.latestVersion}`} · `
-                                      : ''}
-                                    {parsedApp.summary}
-                                  </div>
-                                </div>
-                              </div>
-                              <div className="shrink-0 flex items-center gap-1.5">
-                                <button
-                                  type="button"
-                                  aria-label={isFav ? `取消收藏 ${parsedApp.name}` : `收藏 ${parsedApp.name}`}
-                                  onClick={(e) => onToggleFavorite(e, parsedApp)}
-                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-full border text-[11px] font-medium transition-colors"
-                                  style={
-                                    isFav
-                                      ? {
-                                          backgroundColor: 'var(--nw-gold-soft)',
-                                          borderColor: 'var(--nw-gold-border)',
-                                          color: 'var(--nw-gold)'
-                                        }
-                                      : {
-                                          backgroundColor: 'var(--nw-card)',
-                                          borderColor: 'var(--nw-border)',
-                                          color: 'var(--nw-text)'
-                                        }
-                                  }
-                                >
-                                  <Bookmark size={11} fill={isFav ? 'currentColor' : 'none'} />
-                                  <span>{isFav ? '已收藏' : '收藏'}</span>
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => onSelectApp(parsedApp)}
-                                  className="px-3 py-1 rounded-full text-xs font-semibold"
-                                  style={{
-                                    backgroundColor: 'var(--nw-gold)',
-                                    color: 'var(--nw-gold-fg)'
-                                  }}
-                                >
-                                  获取
-                                </button>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                )}
+                  {st?.expanded && st.apps && st.apps.length > 0 && (
+                    <div className="space-y-2.5">
+                      {st.apps.map((parsedApp) => (
+                        <AppCard
+                          key={parsedApp.canonicalId}
+                          app={parsedApp}
+                          prefs={prefs}
+                          siteConfig={siteConfig}
+                          favorites={favorites}
+                          showCategoryBadge
+                          nested
+                          onToggleFavorite={onToggleFavorite}
+                          onCopy={onCopy}
+                          onToast={onToast}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             );
           })}
         </div>
       )}
 
-      {/* 公开推荐源预设勾选添加（零私有内网地址） */}
-      {presetList.length > 0 && (
-        <section
-          className="rounded-2xl border p-3.5 space-y-2.5"
-          style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
-        >
-          <div className="space-y-0.5">
-            <h3 className="text-sm font-semibold">推荐公开软件源（勾选添加）</h3>
-            <p className="text-xs" style={{ color: 'var(--nw-muted)' }}>
-              仅预置 GitHub 公开仓库标准软件源，勾选后一键添加并解析列表
-            </p>
-          </div>
-          <div className="space-y-2">
-            {presetList.map((preset) => {
-              const alreadyAdded = existingSourceUrls.has(preset.url);
-              const checked = Boolean(selectedPresets[preset.id]);
-              return (
-                <label
-                  key={preset.id}
-                  className={`flex items-start gap-2.5 p-2.5 rounded-xl border text-xs ${
-                    alreadyAdded ? 'opacity-60' : 'cursor-pointer'
-                  }`}
-                  style={{
-                    backgroundColor: 'var(--nw-surface)',
-                    borderColor: checked ? 'var(--nw-gold-border)' : 'var(--nw-border)'
-                  }}
-                >
-                  <button
-                    type="button"
-                    role="checkbox"
-                    aria-checked={alreadyAdded || checked}
-                    disabled={alreadyAdded}
-                    onClick={() =>
-                      setSelectedPresets((prev) => ({
-                        ...prev,
-                        [preset.id]: !prev[preset.id]
-                      }))
-                    }
-                    className="mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0"
-                    style={
-                      alreadyAdded || checked
-                        ? {
-                            backgroundColor: 'var(--nw-gold)',
-                            borderColor: 'var(--nw-gold)',
-                            color: 'var(--nw-gold-fg)'
-                          }
-                        : {
-                            backgroundColor: 'var(--nw-bg)',
-                            borderColor: 'var(--nw-border)'
-                          }
-                    }
-                  >
-                    {(alreadyAdded || checked) && <Check size={11} />}
-                  </button>
-                  <div className="min-w-0 flex-1 space-y-0.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-semibold">{preset.name}</span>
-                      {alreadyAdded && <span style={{ color: 'var(--nw-muted)' }}>已添加</span>}
-                    </div>
-                    <p style={{ color: 'var(--nw-muted)' }}>{preset.summary}</p>
-                  </div>
-                </label>
-              );
-            })}
-          </div>
-          {presetList.some((p) => !existingSourceUrls.has(p.url)) && (
-            <button
-              type="button"
-              disabled={
-                addingPresets ||
-                !presetList.some((p) => selectedPresets[p.id] && !existingSourceUrls.has(p.url))
-              }
-              onClick={() => void handleAddCheckedPresets()}
-              className="w-full py-2 rounded-xl text-xs font-semibold disabled:opacity-50"
-              style={{
-                backgroundColor: 'var(--nw-gold)',
-                color: 'var(--nw-gold-fg)'
-              }}
-            >
-              {addingPresets
-                ? '正在添加并解析...'
-                : `添加已勾选推荐源（${
-                    presetList.filter((p) => selectedPresets[p.id] && !existingSourceUrls.has(p.url))
-                      .length
-                  }）`}
-            </button>
-          )}
-        </section>
-      )}
-
-      {/* 社区源添加表单 */}
-      <section
-        className="rounded-2xl border p-3.5 space-y-2.5"
-        style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
-      >
-        <button
-          type="button"
-          aria-expanded={addFormOpen}
-          onClick={() => setAddFormOpen((prev) => !prev)}
-          className="w-full flex items-center justify-between gap-2 text-left"
-        >
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-semibold">添加社区源</span>
-              <span
-                className="px-2 py-0.5 rounded-full border text-xs"
+      {/* 预置 t.me/iOSAWJ 频道软件帖（仅 iOS，只展示标题 + 时间 + 原帖跳转，无下载/转 LCSign） */}
+      {platform === 'ios' && (
+        <section className="nw-card border p-4 space-y-2.5">
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <div
+                className="w-8 h-8 rounded-xl border flex items-center justify-center shrink-0"
                 style={{
                   backgroundColor: 'var(--nw-surface)',
                   borderColor: 'var(--nw-border)',
                   color: 'var(--nw-muted)'
                 }}
               >
-                进阶
-              </span>
+                <MessageSquare size={15} />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-sm font-semibold truncate">
+                  {awjData?.channelName || 'iOSAWJ 软件分享'}
+                </h3>
+                <p className="text-[11px]" style={{ color: 'var(--nw-muted)' }}>
+                  预置频道 · 仅展示软件帖与原帖跳转（无直链）
+                </p>
+              </div>
             </div>
-            <p className="text-xs mt-0.5" style={{ color: 'var(--nw-muted)' }}>
-              {platform === 'android'
-                ? '支持 F-Droid 仓库 JSON（index-v2/v1.json）、新世界 JSON 或 Telegram 频道链接'
-                : '支持 AltSource JSON 源、新世界 JSON 或 Telegram 频道链接（https://）'}
-            </p>
+            <a
+              href={sanitizeHttpsUrl(awjData?.channelUrl) || 'https://t.me/iOSAWJ'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium"
+              style={{
+                backgroundColor: 'var(--nw-surface)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            >
+              <span>打开频道</span>
+              <ExternalLink size={11} />
+            </a>
           </div>
-          {addFormOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-        </button>
 
-        {addFormOpen && (
-          <div className="pt-2 border-t space-y-2" style={{ borderColor: 'var(--nw-border)' }}>
-            <form noValidate onSubmit={handleAddSourceSubmit} className="flex gap-2">
-              <input
-                type="text"
-                inputMode="url"
-                value={sourceInput}
-                onChange={(e) => {
-                  setSourceInput(e.target.value);
-                  if (sourceError) setSourceError(null);
-                }}
-                placeholder={
-                  platform === 'android'
-                    ? 'https://example.com/repo/index-v2.json 或 https://t.me/channel'
-                    : 'https://example.com/apps.json 或 https://t.me/channel'
-                }
-                className="flex-1 min-w-0 px-3 py-1.5 rounded-xl border text-xs outline-none"
-                style={{
-                  backgroundColor: 'var(--nw-bg)',
-                  borderColor: 'var(--nw-border)',
-                  color: 'var(--nw-text)'
-                }}
-              />
-              <button
-                type="submit"
-                disabled={addingSource}
-                className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-medium disabled:opacity-60"
-                style={{
-                  backgroundColor: 'var(--nw-surface)',
-                  borderColor: 'var(--nw-border)',
-                  color: 'var(--nw-text)'
-                }}
-              >
-                <Plus size={13} />
-                <span>{addingSource ? '解析中' : '添加'}</span>
-              </button>
-            </form>
-
-            {sourceError && <p className="text-xs text-red-400">{sourceError}</p>}
-
-            <p className="text-xs leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
-              平台不内置第三方源，也不经过服务端代理。遇到不支持网页跨域的 JSON 源，可直接一键复制地址粘贴到常用工具中。
+          {awjLoading ? (
+            <p className="text-xs" style={{ color: 'var(--nw-muted)' }}>
+              正在读取预置频道信息...
             </p>
-          </div>
-        )}
-      </section>
+          ) : awjData?.previewAvailable && awjData.items.length > 0 ? (
+            <div
+              className="divide-y border-t pt-1"
+              style={{ borderColor: 'var(--nw-border)' }}
+            >
+              {awjData.items.map((post) => {
+                const safePostUrl = sanitizeHttpsUrl(post.url);
+                return (
+                  <div
+                    key={post.id}
+                    className="py-2 flex items-center justify-between gap-2 text-xs"
+                    style={{ borderColor: 'var(--nw-border)' }}
+                  >
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="font-medium truncate">{post.title}</div>
+                      <div className="text-[11px] nw-num" style={{ color: 'var(--nw-muted)' }}>
+                        {formatRelativeTime(post.publishedAt) || post.publishedAt.slice(0, 10)}
+                      </div>
+                    </div>
+                    {safePostUrl && (
+                      <a
+                        href={safePostUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px]"
+                        style={{
+                          backgroundColor: 'var(--nw-surface)',
+                          borderColor: 'var(--nw-border)',
+                          color: 'var(--nw-text)'
+                        }}
+                      >
+                        <span>原帖</span>
+                        <ExternalLink size={10} />
+                      </a>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="text-xs leading-relaxed pt-1 border-t" style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}>
+              {awjData?.statusMessage ||
+                't.me/s/iOSAWJ 当前未开启 Telegram 网页预览，公开管线暂无法抓取软件帖，请点击右上角直接前往原频道查看。'}
+            </p>
+          )}
+        </section>
+      )}
     </div>
   );
 }

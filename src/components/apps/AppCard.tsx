@@ -1,0 +1,440 @@
+import { useState } from 'react';
+import {
+  Bookmark,
+  Copy,
+  Download,
+  ExternalLink,
+  ShieldCheck
+} from 'lucide-react';
+import { deriveGitHubRepoUrl } from '@/lib/data';
+import { applyMirrorUrl, compareVersions } from '@/lib/mirror';
+import { findMatchingFavorite, isAppFavorited, recordDownloadFavorite } from '@/lib/storage';
+import { formatGitHubStars } from '@/lib/format';
+import { formatRelativeTime } from '@/lib/time';
+import { sanitizeHttpsUrl } from '@/lib/url';
+import {
+  APP_CATEGORY_META,
+  type AppEntry,
+  type FavoriteRecord,
+  type SiteConfig,
+  type UserPrefs
+} from '@/types/contract';
+
+interface Props {
+  app: AppEntry;
+  prefs: UserPrefs;
+  siteConfig: SiteConfig | null;
+  favorites: FavoriteRecord[];
+  showCategoryBadge?: boolean;
+  isPopping?: boolean;
+  onToggleFavorite: (e: React.MouseEvent, app: AppEntry) => void;
+  onCopy: (text: string, msg: string) => void;
+  onToast?: (msg: string) => void;
+  nested?: boolean;
+}
+
+function formatCompactSize(bytes?: number): string | null {
+  if (typeof bytes !== 'number' || bytes <= 0) return null;
+  const mb = bytes / (1024 * 1024);
+  if (mb >= 1024) return `${(mb / 1024).toFixed(2)}GB`;
+  if (mb < 1) return `${Math.round(bytes / 1024)}KB`;
+  return `${mb.toFixed(1)}MB`;
+}
+
+function formatShortDate(iso?: string): string {
+  if (!iso) return '';
+  const rel = formatRelativeTime(iso);
+  if (rel) return rel;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toISOString().slice(0, 10);
+}
+
+function extractFileNameFromUrl(url: string, fallbackName: string, ext: string): string {
+  try {
+    const seg = new URL(url).pathname.split('/').filter(Boolean).pop() || '';
+    if (seg && seg.toLowerCase().endsWith(ext)) return decodeURIComponent(seg);
+  } catch {
+    // ignore
+  }
+  const clean = fallbackName.replace(/[\\/:*?"<>|\s]+/g, '_').trim() || 'app';
+  return clean.toLowerCase().endsWith(ext) ? clean : `${clean}${ext}`;
+}
+
+export default function AppCard({
+  app,
+  prefs,
+  siteConfig,
+  favorites,
+  showCategoryBadge = false,
+  isPopping = false,
+  onToggleFavorite,
+  onCopy,
+  onToast,
+  nested = false
+}: Props) {
+  const [expanded, setExpanded] = useState(false);
+  const [iconFailed, setIconFailed] = useState(false);
+
+  const primary = app.channels[0];
+  const catMeta = APP_CATEGORY_META[app.category] || APP_CATEGORY_META.other;
+  const safeIcon = sanitizeHttpsUrl(app.iconUrl);
+  const showIcon = Boolean(safeIcon && !iconFailed);
+
+  const rawPrimaryUrl = sanitizeHttpsUrl(primary?.url);
+  const rawReleaseUrl = sanitizeHttpsUrl(primary?.releaseUrl);
+  const resolvedRepoUrl =
+    sanitizeHttpsUrl(app.repoUrl) ||
+    deriveGitHubRepoUrl(rawReleaseUrl || rawPrimaryUrl);
+
+  const actionBaseUrl = rawPrimaryUrl || rawReleaseUrl;
+  const mirroredAction = actionBaseUrl
+    ? applyMirrorUrl(actionBaseUrl, prefs, siteConfig)
+    : null;
+  const copyTargetUrl = mirroredAction?.url || resolvedRepoUrl || '';
+
+  const isIosIpa =
+    app.platform === 'ios' &&
+    Boolean(rawPrimaryUrl && /\.ipa($|\?)/i.test(rawPrimaryUrl));
+  const isAndroidApk =
+    app.platform === 'android' &&
+    Boolean(rawPrimaryUrl && /\.apk($|\?)/i.test(rawPrimaryUrl));
+  const isDirectPackage = isIosIpa || isAndroidApk;
+
+  // Android without .apk direct link must show 「发布页」, never 「下载」
+  const primaryButtonLabel =
+    app.platform === 'android' && !isAndroidApk ? '发布页' : isDirectPackage ? '下载' : '打开';
+
+  const lcSignHref =
+    isIosIpa && mirroredAction
+      ? `loadcontroller://import?url=${encodeURIComponent(mirroredAction.url)}&name=${encodeURIComponent(
+          extractFileNameFromUrl(mirroredAction.originalUrl, app.name, '.ipa')
+        )}`
+      : null;
+
+  const favLookup = { canonicalId: app.canonicalId, name: app.name, url: rawPrimaryUrl };
+  const isFav = isAppFavorited(favorites, favLookup);
+  const favRecord = findMatchingFavorite(favorites, favLookup);
+  const hasUpdate =
+    compareVersions(favRecord?.downloadedVersion, app.latestVersion || primary?.version) ===
+    'update';
+
+  const rawVersion = primary?.version || app.latestVersion || '';
+  const versionText = rawVersion
+    ? /^v/i.test(rawVersion)
+      ? rawVersion
+      : `v${rawVersion}`
+    : '';
+  const sizeText = formatCompactSize(primary?.sizeBytes);
+  const metaLeft = [versionText, sizeText].filter(Boolean).join(' · ');
+
+  const timeSource =
+    app.versionDate || app.updatedAt || primary?.releasedAt || primary?.lastCheckedAt;
+  const dateRight = formatShortDate(timeSource);
+  const starsText = formatGitHubStars(app.stars);
+
+  const handleRecordDownload = () => {
+    if (!actionBaseUrl) return;
+    recordDownloadFavorite({
+      type: 'app',
+      id: app.canonicalId,
+      canonicalId: app.canonicalId,
+      version: rawVersion || undefined,
+      snapshot: {
+        title: app.name,
+        summary: app.summary,
+        category: app.category,
+        url: actionBaseUrl
+      }
+    });
+    if (onToast && mirroredAction?.mirrored) {
+      onToast(`已通过${mirroredAction.mirrorLabel}打开`);
+    }
+  };
+
+  const iconEl = showIcon ? (
+    <img
+      src={safeIcon}
+      alt={app.name}
+      loading="lazy"
+      referrerPolicy="no-referrer"
+      onError={() => setIconFailed(true)}
+      className="w-10 h-10 rounded-xl border object-cover shrink-0"
+      style={{ borderColor: 'var(--nw-border)', backgroundColor: 'var(--nw-surface)' }}
+    />
+  ) : (
+    <div
+      className="w-10 h-10 rounded-xl border flex items-center justify-center text-sm font-bold shrink-0"
+      style={{
+        backgroundColor: 'var(--nw-surface)',
+        borderColor: 'var(--nw-border)',
+        color: 'var(--nw-text)'
+      }}
+    >
+      {app.name.slice(0, 1).toUpperCase()}
+    </div>
+  );
+
+  return (
+    <article
+      data-nested-app-card={nested ? 'true' : undefined}
+      aria-expanded={expanded}
+      onClick={(e) => {
+        if ((e.target as HTMLElement | null)?.closest('a, button, input, pre, code')) return;
+        if (typeof window !== 'undefined' && window.getSelection()?.toString().trim()) return;
+        setExpanded((prev) => !prev);
+      }}
+      className={`border cursor-pointer space-y-2.5 ${
+        nested ? 'rounded-xl p-3' : 'nw-card nw-card-press p-4'
+      }`}
+      style={
+        nested
+          ? { backgroundColor: 'var(--nw-surface)', borderColor: 'var(--nw-border)' }
+          : undefined
+      }
+    >
+      <div className="flex items-start justify-between gap-2.5">
+        <div className="flex items-start gap-2.5 min-w-0">
+          {resolvedRepoUrl ? (
+            <a
+              href={resolvedRepoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`打开 ${app.name} 官方仓库`}
+              title="查看官方仓库"
+              onClick={(e) => e.stopPropagation()}
+              className="shrink-0 transition-opacity hover:opacity-85"
+            >
+              {iconEl}
+            </a>
+          ) : (
+            <div className="shrink-0">{iconEl}</div>
+          )}
+
+          <div className="min-w-0 space-y-0.5">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <h2 className="text-sm font-semibold leading-snug">{app.name}</h2>
+              {showCategoryBadge && (
+                <span
+                  className="px-1.5 py-0.5 rounded-full text-[10px] font-medium border"
+                  style={{
+                    backgroundColor: catMeta.bg,
+                    color: catMeta.fg,
+                    borderColor: catMeta.border
+                  }}
+                >
+                  {catMeta.label}
+                </span>
+              )}
+              {app.isOfficial && (
+                <span
+                  className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] border"
+                  style={{
+                    backgroundColor: 'var(--nw-surface)',
+                    borderColor: 'var(--nw-border)',
+                    color: 'var(--nw-muted)'
+                  }}
+                >
+                  <ShieldCheck size={10} />
+                  <span>官方</span>
+                </span>
+              )}
+              {hasUpdate && (
+                <span
+                  className="px-1.5 py-0.5 rounded-full text-[10px] border font-medium"
+                  style={{
+                    backgroundColor: 'var(--nw-gold-soft)',
+                    borderColor: 'var(--nw-gold-border)',
+                    color: 'var(--nw-gold)'
+                  }}
+                >
+                  有新版
+                </span>
+              )}
+            </div>
+
+            {app.author && (
+              <div className="text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
+                {app.author}
+              </div>
+            )}
+
+            <p className="text-xs leading-relaxed pt-0.5" style={{ color: 'var(--nw-muted)' }}>
+              {app.summary}
+            </p>
+          </div>
+        </div>
+
+        {starsText && (
+          <span
+            className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-medium nw-num"
+            style={{
+              backgroundColor: 'var(--nw-surface)',
+              borderColor: 'var(--nw-border)',
+              color: 'var(--nw-muted)'
+            }}
+            title={`GitHub 星标 ${starsText}`}
+          >
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.42.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+            </svg>
+            <span>{starsText}</span>
+          </span>
+        )}
+      </div>
+
+      {/* 元信息行（去汉字，日期右对齐弱色） */}
+      {(metaLeft || dateRight) && (
+        <div
+          className="flex items-center justify-between gap-3 text-[11px] nw-num"
+          style={{ color: 'var(--nw-muted)' }}
+        >
+          <span className="truncate">{metaLeft || '—'}</span>
+          {dateRight && <span className="shrink-0 opacity-80 text-right">{dateRight}</span>}
+        </div>
+      )}
+
+      {/* 直接操作栏：收藏 / 复制 / (iOS .ipa 转 LCSign) / 下载或发布页 */}
+      <div
+        className="pt-2 border-t space-y-1.5"
+        style={{ borderColor: 'var(--nw-border)' }}
+      >
+        <div className="flex items-center justify-between gap-1.5 flex-wrap">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <button
+              type="button"
+              aria-label={isFav ? `取消收藏 ${app.name}` : `收藏 ${app.name}`}
+              onClick={(e) => onToggleFavorite(e, app)}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium transition-colors ${
+                isPopping ? 'nw-pop' : ''
+              }`}
+              style={
+                isFav
+                  ? {
+                      backgroundColor: 'var(--nw-gold-soft)',
+                      borderColor: 'var(--nw-gold-border)',
+                      color: 'var(--nw-gold)'
+                    }
+                  : {
+                      backgroundColor: nested ? 'var(--nw-card)' : 'var(--nw-surface)',
+                      borderColor: 'var(--nw-border)',
+                      color: 'var(--nw-text)'
+                    }
+              }
+            >
+              <Bookmark size={11} fill={isFav ? 'currentColor' : 'none'} />
+              <span>{isFav ? '已收藏' : '收藏'}</span>
+            </button>
+
+            {copyTargetUrl && (
+              <button
+                type="button"
+                aria-label={`复制 ${app.name} 直链`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onCopy(
+                    copyTargetUrl,
+                    mirroredAction?.mirrored
+                      ? `已复制直链（${mirroredAction.mirrorLabel}）`
+                      : '已复制下载直链'
+                  );
+                }}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium transition-colors"
+                style={{
+                  backgroundColor: nested ? 'var(--nw-card)' : 'var(--nw-surface)',
+                  borderColor: 'var(--nw-border)',
+                  color: 'var(--nw-text)'
+                }}
+              >
+                <Copy size={11} />
+                <span>复制</span>
+              </button>
+            )}
+          </div>
+
+          <div className="shrink-0 flex items-center gap-1.5">
+            {lcSignHref && (
+              <a
+                href={lcSignHref}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleRecordDownload();
+                }}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium transition-colors"
+                style={{
+                  backgroundColor: nested ? 'var(--nw-card)' : 'var(--nw-surface)',
+                  borderColor: 'var(--nw-gold-border)',
+                  color: 'var(--nw-gold)'
+                }}
+              >
+                <span>转 LCSign</span>
+              </a>
+            )}
+
+            {mirroredAction && (
+              <a
+                href={mirroredAction.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (isDirectPackage) handleRecordDownload();
+                }}
+                className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold shadow-sm transition-transform active:scale-95"
+                style={{
+                  backgroundColor: 'var(--nw-gold)',
+                  color: 'var(--nw-gold-fg)'
+                }}
+              >
+                {isDirectPackage ? <Download size={12} /> : <ExternalLink size={12} />}
+                <span>{primaryButtonLabel}</span>
+              </a>
+            )}
+          </div>
+        </div>
+
+        {lcSignHref && (
+          <p className="text-[10px] text-right" style={{ color: 'var(--nw-muted)' }}>
+            未装LCSign请复制直链
+          </p>
+        )}
+      </div>
+
+      {/* 展开当前版更新说明 */}
+      {expanded && (
+        <div
+          className="pt-2.5 border-t space-y-2 text-xs"
+          style={{ borderColor: 'var(--nw-border)' }}
+        >
+          <div className="font-semibold" style={{ color: 'var(--nw-text)' }}>
+            更新说明
+          </div>
+          {app.releaseNotes ? (
+            <p
+              className="leading-relaxed whitespace-pre-line break-words"
+              style={{ color: 'var(--nw-muted)' }}
+            >
+              {app.releaseNotes}
+            </p>
+          ) : (
+            <p style={{ color: 'var(--nw-muted)' }}>暂无更新说明</p>
+          )}
+
+          {resolvedRepoUrl && (
+            <a
+              href={resolvedRepoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1 underline underline-offset-4"
+              style={{ color: 'var(--nw-muted)' }}
+            >
+              <span>前往官方仓库</span>
+              <ExternalLink size={11} />
+            </a>
+          )}
+        </div>
+      )}
+    </article>
+  );
+}

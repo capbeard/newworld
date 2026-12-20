@@ -555,6 +555,137 @@ async function fetchDiscoverSource(srcCfg, excludeKeywords, cachedItems) {
   };
 }
 
+function normalizeFeedTitle(title) {
+  return String(title || '')
+    .toLowerCase()
+    .replace(/^[【\[][^\]】]{1,12}[】\]]\s*/g, '')
+    .replace(/[\s\p{P}\p{S}]+/gu, '')
+    .trim();
+}
+
+function titleDiceSimilarity(normA, normB) {
+  if (!normA || !normB) return 0;
+  if (normA === normB) return 1;
+  if (normA.length < 8 || normB.length < 8) return 0;
+  const grams = (s) => {
+    const out = new Set();
+    for (let i = 0; i < s.length - 1; i++) out.add(s.slice(i, i + 2));
+    return out;
+  };
+  const a = grams(normA);
+  const b = grams(normB);
+  if (a.size === 0 || b.size === 0) return 0;
+  let overlap = 0;
+  for (const g of a) {
+    if (b.has(g)) overlap += 1;
+  }
+  return (2 * overlap) / (a.size + b.size);
+}
+
+function dedupeCrossSourceItems(items, threshold = 0.62) {
+  const kept = [];
+  for (const item of items) {
+    const norm = normalizeFeedTitle(item?.title || '');
+    if (!norm) continue;
+    let dup = false;
+    for (const prev of kept) {
+      if (prev.norm === norm || titleDiceSimilarity(prev.norm, norm) >= threshold) {
+        dup = true;
+        break;
+      }
+    }
+    if (!dup) kept.push({ item, norm });
+  }
+  return kept.map((entry) => entry.item);
+}
+
+async function syncIosAwjChannel(cfg, excludeKeywords, nowIso) {
+  const awjCfg = cfg?.iosAwjChannel || {
+    handle: 'iOSAWJ',
+    name: 'iOSAWJ 软件分享',
+    channelUrl: 'https://t.me/iOSAWJ',
+    limit: 25
+  };
+  const outPath = path.join(DATA_DIR, 'apps', 'iosawj.json');
+  const handle = String(awjCfg.handle || 'iOSAWJ').replace(/^@/, '');
+  const previewUrl = `https://t.me/s/${handle}`;
+  const channelUrl = `https://t.me/${handle}`;
+
+  let html = '';
+  let redirectedToClient = false;
+  try {
+    const res = await fetch(previewUrl, {
+      headers: {
+        'User-Agent':
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36',
+        'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8'
+      },
+      redirect: 'follow'
+    });
+    if (res.ok) {
+      const finalUrl = String(res.url || '');
+      if (!finalUrl.includes('/s/')) {
+        redirectedToClient = true;
+      } else {
+        html = await res.text();
+      }
+    }
+  } catch {
+    redirectedToClient = true;
+  }
+
+  const blocks = html ? html.split('<div class="tgme_widget_message_wrap').slice(1) : [];
+  if (redirectedToClient || blocks.length === 0) {
+    await writeJsonPretty(outPath, {
+      version: 3,
+      updatedAt: nowIso,
+      channelName: awjCfg.name || handle,
+      channelUrl,
+      previewAvailable: false,
+      statusMessage:
+        't.me/s/iOSAWJ 当前未开启 Telegram 网页预览（自动跳转至客户端页面），免登管线无法读取历史帖子，仅保留原频道入口。',
+      items: []
+    });
+    console.log(`[sync-feed] iOSAWJ preview unavailable (redirected=${redirectedToClient}, blocks=${blocks.length})`);
+    return;
+  }
+
+  const softwareHintRe = /(iOS|iPad|IPA|App|软件|应用|工具|版本|v\d+\.\d+|更新|开源|插件|播放器)/i;
+  const items = [];
+  const seen = new Set();
+  for (const block of blocks.reverse()) {
+    if (items.length >= (awjCfg.limit || 25)) break;
+    const postMatch = block.match(/data-post="([^"]+)"/);
+    const timeMatch = block.match(/datetime="([^"]+)"/);
+    const textMatch = block.match(/<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/);
+    const postId = postMatch?.[1];
+    if (!postId || seen.has(postId)) continue;
+    const lines = parseTelegramHtmlToLines(textMatch?.[1] || '');
+    const joined = stripChannelFooters(lines).join(' ').trim();
+    if (!joined || hasBlockedKeyword(joined, excludeKeywords)) continue;
+    if (!softwareHintRe.test(joined)) continue;
+    const title = cleanHtmlText(lines[0] || joined).slice(0, 80);
+    if (!title || title.length < 3) continue;
+    seen.add(postId);
+    items.push({
+      id: `iosawj-${postId.replace(/[^a-zA-Z0-9_-]/g, '-')}`,
+      title,
+      publishedAt: timeMatch?.[1] || nowIso,
+      url: `https://t.me/${postId}`
+    });
+  }
+
+  await writeJsonPretty(outPath, {
+    version: 3,
+    updatedAt: nowIso,
+    channelName: awjCfg.name || handle,
+    channelUrl,
+    previewAvailable: true,
+    items
+  });
+  console.log(`[sync-feed] iOSAWJ parsed ${items.length} software posts`);
+}
+
 async function main() {
   const cfg = await readJsonSafe(path.join(PIPELINE_DIR, 'sources.config.json'));
   const sources = Array.isArray(cfg?.discoverSources) ? cfg.discoverSources : [];
@@ -573,15 +704,15 @@ async function main() {
   const existingLatestBySource = new Map();
   for (const it of existingLatest.items || []) {
     const sid = it?.sourceId || it?.sources?.[0]?.id;
-    if (!sid || it?.category !== 'news') continue;
+    if (!sid || it?.category !== 'news' || sid === 'src-52pojie') continue;
     if (!existingLatestBySource.has(sid)) existingLatestBySource.set(sid, []);
     existingLatestBySource.get(sid).push(it);
   }
 
   const nowIso = new Date().toISOString();
   const orderedSources = [...sources].sort((a, b) => (a.order || 99) - (b.order || 99));
-  const defaultItems = [];
-  const sourcesManifest = [];
+  const rawDefaultItems = [];
+  const rawSourcesManifest = [];
   const summaryStats = [];
 
   for (const srcCfg of orderedSources) {
@@ -592,15 +723,22 @@ async function main() {
       ? (await readJsonSafe(extraPath, { items: [] }))?.items || []
       : existingLatestBySource.get(srcCfg.id) || [];
 
-    const { items, avatar } = await fetchDiscoverSource(srcCfg, excludeKeywords, cachedItems);
+    const sourceExtraRules = Array.isArray(srcCfg.sourceExcludeKeywords)
+      ? srcCfg.sourceExcludeKeywords
+      : [];
+    const mergedExclude = [...new Set([...excludeKeywords, ...sourceExtraRules])];
+
+    const { items, avatar } = await fetchDiscoverSource(srcCfg, mergedExclude, cachedItems);
     const safeAvatar = isValidAvatar(avatar) ? avatar : srcCfg.avatarUrl;
-    const cleanItems = items.map((it, idx) => ({
-      ...it,
-      category: 'news',
-      sourceId: srcCfg.id,
-      rank: typeof it.rank === 'number' && it.rank > 0 ? it.rank : idx + 1,
-      sourceAvatar: safeAvatar
-    }));
+    const cleanItems = items
+      .filter((it) => !hasBlockedKeyword(`${it?.title || ''} ${it?.summary || ''}`, mergedExclude))
+      .map((it, idx) => ({
+        ...it,
+        category: 'news',
+        sourceId: srcCfg.id,
+        rank: typeof it.rank === 'number' && it.rank > 0 ? it.rank : idx + 1,
+        sourceAvatar: safeAvatar
+      }));
 
     if (isOptional) {
       await writeJsonPretty(extraPath, {
@@ -610,10 +748,10 @@ async function main() {
         items: cleanItems
       });
     } else {
-      defaultItems.push(...cleanItems);
+      rawDefaultItems.push(...cleanItems);
     }
 
-    sourcesManifest.push({
+    rawSourcesManifest.push({
       id: srcCfg.id,
       name: srcCfg.name,
       shortName: srcCfg.shortName || srcCfg.name,
@@ -621,7 +759,7 @@ async function main() {
       group: isOptional ? 'optional' : 'default',
       kind: srcCfg.kind,
       summary: srcCfg.summary || '',
-      order: srcCfg.order || sourcesManifest.length + 1,
+      order: srcCfg.order || rawSourcesManifest.length + 1,
       itemCount: cleanItems.length,
       updatedAt: nowIso,
       ...(isOptional ? { dataUrl: `feed/extra/${srcCfg.id}.json` } : {})
@@ -629,6 +767,24 @@ async function main() {
 
     summaryStats.push(`${srcCfg.shortName || srcCfg.id}:${cleanItems.length}`);
   }
+
+  // Cross-source title similarity deduplication on default feed
+  const sortedForDedupe = [...rawDefaultItems].sort(
+    (a, b) =>
+      String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')) ||
+      (a.rank || 999) - (b.rank || 999)
+  );
+  const defaultItems = dedupeCrossSourceItems(sortedForDedupe, 0.62);
+  const dedupedCount = rawDefaultItems.length - defaultItems.length;
+
+  // Keep sources.json itemCount closed-loop with post-dedupe default items
+  const defaultCounts = new Map();
+  for (const it of defaultItems) {
+    defaultCounts.set(it.sourceId, (defaultCounts.get(it.sourceId) || 0) + 1);
+  }
+  const sourcesManifest = rawSourcesManifest.map((s) =>
+    s.group === 'default' ? { ...s, itemCount: defaultCounts.get(s.id) || 0 } : s
+  );
 
   const optionalIdSet = new Set(
     sourcesManifest.filter((s) => s.group === 'optional').map((s) => s.id)
@@ -661,8 +817,10 @@ async function main() {
     items: sourcesManifest
   });
 
+  await syncIosAwjChannel(cfg, excludeKeywords, nowIso);
+
   console.log(
-    `[sync-feed] wrote ${defaultItems.length} default items + ${sourcesManifest.filter((s) => s.group === 'optional').length} optional shards (${summaryStats.join(', ')})`
+    `[sync-feed] wrote ${defaultItems.length} default items (cross-source deduped: ${dedupedCount}) + ${sourcesManifest.filter((s) => s.group === 'optional').length} optional shards (${summaryStats.join(', ')})`
   );
 }
 

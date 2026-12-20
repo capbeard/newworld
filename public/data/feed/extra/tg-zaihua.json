@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T00:56:13.267Z",
+  "updatedAt": "2026-12-20T03:37:33.992Z",
   "sourceId": "tg-zaihua",
   "items": [
     {
@@ -26,6 +26,27 @@
       "rank": 1
     },
     {
+      "id": "tg-zaihuapd-45881",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "ChatGPT Windows 桌面应用上线 Skydive，Plus 和 Business Standard 用户可限时免费试用每周一小时 ChatGPT 官方账号 12 月 18 日宣布，Skydive 登陆 ChatGPT Windows 桌面应用。 官方称，当天起向 Windows 和 Mac 上的 Plus 与 Business Standard 用户推送限时试用，每周最多 1 小时，免费且不占用套餐用量，截至明年 1 月 2 日。官方没有公布 Skydive 的具体功能。 ChatGPT…",
+      "summary": "",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45881"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceType": "telegram",
+      "views": 18400,
+      "heatLabel": "18.4K",
+      "popularityScore": 18400,
+      "publishedAt": "2026-12-19T06:32:18+00:00",
+      "rank": 2
+    },
+    {
       "id": "tg-zaihuapd-45872",
       "category": "news",
       "sourceId": "tg-zaihua",
@@ -44,7 +65,28 @@
       "heatLabel": "18.3K",
       "popularityScore": 18300,
       "publishedAt": "2026-12-19T01:10:33+00:00",
-      "rank": 2
+      "rank": 3
+    },
+    {
+      "id": "tg-zaihuapd-45882",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "三部门联合调查组发布“尊界 V800 事件”调查结果：制动踏板“结构强度设计”存在问题，江淮将依法召回 今天，工业和信息化部、中央网信办、市场监管总局联合成立的调查组公布了“尊界 V800 事件”的调查结果。结果显示，制动踏板“结构强度设计”存在问题，是导致此次断裂的原因。 江淮汽车已对相关制动踏板总成支架进行了设计改进和试验验证，制定了尊界V800等车型召回方案，将履行召回法定义务。 人民日报 更新：江淮汽车称诚恳接受调查结论，立即启动召回工作。",
+      "summary": "",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45882"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceType": "telegram",
+      "views": 17800,
+      "heatLabel": "17.8K",
+      "popularityScore": 17800,
+      "publishedAt": "2026-12-19T09:00:17+00:00",
+      "rank": 4
     },
     {
       "id": "tg-zaihuapd-45869",
@@ -65,28 +107,29 @@
       "heatLabel": "17.8K",
       "popularityScore": 17800,
       "publishedAt": "2026-12-18T17:04:15+00:00",
-      "rank": 3
+      "rank": 5
     },
     {
-      "id": "tg-zaihuapd-45881",
+      "id": "tg-zaihuapd-45874",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "ChatGPT Windows 桌面应用上线 Skydive，Plus 和 Business Standard 用户可限时免费试用每周一小时 ChatGPT 官方账号 12 月 18 日宣布，Skydive 登陆 ChatGPT Windows 桌面应用。 官方称，当天起向 Windows 和 Mac 上的 Plus 与 Business Standard 用户推送限时试用，每周最多 1 小时，免费且不占用套餐用量，截至明年 1 月 2 日。官方没有公布 Skydive 的具体功能。 ChatGPT…",
-      "summary": "",
+      "title": "Anthropic 否认训练 Claude 破坏用户工作，承认曾隐形设限 Anthropic 回应先前社区传闻称，Claude 没有经过蓄意破坏工作的训练，偶尔出错属于模型失误",
+      "summary": "针对网上流传的过时 Fable 5 系统卡截图，Anthropic 说明，Fable 5 在 6 月上线曾对部分大模型研究请求加了不可见限制，这是一个错误，已于 6 月 10 日撤销。现在这类请求会被明确拒绝或回退，并向用户显示提示。 Anthropic 确认训练 Fable 5",
+      "detail": "针对网上流传的过时 Fable 5 系统卡截图，Anthropic 说明，Fable 5 在 6 月上线曾对部分大模型研究请求加了不可见限制，这是一个错误，已于 6 月 10 日撤销。现在这类请求会被明确拒绝或回退，并向用户显示提示。 Anthropic 确认训练 Fable 5.2 时把大模型研究能力定在接近 Opus 5.5…",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45881"
+          "url": "https://t.me/zaihuapd/45874"
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 17600,
-      "heatLabel": "17.6K",
-      "popularityScore": 17600,
-      "publishedAt": "2026-12-19T06:32:18+00:00",
-      "rank": 4
+      "views": 17700,
+      "heatLabel": "17.7K",
+      "popularityScore": 17700,
+      "publishedAt": "2026-12-19T02:45:55+00:00",
+      "rank": 6
     },
     {
       "id": "tg-zaihuapd-45868",
@@ -108,72 +151,7 @@
       "heatLabel": "17.5K",
       "popularityScore": 17500,
       "publishedAt": "2026-12-18T16:29:15+00:00",
-      "rank": 5
-    },
-    {
-      "id": "tg-zaihuapd-45874",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Anthropic 否认训练 Claude 破坏用户工作，承认曾隐形设限 Anthropic 回应先前社区传闻称，Claude 没有经过蓄意破坏工作的训练，偶尔出错属于模型失误",
-      "summary": "针对网上流传的过时 Fable 5 系统卡截图，Anthropic 说明，Fable 5 在 6 月上线曾对部分大模型研究请求加了不可见限制，这是一个错误，已于 6 月 10 日撤销。现在这类请求会被明确拒绝或回退，并向用户显示提示。 Anthropic 确认训练 Fable 5",
-      "detail": "针对网上流传的过时 Fable 5 系统卡截图，Anthropic 说明，Fable 5 在 6 月上线曾对部分大模型研究请求加了不可见限制，这是一个错误，已于 6 月 10 日撤销。现在这类请求会被明确拒绝或回退，并向用户显示提示。 Anthropic 确认训练 Fable 5.2 时把大模型研究能力定在接近 Opus 5.5…",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45874"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
-      "sourceType": "telegram",
-      "views": 17200,
-      "heatLabel": "17.2K",
-      "popularityScore": 17200,
-      "publishedAt": "2026-12-19T02:45:55+00:00",
-      "rank": 6
-    },
-    {
-      "id": "tg-zaihuapd-45882",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "三部门联合调查组发布“尊界 V800 事件”调查结果：制动踏板“结构强度设计”存在问题，江淮将依法召回 今天，工业和信息化部、中央网信办、市场监管总局联合成立的调查组公布了“尊界 V800 事件”的调查结果。结果显示，制动踏板“结构强度设计”存在问题，是导致此次断裂的原因。 江淮汽车已对相关制动踏板总成支架进行了设计改进和试验验证，制定了尊界V800等车型召回方案，将履行召回法定义务。 人民日报 更新：江淮汽车称诚恳接受调查结论，立即启动召回工作。",
-      "summary": "",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45882"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
-      "sourceType": "telegram",
-      "views": 16800,
-      "heatLabel": "16.8K",
-      "popularityScore": 16800,
-      "publishedAt": "2026-12-19T09:00:17+00:00",
       "rank": 7
-    },
-    {
-      "id": "tg-zaihuapd-45867",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "OpenAI 发布 GPT-Live-1.2，ChatGPT 语音支持全双工实时视频",
-      "summary": "OpenAI 发布语音模型 GPT-Live-1.2，ChatGPT 可同时听、说、看，支持摄像头实时视频和手机屏幕共享。Plus、Pro、Business 和 Enterprise 用户默认使用该模型，视频与屏幕共享在 iOS 和 Android 上提供。\n\nFree 和 Go",
-      "detail": "OpenAI 发布语音模型 GPT-Live-1.2，ChatGPT 可同时听、说、看，支持摄像头实时视频和手机屏幕共享。Plus、Pro、Business 和 Enterprise 用户默认使用该模型，视频与屏幕共享在 iOS 和 Android 上提供。\n\nFree 和 Go 用户默认使用 GPT-Live-1.2 Quip。开发者可在 API 中使用该模型及视频功能。ChatGPT 新增 15 种语音，总计 41 种。\n\nOpenAI",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45867"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
-      "sourceType": "telegram",
-      "views": 16600,
-      "heatLabel": "16.6K",
-      "popularityScore": 16600,
-      "publishedAt": "2026-12-18T16:03:55+00:00",
-      "rank": 8
     },
     {
       "id": "tg-zaihuapd-45880",
@@ -191,11 +169,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 16500,
-      "heatLabel": "16.5K",
-      "popularityScore": 16500,
+      "views": 17200,
+      "heatLabel": "17.2K",
+      "popularityScore": 17200,
       "publishedAt": "2026-12-19T06:25:29+00:00",
-      "rank": 9
+      "rank": 8
     },
     {
       "id": "tg-zaihuapd-45879",
@@ -213,10 +191,32 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 16400,
-      "heatLabel": "16.4K",
-      "popularityScore": 16400,
+      "views": 17100,
+      "heatLabel": "17.1K",
+      "popularityScore": 17100,
       "publishedAt": "2026-12-19T05:44:48+00:00",
+      "rank": 9
+    },
+    {
+      "id": "tg-zaihuapd-45878",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "英伟达董事会致信美国国会称，黄仁勋复职是因为没有明显的接任人选",
+      "summary": "英伟达董事会在致参议员布克的信中称，让黄仁勋复任首席执行官，是因为没有明显的接任人选，且担心公司失去他后的前景。\n\n信中说，董事会在黄仁勋 11 月 11 日辞职后一天开始与特朗普政府接触，11 月 12 日至 16 日与国家情报总监克莱顿、财政部长贝森特交谈。11 月 22 日",
+      "detail": "英伟达董事会在致参议员布克的信中称，让黄仁勋复任首席执行官，是因为没有明显的接任人选，且担心公司失去他后的前景。\n\n信中说，董事会在黄仁勋 11 月 11 日辞职后一天开始与特朗普政府接触，11 月 12 日至 16 日与国家情报总监克莱顿、财政部长贝森特交谈。11 月 22 日，董事会代表得到副总统万斯的国家安全顾问西姆斯答复，称复职不构成国家安全风险，董事会当天决定复职。\n\nSlashdot",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45878"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceType": "telegram",
+      "views": 16900,
+      "heatLabel": "16.9K",
+      "popularityScore": 16900,
+      "publishedAt": "2026-12-19T05:34:55+00:00",
       "rank": 10
     },
     {
@@ -235,33 +235,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 16400,
-      "heatLabel": "16.4K",
-      "popularityScore": 16400,
+      "views": 16900,
+      "heatLabel": "16.9K",
+      "popularityScore": 16900,
       "publishedAt": "2026-12-19T03:34:02+00:00",
       "rank": 11
-    },
-    {
-      "id": "tg-zaihuapd-45878",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "英伟达董事会致信美国国会称，黄仁勋复职是因为没有明显的接任人选",
-      "summary": "英伟达董事会在致参议员布克的信中称，让黄仁勋复任首席执行官，是因为没有明显的接任人选，且担心公司失去他后的前景。\n\n信中说，董事会在黄仁勋 11 月 11 日辞职后一天开始与特朗普政府接触，11 月 12 日至 16 日与国家情报总监克莱顿、财政部长贝森特交谈。11 月 22 日",
-      "detail": "英伟达董事会在致参议员布克的信中称，让黄仁勋复任首席执行官，是因为没有明显的接任人选，且担心公司失去他后的前景。\n\n信中说，董事会在黄仁勋 11 月 11 日辞职后一天开始与特朗普政府接触，11 月 12 日至 16 日与国家情报总监克莱顿、财政部长贝森特交谈。11 月 22 日，董事会代表得到副总统万斯的国家安全顾问西姆斯答复，称复职不构成国家安全风险，董事会当天决定复职。\n\nSlashdot",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45878"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
-      "sourceType": "telegram",
-      "views": 16200,
-      "heatLabel": "16.2K",
-      "popularityScore": 16200,
-      "publishedAt": "2026-12-19T05:34:55+00:00",
-      "rank": 12
     },
     {
       "id": "tg-zaihuapd-45876",
@@ -279,55 +257,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 16100,
-      "heatLabel": "16.1K",
-      "popularityScore": 16100,
+      "views": 16700,
+      "heatLabel": "16.7K",
+      "popularityScore": 16700,
       "publishedAt": "2026-12-19T04:18:55+00:00",
-      "rank": 13
-    },
-    {
-      "id": "tg-zaihuapd-45884",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "博客园给 GEO 黑产发文 170 万篇用于污染 AI 搜索 被监管机构罚款 100 万元",
-      "summary": "日前博客园运营主体被监管机构罚款 100 万元，原因是博客园放任客户批量发布大量虚假和违规软文，污染 AI 语料库、干扰 AI 模型输出结果，误导消费者。\n\n博客园为 GEO 黑产团伙发文达 170 万篇，日均超过 4,000 篇，平均每篇仅 3 元。监管机构责令博客园立即停止违",
-      "detail": "日前博客园运营主体被监管机构罚款 100 万元，原因是博客园放任客户批量发布大量虚假和违规软文，污染 AI 语料库、干扰 AI 模型输出结果，误导消费者。\n\n博客园为 GEO 黑产团伙发文达 170 万篇，日均超过 4,000 篇，平均每篇仅 3 元。监管机构责令博客园立即停止违法行为、停止付费发帖业务、立即清理软文、罚款 100 万元。\n\n蓝点网",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45884"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
-      "sourceType": "telegram",
-      "views": 15900,
-      "heatLabel": "15.9K",
-      "popularityScore": 15900,
-      "publishedAt": "2026-12-19T10:32:29+00:00",
-      "rank": 14
-    },
-    {
-      "id": "tg-zaihuapd-45877",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "苹果将 iPhone 6s Plus 和 iPhone XS Max 列入过时产品名单",
-      "summary": "苹果 12 月 17 日更新支持文档，把 iPhone 6s Plus 和 iPhone XS Max 列入过时（Obsolete）产品名单，不再提供硬件维修，也不再向服务商供应维修部件。\n\n按苹果的规则，产品停售五年后进入复古名单，七年后进入过时名单。尺寸较小的 iPhone ",
-      "detail": "苹果 12 月 17 日更新支持文档，把 iPhone 6s Plus 和 iPhone XS Max 列入过时（Obsolete）产品名单，不再提供硬件维修，也不再向服务商供应维修部件。\n\n按苹果的规则，产品停售五年后进入复古名单，七年后进入过时名单。尺寸较小的 iPhone 6s 和 iPhone XS 因销售时间更长，目前仍在复古名单上，苹果门店和授权服务商在有配件时仍可维修。\n\nMacRumors",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45877"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
-      "sourceType": "telegram",
-      "views": 15900,
-      "heatLabel": "15.9K",
-      "popularityScore": 15900,
-      "publishedAt": "2026-12-19T05:03:55+00:00",
-      "rank": 15
+      "rank": 12
     },
     {
       "id": "tg-zaihuapd-45885",
@@ -345,11 +279,33 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 15100,
-      "heatLabel": "15.1K",
-      "popularityScore": 15100,
+      "views": 16600,
+      "heatLabel": "16.6K",
+      "popularityScore": 16600,
       "publishedAt": "2026-12-19T11:44:57+00:00",
-      "rank": 16
+      "rank": 13
+    },
+    {
+      "id": "tg-zaihuapd-45877",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "苹果将 iPhone 6s Plus 和 iPhone XS Max 列入过时产品名单",
+      "summary": "苹果 12 月 17 日更新支持文档，把 iPhone 6s Plus 和 iPhone XS Max 列入过时（Obsolete）产品名单，不再提供硬件维修，也不再向服务商供应维修部件。\n\n按苹果的规则，产品停售五年后进入复古名单，七年后进入过时名单。尺寸较小的 iPhone ",
+      "detail": "苹果 12 月 17 日更新支持文档，把 iPhone 6s Plus 和 iPhone XS Max 列入过时（Obsolete）产品名单，不再提供硬件维修，也不再向服务商供应维修部件。\n\n按苹果的规则，产品停售五年后进入复古名单，七年后进入过时名单。尺寸较小的 iPhone 6s 和 iPhone XS 因销售时间更长，目前仍在复古名单上，苹果门店和授权服务商在有配件时仍可维修。\n\nMacRumors",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45877"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceType": "telegram",
+      "views": 16600,
+      "heatLabel": "16.6K",
+      "popularityScore": 16600,
+      "publishedAt": "2026-12-19T05:03:55+00:00",
+      "rank": 14
     },
     {
       "id": "tg-zaihuapd-45883",
@@ -367,11 +323,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 14800,
-      "heatLabel": "14.8K",
-      "popularityScore": 14800,
+      "views": 16000,
+      "heatLabel": "16K",
+      "popularityScore": 16000,
       "publishedAt": "2026-12-19T10:20:56+00:00",
-      "rank": 17
+      "rank": 15
     },
     {
       "id": "tg-zaihuapd-45886",
@@ -389,11 +345,32 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 13600,
-      "heatLabel": "13.6K",
-      "popularityScore": 13600,
+      "views": 15500,
+      "heatLabel": "15.5K",
+      "popularityScore": 15500,
       "publishedAt": "2026-12-19T13:16:42+00:00",
-      "rank": 18
+      "rank": 16
+    },
+    {
+      "id": "tg-zaihuapd-45888",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "TrendForce：翻新内存手机渗透率明年或达 9% TrendForce 预计，手机市场翻新内存渗透率将从 2026 年的约 3%—4%升至 2027 年的 7%—9%",
+      "summary": "内存合约价持续上涨，促使手机品牌在入门及低价机型中采用成本较低的翻新内存，现阶段主要用于售价低于 1299 元的 4G 手机。 TrendForce 指出，翻新内存的采购和质量一致性存在不确定性，可能影响产品可靠性、缩短设备寿命，并增加售后成本。 TrendForce",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45888"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceType": "telegram",
+      "views": 15300,
+      "heatLabel": "15.3K",
+      "popularityScore": 15300,
+      "publishedAt": "2026-12-19T14:51:06+00:00",
+      "rank": 17
     },
     {
       "id": "tg-zaihuapd-45887",
@@ -411,31 +388,53 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 13000,
-      "heatLabel": "13K",
-      "popularityScore": 13000,
+      "views": 15300,
+      "heatLabel": "15.3K",
+      "popularityScore": 15300,
       "publishedAt": "2026-12-19T14:17:54+00:00",
-      "rank": 19
+      "rank": 18
     },
     {
-      "id": "tg-zaihuapd-45888",
+      "id": "tg-zaihuapd-45890",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "TrendForce：翻新内存手机渗透率明年或达 9% TrendForce 预计，手机市场翻新内存渗透率将从 2026 年的约 3%—4%升至 2027 年的 7%—9%",
-      "summary": "内存合约价持续上涨，促使手机品牌在入门及低价机型中采用成本较低的翻新内存，现阶段主要用于售价低于 1299 元的 4G 手机。 TrendForce 指出，翻新内存的采购和质量一致性存在不确定性，可能影响产品可靠性、缩短设备寿命，并增加售后成本。 TrendForce",
+      "title": "OpenAI 合并 ChatGPT 的 Chat 和 Work，用户可在同一对话中提问、建站 OpenAI 将 ChatGPT 的 Chat 和 Work 两个标签页合并，用户可在同一对话中提问、建站和制作幻灯片。遇到复杂任务时，Instant 模式可自动提高推理深度，用户也可通过滑块手动调节。 更新于 12 月 14 日开始向 Pro 用户推送，本周晚些时候将覆盖 Plus 和 Business 用户，未来几周将向 Enterprise 用户开放。受影响用户或可获得一次重置。 ChatGPT |…",
+      "summary": "",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45888"
+          "url": "https://t.me/zaihuapd/45890"
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 12400,
-      "heatLabel": "12.4K",
-      "popularityScore": 12400,
-      "publishedAt": "2026-12-19T14:51:06+00:00",
+      "views": 8690,
+      "heatLabel": "8.7K",
+      "popularityScore": 8690,
+      "publishedAt": "2026-12-20T00:01:47+00:00",
+      "rank": 19
+    },
+    {
+      "id": "tg-zaihuapd-45892",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "中国国安部披露攻击者利用 Optimizely 漏洞，向 BBC、汇丰银行等 178 个机构官网注入恶意代码",
+      "summary": "中国国家安全部披露，攻击者利用网站优化平台 Optimizely 的漏洞，向 BBC、CNN、汇丰银行、Zoom、宜家等 178 个机构的官网注入恶意代码。链上记录显示攻击者钱包已收到多笔加密货币，有多少银行卡号和登录凭据流向攻击者服务器仍不清楚。\n\n国家安全部称，受害网站服务器",
+      "detail": "中国国家安全部披露，攻击者利用网站优化平台 Optimizely 的漏洞，向 BBC、CNN、汇丰银行、Zoom、宜家等 178 个机构的官网注入恶意代码。链上记录显示攻击者钱包已收到多笔加密货币，有多少银行卡号和登录凭据流向攻击者服务器仍不清楚。\n\n国家安全部称，受害网站服务器未被攻破，恶意脚本经平台官方 CDN 随正常资源下发。事发当日恶意载荷被改写 26 次。\n\n国家安全部",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45892"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceType": "telegram",
+      "views": 3410,
+      "heatLabel": "3.4K",
+      "popularityScore": 3410,
+      "publishedAt": "2026-12-20T03:02:50+00:00",
       "rank": 20
     }
   ]

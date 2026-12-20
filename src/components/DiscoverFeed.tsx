@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ExternalLink,
+  EyeOff,
   Flame,
   RefreshCw,
   RotateCcw,
@@ -12,8 +13,19 @@ import {
   fetchFeedLatest,
   fetchFeedSources
 } from '@/lib/data';
-import { STORAGE_CHANGE_EVENT, getDefaultPrefs, getPrefs, savePrefs } from '@/lib/storage';
+import { dedupeCrossSourceItems } from '@/lib/feedDedupe';
+import {
+  STORAGE_CHANGE_EVENT,
+  clearHiddenFeedIds,
+  getDefaultPrefs,
+  getHiddenFeedIds,
+  getPrefs,
+  hideFeedItem,
+  savePrefs,
+  unhideFeedItem
+} from '@/lib/storage';
 import { formatRelativeTime } from '@/lib/time';
+import { usePullToRefresh } from '@/lib/usePullToRefresh';
 import { useSwipeTabs } from '@/lib/useSwipeTabs';
 import { sanitizeAvatarSrc, sanitizeSafeHref } from '@/lib/url';
 import type {
@@ -78,7 +90,7 @@ function getSourceId(item: FeedItem): string {
   return item.sourceId || item.sources?.[0]?.id || 'unknown';
 }
 
-function interleaveBySource(items: FeedItem[], maxConsecutive = 2): FeedItem[] {
+function interleaveBySource(items: FeedItem[], maxConsecutive = 1): FeedItem[] {
   const buckets = new Map<string, FeedItem[]>();
   for (const item of items) {
     const sid = getSourceId(item);
@@ -91,13 +103,13 @@ function interleaveBySource(items: FeedItem[], maxConsecutive = 2): FeedItem[] {
 
   while (result.length < items.length) {
     let pickSid = '';
-    let bestItem: FeedItem | null = null;
+    let bestTime = -1;
     for (const [sid, queue] of buckets.entries()) {
       if (queue.length === 0) continue;
       if (sid === lastSid && streak >= maxConsecutive) continue;
-      const head = queue[0];
-      if (!bestItem || (head.popularityScore || 0) > (bestItem.popularityScore || 0)) {
-        bestItem = head;
+      const headTime = Date.parse(queue[0].publishedAt || '') || 0;
+      if (!pickSid || headTime > bestTime) {
+        bestTime = headTime;
         pickSid = sid;
       }
     }
@@ -160,7 +172,9 @@ export default function DiscoverFeed() {
   const [error, setError] = useState<string | null>(null);
 
   const [activeTab, setActiveTab] = useState<string>('all');
-  const [sortMode, setSortMode] = useState<SortMode>('heat');
+  const [sortMode, setSortMode] = useState<SortMode>('time');
+  const [hiddenIds, setHiddenIds] = useState<string[]>([]);
+  const [lastHiddenId, setLastHiddenId] = useState<string | null>(null);
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [showSourceSheet, setShowSourceSheet] = useState(false);
@@ -170,24 +184,32 @@ export default function DiscoverFeed() {
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const fetchedExtrasRef = useRef<Set<string>>(new Set());
 
-  const showToast = useCallback((msg: string) => {
+  const showToast = useCallback((msg: string, undoHiddenId?: string) => {
+    setLastHiddenId(undoHiddenId || null);
     setToastMsg(msg);
   }, []);
 
   useEffect(() => {
     if (!toastMsg) return;
-    const t = setTimeout(() => setToastMsg(null), 2200);
+    const t = setTimeout(() => {
+      setToastMsg(null);
+      setLastHiddenId(null);
+    }, lastHiddenId ? 3600 : 2200);
     return () => clearTimeout(t);
-  }, [toastMsg]);
+  }, [toastMsg, lastHiddenId]);
 
   const syncPrefs = useCallback(() => {
     setPrefs(getPrefs());
+    setHiddenIds(getHiddenFeedIds());
     setHydrated(true);
   }, []);
 
   useEffect(() => {
     syncPrefs();
-    const onChange = () => setPrefs(getPrefs());
+    const onChange = () => {
+      setPrefs(getPrefs());
+      setHiddenIds(getHiddenFeedIds());
+    };
     window.addEventListener(STORAGE_CHANGE_EVENT, onChange);
     window.addEventListener('storage', onChange);
     return () => {
@@ -251,6 +273,12 @@ export default function DiscoverFeed() {
   useEffect(() => {
     void loadBaseData(false);
   }, [loadBaseData]);
+
+  const { pullDistance, readyToRefresh } = usePullToRefresh({
+    tab: 'discover',
+    onRefresh: () => loadBaseData(true),
+    disabled: refreshing || showSourceSheet
+  });
 
   const defaultSources = useMemo(
     () => catalog.filter((s) => s.group === 'default'),
@@ -329,30 +357,30 @@ export default function DiscoverFeed() {
     setVisibleCount(PAGE_SIZE);
   }, [activeTab, sortMode]);
 
+  const hiddenSet = useMemo(() => new Set(hiddenIds), [hiddenIds]);
+
   const orderedItems = useMemo(() => {
     const allEnabledItems: FeedItem[] = [];
     for (const it of defaultItems) {
-      if (enabledSourceIds.has(getSourceId(it))) allEnabledItems.push(it);
+      if (enabledSourceIds.has(getSourceId(it)) && !hiddenSet.has(it.id)) {
+        allEnabledItems.push(it);
+      }
     }
     for (const src of optionalSources) {
       if (enabledSourceIds.has(src.id) && extraItemsMap[src.id]) {
-        allEnabledItems.push(...extraItemsMap[src.id]);
+        for (const it of extraItemsMap[src.id]) {
+          if (!hiddenSet.has(it.id)) allEnabledItems.push(it);
+        }
       }
     }
 
     if (activeTab === 'all') {
-      if (sortMode === 'time') {
-        const byTime = [...allEnabledItems].sort((a, b) =>
-          String(b.publishedAt).localeCompare(String(a.publishedAt))
-        );
-        return interleaveBySource(byTime, 2);
-      }
-      const byHeat = [...allEnabledItems].sort(
-        (a, b) =>
-          (a.rank || 999) - (b.rank || 999) ||
-          (b.popularityScore || 0) - (a.popularityScore || 0)
+      // 综合：仅做最新时间混排 + 跨源标题相似度去重 + 单源轮转打散，不做跨源热度混排
+      const byTime = [...allEnabledItems].sort((a, b) =>
+        String(b.publishedAt).localeCompare(String(a.publishedAt))
       );
-      return interleaveBySource(byHeat, 2);
+      const deduped = dedupeCrossSourceItems(byTime, 0.62);
+      return interleaveBySource(deduped, 1);
     }
 
     const filtered = allEnabledItems.filter((it) => getSourceId(it) === activeTab);
@@ -366,7 +394,7 @@ export default function DiscoverFeed() {
         (a.rank || 999) - (b.rank || 999) ||
         (b.popularityScore || 0) - (a.popularityScore || 0)
     );
-  }, [defaultItems, optionalSources, extraItemsMap, enabledSourceIds, activeTab, sortMode]);
+  }, [defaultItems, optionalSources, extraItemsMap, enabledSourceIds, hiddenSet, activeTab, sortMode]);
 
   const displayedItems = useMemo(
     () => orderedItems.slice(0, visibleCount),
@@ -410,14 +438,47 @@ export default function DiscoverFeed() {
   const handleResetSources = () => {
     savePrefs({ enabledFeedSources: undefined });
     setActiveTab('all');
-    showToast('已恢复默认 5 个软件精选源');
+    showToast('已恢复默认 4 个软件精选源');
+  };
+
+  const handleHideItem = (id: string) => {
+    const next = hideFeedItem(id);
+    setHiddenIds(next);
+    showToast('已隐藏该条内容', id);
+  };
+
+  const handleUndoHide = () => {
+    if (!lastHiddenId) return;
+    const next = unhideFeedItem(lastHiddenId);
+    setHiddenIds(next);
+    setLastHiddenId(null);
+    setToastMsg('已恢复显示');
   };
 
   const isLoadingActiveTab = activeTab !== 'all' && Boolean(loadingExtras[activeTab]);
 
   return (
     <div className="space-y-2.5" {...swipeHandlers}>
-      {/* 顶部吸顶来源胶囊栏（带图标）+ 排序 + 管理来源 */}
+      {(pullDistance > 0 || refreshing) && (
+        <div
+          className="flex items-center justify-center gap-1.5 text-[11px] overflow-hidden transition-[height] duration-150"
+          style={{
+            height: `${refreshing ? 34 : pullDistance}px`,
+            color: readyToRefresh || refreshing ? 'var(--nw-gold)' : 'var(--nw-muted)'
+          }}
+        >
+          <RefreshCw size={13} className={refreshing ? 'animate-spin' : ''} />
+          <span>
+            {refreshing
+              ? '正在刷新...'
+              : readyToRefresh
+                ? '松手立即刷新'
+                : '继续下拉刷新'}
+          </span>
+        </div>
+      )}
+
+      {/* 顶部吸顶来源胶囊栏（带图标）+ 单源排序 + 管理来源 */}
       <div
         className="nw-glass sticky top-0 z-20 -mx-4 px-4 py-2 border-b flex items-center gap-2"
         style={{ borderColor: 'var(--nw-border)' }}
@@ -446,7 +507,7 @@ export default function DiscoverFeed() {
             }
           >
             <Flame size={12} />
-            <span>综合热榜</span>
+            <span>综合</span>
           </button>
 
           {enabledSources.map((src) => {
@@ -480,19 +541,21 @@ export default function DiscoverFeed() {
         </div>
 
         <div className="shrink-0 flex items-center gap-1">
-          <button
-            type="button"
-            aria-label="切换排序方式"
-            onClick={() => setSortMode((s) => (s === 'heat' ? 'time' : 'heat'))}
-            className="px-2 py-1 rounded-full border text-[11px] font-medium transition-colors"
-            style={{
-              backgroundColor: 'var(--nw-surface)',
-              borderColor: 'var(--nw-border)',
-              color: 'var(--nw-text)'
-            }}
-          >
-            {sortMode === 'heat' ? '热度' : '最新'}
-          </button>
+          {activeTab !== 'all' && (
+            <button
+              type="button"
+              aria-label="切换排序方式"
+              onClick={() => setSortMode((s) => (s === 'heat' ? 'time' : 'heat'))}
+              className="px-2 py-1 rounded-full border text-[11px] font-medium transition-colors"
+              style={{
+                backgroundColor: 'var(--nw-surface)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            >
+              {sortMode === 'heat' ? '热度' : '最新'}
+            </button>
+          )}
 
           <button
             type="button"
@@ -582,7 +645,7 @@ export default function DiscoverFeed() {
         <div className="nw-card border p-6 text-center space-y-2">
           <p className="text-sm font-medium">该来源暂时没有新内容</p>
           <p className="text-xs" style={{ color: 'var(--nw-muted)' }}>
-            可点击右下角刷新按钮重试，或点击右上角图标管理开启的来源。
+            可下拉页面或点击底栏「发现」图标刷新重试，也可点右上角管理开启的来源。
           </p>
         </div>
       )}
@@ -702,12 +765,27 @@ export default function DiscoverFeed() {
                     </div>
                   </div>
 
-                  <span
-                    className="shrink-0 pt-0.5 text-[11px] font-medium nw-num text-right"
-                    style={{ color: 'var(--nw-muted)' }}
-                  >
-                    {heatText || relTime}
-                  </span>
+                  <div className="shrink-0 flex flex-col items-end gap-1.5">
+                    <span
+                      className="pt-0.5 text-[11px] font-medium nw-num text-right"
+                      style={{ color: 'var(--nw-muted)' }}
+                    >
+                      {heatText || relTime}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="不感兴趣"
+                      title="隐藏此条"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleHideItem(item.id);
+                      }}
+                      className="p-1 rounded-md transition-opacity opacity-55 hover:opacity-100"
+                      style={{ color: 'var(--nw-muted)' }}
+                    >
+                      <EyeOff size={12} />
+                    </button>
+                  </div>
                 </div>
               );
             }
@@ -768,28 +846,34 @@ export default function DiscoverFeed() {
               </>
             );
 
-            if (safeLink?.external) {
-              return (
-                <a
-                  key={item.id}
-                  href={safeLink.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3.5 py-2.5 flex items-start gap-2.5 transition-colors hover:bg-[var(--nw-surface)]"
-                  style={{ borderColor: 'var(--nw-border)' }}
-                >
-                  {rowContent}
-                </a>
-              );
-            }
-
             return (
               <div
                 key={item.id}
-                className="px-3.5 py-2.5 flex items-start gap-2.5"
+                className="px-3.5 py-2.5 flex items-start gap-2 transition-colors hover:bg-[var(--nw-surface)]"
                 style={{ borderColor: 'var(--nw-border)' }}
               >
-                {rowContent}
+                {safeLink?.external ? (
+                  <a
+                    href={safeLink.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 min-w-0 flex items-start gap-2.5"
+                  >
+                    {rowContent}
+                  </a>
+                ) : (
+                  <div className="flex-1 min-w-0 flex items-start gap-2.5">{rowContent}</div>
+                )}
+                <button
+                  type="button"
+                  aria-label="不感兴趣"
+                  title="隐藏此条"
+                  onClick={() => handleHideItem(item.id)}
+                  className="shrink-0 mt-0.5 p-1 rounded-md transition-opacity opacity-50 hover:opacity-100"
+                  style={{ color: 'var(--nw-muted)' }}
+                >
+                  <EyeOff size={12} />
+                </button>
               </div>
             );
           })}
@@ -844,7 +928,7 @@ export default function DiscoverFeed() {
               <div>
                 <h2 className="text-sm font-semibold">管理发现页来源</h2>
                 <p className="text-[11px]" style={{ color: 'var(--nw-muted)' }}>
-                  默认开启 5 个免代理软件精选源，可按需开启更多中文科技榜或 TG 频道
+                  默认开启 4 个免代理软件精选源，可按需开启更多中文科技榜或 TG 频道
                 </p>
               </div>
               <button
@@ -1022,18 +1106,38 @@ export default function DiscoverFeed() {
               className="px-4 py-3 border-t flex items-center justify-between gap-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
               style={{ borderColor: 'var(--nw-border)' }}
             >
-              <button
-                type="button"
-                onClick={handleResetSources}
-                className="px-3.5 py-2 rounded-xl border text-xs font-medium"
-                style={{
-                  backgroundColor: 'var(--nw-surface)',
-                  borderColor: 'var(--nw-border)',
-                  color: 'var(--nw-muted)'
-                }}
-              >
-                恢复默认
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleResetSources}
+                  className="px-3 py-2 rounded-xl border text-xs font-medium"
+                  style={{
+                    backgroundColor: 'var(--nw-surface)',
+                    borderColor: 'var(--nw-border)',
+                    color: 'var(--nw-muted)'
+                  }}
+                >
+                  恢复默认
+                </button>
+                {hiddenIds.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      clearHiddenFeedIds();
+                      setHiddenIds([]);
+                      showToast('已恢复全部隐藏内容');
+                    }}
+                    className="px-3 py-2 rounded-xl border text-xs font-medium"
+                    style={{
+                      backgroundColor: 'var(--nw-surface)',
+                      borderColor: 'var(--nw-border)',
+                      color: 'var(--nw-text)'
+                    }}
+                  >
+                    恢复隐藏（{hiddenIds.length}）
+                  </button>
+                )}
+              </div>
               <button
                 type="button"
                 onClick={() => setShowSourceSheet(false)}
@@ -1050,29 +1154,24 @@ export default function DiscoverFeed() {
         </div>
       )}
 
-      {/* 右下角圆形悬浮刷新按钮 */}
-      <button
-        type="button"
-        onClick={() => void loadBaseData(true)}
-        disabled={refreshing}
-        aria-label="刷新热榜"
-        className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-[max(1rem,calc(50%-224px))] z-20 w-11 h-11 rounded-full border shadow-lg nw-glass flex items-center justify-center transition-transform active:scale-95 disabled:opacity-60"
-        style={{
-          borderColor: 'var(--nw-border)',
-          color: 'var(--nw-text)'
-        }}
-      >
-        <RefreshCw size={17} className={refreshing ? 'animate-spin' : ''} />
-      </button>
-
-      {/* 轻提示 */}
+      {/* 轻提示（含撤销隐藏） */}
       {toastMsg && (
         <div
           role="status"
-          className="fixed bottom-[calc(8.5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full border text-xs font-medium shadow-lg nw-glass whitespace-nowrap"
+          className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full border text-xs font-medium shadow-lg nw-glass whitespace-nowrap flex items-center gap-2.5"
           style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-text)' }}
         >
-          {toastMsg}
+          <span>{toastMsg}</span>
+          {lastHiddenId && (
+            <button
+              type="button"
+              onClick={handleUndoHide}
+              className="font-semibold underline underline-offset-2"
+              style={{ color: 'var(--nw-gold)' }}
+            >
+              撤销
+            </button>
+          )}
         </div>
       )}
     </div>

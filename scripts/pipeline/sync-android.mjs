@@ -45,7 +45,8 @@ async function main() {
     let rel = null;
     const needRelease =
       hasToken ||
-      ((!prev.latestVersion || !prevChannel?.sizeBytes) && releaseCalls < maxLocalReleaseCalls);
+      ((!prev.latestVersion || !prevChannel?.sizeBytes || !prev.releaseNotes) &&
+        releaseCalls < maxLocalReleaseCalls);
     if (spec.githubOwnerRepo && needRelease) {
       rel = await fetchGitHubLatestReleaseOnly(spec.githubOwnerRepo, 'apk');
       releaseCalls += 1;
@@ -68,13 +69,15 @@ async function main() {
     if (isApk) apkSynced += 1;
 
     const version = rel?.latestVersion || prev.latestVersion || prevChannel?.version;
-    const updatedAt = rel?.updatedAt || ghRepo?.pushedAt || prev.versionDate || prev.updatedAt || nowIso;
+    const updatedAt = rel?.publishedAt || rel?.updatedAt || ghRepo?.pushedAt || prev.versionDate || prev.updatedAt || nowIso;
+    const releaseNotes = rel?.releaseNotes || prev.releaseNotes || undefined;
     const cleanName = stripEmoji(spec.name);
     const cleanSummary = stripEmoji(spec.summary);
     const owner =
       typeof spec.githubOwnerRepo === 'string' && spec.githubOwnerRepo.includes('/')
         ? spec.githubOwnerRepo.split('/')[0].trim()
         : '';
+    const repoUrl = spec.githubOwnerRepo ? `https://github.com/${spec.githubOwnerRepo}` : prev.repoUrl;
     const resolvedIcon =
       (typeof spec.iconUrl === 'string' && spec.iconUrl.startsWith('https://') && spec.iconUrl) ||
       (typeof prev.iconUrl === 'string' && prev.iconUrl.startsWith('https://') && prev.iconUrl) ||
@@ -84,9 +87,12 @@ async function main() {
       canonicalId: spec.canonicalId,
       platform: 'android',
       name: cleanName,
+      ...(owner ? { author: owner } : {}),
+      ...(repoUrl ? { repoUrl } : {}),
       bundleId: spec.bundleId,
       ...(resolvedIcon ? { iconUrl: resolvedIcon } : {}),
       summary: cleanSummary,
+      ...(releaseNotes ? { releaseNotes } : {}),
       category: classifyAppCategoryNode(cleanName, cleanSummary, spec.category),
       // Android side strictly has no editorial picks or official endorsement
       featured: false,

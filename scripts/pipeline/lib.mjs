@@ -120,6 +120,21 @@ export async function fetchGitHubBatchRepos(ownerRepos, chunkSize = 8) {
   return map;
 }
 
+export function cleanReleaseBody(raw, maxLen = 1200) {
+  if (typeof raw !== 'string') return undefined;
+  const cleaned = stripEmoji(
+    raw
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '$1')
+      .replace(/\r\n/g, '\n')
+  )
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  if (!cleaned) return undefined;
+  return cleaned.length > maxLen ? `${cleaned.slice(0, maxLen).trim()}...` : cleaned;
+}
+
 export async function fetchGitHubMetrics(ownerRepo, wantedExt = '') {
   if (!ownerRepo) return null;
   const repo = await fetchJsonSafe(`https://api.github.com/repos/${ownerRepo}`);
@@ -127,6 +142,8 @@ export async function fetchGitHubMetrics(ownerRepo, wantedExt = '') {
 
   const stars = typeof repo.stargazers_count === 'number' ? repo.stargazers_count : undefined;
   let updatedAt = typeof repo.pushed_at === 'string' ? repo.pushed_at : undefined;
+  let publishedAt;
+  let releaseNotes;
   let latestVersion;
   let releaseUrl;
   let assetUrl;
@@ -138,8 +155,10 @@ export async function fetchGitHubMetrics(ownerRepo, wantedExt = '') {
       latestVersion = release.tag_name.replace(/^v/i, '');
     }
     if (typeof release.published_at === 'string' && release.published_at) {
+      publishedAt = release.published_at;
       updatedAt = release.published_at;
     }
+    releaseNotes = cleanReleaseBody(release.body);
     if (typeof release.html_url === 'string' && release.html_url.startsWith('https://')) {
       releaseUrl = release.html_url;
     }
@@ -162,6 +181,8 @@ export async function fetchGitHubMetrics(ownerRepo, wantedExt = '') {
     htmlUrl: `https://github.com/${ownerRepo}`,
     stars,
     updatedAt,
+    publishedAt,
+    releaseNotes,
     latestVersion,
     releaseUrl,
     assetUrl,
@@ -176,9 +197,11 @@ export async function fetchGitHubLatestReleaseOnly(ownerRepo, wantedExt = '') {
   const latestVersion = typeof release.tag_name === 'string' && release.tag_name
     ? release.tag_name.replace(/^v/i, '')
     : undefined;
-  const updatedAt = typeof release.published_at === 'string' && release.published_at
+  const publishedAt = typeof release.published_at === 'string' && release.published_at
     ? release.published_at
     : undefined;
+  const updatedAt = publishedAt;
+  const releaseNotes = cleanReleaseBody(release.body);
   const releaseUrl = typeof release.html_url === 'string' && release.html_url.startsWith('https://')
     ? release.html_url
     : undefined;
@@ -197,7 +220,7 @@ export async function fetchGitHubLatestReleaseOnly(ownerRepo, wantedExt = '') {
       assetSize = typeof matched.size === 'number' ? matched.size : undefined;
     }
   }
-  return { latestVersion, updatedAt, releaseUrl, assetUrl, assetSize };
+  return { latestVersion, updatedAt, publishedAt, releaseNotes, releaseUrl, assetUrl, assetSize };
 }
 
 export async function fetchDockerHubMetrics(dockerHubRepo) {

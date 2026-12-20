@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T00:56:13.267Z",
+  "updatedAt": "2026-12-20T03:37:33.992Z",
   "sourceId": "tg-xsbb",
   "items": [
     {
@@ -39,33 +39,11 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/XAuNHW3H9cHS3qXHcbnys7he1Sit1waHsIgFqR_CxjCqOdkddzG6DjBJGvjFgdu65mzgw36l-DaUYZB0GPe10jQ5xHlHrrBtN9W5MEC7Tfhrx6QSJvUHqYODASqMd3bzPK7PyVjNY-egQRfds3WbDJ2ToYYfoJfSjg72GYhR8-tRHQxETU7PW5OsmJ05Sp_2jWZVZVwnINcAahvmR8qjAicWD289xrYM4lOgY2KmIvEKDaJWGQW_l9ThwFIqbQ887vuu93Omz8ZVhXsE2SQR6C8QtEXYQ1b3bQ1UMYjz5rollarhD4qWLhp5_S06b3u3pc-v1MT-E0VmuqIWyFb44g.jpg",
       "sourceType": "telegram",
-      "views": 6800,
-      "heatLabel": "6.8K",
-      "popularityScore": 6800,
+      "views": 6860,
+      "heatLabel": "6.9K",
+      "popularityScore": 6860,
       "publishedAt": "2026-12-18T04:09:25+00:00",
       "rank": 2
-    },
-    {
-      "id": "tg-me888888888888-10507",
-      "category": "news",
-      "sourceId": "tg-xsbb",
-      "title": "【小说分享】万卷书屋/小说推荐/禁忌书屋",
-      "summary": "【炒币资讯】币圈快讯\n\n【节点分享】免费高速订阅节点\n\n【书籍分享】电子书资源分享\n\n【影视分享】观影视界[GyWEB]\n\n【影视分享】115影视资源分享频道\n\n【资源分享】小声逼逼\n\n【小说分享】番茄七猫 | 爽文穿越 |玄幻神怪 | txt小说\n\n【小说分享】音文拾光 精选小",
-      "detail": "【炒币资讯】币圈快讯\n\n【节点分享】免费高速订阅节点\n\n【书籍分享】电子书资源分享\n\n【影视分享】观影视界[GyWEB]\n\n【影视分享】115影视资源分享频道\n\n【资源分享】小声逼逼\n\n【小说分享】番茄七猫 | 爽文穿越 |玄幻神怪 | txt小说\n\n【小说分享】音文拾光 精选小说音乐 分享推荐\n\nPowered by @Summer_Clear_Sky_Bot",
-      "sources": [
-        {
-          "id": "tg-xsbb",
-          "name": "小声逼逼",
-          "url": "https://t.me/me888888888888/10507"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/XAuNHW3H9cHS3qXHcbnys7he1Sit1waHsIgFqR_CxjCqOdkddzG6DjBJGvjFgdu65mzgw36l-DaUYZB0GPe10jQ5xHlHrrBtN9W5MEC7Tfhrx6QSJvUHqYODASqMd3bzPK7PyVjNY-egQRfds3WbDJ2ToYYfoJfSjg72GYhR8-tRHQxETU7PW5OsmJ05Sp_2jWZVZVwnINcAahvmR8qjAicWD289xrYM4lOgY2KmIvEKDaJWGQW_l9ThwFIqbQ887vuu93Omz8ZVhXsE2SQR6C8QtEXYQ1b3bQ1UMYjz5rollarhD4qWLhp5_S06b3u3pc-v1MT-E0VmuqIWyFb44g.jpg",
-      "sourceType": "telegram",
-      "views": 5980,
-      "heatLabel": "6K",
-      "popularityScore": 5980,
-      "publishedAt": "2026-12-18T11:00:11+00:00",
-      "rank": 3
     },
     {
       "id": "tg-me888888888888-10516",
@@ -83,32 +61,11 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/XAuNHW3H9cHS3qXHcbnys7he1Sit1waHsIgFqR_CxjCqOdkddzG6DjBJGvjFgdu65mzgw36l-DaUYZB0GPe10jQ5xHlHrrBtN9W5MEC7Tfhrx6QSJvUHqYODASqMd3bzPK7PyVjNY-egQRfds3WbDJ2ToYYfoJfSjg72GYhR8-tRHQxETU7PW5OsmJ05Sp_2jWZVZVwnINcAahvmR8qjAicWD289xrYM4lOgY2KmIvEKDaJWGQW_l9ThwFIqbQ887vuu93Omz8ZVhXsE2SQR6C8QtEXYQ1b3bQ1UMYjz5rollarhD4qWLhp5_S06b3u3pc-v1MT-E0VmuqIWyFb44g.jpg",
       "sourceType": "telegram",
-      "views": 5010,
-      "heatLabel": "5K",
-      "popularityScore": 5010,
+      "views": 5220,
+      "heatLabel": "5.2K",
+      "popularityScore": 5220,
       "publishedAt": "2026-12-19T08:04:33+00:00",
-      "rank": 4
-    },
-    {
-      "id": "tg-me888888888888-10517",
-      "category": "news",
-      "sourceId": "tg-xsbb",
-      "title": "Flow 「本篇内容由开发者投稿自荐」 Flow 是一款为 Android TV / Google TV 打造的 Jellyfin、Emby 客户端，针对遥控器操作做了精心打磨，焦点切换顺畅，操作直观，提供非常良好的电视端使用体验。 原生 TV 体验 —— 基于 Compose for TV 构建，D-pad 焦点流畅，遥控器友好，焦点控制符合直觉 高性能播放 —— 使用 Media3， 支持 PGS / ASS 字幕、HDR、杜比（取决于设备）、多音轨。特效字幕支持优秀 弹幕支持 ——…",
-      "summary": "",
-      "sources": [
-        {
-          "id": "tg-xsbb",
-          "name": "小声逼逼",
-          "url": "https://t.me/me888888888888/10517"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/XAuNHW3H9cHS3qXHcbnys7he1Sit1waHsIgFqR_CxjCqOdkddzG6DjBJGvjFgdu65mzgw36l-DaUYZB0GPe10jQ5xHlHrrBtN9W5MEC7Tfhrx6QSJvUHqYODASqMd3bzPK7PyVjNY-egQRfds3WbDJ2ToYYfoJfSjg72GYhR8-tRHQxETU7PW5OsmJ05Sp_2jWZVZVwnINcAahvmR8qjAicWD289xrYM4lOgY2KmIvEKDaJWGQW_l9ThwFIqbQ887vuu93Omz8ZVhXsE2SQR6C8QtEXYQ1b3bQ1UMYjz5rollarhD4qWLhp5_S06b3u3pc-v1MT-E0VmuqIWyFb44g.jpg",
-      "sourceType": "telegram",
-      "views": 4920,
-      "heatLabel": "4.9K",
-      "popularityScore": 4920,
-      "publishedAt": "2026-12-19T09:08:32+00:00",
-      "rank": 5
+      "rank": 3
     }
   ]
 }

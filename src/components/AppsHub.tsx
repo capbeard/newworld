@@ -5,23 +5,19 @@ import {
   RefreshCw,
   RotateCcw,
   Search,
-  Share2,
-  ShieldCheck,
   X
 } from 'lucide-react';
 import {
   fetchAndroidApps,
-  fetchEnhancements,
   fetchIosApps,
   fetchSiteConfig,
   sortAppsByTrending,
   sortAppsByUpdatedAt
 } from '@/lib/data';
 import { searchGitHubRepos, type GitHubRepoHit } from '@/lib/githubSearch';
-import { applyMirrorUrl, compareVersions } from '@/lib/mirror';
+import { applyMirrorUrl } from '@/lib/mirror';
 import {
   STORAGE_CHANGE_EVENT,
-  findMatchingFavorite,
   getCustomSources,
   getDefaultPrefs,
   getFavorites,
@@ -31,8 +27,8 @@ import {
   savePrefs,
   toggleFavorite
 } from '@/lib/storage';
-import { formatGitHubStars } from '@/lib/format';
 import { formatRelativeTime } from '@/lib/time';
+import { usePullToRefresh } from '@/lib/usePullToRefresh';
 import { useSwipeNavigation } from '@/lib/useSwipeTabs';
 import { sanitizeHttpsUrl } from '@/lib/url';
 import {
@@ -40,42 +36,24 @@ import {
   type AppCategory,
   type AppEntry,
   type CustomSource,
-  type EnhancementEntry,
   type FavoriteRecord,
   type SiteConfig,
   type UserPrefs
 } from '@/types/contract';
+import AppCard from './apps/AppCard';
 
-const AppDetailModal = lazy(() => import('./apps/AppDetailModal'));
 const CustomSourcesPanel = lazy(() => import('./apps/CustomSourcesPanel'));
-const EnhancementsPanel = lazy(() => import('./apps/EnhancementsPanel'));
 const OnboardingModal = lazy(() => import('./OnboardingModal'));
 
-type AppsTab = 'trending' | 'sources' | 'enhancements';
+type AppsTab = 'trending' | 'sources';
 
 const APPS_PAGE_SIZE = 20;
-
-function formatShortDate(iso?: string): string {
-  if (!iso) return '';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '';
-  return d.toISOString().slice(0, 10);
-}
-
-function formatPackageSize(bytes?: number): string | null {
-  if (typeof bytes !== 'number' || bytes <= 0) return null;
-  const mb = bytes / (1024 * 1024);
-  if (mb >= 1024) return `${(mb / 1024).toFixed(2)} GB`;
-  if (mb < 1) return `${Math.round(bytes / 1024)} KB`;
-  return `${mb.toFixed(1)} MB`;
-}
 
 export default function AppsHub() {
   const [hydrated, setHydrated] = useState(false);
   const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
   const [siteConfig, setSiteConfig] = useState<SiteConfig | null>(null);
   const [apps, setApps] = useState<AppEntry[]>([]);
-  const [enhancements, setEnhancements] = useState<EnhancementEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -85,12 +63,8 @@ export default function AppsHub() {
   const [sortBy, setSortBy] = useState<'stars' | 'updated'>('stars');
   const [visibleCount, setVisibleCount] = useState<number>(APPS_PAGE_SIZE);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
-  const enhLoadedRef = useRef(false);
-  const [activeApp, setActiveApp] = useState<AppEntry | null>(null);
-  const [failedIcons, setFailedIcons] = useState<Record<string, boolean>>({});
   const [favoritesList, setFavoritesList] = useState<FavoriteRecord[]>([]);
   const [popId, setPopId] = useState<string | null>(null);
-  const handledDeepLinkRef = useRef(false);
 
   const [searchInput, setSearchInput] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
@@ -104,7 +78,6 @@ export default function AppsHub() {
   } | null>(null);
 
   const [customSources, setCustomSources] = useState<CustomSource[]>([]);
-
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const platform: 'ios' | 'android' = prefs.platform === 'android' ? 'android' : 'ios';
@@ -130,12 +103,10 @@ export default function AppsHub() {
     const nextPrefs = getPrefs();
     setPrefs(nextPrefs);
     setFavoritesList(getFavorites());
-
     const nextPlatform = nextPrefs.platform === 'android' ? 'android' : 'ios';
-    const srcs = getCustomSources().filter(
-      (s) => (s.platform || 'ios') === nextPlatform
+    setCustomSources(
+      getCustomSources().filter((s) => (s.platform || 'ios') === nextPlatform)
     );
-    setCustomSources(srcs);
     setHydrated(true);
   }, []);
 
@@ -156,43 +127,14 @@ export default function AppsHub() {
       else setLoading(true);
       setError(null);
       try {
-        const shouldRefreshEnh = enhLoadedRef.current || activeTab === 'enhancements';
-        const [cfg, appsRes, enhRes] = await Promise.all([
+        const [cfg, appsRes] = await Promise.all([
           fetchSiteConfig(),
           targetPlatform === 'android'
             ? fetchAndroidApps(bypassCache)
-            : fetchIosApps(bypassCache),
-          shouldRefreshEnh
-            ? fetchEnhancements(bypassCache).catch(() => null)
-            : Promise.resolve(null)
+            : fetchIosApps(bypassCache)
         ]);
         setSiteConfig(cfg);
         setApps(appsRes.items);
-        if (enhRes) {
-          enhLoadedRef.current = true;
-          setEnhancements(enhRes.items);
-        }
-
-        if (!handledDeepLinkRef.current && typeof window !== 'undefined') {
-          handledDeepLinkRef.current = true;
-          const rawTarget = new URLSearchParams(window.location.search).get('app');
-          if (rawTarget) {
-            const normalized = rawTarget.includes(':')
-              ? rawTarget
-              : `${targetPlatform}:${rawTarget}`;
-            if (normalized.startsWith('android:') && targetPlatform !== 'android') {
-              savePrefs({ platform: 'android' });
-            } else if (normalized.startsWith('ios:') && targetPlatform !== 'ios') {
-              savePrefs({ platform: 'ios' });
-            }
-            const matched = appsRes.items.find(
-              (a) => a.canonicalId === normalized || a.canonicalId === rawTarget
-            );
-            if (matched) {
-              setActiveApp(matched);
-            }
-          }
-        }
         if (bypassCache) showToast('已刷新应用列表');
       } catch (err) {
         setError(err instanceof Error ? err.message : '加载应用数据失败');
@@ -201,7 +143,7 @@ export default function AppsHub() {
         setRefreshing(false);
       }
     },
-    [platform, activeTab, showToast]
+    [platform, showToast]
   );
 
   useEffect(() => {
@@ -210,15 +152,14 @@ export default function AppsHub() {
     void loadData(false, platform);
   }, [hydrated, platform, loadData]);
 
-  useEffect(() => {
-    if (!hydrated || activeTab !== 'enhancements' || enhLoadedRef.current) {
-      return;
-    }
-    enhLoadedRef.current = true;
-    void fetchEnhancements(false)
-      .then((res) => setEnhancements(res.items))
-      .catch(() => {});
-  }, [hydrated, activeTab]);
+  const currentObKey = platform === 'android' ? 'appsAndroid' : 'appsIos';
+  const showOnboarding = hydrated && prefs.onboarding[currentObKey] === 'pending';
+
+  const { pullDistance, readyToRefresh } = usePullToRefresh({
+    tab: 'apps',
+    onRefresh: () => loadData(true, platform),
+    disabled: refreshing || showOnboarding
+  });
 
   const copyText = async (text: string, msg: string) => {
     try {
@@ -236,6 +177,7 @@ export default function AppsHub() {
       if (!debouncedQuery) return true;
       return (
         app.name.toLowerCase().includes(debouncedQuery) ||
+        (app.author || '').toLowerCase().includes(debouncedQuery) ||
         app.summary.toLowerCase().includes(debouncedQuery) ||
         (app.bundleId || '').toLowerCase().includes(debouncedQuery)
       );
@@ -323,28 +265,6 @@ export default function AppsHub() {
     showToast(saved ? '已加入收藏夹（含离线快照）' : '已取消收藏');
   };
 
-  const handleShareApp = async (app: AppEntry) => {
-    const primary = app.channels[0];
-    const ver = primary?.version || app.latestVersion;
-    const rawDirectUrl =
-      sanitizeHttpsUrl(primary?.url) || sanitizeHttpsUrl(primary?.releaseUrl);
-    const directUrl = rawDirectUrl
-      ? applyMirrorUrl(rawDirectUrl, prefs, siteConfig).url
-      : `${window.location.origin}/apps?app=${encodeURIComponent(app.canonicalId)}`;
-    const shareTitle = `${app.name}${ver ? ` v${ver}` : ''}`;
-    const shareText = `${shareTitle}\n${directUrl}`;
-
-    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-      try {
-        await navigator.share({ text: shareText });
-        return;
-      } catch (err) {
-        if (err instanceof Error && err.name === 'AbortError') return;
-      }
-    }
-    await copyText(shareText, '已复制应用下载直链');
-  };
-
   const handleToggleGhFav = (hit: GitHubRepoHit) => {
     const cid = `${platform}:gh:${hit.fullName}`;
     const saved = toggleFavorite({
@@ -384,200 +304,9 @@ export default function AppsHub() {
     });
   };
 
-  const renderAppCard = (app: AppEntry) => {
-    const primary = app.channels[0];
-    const catMeta = APP_CATEGORY_META[app.category] || APP_CATEGORY_META.other;
-    const safeIcon = sanitizeHttpsUrl(app.iconUrl);
-    const showIcon = Boolean(safeIcon && !failedIcons[app.canonicalId]);
-    const favLookup = { canonicalId: app.canonicalId, name: app.name, url: sanitizeHttpsUrl(primary?.url) };
-    const isFav = isAppFavorited(favoritesList, favLookup);
-    const favRecord = findMatchingFavorite(favoritesList, favLookup);
-    const hasUpdate =
-      compareVersions(favRecord?.downloadedVersion, app.latestVersion || primary?.version) ===
-      'update';
-    const timeSource =
-      app.versionDate || app.updatedAt || primary?.releasedAt || primary?.lastCheckedAt;
-    const shortDate = formatShortDate(timeSource);
-    const sizeText = formatPackageSize(primary?.sizeBytes);
-    const starsText = formatGitHubStars(app.stars);
-    const rawVersion = primary?.version || app.latestVersion || '';
-    const versionText = rawVersion
-      ? `版本 ${/^v/i.test(rawVersion) ? rawVersion : `v${rawVersion}`}`
-      : '版本见发布页';
-    const metaLine = [
-      versionText,
-      sizeText ? `体积 ${sizeText}` : '体积见发布页',
-      timeSource ? `${formatRelativeTime(timeSource)}${shortDate ? `（${shortDate}）` : ''}` : ''
-    ]
-      .filter(Boolean)
-      .join(' · ');
-
-    return (
-      <article
-        key={app.canonicalId}
-        className="nw-card nw-card-press border p-4 space-y-2.5"
-      >
-        <div className="flex items-start justify-between gap-2.5">
-          <div className="flex items-start gap-2.5 min-w-0">
-            {showIcon ? (
-              <img
-                src={safeIcon}
-                alt={app.name}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                onError={() =>
-                  setFailedIcons((prev) => ({ ...prev, [app.canonicalId]: true }))
-                }
-                className="w-10 h-10 rounded-xl border object-cover shrink-0"
-                style={{ borderColor: 'var(--nw-border)', backgroundColor: 'var(--nw-surface)' }}
-              />
-            ) : (
-              <div
-                className="w-10 h-10 rounded-xl border flex items-center justify-center text-sm font-bold shrink-0"
-                style={{
-                  backgroundColor: 'var(--nw-surface)',
-                  borderColor: 'var(--nw-border)',
-                  color: 'var(--nw-text)'
-                }}
-              >
-                {app.name.slice(0, 1).toUpperCase()}
-              </div>
-            )}
-
-            <div className="min-w-0 space-y-1">
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <h2 className="text-sm font-semibold">{app.name}</h2>
-                {selectedCategory === 'all' && (
-                  <span
-                    className="px-2 py-0.5 rounded-full text-xs font-medium border"
-                    style={{
-                      backgroundColor: catMeta.bg,
-                      color: catMeta.fg,
-                      borderColor: catMeta.border
-                    }}
-                  >
-                    {catMeta.label}
-                  </span>
-                )}
-                {app.isOfficial && (
-                  <span
-                    className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-xs border"
-                    style={{
-                      backgroundColor: 'var(--nw-surface)',
-                      borderColor: 'var(--nw-border)',
-                      color: 'var(--nw-muted)'
-                    }}
-                  >
-                    <ShieldCheck size={11} />
-                    <span>官方</span>
-                  </span>
-                )}
-                {hasUpdate && (
-                  <span
-                    className="px-1.5 py-0.5 rounded-full text-xs border font-medium"
-                    style={{
-                      backgroundColor: 'var(--nw-gold-soft)',
-                      borderColor: 'var(--nw-gold-border)',
-                      color: 'var(--nw-gold)'
-                    }}
-                  >
-                    有新版
-                  </span>
-                )}
-              </div>
-              <p className="text-xs leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
-                {app.summary}
-              </p>
-            </div>
-          </div>
-
-          {starsText && (
-            <span
-              className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-medium nw-num"
-              style={{
-                backgroundColor: 'var(--nw-surface)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-muted)'
-              }}
-              title={`GitHub 星标 ${starsText}`}
-            >
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.42.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-              </svg>
-              <span>{starsText}</span>
-            </span>
-          )}
-        </div>
-
-        <div className="text-xs truncate nw-num" style={{ color: 'var(--nw-muted)' }}>
-          {metaLine}
-        </div>
-
-        <div
-          className="flex items-center justify-between gap-2 pt-2 border-t text-xs"
-          style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
-        >
-          <div className="flex items-center gap-1.5 min-w-0">
-            <button
-              type="button"
-              aria-label={`分享 ${app.name}`}
-              onClick={() => void handleShareApp(app)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium transition-colors"
-              style={{
-                backgroundColor: 'var(--nw-surface)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-text)'
-              }}
-            >
-              <Share2 size={11} />
-              <span>分享</span>
-            </button>
-            <button
-              type="button"
-              aria-label={isFav ? '取消收藏应用' : '收藏应用'}
-              onClick={(e) => handleToggleFav(e, app)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium transition-colors ${
-                popId === app.canonicalId ? 'nw-pop' : ''
-              }`}
-              style={
-                isFav
-                  ? {
-                      backgroundColor: 'var(--nw-gold-soft)',
-                      borderColor: 'var(--nw-gold-border)',
-                      color: 'var(--nw-gold)'
-                    }
-                  : {
-                      backgroundColor: 'var(--nw-surface)',
-                      borderColor: 'var(--nw-border)',
-                      color: 'var(--nw-text)'
-                    }
-              }
-            >
-              <Bookmark size={11} fill={isFav ? 'currentColor' : 'none'} />
-              <span>{isFav ? '已收藏' : '收藏'}</span>
-            </button>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setActiveApp(app)}
-            className="shrink-0 px-3.5 py-1 rounded-full text-xs font-semibold shadow-sm transition-transform active:scale-95"
-            style={{
-              backgroundColor: 'var(--nw-gold)',
-              color: 'var(--nw-gold-fg)'
-            }}
-          >
-            获取
-          </button>
-        </div>
-      </article>
-    );
-  };
-
   const tabOptions: Array<{ id: AppsTab; label: string }> = [
     { id: 'trending', label: '高星热门' },
-    { id: 'sources', label: '我的软件源' },
-    { id: 'enhancements', label: '功能增强' }
+    { id: 'sources', label: '我的软件源' }
   ];
 
   const primaryTabBarRef = useRef<HTMLDivElement | null>(null);
@@ -592,14 +321,10 @@ export default function AppsHub() {
         } else {
           setActiveTab('sources');
         }
-      } else if (activeTab === 'sources') {
-        setActiveTab('enhancements');
       }
     },
     onSwipeRight: () => {
-      if (activeTab === 'enhancements') {
-        setActiveTab('sources');
-      } else if (activeTab === 'sources') {
+      if (activeTab === 'sources') {
         setActiveTab('trending');
       } else if (activeTab === 'trending') {
         const idx = availableCategories.indexOf(selectedCategory);
@@ -619,12 +344,24 @@ export default function AppsHub() {
       ?.scrollIntoView?.({ inline: 'center', block: 'nearest', behavior: 'smooth' });
   }, [activeTab, selectedCategory]);
 
-  const currentObKey = platform === 'android' ? 'appsAndroid' : 'appsIos';
-  const showOnboarding = hydrated && prefs.onboarding[currentObKey] === 'pending';
-
   return (
     <div className="space-y-3" {...swipeHandlers}>
-      {/* 吸顶横向分类标签栏 */}
+      {(pullDistance > 0 || refreshing) && (
+        <div
+          className="flex items-center justify-center gap-1.5 text-[11px] overflow-hidden transition-[height] duration-150"
+          style={{
+            height: `${refreshing ? 34 : pullDistance}px`,
+            color: readyToRefresh || refreshing ? 'var(--nw-gold)' : 'var(--nw-muted)'
+          }}
+        >
+          <RefreshCw size={13} className={refreshing ? 'animate-spin' : ''} />
+          <span>
+            {refreshing ? '正在刷新...' : readyToRefresh ? '松手立即刷新' : '继续下拉刷新'}
+          </span>
+        </div>
+      )}
+
+      {/* 吸顶横向标签栏（高星热门 / 我的软件源） */}
       <div
         className="nw-glass sticky top-0 z-20 -mx-4 px-4 py-2.5 border-b flex items-center gap-2"
         style={{ borderColor: 'var(--nw-border)' }}
@@ -800,14 +537,14 @@ export default function AppsHub() {
                               <span className="font-semibold truncate">{hit.fullName}</span>
                               {(hit.assetKind === 'ipa' || hit.assetKind === 'apk') && (
                                 <span
-                                  className="px-1.5 py-0.5 rounded-full border text-xs"
+                                  className="px-1.5 py-0.5 rounded-full border text-[10px]"
                                   style={{
                                     backgroundColor: 'var(--nw-gold-soft)',
                                     color: 'var(--nw-gold)',
                                     borderColor: 'var(--nw-gold-border)'
                                   }}
                                 >
-                                  含 Release {hit.assetKind.toUpperCase()}
+                                  {hit.assetKind.toUpperCase()}
                                 </span>
                               )}
                             </div>
@@ -842,8 +579,8 @@ export default function AppsHub() {
                           className="flex flex-wrap items-center justify-between gap-2 pt-1"
                           style={{ color: 'var(--nw-muted)' }}
                         >
-                          <span>
-                            {hit.stars.toLocaleString()} 星标
+                          <span className="nw-num">
+                            {hit.stars.toLocaleString()}
                             {hit.updatedAt ? ` · ${formatRelativeTime(hit.updatedAt)}` : ''}
                           </span>
                           <div className="flex items-center gap-2">
@@ -872,7 +609,7 @@ export default function AppsHub() {
                                   color: 'var(--nw-gold-fg)'
                                 }}
                               >
-                                <span>下载包</span>
+                                <span>下载</span>
                                 <ExternalLink size={11} />
                               </a>
                             )}
@@ -883,7 +620,7 @@ export default function AppsHub() {
                               className="inline-flex items-center gap-1 underline underline-offset-4"
                               style={{ color: 'var(--nw-text)' }}
                             >
-                              <span>仓库主页</span>
+                              <span>仓库</span>
                               <ExternalLink size={11} />
                             </a>
                           </div>
@@ -898,38 +635,38 @@ export default function AppsHub() {
         </div>
       )}
 
-      {/* 二级分类快速筛选（高星热门，无右侧排序遮挡） */}
+      {/* 二级分类快速筛选 */}
       {activeTab === 'trending' && (
         <div ref={categoryBarRef} className="flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
           {availableCategories.map((cat) => {
-              const active = selectedCategory === cat;
-              const label = cat === 'all' ? '全部分类' : APP_CATEGORY_META[cat].label;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  data-active-pill={active ? 'true' : undefined}
-                  onClick={() => setSelectedCategory(cat)}
-                  className="shrink-0 px-2.5 py-1 rounded-full border text-xs transition-colors"
-                  style={
-                    active
-                      ? {
-                          backgroundColor: 'var(--nw-gold-soft)',
-                          borderColor: 'var(--nw-gold-border)',
-                          color: 'var(--nw-gold)',
-                          fontWeight: 600
-                        }
-                      : {
-                          backgroundColor: 'var(--nw-card)',
-                          borderColor: 'var(--nw-border)',
-                          color: 'var(--nw-muted)'
-                        }
-                  }
-                >
-                  {label} ({categoryCounts[cat]})
-                </button>
-              );
-            })}
+            const active = selectedCategory === cat;
+            const label = cat === 'all' ? '全部分类' : APP_CATEGORY_META[cat].label;
+            return (
+              <button
+                key={cat}
+                type="button"
+                data-active-pill={active ? 'true' : undefined}
+                onClick={() => setSelectedCategory(cat)}
+                className="shrink-0 px-2.5 py-1 rounded-full border text-xs transition-colors"
+                style={
+                  active
+                    ? {
+                        backgroundColor: 'var(--nw-gold-soft)',
+                        borderColor: 'var(--nw-gold-border)',
+                        color: 'var(--nw-gold)',
+                        fontWeight: 600
+                      }
+                    : {
+                        backgroundColor: 'var(--nw-card)',
+                        borderColor: 'var(--nw-border)',
+                        color: 'var(--nw-muted)'
+                      }
+                }
+              >
+                {label} ({categoryCounts[cat]})
+              </button>
+            );
+          })}
         </div>
       )}
 
@@ -978,7 +715,7 @@ export default function AppsHub() {
       {!loading && !error && activeTab === 'trending' && (
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2 text-xs" style={{ color: 'var(--nw-muted)' }}>
-            <span>
+            <span className="nw-num">
               共 {trendingApps.length} 款（{sortBy === 'updated' ? '最近更新优先' : '高星热度优先'}）
             </span>
             <div
@@ -1050,7 +787,20 @@ export default function AppsHub() {
             </div>
           ) : (
             <>
-              {displayedTrendingApps.map(renderAppCard)}
+              {displayedTrendingApps.map((app) => (
+                <AppCard
+                  key={app.canonicalId}
+                  app={app}
+                  prefs={prefs}
+                  siteConfig={siteConfig}
+                  favorites={favoritesList}
+                  showCategoryBadge={selectedCategory === 'all'}
+                  isPopping={popId === app.canonicalId}
+                  onToggleFavorite={handleToggleFav}
+                  onCopy={(text, msg) => void copyText(text, msg)}
+                  onToast={showToast}
+                />
+              ))}
               <div ref={loadMoreRef} className="pt-1">
                 {visibleCount < trendingApps.length ? (
                   <button
@@ -1081,36 +831,11 @@ export default function AppsHub() {
         <Suspense fallback={null}>
           <CustomSourcesPanel
             platform={platform}
+            prefs={prefs}
             siteConfig={siteConfig}
             customSources={customSources}
             favorites={favoritesList}
-            onSelectApp={setActiveApp}
             onToggleFavorite={handleToggleFav}
-            onCopy={(text, msg) => void copyText(text, msg)}
-            onToast={showToast}
-          />
-        </Suspense>
-      )}
-
-      {/* Tab 4: 功能增强（iOS 与安卓共用，需配合对应代理工具） */}
-      {!loading && !error && activeTab === 'enhancements' && (
-        <Suspense fallback={null}>
-          <EnhancementsPanel
-            enhancements={enhancements}
-            siteConfig={siteConfig}
-            onCopy={(text, msg) => void copyText(text, msg)}
-          />
-        </Suspense>
-      )}
-
-      {/* 获取抽屉（含镜像开关标注、失败兜底与自动收藏） */}
-      {activeApp && (
-        <Suspense fallback={null}>
-          <AppDetailModal
-            app={activeApp}
-            prefs={prefs}
-            siteConfig={siteConfig}
-            onClose={() => setActiveApp(null)}
             onCopy={(text, msg) => void copyText(text, msg)}
             onToast={showToast}
           />
@@ -1138,26 +863,10 @@ export default function AppsHub() {
         </Suspense>
       )}
 
-      {/* 右下角圆形悬浮刷新按钮 */}
-      <button
-        type="button"
-        onClick={() => void loadData(true, platform)}
-        disabled={refreshing}
-        aria-label="刷新应用列表"
-        title="刷新应用列表"
-        className="fixed right-[max(1rem,calc(50%-224px))] bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-30 w-11 h-11 rounded-full nw-glass border flex items-center justify-center shadow-lg transition-transform active:scale-95 disabled:opacity-60"
-        style={{
-          borderColor: 'var(--nw-border)',
-          color: refreshing ? 'var(--nw-gold)' : 'var(--nw-text)'
-        }}
-      >
-        <RefreshCw size={17} className={refreshing ? 'animate-spin' : ''} />
-      </button>
-
       {toastMsg && (
         <div
           role="status"
-          className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 nw-glass px-4 py-2 rounded-full text-xs font-medium border whitespace-nowrap"
+          className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-50 nw-glass px-4 py-2 rounded-full text-xs font-medium border whitespace-nowrap"
           style={{
             borderColor: 'var(--nw-gold-border)',
             color: 'var(--nw-text)'

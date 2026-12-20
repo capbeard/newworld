@@ -1,11 +1,12 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T00:55:47.831Z",
+  "updatedAt": "2026-12-20T03:36:51.246Z",
   "items": [
     {
       "canonicalId": "docker:emby",
       "id": "emby",
       "name": "Emby Server",
+      "author": "MediaBrowser",
       "summary": "家庭影院服务器，自动刮削海报墙，4K 直放不转码零压力。",
       "useCases": [
         "media"
@@ -14,12 +15,14 @@
       "featured": true,
       "githubRepo": "https://github.com/MediaBrowser/Emby",
       "repoUrl": "https://github.com/MediaBrowser/Emby",
-      "githubStars": 5053,
+      "githubStars": 5054,
       "dockerImage": "emby/embyserver",
-      "dockerPulls": 268064262,
+      "dockerPulls": 268070945,
       "imageSizeBytes": 437778575,
       "isOfficialImage": true,
       "latestVersion": "3.5.2.0",
+      "releaseNotes": "* Fix music playback freeze on Xbox One",
+      "releasePublishedAt": "2018-08-02T03:36:07Z",
       "hardware": "x86_64 / ARM64，直放建议内存 >= 1GB",
       "compose": "services:\n  emby:\n    image: emby/embyserver:latest\n    container_name: emby\n    ports:\n      - \"8096:8096\"\n    volumes:\n      - ./config:/config\n      - /vol1/1000/media:/data/media:ro\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 Emby Server（镜像 emby/embyserver:latest），采用 4K 直放不转码方案。开始前先向我确认配置目录与媒体目录路径。生成配置时务必遵守：媒体目录以 :ro 只读挂载；不强求核显转码以免老 CPU 卡顿；给出验证 8096 端口的方法，并提醒外网访问需配合反向代理或隧道且为朋友开受限账号。",
@@ -32,12 +35,13 @@
         "fnos-emby-home-theater",
         "idle-device-server"
       ],
-      "updatedAt": "2024-03-27T18:20:17Z"
+      "updatedAt": "2018-08-02T03:36:07Z"
     },
     {
       "canonicalId": "docker:lucky",
       "id": "lucky",
       "name": "Lucky",
+      "author": "gdy666",
       "summary": "反代 + DDNS + 自动证书 + Cloudflare 隧道一站式网关。",
       "useCases": [
         "proxy",
@@ -49,10 +53,12 @@
       "repoUrl": "https://github.com/gdy666/lucky",
       "githubStars": 8487,
       "dockerImage": "gdy666/lucky",
-      "dockerPulls": 3509544,
+      "dockerPulls": 3510263,
       "imageSizeBytes": 22531666,
       "isOfficialImage": true,
       "latestVersion": "3.5.0",
+      "releaseNotes": "2026-10-26 · v3.5.0\n1. 修复 Docker 管理和群晖插件适配的已知问题。\n2. 网络唤醒新增分组管理，支持通过 SSH 控制设备、检测状态。\n3. Cloudflared 更新至 2026.10.4。\n4. 修复群晖套件已知问题\n重申一下：\nLucky 是我维护的个人自用小工具，精力有限，合理的建议会听取但也不代表能满足所有人的喜好，AI再厉害Lucky也成为不了所谓安全网关，网络安全形势越来越严峻，希望大家多留个心，多了解一些防护知识。\n请把 Lucky 保存的所有信息，都视为系统被攻破或文件泄露后可能被获取。 一旦系统被入侵，或配置、备份文件泄露，请按全部信息可能已泄露处理：更换所有已保存的密码，以及其他服务中复用的密码；撤销或重置相关令牌、密钥。\n不同账号、网站和设备尽量各用各的强密码，别一套密码到处用。建议使用密码管理器并开启双因素验证（2FA），不同账号也不要共用同一份 2FA 密钥。\n如有遗漏遇到新问题，欢迎继续反馈。\nDocker 镜像已更新，群晖 DSM 6.x / 7.x SPK 安装包已提供下载。\n群晖软件源：\n- release.66666.host/spk\n- lucky666.cn/spk\nv3.5.0 下载：\n- release.66666.host/v3.5.0\n- lucky666.cn/release/v3.5.0",
+      "releasePublishedAt": "2026-10-29T05:42:28Z",
       "hardware": "任意 NAS 或闲置主机，内存 >= 128MB",
       "compose": "services:\n  lucky:\n    image: gdy666/lucky:latest\n    container_name: lucky\n    network_mode: host\n    volumes:\n      - ./luckyconf:/goodluck\n    restart: unless-stopped",
       "aiPrompt": "请帮我在服务器上用 Docker Compose 部署 Lucky（gdy666/lucky:latest）。先确认配置目录与是否走 Cloudflare 隧道。生成 host 网络模式配置后，提醒我首次登录 16601 立即修改默认口令，管理后台绝不直接暴露到公网，隧道后端尽量指向 127.0.0.1。",
@@ -65,12 +71,13 @@
         "ai-connect-server",
         "vps-beginner"
       ],
-      "updatedAt": "2026-10-29T05:42:27Z"
+      "updatedAt": "2026-10-29T05:42:28Z"
     },
     {
       "canonicalId": "docker:mihomo",
       "id": "mihomo",
       "name": "mihomo",
+      "author": "MetaCubeX",
       "summary": "高性能代理内核，适合做家里 NAS 全屋智能分流网关。",
       "useCases": [
         "proxy"
@@ -79,12 +86,14 @@
       "featured": true,
       "githubRepo": "https://github.com/MetaCubeX/mihomo",
       "repoUrl": "https://github.com/MetaCubeX/mihomo",
-      "githubStars": 36811,
+      "githubStars": 36815,
       "dockerImage": "metacubex/mihomo",
-      "dockerPulls": 2516391,
+      "dockerPulls": 2517376,
       "imageSizeBytes": 37057456,
       "isOfficialImage": true,
       "latestVersion": "1.19.35",
+      "releaseNotes": "## What's Changed\n* 02415211 feat: allow disable redir-host mapping in fake-ip mode (#3496) by @i40e\n* 72214858 feat: allow configuring XHTTP HTTP/2 stream receive window (#3331) by @塵\n* c7af25ce feat: add WebSocket support to GOST relay (#3507) by @ztywyj\n* d569d9eb feat: support optional userkey for Snell v6 outbound (#3460) by @CatMsg\n\n## BUG & Fix\n* 0976eb6a fix: PROCESS-NAME/PROCESS-PATH rules miss when any process exits during the /proc search on Linux by @SoulOriginal\n* 100ff73a fix: correct msftncsi hostname typo in default fake-ip-filter (#3481) by @Livy Yao\n* 12b81d46 fix: use correct format verb for subscription-userinfo parse errors (#3455) by @AaronChen0\n* 184857ce fix: ss none packet write by @wwqgtxx\n* 2be2f089 fix: skip expired entries when picking reusable connections for xhttp (#3479) by @Esko Mobius\n* 4b229ff6 fix: converter keep IPv6 Hysteria2 links with port hopping (#3610) by @AresWei\n* 4ffa6eea fix: validate websocket upgrade and Hijacker before writing 101 (#3538) by @Iaroslav\n* 53f61d42 fix: avoid xhttp init panic when the system clock is wrong (#3521) by @Bukely_\n* 5807ee08 fix: forget in-flight dns lookups on ResetConnection (#3533) by @Abhijeet Chugh\n* 7...",
+      "releasePublishedAt": "2026-12-12T09:47:27Z",
       "hardware": "x86_64 / ARM64，内存 >= 256MB",
       "compose": "services:\n  mihomo:\n    image: metacubex/mihomo:latest\n    container_name: mihomo\n    network_mode: host\n    volumes:\n      - ./config.yaml:/root/.config/mihomo/config.yaml:ro\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 mihomo（metacubex/mihomo:latest）。先向我确认配置文件路径、宿主机 DNS 端口占用情况，要求配置文件只读挂载且控制面板端口仅绑定内网地址，修改网络配置前提醒我保留回滚通道。",
@@ -96,12 +105,13 @@
         "ai-connect-server",
         "vps-beginner"
       ],
-      "updatedAt": "2026-12-16T13:57:30Z"
+      "updatedAt": "2026-12-12T09:47:27Z"
     },
     {
       "canonicalId": "docker:tgto-drive",
       "id": "tgto-drive",
       "name": "TgtoDrive",
+      "author": "walkingddd",
       "summary": "网盘挂载与 Emby 反代搭档，大流量直接走网盘 CDN。",
       "useCases": [
         "media",
@@ -111,12 +121,14 @@
       "featured": true,
       "githubRepo": "https://github.com/walkingddd/TgtoDrive",
       "repoUrl": "https://github.com/walkingddd/TgtoDrive",
-      "githubStars": 2303,
+      "githubStars": 2304,
       "dockerImage": "walkingd/tgto123",
-      "dockerPulls": 930143,
+      "dockerPulls": 930520,
       "imageSizeBytes": 615804473,
       "isOfficialImage": true,
       "latestVersion": "8.10.4",
+      "releaseNotes": "TgtoDrive v8.10.4 更新日志\n feat: 库存管理继续更新，本次完善双库清理，支持“仅清理网盘库、仅清理分享库、同时清理两个库”，混合来源需主动选择，清理范围严格限定在所选作品、季或文件内。剧集按季、来源及媒体库独立分组，支持折叠和跨页选择，补齐集数、文件数、容量及选中数量统计；清理预览分别展示两侧待删、保留及跳过数量，来源未知或映射异常的文件保留。官方已播集对照提前排除电影，不再计入异常跳过和进度分母。同时优化界面：“在 Emby 中查看”统一为按钮，补集目标移至影视卡片下方，以季标签展示，多季目标可展开。原有保护、推荐去重及 NFO、字幕、海报保留规则继续沿用。\n feat: 库存管理功能更新，集中完善缺集检查、多版本清理、大库存操作和日常维护，主要变化如下：\n新增官方已播集对照\n支持对单部、所选、筛选范围或全部剧集进行后台对照，可发现已播缺集及尚未入库的整季，并展示连载、官方未列集号、资料异常等状态。结果有效期为 6 小时，库存变化后需重新对照。\n打通缺集到补集的入口\n官方对照发现的缺集纳入缺集列表和统计，支持直接进入资源发现，自动携带片名、TMDB 编号和待补季信息。\n优化大库存浏览与批量选择\n详情和清单分页加载，文件按季、集号排序。支持跨页选择整部、整季，并保留单个文件的取消选择；清单生成和去重分析在后台执行。\n完善清理方式与执行反馈\n根据实际来源确定清理范围，自有网盘可联动清理，分享资源仅清理本地 STRM。清单按作品、季、文件折叠展示，提供阶段进度、成功／跳过／失败数量及具体原因，支持重试未完成步骤。\n修正库存状态判断\n仅有剧集资料的条目显示“暂无分集”，不计入疑似整理错误。身份冲突会明确提示并暂停自动去重；完善特别篇、E00、异常集号及对照失败处理，避免错误显示“齐全”。\n新增库存维护与交互优化\n提供 STRM 只读核对、重复简介合并及旧成功记录清理；优化手机端、长列表、弹窗和后台轮询体验。\n清理操作仍需先预览清单，再确认执行；本地 NFO、字幕和海报继续保留。\n fix: 修复Emby反代邀请码账户注册后指定媒体库权限未生效的问题，兼容旧邀请码，已受影响用户重新登录注册页面即可自动补授权。\n feat: 优化光鸭、123、115 云盘整理联动生成STRM，修复旧目录失效 STRM 残留及并发任务漏处理问题\n fix: 修复影视榜单仅抓取 20 部的问题，取消各榜单固定条数上限，支持自动分页抓取完整榜单并刷新旧缓存。\n feat: 优化前端视觉表现\n feat: 优化光鸭 STRM 全量同步\n fix: 修复首次扫描光鸭 STRM 建立目录缓存时会重复下载字幕等元数据文件的问题\n feat: 光鸭 STRM 全量同步新增目录缓存，自动跳过未变化目录，减少请求、加快扫描，并支持查看缓存统计和一键清除缓存，清除后下次同步将重新完...",
+      "releasePublishedAt": "2026-12-10T08:21:38Z",
       "hardware": "x86_64 / ARM64，内存 >= 512MB",
       "aiPrompt": "请帮我了解并规划 TgtoDrive 的 Docker 部署。开始前先向我确认要挂载的网盘类型、Emby 内网地址与域名配置，提醒我网盘多端并发容易触发风控，先小范围测试再分享给朋友。",
       "pitfalls": [
@@ -132,6 +144,7 @@
       "canonicalId": "docker:open-webui",
       "id": "open-webui",
       "name": "Open WebUI",
+      "author": "open-webui",
       "summary": "开源本地大模型与 API 对话面板，支持 Ollama 与多种 OpenAI 兼容接口。",
       "useCases": [
         "ai"
@@ -140,12 +153,14 @@
       "featured": false,
       "githubRepo": "https://github.com/open-webui/open-webui",
       "repoUrl": "https://github.com/open-webui/open-webui",
-      "githubStars": 161539,
+      "githubStars": 161545,
       "dockerImage": "ghcr.io/open-webui/open-webui",
-      "dockerPulls": 1218207,
+      "dockerPulls": 1218877,
       "imageSizeBytes": 1587132623,
       "isOfficialImage": true,
-      "latestVersion": "0.14.2",
+      "latestVersion": "0.14.3",
+      "releaseNotes": "### Added\n\n- **Chat controls.** When the machine and working directory labels don’t fit beside the message box, you can find both controls in the “+” menu. Choosing a setting under Tool Permissions returns you to that menu.\n- **Large canvas edits.** The assistant can add or remove large groups of canvas elements more quickly while Open WebUI continues to handle other requests.\n- **Accessibility improvements.** Screen readers announce how long ago each sidebar chat was updated, distinguish note pages from their action buttons and identify new activity, unsaved changes and loading states. Accessibility Mode keeps group message avatars from overlapping, enlarges the Back and Expand buttons in the automation editor and improves contrast for green and yellow text in light mode.\n- **General improvements.** Various improvements were implemented across the application to enhance performance, stability, and security.\n- **Translation updates.** Updated the Latin-script Uzbek translation.\n\n### Fixed\n\n- **Security Advisory**: This release contains **security fixes**. We **strongly recommend updating** all deployments **as soon as possible** to have the latest security fixes in place. These fix...",
+      "releasePublishedAt": "2026-12-18T17:17:32Z",
       "hardware": "x86_64 / ARM64，内存 >= 1GB",
       "compose": "services:\n  open-webui:\n    image: ghcr.io/open-webui/open-webui:main\n    container_name: open-webui\n    ports:\n      - \"3000:8080\"\n    volumes:\n      - ./data:/app/backend/data\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 Open WebUI（ghcr.io/open-webui/open-webui:main）。开始前先确认数据目录、宿主机端口 3000 是否冲突以及要对接本地 Ollama 还是外部 API。提醒我首次注册的账号即管理员，对外访问请加反代和 HTTPS。",
@@ -157,12 +172,13 @@
         "ai-connect-server",
         "vps-beginner"
       ],
-      "updatedAt": "2026-12-19T12:00:52Z"
+      "updatedAt": "2026-12-18T17:17:32Z"
     },
     {
       "canonicalId": "docker:syncthing",
       "id": "syncthing",
       "name": "Syncthing",
+      "author": "syncthing",
       "summary": "开源点对点跨设备文件同步工具，电脑手机与 NAS 自动增量备份不经第三方。",
       "useCases": [
         "storage"
@@ -171,12 +187,14 @@
       "featured": false,
       "githubRepo": "https://github.com/syncthing/syncthing",
       "repoUrl": "https://github.com/syncthing/syncthing",
-      "githubStars": 91865,
+      "githubStars": 91870,
       "dockerImage": "syncthing/syncthing",
-      "dockerPulls": 157567543,
+      "dockerPulls": 157588958,
       "imageSizeBytes": 21327722,
       "isOfficialImage": true,
       "latestVersion": "2.2.0",
+      "releaseNotes": "## Security\n\nv2.2.0 contains a fix for a security issue. In earlier versions of\nSyncthing a trusted peer device could craft requests to receive block data\nrecently sent to a different peer and folder, thereby bypassing folder\nseparation.\n\nThis release is also available as:\n\n* APT repository: https://apt.syncthing.net/\n\n* Docker image: `docker.io/syncthing/syncthing:2.2.0` or `ghcr.io/syncthing/syncthing:2.2.0`\n (`{docker,ghcr}.io/syncthing/syncthing:2` to follow just the major version)\n\n## What's Changed\n### Fixes\n* fix: invalid files on remote devices are not \"available\" (fixes #10943) by @calmh in https://github.com/syncthing/syncthing/pull/10944\n### Features\n* feat(api): magic token authentication from `syncthing browse` by @tbodt in https://github.com/syncthing/syncthing/pull/10810\n* feat: add max size config to trashcan and simple versioner (fixes #9581) by @calmh in https://github.com/syncthing/syncthing/pull/10930\n### Other\n* refactor(discover): simplify cache handling by moving to the cachedFinder by @calmh in https://github.com/syncthing/syncthing/pull/10956\n* chore(gui): remove empty translation files by @acolomb in https://github.com/syncthing/syncthing/pull/10959\n* buil...",
+      "releasePublishedAt": "2026-12-08T10:17:33Z",
       "hardware": "任意 NAS 或 VPS，内存 >= 256MB",
       "compose": "services:\n  syncthing:\n    image: syncthing/syncthing:latest\n    container_name: syncthing\n    ports:\n      - \"8384:8384\"\n      - \"22000:22000/tcp\"\n      - \"22000:22000/udp\"\n    volumes:\n      - ./config:/var/syncthing/config\n      - /vol1/1000/sync:/var/syncthing/sync\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 Syncthing（syncthing/syncthing:latest）。先确认同步文件夹宿主机路径与读写权限（PUID/PGID），提醒我在 8384 管理页第一时间设置登录用户名和密码，避免局域网或公网未鉴权访问。",
@@ -187,12 +205,13 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T14:19:16Z"
+      "updatedAt": "2026-12-08T10:17:33Z"
     },
     {
       "canonicalId": "docker:home-assistant",
       "id": "home-assistant",
       "name": "Home Assistant",
+      "author": "home-assistant",
       "summary": "开源全屋智能中枢，把米家等不同品牌设备统一接入本地自动化。",
       "useCases": [
         "smarthome"
@@ -201,12 +220,14 @@
       "featured": false,
       "githubRepo": "https://github.com/home-assistant/core",
       "repoUrl": "https://github.com/home-assistant/core",
-      "githubStars": 93027,
+      "githubStars": 93028,
       "dockerImage": "ghcr.io/home-assistant/home-assistant",
-      "dockerPulls": 815258318,
+      "dockerPulls": 815288919,
       "imageSizeBytes": 692383612,
       "isOfficialImage": true,
-      "latestVersion": "2026.12.2",
+      "latestVersion": "2026.12.3",
+      "releaseNotes": "- Bump aioswitcher to 6.8.1 ([@thecode] - [#197797]) ([switcher_kis docs]) (dependency)\n- Name the wake word to the Voice app only when it can verify it ([@synesthesiam] - [#196758]) ([voice_support docs])\n- Only add PLAY_MEDIA to appropriate devices in Alexa Devices ([@jamesonuk] - [#196967]) ([alexa_devices docs])\n- Switch brightness property between LogoLED and LightLED ([@dgomes] - [#196879]) ([v2c docs])\n- Skip template section with a blueprint error ([@emontnemery] - [#197671]) ([template docs])\n- Fix Emby entity name fallback ([@mezz64] - [#197002]) ([emby docs])\n- Treat an unspecified ESPHome RF frequency range as any frequency ([@kbx81] - [#197459]) ([esphome docs])\n- Fix firmware update progress in devolo Home Network ([@Shutgun] - [#197733]) ([devolo_home_network docs])\n- Keep last SmartTub data through aiohttp client errors ([@mdz] - [#197482]) ([smarttub docs])\n- Return the browsed identifier from the iCloud media source ([@varunbhandarii] - [#197417]) ([icloud docs])\n- Raise a browse error when Roon rejects a stale browse item key ([@varunbhandarii] - [#197495]) ([roon docs])\n- Pass the deep standby option to the Enigma2 device ([@varunbhandarii] - [#197416]) ([enigma...",
+      "releasePublishedAt": "2026-12-19T21:13:25Z",
       "hardware": "x86_64 / ARM64，内存 >= 1GB",
       "compose": "services:\n  homeassistant:\n    image: ghcr.io/home-assistant/home-assistant:stable\n    container_name: homeassistant\n    network_mode: host\n    volumes:\n      - ./config:/config\n      - /etc/localtime:/etc/localtime:ro\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 Home Assistant（ghcr.io/home-assistant/home-assistant:stable）。开始前先确认宿主机 8123 端口是否空闲及配置持久化目录，使用 host 网络以便自动发现局域网智能设备，并给出访问 8123 完成初始化的步骤。",
@@ -217,12 +238,13 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T21:45:37Z"
+      "updatedAt": "2026-12-19T21:13:25Z"
     },
     {
       "canonicalId": "docker:jellyfin",
       "id": "jellyfin",
       "name": "Jellyfin",
+      "author": "jellyfin",
       "summary": "完全免费开源的家庭影院服务端，无会员收费墙，插件生态丰富。",
       "useCases": [
         "media"
@@ -231,12 +253,14 @@
       "featured": false,
       "githubRepo": "https://github.com/jellyfin/jellyfin",
       "repoUrl": "https://github.com/jellyfin/jellyfin",
-      "githubStars": 60705,
+      "githubStars": 60707,
       "dockerImage": "jellyfin/jellyfin",
-      "dockerPulls": 496686155,
+      "dockerPulls": 496778427,
       "imageSizeBytes": 760915797,
       "isOfficialImage": true,
       "latestVersion": "12.4",
+      "releaseNotes": "# :rocket: Jellyfin Server 12.4\n\nWe are pleased to announce the latest stable release of Jellyfin, version 12.4! This minor release brings several bugfixes to improve your Jellyfin experience. As always, please ensure you take a full backup before upgrading!\n\nDiscuss this release further on our forums.\n\n## Changelog (1)\n\n### General Changes\n* Update to .net 10.0.14 [PR #18535], by @crobibero",
+      "releasePublishedAt": "2026-10-26T21:30:17Z",
       "hardware": "x86_64 / ARM64，直放建议内存 >= 1GB",
       "compose": "services:\n  jellyfin:\n    image: jellyfin/jellyfin:latest\n    container_name: jellyfin\n    ports:\n      - \"8096:8096\"\n    volumes:\n      - ./config:/config\n      - ./cache:/cache\n      - /vol1/1000/media:/media:ro\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署完全开源的 Jellyfin（jellyfin/jellyfin:latest）。先确认配置、缓存与媒体目录路径，媒体目录保持 :ro 只读挂载，并提醒管理后台不要直接暴露明文端口到公网。",
@@ -248,12 +272,13 @@
         "fnos-emby-home-theater",
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T15:55:06Z"
+      "updatedAt": "2026-10-26T21:30:17Z"
     },
     {
       "canonicalId": "docker:uptime-kuma",
       "id": "uptime-kuma",
       "name": "Uptime Kuma",
+      "author": "louislam",
       "summary": "颜值与实用兼备的开源网站/容器在线监控面板，支持 Telegram 等多渠道告警。",
       "useCases": [
         "ops"
@@ -262,12 +287,14 @@
       "featured": false,
       "githubRepo": "https://github.com/louislam/uptime-kuma",
       "repoUrl": "https://github.com/louislam/uptime-kuma",
-      "githubStars": 95735,
+      "githubStars": 95739,
       "dockerImage": "louislam/uptime-kuma",
-      "dockerPulls": 220074260,
-      "imageSizeBytes": 595443000,
+      "dockerPulls": 220130492,
+      "imageSizeBytes": 595453331,
       "isOfficialImage": true,
       "latestVersion": "2.5.13",
+      "releaseNotes": "### Bug Fixes\n- #8070 fix: correct SNMPv3 session and username persistence (Thanks @PSBsrl)\n\n### Security Fixes\n- #8293 #8226 #8201 chore: Update dependencies \n- [Docker] Update Chromium to reject the eMudhra cert (Mainly affected real browser monitors)",
+      "releasePublishedAt": "2026-12-01T06:39:09Z",
       "hardware": "任意主机或 VPS，内存 >= 128MB",
       "compose": "services:\n  uptime-kuma:\n    image: louislam/uptime-kuma:1\n    container_name: uptime-kuma\n    ports:\n      - \"3001:3001\"\n    volumes:\n      - ./data:/app/data\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 Uptime Kuma（louislam/uptime-kuma:1）来监控家里的容器与个人站点。先确认宿主机 3001 端口空闲及数据持久化目录，并提示如何对接 Telegram Bot 发送掉线告警。",
@@ -278,12 +305,13 @@
       "guideSlugs": [
         "vps-beginner"
       ],
-      "updatedAt": "2026-12-20T00:04:39Z"
+      "updatedAt": "2026-12-01T06:39:09Z"
     },
     {
       "canonicalId": "docker:vaultwarden",
       "id": "vaultwarden",
       "name": "Vaultwarden",
+      "author": "dani-garcia",
       "summary": "轻量开源私有密码库（兼容 Bitwarden 客户端），自己掌控全平台账号密码。",
       "useCases": [
         "ops",
@@ -293,12 +321,14 @@
       "featured": false,
       "githubRepo": "https://github.com/dani-garcia/vaultwarden",
       "repoUrl": "https://github.com/dani-garcia/vaultwarden",
-      "githubStars": 72901,
+      "githubStars": 72903,
       "dockerImage": "vaultwarden/server",
-      "dockerPulls": 381954517,
+      "dockerPulls": 382066705,
       "imageSizeBytes": 76374620,
       "isOfficialImage": true,
       "latestVersion": "1.37.5",
+      "releaseNotes": "## Security Fixes\nThis release contains security fixes for the following advisories. We strongly advise updating as soon as possible.\n- Website icons [[GHSA-x9cq-f669-vrr4]](https://github.com/dani-garcia/vaultwarden/security/advisories/GHSA-x9cq-f669-vrr4) (**Medium**, 5.3)\n- Emergency access [[GHSA-9pjj-f9g5-3x4c]](https://github.com/dani-garcia/vaultwarden/security/advisories/GHSA-9pjj-f9g5-3x4c) (**Medium**, 4.3)\n\nThese are private for now, pending CVE assignment and publishing at a later date.\n\n## Note\nThis update is required for web vault 2026.7.1+ to turn two-step login methods on or off, and for 2026.9.0+ to take over an account through emergency access. Please update before reporting any issues with them.\n\n## Upgrade notes\n- **Web vault:** the bundled web vault is now v2026.10.1. If you serve your own web vault older than v2026.7.1, you might have compatibility issues.\n- **Configuration:** invalid values now stop startup with an error. Numeric options have tighter types, so negative or too large values are rejected, for example above 65535 for `LOGIN_RATELIMIT_MAX_BURST`, `TRASH_AUTO_DELETE_DAYS`, `EVENTS_DAYS_RETAIN` or `SMTP_TIMEOUT`, or above 255 for `EMAIL_ATTEMPTS_LIM...",
+      "releasePublishedAt": "2026-11-01T22:16:50Z",
       "hardware": "任意 NAS 或 VPS，内存 >= 128MB",
       "compose": "services:\n  vaultwarden:\n    image: vaultwarden/server:latest\n    container_name: vaultwarden\n    environment:\n      - SIGNUPS_ALLOWED=false\n    ports:\n      - \"8080:80\"\n    volumes:\n      - ./vw-data:/data\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署私有密码库 Vaultwarden（vaultwarden/server:latest）。强调必须通过 HTTPS 反向代理访问（否则浏览器客户端无法登录），同时提醒先创建好自己账号后立即设置 SIGNUPS_ALLOWED=false 禁止陌生人注册，并配置定期备份 /data 目录。",
@@ -310,12 +340,13 @@
         "vps-beginner",
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T20:42:16Z"
+      "updatedAt": "2026-11-01T22:16:50Z"
     },
     {
       "canonicalId": "docker:moviepilot",
       "id": "moviepilot",
       "name": "MoviePilot",
+      "author": "jxxghp",
       "summary": "自动化媒体库整理与重命名管家，联动下载器与 Emby 实现影视入库闭环。",
       "useCases": [
         "media"
@@ -324,12 +355,14 @@
       "featured": false,
       "githubRepo": "https://github.com/jxxghp/MoviePilot",
       "repoUrl": "https://github.com/jxxghp/MoviePilot",
-      "githubStars": 12327,
+      "githubStars": 12329,
       "dockerImage": "jxxghp/moviepilot-v2",
-      "dockerPulls": 5723240,
+      "dockerPulls": 5723819,
       "imageSizeBytes": 612009377,
       "isOfficialImage": true,
-      "latestVersion": "3.3.6",
+      "latestVersion": "3.3.7",
+      "releaseNotes": "## 本次更新内容\n\n- **媒体库与索引** 优化首字母索引和拼音处理，减少加载开销；站点索引、路由和可选功能按需加载，降低启动时间与常驻内存。\n- **搜索与订阅** 降低种子分页、订阅匹配和响应缓存的内存占用，长时间运行更稳定。\n- **整理历史** 批量重整时每条记录独立处理，保留历史中的季号、集数、偏移和分段参数，减少批量任务相互影响。\n- **站点支持** 新增 StageAbove API 站点适配，修复北洋园新版页面的用户统计显示。\n- **任务维护** 修复调度器重置后插件清理任务报错的问题。\n- **订阅界面** 已完成筛选的订阅可直接打开历史记录对话框，查看对应处理记录更方便。\n- **通知模板** 改进模板变量预览和悬停提示，编辑通知内容时更容易确认变量实际效果。\n- **桌面端显示** 修复订阅卡片玻璃效果采样，带封面的不透明卡片不会再干扰周围玻璃材质显示。\n\n## 完整变更记录\n\n- 整理历史保存并复用集数定位、指定集数、偏移和分段参数 (#7956) by @iamchq (96b9c24)\n- fix(transfer): 批量历史重整按每条记录独立复用上下文 (#7957) by @iamchq (71a5f4b)\n- fix(indexer): 修复北洋园新版页面的用户统计 (#7960) by @jxxghp (33ae689)\n- perf: 降低种子分页和订阅匹配内存占用 (#7963) by @jxxghp (81be4cb)\n- perf: 延迟加载 Agent 编排以降低启动常驻内存 (#7964) by @jxxghp (45f3db9)\n- perf: 延迟加载可选依赖并回收定时任务内存 (#7965) by @jxxghp (732220b)\n- perf: 压缩常驻响应缓存降低内存占用 (#7966) by @jxxghp (04cfccb)\n- feat(indexer): adapt StageAbove API site (#7968) by @jxxghp (94ce9e9)\n- perf: 延迟构建路由并降低站点索引常驻内存 (#7970) by @jxxghp (c426875)\n- fix: 调度器重置后插件清理任务不再报错 (#7967) (#7969) by @lumpenop (93d6c57)\n- perf: 避免标题首字母加载完整拼音词典 by @jxxghp (46e34dc)\n- chore(release): bump version to v3.3.7 by @jxxghp (f27864d)\n\n## 版本对比\n\n完整 Compare",
+      "releasePublishedAt": "2026-12-18T10:38:15Z",
       "hardware": "x86_64 / ARM64，内存 >= 1GB",
       "compose": "services:\n  moviepilot:\n    image: jxxghp/moviepilot-v2:latest\n    container_name: moviepilot\n    ports:\n      - \"3000:3000\"\n    volumes:\n      - ./config:/config\n      - /vol1/1000/media:/media\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 MoviePilot v2（jxxghp/moviepilot-v2:latest），先确认配置目录与媒体目录硬链接权限，并提醒不要暴露管理端到公网。",
@@ -340,12 +373,13 @@
       "guideSlugs": [
         "fnos-emby-home-theater"
       ],
-      "updatedAt": "2026-12-19T23:48:17Z"
+      "updatedAt": "2026-12-18T10:38:15Z"
     },
     {
       "canonicalId": "docker:navidrome",
       "id": "navidrome",
       "name": "Navidrome",
+      "author": "navidrome",
       "summary": "超轻量开源私有音乐流媒体服务，兼容 Subsonic 协议与手机离线缓存客户端。",
       "useCases": [
         "media"
@@ -354,12 +388,14 @@
       "featured": false,
       "githubRepo": "https://github.com/navidrome/navidrome",
       "repoUrl": "https://github.com/navidrome/navidrome",
-      "githubStars": 25431,
+      "githubStars": 25432,
       "dockerImage": "deluan/navidrome",
-      "dockerPulls": 69835673,
-      "imageSizeBytes": 96126154,
+      "dockerPulls": 69857860,
+      "imageSizeBytes": 96127528,
       "isOfficialImage": true,
       "latestVersion": "0.65.0",
+      "releaseNotes": "This release fixes **ten security vulnerabilities** reported through our GitHub Security Advisory program, so please upgrade as soon as you can. Docker images now also have an official home on Docker Hub: **`navidrome/navidrome`**. The `deluan/navidrome` and GHCR images are still published with the same tags, so you can switch whenever you like.\n\nThis release also adds **OpenSubsonic API key authentication**, so clients can sign in with a revocable per-player key instead of your password, and **per-library Persistent ID settings**, so each library can group albums its own way without re-tagging. Albums in Recently Added are now ordered by when Navidrome first found them, and plugins get **streams** for working with large files and HTTP bodies without loading them into memory. There are also three new themes, a Date Format setting, internet radio in the Jellyfin API, and many fixes across transcoding, playlists, search and the UI.\n\n## Breaking Changes / Migration Notes\n\n- **Last.fm is no longer a default metadata agent.** The default `Agents` value is now `deezer,listenbrainz`, because Last.fm is changing its API so that free API keys can only scrobble. Last.fm scrobbling is not aff...",
+      "releasePublishedAt": "2026-11-29T21:32:11Z",
       "hardware": "任意主机，内存 >= 128MB",
       "compose": "services:\n  navidrome:\n    image: deluan/navidrome:latest\n    container_name: navidrome\n    ports:\n      - \"4533:4533\"\n    volumes:\n      - ./data:/data\n      - /vol1/1000/music:/music:ro\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署私有音乐库 Navidrome（deluan/navidrome:latest），音乐目录只读挂载至 /music，并告知如何绑定 4533 端口与手机客户端接入方式。",
@@ -370,12 +406,13 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T23:16:37Z"
+      "updatedAt": "2026-11-29T21:32:11Z"
     },
     {
       "canonicalId": "docker:audiobookshelf",
       "id": "audiobookshelf",
       "name": "Audiobookshelf",
+      "author": "advplyr",
       "summary": "专注有声书与播客的开源私有服务端，跨端同步播放进度并支持本地离线。",
       "useCases": [
         "media"
@@ -386,10 +423,12 @@
       "repoUrl": "https://github.com/advplyr/audiobookshelf",
       "githubStars": 15384,
       "dockerImage": "ghcr.io/advplyr/audiobookshelf",
-      "dockerPulls": 6972855,
+      "dockerPulls": 6974366,
       "imageSizeBytes": 134238082,
       "isOfficialImage": true,
       "latestVersion": "2.39.0",
+      "releaseNotes": "#### Important: New authentication system was added in v2.26.0. See https://github.com/advplyr/audiobookshelf/discussions/4460 for details.\n\n### Added\n\n- API: Podcast episode batch get, update, delete, and download endpoints by @mikiher in #5799\n\n### Fixed\n\n- Server crash during quick match when a series or book link already exists #4775 #5215 by @mikiher in #5710\n- Server crash when adding a book that is already in the collection, including batch add by @mikiher in #5716\n- Upload reporting success when a file was not written, and silently replacing an existing file #5745 by @mikiher in #5772\n- API cache storing a response that was invalidated while the request was still running #5787 by @mikiher in #5788\n- Collections list returning books the user cannot access\n- Server crash on share endpoints when the start time or current time is invalid\n- Cover search socket event crashing on an invalid payload\n- Non-admin users able to sync another user's playback session\n- Playlist endpoints accepting an item from another library, or a podcast episode from a different podcast\n- Series endpoints accessible without access to the series library\n- Get series endpoint returning a series when the...",
+      "releasePublishedAt": "2026-12-13T00:04:34Z",
       "hardware": "x86_64 / ARM64，内存 >= 256MB",
       "compose": "services:\n  audiobookshelf:\n    image: ghcr.io/advplyr/audiobookshelf:latest\n    container_name: audiobookshelf\n    ports:\n      - \"13378:80\"\n    volumes:\n      - ./audiobooks:/audiobooks:ro\n      - ./config:/config\n      - ./metadata:/metadata\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 Audiobookshelf（ghcr.io/advplyr/audiobookshelf:latest），确认有声书、配置与元数据路径，并提醒首次登录设置强密码。",
@@ -400,12 +439,13 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T21:13:07Z"
+      "updatedAt": "2026-12-13T00:04:34Z"
     },
     {
       "canonicalId": "docker:komga",
       "id": "komga",
       "name": "Komga",
+      "author": "gotson",
       "summary": "开源漫画与电子书管理服务器，原生支持 OPDS 与 Tachiyomi/Mihon 直连追更。",
       "useCases": [
         "media"
@@ -416,10 +456,12 @@
       "repoUrl": "https://github.com/gotson/komga",
       "githubStars": 6943,
       "dockerImage": "gotson/komga",
-      "dockerPulls": 48858346,
+      "dockerPulls": 48863902,
       "imageSizeBytes": 256298921,
       "isOfficialImage": true,
       "latestVersion": "1.30.3",
+      "releaseNotes": "## Changelog\n\n## Fixes\n**nextui**\n- too long long press would hide bottom sheet (2ed09aa)\n- use default browsing context if unset (8d147d6)\n- display card menu for non-admin users (a9a1289)\n- proper queryCache cleanup on logout (aa6729f)\n- hide activity icon for non-admin (bfd94c9)\n- progress bar styling (93e3fb0)\n\n**unscoped**\n- properly release lucene resources (f34f090), closes #2585\n\n## Build\n**conveyor**\n- force specific jdk 25 version (a5f3492)\n- use jdk 25 (f27f2a0)\n\n**webui**\n- update Browserslist db (8ecb462)\n\n## Translation\n**komga-tray**\n- translated using Weblate (Slovak) (a44a22f)\n- translated using Weblate (Swedish) (8a5f76c)\n\n**nextui**\n- translated using Weblate (Slovak) (ed9b2fc)\n- translated using Weblate (Croatian) (fa9e821)\n\n**webui**\n- translated using Weblate (Slovak) (00c5ed1)\n- translated using Weblate (Swedish) (6f0b75c)\n- translated using Weblate (Spanish) (f2e91f9)\n- translated using Weblate (Croatian) (070e932)\n\n## Dependencies\n**ci**\n- bump c2corg/browserslist-update-action from 2 to 3 (da85ce5)\n\n**webui**\n- bump node-forge from 1.4.3 to 1.4.4 in /komga-webui (60eae7b)\n- bump terser from 5.31.6 to 5.51.4 in /komga-webui (dbcc675)\n- bump @babel/core from...",
+      "releasePublishedAt": "2026-12-08T06:18:36Z",
       "hardware": "x86_64 / ARM64，建议内存 >= 1GB",
       "compose": "services:\n  komga:\n    image: gotson/komga:latest\n    container_name: komga\n    ports:\n      - \"25600:25600\"\n    volumes:\n      - ./config:/config\n      - /vol1/1000/comics:/data:ro\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署漫画书库 Komga（gotson/komga:latest），确认漫画文件夹只读挂载到 /data 并设置合理 JVM 内存参数。",
@@ -430,12 +472,13 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-18T12:51:43Z"
+      "updatedAt": "2026-12-08T06:18:36Z"
     },
     {
       "canonicalId": "docker:kavita",
       "id": "kavita",
       "name": "Kavita",
+      "author": "Kareadita",
       "summary": "轻量高速开源电子书、漫画与轻小说阅读服务器，浏览器与移动端阅读器通吃。",
       "useCases": [
         "media"
@@ -446,10 +489,12 @@
       "repoUrl": "https://github.com/Kareadita/Kavita",
       "githubStars": 12344,
       "dockerImage": "jvmilazz0/kavita",
-      "dockerPulls": 14528041,
+      "dockerPulls": 14532835,
       "imageSizeBytes": 214262755,
       "isOfficialImage": true,
       "latestVersion": "0.9.2",
+      "releaseNotes": "https://github.com/user-attachments/assets/8f33cf39-0f96-4a31-b409-50513eb8657e\n\nI promise you when I start these release windows, I'm not planning to ship more than we have before, but here we are shipping one of our biggest releases along with the most exciting feature—Kobo Sync Support! \n\nThis release contains a lot of foundational work, like moving off Zone.js (which is a big deal for Angular fans), massively improving the scanner performance (3.5 mins -> 4 seconds for my 1.2K series library), driving more information via the UI to reduce log digging, and making it easier for the dev team to design/fix bugs for unique setups. As usual, some of the big changes are highlighted below. Let's get into it!\n\n### Going Full-time on Kavita Development!\nWhen I started Kavita+, it was always for 2 reasons: 1 - Bring online functionality to Kavita without muddying Kavita with scraping/external site dependencies and 2 - the ability to go full time on Kavita. Finally, I've hit the financial milestone to be able to pull the trigger (and got my wife's approval). Starting next year, I will be shifting to working on Kavita full time, financed by Kavita+. **Thank you all who have donated or conti...",
+      "releasePublishedAt": "2026-12-17T16:51:00Z",
       "hardware": "任意 NAS 或 VPS，内存 >= 256MB",
       "compose": "services:\n  kavita:\n    image: jvmilazz0/kavita:latest\n    container_name: kavita\n    ports:\n      - \"5000:5000\"\n    volumes:\n      - ./manga:/manga:ro\n      - ./data:/kavita/config\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 Kavita（jvmilazz0/kavita:latest），确认书库目录只读挂载与端口 5000 是否冲突。",
@@ -460,12 +505,13 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T23:38:58Z"
+      "updatedAt": "2026-12-17T16:51:00Z"
     },
     {
       "canonicalId": "docker:metube",
       "id": "metube",
       "name": "MeTube",
+      "author": "alexta69",
       "summary": "基于 yt-dlp 的极简网页端视频下载工具，粘贴网页链接即可后台离线下载到 NAS。",
       "useCases": [
         "media"
@@ -474,12 +520,14 @@
       "featured": false,
       "githubRepo": "https://github.com/alexta69/metube",
       "repoUrl": "https://github.com/alexta69/metube",
-      "githubStars": 15514,
+      "githubStars": 15515,
       "dockerImage": "ghcr.io/alexta69/metube",
-      "dockerPulls": 60202817,
+      "dockerPulls": 60215451,
       "imageSizeBytes": 306651780,
       "isOfficialImage": true,
       "latestVersion": "2026.12.17",
+      "releaseNotes": "## Docker Images\n\nDocker images have been built and pushed:\n\n**Docker Hub:**\n- `alexta69/metube:latest`\n- `alexta69/metube:2026.12.17`\n\n**GitHub Container Registry:**\n- `ghcr.io/alexta69/metube:latest`\n- `ghcr.io/alexta69/metube:2026.12.17`\n\n## Changes\n\n- fix: keep a finished video when its audio is downloaded afterwards (4ac327c)\n- docs: describe the DNS rebinding limitation in SECURITY.md (b0cf19b)\n- fix: keep stray cue numbers out of .txt captions (842d273)\n- fix: let a downloaded video play again from the browser's cache (closes #1150) (7e36498)\n- fix: let subscription and Browse scans run with a read-only cookies file (23de1bd)\n- Show the duration of completed downloads (#1142) (69c4d4f)\n- fix: drop WebVTT text cue identifiers from caption .txt output (43e6dbc)",
+      "releasePublishedAt": "2026-12-17T20:19:00Z",
       "hardware": "任意主机，内存 >= 256MB",
       "compose": "services:\n  metube:\n    image: ghcr.io/alexta69/metube:latest\n    container_name: metube\n    ports:\n      - \"8081:8081\"\n    volumes:\n      - /vol1/1000/downloads:/downloads\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 MeTube（ghcr.io/alexta69/metube:latest），先确认下载保存路径及是否需要经过代理环境变量 HTTP_PROXY。",
@@ -496,6 +544,7 @@
       "canonicalId": "docker:qbittorrent",
       "id": "qbittorrent",
       "name": "qBittorrent",
+      "author": "qbittorrent",
       "summary": "经典开源全能下载工具（LinuxServer 镜像版），自带 WebUI 方便 24 小时挂机。",
       "useCases": [
         "media",
@@ -505,12 +554,14 @@
       "featured": false,
       "githubRepo": "https://github.com/qbittorrent/qBittorrent",
       "repoUrl": "https://github.com/qbittorrent/qBittorrent",
-      "githubStars": 42871,
+      "githubStars": 42873,
       "dockerImage": "lscr.io/linuxserver/qbittorrent",
-      "dockerPulls": 351430873,
+      "dockerPulls": 351440434,
       "imageSizeBytes": 102138737,
       "isOfficialImage": true,
       "latestVersion": "release-5.3.1",
+      "releaseNotes": "- BUGFIX: Don't try to obtain pieces info when no metadata is available (glassez) #25070\n- BUGFIX: Add mnemonic for Plugins menu item (vafada) #25111\n- BUGFIX: Preserve encoded plus signs in HTTP queries (zepx) #25114\n- BUGFIX: Treat a lockfile that names our own PID as stale (ghz-max) #25128\n- BUGFIX: Correctly update item-by-path mapping on folder renamed (glassez) #25135\n- BUGFIX: Fix unexpected drop behavior when dragging from Firefox on Windows (Chocobo1) #25140\n- BUGFIX: Use system theme fallback icon for Open Destination Folder button (FTA7700) #25153\n- BUGFIX: Fix content layout isn't applied on deduplicated filenames (glassez) #25183\n- BUGFIX: Save search session after restoring it (droplet-gag-saint) #25196\n- BUGFIX: Allow renaming files with invalid names (droplet-gag-saint) #25197\n- BUGFIX: Ensure that recently queued jobs are performed before shutdown (glassez) #25215\n- BUGFIX: Adopt \"producer-consumer\" pattern in file-based resume data storage (glassez) #25217\n- BUGFIX: Fix WebTorrent trackers are rejected from magnet links (glassez) #25259\n- BUGFIX: Fix performance statistics time units (Chocobo1) #25277\n- WEBUI: Preserve web seed URLs when editing (c8dhjp4tyv-bit) #...",
+      "releasePublishedAt": "2026-11-24T08:51:57Z",
       "hardware": "x86_64 / ARM64，内存 >= 512MB",
       "compose": "services:\n  qbittorrent:\n    image: lscr.io/linuxserver/qbittorrent:latest\n    container_name: qbittorrent\n    environment:\n      - PUID=1000\n      - PGID=1000\n      - WEBUI_PORT=8080\n    ports:\n      - \"8080:8080\"\n      - \"6881:6881\"\n    volumes:\n      - ./config:/config\n      - /vol1/1000/downloads:/downloads\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 LinuxServer 版 qBittorrent（lscr.io/linuxserver/qbittorrent:latest），注意核对 PUID/PGID 与下载路径权限，并在首次启动查看临时登录密码后立即更改。",
@@ -521,12 +572,13 @@
       "guideSlugs": [
         "fnos-emby-home-theater"
       ],
-      "updatedAt": "2026-12-19T10:56:29Z"
+      "updatedAt": "2026-11-24T08:51:57Z"
     },
     {
       "canonicalId": "docker:sonarr",
       "id": "sonarr",
       "name": "Sonarr",
+      "author": "Sonarr",
       "summary": "老牌开源剧集自动化追更与整理器，适合构建规范命名的英文/动漫媒体库。",
       "useCases": [
         "media"
@@ -535,12 +587,14 @@
       "featured": false,
       "githubRepo": "https://github.com/Sonarr/Sonarr",
       "repoUrl": "https://github.com/Sonarr/Sonarr",
-      "githubStars": 18093,
+      "githubStars": 18095,
       "dockerImage": "lscr.io/linuxserver/sonarr",
-      "dockerPulls": 2361141449,
+      "dockerPulls": 2361159166,
       "imageSizeBytes": 87880904,
       "isOfficialImage": true,
       "latestVersion": "4.0.20.3014",
+      "releaseNotes": "## What's Changed\n### Changes\n* Fixed: Unexpected languages stored in DB will be treated as Unknown by @mynameisbogdan in https://github.com/Sonarr/Sonarr/pull/8810\n* Jellyfin/Emby Connection Test and New Jellyfin Auth header by @markus101 in https://github.com/Sonarr/Sonarr/pull/8826\n* Fixed: Avoid checking for free space if other specifications fail first by @mynameisbogdan in https://github.com/Sonarr/Sonarr/pull/8867\n\n**Full Changelog**: https://github.com/Sonarr/Sonarr/compare/v4.0.19.2979...v4.0.20.3014",
+      "releasePublishedAt": "2026-09-16T16:39:36Z",
       "hardware": "x86_64 / ARM64，内存 >= 512MB",
       "compose": "services:\n  sonarr:\n    image: lscr.io/linuxserver/sonarr:latest\n    container_name: sonarr\n    environment:\n      - PUID=1000\n      - PGID=1000\n    ports:\n      - \"8989:8989\"\n    volumes:\n      - ./config:/config\n      - /vol1/1000/media:/data\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 Sonarr（lscr.io/linuxserver/sonarr:latest），确保下载目录与剧集库共用父目录挂载以便硬链接生效。",
@@ -551,12 +605,13 @@
       "guideSlugs": [
         "fnos-emby-home-theater"
       ],
-      "updatedAt": "2026-12-07T14:33:25Z"
+      "updatedAt": "2026-09-16T16:39:36Z"
     },
     {
       "canonicalId": "docker:adguardhome",
       "id": "adguardhome",
       "name": "AdGuard Home",
+      "author": "AdguardTeam",
       "summary": "全屋网络级 DNS 广告过滤与防劫持中心，支持 DoH/DoT 加密查询与设备统计。",
       "useCases": [
         "proxy"
@@ -565,12 +620,14 @@
       "featured": false,
       "githubRepo": "https://github.com/AdguardTeam/AdGuardHome",
       "repoUrl": "https://github.com/AdguardTeam/AdGuardHome",
-      "githubStars": 39407,
+      "githubStars": 39408,
       "dockerImage": "adguard/adguardhome",
-      "dockerPulls": 216194919,
+      "dockerPulls": 216234774,
       "imageSizeBytes": 30375301,
       "isOfficialImage": true,
       "latestVersion": "1.0.2",
+      "releaseNotes": "Dealing with panic attacks is bad enough in real life.  You certainly don’t need any panic in your AdGuard Home, that’s why we fixed an easily triggered panic vulnerability and added robust defenses against similar issues.  No more panic, stay calm and filter traffic! \n\n## Acknowledgements\n\nA special thanks to @DicksonWu654 for reporting the vulnerability, @olsh for the contribution, our community moderators team, as well as to everyone who filed and inspected issues, added translations, and helped us test this release!\n\n## Full changelog\n\nSee also the [v1.0.2 GitHub milestone][ms-v1.0.2].\n\n### Security\n\n- Fixed potential panics and added a more robust defence against them.\n\n This is [GHSA-8xv2-p3c9-j63f]. We thank @DicksonWu654 for reporting this security issue.\n\n### Fixed\n\n- Request statistics in parallel mode, when receiving a `SERVFAIL` response.\n\n- HTTPS upstreams leaving the TLS handshake timeout unset.\n\n[GHSA-8xv2-p3c9-j63f]: https://github.com/AdguardTeam/golibs/security/advisories/GHSA-8xv2-p3c9-j63f\n[ms-v1.0.2]: https://github.com/AdguardTeam/AdGuardHome/milestone/118?closed=1",
+      "releasePublishedAt": "2026-12-07T16:07:49Z",
       "hardware": "任意 NAS 或低功耗盒子，内存 >= 128MB",
       "compose": "services:\n  adguardhome:\n    image: adguard/adguardhome:latest\n    container_name: adguardhome\n    network_mode: host\n    volumes:\n      - ./work:/opt/adguardhome/work\n      - ./conf:/opt/adguardhome/conf\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 AdGuard Home（adguard/adguardhome:latest），开始前提醒先检查宿主机 53 端口是否被 systemd-resolved 占用，初始化端口 3000 用完即锁。",
@@ -581,12 +638,13 @@
       "guideSlugs": [
         "ai-connect-server"
       ],
-      "updatedAt": "2026-12-18T14:50:04Z"
+      "updatedAt": "2026-12-07T16:07:49Z"
     },
     {
       "canonicalId": "docker:wg-easy",
       "id": "wg-easy",
       "name": "wg-easy",
+      "author": "wg-easy",
       "summary": "带可视化网页管理界面的 WireGuard VPN 一键部署方案，手机扫码即可连回家里内网。",
       "useCases": [
         "proxy"
@@ -597,10 +655,12 @@
       "repoUrl": "https://github.com/wg-easy/wg-easy",
       "githubStars": 27794,
       "dockerImage": "ghcr.io/wg-easy/wg-easy",
-      "dockerPulls": 10147207,
+      "dockerPulls": 10147559,
       "imageSizeBytes": 49079267,
       "isOfficialImage": true,
       "latestVersion": "15.5.0",
+      "releaseNotes": "Security fixes, support AmneziaWG 3.1, configurable interface name\n\n> [!NOTE]\n> This fixes some Node.js vulnerabilities. See release notes\n\n> [!IMPORTANT]\n> Help improve wg-easy by sharing your feedback in https://github.com/wg-easy/wg-easy/discussions/2737\n\n## What's Changed\n* Lock file maintenance by @renovate[bot] in https://github.com/wg-easy/wg-easy/pull/2747\n* i18n(zh-tw): Update Traditional Chinese translation by @ChiahongHong in https://github.com/wg-easy/wg-easy/pull/2746\n* i18n(ko): improve Korean translation accuracy and consistency by @bestevan01 in https://github.com/wg-easy/wg-easy/pull/2744\n* Fix and complete Turkish translation by @kolerak in https://github.com/wg-easy/wg-easy/pull/2742\n* fix: i18n placeholders by @kaaax0815 in https://github.com/wg-easy/wg-easy/pull/2749\n* feat: add trusted proxies by @kaaax0815 in https://github.com/wg-easy/wg-easy/pull/2751\n* Lock file maintenance by @renovate[bot] in https://github.com/wg-easy/wg-easy/pull/2765\n* Update pnpm to v11.22.0 by @renovate[bot] in https://github.com/wg-easy/wg-easy/pull/2763\n* Update vitest monorepo to v4.1.11 by @renovate[bot] in https://github.com/wg-easy/wg-easy/pull/2760\n* Update github/codeql-acti...",
+      "releasePublishedAt": "2026-10-24T17:13:44Z",
       "hardware": "带公网 IP 的 VPS 或家里路由器端口映射，内存 >= 128MB",
       "compose": "services:\n  wg-easy:\n    image: ghcr.io/wg-easy/wg-easy:latest\n    container_name: wg-easy\n    environment:\n      - WG_HOST=your.domain.com\n      - PASSWORD_HASH=replace_with_bcrypt_hash\n    ports:\n      - \"51820:51820/udp\"\n      - \"51821:51821/tcp\"\n    cap_add:\n      - NET_ADMIN\n      - SYS_MODULE\n    volumes:\n      - ./etc_wireguard:/etc/wireguard\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 wg-easy，先帮我核对 WG_HOST 公网域名/IP、PASSWORD_HASH 密码哈希生成方法，并提醒管理端 51821 不要直接暴露公网。",
@@ -611,12 +671,13 @@
       "guideSlugs": [
         "vps-beginner"
       ],
-      "updatedAt": "2026-12-18T14:59:03Z"
+      "updatedAt": "2026-10-24T17:13:44Z"
     },
     {
       "canonicalId": "docker:tailscale",
       "id": "tailscale",
       "name": "Tailscale",
+      "author": "tailscale",
       "summary": "零配置异地组网容器节点，无公网 IP 也能在外安全访问家中全部 NAS 与子网设备。",
       "useCases": [
         "proxy"
@@ -625,12 +686,14 @@
       "featured": false,
       "githubRepo": "https://github.com/tailscale/tailscale",
       "repoUrl": "https://github.com/tailscale/tailscale",
-      "githubStars": 41179,
+      "githubStars": 41184,
       "dockerImage": "tailscale/tailscale",
-      "dockerPulls": 212722175,
+      "dockerPulls": 212777607,
       "imageSizeBytes": 68260213,
       "isOfficialImage": true,
       "latestVersion": "1.106.7",
+      "releaseNotes": "Please refer to the changelog available at https://tailscale.com/changelog",
+      "releasePublishedAt": "2026-12-16T21:35:46Z",
       "hardware": "任意 NAS 或 VPS，内存 >= 128MB",
       "compose": "services:\n  tailscale:\n    image: tailscale/tailscale:latest\n    container_name: tailscale\n    network_mode: host\n    cap_add:\n      - NET_ADMIN\n    volumes:\n      - ./state:/var/lib/tailscale\n    restart: unless-stopped",
       "aiPrompt": "请帮我在 NAS 上用 Docker 部署 Tailscale（tailscale/tailscale:latest）并开启子网路由广告，说明如何生成 TS_AUTHKEY 且保留宿主机 TUN 设备映射。",
@@ -642,12 +705,13 @@
         "idle-device-server",
         "vps-beginner"
       ],
-      "updatedAt": "2026-12-19T01:25:33Z"
+      "updatedAt": "2026-12-16T21:35:46Z"
     },
     {
       "canonicalId": "docker:cloudflared",
       "id": "cloudflared",
       "name": "Cloudflare Tunnel",
+      "author": "cloudflare",
       "summary": "无需公网 IP 与端口映射，安全将家中容器穿透映射为自有域名的 HTTPS 服务。",
       "useCases": [
         "proxy"
@@ -658,10 +722,12 @@
       "repoUrl": "https://github.com/cloudflare/cloudflared",
       "githubStars": 17050,
       "dockerImage": "cloudflare/cloudflared",
-      "dockerPulls": 288028216,
+      "dockerPulls": 288118035,
       "imageSizeBytes": 29939889,
       "isOfficialImage": true,
       "latestVersion": "2026.12.2",
+      "releaseNotes": "### SHA256 Checksums:\n```\ncloudflared-amd64.pkg: 6b88ba997b1cd51d8f1714c891f0db669cd554e70d7bd76d961248b3c412a244\ncloudflared-arm64.pkg: 0cfd127a2688dd277c7b27b17618ab7751f46695523b39adf41f9f978ee17bce\ncloudflared-darwin-amd64.tgz: 9baf2bba0c2d8e7cf4e78e7a452cd69a045d4c02d4b46e2267d2bb8e5230bbe7\ncloudflared-darwin-arm64.tgz: fc141a98e7ea45a691b9c5b72fde614b1e5f17bf4ae3e499084a8da6d6595082\ncloudflared-fips-linux-amd64: f5b980bc386d70acbedbb11ea27059706c00481fb06e36ca5ab312692f065f7c\ncloudflared-fips-linux-amd64.deb: 2ec53d36ed58dc7f4cc7394ef0fc75a2382b1690c09cde9c59e1c884be1b2dd8\ncloudflared-fips-linux-x86_64.rpm: 892d6d940bcd097fb958be00af2d4e21bde8e3af20fe21c98ac21b2f4deb16e3\ncloudflared-linux-386: ebd67ce26bd6853563b4c1d54ab08f9a48dae125a5de07fd3274c9e1dccc85a2\ncloudflared-linux-386.deb: 12ad0f576dd0de733a04ba888277bed7b35c2bca15135287db53a1a455433ea2\ncloudflared-linux-386.rpm: 32a74b65d4937b86ba37b5c9a551274a67db4cd8bc247b3244edc52695a59316\ncloudflared-linux-aarch64.rpm: fc1b3dddfa246150175fc4cfd398ca84a40b04001762e84a1e72235dc6deac5b\ncloudflared-linux-amd64: 758796d8fdea3c095a6899865e50a7a80b99d12d63a6e0e881ac14dcb1da51c2\ncloudflared-linux-amd64.deb: a260a36f2ca67f64f71c8cdfda0...",
+      "releasePublishedAt": "2026-12-17T17:26:42Z",
       "hardware": "任意 NAS 或主机，内存 >= 64MB",
       "compose": "services:\n  cloudflared:\n    image: cloudflare/cloudflared:latest\n    container_name: cloudflared\n    command: tunnel --no-autoupdate run --token YOUR_TUNNEL_TOKEN\n    restart: unless-stopped",
       "aiPrompt": "请帮我配置 Cloudflare Tunnel 容器（cloudflare/cloudflared:latest），采用环境变量读取 TUNNEL_TOKEN 的安全做法，避免将敏感密钥写进版本库。",
@@ -673,12 +739,13 @@
         "vps-beginner",
         "ai-connect-server"
       ],
-      "updatedAt": "2026-12-17T17:19:54Z"
+      "updatedAt": "2026-12-17T17:26:42Z"
     },
     {
       "canonicalId": "docker:nginx-proxy-manager",
       "id": "nginx-proxy-manager",
       "name": "Nginx Proxy Manager",
+      "author": "NginxProxyManager",
       "summary": "带可视界面的图形化反向代理工具，点点鼠标自动签发与续期 Let's Encrypt 证书。",
       "useCases": [
         "proxy",
@@ -688,12 +755,14 @@
       "featured": false,
       "githubRepo": "https://github.com/NginxProxyManager/nginx-proxy-manager",
       "repoUrl": "https://github.com/NginxProxyManager/nginx-proxy-manager",
-      "githubStars": 35076,
+      "githubStars": 35078,
       "dockerImage": "jc21/nginx-proxy-manager",
-      "dockerPulls": 313162597,
+      "dockerPulls": 313215635,
       "imageSizeBytes": 494510624,
       "isOfficialImage": true,
       "latestVersion": "2.17.1",
+      "releaseNotes": "<p>\n <img src=\"https://img.shields.io/badge/openresty-1.31.9.1-00DED7.svg?style=for-the-badge\">\n <img src=\"https://img.shields.io/badge/certbot-5.10.0-00C6DE.svg?style=for-the-badge\">\n <img src=\"https://img.shields.io/badge/s6overlay-3.2.3.2-00A8DE.svg?style=for-the-badge\">\n</p>\n\n> [!WARNING]\n> Certbot has been updated. Exercise caution with this upgrade as your DNS plugins may not work as expected and require tweaks to dependencies. See the Certbot Doc for more info.\n\n## Changes\n\n- Uses updated base OpenResty image with nginx2root backported fixes (thanks @TKlerx)\n- Fix: SSL toggles reset to off when requesting a new certificate on host creation (thanks @adman234)\n- Moved nginx variables to their own include file, re-added `forward_host` variable (thanks @Dv2Corn)\n\n## Docker images\n\n- jc21/nginx-proxy-manager:latest\n- jc21/nginx-proxy-manager:2\n- jc21/nginx-proxy-manager:2.17.1\n\nUPDATE: this release has been rebuilt with OpenResty v1.31.9.1 after initial release",
+      "releasePublishedAt": "2026-11-19T03:10:53Z",
       "hardware": "x86_64 / ARM64，内存 >= 256MB",
       "compose": "services:\n  npm:\n    image: jc21/nginx-proxy-manager:latest\n    container_name: npm\n    ports:\n      - \"80:80\"\n      - \"81:81\"\n      - \"443:443\"\n    volumes:\n      - ./data:/data\n      - ./letsencrypt:/etc/letsencrypt\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 Nginx Proxy Manager（jc21/nginx-proxy-manager:latest），提醒首次通过 81 端口使用默认账号登录后立刻改密码与邮箱，并说明 WebSocket 开关场景。",
@@ -704,12 +773,13 @@
       "guideSlugs": [
         "vps-beginner"
       ],
-      "updatedAt": "2026-12-14T13:03:54Z"
+      "updatedAt": "2026-11-19T03:10:53Z"
     },
     {
       "canonicalId": "docker:caddy",
       "id": "caddy",
       "name": "Caddy",
+      "author": "caddyserver",
       "summary": "原生极简配置自动签发全自动 HTTPS 证书的现代 Web 服务器与反向代理。",
       "useCases": [
         "proxy",
@@ -719,12 +789,14 @@
       "featured": false,
       "githubRepo": "https://github.com/caddyserver/caddy",
       "repoUrl": "https://github.com/caddyserver/caddy",
-      "githubStars": 80257,
+      "githubStars": 80259,
       "dockerImage": "caddy",
-      "dockerPulls": 810721187,
+      "dockerPulls": 810827936,
       "imageSizeBytes": 84028341,
       "isOfficialImage": true,
       "latestVersion": "2.11.9",
+      "releaseNotes": "This is a quick follow-up on top of 2.11.8, to fix a regression it introduced and a few more security issues, mostly in FastCGI. It contains only fixes backported from master, plus a couple of small additions. **If you're on 2.11.8 and serve PHP, we recommend upgrading.**\n\n**Huge thank you to our sponsors for keeping the project alive with resources, and for our maintainers who triage and assist tirelessly in this relentless new age of AI.**\n\n## Highlights\n\n- **Fixed: PHP directory indexes (regression in 2.11.8).** A request for a directory with a trailing slash, like `/wp-admin/`, was matched by the directory itself instead of its `index.php`, so it never reached PHP and usually got a 404. This broke WordPress admin pages and other apps that serve an index through a trailing-slash URL. A `try_files` pattern now only matches a directory when it ends in `/`. Thanks @dunglas! (#8352)\n- **Path matchers with placeholders** now work as expected: placeholders like `{env.FOO}` are no longer lower-cased into `{env.foo}` before they're looked up, and their values are compared case-insensitively against the request path, like static patterns. Thanks @BenMacha! (#8343)\n- **New `plain_time_for...",
+      "releasePublishedAt": "2026-11-05T01:30:24Z",
       "hardware": "任意主机，内存 >= 64MB",
       "compose": "services:\n  caddy:\n    image: caddy:2-alpine\n    container_name: caddy\n    ports:\n      - \"80:80\"\n      - \"443:443\"\n    volumes:\n      - ./Caddyfile:/etc/caddy/Caddyfile:ro\n      - ./caddy_data:/data\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Caddy（caddy:2-alpine）写一份简洁安全的反向代理配置，将多个后端容器通过 HTTPS 域名暴露，要求 /data 卷必须持久化避免频繁重签证书。",
@@ -735,12 +807,13 @@
       "guideSlugs": [
         "vps-beginner"
       ],
-      "updatedAt": "2026-12-19T14:27:34Z"
+      "updatedAt": "2026-11-05T01:30:24Z"
     },
     {
       "canonicalId": "docker:traefik",
       "id": "traefik",
       "name": "Traefik",
+      "author": "traefik",
       "summary": "面向容器原生的自动发现反向代理与负载均衡网关，写好标签即可自动接入路由与证书。",
       "useCases": [
         "proxy",
@@ -750,12 +823,14 @@
       "featured": false,
       "githubRepo": "https://github.com/traefik/traefik",
       "repoUrl": "https://github.com/traefik/traefik",
-      "githubStars": 66038,
+      "githubStars": 66043,
       "dockerImage": "traefik",
-      "dockerPulls": 3642600175,
+      "dockerPulls": 3642719986,
       "imageSizeBytes": 2479452734,
       "isOfficialImage": true,
       "latestVersion": "3.8.3",
+      "releaseNotes": "**Important:** Please read the migration guide.\n\n**CVE fixed:**\n- Advisory GHSA-7vpc-68c2-vjw4\n- Advisory GHSA-h7j7-gm2j-mq6j\n- Advisory GHSA-jh7r-pf92-7jp8\n\n**Bug fixes:**\n- **[accesslogs]** Add TLSCurve access log field (#12714 @jacobsee)\n- **[acme]** Bump github.com/go-acme/lego/v5 to v5.10.0 (#14510 @ldez)\n- **[acme]** Bump github.com/go-acme/lego/v5 to v5.10.1 (#14519 @ldez)\n- **[acme]** Bump github.com/go-acme/lego/v5 to v5.10.3 (#14537 @ldez)\n- **[acme]** Bump github.com/go-acme/lego/v5 to v5.10.3 (#14549 @rtribotte)\n- **[docker]** Bump github.com/docker/cli to v29.10.2 (#14514 @jnoordsij)\n- **[k8s/gatewayapi]** Support TLS options on Gateway listeners (#14539 @rtribotte)\n- **[logs, middleware, tcp]** Change log level from ERROR to DEBUG for rejected IPs in TCP IPAllowList (#13586 @craftydomops)\n- **[metrics, otel]** Use s unit for the OpenTelemetry last config reload success gauge (#14545 @kpdagrt22)\n- **[middleware]** Avoid per-token allocations when parsing Accept-Encoding (#14414 @youkoulayley)\n- **[middleware, k8s/ingress-nginx]** Derive the ingress-nginx auth identity headers from the request (#14367 @youkoulayley)\n- **[tls, k8s/gatewayapi]** Support TLS options on Bac...",
+      "releasePublishedAt": "2026-12-17T14:20:20Z",
       "hardware": "x86_64 / ARM64，内存 >= 128MB",
       "compose": "services:\n  traefik:\n    image: traefik:v3.2\n    container_name: traefik\n    ports:\n      - \"80:80\"\n      - \"443:443\"\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock:ro\n      - ./letsencrypt:/letsencrypt\n    restart: unless-stopped",
       "aiPrompt": "请帮我配置 Traefik v3 反向代理 Compose 模板，对 docker.sock 以 :ro 只读挂载并启用 HTTPS 自动跳转，Dashboard 面板不直接开放公网。",
@@ -766,12 +841,13 @@
       "guideSlugs": [
         "vps-beginner"
       ],
-      "updatedAt": "2026-12-18T15:16:07Z"
+      "updatedAt": "2026-12-17T14:20:20Z"
     },
     {
       "canonicalId": "docker:immich",
       "id": "immich",
       "name": "Immich",
+      "author": "immich-app",
       "summary": "高口碑开源自建手机照片与视频自动备份相册，支持 AI 人脸识别与地图时间轴。",
       "useCases": [
         "storage",
@@ -781,12 +857,14 @@
       "featured": false,
       "githubRepo": "https://github.com/immich-app/immich",
       "repoUrl": "https://github.com/immich-app/immich",
-      "githubStars": 122323,
+      "githubStars": 122381,
       "dockerImage": "ghcr.io/immich-app/immich-server",
-      "dockerPulls": 33745269,
+      "dockerPulls": 33746387,
       "imageSizeBytes": 651088075,
       "isOfficialImage": true,
-      "latestVersion": "3.4.3",
+      "latestVersion": "4.0.0",
+      "releaseNotes": "# v4.0.0\n\nWelcome to Immich `v4.0.0`!\n\nAt the end of the year, we're back with one last major version: `v4.0.0`! Not only that, FUTO Backups has also entered its public beta, and you'll find it in Immich `v4.0.0`. Please give it a try and let us know how it goes and where we can improve (we are exceedingly good at hearing and acting on feedback)! For support, please join the Immich Discord and head to #backups-general. \n\nWe wish everyone a great holiday season and to those who celebrate: have a nice Christmas! The Immich team is also going to slow down with development now. Expect us to be back with even more energy in the new year!\n\n## Breaking changes\n\nThis release includes several breaking changes; read the full migration guide here. Notably, there is now an easy migration path to newer Postgres versions. We encourage people to update to pg19. \n\nFor the default install using our docker-compose file, it is as simple as replacing the Postgres image: \n\n```diff\n[...]\n\n database:\n container_name: immich_postgres\n- image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23\n+ image: ghcr.io/immich-app/po...",
+      "releasePublishedAt": "2026-12-18T14:12:14Z",
       "hardware": "x86_64 / ARM64，建议内存 >= 4GB",
       "compose": "services:\n  immich-server:\n    image: ghcr.io/immich-app/immich-server:release\n    container_name: immich_server\n    ports:\n      - \"2283:2283\"\n    volumes:\n      - ./upload:/usr/src/app/upload\n    restart: unless-stopped",
       "aiPrompt": "请帮我规划官方完整版 Immich 多容器 Docker Compose 部署（包含 PostgreSQL pgvector 与 Redis），先向我确认照片存储硬盘路径与内存大小。",
@@ -797,12 +875,13 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-20T00:08:36Z"
+      "updatedAt": "2026-12-18T14:12:14Z"
     },
     {
       "canonicalId": "docker:ollama",
       "id": "ollama",
       "name": "Ollama",
+      "author": "ollama",
       "summary": "最受欢迎的开源本地大模型运行引擎，一条命令拉取并运行 Qwen / DeepSeek / Llama。",
       "useCases": [
         "ai"
@@ -811,12 +890,14 @@
       "featured": false,
       "githubRepo": "https://github.com/ollama/ollama",
       "repoUrl": "https://github.com/ollama/ollama",
-      "githubStars": 190771,
+      "githubStars": 190782,
       "dockerImage": "ollama/ollama",
-      "dockerPulls": 215707969,
+      "dockerPulls": 215785638,
       "imageSizeBytes": 3511554843,
       "isOfficialImage": true,
-      "latestVersion": "0.40.23",
+      "latestVersion": "0.40.25",
+      "releaseNotes": "## What's Changed\n* mlxrunner: draft the next block behind a lone verification by @jaingaurav in https://github.com/ollama/ollama/pull/20590\n* mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import by @jaingaurav in https://github.com/ollama/ollama/pull/20649\n* cmd: skip opening a browser for signin on headless Linux by @BruceMacD in https://github.com/ollama/ollama/pull/20662\n* mlxrunner: tokenize message text that spells a control token as text by @jaingaurav in https://github.com/ollama/ollama/pull/20661\n* llama.cpp: version bump b13494 by @pdevine in https://github.com/ollama/ollama/pull/20676\n* Add muse-glimmer-1.5 by @pdevine in https://github.com/ollama/ollama/pull/20680\n\n**Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.24...v0.40.25-rc0",
+      "releasePublishedAt": "2026-12-19T09:09:59Z",
       "hardware": "建议具备 8GB+ 内存或 NVIDIA GPU",
       "compose": "services:\n  ollama:\n    image: ollama/ollama:latest\n    container_name: ollama\n    ports:\n      - \"127.0.0.1:11434:11434\"\n    volumes:\n      - ./ollama:/root/.ollama\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 Ollama（ollama/ollama:latest），默认 11434 端口仅监听 127.0.0.1 供同机 Open WebUI 调用，如有显卡则补充 GPU 透传参数。",
@@ -827,12 +908,13 @@
       "guideSlugs": [
         "ai-connect-server"
       ],
-      "updatedAt": "2026-12-19T20:14:55Z"
+      "updatedAt": "2026-12-19T09:09:59Z"
     },
     {
       "canonicalId": "docker:dify",
       "id": "dify",
       "name": "Dify",
+      "author": "langgenius",
       "summary": "开源企业级 LLM 应用与 AI 工作流编排平台，可视化搭建 RAG 知识库与 Agent。",
       "useCases": [
         "ai"
@@ -841,12 +923,14 @@
       "featured": false,
       "githubRepo": "https://github.com/langgenius/dify",
       "repoUrl": "https://github.com/langgenius/dify",
-      "githubStars": 163356,
+      "githubStars": 163360,
       "dockerImage": "langgenius/dify-web",
-      "dockerPulls": 18073370,
+      "dockerPulls": 18074833,
       "imageSizeBytes": 149418450,
       "isOfficialImage": true,
       "latestVersion": "1.21.0",
+      "releaseNotes": "**Dify 1.21.0 opens your workspace to personal agents, external A2A agents, and tighter Agent guardrails.** Connect MCP hosts directly to Dify's OpenAPI endpoints, export app and Agent logs as CSV, and control Chatflow Agent sessions and per-tool call limits. Opt-in deployments can also try **External Agents (BYOA)** to orchestrate A2A agents inside workflows.\n\n[Breaking Changes](#user-content-breaking-changes) · [New Features](#user-content-new-features) · [Improvements](#user-content-improvements) · [Security Enhancements & Bug Fixes](#user-content-security-enhancements--bug-fixes) · [Configuration and Integration Changes](#user-content-configuration-and-integration-changes) · [Database Migrations](#user-content-database-migrations) · [Upgrade Guide](#user-content-upgrade-guide)\n\n<h2 id=\"breaking-changes\">Breaking Changes</h2>\n\n> [!WARNING]\n> Review these breaking changes before upgrading to **1.21.0**.\n>\n> * **Fail-closed Agent control-plane authentication (`DIFY_AGENT_API_TOKEN`):** Protected `dify-agent` routes (`/runs*`, `/execution-bindings*`, `/home-snapshots*`, `/execution-bindings/files/*`, `/internal/e2b/usage/collect`) now reject requests with HTTP `503` when `DIFY_AGEN...",
+      "releasePublishedAt": "2026-12-11T07:49:12Z",
       "hardware": "x86_64，建议 2 核以上 CPU、内存 >= 4GB",
       "compose": "services:\n  dify-web:\n    image: langgenius/dify-web:latest\n    container_name: dify-web\n    ports:\n      - \"3000:3000\"\n    restart: unless-stopped",
       "aiPrompt": "请指导我基于官方 GitHub docker 目录完整拉起 Dify 多容器架构（API、Worker、PostgreSQL、Redis、Weaviate），并核对 .env 中的 SECRET_KEY 配置。",
@@ -858,12 +942,13 @@
         "ai-connect-server",
         "vps-beginner"
       ],
-      "updatedAt": "2026-12-19T23:58:53Z"
+      "updatedAt": "2026-12-11T07:49:12Z"
     },
     {
       "canonicalId": "docker:lobechat",
       "id": "lobechat",
       "name": "LobeChat",
+      "author": "lobehub",
       "summary": "高颜值开源现代 AI 对话与插件工作台，支持多模型聚合、语音合成与本地知识库。",
       "useCases": [
         "ai"
@@ -873,10 +958,12 @@
       "githubRepo": "https://github.com/lobehub/lobe-chat",
       "repoUrl": "https://github.com/lobehub/lobe-chat",
       "dockerImage": "lobehub/lobe-chat",
-      "dockerPulls": 7005114,
+      "dockerPulls": 7007601,
       "imageSizeBytes": 143449032,
       "isOfficialImage": true,
-      "latestVersion": "2.3.9",
+      "latestVersion": "2.3.10",
+      "releaseNotes": "## Release v2.3.10\n\nFrom PR #25300: https://github.com/lobehub/lobehub/pull/25300\n\n release: 20261217\n\n# LobeHub Release (20261217)\n\n**Release Date:** December 17, 2026\n**Since v2.3.9:** 398 merged PRs · 9 contributors\n\n> A public REST API for workspaces, projects, devices and documents lands, the runtime stops re-reading what it already has, and device command access becomes an explicit grant — a cycle that opens LobeHub to outside automation while making long agent runs cheaper to operate.\n\n---\n\n## Highlights\n\n- **REST API for the platform** — workspaces, projects, settings, devices, documents, MCP servers and bots get OpenAPI endpoints, plus run metadata, tool timings and device run totals. (#24957, #25288)\n- **Run shell code blocks on a device** — code blocks in chat run in a local or selected device terminal. (#25243)\n- **Live surfaces** — LiveSurface schema, tRPC router, `live_report` Work and builtin tools. (#25209)\n- **The runtime reads less and shares more** — messages download as diffs per step, reads are shared within one model request and prepared in parallel, tool output nothing reads is no longer downloaded, and traces upload only new steps. (#25256, #25257, #25259, #...",
+      "releasePublishedAt": "2026-12-18T14:44:48Z",
       "hardware": "任意主机或 VPS，内存 >= 512MB",
       "compose": "services:\n  lobe-chat:\n    image: lobehub/lobe-chat:latest\n    container_name: lobe-chat\n    ports:\n      - \"3210:3210\"\n    environment:\n      - ACCESS_CODE=change_me_strong_code\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 LobeChat（lobehub/lobe-chat:latest），强制提醒配置 ACCESS_CODE 访问密码，避免公网白嫖自己的 API Key 额度。",
@@ -887,12 +974,13 @@
       "guideSlugs": [
         "ai-connect-server"
       ],
-      "updatedAt": "2026-01-25T03:27:04.564425Z"
+      "updatedAt": "2026-12-18T14:44:48Z"
     },
     {
       "canonicalId": "docker:one-api",
       "id": "one-api",
       "name": "One API",
+      "author": "songquanpeng",
       "summary": "开源大模型接口管理与多渠道分发网关，把各家 AI 接口统一转成标准 OpenAI 格式。",
       "useCases": [
         "ai"
@@ -903,10 +991,12 @@
       "repoUrl": "https://github.com/songquanpeng/one-api",
       "githubStars": 37591,
       "dockerImage": "justsong/one-api",
-      "dockerPulls": 1643431,
+      "dockerPulls": 1643649,
       "imageSizeBytes": 25939154,
       "isOfficialImage": true,
       "latestVersion": "0.6.10",
+      "releaseNotes": "## What's Changed\n* feat: support replicate chat models by @Laisky in https://github.com/songquanpeng/one-api/pull/1989\n* feat: add openai o1 by @Laisky in https://github.com/songquanpeng/one-api/pull/1990\n* feat: add gemini-2.0-flash-exp by @Laisky in https://github.com/songquanpeng/one-api/pull/1983\n* chore(deps): bump golang.org/x/crypto from 0.24.0 to 0.31.0 by @dependabot in https://github.com/songquanpeng/one-api/pull/1976\n* feat: update qwen model and price by @longkeyy in https://github.com/songquanpeng/one-api/pull/1966\n* feat: enhance response handling to support gemini-2.0-thinking by @mxdlzg in https://github.com/songquanpeng/one-api/pull/1995\n* fix: fix balance query for siliconflow by @Gk0Wk in https://github.com/songquanpeng/one-api/pull/1960\n* docs: add tutorial section for BT Panel installation by @bestlaw66 in https://github.com/songquanpeng/one-api/pull/1985\n* fix: remove the duplicate `claude-3-5-haiku-20241022` in Anthropic's base model list by @ZhangTianrong in https://github.com/songquanpeng/one-api/pull/1957\n* feat: support Redis Sentinel and Redis Cluster by @lihangfu in https://github.com/songquanpeng/one-api/pull/1952\n* feat: add balance query support for...",
+      "releasePublishedAt": "2025-02-02T12:29:38Z",
       "hardware": "任意主机或 VPS，内存 >= 256MB",
       "compose": "services:\n  one-api:\n    image: justsong/one-api:latest\n    container_name: one-api\n    ports:\n      - \"3000:3000\"\n    volumes:\n      - ./data:/data\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 One API（justsong/one-api:latest），先确认数据目录 /data 持久化和 SQL_DSN（如使用 SQLite 则做好定期备份），提醒登录后立即修改默认管理员 root 密码 123456。",
@@ -918,12 +1008,13 @@
         "ai-connect-server",
         "vps-beginner"
       ],
-      "updatedAt": "2026-01-09T03:26:43Z"
+      "updatedAt": "2025-02-02T12:29:38Z"
     },
     {
       "canonicalId": "docker:magpie",
       "id": "magpie",
       "name": "Magpie",
+      "author": "yetone",
       "summary": "开源 AI 网关，把已订阅的 AI 套餐登录态汇成一个池子，转成标准 API 给各种 Agent 共用。",
       "useCases": [
         "ai"
@@ -932,10 +1023,12 @@
       "featured": false,
       "githubRepo": "https://github.com/yetone/magpie",
       "repoUrl": "https://github.com/yetone/magpie",
-      "githubStars": 50495,
+      "githubStars": 50521,
       "dockerImage": "ghcr.io/yetone/magpie",
       "isOfficialImage": true,
-      "latestVersion": "0.1.6712",
+      "latestVersion": "0.1.6866",
+      "releaseNotes": "## Performance\n\nThree things every Providers refresh and window update did again each time are now done once and reused: the key each agent look is cached under, parsing the same provider base URLs, and joining the paths of the files read on every poll (Claude's profile, Codex's home and models cache, Grok's home, key rates, the plugin list). Measured on a test Mac, medians:\n\n| | Before (v0.1.6859) | After (v0.1.6866) | Change |\n| --- | --- | --- | --- |\n| Allocations per Providers refresh | 2,282 | 1,917 | −16.0% |\n| Bytes per Providers refresh | 1.457 MB | 1.395 MB | −4.3% |\n| Allocations per window update | 2,504 | 2,372 | −5.3% |\n| Allocations per minute with the window open | 7,953 | 7,574 | −4.8% |\n| Bytes per minute with the window open | 2.096 MB | 2.045 MB | −2.4% |\n| CPU per Providers refresh | 6.0–7.4 ms | 6.0–7.5 ms | within noise |\n\nSince v0.1.6851, allocations per Providers refresh went from 3,832 to 1,917 (−50%).\n\n## 性能\n\n每次刷新 Providers 和更新窗口时重复做的三件事，现在只做一次、之后复用：每个 agent 检测结果的缓存键、同样的服务商地址的解析，以及每次轮询都要读的文件的路径拼接（Claude 的配置、Codex 的目录和模型缓存、Grok 的目录、密钥速率、插件列表）。在测试用的 Mac 上测，取中位数：\n\n| | 优化前（v0.1.6859） | 优化后（v0.1.6866） | 变化 |\n| --- | --- | --- | --- |\n| 每次刷新 Providers 的内存分配次数 |...",
+      "releasePublishedAt": "2026-12-20T03:36:20Z",
       "hardware": "x86_64 / ARM64，内存 >= 512MB",
       "compose": "services:\n  magpie:\n    image: ghcr.io/yetone/magpie:stable\n    container_name: magpie\n    command: web --addr 0.0.0.0:3430 --no-open\n    ports:\n      - \"127.0.0.1:3425:3425\"\n      - \"127.0.0.1:3430:3430\"\n    environment:\n      - MAGPIE_WEB_KEY=<替换成强随机密钥>\n      - MAGPIE_PUBLIC_URL=http://127.0.0.1:3425\n    volumes:\n      - ./config:/config\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 Magpie（ghcr.io/yetone/magpie:stable）。开始前先确认 config 目录属主已改为 65532:65532、3425/3430 端口未冲突，并生成强随机 MAGPIE_WEB_KEY。3425 网关与 3430 管理面板默认只绑 127.0.0.1，如需远程访问请改绑 Tailscale 等内网地址，不要直接暴露公网。部署后提醒我到管理面板登录供应商账号并新建 Gateway Key。",
@@ -947,12 +1040,13 @@
       "guideSlugs": [
         "ai-connect-server"
       ],
-      "updatedAt": "2026-12-20T00:44:18Z"
+      "updatedAt": "2026-12-20T03:36:20Z"
     },
     {
       "canonicalId": "docker:anythingllm",
       "id": "anythingllm",
       "name": "AnythingLLM",
+      "author": "Mintplex-Labs",
       "summary": "开箱即用的开源私有文档知识库对话应用，拖入 PDF/Word 即可结合本地模型检索问答。",
       "useCases": [
         "ai"
@@ -961,12 +1055,14 @@
       "featured": false,
       "githubRepo": "https://github.com/Mintplex-Labs/anything-llm",
       "repoUrl": "https://github.com/Mintplex-Labs/anything-llm",
-      "githubStars": 69429,
+      "githubStars": 69432,
       "dockerImage": "mintplexlabs/anythingllm",
-      "dockerPulls": 5659505,
+      "dockerPulls": 5660912,
       "imageSizeBytes": 1155464589,
       "isOfficialImage": true,
       "latestVersion": "1.21.0",
+      "releaseNotes": "## Highlights\n\n### Custom roles and permissions\nMulti-user mode is no longer limited to Admin, Manager and Default. Admins can now create their own roles from a set of permissions, such as access to every workspace, managing workspace members or documents, viewing all chats, managing embeds or viewing event logs, and assign them to users. A custom role can always chat in the workspaces its users are added to, and gets only the extra permissions you pick. Risky permissions are flagged in the editor, and users who can manage other users can only hand out roles that hold no more than their own. Find it under **Settings → Admin → Roles**. (#7561)\n\n| Roles | Editing a role |\n|---|---|\n| | |\n\n### Scoped developer API keys\nAPI keys no longer have to be full access. When you create a key, pick only the scopes it needs (Chat, Workspaces, Documents, OpenAI compatible, Embeds, MCP servers, Users, SSO) and optionally limit it to specific workspaces. Existing keys keep full access. (#7227, #7589)\n\n| Creating a scoped key | Keys and their scopes |\n|---|---|\n| | |\n\n### A redesigned chat embed widget, now with chat threads\nThe website chat widget has a new design, smoother streaming and open/close...",
+      "releasePublishedAt": "2026-12-11T01:11:55Z",
       "hardware": "x86_64 / ARM64，建议内存 >= 2GB",
       "compose": "services:\n  anythingllm:\n    image: mintplexlabs/anythingllm:latest\n    container_name: anythingllm\n    ports:\n      - \"3001:3001\"\n    volumes:\n      - ./storage:/app/server/storage\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 AnythingLLM（mintplexlabs/anythingllm:latest），确保存储卷 UID 权限正确（避免向量库写入失败），并说明如何连接内网 Ollama 服务。",
@@ -977,12 +1073,13 @@
       "guideSlugs": [
         "ai-connect-server"
       ],
-      "updatedAt": "2026-12-19T05:54:02Z"
+      "updatedAt": "2026-12-11T01:11:55Z"
     },
     {
       "canonicalId": "docker:n8n",
       "id": "n8n",
       "name": "n8n",
+      "author": "n8n-io",
       "summary": "高星开源可视化工作流与 AI Agent 自动化引擎，轻松串接 Webhook、TG 与大模型。",
       "useCases": [
         "ai",
@@ -992,12 +1089,14 @@
       "featured": false,
       "githubRepo": "https://github.com/n8n-io/n8n",
       "repoUrl": "https://github.com/n8n-io/n8n",
-      "githubStars": 214696,
+      "githubStars": 214705,
       "dockerImage": "docker.n8n.io/n8nio/n8n",
-      "dockerPulls": 302783305,
+      "dockerPulls": 302839328,
       "imageSizeBytes": 273412624,
       "isOfficialImage": true,
-      "latestVersion": "n8n@3.6.6",
+      "latestVersion": "n8n@3.6.8",
+      "releaseNotes": "## 3.6.8 (2026-12-18)\n\n### Bug Fixes\n\n* **Formstack Trigger Node:** Register webhooks with a handshake key (#48135) (1453f24)\n\nDocker images now ship Node.js 26.15.1.\n\n<a href=\"https://cubic.dev/pr/n8n-io/n8n/pull/48161?utm_source=github\" target=\"_blank\" rel=\"noopener noreferrer\" data-no-image-dialog=\"true\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://www.cubic.dev/buttons/review-in-cubic-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://www.cubic.dev/buttons/review-in-cubic-light.svg\"><img alt=\"View guided diff\" src=\"https://www.cubic.dev/buttons/review-in-cubic-light.svg\"></picture></a>",
+      "releasePublishedAt": "2026-12-18T10:09:17Z",
       "hardware": "x86_64 / ARM64，内存 >= 512MB",
       "compose": "services:\n  n8n:\n    image: docker.n8n.io/n8nio/n8n:latest\n    container_name: n8n\n    ports:\n      - \"5678:5678\"\n    environment:\n      - GENERIC_TIMEZONE=Asia/Shanghai\n    volumes:\n      - ./n8n_data:/home/node/.n8n\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 n8n（docker.n8n.io/n8nio/n8n:latest），配置好时区与 /home/node/.n8n 持久化目录，并提醒外网 Webhook 接入时需配置 WEBHOOK_URL 为 HTTPS 地址。",
@@ -1009,12 +1108,13 @@
         "ai-connect-server",
         "vps-beginner"
       ],
-      "updatedAt": "2026-12-20T00:25:27Z"
+      "updatedAt": "2026-12-18T10:09:17Z"
     },
     {
       "canonicalId": "docker:flowise",
       "id": "flowise",
       "name": "Flowise",
+      "author": "FlowiseAI",
       "summary": "拖拽式开源 AI 智能体与 LangChain 流程编排面板，几分钟搭出定制问答助手。",
       "useCases": [
         "ai"
@@ -1023,12 +1123,14 @@
       "featured": false,
       "githubRepo": "https://github.com/FlowiseAI/Flowise",
       "repoUrl": "https://github.com/FlowiseAI/Flowise",
-      "githubStars": 55624,
+      "githubStars": 55626,
       "dockerImage": "flowiseai/flowise",
-      "dockerPulls": 7751705,
+      "dockerPulls": 7752676,
       "imageSizeBytes": 1547952012,
       "isOfficialImage": true,
       "latestVersion": "flowise@3.1.4",
+      "releaseNotes": "## What's Changed\n* Fix Type Validation For Session ID by @yau-wd in https://github.com/FlowiseAI/Flowise/pull/6568\n* Fix Flowise 709 Make Custom MCP stdio command allowlist operator-controlled by @yau-wd in https://github.com/FlowiseAI/Flowise/pull/6578\n* Fix Flowise 610 openai-realtime cross-workspace authorization by @yau-wd in https://github.com/FlowiseAI/Flowise/pull/6586\n* fix: exports contain variable values by @0xi4o in https://github.com/FlowiseAI/Flowise/pull/6556\n* Fix Flowise 722 node load method workspace by @yau-wd in https://github.com/FlowiseAI/Flowise/pull/6593\n* Fix Flowise 788 Improve Tenant Validation by @yau-wd in https://github.com/FlowiseAI/Flowise/pull/6620\n* fix: check deny list in webscrappers by @0xi4o in https://github.com/FlowiseAI/Flowise/pull/6559\n* fix: check deny list in for certain chat models by @0xi4o in https://github.com/FlowiseAI/Flowise/pull/6589\n* fix: update versions for several packages by @0xi4o in https://github.com/FlowiseAI/Flowise/pull/6558\n* Fix Flowise 809 Sanitize Organization User by @yau-wd in https://github.com/FlowiseAI/Flowise/pull/6633\n* Fix Flowise 849 SSO And Role by @yau-wd in https://github.com/FlowiseAI/Flowise/pull/6634...",
+      "releasePublishedAt": "2026-07-29T15:51:25Z",
       "hardware": "x86_64 / ARM64，内存 >= 1GB",
       "compose": "services:\n  flowise:\n    image: flowiseai/flowise:latest\n    container_name: flowise\n    ports:\n      - \"3000:3000\"\n    environment:\n      - FLOWISE_USERNAME=admin\n      - FLOWISE_PASSWORD=change_me\n    volumes:\n      - ./flowise:/root/.flowise\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 Flowise（flowiseai/flowise:latest），提醒务必通过环境变量设置强登录用户名密码，并持久化 /root/.flowise 流程数据库。",
@@ -1039,12 +1141,13 @@
       "guideSlugs": [
         "ai-connect-server"
       ],
-      "updatedAt": "2026-08-13T12:38:19Z"
+      "updatedAt": "2026-07-29T15:51:25Z"
     },
     {
       "canonicalId": "docker:nextchat",
       "id": "nextchat",
       "name": "NextChat",
+      "author": "ChatGPTNextWeb",
       "summary": "轻量跨平台开源 ChatGPT/Claude/Gemini 网页端前端，单容器秒起零数据库负担。",
       "useCases": [
         "ai"
@@ -1053,12 +1156,14 @@
       "featured": false,
       "githubRepo": "https://github.com/ChatGPTNextWeb/NextChat",
       "repoUrl": "https://github.com/ChatGPTNextWeb/NextChat",
-      "githubStars": 88976,
+      "githubStars": 88977,
       "dockerImage": "yidadaa/chatgpt-next-web",
-      "dockerPulls": 3409482,
+      "dockerPulls": 3409628,
       "imageSizeBytes": 65878866,
       "isOfficialImage": true,
       "latestVersion": "2.16.1",
+      "releaseNotes": "## What's Changed\n* Translation to danish by @rasmuserik in https://github.com/ChatGPTNextWeb/NextChat/pull/6235\n* Fix: Improve Mistral icon detection and remove redundant code. by @rexkyng in https://github.com/ChatGPTNextWeb/NextChat/pull/6295\n* claude 3.7 support by @hyiip in https://github.com/ChatGPTNextWeb/NextChat/pull/6293\n* fix: enforce that the first message (excluding system messages) is a … by @Kadxy in https://github.com/ChatGPTNextWeb/NextChat/pull/6311\n* Remove duplicate links by @umar-mq in https://github.com/ChatGPTNextWeb/NextChat/pull/6310\n* 2025年2月28日 by @Telis-Tao in https://github.com/ChatGPTNextWeb/NextChat/pull/6307\n* feat(alibaba): Added alibaba vision model and omni model support by @Little-LittleProgrammer in https://github.com/ChatGPTNextWeb/NextChat/pull/6292\n* test: fix unit test failures by @vangie in https://github.com/ChatGPTNextWeb/NextChat/pull/6344\n* Update README.md by @Leizhenpeng in https://github.com/ChatGPTNextWeb/NextChat/pull/6392\n* Add gpt-4.1 family & gpt-4.5-preview support by @stephen-zeng in https://github.com/ChatGPTNextWeb/NextChat/pull/6450\n* Update README.md by @Leizhenpeng in https://github.com/ChatGPTNextWeb/NextChat/pull/6458\n*...",
+      "releasePublishedAt": "2025-07-29T06:40:25Z",
       "hardware": "任意主机或小内存 VPS，内存 >= 128MB",
       "compose": "services:\n  nextchat:\n    image: yidadaa/chatgpt-next-web:latest\n    container_name: nextchat\n    ports:\n      - \"3000:3000\"\n    environment:\n      - CODE=your_access_password\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 NextChat（yidadaa/chatgpt-next-web:latest），务必配置 CODE 访问码与自定义 BASE_URL 环境变量对接自有 API，不把服务端 Key 暴露给未知访客。",
@@ -1070,12 +1175,13 @@
         "ai-connect-server",
         "vps-beginner"
       ],
-      "updatedAt": "2026-10-20T10:19:31Z"
+      "updatedAt": "2025-07-29T06:40:25Z"
     },
     {
       "canonicalId": "docker:alist",
       "id": "alist",
       "name": "AList",
+      "author": "AlistGo",
       "summary": "高星开源多网盘与本地存储聚合文件列表神器，支持 WebDAV、在线播放与离线管理。",
       "useCases": [
         "storage",
@@ -1085,12 +1191,14 @@
       "featured": false,
       "githubRepo": "https://github.com/AlistGo/alist",
       "repoUrl": "https://github.com/AlistGo/alist",
-      "githubStars": 50546,
+      "githubStars": 50547,
       "dockerImage": "xhofe/alist",
-      "dockerPulls": 10893470,
+      "dockerPulls": 10894102,
       "imageSizeBytes": 107590295,
       "isOfficialImage": true,
       "latestVersion": "3.70.0",
+      "releaseNotes": "### &nbsp;&nbsp;&nbsp; Features\n\n- **189pc**: Add QR code login and automatic session renewal &nbsp;-&nbsp; by @okatu-loli <samp>(7357a)</samp>\n- **drivers**: Add WPS and Xiaomi Cloud with in-app sign-in &nbsp;-&nbsp; by @skysliences <samp>(b2136)</samp>\n- **webdav**: Report storage quotas for mounted directories &nbsp;-&nbsp; by @okatu-loli <samp>(d748d)</samp>\n\n##### &nbsp;&nbsp;&nbsp;&nbsp;View changes on GitHub",
+      "releasePublishedAt": "2026-12-17T08:31:33Z",
       "hardware": "任意 NAS 或 VPS，内存 >= 128MB",
       "compose": "services:\n  alist:\n    image: xhofe/alist:latest\n    container_name: alist\n    ports:\n      - \"5244:5244\"\n    volumes:\n      - ./data:/opt/alist/data\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 AList（xhofe/alist:latest），提醒首次启动用 docker exec alist ./alist admin random 重置强密码，并为 WebDAV 访客单独配置只读目录。",
@@ -1102,12 +1210,13 @@
         "idle-device-server",
         "fnos-emby-home-theater"
       ],
-      "updatedAt": "2026-12-18T08:42:41Z"
+      "updatedAt": "2026-12-17T08:31:33Z"
     },
     {
       "canonicalId": "docker:nextcloud",
       "id": "nextcloud",
       "name": "Nextcloud",
+      "author": "nextcloud",
       "summary": "功能最完整的开源私有云盘与协同办公套件，支持文档编辑、日历、通讯录与相册同步。",
       "useCases": [
         "storage"
@@ -1116,12 +1225,14 @@
       "featured": false,
       "githubRepo": "https://github.com/nextcloud/server",
       "repoUrl": "https://github.com/nextcloud/server",
-      "githubStars": 37901,
+      "githubStars": 37904,
       "dockerImage": "nextcloud",
-      "dockerPulls": 1055587141,
+      "dockerPulls": 1055633468,
       "imageSizeBytes": 513325957,
       "isOfficialImage": true,
       "latestVersion": "35.0.4",
+      "releaseNotes": "https://github.com/nextcloud-releases/server/releases/tag/v35.0.4",
+      "releasePublishedAt": "2026-12-10T14:07:22Z",
       "hardware": "x86_64 / ARM64，建议内存 >= 1GB",
       "compose": "services:\n  nextcloud:\n    image: nextcloud:stable\n    container_name: nextcloud\n    ports:\n      - \"8080:80\"\n    volumes:\n      - ./nextcloud:/var/www/html\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 搭建 Nextcloud + MariaDB/PostgreSQL + Redis 生产级私有云盘方案，说明反代后如何配置 trusted_domains 与后台 cron 定时任务。",
@@ -1133,12 +1244,13 @@
         "idle-device-server",
         "vps-beginner"
       ],
-      "updatedAt": "2026-12-20T00:16:36Z"
+      "updatedAt": "2026-12-10T14:07:22Z"
     },
     {
       "canonicalId": "docker:filebrowser",
       "id": "filebrowser",
       "name": "File Browser",
+      "author": "filebrowser",
       "summary": "极简极快的开源网页版文件管理器，几秒搭建一个带用户权限与分享链接的文件站。",
       "useCases": [
         "storage"
@@ -1149,10 +1261,12 @@
       "repoUrl": "https://github.com/filebrowser/filebrowser",
       "githubStars": 35799,
       "dockerImage": "filebrowser/filebrowser",
-      "dockerPulls": 208290126,
+      "dockerPulls": 208326398,
       "imageSizeBytes": 46812751,
       "isOfficialImage": true,
       "latestVersion": "2.63.23",
+      "releaseNotes": "File Browser is winding down and this is the last planned release. The repository is archived on **2026-09-01**. After that date there will be no further releases, bug fixes, or security fixes. Existing releases and Docker images stay online and will not be withdrawn.\n\nThis release changes the links from filebrowser.org to this repository directly, to avoid link breakage in the future.\n\n## Changelog\n* e8a388f840173580116f2743813d03b22286e44e chore(release): 2.63.23\n* 0dfe44649c79deeeaa449041440a277656f1dfc6 docs: cleanup header\n* 05ee853eefd356128849c667081665f9ce05c85e docs: clear inconsistencies, point at repo instead of website",
+      "releasePublishedAt": "2026-07-27T20:03:21Z",
       "hardware": "任意主机，内存 >= 64MB",
       "compose": "services:\n  filebrowser:\n    image: filebrowser/filebrowser:latest\n    container_name: filebrowser\n    ports:\n      - \"8080:80\"\n    volumes:\n      - /vol1/1000/files:/srv\n      - ./filebrowser.db:/database/filebrowser.db\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 File Browser（filebrowser/filebrowser:latest），提醒先预先创建空的 filebrowser.db 文件再挂载，且登录后立即修改默认 admin/admin 口令。",
@@ -1163,12 +1277,13 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-07-31T10:06:58Z"
+      "updatedAt": "2026-07-27T20:03:21Z"
     },
     {
       "canonicalId": "docker:minio",
       "id": "minio",
       "name": "MinIO",
+      "author": "minio",
       "summary": "高性能开源 S3 兼容对象存储服务器，常用于笔记同步、备份归档与图片托管后端。",
       "useCases": [
         "storage"
@@ -1181,6 +1296,8 @@
       "dockerImage": "minio/minio",
       "isOfficialImage": true,
       "latestVersion": "RELEASE.2025-10-15T17-29-55Z",
+      "releaseNotes": "## Security\n\nA CVE was reported Privilege Escalation via Session Policy Bypass in Service Accounts and STS and fixed in this release,\n\nAll users are advised to download and upgrade their MinIO setup immediately.\n\nTo install the latest release\n\n```\ngo install -v github.com/minio/minio@latest\n```\n\nOR\n\n```\ngo install -v github.com/minio/minio@RELEASE.2025-10-15T17-29-55Z\n```\n\nFor container environments, please clone the source and build the latest container. \n\n```\ngit clone https://github.com/minio/minio\ngit checkout RELEASE.2025-10-15T17-29-55Z\nTAG=myregistry.com/minio/minio:RELEASE.2025-10-15T17-29-55Z make docker\n```\n\n## What's Changed\n* fix: remove unnecessary replication checks by @0xMALVEE in https://github.com/minio/minio/pull/21569\n* LDAP TLS handshake fails with StartTLS and tls_skip_verify=off by @mosesdd in https://github.com/minio/minio/pull/21582\n* fix: incorrect poolID when after decommission adding pools by @jiuker in https://github.com/minio/minio/pull/21590\n* fix: after saveRebalanceStats cancel will be empty by @jiuker in https://github.com/minio/minio/pull/21597\n* Use new gofumpt by @klauspost in https://github.com/minio/minio/pull/21613\n* fix: timeN function return...",
+      "releasePublishedAt": "2025-10-16T19:33:51Z",
       "hardware": "x86_64 / ARM64，内存 >= 512MB",
       "compose": "services:\n  minio:\n    image: minio/minio:latest\n    container_name: minio\n    command: server /data --console-address \":9001\"\n    ports:\n      - \"9000:9000\"\n      - \"9001:9001\"\n    environment:\n      - MINIO_ROOT_USER=admin\n      - MINIO_ROOT_PASSWORD=replace_strong_password\n    volumes:\n      - ./data:/data\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署单节点 MinIO（minio/minio:latest），要求设置强随机 MINIO_ROOT_PASSWORD 且控制台 9001 端口仅限内网访问。",
@@ -1191,12 +1308,13 @@
       "guideSlugs": [
         "vps-beginner"
       ],
-      "updatedAt": "2026-04-24T17:54:39Z"
+      "updatedAt": "2025-10-16T19:33:51Z"
     },
     {
       "canonicalId": "docker:paperless-ngx",
       "id": "paperless-ngx",
       "name": "Paperless-ngx",
+      "author": "paperless-ngx",
       "summary": "开源家庭文档电子化归档中心，自动 OCR 识别发票、合同与扫描件并支持全文搜索。",
       "useCases": [
         "storage"
@@ -1205,12 +1323,14 @@
       "featured": false,
       "githubRepo": "https://github.com/paperless-ngx/paperless-ngx",
       "repoUrl": "https://github.com/paperless-ngx/paperless-ngx",
-      "githubStars": 49470,
+      "githubStars": 49471,
       "dockerImage": "ghcr.io/paperless-ngx/paperless-ngx",
-      "dockerPulls": 43289698,
+      "dockerPulls": 43296464,
       "imageSizeBytes": 852468647,
       "isOfficialImage": true,
       "latestVersion": "3.6.2",
+      "releaseNotes": "## paperless-ngx 3.6.2\n\n### Features / Enhancements\n\n- Tweak: clearer version numbering @shamoon (#15081)\n\n### Bug Fixes\n\n- Fix: exclude soft-deleted custom fields during WF filters @shamoon (#15096)\n- Fix: avoid stale notes from prefetch @shamoon (#15094)\n- Fix: clear zone ocr date format field when changing from parse date @shamoon (#15091)\n- Fix: Check name uniqueness on update when the request doesn't include the owner @stumpylog (#14960)\n- Fix: require global view\\_note even for document notes @shamoon (#15077)\n- Fix: Reject malformed saved view display fields with a 400 @stumpylog (#14954)\n- Fix: use pdf mime type for emailing archive version @shamoon (#15085)\n- Fix: show `non_field_errors` when creating objects from doc details @shamoon (#15084)\n- Fix: index the latest document version’s page count @shamoon (#15071)\n- Fix: fix dashboard card open button navigation @shamoon (#15070)\n\n### All App Changes\n\n<details>\n<summary>14 changes</summary>\n\n- Fix: exclude soft-deleted custom fields during WF filters @shamoon (#15096)\n- Fix: avoid stale notes from prefetch @shamoon (#15094)\n- Performance: remove per-row queries in workflow matching and custom field lookups @stumpylog (#150...",
+      "releasePublishedAt": "2026-12-17T06:55:42Z",
       "hardware": "x86_64 / ARM64，内存 >= 1.5GB",
       "compose": "services:\n  paperless:\n    image: ghcr.io/paperless-ngx/paperless-ngx:latest\n    container_name: paperless\n    ports:\n      - \"8000:8000\"\n    volumes:\n      - ./data:/usr/src/paperless/data\n      - ./media:/usr/src/paperless/media\n      - ./consume:/usr/src/paperless/consume\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 Paperless-ngx，配置中文 OCR 语言包（chi_sim+eng）并搭配 Redis 服务，确保存储卷独立备份。",
@@ -1221,12 +1341,13 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-20T00:30:08Z"
+      "updatedAt": "2026-12-17T06:55:42Z"
     },
     {
       "canonicalId": "docker:memos",
       "id": "memos",
       "name": "Memos",
+      "author": "usememos",
       "summary": "极简隐私优先的开源碎片化笔记与随手记工具，单 SQLite 文件即可秒级启动备份。",
       "useCases": [
         "storage"
@@ -1235,12 +1356,14 @@
       "featured": false,
       "githubRepo": "https://github.com/usememos/memos",
       "repoUrl": "https://github.com/usememos/memos",
-      "githubStars": 65201,
+      "githubStars": 65202,
       "dockerImage": "neosmemo/memos",
-      "dockerPulls": 14584451,
+      "dockerPulls": 14589591,
       "imageSizeBytes": 31275732,
       "isOfficialImage": true,
       "latestVersion": "26.11.3",
+      "releaseNotes": "Memos 26.11.3 adds AI tag suggestions, gives each Space one shared timeline, and opens memo actions on right-click. AI provider setup, the calendar, snippets, and SSO sign-in also improve.\n\n## Highlights\n\n* **Tag suggestions:** With a text generation provider configured, Suggest tags with AI in the composer proposes tags for a draft and prefers the tags you already use. (tag suggestions)\n* **Spaces:** A Space has one timeline that shows every member's readable memos, newest first. A memo written in a Space starts with the Space audience and a comment starts with its parent's audience, so members see each other's memos and comments. You can still pick any audience before saving. (#6625)\n* **Places and account:** The sidebar title lists Home, Explore, and every Space in one menu that closes when you choose a place. The account moves to the sidebar's last row, with Inbox, Archived, Settings, theme, language, and Sign out, and it shows the unread count while something is unread. (#6625)\n* **Memo actions:** Right-click a memo card to open its More menu at the pointer, even when the card's header has scrolled out of view. Links, images, and selected text keep the browser's own menu. (#66...",
+      "releasePublishedAt": "2026-11-28T05:54:50Z",
       "hardware": "任意 NAS 或最低配 VPS，内存 >= 64MB",
       "compose": "services:\n  memos:\n    image: neosmemo/memos:stable\n    container_name: memos\n    ports:\n      - \"5230:5230\"\n    volumes:\n      - ./memos:/var/opt/memos\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 Memos（neosmemo/memos:stable），确认 /var/opt/memos 数据持久化路径及端口 5230，并告知跨版本升级前备份 SQLite 数据库文件的注意事项。",
@@ -1252,12 +1375,13 @@
         "vps-beginner",
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T02:30:30Z"
+      "updatedAt": "2026-11-28T05:54:50Z"
     },
     {
       "canonicalId": "docker:owncloud",
       "id": "owncloud",
       "name": "Seafile / OwnCloud 私有云盘备选",
+      "author": "owncloud",
       "summary": "老牌稳定的开源团队文件同步与云盘服务端（ownCloud 核心版），支持桌面与移动端同步。",
       "useCases": [
         "storage"
@@ -1268,10 +1392,11 @@
       "repoUrl": "https://github.com/owncloud/core",
       "githubStars": 8857,
       "dockerImage": "owncloud/server",
-      "dockerPulls": 33615865,
+      "dockerPulls": 33617109,
       "imageSizeBytes": 415742351,
       "isOfficialImage": true,
       "latestVersion": "10.16.8",
+      "releasePublishedAt": "2026-11-20T16:01:50Z",
       "hardware": "x86_64，内存 >= 1GB",
       "compose": "services:\n  owncloud:\n    image: owncloud/server:latest\n    container_name: owncloud\n    ports:\n      - \"8080:8080\"\n    volumes:\n      - ./files:/mnt/data\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 ownCloud Server（owncloud/server:latest），确认管理账号密码环境变量与可信域名设置。",
@@ -1282,12 +1407,13 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T11:23:56Z"
+      "updatedAt": "2026-11-20T16:01:50Z"
     },
     {
       "canonicalId": "docker:mosquitto",
       "id": "mosquitto",
       "name": "Eclipse Mosquitto",
+      "author": "eclipse-mosquitto",
       "summary": "全屋智能最常用的超轻量开源 MQTT 消息代理，Home Assistant 联动传感器与 Zigbee 必备底座。",
       "useCases": [
         "smarthome"
@@ -1298,7 +1424,7 @@
       "repoUrl": "https://github.com/eclipse-mosquitto/mosquitto",
       "githubStars": 11587,
       "dockerImage": "eclipse-mosquitto",
-      "dockerPulls": 707113310,
+      "dockerPulls": 707151260,
       "imageSizeBytes": 13191398,
       "isOfficialImage": true,
       "hardware": "任意主机或树莓派，内存 >= 32MB",
@@ -1310,13 +1436,13 @@
       ],
       "guideSlugs": [
         "idle-device-server"
-      ],
-      "updatedAt": "2026-12-10T10:47:02Z"
+      ]
     },
     {
       "canonicalId": "docker:zigbee2mqtt",
       "id": "zigbee2mqtt",
       "name": "Zigbee2MQTT",
+      "author": "Koenkk",
       "summary": "彻底摆脱封闭厂商网关的开源 Zigbee 桥梁，将上千种智能开关/传感器直连 Home Assistant。",
       "useCases": [
         "smarthome"
@@ -1327,10 +1453,12 @@
       "repoUrl": "https://github.com/Koenkk/zigbee2mqtt",
       "githubStars": 15945,
       "dockerImage": "koenkk/zigbee2mqtt",
-      "dockerPulls": 133168165,
+      "dockerPulls": 133179325,
       "imageSizeBytes": 47041760,
       "isOfficialImage": true,
       "latestVersion": "2.14.4",
+      "releaseNotes": "# Improvements\n- #13890 Aqara FP400: expose and configure the sensor's detection zones (@alex-savin)\n- #13876 Aqara W100: support new firmware and fix setpoint and mode control (@KipK)\n- #13955 H1-E: expose temperature and humidity comfort zone (@Leo2442926161)\n- #13961 Namron 4512733, 4512735, 4512762, 4512763, 4512764, 4512765 and 4512793: support OTA firmware updates (@xses79)\n- #13911 Schneider Electric EKO07259: expose ambient and floor temperature (@svhelge)\n- #13924 SONOFF TRVZB: expose `screen_orientation` (@frabnet)\n- #13940 Teelicht pro teelicht: support OTA updates and expose `radio_power` (@rathlinus)\n- #13898 Thermosphere TS0601_thermostat_thermosphere: support weekly heating schedules (@pink88)\n- #13951 Tuya SPM02V1-GT: allow setting `update_frequency` as low as 5 seconds (@script0803)\n- #33832 Zemismart ZM16B: expose `click_control` (@Koenkk)\n- #13912 Nova Digital MS-TRI-ZB: control the relay, set per-channel power limits and alarms, and report power and current correctly (@pedroxns)\n- #13895 Sunricher SR-ZG9002KR12-Z4: expose group-aware brightness actions (@CriSi315)\n- #13920 Third Reality 3RSP02028BZ: expose `overload_protection` to turn off the relay above a powe...",
+      "releasePublishedAt": "2026-12-01T22:38:16Z",
       "hardware": "带 USB Zigbee 协调器的 NAS 或小主机，内存 >= 256MB",
       "compose": "services:\n  zigbee2mqtt:\n    image: koenkk/zigbee2mqtt:latest\n    container_name: zigbee2mqtt\n    ports:\n      - \"8080:8080\"\n    devices:\n      - /dev/ttyUSB0:/dev/ttyUSB0\n    volumes:\n      - ./data:/app/data\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 Zigbee2MQTT（koenkk/zigbee2mqtt:latest），指导我通过 /dev/serial/by-id 固定 USB 协调器路径，避免重启后设备号漂移失效。",
@@ -1341,12 +1469,13 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-18T21:11:54Z"
+      "updatedAt": "2026-12-01T22:38:16Z"
     },
     {
       "canonicalId": "docker:node-red",
       "id": "node-red",
       "name": "Node-RED",
+      "author": "node-red",
       "summary": "低代码可视化智能家居与物联网流程编排器，用连线积木轻松写出复杂自动化场景。",
       "useCases": [
         "smarthome",
@@ -1356,12 +1485,14 @@
       "featured": false,
       "githubRepo": "https://github.com/node-red/node-red",
       "repoUrl": "https://github.com/node-red/node-red",
-      "githubStars": 23994,
+      "githubStars": 23995,
       "dockerImage": "nodered/node-red",
-      "dockerPulls": 331940379,
+      "dockerPulls": 331953052,
       "imageSizeBytes": 103780914,
       "isOfficialImage": true,
-      "latestVersion": "5.0.11",
+      "latestVersion": "5.0.12",
+      "releaseNotes": "## What's Changed\n* Reapply body-parser to httpAdmin routes but with origin check by @knolleary in https://github.com/node-red/node-red/pull/6218\n* Remove unnecessary string concatenation in library UI by @knolleary in https://github.com/node-red/node-red/pull/6220\n* Prevent opening the same flow edit dialog twice by @Aaqu in https://github.com/node-red/node-red/pull/6216\n* Validate node-type in credential request by @knolleary in https://github.com/node-red/node-red/pull/6223\n* Bump for 5.0.12 by @knolleary in https://github.com/node-red/node-red/pull/6226\n\n**Full Changelog**: https://github.com/node-red/node-red/compare/5.0.11...5.0.12",
+      "releasePublishedAt": "2026-12-18T11:07:31Z",
       "hardware": "任意主机或树莓派，内存 >= 256MB",
       "compose": "services:\n  node-red:\n    image: nodered/node-red:latest\n    container_name: node-red\n    ports:\n      - \"1880:1880\"\n    volumes:\n      - ./data:/data\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 Node-RED（nodered/node-red:latest），确保 ./data 目录拥有宿主机读写权限并提醒在 settings.js 中配置登录密码。",
@@ -1372,12 +1503,13 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-18T18:15:39Z"
+      "updatedAt": "2026-12-18T11:07:31Z"
     },
     {
       "canonicalId": "docker:esphome",
       "id": "esphome",
       "name": "ESPHome",
+      "author": "esphome",
       "summary": "用简洁 YAML 声明式定制智能开关、温湿度计与红外遥控固件的开源智能硬件平台。",
       "useCases": [
         "smarthome"
@@ -1386,12 +1518,14 @@
       "featured": false,
       "githubRepo": "https://github.com/esphome/esphome",
       "repoUrl": "https://github.com/esphome/esphome",
-      "githubStars": 12324,
+      "githubStars": 12325,
       "dockerImage": "ghcr.io/esphome/esphome",
-      "dockerPulls": 72746049,
-      "imageSizeBytes": 266753608,
+      "dockerPulls": 72749295,
+      "imageSizeBytes": 266751408,
       "isOfficialImage": true,
       "latestVersion": "2026.12.1",
+      "releaseNotes": "- [usb_host] Read descriptor strings without a pointer into the packed struct esphome#23751 by @bdraco\n- [ruuvi_ble] Ignore Ruuvi records too short to hold a frame esphome#24422 by @bdraco\n- [core] Name frame_reader template parameters so short macros cannot collide esphome#24404 by @bdraco\n- [web_server_idf] Check the Digest uri against the request target esphome#24426 by @bdraco\n- [esp32_camera_web_server] Stop other sites from reading the camera stream esphome#24431 by @bdraco (breaking-change)\n- [api] Close keyless connections when the provisioning window closes esphome#24430 by @bdraco\n- [wifi] Turn off ESP-IDF 6's WPA3 compatible mode by default esphome#24421 by @swoboda1337\n- [logger] Bound thread name copies by the thread name buffer size esphome#24407 by @bdraco\n- [api] Dial a remembered link-local client on the current interface esphome#24342 by @bdraco",
+      "releasePublishedAt": "2026-12-16T22:27:26Z",
       "hardware": "x86_64 / ARM64，编译固件建议内存 >= 1GB",
       "compose": "services:\n  esphome:\n    image: ghcr.io/esphome/esphome:stable\n    container_name: esphome\n    network_mode: host\n    volumes:\n      - ./config:/config\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 ESPHome（ghcr.io/esphome/esphome:stable），说明为何建议使用 host 网络支持 mDNS 设备在线检测，以及编译固件时的内存注意点。",
@@ -1402,12 +1536,13 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T23:39:02Z"
+      "updatedAt": "2026-12-16T22:27:26Z"
     },
     {
       "canonicalId": "docker:frigate",
       "id": "frigate",
       "name": "Frigate NVR",
+      "author": "blakeblackshear",
       "summary": "结合本地实时 AI 目标识别（人形/车辆/宠物检测）的开源智能监控录像服务器，深度集成 HA。",
       "useCases": [
         "smarthome",
@@ -1417,12 +1552,14 @@
       "featured": false,
       "githubRepo": "https://github.com/blakeblackshear/frigate",
       "repoUrl": "https://github.com/blakeblackshear/frigate",
-      "githubStars": 38759,
+      "githubStars": 38762,
       "dockerImage": "ghcr.io/blakeblackshear/frigate",
-      "dockerPulls": 7470267,
+      "dockerPulls": 7470283,
       "imageSizeBytes": 626321736,
       "isOfficialImage": true,
       "latestVersion": "0.18.4",
+      "releaseNotes": "## Security Fixes\n- Update nginx-vod-module to v1.11.3 by @hawkeye217 in https://github.com/blakeblackshear/frigate/pull/25182\n- Authentication Bypass via Request Smuggling\n\n## What's Changed\n* Add Frigate Decisions to third party extensions by @nat-e in https://github.com/blakeblackshear/frigate/pull/24888\n* Update link to go2rtc config site by @rlindner in https://github.com/blakeblackshear/frigate/pull/25098\n* Add Tender for Frigate app details to documentation by @sweebee in https://github.com/blakeblackshear/frigate/pull/25159\n* Update nginx-vod-module to v1.11.3 by @hawkeye217 in https://github.com/blakeblackshear/frigate/pull/25182\n\n## New Contributors\n* @nat-e made their first contribution in https://github.com/blakeblackshear/frigate/pull/24888\n* @rlindner made their first contribution in https://github.com/blakeblackshear/frigate/pull/25098\n* @sweebee made their first contribution in https://github.com/blakeblackshear/frigate/pull/25159\n\n**Full Changelog**: https://github.com/blakeblackshear/frigate/compare/v0.18.3...v0.18.4",
+      "releasePublishedAt": "2026-12-06T19:12:18Z",
       "hardware": "建议带核显/OpenVINO/Coral 的主机，内存 >= 2GB",
       "compose": "services:\n  frigate:\n    image: ghcr.io/blakeblackshear/frigate:stable\n    container_name: frigate\n    shm_size: \"128mb\"\n    ports:\n      - \"8971:8971\"\n    volumes:\n      - ./config:/config\n      - ./storage:/media/frigate\n    restart: unless-stopped",
       "aiPrompt": "请帮我规划 Frigate NVR（ghcr.io/blakeblackshear/frigate:stable）Compose 配置，提醒务必适当调大 shm_size 共享内存并启用硬件解码减轻 CPU 占用。",
@@ -1433,12 +1570,13 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T21:47:39Z"
+      "updatedAt": "2026-12-06T19:12:18Z"
     },
     {
       "canonicalId": "docker:homebridge",
       "id": "homebridge",
       "name": "Homebridge",
+      "author": "homebridge",
       "summary": "开源苹果家庭（HomeKit）桥接平台，让非原生认证的各类智能设备也能接入 iPhone 控制中心与 Siri。",
       "useCases": [
         "smarthome"
@@ -1449,10 +1587,12 @@
       "repoUrl": "https://github.com/homebridge/homebridge",
       "githubStars": 25593,
       "dockerImage": "homebridge/homebridge",
-      "dockerPulls": 16671727,
+      "dockerPulls": 16678284,
       "imageSizeBytes": 324839848,
       "isOfficialImage": true,
       "latestVersion": "2.5.1",
+      "releaseNotes": "## Summary\n\nHomebridge 2.5.1 is mostly a Matter fix release: 190 fixes, most of them in the Matter bridge (state restore, mode/level/toggle handlers, window coverings, robot vacuums, storage and pairing), plus child bridge stability fixes and a start-up check for damaged accessory caches. It moves to HAP-NodeJS 2.3.1 (ciao 1.4.1, bonjour-hap 3.11.1, fast-srp-hap 2.0.5) and matter.js 0.18.1. Node 22.12+, 24 and 26 are supported, as in 2.5.0.\n\n## API changes\n\n- New `homebridge/matter` entry for the Matter values; the same values on the main entry are deprecated.\n- More hap-nodejs enums and types exported from homebridge (for example `MDNSAdvertiser`, `HAPConnection`).\n- TypeScript plugins can call `api.once`, `api.off` and `api.removeListener` without a cast.\n- Matter: a handler can answer a mode change, vacuum, media or key command with its own status; thermostats report unoccupied setpoint changes; enums of ten more clusters are reachable through `api.matter.types`.\n- Deprecated (docs only, no behaviour change): `api.version`, `MatterAccessory.getState`, the Matter `ready` event. The bridge `hap` option is now marked deprecated only in its boolean form.\n\n## Other changes\n\n- Matter:...",
+      "releasePublishedAt": "2026-11-29T14:24:00Z",
       "hardware": "任意主机，内存 >= 256MB",
       "compose": "services:\n  homebridge:\n    image: homebridge/homebridge:latest\n    container_name: homebridge\n    network_mode: host\n    volumes:\n      - ./homebridge:/homebridge\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 Homebridge（homebridge/homebridge:latest），采用 host 网络模式以便苹果家庭 App 能正常扫码配对 mDNS 广播。",
@@ -1463,12 +1603,13 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T19:10:20Z"
+      "updatedAt": "2026-11-29T14:24:00Z"
     },
     {
       "canonicalId": "docker:emqx",
       "id": "emqx",
       "name": "EMQX",
+      "author": "emqx",
       "summary": "高性能开源分布式物联网 MQTT 消息服务器，带美观中文管理台与实时客户端监控。",
       "useCases": [
         "smarthome"
@@ -1479,10 +1620,12 @@
       "repoUrl": "https://github.com/emqx/emqx",
       "githubStars": 17020,
       "dockerImage": "emqx/emqx",
-      "dockerPulls": 48957146,
+      "dockerPulls": 48958775,
       "imageSizeBytes": 142836120,
       "isOfficialImage": true,
       "latestVersion": "6.3.3",
+      "releaseNotes": "## Download\n\n### Ubuntu / Debian\n\n| OS | Arch | Package | Tarball |\n| --- | --- | --- | --- |\n| `ubuntu24.04` | amd64 | .deb (sha256) | .tar.gz (sha256) |\n| `ubuntu24.04` | arm64 | .deb (sha256) | .tar.gz (sha256) |\n| `ubuntu22.04` | amd64 | .deb (sha256) | .tar.gz (sha256) |\n| `ubuntu22.04` | arm64 | .deb (sha256) | .tar.gz (sha256) |\n| `debian13` | amd64 | .deb (sha256) | .tar.gz (sha256) |\n| `debian13` | arm64 | .deb (sha256) | .tar.gz (sha256) |\n| `debian12` | amd64 | .deb (sha256) | .tar.gz (sha256) |\n| `debian12` | arm64 | .deb (sha256) | .tar.gz (sha256) |\n| `debian11` | amd64 | .deb (sha256) | .tar.gz (sha256) |\n| `debian11` | arm64 | .deb (sha256) | .tar.gz (sha256) |\n\n### RHEL / Rocky / Amazon Linux\n\n| OS | Arch | Package | Tarball |\n| --- | --- | --- | --- |\n| `el10` | amd64 | .rpm (sha256) | .tar.gz (sha256) |\n| `el10` | arm64 | .rpm (sha256) | .tar.gz (sha256) |\n| `el9` | amd64 | .rpm (sha256) | .tar.gz (sha256) |\n| `el9` | arm64 | .rpm (sha256) | .tar.gz (sha256) |\n| `el8` | amd64 | .rpm (sha256) | .tar.gz (sha256) |\n| `el8` | arm64 | .rpm (sha256) | .tar.gz (sha256) |\n| `amzn2023` | amd64 | .rpm (sha256) | .tar.gz (sha256) |\n| `amzn2023` | arm64 | .rpm (sha256) | .ta...",
+      "releasePublishedAt": "2026-11-11T13:27:33Z",
       "hardware": "x86_64 / ARM64，内存 >= 512MB",
       "compose": "services:\n  emqx:\n    image: emqx/emqx:latest\n    container_name: emqx\n    ports:\n      - \"1883:1883\"\n      - \"18083:18083\"\n    volumes:\n      - ./data:/opt/emqx/data\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 EMQX（emqx/emqx:latest），提醒进入 18083 控制台修改默认密码 admin/public，并说明如何开启客户端认证避免匿名连入。",
@@ -1493,12 +1636,13 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T21:05:34Z"
+      "updatedAt": "2026-11-11T13:27:33Z"
     },
     {
       "canonicalId": "docker:openhab",
       "id": "openhab",
       "name": "openHAB",
+      "author": "openhab",
       "summary": "跨厂商模块化开源智能家居平台，强项在于本地离线规则引擎与多种传统工业总线兼容。",
       "useCases": [
         "smarthome"
@@ -1509,7 +1653,7 @@
       "repoUrl": "https://github.com/openhab/openhab-core",
       "githubStars": 1172,
       "dockerImage": "openhab/openhab",
-      "dockerPulls": 63438041,
+      "dockerPulls": 63438897,
       "imageSizeBytes": 236348987,
       "isOfficialImage": true,
       "hardware": "x86_64 / ARM64，内存 >= 1GB",
@@ -1521,13 +1665,13 @@
       ],
       "guideSlugs": [
         "idle-device-server"
-      ],
-      "updatedAt": "2026-12-19T18:55:06Z"
+      ]
     },
     {
       "canonicalId": "docker:jellyseerr-ha",
       "id": "music-assistant",
       "name": "Music Assistant",
+      "author": "music-assistant",
       "summary": "全屋同步播放开源音乐服务端，将家用音箱、AirPlay 与 Home Assistant 串连统一调度。",
       "useCases": [
         "smarthome",
@@ -1540,7 +1684,9 @@
       "githubStars": 3486,
       "dockerImage": "ghcr.io/music-assistant/server",
       "isOfficialImage": true,
-      "latestVersion": "2.11.0",
+      "latestVersion": "2.11.1",
+      "releaseNotes": "## Stable Release\n\n_Changes since 2.11.0_\n\n### Bugfixes\n\n- Clear the Sendspin cover when the next image can't be decoded (by @MarvinSchenkel in #9035)\n- Start multipart audiobooks with many chapters faster (by @marcelveldt in #9056)\n- Fix ListenBrainz scrobbler not loading when the Base URL includes the API path (by @marcelveldt in #9057)\n- Clean up community providers that are now built into Music Assistant (by @marcelveldt in #9060)\n- Resume multipart audiobooks faster (by @marcelveldt in #9062)\n- Restore the player volume after an announcement when the Spotify Connect session has ended (by @MarvinSchenkel in #9068)\n- TeddyCloud: sign in when the web login is turned on (by @meiser79 in #9069)\n- Let speakers that reconnect quickly rejoin a playing sync group (by @MarvinSchenkel in #9070)\n- Start AirPlay on an Edifier at its own volume instead of its last AirPlay level (by @marcelveldt in #9072)\n- Keep live and other versions apart when merging tracks of one recording (by @MarvinSchenkel in #9084)\n- Raumfeld: absorb a room's renderer that returned under a new id (by @Simanias in #9085)\n- Fix static on Squeezelite players playing uncompressed audio (by @marcelveldt in #9089)\n- Fix i...",
+      "releasePublishedAt": "2026-12-18T23:35:42Z",
       "hardware": "x86_64 / ARM64，内存 >= 512MB",
       "compose": "services:\n  music-assistant:\n    image: ghcr.io/music-assistant/server:latest\n    container_name: music-assistant\n    network_mode: host\n    volumes:\n      - ./data:/data\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 Music Assistant Server（ghcr.io/music-assistant/server:latest），使用 host 网络自动发现全屋 Sonos / AirPlay / Chromecast 播放器。",
@@ -1551,12 +1697,13 @@
       "guideSlugs": [
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-20T00:52:26Z"
+      "updatedAt": "2026-12-18T23:35:42Z"
     },
     {
       "canonicalId": "docker:portainer",
       "id": "portainer",
       "name": "Portainer CE",
+      "author": "portainer",
       "summary": "老牌可视化 Docker 容器与栈管理网页面板，查看日志、重启升级和进终端不用背命令。",
       "useCases": [
         "ops"
@@ -1565,12 +1712,14 @@
       "featured": false,
       "githubRepo": "https://github.com/portainer/portainer",
       "repoUrl": "https://github.com/portainer/portainer",
-      "githubStars": 39017,
+      "githubStars": 39019,
       "dockerImage": "portainer/portainer-ce",
-      "dockerPulls": 1622040497,
+      "dockerPulls": 1622142735,
       "imageSizeBytes": 48998380,
       "isOfficialImage": true,
       "latestVersion": "2.45.6",
+      "releaseNotes": "## Known Issues\n\n- On Async Edge environments, an invalid update schedule date can be displayed when browsing a snapshot\n- kubectl port-forward fails with Portainer kubeconfig in some configurations\n\n### Known issues with Podman\n\n- Podman 5 and 6 are supported in rootful mode only\n- Auto onboarding a Podman environment defaults to \"Standard\" and not \"Podman\"\n- It’s not possible to add Podman environments via socket, when running a Portainer server on Docker (and vice versa)\n\n## Changes\n\n### Improved features\n\n#### Security\n\n- Restricted network prune to administrators\n- Fixed LDAP and OAuth logins so an external username can only sign in as the Portainer user with exactly that name \n- Fixed the five-minute lockdown of an uninitialised Portainer instance so it also applies to all API requests \n- Added access control enforcement on container commit, so users can only commit containers they can access \n- Updated Go dependencies across all Go modules \n - Go toolchain to 1.26.12 (CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049, CVE-2026-97053)\n - golang.org/x/net to 0.64.0 (CVE-2026-97044, CVE-2026-97047)\n - golang.org/x/crypto to 0.60.0 (GO-2026-5932)\n - github.com/go-op...",
+      "releasePublishedAt": "2026-12-17T01:57:52Z",
       "hardware": "任意主机，内存 >= 128MB",
       "compose": "services:\n  portainer:\n    image: portainer/portainer-ce:lts\n    container_name: portainer\n    ports:\n      - \"9443:9443\"\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock\n      - ./portainer_data:/data\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 Portainer CE（portainer/portainer-ce:lts），强调尽快完成 9443 端口管理员初始化，且绝不将挂有 docker.sock 的管理面直接暴露到公网。",
@@ -1582,12 +1731,13 @@
         "vps-beginner",
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-18T13:01:21Z"
+      "updatedAt": "2026-12-17T01:57:52Z"
     },
     {
       "canonicalId": "docker:watchtower",
       "id": "watchtower",
       "name": "Watchtower",
+      "author": "containrrr",
       "summary": "全自动定时检查并平滑更新宿主机运行中 Docker 容器镜像的懒人运维伴侣。",
       "useCases": [
         "ops"
@@ -1598,10 +1748,12 @@
       "repoUrl": "https://github.com/containrrr/watchtower",
       "githubStars": 24557,
       "dockerImage": "containrrr/watchtower",
-      "dockerPulls": 8258516066,
+      "dockerPulls": 8258530784,
       "imageSizeBytes": 5633191,
       "isOfficialImage": true,
       "latestVersion": "1.7.1",
+      "releaseNotes": "## Changelog\n\na047c7f fix: instance cleanup without scope (#1836)\n\n## Docker images\n\n- `docker pull containrrr/watchtower:i386-1.7.1`\n- `docker pull containrrr/watchtower:i386-latest`\n- `docker pull ghcr.io/containrrr/watchtower:i386-1.7.1`\n- `docker pull ghcr.io/containrrr/watchtower:i386-latest`\n- `docker pull containrrr/watchtower:amd64-1.7.1`\n- `docker pull containrrr/watchtower:amd64-latest`\n- `docker pull ghcr.io/containrrr/watchtower:amd64-1.7.1`\n- `docker pull ghcr.io/containrrr/watchtower:amd64-latest`\n- `docker pull containrrr/watchtower:armhf-1.7.1`\n- `docker pull containrrr/watchtower:armhf-latest`\n- `docker pull ghcr.io/containrrr/watchtower:armhf-1.7.1`\n- `docker pull ghcr.io/containrrr/watchtower:armhf-latest`\n- `docker pull containrrr/watchtower:arm64v8-1.7.1`\n- `docker pull containrrr/watchtower:arm64v8-latest`\n- `docker pull ghcr.io/containrrr/watchtower:arm64v8-1.7.1`\n- `docker pull ghcr.io/containrrr/watchtower:arm64v8-latest`",
+      "releasePublishedAt": "2023-11-11T18:48:09Z",
       "hardware": "任意主机，内存 >= 64MB",
       "compose": "services:\n  watchtower:\n    image: containrrr/watchtower:latest\n    container_name: watchtower\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock\n    environment:\n      - WATCHTOWER_CLEANUP=true\n      - WATCHTOWER_SCHEDULE=0 0 4 * * *\n    restart: unless-stopped",
       "aiPrompt": "请帮我配置 Watchtower（containrrr/watchtower:latest），设置凌晨定时更新并自动清理旧镜像（WATCHTOWER_CLEANUP=true），同时教我用 label 排除不想被自动升级的核心数据库容器。",
@@ -1612,12 +1764,13 @@
       "guideSlugs": [
         "vps-beginner"
       ],
-      "updatedAt": "2025-12-17T14:44:11Z"
+      "updatedAt": "2023-11-11T18:48:09Z"
     },
     {
       "canonicalId": "docker:gitea",
       "id": "gitea",
       "name": "Gitea",
+      "author": "go-gitea",
       "summary": "极轻量的自建开源 Git 代码托管与 CI 平台，占用极低内存即可替代私有 GitHub。",
       "useCases": [
         "ops"
@@ -1628,10 +1781,12 @@
       "repoUrl": "https://github.com/go-gitea/gitea",
       "githubStars": 59713,
       "dockerImage": "gitea/gitea",
-      "dockerPulls": 401379219,
+      "dockerPulls": 401400314,
       "imageSizeBytes": 71054255,
       "isOfficialImage": true,
       "latestVersion": "28.5.0",
+      "releaseNotes": "## [28.5.0] - 2026-12-17\n\n### Performance\n\n- Avoid commit status summary full table scan (#40451) (#40459)\n\n### Bug Fixes\n\n- *(packages)* Replace blakesmith/ar with an in-tree reader (#40401) (#40410)\n- *(migrations)* Wait out GitHub rate limits and tolerate failed patch downloads (#40012) (#40397)\n- *(routing)* Remove unsynchronized write in GetFuncInfo (#40409) (#40421)\n- *(web)* Redirect to the branch after applying a patch (#40450) (#40455)\n- *(glob)* Treat escaped characters as literals (#40516) (#40561)\n- Make FormStrings parse form data correctly (#40558) (#40560)\n- *(gpg)* Verify OpenPGP v6 commit signatures (#40631) (#40646)\n- *(repo)* SSH signatures by non-collaborators incorrectly shown as trusted (#40655) (#40695)\n- Resolve LFS files in the render endpoint (#40676) (#40693)\n- *(glob)* Treat a leading ^ in a character class as a literal (#40686) (#40692)\n- *(util)* Reject time estimates that overflow int64 (#40687) (#40691)\n- *(packages)* Include links and directories in Arch file indexes (#40663) (#40694)\n- *(pull)* Don't re-request code owners needlessly (#40187, #40609) (#40690)\n- *(repo)* 500 error when pushing unsigned commits to a branch that requires signed commit...",
+      "releasePublishedAt": "2026-12-17T22:56:55Z",
       "hardware": "x86_64 / ARM64，内存 >= 256MB",
       "compose": "services:\n  gitea:\n    image: gitea/gitea:latest\n    container_name: gitea\n    ports:\n      - \"3000:3000\"\n      - \"222:22\"\n    volumes:\n      - ./gitea:/data\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署私有 Git 服务 Gitea（gitea/gitea:latest），避开宿主机 SSH 22 端口映射到 222，并指导完成首次安装向导。",
@@ -1643,12 +1798,13 @@
         "vps-beginner",
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-20T00:30:21Z"
+      "updatedAt": "2026-12-17T22:56:55Z"
     },
     {
       "canonicalId": "docker:grafana",
       "id": "grafana",
       "name": "Grafana",
+      "author": "grafana",
       "summary": "业界标准的开源可观测性与服务器指标可视化大屏面板，图表美观扩展插件极多。",
       "useCases": [
         "ops"
@@ -1657,12 +1813,14 @@
       "featured": false,
       "githubRepo": "https://github.com/grafana/grafana",
       "repoUrl": "https://github.com/grafana/grafana",
-      "githubStars": 78622,
+      "githubStars": 78623,
       "dockerImage": "grafana/grafana-oss",
-      "dockerPulls": 70654256,
+      "dockerPulls": 70659989,
       "imageSizeBytes": 352039151,
       "isOfficialImage": true,
       "latestVersion": "13.4.0",
+      "releaseNotes": "Download page\nWhat's new highlights\n\n### Security\n\n- Security: Fix CVE-2026-88965\n\n### Features and enhancements\n\n- **Alerting:** Ignore Threshold expression evaluators in rule fingerprint #136385, @yuri-tceretian\n- **AuthN:** Fetch tenant quota settings (Enterprise)\n- **BrowseDashboards:** Stop the request per selected search result #139695, @Clarity-89\n- **Combobox:** Truncate clipped values with an ellipsis #135856, @Clarity-89\n- **Command palette:** Ignore Shift+Enter for result activation #137579, @Clarity-89\n- **Dashboards:** Keep ad hoc multi-value operators after a version restore, JSON save or discard #137380, @nicwestvold\n- **Dashboards:** Restore deleted dashboards when their legacy ID was taken #138152, @Clarity-89\n- **Data Source:** Add series_limit option to fail Prometheus queries with too many series #137921, @adamyeats\n- **Folders:** Enable starred folders for all users #136846, @Clarity-89\n- **Folders:** Remove the foldersAppPlatformAPI feature toggle #136936, @Clarity-89\n- **Git Sync:** Track queue entries separately and exclude retry backoff #134741, @ferruvich\n- **Home:** Show your next on-call shift up to six months ahead #139206, @Clarity-89\n- **Homepage:** S...",
+      "releasePublishedAt": "2026-12-08T15:30:18Z",
       "hardware": "x86_64 / ARM64，内存 >= 256MB",
       "compose": "services:\n  grafana:\n    image: grafana/grafana-oss:latest\n    container_name: grafana\n    ports:\n      - \"3000:3000\"\n    volumes:\n      - ./grafana_data:/var/lib/grafana\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 Grafana OSS（grafana/grafana-oss:latest），确保数据卷目录权限属主正确并提醒更改初始 admin/admin 密码。",
@@ -1673,12 +1831,13 @@
       "guideSlugs": [
         "vps-beginner"
       ],
-      "updatedAt": "2026-12-19T06:40:18Z"
+      "updatedAt": "2026-12-08T15:30:18Z"
     },
     {
       "canonicalId": "docker:dozzle",
       "id": "dozzle",
       "name": "Dozzle",
+      "author": "amir20",
       "summary": "极简零存储的 Docker 容器实时日志网页查看器，排查报错不再反复敲 docker logs。",
       "useCases": [
         "ops"
@@ -1687,12 +1846,14 @@
       "featured": false,
       "githubRepo": "https://github.com/amir20/dozzle",
       "repoUrl": "https://github.com/amir20/dozzle",
-      "githubStars": 15172,
+      "githubStars": 15173,
       "dockerImage": "amir20/dozzle",
-      "dockerPulls": 377888105,
+      "dockerPulls": 377947509,
       "imageSizeBytes": 31704336,
       "isOfficialImage": true,
-      "latestVersion": "11.6.3",
+      "latestVersion": "11.6.4",
+      "releaseNotes": "### &nbsp;&nbsp;&nbsp; Features\n\n- **i18n**: Add Swedish (sv) translation &nbsp;-&nbsp; by @0xNorin in https://github.com/amir20/dozzle/issues/5845 <samp>(49fb8)</samp>\n\n### &nbsp;&nbsp;&nbsp; Bug Fixes\n\n- Add aliases for more services &nbsp;-&nbsp; by @clement-deltel in https://github.com/amir20/dozzle/issues/5829 <samp>(d3aaa)</samp>\n- Skip free-space readings for file and socket mounts &nbsp;-&nbsp; by @amir20 and **Claude Opus 5.5** in https://github.com/amir20/dozzle/issues/5847 <samp>(e250f)</samp>\n- **agent**:\n - Resend notification config when an agent reconnects &nbsp;-&nbsp; by @amir20 and **Claude Opus 5.5** in https://github.com/amir20/dozzle/issues/5833 <samp>(746ba)</samp>\n- **deps**:\n - Update all non-major dependencies &nbsp;-&nbsp; in https://github.com/amir20/dozzle/issues/5834 <samp>(a2345)</samp>\n - Update all non-major dependencies &nbsp;-&nbsp; in https://github.com/amir20/dozzle/issues/5841 <samp>(2b9e5)</samp>\n - Update dependency strip-ansi to v8 &nbsp;-&nbsp; in https://github.com/amir20/dozzle/issues/5849 <samp>(3d23d)</samp>\n - Update all non-major dependencies &nbsp;-&nbsp; by @amir20 and **Claude Opus 5.5** in https://github.com/amir20/dozzle/issues/58...",
+      "releasePublishedAt": "2026-12-19T17:27:37Z",
       "hardware": "任意主机，内存 >= 32MB",
       "compose": "services:\n  dozzle:\n    image: amir20/dozzle:latest\n    container_name: dozzle\n    ports:\n      - \"8080:8080\"\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock:ro\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署轻量日志面板 Dozzle（amir20/dozzle:latest），将 docker.sock 只读挂载并说明仅在内网开启或如何开启简单认证。",
@@ -1704,12 +1865,13 @@
         "vps-beginner",
         "idle-device-server"
       ],
-      "updatedAt": "2026-12-19T23:02:21Z"
+      "updatedAt": "2026-12-19T17:27:37Z"
     },
     {
       "canonicalId": "docker:dockge",
       "id": "dockge",
       "name": "Dockge",
+      "author": "louislam",
       "summary": "Uptime Kuma 作者出品的优雅 Compose.yaml 可视化管理器，所见即所得贴心好用。",
       "useCases": [
         "ops"
@@ -1720,10 +1882,12 @@
       "repoUrl": "https://github.com/louislam/dockge",
       "githubStars": 25040,
       "dockerImage": "louislam/dockge",
-      "dockerPulls": 39753867,
-      "imageSizeBytes": 159531380,
+      "dockerPulls": 39767131,
+      "imageSizeBytes": 159089529,
       "isOfficialImage": true,
       "latestVersion": "1.5.0",
+      "releaseNotes": "> [!WARNING]\n> Breaking change: Due to the security reason, the \"Console\" feature is now disabled by default. If you need this feature and understand the risk, you can enable it via the environment variable `DOCKGE_ENABLE_CONSOLE=true`.\n\n### New Features\n- Docker client updated to 28.0.4\n- Docker Compose updated to 2.34.0\n- #767 Console Improvements\n\n### Improvements\n- #642 Remove useless scrollbar (Thanks @cyril59310)\n- #473 #507 fix default compose version obsolete (Thanks @cyril59310 @oddysee)\n\n### Bug Fixes\n- #685 fix bug #176: preserve YAML comments when reordering items (Thanks @turnah)\n- #740 Fix #727 (Thanks @Tor-del)\n- #446 Update json-yaml-validate to latest version (Thanks @GrantBirki)\n- #617 Fix #356 (Thanks @DomiiBunn)\n\n### Translation Contributions\n- #396 #641 Translations update from Kuma Weblate (Thanks @Aluisio @Casp054a @Celer21 @CosmoAbdon @DogukanK @Dumach @Eventyret @Faisalalali @GunnarNorin @Jumala9163 @MatyiFKBT @MrEddX @NexiaMoe @ahmedtalaltwd7 @aindriu80 @albertparlys @altendorfme @brmvnml @bunducdragos @cyril59310 @djismgaming @er2de2 @erkenbilgin @gergepalfi @jgtorcal @k1llo @kiznick @letterlock @marco-doerig @mikeleord @pacoculebras @retmas-gh @rumplin @...",
+      "releasePublishedAt": "2025-03-30T17:42:59Z",
       "hardware": "任意主机，内存 >= 64MB",
       "compose": "services:\n  dockge:\n    image: louislam/dockge:1\n    container_name: dockge\n    ports:\n      - \"5001:5001\"\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock\n      - ./data:/app/data\n      - /opt/stacks:/opt/stacks\n    environment:\n      - DOCKGE_STACKS_DIR=/opt/stacks\n    restart: unless-stopped",
       "aiPrompt": "请帮我用 Docker Compose 部署 Dockge（louislam/dockge:1），强调宿主机栈目录路径必须与容器内 DOCKGE_STACKS_DIR 保持完全一致。",
@@ -1735,12 +1899,13 @@
         "idle-device-server",
         "vps-beginner"
       ],
-      "updatedAt": "2026-10-23T06:35:35Z"
+      "updatedAt": "2025-03-30T17:42:59Z"
     },
     {
       "canonicalId": "docker:it-tools",
       "id": "it-tools",
       "name": "IT-Tools",
+      "author": "CorentinTh",
       "summary": "极受欢迎的开源开发者百宝箱，内置 JSON 格式化、加解密、正则与网络小工具。",
       "useCases": [
         "ops"
@@ -1751,10 +1916,12 @@
       "repoUrl": "https://github.com/CorentinTh/it-tools",
       "githubStars": 41532,
       "dockerImage": "ghcr.io/corentinth/it-tools",
-      "dockerPulls": 31242479,
+      "dockerPulls": 31250950,
       "imageSizeBytes": 22548366,
       "isOfficialImage": true,
       "latestVersion": "2024.10.22-7ca5933",
+      "releaseNotes": "## Docker images\n\n- Docker Hub\n - `corentinth/it-tools:latest`\n - `corentinth/it-tools:2024.10.22-7ca5933`\n- GitHub Container Registry\n - `ghcr.io/corentinth/it-tools:latest`\n - `ghcr.io/corentinth/it-tools:2024.10.22-7ca5933`\n\n## Changelog\n\n### Features\n- **new tool**: Regex Tester (and Cheatsheet) (#1030) (f5c4ab1)\n- **new tool**: Markdown to HTML (#916) (87984e2)\n- **new-tool**: add email normalizer (#1243) (318fb6e)\n- **new tools**: JSON to XML and XML to JSON (#1231) (f1a5489)\n- **lorem-ipsum**: add button to refresh text lorem-ipsum (#1213) (e1b4f9a)\n- **base64**: Base64 enhancements (#905) (30144aa)\n\n### Bug fixes\n- **favorites**: store favorites regardless of languages (#1202) (7ca5933)\n- **emoji-picker**: debounced search input (#1181) (76a19d2)\n- **format-transformer**: set overflow for output area width (#787) (b430bae)\n- **jwt-parser**: prevent UI overflow on small screen (#1095) (dd4b7e6)\n\n### Refactoring\n- **regex-tester**: better description (7251700)\n\n### Chores\n- **sponsors**: fern sponsor banners (#1314) (f962c41)\n- **readme**: updated logos (#1294) (6709498)\n\n### Documentation\n- **author**: updated author links (#1316) (1c35ac3)",
+      "releasePublishedAt": "2024-10-22T09:58:03Z",
       "hardware": "任意主机，纯静态前端内存 >= 32MB",
       "compose": "services:\n  it-tools:\n    image: ghcr.io/corentinth/it-tools:latest\n    container_name: it-tools\n    ports:\n      - \"8080:80\"\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署纯前端开源工具箱 IT-Tools（ghcr.io/corentinth/it-tools:latest），几乎零资源占用，确认映射端口不冲突即可秒开。",
@@ -1765,12 +1932,13 @@
       "guideSlugs": [
         "vps-beginner"
       ],
-      "updatedAt": "2026-12-19T00:19:08Z"
+      "updatedAt": "2024-10-22T09:58:03Z"
     },
     {
       "canonicalId": "docker:netdata",
       "id": "netdata",
       "name": "Netdata",
+      "author": "netdata",
       "summary": "秒级粒度的实时服务器 CPU/内存/磁盘/网络性能监测仪表盘，开箱零配置自动出图。",
       "useCases": [
         "ops"
@@ -1779,12 +1947,14 @@
       "featured": false,
       "githubRepo": "https://github.com/netdata/netdata",
       "repoUrl": "https://github.com/netdata/netdata",
-      "githubStars": 81956,
+      "githubStars": 81957,
       "dockerImage": "netdata/netdata",
-      "dockerPulls": 535518892,
-      "imageSizeBytes": 399338317,
+      "dockerPulls": 535532223,
+      "imageSizeBytes": 784447787,
       "isOfficialImage": true,
       "latestVersion": "2.13.1",
+      "releaseNotes": "# Release notes\n\nNetdata v2.13.1 is a patch release to address issues discovered since v2.13.0.\n\nThis release fixes Agent crashes on malformed Netdata Cloud replies and on JSON arrays of scalars, fixes a deadlock between alert evaluation and the alert variables API, fixes corrupted query responses when a cardinality limit folds the result, keeps directory redirects on the Agent's own origin, rejects stray line breaks in the HTTP request line, rejects malformed GUIDs in registry requests, accepts streaming API keys only when they are configured in stream.conf, fixes a crash on Function API requests with a valueless `timeout` parameter, fixes a crash on malformed MCP `execute_function` requests, stops plugins on Windows from leaving processes behind that pile up until they saturate the CPU, no longer ships the python.d plugin on Windows, creates the configuration files in a custom Windows installation folder, restores the Windows charts on systems with a non-English display language, updates the OpenSSL, zlib, nghttp2 and zstd libraries shipped with the Windows installer, publishes the SNMP topology Function only when there is topology to show, fixes `go.d.plugin`, `proc.plugin` and...",
+      "releasePublishedAt": "2026-12-17T19:27:40Z",
       "hardware": "x86_64 / ARM64，内存 >= 256MB",
       "compose": "services:\n  netdata:\n    image: netdata/netdata:stable\n    container_name: netdata\n    ports:\n      - \"19999:19999\"\n    cap_add:\n      - SYS_PTRACE\n    volumes:\n      - /proc:/host/proc:ro\n      - /sys:/host/sys:ro\n      - /var/run/docker.sock:/var/run/docker.sock:ro\n    restart: unless-stopped",
       "aiPrompt": "请帮我部署 Netdata（netdata/netdata:stable）监控宿主机与容器资源占用，对 /proc 和 /sys 采用只读挂载，并限制 19999 面板仅内网可看。",
@@ -1795,7 +1965,7 @@
       "guideSlugs": [
         "vps-beginner"
       ],
-      "updatedAt": "2026-12-20T00:12:27Z"
+      "updatedAt": "2026-12-17T19:27:40Z"
     }
   ]
 }

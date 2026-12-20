@@ -9,7 +9,26 @@ export interface DetectedSourceInfo {
   previewUrl?: string;
 }
 
-/** Identify whether a custom source URL is a Telegram channel or JSON repository. */
+function cleanSourceNotes(raw: unknown, maxLen = 1200): string | undefined {
+  if (typeof raw !== 'string') return undefined;
+  const cleaned = raw
+    .replace(/\p{Extended_Pictographic}/gu, '')
+    .replace(/[\uFE0F\u200D]/g, '')
+    .replace(/\r\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  if (!cleaned) return undefined;
+  return cleaned.length > maxLen ? `${cleaned.slice(0, maxLen).trim()}...` : cleaned;
+}
+
+function deriveRepoFromUrl(raw?: string): string | undefined {
+  if (typeof raw !== 'string' || !raw) return undefined;
+  const match = raw.match(/^https:\/\/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)(?:\/|$)/i);
+  if (!match) return undefined;
+  return `https://github.com/${match[1].replace(/\.git$/i, '')}`;
+}
+
+/** Identify whether a custom source URL is a JSON repository (rejects Telegram channels). */
 export function detectCustomSourceKind(rawUrl: string): DetectedSourceInfo | null {
   const trimmed = rawUrl.trim();
   if (!isSafeHttpsUrl(trimmed)) return null;
@@ -18,15 +37,7 @@ export function detectCustomSourceKind(rawUrl: string): DetectedSourceInfo | nul
     const parsed = new URL(trimmed);
     const host = parsed.hostname.toLowerCase();
     if (host === 't.me' || host === 'telegram.me' || host === 'telegram.dog') {
-      const segments = parsed.pathname.split('/').filter(Boolean);
-      const handle = segments[0] === 's' ? segments[1] : segments[0];
-      const cleanHandle = (handle || 'telegram').replace(/[^a-zA-Z0-9_]/g, '');
-      return {
-        kind: 'telegram',
-        name: cleanHandle ? `@${cleanHandle}` : 'Telegram 频道',
-        normalizedUrl: trimmed,
-        previewUrl: cleanHandle ? `https://t.me/s/${cleanHandle}` : trimmed
-      };
+      return null;
     }
 
     if (/index-v[12]\.json$/i.test(parsed.pathname) || /\/fdroid\/repo/i.test(parsed.pathname)) {
@@ -112,6 +123,20 @@ function parseAltStoreApps(raw: Record<string, unknown>, sourceLabel: string): A
           ? latestVerObj.size
           : undefined;
 
+    const author =
+      typeof obj.developerName === 'string' && obj.developerName.trim()
+        ? obj.developerName.trim()
+        : undefined;
+
+    const releaseNotes = cleanSourceNotes(
+      latestVerObj?.localizedDescription ?? latestVerObj?.description ?? obj.versionDescription
+    );
+
+    const repoUrl =
+      deriveRepoFromUrl(downloadUrl) ||
+      (typeof obj.sourceURL === 'string' ? deriveRepoFromUrl(obj.sourceURL) : undefined) ||
+      (typeof obj.repoUrl === 'string' ? sanitizeHttpsUrl(obj.repoUrl) : undefined);
+
     const channel: Channel = {
       kind: 'altsource',
       action: /\.ipa($|\?)/i.test(downloadUrl) ? 'ipa' : 'page',
@@ -128,6 +153,8 @@ function parseAltStoreApps(raw: Record<string, unknown>, sourceLabel: string): A
       canonicalId: bundleId ? `ios:${bundleId}` : `ios:custom:${sourceLabel}:${i}`,
       platform: 'ios',
       name,
+      author,
+      repoUrl,
       bundleId,
       iconUrl: sanitizeHttpsUrl(
         typeof obj.iconURL === 'string'
@@ -137,6 +164,7 @@ function parseAltStoreApps(raw: Record<string, unknown>, sourceLabel: string): A
             : undefined
       ),
       summary: summary.slice(0, 90),
+      releaseNotes,
       category: classifyAppCategory(name, summary, obj.category),
       featured: false,
       isOfficial: false,
@@ -201,9 +229,14 @@ function parseNewWorldApps(
           : `${platform}:custom:${sourceLabel}:${i}`,
       platform,
       name,
+      author: typeof obj.author === 'string' && obj.author.trim() ? obj.author.trim() : undefined,
+      repoUrl:
+        (typeof obj.repoUrl === 'string' ? sanitizeHttpsUrl(obj.repoUrl) : undefined) ||
+        deriveRepoFromUrl(channels[0]?.url),
       bundleId: typeof obj.bundleId === 'string' ? obj.bundleId : undefined,
       iconUrl: sanitizeHttpsUrl(typeof obj.iconUrl === 'string' ? obj.iconUrl : undefined),
       summary,
+      releaseNotes: cleanSourceNotes(obj.releaseNotes ?? obj.versionDescription),
       category: classifyAppCategory(name, summary, obj.category),
       featured: false,
       isOfficial: false,
@@ -268,6 +301,9 @@ function parseFDroidApps(
     if (!entryVal || typeof entryVal !== 'object') continue;
 
     let name = '';
+    let author: string | undefined;
+    let repoUrl: string | undefined;
+    let releaseNotes: string | undefined;
     let summary = '';
     let apkFileName = '';
     let version = '';
@@ -286,6 +322,15 @@ function parseFDroidApps(
         (meta && pickLocalizedText(meta.name)) ||
         (meta && typeof meta.name === 'string' ? meta.name : '') ||
         pkgName;
+      author =
+        meta && typeof meta.authorName === 'string' && meta.authorName.trim()
+          ? meta.authorName.trim()
+          : undefined;
+      repoUrl =
+        meta && typeof meta.sourceCode === 'string'
+          ? sanitizeHttpsUrl(meta.sourceCode)
+          : undefined;
+      releaseNotes = cleanSourceNotes(meta ? pickLocalizedText(meta.whatsNew) : undefined);
       summary =
         (meta && (pickLocalizedText(meta.summary) || pickLocalizedText(meta.description))) ||
         '来自 F-Droid 兼容软件源';
@@ -319,6 +364,15 @@ function parseFDroidApps(
       if (!fileObj || typeof fileObj.name !== 'string') continue;
 
       name = (metadata && pickLocalizedText(metadata.name)) || pkgName;
+      author =
+        metadata && typeof metadata.authorName === 'string' && metadata.authorName.trim()
+          ? metadata.authorName.trim()
+          : undefined;
+      repoUrl =
+        metadata && typeof metadata.sourceCode === 'string'
+          ? sanitizeHttpsUrl(metadata.sourceCode)
+          : undefined;
+      releaseNotes = cleanSourceNotes(firstVer ? pickLocalizedText(firstVer.whatsNew) : undefined);
       summary =
         (metadata && (pickLocalizedText(metadata.summary) || pickLocalizedText(metadata.description))) ||
         '来自 F-Droid 兼容软件源';
@@ -337,8 +391,11 @@ function parseFDroidApps(
       canonicalId: `android:${pkgName}`,
       platform: 'android',
       name,
+      author,
+      repoUrl: repoUrl || deriveRepoFromUrl(downloadUrl),
       bundleId: pkgName,
       summary: summary.slice(0, 90),
+      releaseNotes,
       category: classifyAppCategory(name, `${summary} ${String(rawCategory || '')}`),
       featured: false,
       isOfficial: false,

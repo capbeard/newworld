@@ -16,6 +16,7 @@ import type {
   FeedSource,
   FeedSourceCatalogItem,
   FeedSourcesResponse,
+  IosAwjResponse,
   SelfhostRoadmapResponse,
   SiteConfig,
   UseCaseId
@@ -29,7 +30,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandRight: '世界',
   slogan: '推开门，就是新世界',
   curatorName: 'capbeard',
-  appVersion: '3.1.1',
+  appVersion: '4.0.0',
   repoUrl: 'https://github.com/capbeard/newworld',
   telegramChannelUrl: '',
   telegramFeedbackUrl: '',
@@ -505,6 +506,22 @@ function normalizeChannel(raw: Record<string, unknown>): Channel {
   };
 }
 
+export function deriveGitHubRepoUrl(rawUrl?: string): string | undefined {
+  if (typeof rawUrl !== 'string' || !rawUrl) return undefined;
+  const ghMatch = rawUrl.match(
+    /^https:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)(?:\/|$)/i
+  );
+  if (!ghMatch) return undefined;
+  return `https://github.com/${ghMatch[1]}/${ghMatch[2].replace(/\.git$/i, '')}`;
+}
+
+export function deriveGitHubOwner(rawUrl?: string): string | undefined {
+  const repoUrl = deriveGitHubRepoUrl(rawUrl);
+  if (!repoUrl) return undefined;
+  const match = repoUrl.match(/^https:\/\/github\.com\/([A-Za-z0-9_.-]+)\//i);
+  return match?.[1];
+}
+
 async function fetchPlatformApps(
   platform: 'ios' | 'android',
   bypassCache = false
@@ -532,13 +549,32 @@ async function fetchPlatformApps(
           ? item.isOfficial
           : !isLcsign && primary?.kind === 'official';
 
+      const repoUrl =
+        (typeof item.repoUrl === 'string' ? sanitizeHttpsUrl(item.repoUrl) : undefined) ||
+        channels
+          .map((c) => deriveGitHubRepoUrl(c.releaseUrl || c.url))
+          .find((u): u is string => Boolean(u));
+      const author =
+        (typeof item.author === 'string' && item.author.trim()) ||
+        deriveGitHubOwner(repoUrl) ||
+        undefined;
+      const releaseNotes =
+        typeof item.releaseNotes === 'string' && item.releaseNotes.trim()
+          ? item.releaseNotes.trim()
+          : typeof item.versionDescription === 'string' && item.versionDescription.trim()
+            ? item.versionDescription.trim()
+            : undefined;
+
       return {
         canonicalId: normalizeCanonicalId(item.canonicalId, platform),
         platform,
         name,
+        author,
+        repoUrl,
         bundleId: typeof item.bundleId === 'string' ? item.bundleId : undefined,
         iconUrl: sanitizeHttpsUrl(typeof item.iconUrl === 'string' ? item.iconUrl : undefined),
         summary,
+        releaseNotes,
         category: classifyAppCategory(name, summary, item.category),
         featured: platform === 'ios' ? Boolean(item.featured) : false,
         isOfficial,
@@ -607,19 +643,31 @@ export function sortAppsByUpdatedAt(apps: AppEntry[]): AppEntry[] {
   });
 }
 
-/** Dynamic composite comparator for GitHub stars + Docker Hub pulls + official badge. */
-export function sortDockerByDualRank(projects: DockerProject[]): DockerProject[] {
-  const rankScore = (p: DockerProject) => {
-    const stars = p.githubStars ?? 0;
-    const pullsBonus = p.dockerPulls ? Math.log10(p.dockerPulls + 1) * 500 : 0;
-    const officialBonus = p.isOfficialImage ? 800 : 0;
-    return stars + pullsBonus + officialBonus;
-  };
+/** Sort containers strictly by Docker Hub pulls descending; projects without pulls sink to bottom. */
+export function sortDockerByPulls(projects: DockerProject[]): DockerProject[] {
   return [...projects].sort((a, b) => {
-    const diff = rankScore(b) - rankScore(a);
-    if (diff !== 0) return diff;
-    return (b.updatedAt || '').localeCompare(a.updatedAt || '');
+    const aHas = typeof a.dockerPulls === 'number' && a.dockerPulls > 0;
+    const bHas = typeof b.dockerPulls === 'number' && b.dockerPulls > 0;
+    if (aHas && !bHas) return -1;
+    if (!aHas && bHas) return 1;
+    if (aHas && bHas) {
+      const diff = (b.dockerPulls as number) - (a.dockerPulls as number);
+      if (diff !== 0) return diff;
+    }
+    const starDiff = (b.githubStars ?? 0) - (a.githubStars ?? 0);
+    if (starDiff !== 0) return starDiff;
+    return a.name.localeCompare(b.name);
   });
+}
+
+export async function fetchIosAwjPosts(bypassCache = false): Promise<IosAwjResponse | null> {
+  try {
+    const raw = await fetchJsonWithTimeout<IosAwjResponse>('apps/iosawj.json', { bypassCache });
+    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.items)) return null;
+    return raw;
+  } catch {
+    return null;
+  }
 }
 
 export async function fetchEnhancements(bypassCache = false): Promise<EnhancementsResponse> {
@@ -724,10 +772,24 @@ function normalizeDockerProject(raw: Record<string, unknown>): DockerProject {
   const rawDiff = raw.difficulty;
   const difficulty: 1 | 2 | 3 = rawDiff === 1 || rawDiff === 2 || rawDiff === 3 ? rawDiff : 2;
 
+  const author =
+    (typeof raw.author === 'string' && raw.author.trim()) ||
+    deriveGitHubOwner(repoUrl) ||
+    undefined;
+  const releaseNotes =
+    typeof raw.releaseNotes === 'string' && raw.releaseNotes.trim()
+      ? raw.releaseNotes.trim()
+      : undefined;
+  const releasePublishedAt =
+    typeof raw.releasePublishedAt === 'string' && raw.releasePublishedAt.trim()
+      ? raw.releasePublishedAt.trim()
+      : undefined;
+
   return {
     canonicalId,
     id,
     name,
+    author,
     summary,
     useCases,
     difficulty,
@@ -736,7 +798,8 @@ function normalizeDockerProject(raw: Record<string, unknown>): DockerProject {
     repoUrl,
     githubStars: typeof raw.githubStars === 'number' ? raw.githubStars : undefined,
     dockerImage: typeof raw.dockerImage === 'string' ? raw.dockerImage : undefined,
-    dockerPulls: typeof raw.dockerPulls === 'number' ? raw.dockerPulls : undefined,
+    dockerPulls:
+      typeof raw.dockerPulls === 'number' && raw.dockerPulls > 0 ? raw.dockerPulls : undefined,
     imageSizeBytes:
       typeof raw.imageSizeBytes === 'number' && raw.imageSizeBytes > 0
         ? raw.imageSizeBytes
@@ -744,6 +807,8 @@ function normalizeDockerProject(raw: Record<string, unknown>): DockerProject {
     isOfficialImage:
       typeof raw.isOfficialImage === 'boolean' ? raw.isOfficialImage : undefined,
     latestVersion: typeof raw.latestVersion === 'string' ? raw.latestVersion : undefined,
+    releaseNotes,
+    releasePublishedAt,
     hardware: typeof raw.hardware === 'string' && raw.hardware ? raw.hardware : undefined,
     compose: typeof raw.compose === 'string' && raw.compose ? raw.compose : undefined,
     aiPrompt:
@@ -755,8 +820,8 @@ function normalizeDockerProject(raw: Record<string, unknown>): DockerProject {
       : undefined,
     guideSlugs: guideSlugs.length > 0 ? guideSlugs : undefined,
     updatedAt:
+      releasePublishedAt ||
       (typeof raw.updatedAt === 'string' && raw.updatedAt) ||
-      (typeof raw.lastReleaseAt === 'string' && raw.lastReleaseAt) ||
       undefined
   };
 }

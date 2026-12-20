@@ -93,7 +93,7 @@ const navItems = [
       })();
     </script>
   </head>
-  <body class="min-h-dvh antialiased" data-data-base={dataBaseUrl}>
+  <body class="min-h-dvh antialiased" data-data-base={dataBaseUrl} data-app-version={siteConfigJson.appVersion}>
     <div class="relative mx-auto w-full max-w-[480px] min-h-dvh flex flex-col">
       <!-- 顶部微弱门光光晕 -->
       <div
@@ -120,10 +120,44 @@ const navItems = [
         </a>
       </header>
 
-      <!-- 主内容区域（留出底部悬浮刷新 FAB + 毛玻璃 TabBar 间距，不遮挡底部卡片） -->
-      <main class="flex-1 px-4 pt-1 pb-36">
+      <!-- 主内容区域（留足底栏间距，不遮挡底部卡片） -->
+      <main class="flex-1 px-4 pt-1 pb-28">
         <slot />
       </main>
+
+      <!-- 打开网页自动检测新版刷新提示条 -->
+      <div
+        id="nw-app-reload-banner"
+        role="status"
+        aria-live="polite"
+        class="hidden fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-[456px] rounded-2xl border px-3.5 py-2.5 shadow-lg nw-tabbar items-center justify-between gap-2.5"
+        style="border-color: var(--nw-gold-border);"
+      >
+        <div class="min-w-0 flex items-center gap-2 text-xs">
+          <span class="w-2 h-2 rounded-full shrink-0" style="background-color: var(--nw-gold);" aria-hidden="true"></span>
+          <span id="nw-app-reload-text" class="truncate font-medium" style="color: var(--nw-text);">
+            发现新版本，点击刷新体验
+          </span>
+        </div>
+        <div class="shrink-0 flex items-center gap-1.5">
+          <button
+            id="nw-app-reload-btn"
+            type="button"
+            class="px-2.5 py-1 rounded-full text-[11px] font-semibold"
+            style="background-color: var(--nw-gold); color: var(--nw-gold-fg);"
+          >
+            刷新
+          </button>
+          <button
+            id="nw-app-reload-close"
+            type="button"
+            class="px-2 py-1 rounded-full border text-[11px]"
+            style="background-color: var(--nw-surface); border-color: var(--nw-border); color: var(--nw-muted);"
+          >
+            稍后
+          </button>
+        </div>
+      </div>
 
       <!-- 站内发现新版本轻提示条（单次会话可关闭） -->
       <div
@@ -158,10 +192,17 @@ const navItems = [
         </div>
       </div>
 
-      <!-- 底部四 Tab 悬浮毛玻璃导航（发现 → 应用 → 私服 → 我的） -->
+      <!-- 底栏底部实底防透遮罩，确保滚动内容不从底栏下方缝隙透出 -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none fixed bottom-0 left-1/2 -translate-x-1/2 z-20 w-full max-w-[480px] h-[calc(4.9rem+env(safe-area-inset-bottom))]"
+        style="background: linear-gradient(to top, var(--nw-bg) 52%, transparent 100%);"
+      ></div>
+
+      <!-- 底部四 Tab 悬浮毛玻璃导航（高不透明防透字，激活项点击触发刷新） -->
       <nav
         aria-label="主导航"
-        class="fixed bottom-[calc(0.5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-30 w-[calc(100%-1.5rem)] max-w-[456px] rounded-[22px] border px-2 py-1.5 nw-glass grid grid-cols-4 gap-1"
+        class="fixed bottom-[calc(0.5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-30 w-[calc(100%-1.5rem)] max-w-[456px] rounded-[22px] border px-2 py-1.5 nw-tabbar grid grid-cols-4 gap-1"
         style="border-color: var(--nw-border);"
       >
         {
@@ -170,6 +211,8 @@ const navItems = [
             return (
               <a
                 id={item.id === 'me' ? 'nw-nav-me' : undefined}
+                data-tab-id={item.id}
+                data-active={isActive ? 'true' : 'false'}
                 href={item.href}
                 aria-current={isActive ? 'page' : undefined}
                 class="relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl text-[11px] font-medium transition-all active:scale-95"
@@ -417,6 +460,62 @@ const navItems = [
 
         syncAppIconFromStorage();
         syncUpdatableBadge();
+
+        // 点击当前激活的底栏图标触发平滑回顶与页面刷新
+        document.querySelectorAll('nav[aria-label="主导航"] a[data-tab-id]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            if (a.getAttribute('data-active') === 'true') {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              window.dispatchEvent(
+                new CustomEvent('nw:tab-refresh', { detail: { tab: a.getAttribute('data-tab-id') } })
+              );
+            }
+          });
+        });
+
+        // 打开网页时自动检测新版本并提示刷新
+        (function checkSiteVersion() {
+          try {
+            var currentVer = (document.body && document.body.getAttribute('data-app-version')) || '';
+            var base = (document.body && document.body.getAttribute('data-data-base')) || '/data';
+            if (!currentVer) return;
+            fetch(base + '/config/site.json?t=' + Date.now(), { cache: 'no-store' })
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (cfg) {
+                var remoteVer = cfg && cfg.appVersion ? String(cfg.appVersion) : '';
+                if (!remoteVer || !hasNewerVer(currentVer, remoteVer)) return;
+                var banner = document.getElementById('nw-app-reload-banner');
+                var textEl = document.getElementById('nw-app-reload-text');
+                var btnEl = document.getElementById('nw-app-reload-btn');
+                var closeEl = document.getElementById('nw-app-reload-close');
+                if (!banner) return;
+                if (textEl) textEl.textContent = '发现新版本 v' + remoteVer + '，点击刷新';
+                banner.classList.remove('hidden');
+                banner.classList.add('flex');
+                if (btnEl) {
+                  btnEl.onclick = function () {
+                    var doReload = function () { window.location.reload(); };
+                    if ('caches' in window) {
+                      caches.keys().then(function (keys) {
+                        return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+                      }).then(doReload).catch(doReload);
+                    } else {
+                      doReload();
+                    }
+                  };
+                }
+                if (closeEl) {
+                  closeEl.onclick = function () {
+                    banner.classList.add('hidden');
+                    banner.classList.remove('flex');
+                  };
+                }
+              })
+              .catch(function () {});
+          } catch (e) {}
+        })();
+
         window.addEventListener('nw:storage-change', syncThemeFromStorage);
         window.addEventListener('nw:storage-change', syncAppIconFromStorage);
         window.addEventListener('nw:storage-change', syncUpdatableBadge);

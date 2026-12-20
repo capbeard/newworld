@@ -1,13 +1,127 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T00:56:13.267Z",
+  "updatedAt": "2026-12-20T03:37:33.992Z",
   "sourceId": "src-36kr",
   "items": [
+    {
+      "id": "src-36kr-ff084486131d",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 1,
+      "title": "苹果CEO特努斯：不会急于调整战略 iPhone的发展远未到尽头",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4119938168344833?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 3100,
+      "publishedAt": "2026-12-20T03:37:40.506Z"
+    },
+    {
+      "id": "src-36kr-16e57500420a",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 2,
+      "title": "机构：中国AI核心产业规模将达2.1万亿元",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4119873021071363?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 3000,
+      "publishedAt": "2026-12-20T03:37:40.506Z"
+    },
+    {
+      "id": "src-36kr-7c4b8ff87e69",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 3,
+      "title": "比亚迪李云飞：Ti7将于明年2月中旬在澳洲上市",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4119870523330562?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 2900,
+      "publishedAt": "2026-12-20T03:37:40.506Z"
+    },
+    {
+      "id": "src-36kr-3e9bc1e0898a",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 4,
+      "title": "正牌官网也会藏“毒”？国家安全部提示",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4119863955738887?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 2800,
+      "publishedAt": "2026-12-20T03:37:40.506Z"
+    },
+    {
+      "id": "src-36kr-f84a0114ae46",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 5,
+      "title": "三次中止审核后植物医生撤回主板IPO申请，启动上市至今已近10年",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4119863084339456?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 2700,
+      "publishedAt": "2026-12-20T03:37:40.506Z"
+    },
+    {
+      "id": "src-36kr-221d8a154479",
+      "category": "news",
+      "sourceId": "src-36kr",
+      "rank": 6,
+      "title": "近一周76只个股获机构调研 机器人概念股、千亿市值AI硬件龙头均获调研",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-36kr",
+          "name": "36氪",
+          "url": "https://36kr.com/newsflashes/4119851931963392?f=rss"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/36kr.svg",
+      "sourceType": "hotrank",
+      "popularityScore": 2600,
+      "publishedAt": "2026-12-20T03:37:40.506Z"
+    },
     {
       "id": "src-36kr-2750a75db29f",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 1,
+      "rank": 7,
       "title": "美国在线券商罗宾汉将智能体交易功能接入ChatGPT、Grok等平台",
       "summary": "",
       "sources": [
@@ -19,14 +133,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 3000,
-      "publishedAt": "2026-12-20T00:56:18.342Z"
+      "popularityScore": 2400,
+      "publishedAt": "2026-12-20T03:37:40.506Z"
     },
     {
       "id": "src-36kr-43d32a5a4cab",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 2,
+      "rank": 8,
       "title": "Claude iOS应用部分用户无法通过苹果账号登录",
       "summary": "",
       "sources": [
@@ -38,14 +152,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2900,
-      "publishedAt": "2026-12-20T00:56:18.342Z"
+      "popularityScore": 2300,
+      "publishedAt": "2026-12-20T03:37:40.506Z"
     },
     {
       "id": "src-36kr-6c70baed3270",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 3,
+      "rank": 9,
       "title": "《复仇者联盟5》票房突破7亿",
       "summary": "",
       "sources": [
@@ -57,14 +171,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2800,
-      "publishedAt": "2026-12-20T00:56:18.342Z"
+      "popularityScore": 2200,
+      "publishedAt": "2026-12-20T03:37:40.506Z"
     },
     {
       "id": "src-36kr-cc6cd98ddaa5",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 4,
+      "rank": 10,
       "title": "国家级物流大数据平台“物流有数”发布",
       "summary": "",
       "sources": [
@@ -76,14 +190,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2700,
-      "publishedAt": "2026-12-20T00:56:18.342Z"
+      "popularityScore": 2100,
+      "publishedAt": "2026-12-20T03:37:40.506Z"
     },
     {
       "id": "src-36kr-e523e794eda6",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 5,
+      "rank": 11,
       "title": "本田在美国召回1634辆摩托车",
       "summary": "",
       "sources": [
@@ -95,14 +209,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2600,
-      "publishedAt": "2026-12-20T00:56:18.342Z"
+      "popularityScore": 2000,
+      "publishedAt": "2026-12-20T03:37:40.506Z"
     },
     {
       "id": "src-36kr-c95cc177fdef",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 6,
+      "rank": 12,
       "title": "贵州茅台：把市场稳定作为2027年工作的重中之重，保持渠道低库存、动销顺畅的良性态势",
       "summary": "",
       "sources": [
@@ -114,14 +228,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2500,
-      "publishedAt": "2026-12-20T00:56:18.342Z"
+      "popularityScore": 1900,
+      "publishedAt": "2026-12-20T03:37:40.506Z"
     },
     {
       "id": "src-36kr-c6bc7d816689",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 7,
+      "rank": 13,
       "title": "纳斯达克100指数年度调整下周一生效：Anthropic、通用汽车等5家公司获纳入",
       "summary": "",
       "sources": [
@@ -133,14 +247,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2400,
-      "publishedAt": "2026-12-20T00:56:18.342Z"
+      "popularityScore": 1800,
+      "publishedAt": "2026-12-20T03:37:40.506Z"
     },
     {
       "id": "src-36kr-9fbb3aa0705b",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 8,
+      "rank": 14,
       "title": "金饰克价微跌，周生生克价1110元",
       "summary": "",
       "sources": [
@@ -152,14 +266,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2300,
-      "publishedAt": "2026-12-20T00:56:18.342Z"
+      "popularityScore": 1700,
+      "publishedAt": "2026-12-20T03:37:40.506Z"
     },
     {
       "id": "src-36kr-893160bc857b",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 9,
+      "rank": 15,
       "title": "国家能源局：2026年11月份全社会用电量同比增长4.3%",
       "summary": "",
       "sources": [
@@ -171,14 +285,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2200,
-      "publishedAt": "2026-12-20T00:56:18.342Z"
+      "popularityScore": 1600,
+      "publishedAt": "2026-12-20T03:37:40.506Z"
     },
     {
       "id": "src-36kr-07ca531d937e",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 10,
+      "rank": 16,
       "title": "有意出售麦当劳中国部分股权？中信资本回应：不对市场传闻置评",
       "summary": "",
       "sources": [
@@ -190,14 +304,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2100,
-      "publishedAt": "2026-12-20T00:56:18.342Z"
+      "popularityScore": 1500,
+      "publishedAt": "2026-12-20T03:37:40.506Z"
     },
     {
       "id": "src-36kr-f7249debddf7",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 11,
+      "rank": 17,
       "title": "Prozo完成33亿印度卢比C轮融资",
       "summary": "",
       "sources": [
@@ -209,14 +323,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 2000,
-      "publishedAt": "2026-12-20T00:56:18.342Z"
+      "popularityScore": 1400,
+      "publishedAt": "2026-12-20T03:37:40.506Z"
     },
     {
       "id": "src-36kr-2b1fb9b0ce09",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 12,
+      "rank": 18,
       "title": "腾讯WorkBuddy内置模型已接入Qwen4-Max",
       "summary": "",
       "sources": [
@@ -228,14 +342,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 1900,
-      "publishedAt": "2026-12-20T00:56:18.342Z"
+      "popularityScore": 1300,
+      "publishedAt": "2026-12-20T03:37:40.506Z"
     },
     {
       "id": "src-36kr-b2fa09b4e9ba",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 13,
+      "rank": 19,
       "title": "追觅确认退出2027 CES",
       "summary": "",
       "sources": [
@@ -247,109 +361,14 @@
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
-      "popularityScore": 1800,
-      "publishedAt": "2026-12-20T00:56:18.342Z"
-    },
-    {
-      "id": "src-36kr-0a23b7b8e409",
-      "category": "news",
-      "sourceId": "src-36kr",
-      "rank": 14,
-      "title": "美韩同意继续磋商如何应对贸易逆差扩大",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-36kr",
-          "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4118672392392960?f=rss"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/36kr.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 1600,
-      "publishedAt": "2026-12-20T00:56:18.342Z"
-    },
-    {
-      "id": "src-36kr-dd8481da6d04",
-      "category": "news",
-      "sourceId": "src-36kr",
-      "rank": 15,
-      "title": "深圳召开全市金融系统工作会议",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-36kr",
-          "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4118671550500869?f=rss"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/36kr.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 1500,
-      "publishedAt": "2026-12-20T00:56:18.342Z"
-    },
-    {
-      "id": "src-36kr-d0714890e749",
-      "category": "news",
-      "sourceId": "src-36kr",
-      "rank": 16,
-      "title": "中核三门核电3号机组开始首次装料",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-36kr",
-          "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4118667659333634?f=rss"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/36kr.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 1400,
-      "publishedAt": "2026-12-20T00:56:18.342Z"
-    },
-    {
-      "id": "src-36kr-1aa2599ab299",
-      "category": "news",
-      "sourceId": "src-36kr",
-      "rank": 17,
-      "title": "韩国将把AI补贴与用户数量挂钩，三家企业角逐市场份额",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-36kr",
-          "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4118562511704065?f=rss"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/36kr.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 1300,
-      "publishedAt": "2026-12-20T00:56:18.342Z"
-    },
-    {
-      "id": "src-36kr-6cb3b4e197c0",
-      "category": "news",
-      "sourceId": "src-36kr",
-      "rank": 18,
-      "title": "2条上证REITs指数将于12月21日发布",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-36kr",
-          "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4118561371607303?f=rss"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/36kr.svg",
-      "sourceType": "hotrank",
       "popularityScore": 1200,
-      "publishedAt": "2026-12-20T00:56:18.342Z"
+      "publishedAt": "2026-12-20T03:37:40.506Z"
     },
     {
       "id": "src-36kr-665a902abc0f",
       "category": "news",
       "sourceId": "src-36kr",
-      "rank": 19,
+      "rank": 20,
       "title": "36氪首发丨这家“航天级硅光”企业获国资、航天科工系等近亿融资，连续建链超6000小时",
       "summary": "",
       "sources": [
@@ -362,26 +381,7 @@
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 1100,
-      "publishedAt": "2026-12-20T00:56:18.342Z"
-    },
-    {
-      "id": "src-36kr-c7e928ce979f",
-      "category": "news",
-      "sourceId": "src-36kr",
-      "rank": 20,
-      "title": "9点1氪丨民航局建议非必要不携带充电宝乘机；娃哈哈不少员工月薪只发四五百；获利5316万、罚没2.12亿，证监会巨额罚单落地",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-36kr",
-          "name": "36氪",
-          "url": "https://36kr.com/p/4118455825174793?f=rss"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/36kr.svg",
-      "sourceType": "hotrank",
-      "popularityScore": 1000,
-      "publishedAt": "2026-12-20T00:56:18.342Z"
+      "publishedAt": "2026-12-20T03:37:40.506Z"
     }
   ]
 }

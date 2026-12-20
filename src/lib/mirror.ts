@@ -1,5 +1,23 @@
-import type { SiteConfig, UserPrefs } from '@/types/contract';
+import type { MirrorSource, SiteConfig, UserPrefs } from '@/types/contract';
 import { isSafeHttpsUrl } from './url';
+
+export interface MirrorProbeResult {
+  id: string;
+  name: string;
+  prefix: string;
+  ok: boolean;
+  latencyMs: number | null;
+  error?: string;
+}
+
+export interface MirrorBenchmarkReport {
+  testedAt: number;
+  results: MirrorProbeResult[];
+  fastestId: string | null;
+}
+
+const MIRROR_PROBE_TARGET =
+  'https://raw.githubusercontent.com/capbeard/newworld/main/public/data/config/site.json';
 
 const GITHUB_DOWNLOAD_HOSTS = new Set([
   'github.com',
@@ -51,6 +69,85 @@ export function resolveMirrorConfig(
     enabled: false,
     label: '官方直连',
     prefix: ''
+  };
+}
+
+/**
+ * Benchmark built-in GitHub mirrors concurrently in the browser.
+ * Excludes failed/timeout/hijacked endpoints and picks the lowest-latency mirror.
+ */
+export async function benchmarkMirrors(
+  mirrors: MirrorSource[],
+  timeoutMs = 4500
+): Promise<MirrorBenchmarkReport> {
+  const validMirrors = mirrors.filter((m) => isSafeHttpsUrl(m.prefix));
+  const results = await Promise.all(
+    validMirrors.map(async (mirror): Promise<MirrorProbeResult> => {
+      const prefix = mirror.prefix.endsWith('/') ? mirror.prefix : `${mirror.prefix}/`;
+      const probeUrl = `${prefix}${MIRROR_PROBE_TARGET}?t=${Date.now()}`;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      try {
+        const res = await fetch(probeUrl, {
+          signal: controller.signal,
+          cache: 'no-store'
+        });
+        const latencyMs = Math.max(
+          1,
+          Math.round((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0)
+        );
+        if (!res.ok) {
+          return {
+            id: mirror.id,
+            name: mirror.name,
+            prefix,
+            ok: false,
+            latencyMs: null,
+            error: `HTTP ${res.status}`
+          };
+        }
+        const text = await res.text();
+        if (!text.includes('"appVersion"')) {
+          return {
+            id: mirror.id,
+            name: mirror.name,
+            prefix,
+            ok: false,
+            latencyMs: null,
+            error: '响应内容异常'
+          };
+        }
+        return {
+          id: mirror.id,
+          name: mirror.name,
+          prefix,
+          ok: true,
+          latencyMs
+        };
+      } catch (err) {
+        return {
+          id: mirror.id,
+          name: mirror.name,
+          prefix,
+          ok: false,
+          latencyMs: null,
+          error: err instanceof DOMException && err.name === 'AbortError' ? '超时' : '不可达'
+        };
+      } finally {
+        clearTimeout(timer);
+      }
+    })
+  );
+
+  const sortedWorking = results
+    .filter((r) => r.ok && typeof r.latencyMs === 'number')
+    .sort((a, b) => (a.latencyMs ?? 99999) - (b.latencyMs ?? 99999));
+
+  return {
+    testedAt: Date.now(),
+    results,
+    fastestId: sortedWorking[0]?.id ?? null
   };
 }
 

@@ -14,17 +14,17 @@
   config/
     site.json                # 开源解耦配置（品牌、站长展示名、版本、镜像列表、标准入口）
   feed/
-    latest.json              # 发现页默认 5 个软件/工具源热榜与快讯
-    sources.json             # 发现页完整 14 个中文来源目录清单（5 默认 + 9 可选扩展）
+    latest.json              # 发现页默认 4 个软件/工具源（跨源去重、时间混排，已移除吾爱破解）
+    sources.json             # 发现页完整来源目录清单（4 默认 + 11 可选扩展）
     extra/
       <sourceId>.json        # 按源分片的可选中文科技源数据（开启后按需懒加载）
     archive/
       YYYY-MM.json           # 按月归档
   apps/
-    ios.json                 # iOS 应用索引
-    android.json             # 安卓应用索引（闭环段起用，只收高星热门）
-    enhancements.json        # 功能增强模块（开源明文签到/去广告/网络优化）
-    docker.json              # 私服容器索引（GitHub + Docker Hub 双榜、精选、6 用途）
+    ios.json                 # iOS 应用索引（含 author / repoUrl / releaseNotes）
+    android.json             # 安卓应用索引（含 author / repoUrl / releaseNotes，只收高星热门）
+    iosawj.json              # 预置 t.me/iOSAWJ 软件帖只读索引（无直链/无下载）
+    docker.json              # 私服容器索引（含 author / releaseNotes / releasePublishedAt，按拉取排序）
 ```
 
 ### 2. 构建期静态内容（Markdown）
@@ -114,9 +114,12 @@ src/content/guides/<slug>.md
 | `canonicalId` | `string` | 是 | 统一标识 |
 | `platform` | `"ios" \| "android" \| "windows" \| "macos"` | 是 | 所属平台 |
 | `name` | `string` | 是 | 应用名 |
+| `author` | `string` | 否 | 作者 / 仓库 owner（内置由 GitHub 推导；AltSource `developerName` / F-Droid `authorName`；无则留空） |
+| `repoUrl` | `string` | 否 | 官方仓库 `https:` 地址（点图标跳转；无则不可点） |
 | `bundleId` | `string` | 否 | iOS Bundle ID 或安卓 Package Name |
 | `iconUrl` | `string` | 否 | 图标直链 |
 | `summary` | `string` | 是 | 一句话大白话简介 |
+| `releaseNotes` | `string` | 否 | 当前版本更新说明（GitHub Release `body` / AltSource `versionDescription` / F-Droid `whatsNew`） |
 | `category` | `"media" \| "tool" \| "proxy" \| "game" \| "other"` | 是 | 分类（前端与管线配合关键词归类，避免全为 `other`） |
 | `featured` | `boolean` | 是 | 是否进入 `{curatorName} 精选`（仅 iOS 人工亲测启用；安卓端必须为 `false`） |
 | `isOfficial` | `boolean` | 否 | 是否显示「官方」客观徽章（仅当确认来自官方发布时置 `true`；不自行给 LCSign 标官方） |
@@ -166,6 +169,7 @@ src/content/guides/<slug>.md
 | `canonicalId` | `string` | 是 | `docker:<slug>` |
 | `id` | `string` | 是 | 原始 slug |
 | `name` | `string` | 是 | 项目名称 |
+| `author` | `string` | 否 | 仓库 owner（由 `githubRepo` 推导；无则留空） |
 | `summary` | `string` | 是 | 一句话用途 |
 | `useCases` | `UseCaseId[]` | 是 | 所属用途分类（至少 1 项，支持多选） |
 | `difficulty` | `1 \| 2 \| 3` | 是 | 1 入门 / 2 进阶 / 3 硬核 |
@@ -173,10 +177,12 @@ src/content/guides/<slug>.md
 | `githubRepo` / `repoUrl` | `string` | 否 | GitHub 仓库地址 |
 | `githubStars` | `number` | 否 | GitHub 星标数 |
 | `dockerImage` | `string` | 否 | Docker Hub 镜像名（如 `emby/embyserver`） |
-| `dockerPulls` | `number` | 否 | Docker Hub 总拉取量（整数） |
+| `dockerPulls` | `number` | 否 | Docker Hub 总拉取量（整数；无数据时省略，前端显示 `—` 不冒充 `0`） |
 | `isOfficialImage` | `boolean` | 否 | 是否 Docker 官方镜像（展示官方徽章） |
-| `latestVersion` | `string` | 否 | 最新稳定版本标签 |
-| `updatedAt` | `string` | 否 | 最近更新时间 |
+| `latestVersion` | `string` | 否 | 最新稳定版本标签（每轮管线强制刷新） |
+| `releaseNotes` | `string` | 否 | 最新 Release 更新说明 |
+| `releasePublishedAt` | `string` | 否 | 最新 Release 发布时间（ISO 8601 UTC，不用仓库 `pushedAt`） |
+| `updatedAt` | `string` | 否 | 最近更新时间（优先等于 `releasePublishedAt`） |
 | `hardware` | `string` | 否 | 硬件建议 |
 | `compose` | `string` | 否 | 可一键复制的 Compose 片段 |
 | `aiPrompt` | `string` | 是 | AI 一句话部署提示词 |
@@ -187,9 +193,9 @@ src/content/guides/<slug>.md
 
 ## 八、前端本地存储与导入导出（`version: 3`，向下兼容 v1/v2）
 
-存储键：`nw:favorites:v3`、`nw:prefs:v3`、`nw:custom-sources:v3`（首次读取自动迁移 v2 数据）。
+存储键：`nw:favorites:v3`、`nw:prefs:v3`、`nw:custom-sources:v3`、`nw:hidden-feed:v1`（首次读取自动迁移 v2 数据；`nw:custom-sources:v3` 自动过滤遗留 TG 频道项）。
 
-- `CustomSource`：`{ id, name, url, kind: "altsource" | "telegram" | "fdroid" | "newworld", platform: "ios" | "android", addedAt }`
+- `CustomSource`：`{ id, name, url, kind: "altsource" | "fdroid" | "newworld", platform: "ios" | "android", addedAt }`（已移除自填 TG 频道）
 - `FavoriteRecord`：`{ canonicalId, type: "app" | "docker" | "enhancement" | "feed" | "guide", starred: boolean, savedAt, downloadedVersion?, downloadedAt?, snapshot: { title, summary, category, url?, keyPoints?, background?, sourceName?, publishedAt?, feedId? } }`
-- `UserPrefs`：`{ theme, platform: "ios" | "android" | "windows" | "macos", onboarding: { appsIos, appsAndroid, selfhost }, mirror: { enabled, activeMirrorId, customPrefix }, telegramOverride?: { channelUrl, feedbackUrl }, botRemindersEnabled: boolean }`
+- `UserPrefs`：`{ theme, platform: "ios" | "android" | "windows" | "macos", onboarding: { appsIos, appsAndroid, selfhost }, mirror: { enabled, mode?: "auto" | "manual", activeMirrorId, customPrefix }, telegramOverride?: { channelUrl, feedbackUrl }, enabledFeedSources?, botRemindersEnabled: boolean }`
 - `syncMeta`（仅预留，三段内不实现云同步，绝不导出任何 WebDAV 密码或 Token）：`{ provider: "none" | "gist" | "webdav", lastSyncedAt: string | null }`

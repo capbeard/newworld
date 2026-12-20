@@ -44,9 +44,12 @@ async function main() {
     }
   }
 
-  // Enrich latestVersion via release endpoint when GITHUB_TOKEN is present or for top missing entries
+  // Always refresh latest Release tag/body/publishedAt (all 59 with GITHUB_TOKEN in CI;
+  // locally without token refresh up to 18 items prioritizing missing releasePublishedAt/releaseNotes).
   const hasToken = Boolean(process.env.GITHUB_TOKEN);
+  const maxLocalRel = 18;
   let relCalls = 0;
+  let relRefreshed = 0;
 
   const nextItems = [];
   let ghSynced = 0;
@@ -58,10 +61,22 @@ async function main() {
     const hub = hubMap.get(spec.canonicalId);
 
     let latestVersion = prev.latestVersion;
-    if (!latestVersion && spec.githubOwnerRepo && (hasToken || relCalls < 12)) {
+    let releasePublishedAt = prev.releasePublishedAt;
+    let releaseNotes = prev.releaseNotes;
+    const shouldFetchRel =
+      Boolean(spec.githubOwnerRepo) &&
+      (hasToken ||
+        ((!prev.releasePublishedAt || !prev.releaseNotes) && relCalls < maxLocalRel));
+
+    if (shouldFetchRel) {
       const rel = await fetchGitHubLatestReleaseOnly(spec.githubOwnerRepo);
       relCalls += 1;
-      if (rel?.latestVersion) latestVersion = rel.latestVersion;
+      if (rel) {
+        if (rel.latestVersion) latestVersion = rel.latestVersion;
+        if (rel.publishedAt) releasePublishedAt = rel.publishedAt;
+        if (rel.releaseNotes) releaseNotes = rel.releaseNotes;
+        relRefreshed += 1;
+      }
     }
 
     const stars = typeof gh?.stars === 'number'
@@ -69,9 +84,9 @@ async function main() {
       : typeof prev.githubStars === 'number'
         ? prev.githubStars
         : undefined;
-    const pulls = typeof hub?.pulls === 'number'
+    const pulls = typeof hub?.pulls === 'number' && hub.pulls > 0
       ? hub.pulls
-      : typeof prev.dockerPulls === 'number'
+      : typeof prev.dockerPulls === 'number' && prev.dockerPulls > 0
         ? prev.dockerPulls
         : undefined;
     const imageSizeBytes = typeof hub?.imageSizeBytes === 'number' && hub.imageSizeBytes > 0
@@ -84,11 +99,16 @@ async function main() {
     if (typeof pulls === 'number') hubSynced += 1;
 
     const repoUrl = gh?.htmlUrl || spec.githubRepo || prev.githubRepo || prev.repoUrl || (spec.githubOwnerRepo ? `https://github.com/${spec.githubOwnerRepo}` : undefined);
+    const author =
+      typeof spec.githubOwnerRepo === 'string' && spec.githubOwnerRepo.includes('/')
+        ? spec.githubOwnerRepo.split('/')[0].trim()
+        : undefined;
 
     nextItems.push({
       canonicalId: spec.canonicalId,
       id: spec.id,
       name: stripEmoji(spec.name),
+      ...(author ? { author } : {}),
       summary: stripEmoji(spec.summary),
       useCases: spec.useCases,
       difficulty: spec.difficulty,
@@ -105,12 +125,14 @@ async function main() {
             ? hub.isOfficialImage
             : Boolean(prev.isOfficialImage),
       ...(latestVersion ? { latestVersion } : {}),
+      ...(releaseNotes ? { releaseNotes } : {}),
+      ...(releasePublishedAt ? { releasePublishedAt } : {}),
       hardware: stripEmoji(spec.hardware),
       ...(spec.compose ? { compose: spec.compose } : {}),
       aiPrompt: stripEmoji(spec.aiPrompt),
       pitfalls: Array.isArray(spec.pitfalls) ? spec.pitfalls.map((p) => stripEmoji(p)) : [],
       guideSlugs: spec.guideSlugs,
-      updatedAt: gh?.pushedAt || hub?.updatedAt || prev.updatedAt || nowIso
+      ...(releasePublishedAt ? { updatedAt: releasePublishedAt } : {})
     });
   }
 
@@ -123,7 +145,7 @@ async function main() {
   await writeJsonPretty(targetAppsDocker, payload);
 
   console.log(
-    `[sync-docker] wrote ${nextItems.length} containers (GitHub stars synced: ${ghSynced}, Docker Hub pulls synced: ${hubSynced})`
+    `[sync-docker] wrote ${nextItems.length} containers (GitHub stars synced: ${ghSynced}, Docker Hub pulls synced: ${hubSynced}, releases refreshed: ${relRefreshed}/${relCalls})`
   );
 }
 

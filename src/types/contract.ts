@@ -166,9 +166,12 @@ export interface AppEntry {
   canonicalId: string;
   platform: Platform;
   name: string;
+  author?: string;
+  repoUrl?: string;
   bundleId?: string;
   iconUrl?: string;
   summary: string;
+  releaseNotes?: string;
   category: AppCategory;
   featured: boolean;
   isOfficial?: boolean;
@@ -180,6 +183,23 @@ export interface AppEntry {
   requiresComputer?: boolean;
   guideSlug?: string;
   channels: Channel[];
+}
+
+export interface IosAwjPost {
+  id: string;
+  title: string;
+  publishedAt: string;
+  url: string;
+}
+
+export interface IosAwjResponse {
+  version: number;
+  updatedAt: string;
+  channelName: string;
+  channelUrl: string;
+  previewAvailable: boolean;
+  statusMessage?: string;
+  items: IosAwjPost[];
 }
 
 export interface AppsResponse {
@@ -213,6 +233,7 @@ export interface DockerProject {
   canonicalId: string;
   id: string;
   name: string;
+  author?: string;
   summary: string;
   useCases: UseCaseId[];
   difficulty: 1 | 2 | 3;
@@ -225,6 +246,8 @@ export interface DockerProject {
   imageSizeBytes?: number;
   isOfficialImage?: boolean;
   latestVersion?: string;
+  releaseNotes?: string;
+  releasePublishedAt?: string;
   hardware?: string;
   compose?: string;
   aiPrompt: string;
@@ -292,6 +315,7 @@ export interface UserPrefs {
   };
   mirror: {
     enabled: boolean;
+    mode?: 'auto' | 'manual';
     activeMirrorId: string;
     customPrefix: string;
   };
