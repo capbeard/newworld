@@ -43,8 +43,13 @@ async function main() {
     const ghRepo = ghBatch.get(String(spec.githubOwnerRepo || '').toLowerCase());
 
     let rel = null;
+    const bilingualStale =
+      /English\s*\|\s*简体中文|^\s*#{1,3}\s*English\b|###\s*English\s*\/|\*\*目录\s*\/\s*Contents\*\*/im.test(
+        String(prev.releaseNotes || '')
+      );
     const needRelease =
       hasToken ||
+      bilingualStale ||
       ((!prev.latestVersion || !prevChannel?.sizeBytes || !prev.releaseNotes) &&
         releaseCalls < maxLocalReleaseCalls);
     if (spec.githubOwnerRepo && needRelease) {

@@ -16,7 +16,6 @@ export const STORAGE_KEYS = {
   favorites: 'nw:favorites:v3',
   prefs: 'nw:prefs:v3',
   customSources: 'nw:custom-sources:v3',
-  hiddenFeed: 'nw:hidden-feed:v1',
   legacyFavoritesV2: 'nw:favorites:v2',
   legacyPrefsV2: 'nw:prefs:v2',
   legacyCustomSourcesV2: 'nw:custom-sources:v2'
@@ -424,17 +423,16 @@ export function getPrefs(): UserPrefs {
   };
 
   const appIcon: AppIconTheme = raw.appIcon === 'piggy' ? 'piggy' : 'pro';
-  const enabledFeedSources =
-    raw.feedSourcesVersion === 4 && Array.isArray(raw.enabledFeedSources)
-      ? [
-          ...new Set(
-            raw.enabledFeedSources
-              .filter((s): s is string => typeof s === 'string')
-              .map((s) => s.trim())
-              .filter((s) => /^[a-z0-9-]+$/i.test(s))
-          )
-        ]
-      : undefined;
+  const enabledFeedSources = Array.isArray(raw.enabledFeedSources)
+    ? [
+        ...new Set(
+          raw.enabledFeedSources
+            .filter((s): s is string => typeof s === 'string')
+            .map((s) => s.trim())
+            .filter((s) => /^[a-z0-9-]+$/i.test(s))
+        )
+      ]
+    : undefined;
 
   return {
     theme,
@@ -549,15 +547,32 @@ function isTelegramUrl(rawUrl: string): boolean {
 }
 
 export function getCustomSources(): CustomSource[] {
-  let raw = readJson<unknown>(STORAGE_KEYS.customSources, null);
+  const storedV3 = readJson<unknown>(STORAGE_KEYS.customSources, null);
+  let raw = storedV3;
   if (!Array.isArray(raw)) {
     const legacy = readJson<unknown>(STORAGE_KEYS.legacyCustomSourcesV2, []);
     raw = Array.isArray(legacy) ? legacy : [];
   }
   if (!Array.isArray(raw)) return [];
-  return raw
+  const cleaned = raw
     .map(normalizeCustomSource)
     .filter((item): item is CustomSource => item !== null && !isTelegramUrl(item.url));
+  // Proactively purge any legacy Telegram channel entries saved in localStorage
+  if (isBrowser() && Array.isArray(storedV3)) {
+    const hasLegacyTg = storedV3.some((entry) => {
+      if (!entry || typeof entry !== 'object') return false;
+      const obj = entry as Record<string, unknown>;
+      return obj.kind === 'telegram' || (typeof obj.url === 'string' && isTelegramUrl(obj.url));
+    });
+    if (hasLegacyTg) {
+      try {
+        window.localStorage.setItem(STORAGE_KEYS.customSources, JSON.stringify(cleaned));
+      } catch {
+        // Ignore quota errors gracefully
+      }
+    }
+  }
+  return cleaned;
 }
 
 export function addCustomSource(
@@ -610,38 +625,6 @@ export function updateCustomSourceName(id: string, name: string): void {
 export function removeCustomSource(id: string): void {
   const next = getCustomSources().filter((s) => s.id !== id);
   writeJson(STORAGE_KEYS.customSources, next);
-}
-
-export function getHiddenFeedIds(): string[] {
-  const raw = readJson<unknown>(STORAGE_KEYS.hiddenFeed, []);
-  if (!Array.isArray(raw)) return [];
-  return raw.filter((id): id is string => typeof id === 'string' && id.trim().length > 0);
-}
-
-export function hideFeedItem(id: string, titleFingerprint?: string): string[] {
-  const keysToAdd: string[] = [];
-  const cleanId = id.trim();
-  if (cleanId) keysToAdd.push(cleanId);
-  const cleanTitle = (titleFingerprint || '').trim();
-  if (cleanTitle) keysToAdd.push(`title:${cleanTitle}`);
-  if (keysToAdd.length === 0) return getHiddenFeedIds();
-  const prev = getHiddenFeedIds().filter((x) => !keysToAdd.includes(x));
-  const next = [...keysToAdd, ...prev].slice(0, 600);
-  writeJson(STORAGE_KEYS.hiddenFeed, next);
-  return next;
-}
-
-export function unhideFeedItem(id: string, titleFingerprint?: string): string[] {
-  const removeSet = new Set<string>([id.trim()]);
-  const cleanTitle = (titleFingerprint || '').trim();
-  if (cleanTitle) removeSet.add(`title:${cleanTitle}`);
-  const next = getHiddenFeedIds().filter((x) => !removeSet.has(x));
-  writeJson(STORAGE_KEYS.hiddenFeed, next);
-  return next;
-}
-
-export function clearHiddenFeedIds(): void {
-  writeJson(STORAGE_KEYS.hiddenFeed, []);
 }
 
 export function exportBackupJson(): ExportPayloadV3 {

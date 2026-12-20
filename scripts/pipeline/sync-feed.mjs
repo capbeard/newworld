@@ -67,8 +67,15 @@ function cleanHtmlText(html) {
 }
 
 function hasBlockedKeyword(text, keywords) {
-  const lower = String(text || '').toLowerCase();
-  return keywords.some((kw) => kw && lower.includes(String(kw).toLowerCase()));
+  const normalized = String(text || '')
+    // Strip benign ad-blocking feature descriptions before checking bare "广告"
+    // so tools like "无广告播放 / 跳过视频广告" aren't false-positively dropped.
+    .replace(
+      /(?:无|免|屏蔽|拦截|过滤|跳过|去除|去掉|没有|不含|告别|远离|自动跳过)(?:开屏|弹窗|贴片|视频|网页|应用内|内嵌|所有|一切)?广告(?!版)/gi,
+      ' '
+    )
+    .toLowerCase();
+  return keywords.some((kw) => kw && normalized.includes(String(kw).toLowerCase()));
 }
 
 function parseViewsCount(raw) {
@@ -220,14 +227,16 @@ function extractTelegramAvatar(html, fallbackAvatar) {
 }
 
 async function fetchTelegramSource(srcCfg, excludeKeywords, cachedItems) {
-  const html = await fetchTextSafe(`https://t.me/s/${srcCfg.handle}`);
-  const resolvedAvatar = extractTelegramAvatar(html, srcCfg.avatarUrl);
   const limit = typeof srcCfg.limit === 'number' ? srcCfg.limit : 20;
   const minViews = typeof srcCfg.minViews === 'number' ? srcCfg.minViews : 0;
   const rawItems = [];
+  const seenPostIds = new Set();
+  let resolvedAvatar;
 
-  if (html) {
-    const blocks = html.split('<div class="tgme_widget_message_wrap');
+  const parsePageHtml = (pageHtml) => {
+    let minPostId = Infinity;
+    if (!pageHtml) return minPostId;
+    const blocks = pageHtml.split('<div class="tgme_widget_message_wrap');
     for (const block of blocks.slice(1)) {
       const postMatch = block.match(/data-post="([^"]+)"/);
       const timeMatch = block.match(/<time[^>]+datetime="([^"]+)"/);
@@ -235,12 +244,21 @@ async function fetchTelegramSource(srcCfg, excludeKeywords, cachedItems) {
       const textMatch = block.match(
         /<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/
       );
-      if (!postMatch || !textMatch) continue;
+      if (!postMatch) continue;
+      const postPath = postMatch[1];
+      const numMatch = postPath.match(/\/(\d+)$/);
+      if (numMatch) {
+        const n = Number(numMatch[1]);
+        if (Number.isFinite(n) && n > 0 && n < minPostId) minPostId = n;
+      }
+      if (!textMatch) continue;
+      const itemId = `tg-${postPath.replace(/\//g, '-')}`;
+      if (seenPostIds.has(itemId)) continue;
+      seenPostIds.add(itemId);
 
       const views = parseViewsCount(viewsMatch?.[1] || '0');
       if (views > 0 && minViews > 0 && views < minViews) continue;
 
-      const postPath = postMatch[1];
       const postUrl = `https://t.me/${postPath}`;
       const plain = cleanHtmlText(textMatch[1]);
       if (plain.length < 18) continue;
@@ -256,7 +274,7 @@ async function fetchTelegramSource(srcCfg, excludeKeywords, cachedItems) {
       if (hasBinaryAttachment && totalCleanLen < 90) continue;
 
       rawItems.push({
-        id: `tg-${postPath.replace(/\//g, '-')}`,
+        id: itemId,
         category: 'news',
         sourceId: srcCfg.id,
         title,
@@ -270,6 +288,19 @@ async function fetchTelegramSource(srcCfg, excludeKeywords, cachedItems) {
         publishedAt: timeMatch?.[1] || new Date().toISOString()
       });
     }
+    return minPostId;
+  };
+
+  const firstHtml = await fetchTextSafe(`https://t.me/s/${srcCfg.handle}`);
+  resolvedAvatar = extractTelegramAvatar(firstHtml, srcCfg.avatarUrl);
+  const firstMinId = parsePageHtml(firstHtml);
+
+  // Fallback pagination: if first page yields too few clean posts (e.g. high ad ratio on TG),
+  // fetch 1 older page (?before=<minPostId>) so curated channels reliably meet their quota.
+  const targetMin = Math.min(limit, 14);
+  if (rawItems.length < targetMin && Number.isFinite(firstMinId) && firstMinId > 1) {
+    const olderHtml = await fetchTextSafe(`https://t.me/s/${srcCfg.handle}?before=${firstMinId}`);
+    parsePageHtml(olderHtml);
   }
 
   // Live freshly parsed items ALWAYS overwrite cached items with the same id
@@ -610,7 +641,7 @@ const PURE_AD_ONLY_KEYWORDS = [
   '成人AV', '成人影片', '去马赛克', '番号', 'AV封面', '女优', '色情', '黄网',
   '里番', '福利姬', '萝莉', '幼女', '偷拍', '约炮', '嫖娼', '无码', '涩图',
   '瑟图', '黄片', '三级片', '乱伦', '嫩模', '少妇', '人妻', '外围', '福利群',
-  '小姐姐', '抽奖活动', '福利活动', '月卡注册码', '兑换码'
+  '小姐姐', '抽奖', '抽奖活动', '看球直播', '月卡注册码', '兑换码'
 ];
 
 async function main() {

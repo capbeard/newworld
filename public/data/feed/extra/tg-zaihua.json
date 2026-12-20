@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T04:50:11.156Z",
+  "updatedAt": "2026-12-20T05:24:59.219Z",
   "sourceId": "tg-zaihua",
   "items": [
     {
@@ -40,11 +40,32 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 18700,
-      "heatLabel": "18.7K",
-      "popularityScore": 18700,
+      "views": 18800,
+      "heatLabel": "18.8K",
+      "popularityScore": 18800,
       "publishedAt": "2026-12-19T06:32:18+00:00",
       "rank": 2
+    },
+    {
+      "id": "tg-zaihuapd-45882",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "三部门联合调查组发布“尊界 V800 事件”调查结果：制动踏板“结构强度设计”存在问题，江淮将依法召回 今天，工业和信息化部、中央网信办、市场监管总局联合成立的调查组公布了“尊界 V800 事件”的调查结果。结果显示，制动踏板“结构强度设计”存在问题，是导致此次断裂的原因。 江淮汽车已对相关制动踏板总成支架进行了设计改进和试验验证，制定了尊界V800等车型召回方案，将履行召回法定义务。 人民日报 更新：江淮汽车称诚恳接受调查结论，立即启动召回工作。",
+      "summary": "",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45882"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceType": "telegram",
+      "views": 18300,
+      "heatLabel": "18.3K",
+      "popularityScore": 18300,
+      "publishedAt": "2026-12-19T09:00:17+00:00",
+      "rank": 3
     },
     {
       "id": "tg-zaihuapd-45872",
@@ -65,27 +86,6 @@
       "heatLabel": "18.3K",
       "popularityScore": 18300,
       "publishedAt": "2026-12-19T01:10:33+00:00",
-      "rank": 3
-    },
-    {
-      "id": "tg-zaihuapd-45882",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "三部门联合调查组发布“尊界 V800 事件”调查结果：制动踏板“结构强度设计”存在问题，江淮将依法召回 今天，工业和信息化部、中央网信办、市场监管总局联合成立的调查组公布了“尊界 V800 事件”的调查结果。结果显示，制动踏板“结构强度设计”存在问题，是导致此次断裂的原因。 江淮汽车已对相关制动踏板总成支架进行了设计改进和试验验证，制定了尊界V800等车型召回方案，将履行召回法定义务。 人民日报 更新：江淮汽车称诚恳接受调查结论，立即启动召回工作。",
-      "summary": "",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45882"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
-      "sourceType": "telegram",
-      "views": 18100,
-      "heatLabel": "18.1K",
-      "popularityScore": 18100,
-      "publishedAt": "2026-12-19T09:00:17+00:00",
       "rank": 4
     },
     {
@@ -111,27 +111,6 @@
       "rank": 5
     },
     {
-      "id": "tg-zaihuapd-45869",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "LongCat-2.5 发布：1.6 万亿参数原生多模态模型 LongCat 团队发布 LongCat-2.5，面向长程 agent 任务的原生多模态模型，总参数 1.6 万亿、每 token 激活约 480 亿，在 LongCat-2.0 基础上强化视觉理解与 agentic coding。 模型把视觉信号编码为多级离散 token，与文本统一处理，可完成视觉编程等任务。官网已可试用并接入 API，GitHub 与 HuggingFace 版本尚未开放。 LongCat",
-      "summary": "",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45869"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
-      "sourceType": "telegram",
-      "views": 17800,
-      "heatLabel": "17.8K",
-      "popularityScore": 17800,
-      "publishedAt": "2026-12-18T17:04:15+00:00",
-      "rank": 6
-    },
-    {
       "id": "tg-zaihuapd-45880",
       "category": "news",
       "sourceId": "tg-zaihua",
@@ -147,11 +126,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 17500,
-      "heatLabel": "17.5K",
-      "popularityScore": 17500,
+      "views": 17600,
+      "heatLabel": "17.6K",
+      "popularityScore": 17600,
       "publishedAt": "2026-12-19T06:25:29+00:00",
-      "rank": 7
+      "rank": 6
     },
     {
       "id": "tg-zaihuapd-45879",
@@ -169,11 +148,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 17300,
-      "heatLabel": "17.3K",
-      "popularityScore": 17300,
+      "views": 17400,
+      "heatLabel": "17.4K",
+      "popularityScore": 17400,
       "publishedAt": "2026-12-19T05:44:48+00:00",
-      "rank": 8
+      "rank": 7
     },
     {
       "id": "tg-zaihuapd-45885",
@@ -191,11 +170,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 17100,
-      "heatLabel": "17.1K",
-      "popularityScore": 17100,
+      "views": 17200,
+      "heatLabel": "17.2K",
+      "popularityScore": 17200,
       "publishedAt": "2026-12-19T11:44:57+00:00",
-      "rank": 9
+      "rank": 8
     },
     {
       "id": "tg-zaihuapd-45878",
@@ -213,11 +192,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 17100,
-      "heatLabel": "17.1K",
-      "popularityScore": 17100,
+      "views": 17200,
+      "heatLabel": "17.2K",
+      "popularityScore": 17200,
       "publishedAt": "2026-12-19T05:34:55+00:00",
-      "rank": 10
+      "rank": 9
     },
     {
       "id": "tg-zaihuapd-45875",
@@ -235,11 +214,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 17100,
-      "heatLabel": "17.1K",
-      "popularityScore": 17100,
+      "views": 17200,
+      "heatLabel": "17.2K",
+      "popularityScore": 17200,
       "publishedAt": "2026-12-19T03:34:02+00:00",
-      "rank": 11
+      "rank": 10
     },
     {
       "id": "tg-zaihuapd-45877",
@@ -257,11 +236,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 16900,
-      "heatLabel": "16.9K",
-      "popularityScore": 16900,
+      "views": 17000,
+      "heatLabel": "17K",
+      "popularityScore": 17000,
       "publishedAt": "2026-12-19T05:03:55+00:00",
-      "rank": 12
+      "rank": 11
     },
     {
       "id": "tg-zaihuapd-45876",
@@ -279,11 +258,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 16900,
-      "heatLabel": "16.9K",
-      "popularityScore": 16900,
+      "views": 17000,
+      "heatLabel": "17K",
+      "popularityScore": 17000,
       "publishedAt": "2026-12-19T04:18:55+00:00",
-      "rank": 13
+      "rank": 12
     },
     {
       "id": "tg-zaihuapd-45883",
@@ -301,11 +280,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 16400,
-      "heatLabel": "16.4K",
-      "popularityScore": 16400,
+      "views": 16500,
+      "heatLabel": "16.5K",
+      "popularityScore": 16500,
       "publishedAt": "2026-12-19T10:20:56+00:00",
-      "rank": 14
+      "rank": 13
     },
     {
       "id": "tg-zaihuapd-45888",
@@ -322,10 +301,32 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 16100,
-      "heatLabel": "16.1K",
-      "popularityScore": 16100,
+      "views": 16400,
+      "heatLabel": "16.4K",
+      "popularityScore": 16400,
       "publishedAt": "2026-12-19T14:51:06+00:00",
+      "rank": 14
+    },
+    {
+      "id": "tg-zaihuapd-45887",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "俄罗斯计划投入 590 亿卢布封堵 VPN 俄罗斯通信监管机构 Roskomnadzor 计划未来五年投入 590 亿卢布（约合人民币 45 亿）加强其网络流量过滤能力",
+      "summary": "这笔资金将用于升级过滤互联网流量的硬件，以及封堵或减慢特定资源的网速。俄罗斯在 2019 年通过了一项法律，允许完全切断与国际互联网的连接。俄罗斯声称此举旨在维护其互联网主权。在入侵乌克兰之后，俄罗斯屏蔽了多个外国社交媒体，迫使外国互联网公司退出，虽然很多服务仍然可通过 VPN ",
+      "detail": "这笔资金将用于升级过滤互联网流量的硬件，以及封堵或减慢特定资源的网速。俄罗斯在 2019 年通过了一项法律，允许完全切断与国际互联网的连接。俄罗斯声称此举旨在维护其互联网主权。在入侵乌克兰之后，俄罗斯屏蔽了多个外国社交媒体，迫使外国互联网公司退出，虽然很多服务仍然可通过 VPN 访问。网络过滤系统在升级之后将能更好的限制 VPN。Roskomnadzor…",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45887"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceType": "telegram",
+      "views": 16300,
+      "heatLabel": "16.3K",
+      "popularityScore": 16300,
+      "publishedAt": "2026-12-19T14:17:54+00:00",
       "rank": 15
     },
     {
@@ -344,33 +345,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 16100,
-      "heatLabel": "16.1K",
-      "popularityScore": 16100,
+      "views": 16300,
+      "heatLabel": "16.3K",
+      "popularityScore": 16300,
       "publishedAt": "2026-12-19T13:16:42+00:00",
       "rank": 16
-    },
-    {
-      "id": "tg-zaihuapd-45887",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "俄罗斯计划投入 590 亿卢布封堵 VPN 俄罗斯通信监管机构 Roskomnadzor 计划未来五年投入 590 亿卢布（约合人民币 45 亿）加强其网络流量过滤能力",
-      "summary": "这笔资金将用于升级过滤互联网流量的硬件，以及封堵或减慢特定资源的网速。俄罗斯在 2019 年通过了一项法律，允许完全切断与国际互联网的连接。俄罗斯声称此举旨在维护其互联网主权。在入侵乌克兰之后，俄罗斯屏蔽了多个外国社交媒体，迫使外国互联网公司退出，虽然很多服务仍然可通过 VPN ",
-      "detail": "这笔资金将用于升级过滤互联网流量的硬件，以及封堵或减慢特定资源的网速。俄罗斯在 2019 年通过了一项法律，允许完全切断与国际互联网的连接。俄罗斯声称此举旨在维护其互联网主权。在入侵乌克兰之后，俄罗斯屏蔽了多个外国社交媒体，迫使外国互联网公司退出，虽然很多服务仍然可通过 VPN 访问。网络过滤系统在升级之后将能更好的限制 VPN。Roskomnadzor…",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45887"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
-      "sourceType": "telegram",
-      "views": 16000,
-      "heatLabel": "16K",
-      "popularityScore": 16000,
-      "publishedAt": "2026-12-19T14:17:54+00:00",
-      "rank": 17
     },
     {
       "id": "tg-zaihuapd-45890",
@@ -387,11 +366,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 10400,
-      "heatLabel": "10.4K",
-      "popularityScore": 10400,
+      "views": 11000,
+      "heatLabel": "11K",
+      "popularityScore": 11000,
       "publishedAt": "2026-12-20T00:01:47+00:00",
-      "rank": 18
+      "rank": 17
     },
     {
       "id": "tg-zaihuapd-45892",
@@ -409,11 +388,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 6770,
-      "heatLabel": "6.8K",
-      "popularityScore": 6770,
+      "views": 7830,
+      "heatLabel": "7.8K",
+      "popularityScore": 7830,
       "publishedAt": "2026-12-20T03:02:50+00:00",
-      "rank": 19
+      "rank": 18
     },
     {
       "id": "tg-zaihuapd-45893",
@@ -431,10 +410,32 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
       "sourceType": "telegram",
-      "views": 5040,
-      "heatLabel": "5K",
-      "popularityScore": 5040,
+      "views": 6280,
+      "heatLabel": "6.3K",
+      "popularityScore": 6280,
       "publishedAt": "2026-12-20T03:36:09+00:00",
+      "rank": 19
+    },
+    {
+      "id": "tg-zaihuapd-45894",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "苹果据称最快明年让 Siri 更像智能体 苹果据称最快明年推出更主动的 Siri，让它更像能替用户执行任务的智能体",
+      "summary": "彭博记者 Mark Gurman 在 Power On 中称，Siri 已在 iOS 27 实现个性化，但仍缺少主动代为操作的能力；苹果可能最早 2027 年让 Siri 朝智能体方向转变。 为此苹果也在改进内部流程：iOS 28 首个开发周期把常规的四周编码、四周整合，改为六周",
+      "detail": "彭博记者 Mark Gurman 在 Power On 中称，Siri 已在 iOS 27 实现个性化，但仍缺少主动代为操作的能力；苹果可能最早 2027 年让 Siri 朝智能体方向转变。 为此苹果也在改进内部流程：iOS 28 首个开发周期把常规的四周编码、四周整合，改为六周编码探索加两周收敛，给工程师更多时间创新。 9To5Mac",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45894"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/Hao7T3Ayd3zRlKhl3Nf48dNCkcdHMRsySqd_r32D6Xniisgp2EBLK93XE4SckVOvLYfE3f4w4n7V2g7bLn4p8HH2WaKr1j7-PCMOJ3IWCcIfekVSdh6rgiNjnc44FFYAeMVvZoqBBLHb-zMpi5JT0QxFIeO9rFceHuWmClsBZQKL7YTUY5-KCB7GvAAGae_d4ybs6BQgJVAqI1W86KEmY-TMy6ufkJ4QsgAN1WU_vkLDKKfBysyzK8t-I5KcpAH0SgZgPSNfCse9YiOlmg5R3lBwk1yCCspO8I7uzDtLEVllb3MKsQXewf0rMRbw6ktFW4-icnO1HqcIlMyq59hWoA.jpg",
+      "sourceType": "telegram",
+      "views": 4140,
+      "heatLabel": "4.1K",
+      "popularityScore": 4140,
+      "publishedAt": "2026-12-20T04:23:34+00:00",
       "rank": 20
     }
   ]

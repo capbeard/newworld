@@ -1,27 +1,35 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
-import {
-  ChevronDown,
-  ChevronUp,
-  ExternalLink,
-  Search,
-  Trash2
-} from 'lucide-react';
+import { ExternalLink, Search, Trash2 } from 'lucide-react';
 import {
   fetchAndroidApps,
   fetchDockerProjects,
   fetchFeedLatest,
-  fetchIosApps
+  fetchIosApps,
+  fetchSiteConfig
 } from '@/lib/data';
 import { compareVersions } from '@/lib/mirror';
-import { formatRelativeTime } from '@/lib/time';
-import { useSwipeTabs } from '@/lib/useSwipeTabs';
 import {
   STORAGE_CHANGE_EVENT,
+  getDefaultPrefs,
   getFavorites,
-  removeFavorite
+  getPrefs,
+  removeFavorite,
+  toggleFavorite
 } from '@/lib/storage';
+import { formatRelativeTime } from '@/lib/time';
+import { useSwipeTabs } from '@/lib/useSwipeTabs';
 import { sanitizeHttpsUrl } from '@/lib/url';
-import type { FavoriteRecord, FeedItem } from '@/types/contract';
+import type {
+  AppCategory,
+  AppEntry,
+  DockerProject,
+  FavoriteRecord,
+  FeedItem,
+  SiteConfig,
+  UserPrefs
+} from '@/types/contract';
+import AppCard from './apps/AppCard';
+import DockerCard from './selfhost/DockerCard';
 
 const ReviewFavoriteModal = lazy(() =>
   import('./me/MeModals').then((m) => ({ default: m.ReviewFavoriteModal }))
@@ -29,20 +37,68 @@ const ReviewFavoriteModal = lazy(() =>
 
 type FavFilter = 'all' | 'downloaded' | 'updatable';
 
+function isValidAppCategory(cat?: string): cat is AppCategory {
+  return (
+    cat === 'media' ||
+    cat === 'tool' ||
+    cat === 'proxy' ||
+    cat === 'game' ||
+    cat === 'other'
+  );
+}
+
+function buildFallbackAppEntry(fav: FavoriteRecord): AppEntry {
+  const platform: 'ios' | 'android' = fav.canonicalId.startsWith('android:')
+    ? 'android'
+    : 'ios';
+  const safeUrl = sanitizeHttpsUrl(fav.snapshot.url) || '';
+  const isIpa = /\.ipa($|\?)/i.test(safeUrl);
+  const isApk = /\.apk($|\?)/i.test(safeUrl);
+  const ghRepoMatch = safeUrl.match(/^https:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/i);
+  const owner = ghRepoMatch?.[1];
+  const repoUrl = ghRepoMatch ? `https://github.com/${ghRepoMatch[1]}/${ghRepoMatch[2]}` : undefined;
+
+  return {
+    canonicalId: fav.canonicalId,
+    platform,
+    name: fav.snapshot.title,
+    ...(owner ? { author: owner } : {}),
+    ...(repoUrl ? { repoUrl } : {}),
+    summary: fav.snapshot.summary || '来自自定义源或 GitHub 搜索的收藏应用。',
+    category: isValidAppCategory(fav.snapshot.category) ? fav.snapshot.category : 'other',
+    featured: false,
+    isOfficial: Boolean(repoUrl),
+    ...(fav.downloadedVersion ? { latestVersion: fav.downloadedVersion } : {}),
+    versionDate: fav.downloadedAt || fav.savedAt,
+    updatedAt: fav.downloadedAt || fav.savedAt,
+    channels: safeUrl
+      ? [
+          {
+            kind: repoUrl ? 'official' : 'altsource',
+            action: isIpa ? 'ipa' : isApk ? 'apk' : 'page',
+            label: repoUrl ? 'GitHub' : '收藏直链',
+            url: safeUrl,
+            ...(fav.downloadedVersion ? { version: fav.downloadedVersion } : {}),
+            releasedAt: fav.downloadedAt || fav.savedAt,
+            lastCheckedAt: fav.savedAt,
+            status: 'ok'
+          }
+        ]
+      : []
+  };
+}
+
 export default function FavoritesPanel() {
   const [favorites, setFavorites] = useState<FavoriteRecord[]>([]);
-  const [latestMap, setLatestMap] = useState<
-    Record<string, { version?: string; href: string }>
-  >({});
+  const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
+  const [siteConfig, setSiteConfig] = useState<SiteConfig | null>(null);
+  const [appCatalog, setAppCatalog] = useState<Record<string, AppEntry>>({});
+  const [dockerCatalog, setDockerCatalog] = useState<Record<string, DockerProject>>({});
   const [feedMap, setFeedMap] = useState<Record<string, FeedItem>>({});
   const [favFilter, setFavFilter] = useState<FavFilter>('all');
-  const [openFavGroups, setOpenFavGroups] = useState<Record<string, boolean>>({
-    app: true,
-    docker: true,
-    feed: true,
-    other: true
-  });
   const [favQuery, setFavQuery] = useState('');
+  const [expandedDockerId, setExpandedDockerId] = useState<string | null>(null);
+  const [popId, setPopId] = useState<string | null>(null);
   const [reviewFav, setReviewFav] = useState<FavoriteRecord | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
@@ -56,12 +112,13 @@ export default function FavoritesPanel() {
     return () => clearTimeout(t);
   }, [toastMsg]);
 
-  const syncFavorites = useCallback(() => {
+  const syncLocal = useCallback(() => {
     setFavorites(getFavorites());
+    setPrefs(getPrefs());
   }, []);
 
   useEffect(() => {
-    syncFavorites();
+    syncLocal();
     try {
       const filterParam = new URLSearchParams(window.location.search).get('filter');
       if (filterParam === 'updatable' || filterParam === 'downloaded') {
@@ -70,14 +127,18 @@ export default function FavoritesPanel() {
     } catch {
       // ignore
     }
-    const onChange = () => syncFavorites();
+    const onChange = () => syncLocal();
     window.addEventListener(STORAGE_CHANGE_EVENT, onChange);
     window.addEventListener('storage', onChange);
     return () => {
       window.removeEventListener(STORAGE_CHANGE_EVENT, onChange);
       window.removeEventListener('storage', onChange);
     };
-  }, [syncFavorites]);
+  }, [syncLocal]);
+
+  useEffect(() => {
+    void fetchSiteConfig().then(setSiteConfig).catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (favorites.length === 0) return;
@@ -86,22 +147,16 @@ export default function FavoritesPanel() {
       fetchAndroidApps().catch(() => null),
       fetchDockerProjects().catch(() => null)
     ]).then(([iosRes, androidRes, dockerRes]) => {
-      const updates: Record<string, { version?: string; href: string }> = {};
+      const appsMap: Record<string, AppEntry> = {};
       for (const app of [...(iosRes?.items || []), ...(androidRes?.items || [])]) {
-        updates[app.canonicalId] = {
-          version: app.latestVersion || app.channels[0]?.version,
-          href: `/apps?app=${encodeURIComponent(app.canonicalId)}`
-        };
+        appsMap[app.canonicalId] = app;
       }
+      const dockersMap: Record<string, DockerProject> = {};
       for (const proj of dockerRes?.items || []) {
-        updates[proj.canonicalId] = {
-          version: proj.latestVersion,
-          href: `/selfhost?project=${encodeURIComponent(proj.canonicalId)}`
-        };
+        dockersMap[proj.canonicalId] = proj;
       }
-      if (Object.keys(updates).length > 0) {
-        setLatestMap((prev) => ({ ...prev, ...updates }));
-      }
+      if (Object.keys(appsMap).length > 0) setAppCatalog(appsMap);
+      if (Object.keys(dockersMap).length > 0) setDockerCatalog(dockersMap);
     });
   }, [favorites.length]);
 
@@ -120,15 +175,29 @@ export default function FavoritesPanel() {
       .catch(() => {});
   }, [reviewFav, feedMap]);
 
+  const resolveLatestVersion = useCallback(
+    (fav: FavoriteRecord): string | undefined => {
+      const app =
+        appCatalog[fav.canonicalId] ||
+        (fav.snapshot.targetId ? appCatalog[fav.snapshot.targetId] : undefined);
+      if (app) return app.latestVersion || app.channels[0]?.version;
+      const proj =
+        dockerCatalog[fav.canonicalId] ||
+        (fav.snapshot.targetId ? dockerCatalog[fav.snapshot.targetId] : undefined);
+      if (proj) return proj.latestVersion;
+      return undefined;
+    },
+    [appCatalog, dockerCatalog]
+  );
+
   const isFavUpdatable = useCallback(
     (fav: FavoriteRecord): boolean => {
-      const latestInfo =
-        latestMap[fav.canonicalId] ||
-        (fav.snapshot.targetId ? latestMap[fav.snapshot.targetId] : undefined);
-      if (!fav.downloadedVersion || !latestInfo?.version) return false;
-      return compareVersions(fav.downloadedVersion, latestInfo.version) === 'update';
+      if (!fav.downloadedVersion) return false;
+      const latestVer = resolveLatestVersion(fav);
+      if (!latestVer) return false;
+      return compareVersions(fav.downloadedVersion, latestVer) === 'update';
     },
-    [latestMap]
+    [resolveLatestVersion]
   );
 
   const downloadedCount = useMemo(
@@ -143,58 +212,110 @@ export default function FavoritesPanel() {
 
   useEffect(() => {
     const hasDownloaded = favorites.some((f) => Boolean(f.downloadedVersion));
-    if (hasDownloaded && Object.keys(latestMap).length === 0) return;
+    const catalogLoaded =
+      Object.keys(appCatalog).length > 0 || Object.keys(dockerCatalog).length > 0;
+    if (hasDownloaded && !catalogLoaded) return;
     try {
       localStorage.setItem('nw:updatable-count:v1', String(updatableCount));
       const badgeEl = document.getElementById('nw-me-badge');
       const linkEl = document.getElementById('nw-nav-me') as HTMLAnchorElement | null;
       if (badgeEl) badgeEl.classList.toggle('hidden', updatableCount <= 0);
       if (linkEl) {
-        linkEl.setAttribute('href', updatableCount > 0 ? '/favorites?filter=updatable' : '/favorites');
+        linkEl.setAttribute(
+          'href',
+          updatableCount > 0 ? '/favorites?filter=updatable' : '/favorites'
+        );
       }
     } catch {
       // ignore
     }
-  }, [favorites, latestMap, updatableCount]);
+  }, [favorites, appCatalog, dockerCatalog, updatableCount]);
 
-  const filteredFavorites = useMemo(() => {
+  // 排序口径：可更新优先置顶，其次按收藏时间（savedAt）倒序
+  const orderedFavorites = useMemo(() => {
     const q = favQuery.trim().toLowerCase();
-    return favorites.filter((item) => {
+    const matched = favorites.filter((item) => {
       if (favFilter === 'updatable' && !isFavUpdatable(item)) return false;
       if (favFilter === 'downloaded' && !item.downloadedVersion?.trim()) return false;
       if (!q) return true;
-      return (
-        item.snapshot.title.toLowerCase().includes(q) ||
-        item.snapshot.summary.toLowerCase().includes(q)
-      );
+      const resolvedApp = appCatalog[item.canonicalId];
+      const resolvedDocker = dockerCatalog[item.canonicalId];
+      const haystack = [
+        item.snapshot.title,
+        item.snapshot.summary,
+        resolvedApp?.name,
+        resolvedApp?.author,
+        resolvedApp?.summary,
+        resolvedDocker?.name,
+        resolvedDocker?.author,
+        resolvedDocker?.summary
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
     });
-  }, [favorites, favQuery, favFilter, isFavUpdatable]);
 
-  const groupedFavorites = useMemo(() => {
-    const groups: Array<{
-      key: 'app' | 'docker' | 'feed' | 'other';
-      label: string;
-      items: FavoriteRecord[];
-    }> = [
-      { key: 'app', label: '应用', items: [] },
-      { key: 'docker', label: '容器', items: [] },
-      { key: 'feed', label: '动态', items: [] },
-      { key: 'other', label: '教程 / 其他', items: [] }
-    ];
-    for (const item of filteredFavorites) {
-      if (item.type === 'feed' || item.snapshot.feedId) groups[2].items.push(item);
-      else if (item.type === 'app') groups[0].items.push(item);
-      else if (item.type === 'docker') groups[1].items.push(item);
-      else groups[3].items.push(item);
-    }
-    return groups.filter((g) => g.items.length > 0);
-  }, [filteredFavorites]);
+    return [...matched].sort((a, b) => {
+      const aUp = isFavUpdatable(a) ? 1 : 0;
+      const bUp = isFavUpdatable(b) ? 1 : 0;
+      if (aUp !== bUp) return bUp - aUp;
+      return String(b.savedAt || '').localeCompare(String(a.savedAt || ''));
+    });
+  }, [favorites, favQuery, favFilter, isFavUpdatable, appCatalog, dockerCatalog]);
 
   const favSwipeHandlers = useSwipeTabs(
     ['all', 'downloaded', 'updatable'] as const,
     favFilter,
     setFavFilter
   );
+
+  const copyText = async (text: string, msg: string) => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      }
+      showToast(msg);
+    } catch {
+      showToast('已生成内容，请手动复制');
+    }
+  };
+
+  const handleToggleAppFav = (e: React.MouseEvent, app: AppEntry) => {
+    e.stopPropagation();
+    const primaryUrl = sanitizeHttpsUrl(app.channels[0]?.url);
+    const saved = toggleFavorite({
+      type: 'app',
+      id: app.canonicalId,
+      canonicalId: app.canonicalId,
+      snapshot: {
+        title: app.name,
+        summary: app.summary,
+        category: app.category,
+        url: primaryUrl
+      }
+    });
+    setPopId(app.canonicalId);
+    setTimeout(() => setPopId((prev) => (prev === app.canonicalId ? null : prev)), 260);
+    showToast(saved ? '已加入收藏夹' : '已取消收藏');
+  };
+
+  const handleToggleDockerFav = (project: DockerProject) => {
+    const saved = toggleFavorite({
+      type: 'docker',
+      id: project.canonicalId,
+      canonicalId: project.canonicalId,
+      snapshot: {
+        title: project.name,
+        summary: project.summary,
+        category: project.useCases[0] || 'other',
+        url: sanitizeHttpsUrl(project.githubRepo || project.repoUrl)
+      }
+    });
+    setPopId(project.canonicalId);
+    setTimeout(() => setPopId((prev) => (prev === project.canonicalId ? null : prev)), 260);
+    showToast(saved ? '已加入收藏夹' : '已取消收藏');
+  };
 
   const resolvedReviewFeed = reviewFav
     ? feedMap[reviewFav.snapshot.feedId || reviewFav.id] || feedMap[reviewFav.canonicalId]
@@ -268,8 +389,8 @@ export default function FavoritesPanel() {
         </button>
       </section>
 
-      {/* 收藏列表（直接展开展示，方便追踪更新） */}
-      <section {...favSwipeHandlers} className="nw-card border p-4 space-y-3">
+      {/* 筛选胶囊 + 搜索 */}
+      <section {...favSwipeHandlers} className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
             {(
@@ -318,7 +439,7 @@ export default function FavoritesPanel() {
               placeholder="搜索收藏..."
               className="w-full pl-7 pr-2.5 py-1.5 rounded-xl border text-xs outline-none"
               style={{
-                backgroundColor: 'var(--nw-bg)',
+                backgroundColor: 'var(--nw-card)',
                 borderColor: 'var(--nw-border)',
                 color: 'var(--nw-text)'
               }}
@@ -326,8 +447,12 @@ export default function FavoritesPanel() {
           </div>
         </div>
 
-        {filteredFavorites.length === 0 ? (
-          <div className="py-6 text-center space-y-1.5 text-xs" style={{ color: 'var(--nw-muted)' }}>
+        {/* 收藏卡片列表（统一采用应用/私服卡片格式，按可更新置顶 + 收藏时间倒序） */}
+        {orderedFavorites.length === 0 ? (
+          <div
+            className="nw-card border p-6 text-center space-y-1.5 text-xs"
+            style={{ color: 'var(--nw-muted)' }}
+          >
             <p className="text-sm font-medium" style={{ color: 'var(--nw-text)' }}>
               {favFilter === 'updatable'
                 ? '当前没有检测到待更新应用'
@@ -345,178 +470,139 @@ export default function FavoritesPanel() {
           </div>
         ) : (
           <div className="space-y-2.5">
-            {groupedFavorites.map((grp) => {
-              const isOpen = Boolean(openFavGroups[grp.key]);
-              const grpUpdatable = grp.items.filter((x) => isFavUpdatable(x)).length;
+            {orderedFavorites.map((fav) => {
+              // 1. 应用收藏 -> 统一渲染 AppCard（含可更新胶囊、版本对比与展开中文更新说明）
+              if (fav.type === 'app') {
+                const resolvedApp =
+                  appCatalog[fav.canonicalId] ||
+                  (fav.snapshot.targetId ? appCatalog[fav.snapshot.targetId] : undefined) ||
+                  buildFallbackAppEntry(fav);
+                return (
+                  <AppCard
+                    key={fav.canonicalId}
+                    app={resolvedApp}
+                    prefs={prefs}
+                    siteConfig={siteConfig}
+                    favorites={favorites}
+                    showCategoryBadge
+                    showDownloadedBanner
+                    isPopping={popId === resolvedApp.canonicalId}
+                    onToggleFavorite={handleToggleAppFav}
+                    onCopy={(text, msg) => void copyText(text, msg)}
+                    onToast={showToast}
+                  />
+                );
+              }
+
+              // 2. 容器收藏 -> 统一渲染 DockerCard（与私服页格式完全一致）
+              if (fav.type === 'docker') {
+                const resolvedDocker =
+                  dockerCatalog[fav.canonicalId] ||
+                  (fav.snapshot.targetId ? dockerCatalog[fav.snapshot.targetId] : undefined);
+                if (resolvedDocker) {
+                  return (
+                    <DockerCard
+                      key={fav.canonicalId}
+                      project={resolvedDocker}
+                      isExpanded={expandedDockerId === resolvedDocker.canonicalId}
+                      onToggleExpand={() =>
+                        setExpandedDockerId((prev) =>
+                          prev === resolvedDocker.canonicalId ? null : resolvedDocker.canonicalId
+                        )
+                      }
+                      isFav
+                      favRecord={fav}
+                      showDownloadedBanner
+                      isPopping={popId === resolvedDocker.canonicalId}
+                      onToggleFavorite={handleToggleDockerFav}
+                      onCopy={(text, msg) => void copyText(text, msg)}
+                    />
+                  );
+                }
+              }
+
+              // 3. 动态 / 教程 / 未入库容器兼容卡片
+              const safeUrl = sanitizeHttpsUrl(fav.snapshot.url);
+              const savedRel = formatRelativeTime(fav.savedAt);
               return (
-                <div
-                  key={grp.key}
-                  className="rounded-2xl border overflow-hidden"
-                  style={{ backgroundColor: 'var(--nw-surface)', borderColor: 'var(--nw-border)' }}
+                <article
+                  key={fav.canonicalId}
+                  className="nw-card border p-4 space-y-2 text-xs"
                 >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() =>
-                      setOpenFavGroups((prev) => ({
-                        ...prev,
-                        [grp.key]: !prev[grp.key]
-                      }))
-                    }
-                    className="w-full px-3 py-2.5 flex items-center justify-between gap-2 text-left text-xs"
-                  >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="font-semibold">{grp.label}</span>
-                      <span className="nw-num" style={{ color: 'var(--nw-muted)' }}>
-                        {grp.items.length} 条
-                      </span>
-                      {grpUpdatable > 0 && (
+                  <div className="flex items-start justify-between gap-2.5">
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <button
+                          type="button"
+                          onClick={() => setReviewFav(fav)}
+                          className="text-sm font-semibold leading-snug text-left hover:underline underline-offset-4"
+                        >
+                          {fav.snapshot.title}
+                        </button>
                         <span
-                          className="px-1.5 py-0.5 rounded-full text-[10px] font-medium nw-num"
+                          className="px-1.5 py-0.5 rounded-full border text-[10px]"
                           style={{
-                            backgroundColor: 'var(--nw-gold-soft)',
-                            color: 'var(--nw-gold)'
+                            backgroundColor: 'var(--nw-surface)',
+                            borderColor: 'var(--nw-border)',
+                            color: 'var(--nw-muted)'
                           }}
                         >
-                          {grpUpdatable} 可更新
+                          {fav.type === 'docker'
+                            ? '容器'
+                            : fav.type === 'feed'
+                              ? '动态'
+                              : '收藏'}
                         </span>
+                      </div>
+                      {fav.snapshot.summary && (
+                        <p className="leading-relaxed line-clamp-2" style={{ color: 'var(--nw-muted)' }}>
+                          {fav.snapshot.summary}
+                        </p>
                       )}
                     </div>
-                    {isOpen ? (
-                      <ChevronUp size={14} style={{ color: 'var(--nw-muted)' }} />
-                    ) : (
-                      <ChevronDown size={14} style={{ color: 'var(--nw-muted)' }} />
-                    )}
-                  </button>
-
-                  {isOpen && (
-                    <div
-                      className="px-3 divide-y border-t"
-                      style={{
-                        backgroundColor: 'var(--nw-card)',
-                        borderColor: 'var(--nw-border)'
+                    <button
+                      type="button"
+                      aria-label={`移除 ${fav.snapshot.title}`}
+                      onClick={() => {
+                        removeFavorite(fav.type, fav.id);
+                        showToast('已取消收藏');
                       }}
+                      className="shrink-0 p-1.5 rounded-lg border"
+                      style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
                     >
-                      {grp.items.map((fav) => {
-                        const safeUrl = sanitizeHttpsUrl(fav.snapshot.url);
-                        const latestInfo =
-                          latestMap[fav.canonicalId] ||
-                          (fav.snapshot.targetId ? latestMap[fav.snapshot.targetId] : undefined);
-                        const verStatus = compareVersions(fav.downloadedVersion, latestInfo?.version);
-                        const linkedFeed =
-                          feedMap[fav.snapshot.feedId || fav.id] || feedMap[fav.canonicalId];
-                        const canReview =
-                          fav.type === 'feed' ||
-                          Boolean(fav.snapshot.feedId) ||
-                          Boolean(fav.snapshot.summary) ||
-                          Boolean(linkedFeed);
+                      <Trash2 size={13} />
+                    </button>
+                  </div>
 
-                        return (
-                          <div
-                            key={fav.canonicalId}
-                            className="py-2.5 flex items-start justify-between gap-2 text-xs"
-                            style={{ borderColor: 'var(--nw-border)' }}
-                          >
-                            <div className="min-w-0 space-y-1 flex-1">
-                              <div className="flex items-center gap-1.5 flex-wrap">
-                                <button
-                                  type="button"
-                                  onClick={() => canReview && setReviewFav(fav)}
-                                  className="font-medium leading-snug text-left hover:underline underline-offset-4"
-                                >
-                                  {fav.snapshot.title}
-                                </button>
-                                {verStatus === 'update' && latestInfo?.version && (
-                                  <a
-                                    href={latestInfo.href}
-                                    className="px-1.5 py-0.5 rounded-full border text-[10px] font-medium"
-                                    style={{
-                                      backgroundColor: 'var(--nw-gold-soft)',
-                                      borderColor: 'var(--nw-gold-border)',
-                                      color: 'var(--nw-gold)'
-                                    }}
-                                  >
-                                    有新版 v{latestInfo.version}
-                                  </a>
-                                )}
-                                {verStatus === 'current' && fav.downloadedVersion && (
-                                  <span
-                                    className="px-1.5 py-0.5 rounded-full border text-[10px]"
-                                    style={{
-                                      backgroundColor: 'var(--nw-surface)',
-                                      borderColor: 'var(--nw-border)',
-                                      color: 'var(--nw-muted)'
-                                    }}
-                                  >
-                                    已是最新
-                                  </span>
-                                )}
-                              </div>
-                              <div
-                                className="flex flex-wrap items-center gap-2 text-[11px]"
-                                style={{ color: 'var(--nw-muted)' }}
-                              >
-                                {fav.downloadedVersion ? (
-                                  <span className="nw-num">
-                                    已下载 v{fav.downloadedVersion}
-                                    {fav.downloadedAt
-                                      ? `（${formatRelativeTime(fav.downloadedAt)}）`
-                                      : ''}
-                                  </span>
-                                ) : (
-                                  <span>离线快照已保存</span>
-                                )}
-                                {canReview && (
-                                  <button
-                                    type="button"
-                                    onClick={() => setReviewFav(fav)}
-                                    className="underline underline-offset-4"
-                                    style={{ color: 'var(--nw-text)' }}
-                                  >
-                                    回顾
-                                  </button>
-                                )}
-                                {latestInfo && (
-                                  <a
-                                    href={latestInfo.href}
-                                    className="underline underline-offset-4"
-                                    style={{ color: 'var(--nw-text)' }}
-                                  >
-                                    站内查看
-                                  </a>
-                                )}
-                                {safeUrl && (
-                                  <a
-                                    href={safeUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-0.5 underline underline-offset-4"
-                                    style={{ color: 'var(--nw-text)' }}
-                                  >
-                                    <span>原链接</span>
-                                    <ExternalLink size={10} />
-                                  </a>
-                                )}
-                              </div>
-                            </div>
-                            <button
-                              type="button"
-                              aria-label={`移除 ${fav.snapshot.title}`}
-                              onClick={() => {
-                                removeFavorite(fav.type, fav.id);
-                                showToast('已移除收藏');
-                              }}
-                              className="shrink-0 p-1.5 rounded-lg border"
-                              style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
-                            >
-                              <Trash2 size={13} />
-                            </button>
-                          </div>
-                        );
-                      })}
+                  <div
+                    className="flex items-center justify-between gap-2 pt-2 border-t text-[11px]"
+                    style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <button
+                        type="button"
+                        onClick={() => setReviewFav(fav)}
+                        className="underline underline-offset-4"
+                        style={{ color: 'var(--nw-text)' }}
+                      >
+                        回顾快照
+                      </button>
+                      {safeUrl && (
+                        <a
+                          href={safeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-0.5 underline underline-offset-4"
+                          style={{ color: 'var(--nw-text)' }}
+                        >
+                          <span>原链接</span>
+                          <ExternalLink size={10} />
+                        </a>
+                      )}
                     </div>
-                  )}
-                </div>
+                    {savedRel && <span className="shrink-0 nw-num">{savedRel}</span>}
+                  </div>
+                </article>
               );
             })}
           </div>
@@ -528,7 +614,13 @@ export default function FavoritesPanel() {
           <ReviewFavoriteModal
             fav={reviewFav}
             resolvedFeed={resolvedReviewFeed}
-            latestHref={latestMap[reviewFav.canonicalId]?.href}
+            latestHref={
+              appCatalog[reviewFav.canonicalId]
+                ? `/apps?app=${encodeURIComponent(reviewFav.canonicalId)}`
+                : dockerCatalog[reviewFav.canonicalId]
+                  ? `/selfhost?project=${encodeURIComponent(reviewFav.canonicalId)}`
+                  : undefined
+            }
             onClose={() => setReviewFav(null)}
           />
         </Suspense>

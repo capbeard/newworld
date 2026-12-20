@@ -6,32 +6,90 @@ import { sanitizeHttpsUrl } from '@/lib/url';
  * Falls back to full original text (English or mixed) when no dedicated Chinese block exists.
  */
 export function pickPreferredReleaseNotes(raw?: string): string {
-  const text = String(raw || '').replace(/\r\n/g, '\n').trim();
+  let text = String(raw || '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<a\s+[^>]*><\/a>/gi, '')
+    .replace(/\r\n/g, '\n')
+    .trim();
   if (!text) return '';
 
-  const zhCount = (text.match(/[\u4e00-\u9fff]/g) || []).length;
+  // Remove top bilingual switcher lines such as "English | 简体中文" or "**目录 / Contents**：..."
+  text = text
+    .replace(
+      /^(?:(?:\[?English\]?(?:\([^)]*\))?)\s*[|｜·/]\s*(?:\[?(?:简体中文|中文|繁體中文)\]?(?:\([^)]*\))?)|(?:\[?(?:简体中文|中文|繁體中文)\]?(?:\([^)]*\))?)\s*[|｜·/]\s*(?:\[?English\]?(?:\([^)]*\))?))\s*\n+/i,
+      ''
+    )
+    .replace(/^\*{0,2}目录\s*\/\s*Contents\*{0,2}\s*[:：][^\n]*\n+/im, '')
+    .trim();
+
+  const countZh = (s: string) => (s.match(/[\u4e00-\u9fff]/g) || []).length;
+  const zhCount = countZh(text);
   if (zhCount < 15) return text;
 
-  // If there is an explicit English heading section after substantial Chinese text, trim the English duplicate.
   const lines = text.split('\n');
+  const zhHeadingRe =
+    /^#{1,4}\s*(?:简体中文|中文(?:\s*(?:版|版本|说明|更新|日志|[/／·|-].*))?|更新日志|更新内容|更新说明|发行说明|主要更新|核心修复与优化)\s*$/i;
+  const enHeadingRe =
+    /^#{1,3}\s*(?:english(?:\s*(?:version|notes|changelog|[/／·|-].*))?|changelog\s*\(en\)|release\s+notes\s*\(en\)|what'?s\s+changed\s*\(en\))\s*$/i;
+
+  // Case 1: Explicit Chinese heading exists (supports English-first, Chinese-second releases)
+  let firstZhIdx = -1;
+  for (let i = 0; i < lines.length; i++) {
+    if (zhHeadingRe.test(lines[i].trim())) {
+      firstZhIdx = i;
+      break;
+    }
+  }
+  if (firstZhIdx !== -1) {
+    const beforeText = lines.slice(0, firstZhIdx).join('\n');
+    const beforeLatin = (beforeText.match(/[A-Za-z]/g) || []).length;
+    const beforeZh = countZh(beforeText);
+    const shouldDropBefore =
+      firstZhIdx > 0 &&
+      beforeLatin >= 40 &&
+      (beforeZh <= Math.max(8, beforeLatin * 0.08) || /#{1,3}\s*English\b/i.test(beforeText));
+
+    let endIdx = lines.length;
+    for (let j = firstZhIdx + 1; j < lines.length; j++) {
+      if (enHeadingRe.test(lines[j].trim())) {
+        endIdx = j;
+        break;
+      }
+    }
+
+    if (shouldDropBefore) {
+      const headingLine = lines[firstZhIdx].trim();
+      const isGenericLangHeader = /^#{1,4}\s*(?:简体中文|中文)\s*$/i.test(headingLine);
+      const startLine = isGenericLangHeader ? firstZhIdx + 1 : firstZhIdx;
+      const zhBlock = lines.slice(startLine, endIdx).join('\n').replace(/\n*[-*_]{3,}\s*$/, '').trim();
+      if (countZh(zhBlock) >= 15) return zhBlock;
+    } else if (endIdx < lines.length) {
+      const zhBlock = lines.slice(0, endIdx).join('\n').replace(/\n*[-*_]{3,}\s*$/, '').trim();
+      if (countZh(zhBlock) >= 15) return zhBlock;
+    }
+  }
+
+  // Case 2: If there is an explicit English heading section after substantial Chinese text, trim the English duplicate.
   let zhSeenBeforeHeading = 0;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
     const isEnSectionHeading =
+      enHeadingRe.test(line) ||
       /^(?:#{1,4}\s*)?(?:english(?:\s+(?:version|notes|changelog))?|changelog\s*\(en\)|what'?s\s+changed(?:\s*\(en\))?)[:\s]*$/i.test(
         line
-      ) || /^[-*_]{3,}\s*$/.test(line);
+      ) ||
+      /^[-*_]{3,}\s*$/.test(line);
 
     if (isEnSectionHeading && zhSeenBeforeHeading >= 15) {
       const rest = lines.slice(i + 1).join('\n');
-      const restZh = (rest.match(/[\u4e00-\u9fff]/g) || []).length;
+      const restZh = countZh(rest);
       const restLatin = (rest.match(/[A-Za-z]/g) || []).length;
       if (restLatin >= 40 && restZh <= Math.max(5, restLatin * 0.06)) {
         return lines.slice(0, i).join('\n').trim();
       }
     }
 
-    zhSeenBeforeHeading += (line.match(/[\u4e00-\u9fff]/g) || []).length;
+    zhSeenBeforeHeading += countZh(line);
   }
 
   return text;

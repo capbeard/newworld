@@ -120,10 +120,106 @@ export async function fetchGitHubBatchRepos(ownerRepos, chunkSize = 8) {
   return map;
 }
 
+export function extractPreferredChineseSection(raw) {
+  let text = String(raw || '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<a\s+[^>]*><\/a>/gi, '')
+    .replace(/\r\n/g, '\n')
+    .trim();
+  if (!text) return '';
+
+  // Remove top bilingual switcher lines such as:
+  //   "English | [简体中文](...)" / "[English](...) | 简体中文" / "**目录 / Contents**：..."
+  text = text
+    .replace(
+      /^(?:(?:\[?English\]?(?:\([^)]*\))?)\s*[|｜·/]\s*(?:\[?(?:简体中文|中文|繁體中文)\]?(?:\([^)]*\))?)|(?:\[?(?:简体中文|中文|繁體中文)\]?(?:\([^)]*\))?)\s*[|｜·/]\s*(?:\[?English\]?(?:\([^)]*\))?))\s*\n+/i,
+      ''
+    )
+    .replace(/^\*{0,2}目录\s*\/\s*Contents\*{0,2}\s*[:：][^\n]*\n+/im, '')
+    .trim();
+
+  const countZh = (s) => (String(s || '').match(/[\u4e00-\u9fff]/g) || []).length;
+  const totalZh = countZh(text);
+  if (totalZh < 15) return text;
+
+  const lines = text.split('\n');
+
+  // Case 1: Explicit Chinese heading exists (handles English-first & Chinese-second like MeloX/Silverphase/AirBeep)
+  const zhHeadingRe =
+    /^#{1,4}\s*(?:简体中文|中文(?:\s*(?:版|版本|说明|更新|日志|[/／·|-].*))?|更新日志|更新内容|更新说明|发行说明|主要更新|核心修复与优化)\s*$/i;
+  const enHeadingRe =
+    /^#{1,3}\s*(?:english(?:\s*(?:version|notes|changelog|[/／·|-].*))?|changelog\s*\(en\)|release\s+notes\s*\(en\)|what'?s\s+changed\s*\(en\))\s*$/i;
+
+  let firstZhIdx = -1;
+  for (let i = 0; i < lines.length; i++) {
+    const trimmed = lines[i].trim();
+    if (zhHeadingRe.test(trimmed)) {
+      firstZhIdx = i;
+      break;
+    }
+  }
+
+  if (firstZhIdx !== -1) {
+    // Only trim earlier lines if they look like a separate English section before the Chinese heading
+    const beforeText = lines.slice(0, firstZhIdx).join('\n');
+    const beforeLatin = (beforeText.match(/[A-Za-z]/g) || []).length;
+    const beforeZh = countZh(beforeText);
+    const shouldDropBefore =
+      firstZhIdx > 0 &&
+      beforeLatin >= 40 &&
+      (beforeZh <= Math.max(8, beforeLatin * 0.08) || /#{1,3}\s*English\b/i.test(beforeText));
+
+    let endIdx = lines.length;
+    for (let j = firstZhIdx + 1; j < lines.length; j++) {
+      const trimmed = lines[j].trim();
+      if (enHeadingRe.test(trimmed)) {
+        endIdx = j;
+        break;
+      }
+    }
+
+    if (shouldDropBefore) {
+      const headingLine = lines[firstZhIdx].trim();
+      const isGenericLangHeader = /^#{1,4}\s*(?:简体中文|中文)\s*$/i.test(headingLine);
+      const startLine = isGenericLangHeader ? firstZhIdx + 1 : firstZhIdx;
+      const zhBlock = lines.slice(startLine, endIdx).join('\n').replace(/\n*[-*_]{3,}\s*$/, '').trim();
+      if (countZh(zhBlock) >= 15) return zhBlock;
+    } else if (endIdx < lines.length) {
+      const zhBlock = lines.slice(0, endIdx).join('\n').replace(/\n*[-*_]{3,}\s*$/, '').trim();
+      if (countZh(zhBlock) >= 15) return zhBlock;
+    }
+  }
+
+  // Case 2: Chinese text comes first, followed by an English heading or horizontal divider + pure English block
+  let zhSeenBeforeHeading = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const trimmed = lines[i].trim();
+    const isEnDivider =
+      enHeadingRe.test(trimmed) ||
+      /^(?:#{1,4}\s*)?(?:english(?:\s+(?:version|notes|changelog))?|changelog\s*\(en\)|what'?s\s+changed(?:\s*\(en\))?)[:\s]*$/i.test(
+        trimmed
+      ) ||
+      /^[-*_]{3,}\s*$/.test(trimmed);
+
+    if (isEnDivider && zhSeenBeforeHeading >= 15) {
+      const rest = lines.slice(i + 1).join('\n');
+      const restZh = countZh(rest);
+      const restLatin = (rest.match(/[A-Za-z]/g) || []).length;
+      if (restLatin >= 40 && restZh <= Math.max(5, restLatin * 0.06)) {
+        return lines.slice(0, i).join('\n').trim();
+      }
+    }
+    zhSeenBeforeHeading += countZh(trimmed);
+  }
+
+  return text;
+}
+
 export function cleanReleaseBody(raw, maxLen = 1200) {
   if (typeof raw !== 'string') return undefined;
+  const preferred = extractPreferredChineseSection(raw);
   const cleaned = stripEmoji(
-    raw
+    preferred
       .replace(/<!--[\s\S]*?-->/g, '')
       .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
       .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '$1')
@@ -133,6 +229,56 @@ export function cleanReleaseBody(raw, maxLen = 1200) {
     .trim();
   if (!cleaned) return undefined;
   return cleaned.length > maxLen ? `${cleaned.slice(0, maxLen).trim()}...` : cleaned;
+}
+
+function extractVersionSectionFromChangelog(md, latestVersion) {
+  const text = String(md || '').replace(/\r\n/g, '\n').trim();
+  if (!text) return '';
+  const lines = text.split('\n');
+  const normVer = String(latestVersion || '').trim().replace(/^v/i, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  let startIdx = -1;
+
+  if (normVer) {
+    const exactRe = new RegExp(`^##\\s+\\[?v?${normVer}(?:\\]|\\b|\\s|-|$)`, 'i');
+    startIdx = lines.findIndex((l) => exactRe.test(l.trim()));
+  }
+  if (startIdx === -1) {
+    startIdx = lines.findIndex((l) => /^##\s+\[?v?\d+\.\d+/i.test(l.trim()));
+  }
+  if (startIdx === -1) {
+    return text;
+  }
+
+  let endIdx = lines.length;
+  for (let i = startIdx + 1; i < lines.length; i++) {
+    if (/^##\s+/.test(lines[i].trim())) {
+      endIdx = i;
+      break;
+    }
+  }
+  // Skip the version heading itself if it just repeats the version number
+  return lines.slice(startIdx + 1, endIdx).join('\n').trim();
+}
+
+export async function resolveOfficialChineseReleaseNotes(rawBody, latestVersion, maxLen = 1200) {
+  if (typeof rawBody !== 'string' || !rawBody.trim()) return undefined;
+  const head = rawBody.slice(0, 600);
+  const zhLinkMatch = head.match(
+    /\[(?:简体中文|中文(?:更新日志|说明)?)\]\((https:\/\/github\.com\/([^/\s)]+)\/([^/\s)]+)\/blob\/([^/\s)]+)\/([^)\s#]+\.md))(?:#[^)\s]*)?\)/i
+  );
+  if (zhLinkMatch) {
+    const [, , owner, repo, ref, filePath] = zhLinkMatch;
+    const rawUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${ref}/${filePath}`;
+    const md = await fetchTextSafe(rawUrl, 8500);
+    if (md) {
+      const section = extractVersionSectionFromChangelog(md, latestVersion);
+      const zhCount = (section.match(/[\u4e00-\u9fff]/g) || []).length;
+      if (zhCount >= 15) {
+        return cleanReleaseBody(section, maxLen);
+      }
+    }
+  }
+  return cleanReleaseBody(rawBody, maxLen);
 }
 
 export async function fetchGitHubMetrics(ownerRepo, wantedExt = '') {
@@ -158,7 +304,7 @@ export async function fetchGitHubMetrics(ownerRepo, wantedExt = '') {
       publishedAt = release.published_at;
       updatedAt = release.published_at;
     }
-    releaseNotes = cleanReleaseBody(release.body);
+    releaseNotes = await resolveOfficialChineseReleaseNotes(release.body, latestVersion);
     if (typeof release.html_url === 'string' && release.html_url.startsWith('https://')) {
       releaseUrl = release.html_url;
     }
@@ -201,7 +347,7 @@ export async function fetchGitHubLatestReleaseOnly(ownerRepo, wantedExt = '') {
     ? release.published_at
     : undefined;
   const updatedAt = publishedAt;
-  const releaseNotes = cleanReleaseBody(release.body);
+  const releaseNotes = await resolveOfficialChineseReleaseNotes(release.body, latestVersion);
   const releaseUrl = typeof release.html_url === 'string' && release.html_url.startsWith('https://')
     ? release.html_url
     : undefined;

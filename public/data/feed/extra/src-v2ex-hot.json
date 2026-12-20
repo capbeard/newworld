@@ -1,34 +1,13 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T04:50:11.156Z",
+  "updatedAt": "2026-12-20T05:24:59.219Z",
   "sourceId": "src-v2ex-hot",
   "items": [
-    {
-      "id": "v2ex-hot-1265888",
-      "category": "news",
-      "sourceId": "src-v2ex-hot",
-      "rank": 1,
-      "title": "@88.com 完美邮箱即将停止运营",
-      "summary": "自 2027 年 1 月 18 日 24:00 起，88 完美邮箱产品与服务将正式停止运营。 在 2027 年 1 月 18 日 24:00 前，用户可登录您的邮件或网盘，自行留存邮件、附件、通讯录、网盘文件等数据 官方公告：https:/",
-      "detail": "自 2027 年 1 月 18 日 24:00 起，88 完美邮箱产品与服务将正式停止运营。 在 2027 年 1 月 18 日 24:00 前，用户可登录您的邮件或网盘，自行留存邮件、附件、通讯录、网盘文件等数据 官方公告：https://www.88.com/notice/index.html",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265888"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "36 评",
-      "popularityScore": 1300,
-      "publishedAt": "2026-12-19T05:20:11.000Z"
-    },
     {
       "id": "v2ex-hot-1265956",
       "category": "news",
       "sourceId": "src-v2ex-hot",
-      "rank": 2,
+      "rank": 1,
       "title": "大家跑本地模型吗？",
       "summary": "都用啥配置机器，我有一台 64G 的 MBP M4PRO 可以吗？",
       "sources": [
@@ -40,15 +19,15 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "35 评",
-      "popularityScore": 1275,
+      "heatLabel": "36 评",
+      "popularityScore": 1300,
       "publishedAt": "2026-12-19T11:56:02.000Z"
     },
     {
       "id": "v2ex-hot-1265904",
       "category": "news",
       "sourceId": "src-v2ex-hot",
-      "rank": 3,
+      "rank": 2,
       "title": "有人使用苹果 ID 来支付 Claude 订阅的吗？你们目前都怎么充值的？",
       "summary": "",
       "sources": [
@@ -60,15 +39,15 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "26 评",
-      "popularityScore": 1050,
+      "heatLabel": "27 评",
+      "popularityScore": 1075,
       "publishedAt": "2026-12-19T07:02:41.000Z"
     },
     {
       "id": "v2ex-hot-1265912",
       "category": "news",
       "sourceId": "src-v2ex-hot",
-      "rank": 4,
+      "rank": 3,
       "title": "AlDente 限制充电上限，在 2026 是否仍然有使用价值",
       "summary": "仅仅从电池健康角度，锂电池最理想 SOC 应该是 50%附近，而不是 20%~80%这个宽幅区间 类比电动汽车，我的特斯拉限额最低是 50%的而不是 80% 苹果虽然今年开放了限制，但 80%还是太高了，不够极致 笔记本对于基本不怎么出门，",
       "detail": "仅仅从电池健康角度，锂电池最理想 SOC 应该是 50%附近，而不是 20%~80%这个宽幅区间 类比电动汽车，我的特斯拉限额最低是 50%的而不是 80% 苹果虽然今年开放了限制，但 80%还是太高了，不够极致 笔记本对于基本不怎么出门，长时间插电使用的，就像电车不怎么跑高速，自己有家桩，天天晚上能插上电 日常使用完全可以追求最合适的 SoC，有临时外出需求人工处理即可，把选择权握在自己手上 所以我认为 AlDente 它仍然有使用价值",
@@ -81,36 +60,15 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "24 评",
-      "popularityScore": 1000,
+      "heatLabel": "25 评",
+      "popularityScore": 1025,
       "publishedAt": "2026-12-19T07:41:08.000Z"
-    },
-    {
-      "id": "v2ex-hot-1265885",
-      "category": "news",
-      "sourceId": "src-v2ex-hot",
-      "rank": 5,
-      "title": "2026 年度总结",
-      "summary": "基本延续前几年操作方式： - 只买卖 7 仙女的股票 - 一年只操作三次 目前收益 139% https://i.imgur.com/KukLHBW.jpeg 随着资金越来越多，感觉到我现在的操作方式越来越有问题： - 一次性下单太多，券商",
-      "detail": "基本延续前几年操作方式： - 只买卖 7 仙女的股票 - 一年只操作三次 目前收益 139% https://i.imgur.com/KukLHBW.jpeg 随着资金越来越多，感觉到我现在的操作方式越来越有问题： - 一次性下单太多，券商会自动拆单。虽然还没遇到过成交不了的情况，但是期间股价跌了，也没自动降低价格。 - 心理压力越来越大。14w 美元折合 RMB 就超过百万了，完全没有以前几万刀的轻松，患得患失。 以前一两万刀的时候的操作基本没有心理负担，看好哪个直接干进去，翻倍也容易，全是正反馈。 也请教一下论坛里佬们都怎么操作的？",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1265885"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "20 评",
-      "popularityScore": 900,
-      "publishedAt": "2026-12-19T05:05:55.000Z"
     },
     {
       "id": "v2ex-hot-1265931",
       "category": "news",
       "sourceId": "src-v2ex-hot",
-      "rank": 6,
+      "rank": 4,
       "title": "各位明早 GPT 重置了，你蹬完了吗？",
       "summary": "",
       "sources": [
@@ -125,6 +83,27 @@
       "heatLabel": "19 评",
       "popularityScore": 875,
       "publishedAt": "2026-12-19T09:13:39.000Z"
+    },
+    {
+      "id": "v2ex-hot-1265933",
+      "category": "news",
+      "sourceId": "src-v2ex-hot",
+      "rank": 5,
+      "title": "astra6.3 是我见过最有人味的模型",
+      "summary": "最近看到 anthropic 出了一个新的开源 repo，想让 ai 帮我了解一下，于是我把同一份提示词发给了三个模型，分别是 astra，carbon，opus，提示词是：“看下这个 https://github.com/anthropi",
+      "detail": "最近看到 anthropic 出了一个新的开源 repo，想让 ai 帮我了解一下，于是我把同一份提示词发给了三个模型，分别是 astra，carbon，opus，提示词是：“看下这个 https://github.com/anthropics/rattle 解释一下这是啥”，大家可以猜一下哪个模型对应哪个回答，答案在末尾，统一用的都是 claude code，通过 magpie 转接到三家模型的 API，商业 API 应该是基本不降智的，三个模型都没有拉取 repo，而是仅阅读了 README **以下是三个 AI 的回复** --- # 一号模型： > **人类输入** > > 看下这个 https://github.com/anthropics/rattle 解释一下这是啥 ## AI 回答 ### anthropics/rattle 简介 Rattle 是 Anthropic 发布的研究预览项目，这是一个**类 Rust 语法、依赖类型（dependently-typed）的编程语言和验证工具链**。它尚未正式发布，仅作研究预览，目前不维护，也不接受贡献。README 特别说明：它**没有经过安全审计**，不要用它部署或验证不可信/恶意代码。 #### 它想解决的三个问题 1. **正确性**：从头到尾验证程序，范围从源码一直到 x86 可执行文件的字节。默认保证内存安全，也能证明大型函数级属性，并明确列出对环境的假设。 2. **编译快**：调试构建速度比 Rust 快 10 倍，增量构建从编辑到生成可执行文件不到 100ms。 3. **生成的执行文件运行快**：表达力对标 Rust，定位是内核、驱动、运行时、分布式系统这类底层开发；自带完全验证的自托管 O3 后端，性能对标 LLVM O3。 README 里的设计动机是：现在大部分代码由 AI 编写，形式化验证因此变得关键；模型越强，越能帮人完成机械化证明。 #### 仓库里的三个部分 | 目录 | 是什么 | |---|---| | `rattle/` | Rattle 编译器、程序逻辑、标准库、示例 | | `antt/` | AnTT，一个用依赖类型论实现的形式化证明助手，用来写契约和证明 | | `x86-model/` | x86 处理器和 Linux 进程的形式化模型（Lean 和 AnTT 两版） | #### 亮点演示 - **已验证的编译器**：小型表达式语言编译到 x86 可执行文件，定理是“Linux 跑出来的字节会打印解释器的结果”。 - **已验证的 zlib**：解压速度约为 libdeflate 的 1.5 倍，三个实现都满足同一份 500 行规范，连 AVX-512 内联汇编都做了证明。 - **已验证的光线追踪器**：从物理实数证明到浮点、SIMD、线程。 - **AnTT 检查了几乎全部 Lean Mathlib**（23 万+ 条定理），还检查了一份关于广义黎曼猜想的 Lean 证明对应的 1.4GB AnTT 证明项（该证明尚未经过同行评审）。 - **x86 形式模型**：Linux 内核能启动到四核 shell，GCC、Python、Java、nginx、Doom 都能在上面跑，甚至 Lean 也能在模型里运行并检查证明。 #### 工作原理与限制 函数通过 `requires` / `ensures` 写契约（用 AnTT 写），编译器在 MIR（中间表示）上有完整形式语义，把契约变成 MIR 上的证明义务，再由经过验证的后端降到 x86。 我读完之后注意到几个明确的边界，README 也写在注意事项里： - **前端目前被信任**：表面语言还没有定义语义，所以“Rattle 源码 → MIR”这一步不在证明范围内。 - **编译器",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1265933"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "16 评",
+      "popularityScore": 800,
+      "publishedAt": "2026-12-19T09:33:40.000Z"
     }
   ]
 }

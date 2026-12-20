@@ -1,8 +1,160 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T04:50:11.156Z",
+  "updatedAt": "2026-12-20T05:24:59.219Z",
   "sourceId": "tg-widget",
   "items": [
+    {
+      "id": "tg-WidgetChannel-6305",
+      "category": "news",
+      "sourceId": "tg-widget",
+      "title": "西瓜影视",
+      "summary": "在线影视聚合站，覆盖电影、电视剧、动漫、综艺，以及美剧、日剧、韩剧、泰剧等内容，支持按片名搜索，也可通过分类、地区、年份、规格、热度、好评等筛选浏览，最棒的是内置了 30 条播放线路，且无需播放即可自动检测延迟，亲测速度快到飞起，可以说是目前最棒的影视站之一了，免费使用，无需注册",
+      "detail": "在线影视聚合站，覆盖电影、电视剧、动漫、综艺，以及美剧、日剧、韩剧、泰剧等内容，支持按片名搜索，也可通过分类、地区、年份、规格、热度、好评等筛选浏览，最棒的是内置了 30 条播放线路，且无需播放即可自动检测延迟，亲测速度快到飞起，可以说是目前最棒的影视站之一了，免费使用，无需注册。",
+      "sources": [
+        {
+          "id": "tg-widget",
+          "name": "Widget 软件分享",
+          "url": "https://t.me/WidgetChannel/6305"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
+      "sourceType": "telegram",
+      "views": 6420,
+      "heatLabel": "6.4K",
+      "popularityScore": 6420,
+      "publishedAt": "2026-12-12T03:42:29+00:00",
+      "rank": 1
+    },
+    {
+      "id": "tg-WidgetChannel-6316",
+      "category": "news",
+      "sourceId": "tg-widget",
+      "title": "StackPrism 栈棱镜",
+      "summary": "网站技术栈检测插件，可识别网页使用的前端框架、后端技术、服务器、CDN、建站系统、第三方服务、支付系统、分析工具及安全策略等，覆盖 50 多个分类，采用四路并行检测机制，综合扫描 DOM、全局变量、CSS、响应头、动态加载资源和 JavaScript 版权注释，并合并结果、过滤误",
+      "detail": "网站技术栈检测插件，可识别网页使用的前端框架、后端技术、服务器、CDN、建站系统、第三方服务、支付系统、分析工具及安全策略等，覆盖 50 多个分类，采用四路并行检测机制，综合扫描 DOM、全局变量、CSS、响应头、动态加载资源和 JavaScript 版权注释，并合并结果、过滤误判，免费开源，适用于 Chrome、Edge 和 Firefox 浏览器。\n\nGitHub Chrome 扩展商店",
+      "sources": [
+        {
+          "id": "tg-widget",
+          "name": "Widget 软件分享",
+          "url": "https://t.me/WidgetChannel/6316"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
+      "sourceType": "telegram",
+      "views": 5580,
+      "heatLabel": "5.6K",
+      "popularityScore": 5580,
+      "publishedAt": "2026-12-13T05:06:32+00:00",
+      "rank": 2
+    },
+    {
+      "id": "tg-WidgetChannel-6303",
+      "category": "news",
+      "sourceId": "tg-widget",
+      "title": "图盒 Tubox",
+      "summary": "在线图片处理工具箱，支持批量压缩、调整尺寸、添加水印、AI 抠图、高清放大、证件照换底、图片标注打码及 EXIF 隐私清除，还可进行长图拼接、自由拼图、九宫格切图、小红书封面排版、GIF 制作、视频转 GIF 和二维码生成，支持 JPG、PNG、WebP、AVIF 格式，所有处理",
+      "detail": "在线图片处理工具箱，支持批量压缩、调整尺寸、添加水印、AI 抠图、高清放大、证件照换底、图片标注打码及 EXIF 隐私清除，还可进行长图拼接、自由拼图、九宫格切图、小红书封面排版、GIF 制作、视频转 GIF 和二维码生成，支持 JPG、PNG、WebP、AVIF 格式，所有处理均在浏览器本地进行，免费使用，无需注册。",
+      "sources": [
+        {
+          "id": "tg-widget",
+          "name": "Widget 软件分享",
+          "url": "https://t.me/WidgetChannel/6303"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
+      "sourceType": "telegram",
+      "views": 5500,
+      "heatLabel": "5.5K",
+      "popularityScore": 5500,
+      "publishedAt": "2026-12-12T03:42:23+00:00",
+      "rank": 3
+    },
+    {
+      "id": "tg-WidgetChannel-6302",
+      "category": "news",
+      "sourceId": "tg-widget",
+      "title": "Reelay",
+      "summary": "Telegram 资源自动转存与整理工具，使用个人 Telegram 账号监控指定频道和 Bot，结合 AI 识别与 TMDB 校正提取片名、季集及版本信息，支持在 Telegram 端一键审批后自动转存至 115 网盘，并按 Jellyfin / Emby 规范自动分类重命名入",
+      "detail": "Telegram 资源自动转存与整理工具，使用个人 Telegram 账号监控指定频道和 Bot，结合 AI 识别与 TMDB 校正提取片名、季集及版本信息，支持在 Telegram 端一键审批后自动转存至 115 网盘，并按 Jellyfin / Emby 规范自动分类重命名入库，提供自动追剧订阅、缺集提醒、识别修正及 Web 管理控制台，支持 Docker 部署与 MCP 接入，免费开源。\n\n原贴地址",
+      "sources": [
+        {
+          "id": "tg-widget",
+          "name": "Widget 软件分享",
+          "url": "https://t.me/WidgetChannel/6302"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
+      "sourceType": "telegram",
+      "views": 5390,
+      "heatLabel": "5.4K",
+      "popularityScore": 5390,
+      "publishedAt": "2026-12-12T03:42:14+00:00",
+      "rank": 4
+    },
+    {
+      "id": "tg-WidgetChannel-6315",
+      "category": "news",
+      "sourceId": "tg-widget",
+      "title": "嘟嘟噜",
+      "summary": "二次元追番管理工具，支持与 bangumi 双向同步，可记录想看、在看、已完结、搁置和弃坑等状态，可通过进度格子或滑块标记观看集数，并查看最新更新动态与每周放送日程，内置综合番剧排行榜，结合 Bangumi、豆瓣、MAL 等多源评分与追番热度，免费使用，需要注册。",
+      "sources": [
+        {
+          "id": "tg-widget",
+          "name": "Widget 软件分享",
+          "url": "https://t.me/WidgetChannel/6315"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
+      "sourceType": "telegram",
+      "views": 5180,
+      "heatLabel": "5.2K",
+      "popularityScore": 5180,
+      "publishedAt": "2026-12-13T05:06:28+00:00",
+      "rank": 5
+    },
+    {
+      "id": "tg-WidgetChannel-6329",
+      "category": "news",
+      "sourceId": "tg-widget",
+      "title": "Reddit Enhancement Suite",
+      "summary": "Reddit 老版网页增强插件，支持账号快速切换、评论导航、评论保存、关键词及板块过滤、用户标记、夜间模式、图片内嵌预览、键盘快捷操作和无限滚动，还能自定义首页仪表盘及常用社区快捷入口，主要面向 Reddit 旧版界面，新版 Reddit 的兼容性有限，免费开源，支持 Chrom",
+      "detail": "Reddit 老版网页增强插件，支持账号快速切换、评论导航、评论保存、关键词及板块过滤、用户标记、夜间模式、图片内嵌预览、键盘快捷操作和无限滚动，还能自定义首页仪表盘及常用社区快捷入口，主要面向 Reddit 旧版界面，新版 Reddit 的兼容性有限，免费开源，支持 Chrome、Firefox、Edge 等浏览器。\n\n这个用户反馈还挺好的，很多人声称如果没有这个插件甚至不会再使用 Reddit 社区。\n\n主页 GitHub Chrome",
+      "sources": [
+        {
+          "id": "tg-widget",
+          "name": "Widget 软件分享",
+          "url": "https://t.me/WidgetChannel/6329"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
+      "sourceType": "telegram",
+      "views": 4910,
+      "heatLabel": "4.9K",
+      "popularityScore": 4910,
+      "publishedAt": "2026-12-14T12:18:32+00:00",
+      "rank": 6
+    },
+    {
+      "id": "tg-WidgetChannel-6327",
+      "category": "news",
+      "sourceId": "tg-widget",
+      "title": "摩的司机徐师傅 2026-12-10",
+      "summary": "从月入10万到深陷赌博，网红张忠兴：我的惨痛经历告诉大家，千万别沾赌！\n\n下载地址 查看合集",
+      "sources": [
+        {
+          "id": "tg-widget",
+          "name": "Widget 软件分享",
+          "url": "https://t.me/WidgetChannel/6327"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
+      "sourceType": "telegram",
+      "views": 4620,
+      "heatLabel": "4.6K",
+      "popularityScore": 4620,
+      "publishedAt": "2026-12-14T12:18:27+00:00",
+      "rank": 7
+    },
     {
       "id": "tg-WidgetChannel-6339",
       "category": "news",
@@ -19,11 +171,33 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
       "sourceType": "telegram",
-      "views": 3960,
-      "heatLabel": "4K",
-      "popularityScore": 3960,
+      "views": 4290,
+      "heatLabel": "4.3K",
+      "popularityScore": 4290,
       "publishedAt": "2026-12-15T12:31:28+00:00",
-      "rank": 1
+      "rank": 8
+    },
+    {
+      "id": "tg-WidgetChannel-6326",
+      "category": "news",
+      "sourceId": "tg-widget",
+      "title": "GitHub 中文化",
+      "summary": "把 GitHub 界面翻译成中文的浏览器插件，内置两套超过 3 万词条的本地词典，支持仓库、Issues、Pull Requests、Actions 等不同页面，仅翻译菜单、按钮、标题等界面内容，不修改代码、README、评论和提交信息，支持动态页面实时汉化、相对时间本地化、路径",
+      "detail": "把 GitHub 界面翻译成中文的浏览器插件，内置两套超过 3 万词条的本地词典，支持仓库、Issues、Pull Requests、Actions 等不同页面，仅翻译菜单、按钮、标题等界面内容，不修改代码、README、评论和提交信息，支持动态页面实时汉化、相对时间本地化、路径排除及自定义词条导入导出，本地处理无需联网，免费开源，适用于 Chrome、Edge、Firefox 浏览器。",
+      "sources": [
+        {
+          "id": "tg-widget",
+          "name": "Widget 软件分享",
+          "url": "https://t.me/WidgetChannel/6326"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
+      "sourceType": "telegram",
+      "views": 4240,
+      "heatLabel": "4.2K",
+      "popularityScore": 4240,
+      "publishedAt": "2026-12-14T12:18:24+00:00",
+      "rank": 9
     },
     {
       "id": "tg-WidgetChannel-6352",
@@ -40,11 +214,33 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
       "sourceType": "telegram",
+      "views": 3940,
+      "heatLabel": "3.9K",
+      "popularityScore": 3940,
+      "publishedAt": "2026-12-16T12:26:49+00:00",
+      "rank": 10
+    },
+    {
+      "id": "tg-WidgetChannel-6338",
+      "category": "news",
+      "sourceId": "tg-widget",
+      "title": "铜匠实验室 Tongjiang Lab",
+      "summary": "高中科学 3D 互动实验课件，覆盖物理、化学、生物、地理四科，已上线 54 门课程，支持拖动旋转、调整参数、剖开展示和逐步演示，将课本中的抽象原理转化为可交互的三维模型，涵盖电磁运动、化学反应、细胞结构、大气环流等内容，对齐中国高中课程标准与人教版教材，可下载单个 HTML 文件",
+      "detail": "高中科学 3D 互动实验课件，覆盖物理、化学、生物、地理四科，已上线 54 门课程，支持拖动旋转、调整参数、剖开展示和逐步演示，将课本中的抽象原理转化为可交互的三维模型，涵盖电磁运动、化学反应、细胞结构、大气环流等内容，对齐中国高中课程标准与人教版教材，可下载单个 HTML 文件离线运行，也能嵌入学校网站或学习平台，免费开源。",
+      "sources": [
+        {
+          "id": "tg-widget",
+          "name": "Widget 软件分享",
+          "url": "https://t.me/WidgetChannel/6338"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
+      "sourceType": "telegram",
       "views": 3930,
       "heatLabel": "3.9K",
       "popularityScore": 3930,
-      "publishedAt": "2026-12-16T12:26:49+00:00",
-      "rank": 2
+      "publishedAt": "2026-12-15T12:31:26+00:00",
+      "rank": 11
     },
     {
       "id": "tg-WidgetChannel-6350",
@@ -62,11 +258,11 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
       "sourceType": "telegram",
-      "views": 3700,
+      "views": 3710,
       "heatLabel": "3.7K",
-      "popularityScore": 3700,
+      "popularityScore": 3710,
       "publishedAt": "2026-12-16T12:25:44+00:00",
-      "rank": 3
+      "rank": 12
     },
     {
       "id": "tg-WidgetChannel-6363",
@@ -84,54 +280,11 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
       "sourceType": "telegram",
-      "views": 3490,
+      "views": 3510,
       "heatLabel": "3.5K",
-      "popularityScore": 3490,
+      "popularityScore": 3510,
       "publishedAt": "2026-12-17T12:10:32+00:00",
-      "rank": 4
-    },
-    {
-      "id": "tg-WidgetChannel-6362",
-      "category": "news",
-      "sourceId": "tg-widget",
-      "title": "纸上鸭 PaperDuck",
-      "summary": "在线文字转手写工具，支持直接粘贴文本，或上传 Word、PDF 以及图片，内置 32 种手写字体和 61 种纸张样式，可调整字迹凌乱程度、位置、涂改痕迹及墨水深浅，可导出无水印 PNG 、Word 和 PDF 文件，适合制作作业、实验报告及练字材料，免费使用，无需注册。",
-      "sources": [
-        {
-          "id": "tg-widget",
-          "name": "Widget 软件分享",
-          "url": "https://t.me/WidgetChannel/6362"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
-      "sourceType": "telegram",
-      "views": 3340,
-      "heatLabel": "3.3K",
-      "popularityScore": 3340,
-      "publishedAt": "2026-12-17T12:10:23+00:00",
-      "rank": 5
-    },
-    {
-      "id": "tg-WidgetChannel-6361",
-      "category": "news",
-      "sourceId": "tg-widget",
-      "title": "zippic",
-      "summary": "在线图片压缩工具，支持 JPG、PNG、WebP、GIF、AVIF、JXL、APNG 及 RAW 等格式，可批量处理图片、自定义压缩质量和尺寸，还集成图片裁剪、HEIC 转换、PSD 转换、GIF 制作、视频转 GIF、视频裁剪及网格切割等工具，完全本地化处理，免费使用，无需注册",
-      "detail": "在线图片压缩工具，支持 JPG、PNG、WebP、GIF、AVIF、JXL、APNG 及 RAW 等格式，可批量处理图片、自定义压缩质量和尺寸，还集成图片裁剪、HEIC 转换、PSD 转换、GIF 制作、视频转 GIF、视频裁剪及网格切割等工具，完全本地化处理，免费使用，无需注册。",
-      "sources": [
-        {
-          "id": "tg-widget",
-          "name": "Widget 软件分享",
-          "url": "https://t.me/WidgetChannel/6361"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
-      "sourceType": "telegram",
-      "views": 3030,
-      "heatLabel": "3K",
-      "popularityScore": 3030,
-      "publishedAt": "2026-12-17T12:10:21+00:00",
-      "rank": 6
+      "rank": 13
     },
     {
       "id": "tg-WidgetChannel-6349",
@@ -149,11 +302,54 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
       "sourceType": "telegram",
-      "views": 3030,
-      "heatLabel": "3K",
-      "popularityScore": 3030,
+      "views": 3400,
+      "heatLabel": "3.4K",
+      "popularityScore": 3400,
       "publishedAt": "2026-12-16T12:25:41+00:00",
-      "rank": 7
+      "rank": 14
+    },
+    {
+      "id": "tg-WidgetChannel-6362",
+      "category": "news",
+      "sourceId": "tg-widget",
+      "title": "纸上鸭 PaperDuck",
+      "summary": "在线文字转手写工具，支持直接粘贴文本，或上传 Word、PDF 以及图片，内置 32 种手写字体和 61 种纸张样式，可调整字迹凌乱程度、位置、涂改痕迹及墨水深浅，可导出无水印 PNG 、Word 和 PDF 文件，适合制作作业、实验报告及练字材料，免费使用，无需注册。",
+      "sources": [
+        {
+          "id": "tg-widget",
+          "name": "Widget 软件分享",
+          "url": "https://t.me/WidgetChannel/6362"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
+      "sourceType": "telegram",
+      "views": 3360,
+      "heatLabel": "3.4K",
+      "popularityScore": 3360,
+      "publishedAt": "2026-12-17T12:10:23+00:00",
+      "rank": 15
+    },
+    {
+      "id": "tg-WidgetChannel-6361",
+      "category": "news",
+      "sourceId": "tg-widget",
+      "title": "zippic",
+      "summary": "在线图片压缩工具，支持 JPG、PNG、WebP、GIF、AVIF、JXL、APNG 及 RAW 等格式，可批量处理图片、自定义压缩质量和尺寸，还集成图片裁剪、HEIC 转换、PSD 转换、GIF 制作、视频转 GIF、视频裁剪及网格切割等工具，完全本地化处理，免费使用，无需注册",
+      "detail": "在线图片压缩工具，支持 JPG、PNG、WebP、GIF、AVIF、JXL、APNG 及 RAW 等格式，可批量处理图片、自定义压缩质量和尺寸，还集成图片裁剪、HEIC 转换、PSD 转换、GIF 制作、视频转 GIF、视频裁剪及网格切割等工具，完全本地化处理，免费使用，无需注册。",
+      "sources": [
+        {
+          "id": "tg-widget",
+          "name": "Widget 软件分享",
+          "url": "https://t.me/WidgetChannel/6361"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
+      "sourceType": "telegram",
+      "views": 3040,
+      "heatLabel": "3K",
+      "popularityScore": 3040,
+      "publishedAt": "2026-12-17T12:10:21+00:00",
+      "rank": 16
     },
     {
       "id": "tg-WidgetChannel-6375",
@@ -171,11 +367,11 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
       "sourceType": "telegram",
-      "views": 2970,
+      "views": 2980,
       "heatLabel": "3K",
-      "popularityScore": 2970,
+      "popularityScore": 2980,
       "publishedAt": "2026-12-18T12:21:36+00:00",
-      "rank": 8
+      "rank": 17
     },
     {
       "id": "tg-WidgetChannel-6372",
@@ -192,11 +388,11 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
       "sourceType": "telegram",
-      "views": 2310,
+      "views": 2330,
       "heatLabel": "2.3K",
-      "popularityScore": 2310,
+      "popularityScore": 2330,
       "publishedAt": "2026-12-18T12:21:15+00:00",
-      "rank": 9
+      "rank": 18
     },
     {
       "id": "tg-WidgetChannel-6384",
@@ -213,11 +409,11 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
       "sourceType": "telegram",
-      "views": 1490,
+      "views": 1540,
       "heatLabel": "1.5K",
-      "popularityScore": 1490,
+      "popularityScore": 1540,
       "publishedAt": "2026-12-19T12:21:44+00:00",
-      "rank": 10
+      "rank": 19
     },
     {
       "id": "tg-WidgetChannel-6383",
@@ -235,11 +431,11 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/S14c69Cty2L4776nC0wcIst9q8f340GaUyESUwvdmbQQthuPXyIt9t1FAQ9rGuVTG-ooJrwLgXmdU0Evyv4QjMdJpNaED-dDwufghlNpQQuPz9bmxa6MT51UnW3NwY_jP2EJf5HGXWrrhMLkqHbtp1nYr0O0mlFkdZ7vcgzRUVjpRTmy1n5ie7O9vy_ZjSwKsxTdxWhaDxRfXzWrl6Jqa0n3k_9RceHlIYIgj2ZoN4I3_XVqUfxzs19179LCwnMuXb4SPwrxC1nay0H-2zKlSpdR5OKnmiZ4cSmGE22qfq7qH5EpuyhN7oKi-tiOwFOCcMUGl1YhYySTquY_Nn9ywg.jpg",
       "sourceType": "telegram",
-      "views": 1300,
+      "views": 1340,
       "heatLabel": "1.3K",
-      "popularityScore": 1300,
+      "popularityScore": 1340,
       "publishedAt": "2026-12-19T12:21:42+00:00",
-      "rank": 11
+      "rank": 20
     }
   ]
 }

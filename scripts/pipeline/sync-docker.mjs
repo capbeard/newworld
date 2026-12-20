@@ -63,9 +63,14 @@ async function main() {
     let latestVersion = prev.latestVersion;
     let releasePublishedAt = prev.releasePublishedAt;
     let releaseNotes = prev.releaseNotes;
+    const bilingualStale =
+      /English\s*\|\s*简体中文|^\s*#{1,3}\s*English\b|###\s*English\s*\/|\*\*目录\s*\/\s*Contents\*\*/im.test(
+        String(prev.releaseNotes || '')
+      );
     const shouldFetchRel =
       Boolean(spec.githubOwnerRepo) &&
       (hasToken ||
+        bilingualStale ||
         ((!prev.releasePublishedAt || !prev.releaseNotes) && relCalls < maxLocalRel));
 
     if (shouldFetchRel) {

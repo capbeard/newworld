@@ -223,12 +223,16 @@ async function main() {
   const batchCap = hasToken ? 160 : 64;
   const ghMap = await fetchGitHubBatchRepos(repoTargets.slice(0, batchCap), 8);
 
-  // Enrich releaseNotes from GitHub Releases (all with GITHUB_TOKEN; up to 12 missing locally)
+  // Enrich releaseNotes from GitHub Releases (all with GITHUB_TOKEN; up to 24 locally prioritizing bilingual/missing)
   let relCalls = 0;
   let notesEnriched = 0;
-  const maxLocalRel = 12;
+  const maxLocalRel = 24;
 
   const hasChinese = (s) => ((String(s || '').match(/[\u4e00-\u9fff]/g) || []).length >= 12);
+  const needsBilingualRefresh = (s) =>
+    /English\s*\|\s*简体中文|^\s*#{1,3}\s*English\b|###\s*English\s*\/|\*\*目录\s*\/\s*Contents\*\*/im.test(
+      String(s || '')
+    );
 
   const alignVersionWithDownloadUrl = (entry) => {
     const ch = Array.isArray(entry.channels) ? entry.channels[0] : null;
@@ -265,12 +269,13 @@ async function main() {
       const owner = repo.split('/')[0];
       if (owner) rest.author = owner;
       rest.repoUrl = `https://github.com/${repo}`;
-      if (hasToken || (!rest.releaseNotes && relCalls < maxLocalRel)) {
+      const mustRefresh = needsBilingualRefresh(rest.releaseNotes);
+      if (hasToken || ((mustRefresh || !rest.releaseNotes) && relCalls < maxLocalRel)) {
         const rel = await fetchGitHubLatestReleaseOnly(repo, 'ipa');
         relCalls += 1;
         if (rel?.releaseNotes) {
           // Prefer official Chinese release notes if already present and GitHub notes are pure English
-          if (!(hasChinese(rest.releaseNotes) && !hasChinese(rel.releaseNotes))) {
+          if (mustRefresh || !(hasChinese(rest.releaseNotes) && !hasChinese(rel.releaseNotes))) {
             rest.releaseNotes = rel.releaseNotes;
           }
         }

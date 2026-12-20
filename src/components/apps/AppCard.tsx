@@ -32,6 +32,7 @@ interface Props {
   onCopy: (text: string, msg: string) => void;
   onToast?: (msg: string) => void;
   nested?: boolean;
+  showDownloadedBanner?: boolean;
 }
 
 function formatCompactSize(bytes?: number): string | null {
@@ -72,7 +73,8 @@ export default function AppCard({
   onToggleFavorite,
   onCopy,
   onToast,
-  nested = false
+  nested = false,
+  showDownloadedBanner = false
 }: Props) {
   const [expanded, setExpanded] = useState(false);
   const [iconFailed, setIconFailed] = useState(false);
@@ -116,9 +118,16 @@ export default function AppCard({
   const favLookup = { canonicalId: app.canonicalId, name: app.name, url: rawPrimaryUrl };
   const isFav = isAppFavorited(favorites, favLookup);
   const favRecord = findMatchingFavorite(favorites, favLookup);
-  const hasUpdate =
-    compareVersions(favRecord?.downloadedVersion, app.latestVersion || primary?.version) ===
-    'update';
+  const verStatus = compareVersions(
+    favRecord?.downloadedVersion,
+    app.latestVersion || primary?.version
+  );
+  const hasUpdate = verStatus === 'update';
+  const downloadedVerText = favRecord?.downloadedVersion
+    ? /^v/i.test(favRecord.downloadedVersion)
+      ? favRecord.downloadedVersion
+      : `v${favRecord.downloadedVersion}`
+    : '';
 
   const rawVersion = primary?.version || app.latestVersion || '';
   const versionText = rawVersion
@@ -236,7 +245,7 @@ export default function AppCard({
                     color: 'var(--nw-gold)'
                   }}
                 >
-                  有新版
+                  可更新
                 </span>
               )}
             </div>
@@ -270,6 +279,35 @@ export default function AppCard({
           </span>
         )}
       </div>
+
+      {/* 收藏页版本对比提示行 */}
+      {showDownloadedBanner && favRecord?.downloadedVersion && (
+        <div
+          className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border text-[11px] nw-num"
+          style={
+            hasUpdate
+              ? {
+                  backgroundColor: 'var(--nw-gold-soft)',
+                  borderColor: 'var(--nw-gold-border)',
+                  color: 'var(--nw-gold)'
+                }
+              : {
+                  backgroundColor: nested ? 'var(--nw-card)' : 'var(--nw-surface)',
+                  borderColor: 'var(--nw-border)',
+                  color: 'var(--nw-muted)'
+                }
+          }
+        >
+          <span>
+            {hasUpdate && versionText
+              ? `已下载 ${downloadedVerText} → 最新 ${versionText}`
+              : `已下载 ${downloadedVerText} · ${verStatus === 'current' ? '已是最新' : '已记录'}`}
+          </span>
+          {favRecord.downloadedAt && (
+            <span className="shrink-0 opacity-85">{formatRelativeTime(favRecord.downloadedAt)}</span>
+          )}
+        </div>
+      )}
 
       {/* 元信息行：分类胶囊 + 版本胶囊 + 体积胶囊，日期右对齐弱色（与应用/私服统一） */}
       <div

@@ -3,7 +3,6 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   Check,
   Compass,
   ExternalLink,
@@ -64,16 +63,6 @@ function renderRecCard(rec: OnboardingRecItem) {
         >
           参考价格：{rec.priceHint}
         </span>
-        {rec.guideSlug && (
-          <a
-            href={`/guides/${rec.guideSlug}`}
-            className="inline-flex items-center gap-1 underline underline-offset-4"
-            style={{ color: 'var(--nw-text)' }}
-          >
-            <BookOpen size={11} />
-            <span>查看教程</span>
-          </a>
-        )}
         {safeExternal && (
           <a
             href={safeExternal}
@@ -124,7 +113,7 @@ export default function OnboardingModal({ flow, siteConfig, onFinish, onSkip }: 
           },
           {
             title: '第 4 步 · 添加源并使用',
-            desc: '回到应用页，在「高星热门」获取直链应用，或切换到「我的软件源」粘贴 AltSource JSON / Telegram 频道源，签名安装即可使用。'
+            desc: '回到应用页，在「高星热门」直接复制直链或转 LCSign / 下载，也可切换到「自定义源」粘贴 AltSource JSON 源，签名安装即可使用。'
           }
         ]
       : flow === 'appsAndroid'
@@ -139,11 +128,11 @@ export default function OnboardingModal({ flow, siteConfig, onFinish, onSkip }: 
             },
             {
               title: '第 3 步 · 下载应用',
-              desc: '在「高星热门」点击「获取」即可直连或走镜像加速下载，下载后会自动存入本地收藏并追踪后续新版本。'
+              desc: '在「高星热门」点击「下载」即可直连或走镜像加速下载，下载后会自动存入本地收藏并追踪后续新版本。'
             },
             {
               title: '第 4 步 · 添加源并使用',
-              desc: '切换到「我的软件源」，可自填 F-Droid 仓库 JSON（index-v2.json / index-v1.json）、新世界 JSON 或 Telegram 频道，持续获取更新。'
+              desc: '切换到「自定义源」，可自填 F-Droid 仓库 JSON（index-v2.json / index-v1.json）或新世界 JSON 源，持续获取更新。'
             }
           ]
         : [
@@ -161,7 +150,7 @@ export default function OnboardingModal({ flow, siteConfig, onFinish, onSkip }: 
             },
             {
               title: '第 4 步 · 部署第一个容器',
-              desc: '回到私服页「双榜热门」挑选第一个容器，点击卡片展开后一键复制「AI 一句话部署词」或 Compose 配置，对照避坑清单即可跑通使用。'
+              desc: '回到私服页挑选第一个容器，点击卡片展开后一键复制「AI 一句话部署词」或 Compose 配置，对照避坑清单即可跑通使用。'
             }
           ];
 
@@ -283,23 +272,27 @@ export default function OnboardingModal({ flow, siteConfig, onFinish, onSkip }: 
             </div>
           )}
 
-          {/* iOS 第 3 步教程入口 */}
+          {/* iOS 第 3 步站内工具准备提示 */}
           {flow === 'appsIos' && step === 2 && (
-            <a
-              href="/guides/ios-sideload-first-steps"
-              className="flex items-center justify-between gap-2 p-3 rounded-xl border text-xs"
+            <div
+              className="rounded-xl border p-3 space-y-1.5 text-xs"
               style={{
                 backgroundColor: 'var(--nw-surface)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-text)'
+                borderColor: 'var(--nw-border)'
               }}
             >
-              <span className="inline-flex items-center gap-1.5 font-medium">
-                <BookOpen size={13} style={{ color: 'var(--nw-gold)' }} />
-                <span>配套教程：iOS 侧载第一步（从工具到装好软件）</span>
-              </span>
-              <ArrowRight size={13} style={{ color: 'var(--nw-muted)' }} />
-            </a>
+              <div className="font-semibold" style={{ color: 'var(--nw-text)' }}>
+                常见工具与准备清单
+              </div>
+              <ul
+                className="list-disc pl-4 space-y-1 leading-relaxed"
+                style={{ color: 'var(--nw-muted)' }}
+              >
+                <li>已有个人证书：导入 LCSign 或 Feather，开启开发模式后直接签名安装。</li>
+                <li>免费自签：电脑端先安装一次 SideStore / AltStore，之后通过本地 VPN 每 7 天续签。</li>
+                <li>下载慢时，可在「设置 → 镜像下载加速」测速启用最快镜像前缀。</li>
+              </ul>
+            </div>
           )}
 
           {/* 私服第 2 步三选一 + 服务器推荐卡 */}
@@ -345,23 +338,27 @@ export default function OnboardingModal({ flow, siteConfig, onFinish, onSkip }: 
             </div>
           )}
 
-          {/* 私服第 3 步 AI 连接服务器教程 */}
+          {/* 私服第 3 步站内初始化要点 */}
           {flow === 'selfhost' && step === 2 && (
-            <a
-              href="/guides/ai-connect-server"
-              className="flex items-center justify-between gap-2 p-3 rounded-xl border text-xs"
+            <div
+              className="rounded-xl border p-3 space-y-1.5 text-xs"
               style={{
                 backgroundColor: 'var(--nw-surface)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-text)'
+                borderColor: 'var(--nw-border)'
               }}
             >
-              <span className="inline-flex items-center gap-1.5 font-medium">
-                <BookOpen size={13} style={{ color: 'var(--nw-gold)' }} />
-                <span>查看教程：用 AI 助手连接并初始化服务器</span>
-              </span>
-              <ArrowRight size={13} style={{ color: 'var(--nw-muted)' }} />
-            </a>
+              <div className="font-semibold" style={{ color: 'var(--nw-text)' }}>
+                快速初始化要点
+              </div>
+              <ul
+                className="list-disc pl-4 space-y-1 leading-relaxed"
+                style={{ color: 'var(--nw-muted)' }}
+              >
+                <li>在电脑终端通过 SSH 登录服务器（或直接打开飞牛 fnOS 应用中心）。</li>
+                <li>确认已安装 Docker 与 Docker Compose 插件（docker compose version）。</li>
+                <li>后续只需把私服页的「AI 一句话部署词」发给 AI 助手，按提示粘贴执行即可。</li>
+              </ul>
+            </div>
           )}
         </div>
 

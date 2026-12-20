@@ -11,8 +11,7 @@ import {
   fetchAndroidApps,
   fetchIosApps,
   fetchSiteConfig,
-  sortAppsByTrending,
-  sortAppsByUpdatedAt
+  sortAppsByTrending
 } from '@/lib/data';
 import { searchGitHubRepos, type GitHubRepoHit } from '@/lib/githubSearch';
 import { applyMirrorUrl } from '@/lib/mirror';
@@ -59,7 +58,6 @@ export default function AppsHub() {
 
   const [activeTab, setActiveTab] = useState<AppsTab>('trending');
   const [selectedCategory, setSelectedCategory] = useState<'all' | AppCategory>('all');
-  const [sortBy, setSortBy] = useState<'stars' | 'updated'>('stars');
   const [visibleCount, setVisibleCount] = useState<number>(APPS_PAGE_SIZE);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const [favoritesList, setFavoritesList] = useState<FavoriteRecord[]>([]);
@@ -213,13 +211,12 @@ export default function AppsHub() {
   );
 
   const trendingApps = useMemo(() => {
-    const sorted = sortBy === 'updated' ? sortAppsByUpdatedAt(apps) : sortAppsByTrending(apps);
-    return sorted.filter(matchesCategoryAndSearch);
-  }, [apps, sortBy, matchesCategoryAndSearch]);
+    return sortAppsByTrending(apps).filter(matchesCategoryAndSearch);
+  }, [apps, matchesCategoryAndSearch]);
 
   useEffect(() => {
     setVisibleCount(APPS_PAGE_SIZE);
-  }, [activeTab, platform, selectedCategory, sortBy, debouncedQuery]);
+  }, [activeTab, platform, selectedCategory, debouncedQuery]);
 
   const displayedTrendingApps = useMemo(
     () => trendingApps.slice(0, visibleCount),
@@ -391,22 +388,6 @@ export default function AppsHub() {
             );
           })}
         </div>
-
-        {activeTab === 'trending' && (
-          <button
-            type="button"
-            aria-label="切换应用排序方式"
-            onClick={() => setSortBy((s) => (s === 'stars' ? 'updated' : 'stars'))}
-            className="shrink-0 px-2.5 py-1 rounded-full border text-xs font-medium transition-colors"
-            style={{
-              backgroundColor: 'var(--nw-surface)',
-              borderColor: 'var(--nw-border)',
-              color: 'var(--nw-text)'
-            }}
-          >
-            {sortBy === 'updated' ? '按时间' : '按热度'}
-          </button>
-        )}
       </div>
 
       {/* 站内搜索 + GitHub 公开搜索栏 */}
@@ -711,9 +692,7 @@ export default function AppsHub() {
       {!loading && !error && activeTab === 'trending' && (
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2 text-xs" style={{ color: 'var(--nw-muted)' }}>
-            <span className="nw-num">
-              共 {trendingApps.length} 款（{sortBy === 'updated' ? '最近更新优先' : '高星热度优先'}）
-            </span>
+            <span className="nw-num">共 {trendingApps.length} 款</span>
             <div
               role="group"
               aria-label="快速切换应用平台"

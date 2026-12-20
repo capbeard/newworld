@@ -198,3 +198,11 @@
 - 发现页规则：`综合` 仅按最新时间混排并取消全页排序开关；默认精选 4 源开启、其余默认关闭（`feedSourcesVersion: 4` 迁移旧缓存）；隐藏条目同时持久化 `id` + 标准化标题指纹，刷新不回弹；秀儿科技启用 `pureAdFilterOnly` 保留优质自荐贴、仅拦纯广告与导流。
 - 应用与私服统一：元信息行统一为「缩小分类胶囊 + 版本胶囊 + 体积胶囊 + 右对齐日期」；`ReleaseNotesView` 纯 React 安全渲染 Markdown（无 `##` 标记，官方中文说明优先）；`sync-ios.mjs` 强制对齐卡片版本与下载/LCSign `.ipa` URL（0 错位）；取消「未装LCSign请复制直链」；「我的软件源」改名「自定义源」，移除 Telegram 频道源与 `iOSAWJ` 预置，订阅卡默认折叠；私服展开详情补齐 `Docker Hub` 链接。
 - 缓存与测速：`sw.js` 升至 `nw-cache-v32`，运行时 `/data/*.json` 改为 Network-First 避免旧缓存导致作者/版本回弹；镜像测速后自动启用最快可用源并保持开关状态与显示源 100% 一致。
+
+## 2026-12-20 (v4.2.0)：官方双语中文解析、移除隐藏、站内引导弹窗、统一可更新卡片
+
+- 双语官方中文优先：`lib.mjs` 在截断前提取中文段并支持外链仓库官方 `CHANGELOG_ZH-CN.md`（如 `GestaltX` / `Facet`）及同页英前中后/中前英后格式；无官方中文保留英文，严禁机翻冒充。`ReleaseNotesView.tsx` 同步升级。
+- 移除发现隐藏与偏好保护：彻底删除发现页 `EyeOff` / 隐藏逻辑及 `nw:hidden-feed:v1`；撤销 `feedSourcesVersion === 4` 对用户已手动开启 `enabledFeedSources` 的重置。
+- 秀儿按源过滤：`"自荐"` 放回全局 `adKeywords` 保护默认四源（0 命中）；`tg-jianjiao`（`pureAdFilterOnly`）修正「无广告/去广告/跳过视频广告」误杀并增加 1 页 `?before=` 翻页兜底，稳定产出 20 条干净内容。
+- 站内引导弹窗与兼容路由：设置页三套新手引导改为站内 `OnboardingModal` 弹窗（移除全部 `/guides/` 外跳链接，零首访强弹）；旧 `/me` 默认重定向至 `/settings`（带 `filter=updatable|downloaded` 跳 `/favorites`）；本地存储启动主动清除残留 `t.me` / `telegram` 自定义源。
+- 统一可更新卡片与精简排序：抽取 `DockerCard.tsx` 与 `SelfhostHub` / `FavoritesPanel` 共用；`AppCard` / `DockerCard` 统一使用金色 `可更新` 胶囊与 `已下载 vX → 最新 vY` 对比行；收藏页直接按统一卡片格式渲染（可更新置顶 + 收藏时间倒序）；应用页删除 `按热度 / 按时间` 切换按钮；`sw.js` 升级至 `nw-cache-v33`。

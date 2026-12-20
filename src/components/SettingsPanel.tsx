@@ -1,10 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bell,
-  BookOpen,
-  ChevronDown,
   ChevronRight,
-  ChevronUp,
   Compass,
   Copy,
   Download,
@@ -18,6 +15,7 @@ import {
   Upload,
   X
 } from 'lucide-react';
+import type { OnboardingFlow } from './OnboardingModal';
 import { fetchJsonWithTimeout, fetchSiteConfig } from '@/lib/data';
 import {
   benchmarkMirrors,
@@ -51,9 +49,9 @@ const ImportBackupModal = lazy(() =>
 const InfoLegalModal = lazy(() =>
   import('./me/MeModals').then((m) => ({ default: m.InfoLegalModal }))
 );
+const OnboardingModal = lazy(() => import('./OnboardingModal'));
 
 type SubmenuKey = 'prefs' | 'telegram' | 'backup' | null;
-type GuideTab = 'ios' | 'android' | 'selfhost' | null;
 
 const THEME_LABELS: Record<ThemeMode, string> = {
   dark: '深色',
@@ -61,60 +59,18 @@ const THEME_LABELS: Record<ThemeMode, string> = {
   system: '跟随系统'
 };
 
-const INLINE_GUIDES: Record<
-  Exclude<GuideTab, null>,
-  {
-    title: string;
-    steps: Array<{ heading: string; desc: string }>;
-    links: Array<{ label: string; href: string }>;
-  }
-> = {
-  ios: {
-    title: 'iOS 怎么装',
-    steps: [
-      { heading: '1. 认识签名', desc: '非 App Store 安装的开源 .ipa 需要用个人证书或免费 Apple ID 签名后才可运行。' },
-      { heading: '2. 选方案', desc: '省心免 7 天续签可选个人签名证书（参考 ¥30–80/年，注意甄别售后风险）；零成本尝鲜可用 SideStore / AltStore。' },
-      { heading: '3. 装工具', desc: '准备签名工具（如 LCSign / Feather / SideStore）并导入证书。' },
-      { heading: '4. 装应用', desc: '回到应用页点「转 LCSign」或复制直链/下载 .ipa，在工具内签名安装即可。' }
-    ],
-    links: [
-      { label: '签名方式对比', href: '/guides/ios-signing-methods' },
-      { label: '侧载入门步骤', href: '/guides/ios-sideload-first-steps' }
-    ]
-  },
-  android: {
-    title: '安卓怎么装',
-    steps: [
-      { heading: '1. 认识 APK', desc: '安卓端无需证书签名，本页聚合 GitHub 官方开源发布的 .apk 安装包。' },
-      { heading: '2. 允许未知来源', desc: '在系统设置中为浏览器或文件管理器开启「允许安装未知应用」。' },
-      { heading: '3. 直接下载', desc: '卡片标「下载」为 .apk 直链，标「发布页」表示需前往 GitHub Releases 挑选对应架构包。' },
-      { heading: '4. 自定义源', desc: '在「应用 → 自定义源」可展开添加 F-Droid 或新世界 JSON 源。' }
-    ],
-    links: []
-  },
-  selfhost: {
-    title: '私服入门',
-    steps: [
-      { heading: '1. 认识容器', desc: 'Docker 把影音、同步、智能家居等服务打包进隔离容器，启动与迁移都很干净。' },
-      { heading: '2. 选设备', desc: '可利用闲置电脑装飞牛 fnOS、购买成品 NAS，或按月租用云服务器 VPS。' },
-      { heading: '3. 部署运行', desc: '在「私服」展开容器详情，一键复制 AI 部署词或 Compose YAML，按避坑清单启动。' },
-      { heading: '4. 做好备份', desc: '重要数据留好本地或异地备份，管理后台避免直接裸奔公网。' }
-    ],
-    links: [
-      { label: '闲置设备改 NAS', href: '/guides/idle-device-server' },
-      { label: '飞牛 + Emby 影院', href: '/guides/fnos-emby-home-theater' },
-      { label: 'VPS 新手指南', href: '/guides/vps-beginner' },
-      { label: 'AI 接入自建服务', href: '/guides/ai-connect-server' }
-    ]
-  }
-};
+const ONBOARDING_BUTTONS: Array<{ flow: OnboardingFlow; label: string }> = [
+  { flow: 'appsIos', label: 'iOS 怎么装' },
+  { flow: 'appsAndroid', label: '安卓怎么装' },
+  { flow: 'selfhost', label: '私服入门' }
+];
 
 export default function SettingsPanel() {
   const [siteConfig, setSiteConfig] = useState<SiteConfig | null>(null);
   const [favorites, setFavorites] = useState<FavoriteRecord[]>([]);
   const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
   const [activeSubmenu, setActiveSubmenu] = useState<SubmenuKey>(null);
-  const [openGuide, setOpenGuide] = useState<GuideTab>(null);
+  const [onboardingFlow, setOnboardingFlow] = useState<OnboardingFlow | null>(null);
 
   const [exportModalJson, setExportModalJson] = useState<string | null>(null);
   const [importModalOpen, setImportModalOpen] = useState(false);
@@ -378,7 +334,7 @@ export default function SettingsPanel() {
     setCheckingUpdate(true);
     try {
       const currentVer =
-        document.body?.getAttribute('data-app-version') || siteConfig?.appVersion || '4.1.0';
+        document.body?.getAttribute('data-app-version') || siteConfig?.appVersion || '4.2.0';
       const latest = await fetchJsonWithTimeout<SiteConfig>('config/site.json', {
         bypassCache: true
       });
@@ -415,7 +371,7 @@ export default function SettingsPanel() {
     return `当前：${activeMirrorObj?.name || '自动镜像'}（自动择优）`;
   }, [mirrorTesting, prefs.mirror, activeMirrorObj]);
 
-  const appVersion = siteConfig?.appVersion || '4.1.0';
+  const appVersion = siteConfig?.appVersion || '4.2.0';
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig?.repoUrl);
   const safeGroupUrl = sanitizeHttpsUrl(
     siteConfig?.telegramGroupUrl || siteConfig?.telegramFeedbackUrl
@@ -584,7 +540,7 @@ export default function SettingsPanel() {
         {mirrorError && <p style={{ color: '#f87171' }}>{mirrorError}</p>}
       </section>
 
-      {/* 2. 新手引导（完全移至外部内联展开，不做站内弹窗） */}
+      {/* 2. 新手引导（站内弹窗，不跳转外部页面） */}
       <section className="nw-card border p-4 space-y-2.5 text-xs">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 text-sm font-semibold">
@@ -592,87 +548,27 @@ export default function SettingsPanel() {
             <span>新手引导（含怎么装）</span>
           </div>
           <span className="text-[11px]" style={{ color: 'var(--nw-muted)' }}>
-            点击展开
+            站内弹窗
           </span>
         </div>
 
         <div className="grid grid-cols-3 gap-2">
-          {(['ios', 'android', 'selfhost'] as const).map((key) => {
-            const active = openGuide === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                aria-expanded={active}
-                onClick={() => setOpenGuide((prev) => (prev === key ? null : key))}
-                className="px-2 py-2.5 rounded-xl border flex items-center justify-center gap-1 font-semibold transition-colors"
-                style={
-                  active
-                    ? {
-                        backgroundColor: 'var(--nw-gold-soft)',
-                        borderColor: 'var(--nw-gold-border)',
-                        color: 'var(--nw-gold)'
-                      }
-                    : {
-                        backgroundColor: 'var(--nw-surface)',
-                        borderColor: 'var(--nw-border)',
-                        color: 'var(--nw-text)'
-                      }
-                }
-              >
-                <span className="truncate">{INLINE_GUIDES[key].title}</span>
-                {active ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
-              </button>
-            );
-          })}
+          {ONBOARDING_BUTTONS.map((btn) => (
+            <button
+              key={btn.flow}
+              type="button"
+              onClick={() => setOnboardingFlow(btn.flow)}
+              className="px-2 py-2.5 rounded-xl border flex items-center justify-center font-semibold transition-colors hover:opacity-90"
+              style={{
+                backgroundColor: 'var(--nw-surface)',
+                borderColor: 'var(--nw-border)',
+                color: 'var(--nw-text)'
+              }}
+            >
+              <span className="truncate">{btn.label}</span>
+            </button>
+          ))}
         </div>
-
-        {openGuide && (
-          <div
-            className="pt-2.5 border-t space-y-2.5"
-            style={{ borderColor: 'var(--nw-border)' }}
-          >
-            <div className="space-y-1.5">
-              {INLINE_GUIDES[openGuide].steps.map((st, idx) => (
-                <div
-                  key={idx}
-                  className="p-2.5 rounded-xl border space-y-0.5"
-                  style={{
-                    backgroundColor: 'var(--nw-surface)',
-                    borderColor: 'var(--nw-border)'
-                  }}
-                >
-                  <div className="font-semibold" style={{ color: 'var(--nw-text)' }}>
-                    {st.heading}
-                  </div>
-                  <p className="leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
-                    {st.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {INLINE_GUIDES[openGuide].links.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                {INLINE_GUIDES[openGuide].links.map((lk) => (
-                  <a
-                    key={lk.href}
-                    href={lk.href}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium"
-                    style={{
-                      backgroundColor: 'var(--nw-card)',
-                      borderColor: 'var(--nw-border)',
-                      color: 'var(--nw-text)'
-                    }}
-                  >
-                    <BookOpen size={11} />
-                    <span>{lk.label}</span>
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
       </section>
 
       {/* 3. 纯设置菜单：偏好 / 提醒 / 备份 */}
@@ -1116,6 +1012,17 @@ export default function SettingsPanel() {
             appVersion={appVersion}
             siteConfig={siteConfig}
             onClose={() => setInfoModal(null)}
+          />
+        </Suspense>
+      )}
+
+      {onboardingFlow && (
+        <Suspense fallback={null}>
+          <OnboardingModal
+            flow={onboardingFlow}
+            siteConfig={siteConfig}
+            onFinish={() => setOnboardingFlow(null)}
+            onSkip={() => setOnboardingFlow(null)}
           />
         </Suspense>
       )}

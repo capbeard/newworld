@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T04:50:11.156Z",
+  "updatedAt": "2026-12-20T05:24:59.219Z",
   "sourceId": "src-juejin",
   "items": [
     {
@@ -21,7 +21,7 @@
       "sourceType": "hotrank",
       "heatLabel": "1.1K 热度",
       "popularityScore": 1134,
-      "publishedAt": "2026-12-20T04:50:16.943Z"
+      "publishedAt": "2026-12-20T05:25:04.062Z"
     },
     {
       "id": "src-juejin-25ff2521034a",
@@ -41,7 +41,7 @@
       "sourceType": "hotrank",
       "heatLabel": "657 热度",
       "popularityScore": 657,
-      "publishedAt": "2026-12-20T04:50:16.943Z"
+      "publishedAt": "2026-12-20T05:25:04.062Z"
     },
     {
       "id": "src-juejin-a46f4731d2e2",
@@ -61,7 +61,7 @@
       "sourceType": "hotrank",
       "heatLabel": "468 热度",
       "popularityScore": 468,
-      "publishedAt": "2026-12-20T04:50:16.943Z"
+      "publishedAt": "2026-12-20T05:25:04.062Z"
     },
     {
       "id": "src-juejin-cbf4d9e5f4a9",
@@ -81,7 +81,7 @@
       "sourceType": "hotrank",
       "heatLabel": "288 热度",
       "popularityScore": 288,
-      "publishedAt": "2026-12-20T04:50:16.943Z"
+      "publishedAt": "2026-12-20T05:25:04.062Z"
     },
     {
       "id": "src-juejin-0f139193dfdd",
@@ -101,7 +101,7 @@
       "sourceType": "hotrank",
       "heatLabel": "288 热度",
       "popularityScore": 288,
-      "publishedAt": "2026-12-20T04:50:16.943Z"
+      "publishedAt": "2026-12-20T05:25:04.062Z"
     },
     {
       "id": "src-juejin-fffb07a723a9",
@@ -121,7 +121,7 @@
       "sourceType": "hotrank",
       "heatLabel": "234 热度",
       "popularityScore": 234,
-      "publishedAt": "2026-12-20T04:50:16.943Z"
+      "publishedAt": "2026-12-20T05:25:04.062Z"
     },
     {
       "id": "src-juejin-f7f32e2a862e",
@@ -141,7 +141,7 @@
       "sourceType": "hotrank",
       "heatLabel": "225 热度",
       "popularityScore": 225,
-      "publishedAt": "2026-12-20T04:50:16.943Z"
+      "publishedAt": "2026-12-20T05:25:04.062Z"
     },
     {
       "id": "src-juejin-108ee501916f",
@@ -161,7 +161,7 @@
       "sourceType": "hotrank",
       "heatLabel": "225 热度",
       "popularityScore": 225,
-      "publishedAt": "2026-12-20T04:50:16.943Z"
+      "publishedAt": "2026-12-20T05:25:04.062Z"
     },
     {
       "id": "src-juejin-70056f1a24a0",
@@ -181,7 +181,7 @@
       "sourceType": "hotrank",
       "heatLabel": "216 热度",
       "popularityScore": 216,
-      "publishedAt": "2026-12-20T04:50:16.943Z"
+      "publishedAt": "2026-12-20T05:25:04.062Z"
     },
     {
       "id": "src-juejin-fa7d237cec5d",
@@ -201,7 +201,7 @@
       "sourceType": "hotrank",
       "heatLabel": "216 热度",
       "popularityScore": 216,
-      "publishedAt": "2026-12-20T04:50:16.943Z"
+      "publishedAt": "2026-12-20T05:25:04.062Z"
     },
     {
       "id": "src-juejin-710262f97791",
@@ -221,7 +221,7 @@
       "sourceType": "hotrank",
       "heatLabel": "216 热度",
       "popularityScore": 216,
-      "publishedAt": "2026-12-20T04:50:16.943Z"
+      "publishedAt": "2026-12-20T05:25:04.062Z"
     },
     {
       "id": "src-juejin-0f465a537da3",
@@ -241,7 +241,7 @@
       "sourceType": "hotrank",
       "heatLabel": "198 热度",
       "popularityScore": 198,
-      "publishedAt": "2026-12-20T04:50:16.943Z"
+      "publishedAt": "2026-12-20T05:25:04.062Z"
     },
     {
       "id": "src-juejin-e76a4de9933e",
@@ -261,7 +261,7 @@
       "sourceType": "hotrank",
       "heatLabel": "198 热度",
       "popularityScore": 198,
-      "publishedAt": "2026-12-20T04:50:16.943Z"
+      "publishedAt": "2026-12-20T05:25:04.062Z"
     },
     {
       "id": "src-juejin-9d1d602288cc",
@@ -281,7 +281,7 @@
       "sourceType": "hotrank",
       "heatLabel": "180 热度",
       "popularityScore": 180,
-      "publishedAt": "2026-12-20T04:50:16.943Z"
+      "publishedAt": "2026-12-20T05:25:04.062Z"
     },
     {
       "id": "src-juejin-206e230eb270",
@@ -301,7 +301,7 @@
       "sourceType": "hotrank",
       "heatLabel": "180 热度",
       "popularityScore": 180,
-      "publishedAt": "2026-12-20T04:50:16.943Z"
+      "publishedAt": "2026-12-20T05:25:04.062Z"
     },
     {
       "id": "src-juejin-f59fd76ec169",
@@ -319,9 +319,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "162 热度",
-      "popularityScore": 162,
-      "publishedAt": "2026-12-20T04:50:16.943Z"
+      "heatLabel": "171 热度",
+      "popularityScore": 171,
+      "publishedAt": "2026-12-20T05:25:04.062Z"
     },
     {
       "id": "src-juejin-16f4cc7ed7b8",
@@ -341,7 +341,7 @@
       "sourceType": "hotrank",
       "heatLabel": "153 热度",
       "popularityScore": 153,
-      "publishedAt": "2026-12-20T04:50:16.943Z"
+      "publishedAt": "2026-12-20T05:25:04.062Z"
     },
     {
       "id": "src-juejin-9495cdb9eb97",
@@ -361,7 +361,7 @@
       "sourceType": "hotrank",
       "heatLabel": "153 热度",
       "popularityScore": 153,
-      "publishedAt": "2026-12-20T04:50:16.943Z"
+      "publishedAt": "2026-12-20T05:25:04.062Z"
     },
     {
       "id": "src-juejin-949c4395b7c0",
@@ -381,7 +381,7 @@
       "sourceType": "hotrank",
       "heatLabel": "153 热度",
       "popularityScore": 153,
-      "publishedAt": "2026-12-20T04:50:16.943Z"
+      "publishedAt": "2026-12-20T05:25:04.062Z"
     },
     {
       "id": "src-juejin-38a507941bba",
@@ -401,7 +401,7 @@
       "sourceType": "hotrank",
       "heatLabel": "153 热度",
       "popularityScore": 153,
-      "publishedAt": "2026-12-20T04:50:16.943Z"
+      "publishedAt": "2026-12-20T05:25:04.062Z"
     }
   ]
 }
