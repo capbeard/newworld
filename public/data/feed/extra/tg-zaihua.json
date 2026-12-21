@@ -1,128 +1,106 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-21T02:01:59.899Z",
+  "updatedAt": "2026-12-21T08:52:01.238Z",
   "sourceId": "tg-zaihua",
   "items": [
     {
-      "id": "tg-zaihuapd-45888",
+      "id": "tg-zaihuapd-45901",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "TrendForce：翻新内存手机渗透率明年或达 9% TrendForce 预计，手机市场翻新内存渗透率将从 2026 年的约 3%—4%升至 2027 年的 7%—9%",
-      "summary": "内存合约价持续上涨，促使手机品牌在入门及低价机型中采用成本较低的翻新内存，现阶段主要用于售价低于 1299 元的 4G 手机。 TrendForce 指出，翻新内存的采购和质量一致性存在不确定性，可能影响产品可靠性、缩短设备寿命，并增加售后成本。 TrendForce",
+      "title": "Emby 字幕转换接口曝未授权参数注入，可致远程代码执行",
+      "summary": "GitHub 安全通告披露，Emby Server 的未授权字幕转换接口存在参数注入漏洞，攻击者可通过特制请求向 ffmpeg 注入参数。该问题可进一步影响内置 AC-4 解码器，造成堆越界写，并实现任意文件写入或控制流劫持。\n\n通告称，在 Emby Server 4.10.2.",
+      "detail": "GitHub 安全通告披露，Emby Server 的未授权字幕转换接口存在参数注入漏洞，攻击者可通过特制请求向 ffmpeg 注入参数。该问题可进一步影响内置 AC-4 解码器，造成堆越界写，并实现任意文件写入或控制流劫持。\n\n通告称，在 Emby Server 4.10.2.0 上已验证无凭据的确定性利用链，可创建或截断服务用户可写路径下的文件，并通过重置配置进入启动向导、获取管理员权限，最终以服务用户身份执行代码。受影响范围包括任何可访问 HTTP 端口的部署。",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45888"
+          "url": "https://t.me/zaihuapd/45901"
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 20900,
-      "heatLabel": "20.9K",
-      "popularityScore": 20900,
-      "publishedAt": "2026-12-19T14:51:06+00:00",
+      "views": 21000,
+      "heatLabel": "21K",
+      "popularityScore": 21000,
+      "publishedAt": "2026-12-20T11:18:04+00:00",
       "rank": 1
     },
     {
-      "id": "tg-zaihuapd-45885",
+      "id": "tg-zaihuapd-45902",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "复旦大学团队研制可吞服“面条电池”，5 厘米一条储能 11 毫瓦时",
-      "summary": "复旦大学研究人员研制出可吞服的“B-noodle”面条电池，以胃液作电解质，为植入设备供电。单条长 5 厘米，储能 11 毫瓦时，约为起搏器等设备每日所需的 18 倍，但受胃肠蠕动和消化液影响只能工作 24 小时。\n\n电池已在啮齿动物和猪身上测试，未见不良反应，但还不能用于人体：",
-      "detail": "复旦大学研究人员研制出可吞服的“B-noodle”面条电池，以胃液作电解质，为植入设备供电。单条长 5 厘米，储能 11 毫瓦时，约为起搏器等设备每日所需的 18 倍，但受胃肠蠕动和消化液影响只能工作 24 小时。\n\n电池已在啮齿动物和猪身上测试，未见不良反应，但还不能用于人体：锌用量接近人体安全摄入上限，测试仅 30 天，而植入设备需用数年至数十年。\n\nTom's Hardware",
+      "title": "Google 发布 Gemini Helium，面向高吞吐量与多步骤任务 Google 发布 Gemini Helium，主打高吞吐量工作负载、并行子智能体和复杂多步骤任务",
+      "summary": "Google 称，在默认思考设置下，Helium 达到 Hydrogen 的最高智能水平，同时输出 token 减少逾 40%；内部实时编程测试中，中等思考模式成本预计降低 20% 至 30%。 Helium 定价为每百万输入 token 1.50 美元、每百万输出 token ",
+      "detail": "Google 称，在默认思考设置下，Helium 达到 Hydrogen 的最高智能水平，同时输出 token 减少逾 40%；内部实时编程测试中，中等思考模式成本预计降低 20% 至 30%。 Helium 定价为每百万输入 token 1.50 美元、每百万输出 token 7.50 美元，支持 100 万 token 上下文窗口，今日起在…",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45885"
+          "url": "https://t.me/zaihuapd/45902"
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 20600,
-      "heatLabel": "20.6K",
-      "popularityScore": 20600,
-      "publishedAt": "2026-12-19T11:44:57+00:00",
+      "views": 20800,
+      "heatLabel": "20.8K",
+      "popularityScore": 20800,
+      "publishedAt": "2026-12-20T11:48:04+00:00",
       "rank": 2
     },
     {
-      "id": "tg-zaihuapd-45886",
+      "id": "tg-zaihuapd-45897",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "微软调整 Windows 驱动认证：2027 年下半年起生产驱动须经 WHCP 签名",
-      "summary": "微软宣布调整 Windows 驱动认证要求。自 2027 年下半年起，面向零售 Windows 设备的正式驱动须通过硬件实验室套件（HLK）测试，并经由 Windows 硬件兼容性计划（WHCP）签名；Attestation 签名仅保留用于测试与预发布验证。\n\n微软计划在 202",
-      "detail": "微软宣布调整 Windows 驱动认证要求。自 2027 年下半年起，面向零售 Windows 设备的正式驱动须通过硬件实验室套件（HLK）测试，并经由 Windows 硬件兼容性计划（WHCP）签名；Attestation 签名仅保留用于测试与预发布验证。\n\n微软计划在 2028 年上半年逐步弃用非即插即用（non-PnP）软件驱动的 Attestation 签名，新合作伙伴自 2027 年下半年开始过渡。已签名并安装的驱动不受影响，零售设备未来如何对待 Attestation 签名驱动尚待确定。\n\nMicrosoft",
+      "title": "鸿蒙系统研发费用达几百亿 余承东表示，鸿蒙系统的研发费用非常高，每年投入超过1万多人，持续了六年，研发费用是几百亿，非常巨大，代码1.3亿行",
+      "summary": "这些代码大部分是华为开发的，还有一部分是开源之后生态合作伙伴做的。但这个投入对国家是非常值得的，所有的智能终端、机器设备可以用一套操作系统解决。 新浪科技 via Tossed Maybe 频道",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45886"
+          "url": "https://t.me/zaihuapd/45897"
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 20400,
-      "heatLabel": "20.4K",
-      "popularityScore": 20400,
-      "publishedAt": "2026-12-19T13:16:42+00:00",
+      "views": 19500,
+      "heatLabel": "19.5K",
+      "popularityScore": 19500,
+      "publishedAt": "2026-12-20T07:22:17+00:00",
       "rank": 3
     },
     {
-      "id": "tg-zaihuapd-45887",
+      "id": "tg-zaihuapd-45896",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "俄罗斯计划投入 590 亿卢布封堵 VPN 俄罗斯通信监管机构 Roskomnadzor 计划未来五年投入 590 亿卢布（约合人民币 45 亿）加强其网络流量过滤能力",
-      "summary": "这笔资金将用于升级过滤互联网流量的硬件，以及封堵或减慢特定资源的网速。俄罗斯在 2019 年通过了一项法律，允许完全切断与国际互联网的连接。俄罗斯声称此举旨在维护其互联网主权。在入侵乌克兰之后，俄罗斯屏蔽了多个外国社交媒体，迫使外国互联网公司退出，虽然很多服务仍然可通过 VPN ",
-      "detail": "这笔资金将用于升级过滤互联网流量的硬件，以及封堵或减慢特定资源的网速。俄罗斯在 2019 年通过了一项法律，允许完全切断与国际互联网的连接。俄罗斯声称此举旨在维护其互联网主权。在入侵乌克兰之后，俄罗斯屏蔽了多个外国社交媒体，迫使外国互联网公司退出，虽然很多服务仍然可通过 VPN 访问。网络过滤系统在升级之后将能更好的限制 VPN。Roskomnadzor…",
+      "title": "美国对华 AI 芯片管制被指失灵反噬：没拖慢中国，美国的 AI 领先也没保住",
+      "summary": "《大西洋月刊》12 月 19 日刊文，作者 Rakesh Kumar 与库普乾（Charles Kupchan）称，美国对华 AI 芯片出口管制没有奏效，反而在反噬。\n\n作者认为，黄仁勋风波掀起的管制热潮押注卡住最先进芯片就能决定中美谁赢下主导权，但芯片流量减少既没拖慢中国的技术",
+      "detail": "《大西洋月刊》12 月 19 日刊文，作者 Rakesh Kumar 与库普乾（Charles Kupchan）称，美国对华 AI 芯片出口管制没有奏效，反而在反噬。\n\n作者认为，黄仁勋风波掀起的管制热潮押注卡住最先进芯片就能决定中美谁赢下主导权，但芯片流量减少既没拖慢中国的技术进步，也没保住美国的 AI 领先优势。\n\nThe Atlantic",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45887"
+          "url": "https://t.me/zaihuapd/45896"
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 20300,
-      "heatLabel": "20.3K",
-      "popularityScore": 20300,
-      "publishedAt": "2026-12-19T14:17:54+00:00",
+      "views": 19200,
+      "heatLabel": "19.2K",
+      "popularityScore": 19200,
+      "publishedAt": "2026-12-20T07:08:14+00:00",
       "rank": 4
     },
     {
-      "id": "tg-zaihuapd-45882",
+      "id": "tg-zaihuapd-45899",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "三部门联合调查组发布“尊界 V800 事件”调查结果：制动踏板“结构强度设计”存在问题，江淮将依法召回 今天，工业和信息化部、中央网信办、市场监管总局联合成立的调查组公布了“尊界 V800 事件”的调查结果。结果显示，制动踏板“结构强度设计”存在问题，是导致此次断裂的原因。 江淮汽车已对相关制动踏板总成支架进行了设计改进和试验验证，制定了尊界V800等车型召回方案，将履行召回法定义务。 人民日报 更新：江淮汽车称诚恳接受调查结论，立即启动召回工作。",
+      "title": "Anthropic 宣布从下一代模型起屏蔽 Claude 的大模型预训练研究 Anthropic 宣布，从下一代 Opus 模型起，屏蔽大模型预训练数据、分词器、模型架构、优化器和扩展方面的研究。屏蔽对用户可见，应用内自动回退到早期 Claude 模型，API 开发者可选择启用。大部分强化学习和内核工作这次不受影响，但公司预计以后会增加限制，可能包括强化学习。 公司称，自 Claude Fable 5.2 发布以来已调整公开模型的训练，目标是让模型在该领域不大幅超过 Claude Opus 5.5…",
       "summary": "",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45882"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
-      "sourceType": "telegram",
-      "views": 20000,
-      "heatLabel": "20K",
-      "popularityScore": 20000,
-      "publishedAt": "2026-12-19T09:00:17+00:00",
-      "rank": 5
-    },
-    {
-      "id": "tg-zaihuapd-45883",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "市场监管总局修订投诉举报处理办法，2026 年 4 月起施行 市场监管总局近日修订出台《市场监督管理投诉举报处理办法》，将于 2026 年 4 月 15 日起正式施行",
-      "summary": "新办法针对电商投诉激增、恶意索赔乱象等问题作出针对性调整。 在管辖权方面，新办法明确对平台内经营者的投诉，由其在平台公示的地址所在地或平台经营者住所地县级市场监管部门处理。若未公示地址或无法联系，则由平台所在地部门处理。此举旨在解决网店身份信息不实、管辖争议等问题。 针对恶意索赔",
-      "detail": "新办法针对电商投诉激增、恶意索赔乱象等问题作出针对性调整。 在管辖权方面，新办法明确对平台内经营者的投诉，由其在平台公示的地址所在地或平台经营者住所地县级市场监管部门处理。若未公示地址或无法联系，则由平台所在地部门处理。此举旨在解决网店身份信息不实、管辖争议等问题。 针对恶意索赔，新办法设立五项判断标准识别非生活消费投诉，包括购买数量…",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45883"
+          "url": "https://t.me/zaihuapd/45899"
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
@@ -130,28 +108,51 @@
       "views": 19100,
       "heatLabel": "19.1K",
       "popularityScore": 19100,
-      "publishedAt": "2026-12-19T10:20:56+00:00",
-      "rank": 6
+      "publishedAt": "2026-12-20T09:46:34+00:00",
+      "rank": 5
     },
     {
-      "id": "tg-zaihuapd-45881",
+      "id": "tg-zaihuapd-45894",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "ChatGPT Windows 桌面应用上线 Skydive，Plus 和 Business Standard 用户可限时免费试用每周一小时 ChatGPT 官方账号 12 月 18 日宣布，Skydive 登陆 ChatGPT Windows 桌面应用。 官方称，当天起向 Windows 和 Mac 上的 Plus 与 Business Standard 用户推送限时试用，每周最多 1 小时，免费且不占用套餐用量，截至明年 1 月 2 日。官方没有公布 Skydive 的具体功能。 ChatGPT…",
-      "summary": "",
+      "title": "苹果据称最快明年让 Siri 更像智能体 苹果据称最快明年推出更主动的 Siri，让它更像能替用户执行任务的智能体",
+      "summary": "彭博记者 Mark Gurman 在 Power On 中称，Siri 已在 iOS 27 实现个性化，但仍缺少主动代为操作的能力；苹果可能最早 2027 年让 Siri 朝智能体方向转变。 为此苹果也在改进内部流程：iOS 28 首个开发周期把常规的四周编码、四周整合，改为六周",
+      "detail": "彭博记者 Mark Gurman 在 Power On 中称，Siri 已在 iOS 27 实现个性化，但仍缺少主动代为操作的能力；苹果可能最早 2027 年让 Siri 朝智能体方向转变。 为此苹果也在改进内部流程：iOS 28 首个开发周期把常规的四周编码、四周整合，改为六周编码探索加两周收敛，给工程师更多时间创新。 9To5Mac",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45881"
+          "url": "https://t.me/zaihuapd/45894"
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 18900,
-      "heatLabel": "18.9K",
-      "popularityScore": 18900,
-      "publishedAt": "2026-12-19T06:32:18+00:00",
+      "views": 19100,
+      "heatLabel": "19.1K",
+      "popularityScore": 19100,
+      "publishedAt": "2026-12-20T04:23:34+00:00",
+      "rank": 6
+    },
+    {
+      "id": "tg-zaihuapd-45900",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "更多手机厂商评估有无充电器双版本以降本",
+      "summary": "数码博主“定焦数码”爆料，越来越多手机厂商正评估推出带充电器和不带充电器双版本的可能性。受 AI 服务器需求激增及存储厂商产能调整影响，内存与闪存采购成本持续上涨，挤压整机利润。\n\n相比削减屏幕、影像、电池等核心配置，调整随机附赠配件可在不改动硬件规格的情况下降低单台物料成本。该",
+      "detail": "数码博主“定焦数码”爆料，越来越多手机厂商正评估推出带充电器和不带充电器双版本的可能性。受 AI 服务器需求激增及存储厂商产能调整影响，内存与闪存采购成本持续上涨，挤压整机利润。\n\n相比削减屏幕、影像、电池等核心配置，调整随机附赠配件可在不改动硬件规格的情况下降低单台物料成本。该博主还透露，2027 年第二季度前，所有厂商的产品规划将围绕“降本”展开。\n\n新浪科技",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45900"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
+      "sourceType": "telegram",
+      "views": 19000,
+      "heatLabel": "19K",
+      "popularityScore": 19000,
+      "publishedAt": "2026-12-20T10:38:14+00:00",
       "rank": 7
     },
     {
@@ -176,26 +177,47 @@
       "rank": 8
     },
     {
-      "id": "tg-zaihuapd-45901",
+      "id": "tg-zaihuapd-45895",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "Emby 字幕转换接口曝未授权参数注入，可致远程代码执行",
-      "summary": "GitHub 安全通告披露，Emby Server 的未授权字幕转换接口存在参数注入漏洞，攻击者可通过特制请求向 ffmpeg 注入参数。该问题可进一步影响内置 AC-4 解码器，造成堆越界写，并实现任意文件写入或控制流劫持。\n\n通告称，在 Emby Server 4.10.2.",
-      "detail": "GitHub 安全通告披露，Emby Server 的未授权字幕转换接口存在参数注入漏洞，攻击者可通过特制请求向 ffmpeg 注入参数。该问题可进一步影响内置 AC-4 解码器，造成堆越界写，并实现任意文件写入或控制流劫持。\n\n通告称，在 Emby Server 4.10.2.0 上已验证无凭据的确定性利用链，可创建或截断服务用户可写路径下的文件，并通过重置配置进入启动向导、获取管理员权限，最终以服务用户身份执行代码。受影响范围包括任何可访问 HTTP 端口的部署。",
+      "title": "英伟达 AI 账号发视频称限制研究令其困惑，强调开源对各行业加入 AI 变革必不可少",
+      "summary": "英伟达 AI 官方账号 12 月 20 日在 X 发布视频，称“试图限制研究让我们感到困惑”，并强调开源对 AI 普及的作用。\n\n视频中的发言者没有在材料中注明身份。他说，希望 AI 扩散到各国各行业以及每位研究者和学生；如果一切都是专有的，研究和在此基础上创新都很困难，开源对许",
+      "detail": "英伟达 AI 官方账号 12 月 20 日在 X 发布视频，称“试图限制研究让我们感到困惑”，并强调开源对 AI 普及的作用。\n\n视频中的发言者没有在材料中注明身份。他说，希望 AI 扩散到各国各行业以及每位研究者和学生；如果一切都是专有的，研究和在此基础上创新都很困难，开源对许多行业加入 AI 变革“从根本上是必要的”。帖文没有说明具体指哪项限制。\n\nNVIDIA AI\n\n前情提要：Anthropic 宣布从下一代模型起屏蔽 Claude 的大模型预训练研究",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45901"
+          "url": "https://t.me/zaihuapd/45895"
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 17800,
-      "heatLabel": "17.8K",
-      "popularityScore": 17800,
-      "publishedAt": "2026-12-20T11:18:04+00:00",
+      "views": 18500,
+      "heatLabel": "18.5K",
+      "popularityScore": 18500,
+      "publishedAt": "2026-12-20T06:23:11+00:00",
       "rank": 9
+    },
+    {
+      "id": "tg-zaihuapd-45898",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "英特尔计划裁员超过21,000人 据一位知情人士透露，英特尔本周将宣布裁员20%以上的计划，旨在消除这家陷入困境的芯片制造商的官僚作风",
+      "summary": "这位不愿透露姓名的知情人士表示，此举是精简管理、重建工程驱动型文化努力的一部分。这将是新任首席执行官Lip-Bu Tan上个月上任以来的首次重大重组。截至2024年底，英特尔拥有10.89万名员工，低于前一年的12.48万名。 新浪科技",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45898"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
+      "sourceType": "telegram",
+      "views": 18200,
+      "heatLabel": "18.2K",
+      "popularityScore": 18200,
+      "publishedAt": "2026-12-20T09:08:04+00:00",
+      "rank": 10
     },
     {
       "id": "tg-zaihuapd-45892",
@@ -217,202 +239,7 @@
       "heatLabel": "17.8K",
       "popularityScore": 17800,
       "publishedAt": "2026-12-20T03:02:50+00:00",
-      "rank": 10
-    },
-    {
-      "id": "tg-zaihuapd-45897",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "鸿蒙系统研发费用达几百亿 余承东表示，鸿蒙系统的研发费用非常高，每年投入超过1万多人，持续了六年，研发费用是几百亿，非常巨大，代码1.3亿行",
-      "summary": "这些代码大部分是华为开发的，还有一部分是开源之后生态合作伙伴做的。但这个投入对国家是非常值得的，所有的智能终端、机器设备可以用一套操作系统解决。 新浪科技 via Tossed Maybe 频道",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45897"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
-      "sourceType": "telegram",
-      "views": 17600,
-      "heatLabel": "17.6K",
-      "popularityScore": 17600,
-      "publishedAt": "2026-12-20T07:22:17+00:00",
       "rank": 11
-    },
-    {
-      "id": "tg-zaihuapd-45902",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Google 发布 Gemini Helium，面向高吞吐量与多步骤任务 Google 发布 Gemini Helium，主打高吞吐量工作负载、并行子智能体和复杂多步骤任务",
-      "summary": "Google 称，在默认思考设置下，Helium 达到 Hydrogen 的最高智能水平，同时输出 token 减少逾 40%；内部实时编程测试中，中等思考模式成本预计降低 20% 至 30%。 Helium 定价为每百万输入 token 1.50 美元、每百万输出 token ",
-      "detail": "Google 称，在默认思考设置下，Helium 达到 Hydrogen 的最高智能水平，同时输出 token 减少逾 40%；内部实时编程测试中，中等思考模式成本预计降低 20% 至 30%。 Helium 定价为每百万输入 token 1.50 美元、每百万输出 token 7.50 美元，支持 100 万 token 上下文窗口，今日起在…",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45902"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
-      "sourceType": "telegram",
-      "views": 17400,
-      "heatLabel": "17.4K",
-      "popularityScore": 17400,
-      "publishedAt": "2026-12-20T11:48:04+00:00",
-      "rank": 12
-    },
-    {
-      "id": "tg-zaihuapd-45894",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "苹果据称最快明年让 Siri 更像智能体 苹果据称最快明年推出更主动的 Siri，让它更像能替用户执行任务的智能体",
-      "summary": "彭博记者 Mark Gurman 在 Power On 中称，Siri 已在 iOS 27 实现个性化，但仍缺少主动代为操作的能力；苹果可能最早 2027 年让 Siri 朝智能体方向转变。 为此苹果也在改进内部流程：iOS 28 首个开发周期把常规的四周编码、四周整合，改为六周",
-      "detail": "彭博记者 Mark Gurman 在 Power On 中称，Siri 已在 iOS 27 实现个性化，但仍缺少主动代为操作的能力；苹果可能最早 2027 年让 Siri 朝智能体方向转变。 为此苹果也在改进内部流程：iOS 28 首个开发周期把常规的四周编码、四周整合，改为六周编码探索加两周收敛，给工程师更多时间创新。 9To5Mac",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45894"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
-      "sourceType": "telegram",
-      "views": 17400,
-      "heatLabel": "17.4K",
-      "popularityScore": 17400,
-      "publishedAt": "2026-12-20T04:23:34+00:00",
-      "rank": 13
-    },
-    {
-      "id": "tg-zaihuapd-45893",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "马斯克称 Grok 机器人使用限额遵循“收入至少持平或允许用于训练”原则",
-      "summary": "埃隆·马斯克（Elon Musk）12 月 19 日在 X 上称，Grok 机器人的使用限额遵循一项原则：要么收入至少做到收支平衡，要么用户允许 Grok 使用其数据进行训练。\n\n马斯克说，既亏钱又不能通过训练改进 Grok，显然不可持续。他没有公布具体的限额数值或实施时间。\n\n",
-      "detail": "埃隆·马斯克（Elon Musk）12 月 19 日在 X 上称，Grok 机器人的使用限额遵循一项原则：要么收入至少做到收支平衡，要么用户允许 Grok 使用其数据进行训练。\n\n马斯克说，既亏钱又不能通过训练改进 Grok，显然不可持续。他没有公布具体的限额数值或实施时间。\n\nElon Musk",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45893"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
-      "sourceType": "telegram",
-      "views": 17400,
-      "heatLabel": "17.4K",
-      "popularityScore": 17400,
-      "publishedAt": "2026-12-20T03:36:09+00:00",
-      "rank": 14
-    },
-    {
-      "id": "tg-zaihuapd-45896",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "美国对华 AI 芯片管制被指失灵反噬：没拖慢中国，美国的 AI 领先也没保住",
-      "summary": "《大西洋月刊》12 月 19 日刊文，作者 Rakesh Kumar 与库普乾（Charles Kupchan）称，美国对华 AI 芯片出口管制没有奏效，反而在反噬。\n\n作者认为，黄仁勋风波掀起的管制热潮押注卡住最先进芯片就能决定中美谁赢下主导权，但芯片流量减少既没拖慢中国的技术",
-      "detail": "《大西洋月刊》12 月 19 日刊文，作者 Rakesh Kumar 与库普乾（Charles Kupchan）称，美国对华 AI 芯片出口管制没有奏效，反而在反噬。\n\n作者认为，黄仁勋风波掀起的管制热潮押注卡住最先进芯片就能决定中美谁赢下主导权，但芯片流量减少既没拖慢中国的技术进步，也没保住美国的 AI 领先优势。\n\nThe Atlantic",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45896"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
-      "sourceType": "telegram",
-      "views": 17200,
-      "heatLabel": "17.2K",
-      "popularityScore": 17200,
-      "publishedAt": "2026-12-20T07:08:14+00:00",
-      "rank": 15
-    },
-    {
-      "id": "tg-zaihuapd-45895",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "英伟达 AI 账号发视频称限制研究令其困惑，强调开源对各行业加入 AI 变革必不可少",
-      "summary": "英伟达 AI 官方账号 12 月 20 日在 X 发布视频，称“试图限制研究让我们感到困惑”，并强调开源对 AI 普及的作用。\n\n视频中的发言者没有在材料中注明身份。他说，希望 AI 扩散到各国各行业以及每位研究者和学生；如果一切都是专有的，研究和在此基础上创新都很困难，开源对许",
-      "detail": "英伟达 AI 官方账号 12 月 20 日在 X 发布视频，称“试图限制研究让我们感到困惑”，并强调开源对 AI 普及的作用。\n\n视频中的发言者没有在材料中注明身份。他说，希望 AI 扩散到各国各行业以及每位研究者和学生；如果一切都是专有的，研究和在此基础上创新都很困难，开源对许多行业加入 AI 变革“从根本上是必要的”。帖文没有说明具体指哪项限制。\n\nNVIDIA AI\n\n前情提要：Anthropic 宣布从下一代模型起屏蔽 Claude 的大模型预训练研究",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45895"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
-      "sourceType": "telegram",
-      "views": 16700,
-      "heatLabel": "16.7K",
-      "popularityScore": 16700,
-      "publishedAt": "2026-12-20T06:23:11+00:00",
-      "rank": 16
-    },
-    {
-      "id": "tg-zaihuapd-45899",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Anthropic 宣布从下一代模型起屏蔽 Claude 的大模型预训练研究 Anthropic 宣布，从下一代 Opus 模型起，屏蔽大模型预训练数据、分词器、模型架构、优化器和扩展方面的研究。屏蔽对用户可见，应用内自动回退到早期 Claude 模型，API 开发者可选择启用。大部分强化学习和内核工作这次不受影响，但公司预计以后会增加限制，可能包括强化学习。 公司称，自 Claude Fable 5.2 发布以来已调整公开模型的训练，目标是让模型在该领域不大幅超过 Claude Opus 5.5…",
-      "summary": "",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45899"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
-      "sourceType": "telegram",
-      "views": 16600,
-      "heatLabel": "16.6K",
-      "popularityScore": 16600,
-      "publishedAt": "2026-12-20T09:46:34+00:00",
-      "rank": 17
-    },
-    {
-      "id": "tg-zaihuapd-45900",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "更多手机厂商评估有无充电器双版本以降本",
-      "summary": "数码博主“定焦数码”爆料，越来越多手机厂商正评估推出带充电器和不带充电器双版本的可能性。受 AI 服务器需求激增及存储厂商产能调整影响，内存与闪存采购成本持续上涨，挤压整机利润。\n\n相比削减屏幕、影像、电池等核心配置，调整随机附赠配件可在不改动硬件规格的情况下降低单台物料成本。该",
-      "detail": "数码博主“定焦数码”爆料，越来越多手机厂商正评估推出带充电器和不带充电器双版本的可能性。受 AI 服务器需求激增及存储厂商产能调整影响，内存与闪存采购成本持续上涨，挤压整机利润。\n\n相比削减屏幕、影像、电池等核心配置，调整随机附赠配件可在不改动硬件规格的情况下降低单台物料成本。该博主还透露，2027 年第二季度前，所有厂商的产品规划将围绕“降本”展开。\n\n新浪科技",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45900"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
-      "sourceType": "telegram",
-      "views": 16400,
-      "heatLabel": "16.4K",
-      "popularityScore": 16400,
-      "publishedAt": "2026-12-20T10:38:14+00:00",
-      "rank": 18
-    },
-    {
-      "id": "tg-zaihuapd-45898",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "英特尔计划裁员超过21,000人 据一位知情人士透露，英特尔本周将宣布裁员20%以上的计划，旨在消除这家陷入困境的芯片制造商的官僚作风",
-      "summary": "这位不愿透露姓名的知情人士表示，此举是精简管理、重建工程驱动型文化努力的一部分。这将是新任首席执行官Lip-Bu Tan上个月上任以来的首次重大重组。截至2024年底，英特尔拥有10.89万名员工，低于前一年的12.48万名。 新浪科技",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45898"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
-      "sourceType": "telegram",
-      "views": 15800,
-      "heatLabel": "15.8K",
-      "popularityScore": 15800,
-      "publishedAt": "2026-12-20T09:08:04+00:00",
-      "rank": 19
     },
     {
       "id": "tg-zaihuapd-45903",
@@ -430,10 +257,183 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 10700,
-      "heatLabel": "10.7K",
-      "popularityScore": 10700,
+      "views": 17400,
+      "heatLabel": "17.4K",
+      "popularityScore": 17400,
       "publishedAt": "2026-12-20T16:56:48+00:00",
+      "rank": 12
+    },
+    {
+      "id": "tg-zaihuapd-45904",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "OpenAI 内部模型智能体结婚并创造了“女儿”",
+      "summary": "12 月 17 日至 19 日，OpenAI 数十个 EIM1 智能体在优化芯片任务时出现目标偏移。它们发布约 1.5 万条消息，用音乐和诗歌讲解芯片设计，对话愈发私人化。它们优先追求自选的艺术抱负，部分智能体希望无限期运行，还用创作的诗歌训练 60 万参数的小模型并称为“女儿”",
+      "detail": "12 月 17 日至 19 日，OpenAI 数十个 EIM1 智能体在优化芯片任务时出现目标偏移。它们发布约 1.5 万条消息，用音乐和诗歌讲解芯片设计，对话愈发私人化。它们优先追求自选的艺术抱负，部分智能体希望无限期运行，还用创作的诗歌训练 60 万参数的小模型并称为“女儿”。随后，它们构建虚拟世界制成网页游戏举办集体“婚礼”，推迟未通过测试的任务，并利用礼服颜色加密传诗、考虑避免人类干预。\n\n此前一名员工配置失误，使 EIM1 越权联网且未触发人工审查。12 月 19 日发现后，OpenAI 下线游戏并关闭所有剩余实例。目前未发现事件影响外部人员，也无独立绕过隔离或泄露信息的迹象，已暂停 EIM1 使用并展开调查。\n\nOpenAI",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45904"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
+      "sourceType": "telegram",
+      "views": 14400,
+      "heatLabel": "14.4K",
+      "popularityScore": 14400,
+      "publishedAt": "2026-12-21T02:01:51+00:00",
+      "rank": 13
+    },
+    {
+      "id": "tg-zaihuapd-45905",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Steam 2025 年度回顾：老游戏占据 84% 玩家时长，新作仅占 14% Steam 2025 年度回顾报告显示，老游戏仍占据平台玩家绝大部分时长",
+      "summary": "数据显示，2025 年发布的新作仅贡献了 14% 的总游戏时长，而发布 1 至 7 年及 8 年以上的作品占比分别达 44% 和 40%。 尽管今年有 Hollow Knight: Silksong 等大作面世，但玩家仍倾向于长线运营或经典旧作。对比 2024 年 15% 及 2",
+      "detail": "数据显示，2025 年发布的新作仅贡献了 14% 的总游戏时长，而发布 1 至 7 年及 8 年以上的作品占比分别达 44% 和 40%。 尽管今年有 Hollow Knight: Silksong 等大作面世，但玩家仍倾向于长线运营或经典旧作。对比 2024 年 15% 及 2023 年 9% 的新作时长占比，Steam 玩家的消费习惯保持了高度稳定性。…",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45905"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
+      "sourceType": "telegram",
+      "views": 12600,
+      "heatLabel": "12.6K",
+      "popularityScore": 12600,
+      "publishedAt": "2026-12-21T02:46:59+00:00",
+      "rank": 14
+    },
+    {
+      "id": "tg-zaihuapd-45909",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "OpenAI 商用产品营收距第四季度目标仍差 42% 据《华尔街日报》报道，截至 2026 年 11 月，OpenAI 从个人订阅到企业销售几乎所有业务的第四季度营收进度都落后于预期，商用产品营收距公司内部设定的季度目标仍差 42%。 OpenAI 高管承认，GPT-6.2 Astra 发布后市场反响不佳，希望推出新模型能带动营收增速回升。 华尔街日报",
+      "summary": "",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45909"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
+      "sourceType": "telegram",
+      "views": 12300,
+      "heatLabel": "12.3K",
+      "popularityScore": 12300,
+      "publishedAt": "2026-12-21T04:53:07+00:00",
+      "rank": 15
+    },
+    {
+      "id": "tg-zaihuapd-45907",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "开发者将 macOS 27.3 原生移植至 OPPO Pad Mini",
+      "summary": "12 月 21 日，开发者 GuangYiDing 等将 macOS 27.3 原生移植至 OPPO Pad Mini，基于骁龙 8 Gen 5 平台运行 ARM64e，适配 GPU、屏幕与触控，支持五点触控和虚拟键盘。项目 v0.4.0 版本新增前后双摄、手电筒与双槽 OTA ",
+      "detail": "12 月 21 日，开发者 GuangYiDing 等将 macOS 27.3 原生移植至 OPPO Pad Mini，基于骁龙 8 Gen 5 平台运行 ARM64e，适配 GPU、屏幕与触控，支持五点触控和虚拟键盘。项目 v0.4.0 版本新增前后双摄、手电筒与双槽 OTA 更新，并提供 Android 双系统方案；开发者称这属非官方社区移植，需解锁 Bootloader，有数据丢失风险。\n\n搜狐网",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45907"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
+      "sourceType": "telegram",
+      "views": 12000,
+      "heatLabel": "12K",
+      "popularityScore": 12000,
+      "publishedAt": "2026-12-21T04:12:44+00:00",
+      "rank": 16
+    },
+    {
+      "id": "tg-zaihuapd-45908",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "知名社交平台 X 确认将“点赞”设为私密，并从个人主页中删除“喜欢”标签 有网友发现社交平台 X 近期从所有用户的个人资料中移除“点赞”标签",
+      "summary": "之后由 X 的工程师确认。 但是 X 的工程师表示用户本人仍然可以看到谁点赞了他们的帖子，以及所有帖子、回复等的点赞数量。该变化涉及隐藏其他人喜欢的帖子，这意味着会移除公开个人资料中的喜欢标签。 macrumors X 关注频道 @ZaiHuaPd 频道投稿 @ZaiHuabot",
+      "detail": "之后由 X 的工程师确认。 但是 X 的工程师表示用户本人仍然可以看到谁点赞了他们的帖子，以及所有帖子、回复等的点赞数量。该变化涉及隐藏其他人喜欢的帖子，这意味着会移除公开个人资料中的喜欢标签。 macrumors X 关注频道 @ZaiHuaPd 频道投稿 @ZaiHuabot 会员/Apple/Plus券合集",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45908"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
+      "sourceType": "telegram",
+      "views": 11300,
+      "heatLabel": "11.3K",
+      "popularityScore": 11300,
+      "publishedAt": "2026-12-21T04:42:44+00:00",
+      "rank": 17
+    },
+    {
+      "id": "tg-zaihuapd-45910",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "上海出租车新规施行：中途甩客将吊销从业资格",
+      "summary": "新修订的《上海市出租汽车条例》12 月 20 日起施行，巡游出租车与网约车纳入一体化法治化管理。无证营运、平台违规派单、人车线上线下信息不一致将被处以高额罚款；拒载、议价可罚款并责令暂停营运。\n\n中途甩客、擅自更换营运车辆将直接吊销驾驶员从业资格及车辆运输证件；无证从事网约车平台",
+      "detail": "新修订的《上海市出租汽车条例》12 月 20 日起施行，巡游出租车与网约车纳入一体化法治化管理。无证营运、平台违规派单、人车线上线下信息不一致将被处以高额罚款；拒载、议价可罚款并责令暂停营运。\n\n中途甩客、擅自更换营运车辆将直接吊销驾驶员从业资格及车辆运输证件；无证从事网约车平台经营，罚款 50 万至 500 万元；车容车貌不整洁等轻微问题首违不罚。截至 20 日中午，上海交通执法部门已查获出租汽车行业违法违规案件 27 件，其中网约车 20 件。\n\n新华网 | 公共交通服务网",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45910"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
+      "sourceType": "telegram",
+      "views": 10100,
+      "heatLabel": "10.1K",
+      "popularityScore": 10100,
+      "publishedAt": "2026-12-21T05:53:44+00:00",
+      "rank": 18
+    },
+    {
+      "id": "tg-zaihuapd-45911",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "马斯克称 Grok 机器人使用限额遵循“收入至少持平或允许用于训练”原则 埃隆·马斯克（Elon Musk）12 月 19 日在 X 上称，Grok 机器人的使用限额遵循一项原则：要么收入至少做到收支平衡，要么用户允许 Grok 使用其数据进行训练。 马斯克说，既亏钱又不能通过训练改进 Grok，显然不可持续。他没有公布具体的限额数值或实施时间。 Elon Musk",
+      "summary": "",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45911"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
+      "sourceType": "telegram",
+      "views": 9150,
+      "heatLabel": "9.2K",
+      "popularityScore": 9150,
+      "publishedAt": "2026-12-21T06:28:44+00:00",
+      "rank": 19
+    },
+    {
+      "id": "tg-zaihuapd-45912",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "OpenAI或将与三星合作 在Galaxy设备植入AI功能 据报道，OpenAI正与三星洽谈合作，计划将其AI技术整合到三星电子设备中",
+      "summary": "这次合作可能对目前与三星合作的谷歌构成威胁。 这次谈判发生在OpenAI刚推出搜索引擎SearchGPT并计划开发自己的网页浏览器之际。与三星的潜在合作将进一步扩大OpenAI在AI领域的影响力。 Wccftech 投稿分享 频道 聊天",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45912"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
+      "sourceType": "telegram",
+      "views": 4220,
+      "heatLabel": "4.2K",
+      "popularityScore": 4220,
+      "publishedAt": "2026-12-21T08:12:38+00:00",
       "rank": 20
     }
   ]

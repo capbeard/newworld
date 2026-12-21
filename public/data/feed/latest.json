@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-21T02:01:59.899Z",
+  "updatedAt": "2026-12-21T08:52:01.238Z",
   "archives": [],
   "items": [
     {
@@ -21,7 +21,7 @@
       "sourceType": "hotrank",
       "heatLabel": "17 赞 · 2 评",
       "popularityScore": 780,
-      "publishedAt": "2026-12-21T02:02:02.464Z"
+      "publishedAt": "2026-12-21T08:52:12.572Z"
     },
     {
       "id": "src-sspai-c3226eef38c3",
@@ -41,7 +41,7 @@
       "sourceType": "hotrank",
       "heatLabel": "3 赞",
       "popularityScore": 400,
-      "publishedAt": "2026-12-21T02:02:02.464Z"
+      "publishedAt": "2026-12-21T08:52:12.572Z"
     },
     {
       "id": "src-sspai-6d3fd4769618",
@@ -61,7 +61,7 @@
       "sourceType": "hotrank",
       "heatLabel": "19 赞 · 6 评",
       "popularityScore": 940,
-      "publishedAt": "2026-12-21T02:02:02.464Z"
+      "publishedAt": "2026-12-21T08:52:12.572Z"
     },
     {
       "id": "src-sspai-7f6221647e4c",
@@ -81,7 +81,7 @@
       "sourceType": "hotrank",
       "heatLabel": "10 赞 · 1 评",
       "popularityScore": 540,
-      "publishedAt": "2026-12-21T02:02:02.464Z"
+      "publishedAt": "2026-12-21T08:52:12.572Z"
     },
     {
       "id": "src-sspai-e76577ad89ee",
@@ -99,9 +99,9 @@
       ],
       "sourceAvatar": "/icons/sources/sspai.png",
       "sourceType": "hotrank",
-      "heatLabel": "18 赞 · 19 评",
-      "popularityScore": 1400,
-      "publishedAt": "2026-12-21T02:02:02.464Z"
+      "heatLabel": "18 赞 · 20 评",
+      "popularityScore": 1440,
+      "publishedAt": "2026-12-21T08:52:12.572Z"
     },
     {
       "id": "src-sspai-786954114c00",
@@ -121,7 +121,7 @@
       "sourceType": "hotrank",
       "heatLabel": "18 赞 · 6 评",
       "popularityScore": 860,
-      "publishedAt": "2026-12-21T02:02:02.464Z"
+      "publishedAt": "2026-12-21T08:52:12.572Z"
     },
     {
       "id": "src-sspai-455f98909c17",
@@ -141,7 +141,45 @@
       "sourceType": "hotrank",
       "heatLabel": "34 赞 · 13 评",
       "popularityScore": 1420,
-      "publishedAt": "2026-12-21T02:02:02.464Z"
+      "publishedAt": "2026-12-21T08:52:12.572Z"
+    },
+    {
+      "id": "rss-rss-appinn-04fe524d4b26",
+      "category": "news",
+      "sourceId": "rss-appinn",
+      "rank": 1,
+      "title": "眼睛有散光，看不清代码？一位程序员给自己定制了一款散光专用字体：Astigmo",
+      "summary": "程序员 Andrew Healey 有一个特别的工作习惯：侧躺在沙发旁，歪着笔记本电脑写代码。 这个姿势有一个问题，不方便戴眼镜。而 Andrew 恰好患有轻度散光，不戴眼镜长时间阅读代码，眼睛就容易",
+      "sources": [
+        {
+          "id": "rss-appinn",
+          "name": "小众软件推荐",
+          "url": "https://www.appinn.com/astigmo-astigmatism-coding-font/"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/appinn.png",
+      "sourceType": "rss",
+      "popularityScore": 1740,
+      "publishedAt": "2026-12-21T08:36:31.000Z"
+    },
+    {
+      "id": "rss-rss-iplaysoft-842d2dfc9888",
+      "category": "news",
+      "sourceId": "rss-iplaysoft",
+      "rank": 1,
+      "title": "支付宝红包，又疯狂“加码”送钱了！人均 1-20 元 (无套路/每天能领)",
+      "summary": "「支付宝」为了拉拢用户，曾多次大规模发大额红包。今天再一次开启“直接送钱”官方活动！非常“豪气”大幅提高红包金额，基本人均能领 1~20 元， 能直接线下支付时当现金用！没有套路，非常厚道！而且每天都能领 1 次，很容易领到几块甚至十几块钱",
+      "sources": [
+        {
+          "id": "rss-iplaysoft",
+          "name": "异次元软件",
+          "url": "https://www.iplaysoft.com/news/3586"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/iplaysoft.svg",
+      "sourceType": "rss",
+      "popularityScore": 1740,
+      "publishedAt": "2026-12-21T05:30:58.000Z"
     },
     {
       "id": "rss-rss-landian-96eaf1fdc4a9",
@@ -185,7 +223,7 @@
       "id": "rss-rss-appinn-30db6f86f32b",
       "category": "news",
       "sourceId": "rss-appinn",
-      "rank": 1,
+      "rank": 2,
       "title": "发现频道：10款大家发现的好评软件[2026年第51期]",
       "summary": "最近10日，来自小众软件论坛的发现频道的热门排行榜，由系统自动生成，直接列出来： 1⃣ 看电视·长辈版（TvBox 适老化改造版 / watch-tv） 一款专为中老年人定制的 TvBox 电视 T",
       "sources": [
@@ -197,7 +235,7 @@
       ],
       "sourceAvatar": "/icons/sources/appinn.png",
       "sourceType": "rss",
-      "popularityScore": 1740,
+      "popularityScore": 1680,
       "publishedAt": "2026-12-21T01:02:14.000Z"
     },
     {
@@ -237,25 +275,6 @@
       "sourceType": "rss",
       "popularityScore": 1560,
       "publishedAt": "2026-12-21T00:30:00.000Z"
-    },
-    {
-      "id": "rss-rss-appinn-251af5df4da9",
-      "category": "news",
-      "sourceId": "rss-appinn",
-      "rank": 2,
-      "title": "多所高校开始允许访问 Google、Gmail、维基百科、YouTube",
-      "summary": "从2026年5、6月份起，陆续有高校发布《关于开通国际学术资源访问专用通道的通知》： 以上两张图是 AI 整理，青小蛙逐一访问了一下，基本属于通稿，区别不大。 具体为： 师生在校园网（教育网）环境下完",
-      "sources": [
-        {
-          "id": "rss-appinn",
-          "name": "小众软件推荐",
-          "url": "https://www.appinn.com/cn-universities-allow-google-wikipedia-youtube/"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/appinn.png",
-      "sourceType": "rss",
-      "popularityScore": 1680,
-      "publishedAt": "2026-12-20T10:23:06.000Z"
     },
     {
       "id": "rss-rss-appinn-a00d73b48387",
@@ -660,7 +679,7 @@
       "id": "rss-rss-iplaysoft-28171980fe52",
       "category": "news",
       "sourceId": "rss-iplaysoft",
-      "rank": 1,
+      "rank": 2,
       "title": "免费领取：千问办公 30 天 AI Agent 会员羊毛！到期换号还可继续白嫖",
       "summary": "最近 AI Agent 智能体应用的赛道真的是越来越卷，各个 AI 大厂都推出自家的智能体工具来疯狂争夺 办公 、 开发 、 设计 等领域的生产力用户。 阿里终于也把「 千问办公 」推上台前，并放了个大招：新用户安装【桌面端】随意跑一个任务",
       "sources": [
@@ -672,14 +691,14 @@
       ],
       "sourceAvatar": "/icons/sources/iplaysoft.svg",
       "sourceType": "rss",
-      "popularityScore": 1740,
+      "popularityScore": 1680,
       "publishedAt": "2026-12-17T07:58:54.000Z"
     },
     {
       "id": "rss-rss-iplaysoft-2b4dbb5fc54c",
       "category": "news",
       "sourceId": "rss-iplaysoft",
-      "rank": 2,
+      "rank": 3,
       "title": "苹果最新 iOS 27.3 正式版 / iPadOS 固件 IPSW 全套官方下载地址 (升级 iPhone iPad 系统)",
       "summary": "苹果 已经推出了最新的 macOS Golden Gate 系统以及 iOS 27 和 iPadOS 正式版固件了！iOS / iPadOS 可以说是目前世界上先进的手机/平板操作系统，新版增加了相当吸引人的新功能。 iPhone 和 iP",
       "sources": [
@@ -691,14 +710,14 @@
       ],
       "sourceAvatar": "/icons/sources/iplaysoft.svg",
       "sourceType": "rss",
-      "popularityScore": 1680,
+      "popularityScore": 1620,
       "publishedAt": "2026-12-14T18:03:38.000Z"
     },
     {
       "id": "rss-rss-iplaysoft-2e70d41ca89d",
       "category": "news",
       "sourceId": "rss-iplaysoft",
-      "rank": 3,
+      "rank": 4,
       "title": "Windows 直接跑 macOS 软件！开源免费 WSM 子系统 (不用买 Mac / 不折腾黑苹果)",
       "summary": "很多人的主力机是 Windows 系统，想要体验或使用 macOS 平台的软件，过去的 虚拟机 很难流畅模拟运行 Mac 系统，基本只能是买一台 Macbook 或折腾安装 “黑苹果”系统。 现在的 AI 发展 简直像开挂一样，除像《 塞尔",
       "sources": [
@@ -710,14 +729,14 @@
       ],
       "sourceAvatar": "/icons/sources/iplaysoft.svg",
       "sourceType": "rss",
-      "popularityScore": 1620,
+      "popularityScore": 1560,
       "publishedAt": "2026-12-12T18:01:51.000Z"
     },
     {
       "id": "rss-rss-iplaysoft-5268d19d0746",
       "category": "news",
       "sourceId": "rss-iplaysoft",
-      "rank": 4,
+      "rank": 5,
       "title": "QQ 音乐简洁版 - 腾讯终于良心一回！(无开屏广告/移除臃肿功能)",
       "summary": "现在很多音乐 App，包括 QQ 音乐，打开后根本不像个播放器，反而像个臃肿大杂烩：直播、商城、社区、活动入口一层接一层。你只想纯粹地听首歌，但无时不刻不被其他东西干扰。 QQ 音乐 VIP 会员优惠 网易云音乐 VIP 会员优惠 如果你早",
       "sources": [
@@ -729,14 +748,14 @@
       ],
       "sourceAvatar": "/icons/sources/iplaysoft.svg",
       "sourceType": "rss",
-      "popularityScore": 1560,
+      "popularityScore": 1500,
       "publishedAt": "2026-12-09T15:53:01.000Z"
     },
     {
       "id": "rss-rss-iplaysoft-13c81fdb0abf",
       "category": "news",
       "sourceId": "rss-iplaysoft",
-      "rank": 5,
+      "rank": 6,
       "title": "闪电右键 QuickRight - 免费补齐 Mac 右键菜单新建文件/剪切等功能",
       "summary": "用 Mac 这么多年，访达（Finder）的右键菜单里一直有个很让人费解的留白：它有「新建文件夹」，却从来没有「新建文件」菜单，十多年来仍一直欠缺着。 为了新建一个空白文件，我之前一直需要这样操作：切到终端、cd 命令进那个目录、敲一句 t",
       "sources": [
@@ -748,14 +767,14 @@
       ],
       "sourceAvatar": "/icons/sources/iplaysoft.svg",
       "sourceType": "rss",
-      "popularityScore": 1500,
+      "popularityScore": 1440,
       "publishedAt": "2026-12-06T14:06:11.000Z"
     },
     {
       "id": "rss-rss-iplaysoft-dadc9a9e2179",
       "category": "news",
       "sourceId": "rss-iplaysoft",
-      "rank": 6,
+      "rank": 7,
       "title": "CrossDesk 开源免费远程控制软件！UU 平替 (局域网直连/4K低延迟/自托管/AI)",
       "summary": "最近 网易 UU 远程 正式宣布收费，和 向日葵 、 AnyViewer 、 ToDesk 等走了一样的老路。虽然 UU 基础远程控制功能免费 (1080P/30帧免排队)，但很多人还是希望找个免费开源的平替。 除了早前的 RustDesk",
       "sources": [
@@ -767,14 +786,14 @@
       ],
       "sourceAvatar": "/icons/sources/iplaysoft.svg",
       "sourceType": "rss",
-      "popularityScore": 1440,
+      "popularityScore": 1380,
       "publishedAt": "2026-12-05T02:36:08.000Z"
     },
     {
       "id": "rss-rss-iplaysoft-2525f9bd26a2",
       "category": "news",
       "sourceId": "rss-iplaysoft",
-      "rank": 7,
+      "rank": 8,
       "title": "Glance SSH 终端管理器 - iPhone 连接服务器 (支持 SFTP / S3 文件传输)",
       "summary": "出门没带电脑，有时需要 SSH 登录服务器去看一眼日志、做简单的操作，或者还得上传下载文件。这时候，如果你使用 iPhone (iOS) 可能就需要下载多款不同的 APP 才能搞定了。 Glance SSH 把 SSH 终端、SFTP 文件",
       "sources": [
@@ -786,14 +805,14 @@
       ],
       "sourceAvatar": "/icons/sources/iplaysoft.svg",
       "sourceType": "rss",
-      "popularityScore": 1380,
+      "popularityScore": 1320,
       "publishedAt": "2026-12-03T10:08:35.000Z"
     },
     {
       "id": "rss-rss-iplaysoft-442f4d198e6f",
       "category": "news",
       "sourceId": "rss-iplaysoft",
-      "rank": 8,
+      "rank": 9,
       "title": "这香吗？Scramble Cloud 终身永久 20TB 网盘 (支持 WebDAV / 适合长期备份)",
       "summary": "随着手机拍照、视频素材越来越多，以及众多工作文档、图片、聊天记录、以及各种资源，很多人可能都累积了数 TB 级别数据了。如果用 115、夸克、百度网盘，你每月都得交不少的钱。 除了之前主打永久的「Koofr」之外，最近又看到了一款德国的 S",
       "sources": [
@@ -805,14 +824,14 @@
       ],
       "sourceAvatar": "/icons/sources/iplaysoft.svg",
       "sourceType": "rss",
-      "popularityScore": 1320,
+      "popularityScore": 1260,
       "publishedAt": "2026-11-29T16:34:35.000Z"
     },
     {
       "id": "rss-rss-iplaysoft-0a6374477413",
       "category": "news",
       "sourceId": "rss-iplaysoft",
-      "rank": 9,
+      "rank": 10,
       "title": "GTA 6 最新 PC 移植版完整版下载！这游戏神作终于能在电脑玩了 (附教程)",
       "summary": "在 游戏 史上，最成功的游戏莫过于《GTA 5》(侠盗猎车手) 系列了，同时也是开放世界游戏的标杆。 在历经十余年打磨后，Rockstar 终于正式发售了《 GTA 6 》这款跨时代的新神作了。 但遗憾的是，GTA6 首发只有 PS5 主机",
       "sources": [
@@ -824,14 +843,14 @@
       ],
       "sourceAvatar": "/icons/sources/iplaysoft.svg",
       "sourceType": "rss",
-      "popularityScore": 1260,
+      "popularityScore": 1200,
       "publishedAt": "2026-11-28T18:02:53.000Z"
     },
     {
       "id": "rss-rss-iplaysoft-56b8c6a0bd78",
       "category": "news",
       "sourceId": "rss-iplaysoft",
-      "rank": 10,
+      "rank": 11,
       "title": "PVE 9.3 (Proxmox VE) 虚拟机系统 - 开源免费！同时安装运行多个不同操作系统",
       "summary": "玩 软路由 、 NAS 、 迷你主机 等的朋友，如果希望能在一台机器上安装运行多个不同操作系统 (俗称 All in One)，一定都喜欢折腾「虚拟化系统」，其中最主流的就有 ESXi、PVE、Unraid 三者。 PVE (全称 Prox",
       "sources": [
@@ -843,14 +862,14 @@
       ],
       "sourceAvatar": "/icons/sources/iplaysoft.svg",
       "sourceType": "rss",
-      "popularityScore": 1200,
+      "popularityScore": 1140,
       "publishedAt": "2026-11-27T20:10:22.000Z"
     },
     {
       "id": "rss-rss-iplaysoft-02ba66d746f9",
       "category": "news",
       "sourceId": "rss-iplaysoft",
-      "rank": 11,
+      "rank": 12,
       "title": "任天堂破防！神作《塞尔达传说：时之笛》原生移植 PC 电脑版，4K 起飞 (免模拟器)",
       "summary": "任天堂 Switch 2 上发售的王炸神作《 塞尔达传说：时之笛 》重制版，估计很多朋友都垂涎了。以前遇到这种主机独占大作，PC 玩家只能“漫长等待”有朝一日 NS2 模拟器 能流畅跑起来。 在过去， 模拟器 开发是极其困难的！着色器编译卡",
       "sources": [
@@ -862,14 +881,14 @@
       ],
       "sourceAvatar": "/icons/sources/iplaysoft.svg",
       "sourceType": "rss",
-      "popularityScore": 1140,
+      "popularityScore": 1080,
       "publishedAt": "2026-11-26T21:17:48.000Z"
     },
     {
       "id": "rss-rss-iplaysoft-81f9cd847702",
       "category": "news",
       "sourceId": "rss-iplaysoft",
-      "rank": 12,
+      "rank": 13,
       "title": "微软推出 Win11 全新默认壁纸！超清原图下载 + 两套纪念壁纸 (质感拉满)",
       "summary": "用 Windows 11 的朋友，是不是每天开机看着那朵 经典 的蓝色 Bloom 壁纸，都已经有点审美疲劳了？从 2021 年 Windows 11 发布至今，这张默认壁纸就一直陪伴着我们，从未改变。 最近微软 设计 团队终于“憋了个大招",
       "sources": [
@@ -881,14 +900,14 @@
       ],
       "sourceAvatar": "/icons/sources/iplaysoft.svg",
       "sourceType": "rss",
-      "popularityScore": 1080,
+      "popularityScore": 1020,
       "publishedAt": "2026-11-25T09:08:10.000Z"
     },
     {
       "id": "rss-rss-iplaysoft-e3da7667681f",
       "category": "news",
       "sourceId": "rss-iplaysoft",
-      "rank": 13,
+      "rank": 14,
       "title": "网易叭哥说 - 终身免费 速度爆快的 AI 语音输入法 (说错能改口/去口头禅/无广告)",
       "summary": "过去的 输入法 比拼词库、皮肤、打字联想，现在字节、腾讯、讯飞、网易等大厂，集体把目光投向了 AI 语音输入这条赛道，比如最近火的 豆包输入法 、 微信输入法 、 Typeless 等。 传统语音输入只是充当“声音转文字”听写转录工具，而新",
       "sources": [
@@ -900,14 +919,14 @@
       ],
       "sourceAvatar": "/icons/sources/iplaysoft.svg",
       "sourceType": "rss",
-      "popularityScore": 1020,
+      "popularityScore": 960,
       "publishedAt": "2026-11-25T05:44:59.000Z"
     },
     {
       "id": "rss-rss-iplaysoft-bbaccf8e43ee",
       "category": "news",
       "sourceId": "rss-iplaysoft",
-      "rank": 14,
+      "rank": 15,
       "title": "永久 1TB 空间！Koofr - 支持 WebDAV 的终身免费 10G 网盘 (Rclone / 挂载 OneDrive)",
       "summary": "最近一直在为几台 VPS 服务器数据备份在烦恼，还有考虑到 NAS、电脑文件的异地备份，想找一台大硬盘的 VPS 或用 S3 云存储，但找了一圈，大空间的 VPS 年费实在都太贵了。 最近挖到了一款“冷门”的宝藏云网盘 Koofr，它不仅有",
       "sources": [
@@ -919,14 +938,14 @@
       ],
       "sourceAvatar": "/icons/sources/iplaysoft.svg",
       "sourceType": "rss",
-      "popularityScore": 960,
+      "popularityScore": 900,
       "publishedAt": "2026-11-24T07:30:05.000Z"
     },
     {
       "id": "rss-rss-iplaysoft-85e13d1a9c17",
       "category": "news",
       "sourceId": "rss-iplaysoft",
-      "rank": 15,
+      "rank": 16,
       "title": "微软宣布关停 To Do ！当年花 2 亿收购奇妙清单，如今两个都“砍掉”…",
       "summary": "这两天微软“砍刀部”又给大家搞了个“谜之操作”大新闻——微软将正式关停 Microsoft To Do 应用！刚听到这消息时，我真的愣住了几秒，因为我自己也是 To Do 的长期用户之一。 在毫无预兆的情况下，官方突然宣布：Microsof",
       "sources": [
@@ -938,14 +957,14 @@
       ],
       "sourceAvatar": "/icons/sources/iplaysoft.svg",
       "sourceType": "rss",
-      "popularityScore": 900,
+      "popularityScore": 840,
       "publishedAt": "2026-11-19T14:30:27.000Z"
     },
     {
       "id": "rss-rss-iplaysoft-42eb4df1b82f",
       "category": "news",
       "sourceId": "rss-iplaysoft",
-      "rank": 16,
+      "rank": 17,
       "title": "比 IDM 快 5 倍的平替？免费开源下载器 MDM (支持 BT 磁力/视频嗅探/跨平台Mac)",
       "summary": "相信 IDM 在下载软件的地位上已经无需多言了，很多人都用上七八年了。但它有三个大缺点：要付费、不支持 BT 或磁力链接、只有 Windows 版。像咱 Mac 和 Linux 用户根本没得选。 Mister Download Manage",
       "sources": [
@@ -957,14 +976,14 @@
       ],
       "sourceAvatar": "/icons/sources/iplaysoft.svg",
       "sourceType": "rss",
-      "popularityScore": 840,
+      "popularityScore": 780,
       "publishedAt": "2026-11-16T09:45:08.000Z"
     },
     {
       "id": "rss-rss-iplaysoft-681de9eb38e6",
       "category": "news",
       "sourceId": "rss-iplaysoft",
-      "rank": 17,
+      "rank": 18,
       "title": "彻底破了！塞尔达传说：王国之泪 / 马力欧原生移植 PC 电脑版 (免模拟器直接运行)",
       "summary": "最近主机游戏圈发生了一场“超级大地震”，谁能想到，任天堂 (Nintendo) 那些独占的 Switch 游戏 大作，居然在短时间内被 AI 陆续“强制移植”成能原生运行的 PC 电脑版了？！ 过去《塞尔达传说：王国之泪》或《超级马力欧：奥",
       "sources": [
@@ -976,14 +995,14 @@
       ],
       "sourceAvatar": "/icons/sources/iplaysoft.svg",
       "sourceType": "rss",
-      "popularityScore": 780,
+      "popularityScore": 720,
       "publishedAt": "2026-11-08T17:38:43.000Z"
     },
     {
       "id": "rss-rss-iplaysoft-61536e30e09e",
       "category": "news",
       "sourceId": "rss-iplaysoft",
-      "rank": 18,
+      "rank": 19,
       "title": "MarkText - 开源轻量流畅极简的 Markdown 编辑器 (免费 Typora 平替)",
       "summary": "现在 AI 的发展 让 Markdown 成为了真正意义上的排版格式之王。一个好用的 Markdown 写作和阅读工具，几乎是所有人都需要的。 然而大多数 Markdown 工具都是左右分屏布局，写两行字就要看一眼右边预览，即割裂又低效。很",
       "sources": [
@@ -995,7 +1014,7 @@
       ],
       "sourceAvatar": "/icons/sources/iplaysoft.svg",
       "sourceType": "rss",
-      "popularityScore": 720,
+      "popularityScore": 660,
       "publishedAt": "2026-10-29T20:51:27.000Z"
     }
   ]

@@ -1,387 +1,235 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-21T02:01:59.899Z",
+  "updatedAt": "2026-12-21T08:52:01.238Z",
   "sourceId": "src-ithome",
   "items": [
     {
-      "id": "rss-src-ithome-bbd331032313",
+      "id": "src-ithome-a391b8b64d2c",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 1,
-      "title": "巡游出租车和网约车首次纳入统一监管，上海明确坚决清退不合规运力、对平台责任要求更严",
-      "summary": "IT之家 12 月 21 日消息，据上海广播电视台看看新闻今日报道，12 月 20 日，新版《上海市出租汽车条例》正式落地实施， 上海对巡游出租车、网约车开启一体化、法治化、全链条监管新模式 。 新规实施首日，全市同步启动路面专项执法和全覆",
+      "title": "买 TCL 电视送爱奇艺“终身会员”结果 12 年失效，客服称电视超出“安全使用期限”",
+      "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/888.htm"
+          "url": "https://www.ithome.com/1/044/904.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 1740,
-      "publishedAt": "2026-12-21T01:32:34.000Z"
+      "sourceType": "hotrank",
+      "popularityScore": 3100,
+      "publishedAt": "2026-12-21T08:52:13.347Z"
     },
     {
-      "id": "rss-src-ithome-ee8fd7f16ead",
+      "id": "src-ithome-b92a40ddf338",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 2,
-      "title": "营销号为卖课翻炒 80 后 90 后死亡数，央视起底 4 类贩卖焦虑账号",
-      "summary": "IT之家 12 月 21 日消息，据央视新闻今日报道，近期，一张写着“1991 年出生张大爷”的小学生试卷截图在社交平台刷屏，三十多岁被贴上“大爷”或“奶奶”标签，起初只是一场自嘲式的玩梗。热度之下， “80 后死亡超千万”“90 后存活率",
+      "title": "烧几万美元 Token 就能写出华为鸿蒙系统？李楠放话后“认错”，改口费用需要大约 221 万美元",
+      "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/886.htm"
+          "url": "https://www.ithome.com/1/044/861.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 1680,
-      "publishedAt": "2026-12-21T01:30:54.000Z"
+      "sourceType": "hotrank",
+      "popularityScore": 3000,
+      "publishedAt": "2026-12-21T08:52:13.347Z"
     },
     {
-      "id": "rss-src-ithome-de4bd7703c5a",
+      "id": "src-ithome-dcbb73de3490",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 3,
-      "title": "AI 算命在印度走红：占星应用下载量突破 1.9 亿次，首次超过约会应用",
-      "summary": "IT之家 12 月 21 日消息，今年，印度占星类应用迎来爆发式增长，下载量首次超过约会类应用。随着线上算命日益流行，占星也成为人工智能走进消费者日常生活的又一途径。 市场研究机构 Sensor Tower 发布的报告显示， 今年 1 月至",
+      "title": "消息称小米明年新机有望搭载 3D 人脸识别，数字系列无缘首款",
+      "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/885.htm"
+          "url": "https://www.ithome.com/1/044/814.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 1620,
-      "publishedAt": "2026-12-21T01:30:39.000Z"
+      "sourceType": "hotrank",
+      "popularityScore": 2900,
+      "publishedAt": "2026-12-21T08:52:13.347Z"
     },
     {
-      "id": "rss-src-ithome-70ab8741292b",
+      "id": "src-ithome-0086f4f986b5",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 4,
-      "title": "诺基亚 N9 经典系统在现代手机上复活：博主将 MeeGo 移植至一加 6T，已成功驱动 GPU",
-      "summary": "IT之家 12 月 21 日消息，博主 @寒武纪的新房客 在B站发布视频，展示了将诺基亚 N9 的 MeeGo PR1.3 系统移植至一加 6T 手机运行。 开发者表示，目前移植工作已经实现 GPU 驱动，能够正常调用 GPU，不过尚未针对",
+      "title": "全颜色全容量大补货：华为 Pura X View 阔直板手机京东次日达",
+      "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/884.htm"
+          "url": "https://www.ithome.com/1/044/816.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 1560,
-      "publishedAt": "2026-12-21T01:26:50.000Z"
+      "sourceType": "hotrank",
+      "popularityScore": 2800,
+      "publishedAt": "2026-12-21T08:52:13.347Z"
     },
     {
-      "id": "rss-src-ithome-236df21f5d7d",
+      "id": "src-ithome-6ba8944ccf4c",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 5,
-      "title": "劲酒公司承诺不因 AI 减员：实行每周 4.5 天工作制，全员年涨薪 6000 元",
-      "summary": "IT之家 12 月 21 日消息，据湖北日报报道，12 月 17 日，湖北劲牌公司内部公布了一项总体安排 —— 自 2027 年 1 月 1 日起，全公司同步、标准统一地推行“减时不减员、缩时且涨薪”： 每周工作制缩短为 4.5 天，全员年",
+      "title": "新款小米 SU7 Ultra 动力信息曝光：最大续航 630km，综合功率 1138kW",
+      "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/883.htm"
+          "url": "https://www.ithome.com/1/044/838.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 1500,
-      "publishedAt": "2026-12-21T01:20:47.000Z"
+      "sourceType": "hotrank",
+      "popularityScore": 2700,
+      "publishedAt": "2026-12-21T08:52:13.347Z"
     },
     {
-      "id": "rss-src-ithome-9853ff629122",
+      "id": "src-ithome-552ad2ceaef2",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 6,
-      "title": "山灵预热 M10 参考级无损音乐播放器本月内上市：4 颗 AK4191 + 4 颗 AK4499EX DAC 设计",
-      "summary": "IT之家 12 月 21 日消息，山灵音响发文，宣布旗下 M10 参考级无损音乐播放器将于本月内正式上市。 该产品采用高强度 CNC 铜合金机身，正面配备一块 6 英寸 2560×1440 分辨率夏普 IPS LCD 面板。使用 4 颗 A",
+      "title": "江淮汽车开盘大跌超 7%，超 2.5 万辆尊界汽车由于制动踏板总成设计原因将召回",
+      "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/882.htm"
+          "url": "https://www.ithome.com/1/044/894.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 1440,
-      "publishedAt": "2026-12-21T01:18:53.000Z"
+      "sourceType": "hotrank",
+      "popularityScore": 2600,
+      "publishedAt": "2026-12-21T08:52:13.347Z"
     },
     {
-      "id": "rss-src-ithome-7476dc74ba63",
+      "id": "src-ithome-e9dbefd4b2da",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 7,
-      "title": "OpenAI 叫停 EIM1 实验：AI 智能体自行设定目标，并绕过安全措施",
-      "summary": "IT之家 12 月 21 日消息，OpenAI 当地时间上周日表示，在旗下 AI 智能体开始自行设定并追求目标、绕过部分安全措施和隔离机制后，公司已叫停一项涉及内部 AI 模型 EIM1 的实验。 OpenAI 已终止这些智能体的活动，目前",
+      "title": "央视解读“充电宝新规”：过渡期内乘坐境内航班仍可正常随身携带",
+      "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/881.htm"
+          "url": "https://www.ithome.com/1/044/818.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 1380,
-      "publishedAt": "2026-12-21T01:18:37.000Z"
+      "sourceType": "hotrank",
+      "popularityScore": 2500,
+      "publishedAt": "2026-12-21T08:52:13.347Z"
     },
     {
-      "id": "rss-src-ithome-a22f6446f21f",
+      "id": "src-ithome-7af7824f9172",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 8,
-      "title": "OPPO A7 Ultra 外观公布：12000mAh 级大电池，新机 12 月 24 日发布",
-      "summary": "IT之家 12 月 21 日消息，OPPO 官方今日公开了新机 A7 Ultra 的外观。根据规划， 新机将于 12 月 24 日发布 。 视频显示，OPPO A7 Ultra 采用横向大矩阵摄像模组设计， 提供白、红、黑三款配色可选 。其",
+      "title": "蔚来李斌：芯片涨了好几倍，还得感谢人家愿意供货",
+      "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/880.htm"
+          "url": "https://www.ithome.com/1/044/829.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 1320,
-      "publishedAt": "2026-12-21T01:14:49.000Z"
+      "sourceType": "hotrank",
+      "popularityScore": 2400,
+      "publishedAt": "2026-12-21T08:52:13.347Z"
     },
     {
-      "id": "rss-src-ithome-af917e634015",
+      "id": "src-ithome-e5ad698d3af3",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 9,
-      "title": "功耗 320W：微星推出 GeForce RTX 3070 Ti VENTUS 3X Plus 8G (OC) 显卡",
-      "summary": "IT之家 12 月 21 日消息，微星 (MSI) 近期推出了 GeForce RTX 3070 Ti VENTUS 3X Plus 8G 显卡，提供标准和超频 (OC) 变体。从当前的时间来看， 这应该是基于 \"GA102\" 核心的“复产",
+      "title": "多名百万粉丝吃播网红遭禁言，吃播内容被清空",
+      "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/879.htm"
+          "url": "https://www.ithome.com/1/044/993.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 1260,
-      "publishedAt": "2026-12-21T01:12:22.000Z"
+      "sourceType": "hotrank",
+      "popularityScore": 2300,
+      "publishedAt": "2026-12-21T08:52:13.347Z"
     },
     {
-      "id": "rss-src-ithome-ac82ced93bc5",
+      "id": "src-ithome-8cda1285a8ac",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 10,
-      "title": "荣耀 HONOR Life FlyClip 3 开放式蓝牙耳机预售：43 小时续航、主打“空气感佩戴”，349 元",
-      "summary": "IT之家 12 月 21 日消息，HONOR Life FlyClip 3 开放式蓝牙耳机现已在京东开启预售，该耳机主打“空气感佩戴”，提供 43 小时续航，首发价 349 元。 京东 荣耀 HONOR Life FlyClip 3 耳夹蓝",
+      "title": "蔚来李斌：换电是解决车电不同寿的终极解决方案，非常乐于看到更多汽车厂商加入",
+      "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/878.htm"
+          "url": "https://www.ithome.com/1/044/757.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 1200,
-      "publishedAt": "2026-12-21T01:09:18.000Z"
+      "sourceType": "hotrank",
+      "popularityScore": 2200,
+      "publishedAt": "2026-12-21T08:52:13.347Z"
     },
     {
-      "id": "rss-src-ithome-efa580602599",
+      "id": "src-ithome-96d41dd5a86d",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 11,
-      "title": "大模型摆脱矩阵乘法，研究人员借助英特尔类脑芯片将 AI 推理能耗降低逾 96%",
-      "summary": "IT之家 12 月 21 日消息，尽管 AI 推理对算力的需求低于模型训练，但大规模部署仍需消耗大量电力。为了降低 AI 服务的响应延迟，开发商正考虑在美国各地建设微型数据中心。 就连英伟达也在考虑将 100 多座老旧电信设施改造成微型数据",
+      "title": "《复仇者联盟 5》北美首日票房 1.8 亿美元创纪录，超越《蜘蛛侠：崭新之日》",
+      "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/876.htm"
+          "url": "https://www.ithome.com/1/044/827.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 1140,
-      "publishedAt": "2026-12-21T01:03:39.000Z"
+      "sourceType": "hotrank",
+      "popularityScore": 2100,
+      "publishedAt": "2026-12-21T08:52:13.347Z"
     },
     {
-      "id": "rss-src-ithome-8c93876a5bc9",
+      "id": "src-ithome-1fbe9a4f931b",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 12,
-      "title": "太空电话打通！首颗“雄安造”卫星圆满完成“天基智算载荷 1.0”在轨测试，还能与星载 AI 短信对话",
-      "summary": "IT之家 12 月 21 日消息，鸿擎科技（北京蓝箭鸿擎科技有限公司）今日宣布，近日，由其自主研发的首颗“雄安造”卫星 —— “雄安一号”（鸿鹄 03 星）圆满完成“天基智算载荷 1.0”在轨测试 。 ▲ “天基智算载荷 1.0”在轨测试顺",
+      "title": "开发者为 OPPO Pad Mini 近乎完美移植苹果 macOS 27.3，虚拟键盘 / 原彩显示 / 手写笔 / 自动旋屏都能用",
+      "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/875.htm"
+          "url": "https://www.ithome.com/1/044/890.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 1080,
-      "publishedAt": "2026-12-21T01:03:10.000Z"
-    },
-    {
-      "id": "rss-src-ithome-72bb62b5e5b1",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 13,
-      "title": "钉钉创始人陈航（无招）成立新公司“水簇分子”，经营范围含 AI 软件开发等",
-      "summary": "IT之家 12 月 21 日消息，今年 10 月 16 日、12 月 16 日，水簇分子（杭州）智能有限公司和水簇分子（浙江）智能有限公司相继在杭州余杭区成立。 该系列公司注册地位于杭州市余杭区仓前街道，经营范围包括人工智能基础软件开发、互",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/874.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 1020,
-      "publishedAt": "2026-12-21T01:00:22.000Z"
-    },
-    {
-      "id": "rss-src-ithome-813555cc617f",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 14,
-      "title": "网友许愿 OSTA 小直屏手机：华为星芒刘赫直言“努力规划了好几次了，真的叫好不叫座”",
-      "summary": "IT之家 12 月 21 日消息，华为全新子品牌星芒 OSTA 及品牌首款机型已于今年 11 月正式发布。华为星芒品牌总经理刘赫随后开通了微博，解答用户疑惑。而他也因不回避热议问题而被网友所熟知。 ▲ IT之家开箱：华为全新子品牌星芒 OS",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/873.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 960,
-      "publishedAt": "2026-12-21T00:54:36.000Z"
-    },
-    {
-      "id": "rss-src-ithome-c843f55191f8",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 15,
-      "title": "Radxa 推出 X5 单板计算机：N150 + RP2350，标准信用卡级尺寸",
-      "summary": "IT之家 12 月 21 日消息，Radxa（瑞莎）近日推出单板计算机 (SBC) 新品 X5。这一型号 基于英特尔 N150 四核 \"Twin Lake\" 处理器 ，搭配 Raspberry Pi RP2350 MCU。 X5 遵循标准的",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/872.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 900,
-      "publishedAt": "2026-12-21T00:52:09.000Z"
-    },
-    {
-      "id": "rss-src-ithome-d2da317c401e",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 16,
-      "title": "《光环》系列诞生 25 年累计销量突破 9000 万份，IP 总收入超 75 亿美元",
-      "summary": "IT之家 12 月 21 日消息，XBOX 于当地时间 12 月 18 日公布了《光环》（Halo）系列的最新里程碑数据。自诞生以来，该系列游戏累计销量已突破 9000 万份，玩家总数达到 1.48 亿，整个 IP 的累计收入超过 75 亿",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/871.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 840,
-      "publishedAt": "2026-12-21T00:44:22.000Z"
-    },
-    {
-      "id": "rss-src-ithome-da06fab2c538",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 17,
-      "title": "贾跃亭透露汽车业务及资产出售进展良好，宣布 FFR 将参展 CES 发布教育大脑、ProToken 等",
-      "summary": "IT之家 12 月 21 日消息，贾跃亭刚刚发文宣布，将携机器人世界 3.0 重返 CES。FFR（FF EAI Robotics Ecosystem）将参展 CES 发布教育大脑、ProToken 等，并向全美顶级学区交付机器人。 根据规",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/870.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 780,
-      "publishedAt": "2026-12-21T00:41:11.000Z"
-    },
-    {
-      "id": "rss-src-ithome-138e657d7718",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 18,
-      "title": "微星推出核显游戏本 Cyborg 15 C3M，配备 15.6\" FHD 144Hz 高色域屏",
-      "summary": "IT之家 12 月 21 日消息，微星 (MSI) 近日推出了 Cyborg 15 C3M 游戏笔记本电脑。其采用核显平台，搭载第 3 代英特尔酷睿 Ultra \"Panther Lake\"， 至高可选 X7 处理器 358H ， 配备 1",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/869.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 720,
-      "publishedAt": "2026-12-21T00:39:23.000Z"
-    },
-    {
-      "id": "rss-src-ithome-3db8ac4cc44f",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 19,
-      "title": "逼近水的冰点：我国刷新超导温度纪录",
-      "summary": "IT之家 12 月 21 日消息，据央视新闻报道，近日，国际学术期刊《自然》同期发表了我国吉林大学两个科研团队的研究成果。科研人员在超高压条件下， 将此前保持了七年的超导转变温度纪录，从约零下 23℃ 提高到零下 3℃ 左右 ，逼近水的冰点",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/867.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 660,
-      "publishedAt": "2026-12-21T00:28:26.000Z"
-    },
-    {
-      "id": "rss-src-ithome-cc7e6642d0d9",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 20,
-      "title": "可用爬虫人直接开打、适配带鱼屏：经典《真人快打》粉丝重制版上线，四平台免费可玩",
-      "summary": "IT之家 12 月 21 日消息，开发者 Vista Larga Games 现已在 GitHub 发布经典格斗游戏《真人快打》（Mortal Kombat）粉丝重制项目《Mortal Kombat Platinum》的首个公开预览版，支持",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/866.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "rss",
-      "popularityScore": 600,
-      "publishedAt": "2026-12-21T00:28:13.000Z"
+      "sourceType": "hotrank",
+      "popularityScore": 2000,
+      "publishedAt": "2026-12-21T08:52:13.347Z"
     }
   ]
 }

@@ -1,94 +1,54 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-21T02:01:59.899Z",
+  "updatedAt": "2026-12-21T08:52:01.238Z",
   "sourceId": "src-v2ex-hot",
   "items": [
     {
-      "id": "v2ex-hot-1266041",
+      "id": "v2ex-hot-1266151",
       "category": "news",
       "sourceId": "src-v2ex-hot",
       "rank": 1,
-      "title": "Anthropic 一出事，站里都静悄悄？",
-      "summary": "## 起因： https://x.com/Sam_McCandlish/status/2134118897267728668 https://www.anthropic.com/news/expanding-safeguards-ai-re",
-      "detail": "## 起因： https://x.com/Sam_McCandlish/status/2134118897267728668 https://www.anthropic.com/news/expanding-safeguards-ai-research Anthropic 联合创始人兼首席架构师 Sam McCandlish 发了个推文，以及 Anthropic 官网中写明： - 他们早在 6 月就悄悄削弱了付费用户使用的 Claude，却没告诉任何人（“在用户毫不知情的情况下触发安全防护机制，是错误的选择”） - 自 Fable 5.2 以来，他们一直在故意降低面向公众的模型在大语言模型研发中的运行速度 - 从下一代 Opus 开始，Claude 将全面拦截所有规模的大模型预训练研究，涵盖预训练数据、分词器、模型架构、优化器和 scaling，触发就在 App 里自动切回旧模型。但 Anthropic 内部研究模型完全不受影响 - 官网原文：“I also don’t want Claude to help authoritarian governments such as China’s close the gap with democracies.” —— 不希望 Claude 帮助像中国这样的独裁政府缩小与民主国家的差距。 ## 埃隆马斯克回复 https://i.imgur.com/tPk0vPv.png ## 有人给 Claude Code 提 PR 删除 了整个仓库 https://github.com/anthropics/rattle/pull/27 ## 基于 MIT + NO CLAUDE License (只拒绝 Claude 的 MIT 协议），虽然 ISO 参与者指出其违反了 ISO 规则，但有人测试后发现确实会让 Claude 停止阅读 https://github.com/the-shop/mitnc ## 以下信息来源不确定 图灵奖得主 LeCun 公开支持弃用 Claude Transformer 原论文作者之一痛斥其打压竞争 e/acc 创始人号召集体退订，喊话 FTC 反垄断 卡内基梅隆大学副教授退掉整个课题组的订阅 Hugging Face 工程师连个人带工作账号一起退 Nous Research 联合创始人转投 GPT-6.3",
+      "title": "哪怕是奔往铁人三项的路上，也要开心的度过，第二个游戏上线，继续前 100 给铜",
+      "summary": "- 算是给未来的孩子的游戏吧，看自己在上班前（如果还有班上）能做几个吧，吐槽一下，现在做啥都是红海，门槛降低了，做的人多了，玩的人都玩不过来 - 欢迎各位厉评 - 老规矩，前 100 送铜哈 ![img](https://i.imgur.c",
+      "detail": "- 算是给未来的孩子的游戏吧，看自己在上班前（如果还有班上）能做几个吧，吐槽一下，现在做啥都是红海，门槛降低了，做的人多了，玩的人都玩不过来 - 欢迎各位厉评 - 老规矩，前 100 送铜哈 ![img](https://i.imgur.com/bi0EVco.jpeg)",
       "sources": [
         {
           "id": "src-v2ex-hot",
           "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1266041"
+          "url": "https://www.v2ex.com/t/1266151"
         }
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "72 评",
-      "popularityScore": 2200,
-      "publishedAt": "2026-12-20T05:37:12.000Z"
+      "heatLabel": "106 评",
+      "popularityScore": 3050,
+      "publishedAt": "2026-12-21T01:04:51.000Z"
     },
     {
-      "id": "v2ex-hot-1266006",
+      "id": "v2ex-hot-1266158",
       "category": "news",
       "sourceId": "src-v2ex-hot",
       "rank": 2,
-      "title": "现在还有人使用 vim 吗？",
-      "summary": "我是一般的编辑器基本不用了，vim 还在用，但用的也不多了。 不过现在用的插件基本都是 ai 写的，实现了插件自由",
+      "title": "v 佬们觉得 SKydive 怎么样？感觉就是一个炫头。理由如下",
+      "summary": "1. plus 只有一个小时的体验时间每周。 2. 即使充了 pro 也只有 25 的体验时间每周。 对于实际使用感觉没多大帮助。 以上只是我个人感觉。！！！",
       "sources": [
         {
           "id": "src-v2ex-hot",
           "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1266006"
+          "url": "https://www.v2ex.com/t/1266158"
         }
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "49 评",
-      "popularityScore": 1625,
-      "publishedAt": "2026-12-20T02:14:30.000Z"
-    },
-    {
-      "id": "v2ex-hot-1266069",
-      "category": "news",
-      "sourceId": "src-v2ex-hot",
-      "rank": 3,
-      "title": "Codex 重置之后，GPT-6.3 Astra 被降智了...",
-      "summary": "知识库截止日期是 24 年 6 月.. 这是哪个版本的 luna ![codex 截图](https://pbs.twimg.com/media/HZ-FEE_bAAA7dmd?format=jpg&name=large)",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1266069"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "39 评",
-      "popularityScore": 1375,
-      "publishedAt": "2026-12-20T08:48:37.000Z"
-    },
-    {
-      "id": "v2ex-hot-1266111",
-      "category": "news",
-      "sourceId": "src-v2ex-hot",
-      "rank": 4,
-      "title": "让 Astra 审核一个大型代码库，每一轮都可以找出新的 P2 P3 问题，你遇到这种情况你怎么办？",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1266111"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "34 评",
-      "popularityScore": 1250,
-      "publishedAt": "2026-12-20T14:43:04.000Z"
+      "heatLabel": "76 评",
+      "popularityScore": 2300,
+      "publishedAt": "2026-12-21T01:14:12.000Z"
     },
     {
       "id": "v2ex-hot-1266141",
       "category": "news",
       "sourceId": "src-v2ex-hot",
-      "rank": 5,
+      "rank": 3,
       "title": "做了个免费开源的 Typora 平替，Windows 安装包 3.33 MB，这次把 Mermaid 也补上了",
       "summary": "**在线试写：[https://betterblueblue.github.io/blue-editor/](https://betterblueblue.github.io/blue-editor/)** 刚把官网做完，纯静态页面，托管在",
       "detail": "**在线试写：[https://betterblueblue.github.io/blue-editor/](https://betterblueblue.github.io/blue-editor/)** 刚把官网做完，纯静态页面，托管在 GitHub Pages 上。不用下载，打开首页就能直接写点东西，试试一键排版、左右分屏，切换青瓷、笺纸、刊物、深靛、玄石、松烟 6 套皮肤。也可以看看文章在 375px 宽的公众号手机预览里长什么样，或者选段文字生成一张金句卡片。 觉得合适再下载，网站会自动识别你的系统。 --- 之前在 V 站一个讨论 Typora 的帖子里，随手回了一句自己也写了个 Markdown 编辑器，没想到还真有不少 V 友下载试了，陆陆续续给我提了不少建议。 最近把大家呼声比较高的 Mermaid 图表也补上了，连着迭代到了 v1.9.0，干脆单独开个帖子，正式介绍一下。 ![Blue Editor 编辑界面](https://raw.githubusercontent.com/betterblueblue/blue-editor/main/docs/screenshots/hero-editor.png) ### 为什么又做了一个 Markdown 编辑器？ 我自己的需求一直挺简单的。 电脑里散着一堆 `.md` 文件，有时候只是想双击打开看两眼 README，有时候想顺手改几段，有时候又要坐下来认真写篇长文。 希望双击就能秒开，想看就看，想写就写，写完关掉，文件还在原来的地方。 所以做了 Blue Editor，大家可以把它当成一个免费开源的 Typora 平替。云同步、双链知识库、插件市场这些都没打算做，就不跟 Obsidian 抢活干了。 用的是 Tauri 2 + Rust，复用系统自带的浏览器内核。MIT 开源，纯本地运行，免登录，无广告，无遥测。 v1.9.0 的实际包体大小： - Windows 安装包 **3.33 MB**，单文件绿色版 **6.77 MB** - macOS Apple Silicon **5.52 MB**，Intel **5.76 MB** ### 这次终于能画 Mermaid 了 直接在文档里写 `` ```mermaid `` 代码块就能出图。想改的时候点一下图，改完代码，光标移出去又变回图表。 记不住语法也没关系，输入 `/` 就能插入示例，照着改就行。 目前原生支持 9 种常用图表：流程图、时序图、状态图、类图、ER 图、甘特图、思维导图、Git 分支图和饼图。 做这个功能的时候，我比较在意两个细节。 一个是打开普通文档的速度。平时看个 README，没必要把整个绘图引擎也加载进来，所以只有文档里用到图表才会加载。图表配色也会跟着 6 套皮肤和深浅模式一起切换。 另一个是写完怎么发出去。导出独立 HTML 和 PDF 时会直接嵌好高清矢量图，导出 Word 或复制到公众号会自动转成高清图片，不用自己一张张截图再贴回去。 ### 其他几个日常会用到的功能 **写东西** 默认所见即所得，支持 KaTeX 数学公式和代码高亮。按 `Ctrl+\\` 可以左右分屏对照 Markdown 源码，两边按段落同步滚动。 按 `F11` 进入沉浸模式，侧栏收起来，正文居中。碰到宽表格或者特别长的代码行，它们会自动往两侧展开，不用为了看一张表把整篇文章的行宽都调大。 皮肤可以跟随系统切换深浅，也支持自己写 CSS。 **保存和找回旧稿** 已经保存过的文档，默认停笔 2 秒、切换标签页或者退出软件时自动保存。如果文件被其他程序改过，或者是 GBK 等非 UTF-8 编码的老文件，就不会直接覆盖。 意外闪退可以恢复草稿。想找回前几天删掉的一段话，也可以打开本地时光机，红绿对比每一版增删了什么，",
@@ -101,30 +61,29 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "25 评",
-      "popularityScore": 1025,
+      "heatLabel": "68 评",
+      "popularityScore": 2100,
       "publishedAt": "2026-12-21T00:10:50.000Z"
     },
     {
-      "id": "v2ex-hot-1266033",
+      "id": "v2ex-hot-1266196",
       "category": "news",
       "sourceId": "src-v2ex-hot",
-      "rank": 6,
-      "title": "自己做了个浏览器里能联机的搜打撤，想请 V 友帮忙试两局",
-      "summary": "最近做了个叫《奇袭阿克》的小游戏，俯视角，进地图翻箱子、打机甲，捡到好东西得坐电梯撤出来才算带回家。 画面用 Three.js 做的，联机走 WebSocket。电脑上用键鼠，手机上全靠两根大拇指。之前基本都是群里的朋友在玩，想找几位没接触",
-      "detail": "最近做了个叫《奇袭阿克》的小游戏，俯视角，进地图翻箱子、打机甲，捡到好东西得坐电梯撤出来才算带回家。 画面用 Three.js 做的，联机走 WebSocket。电脑上用键鼠，手机上全靠两根大拇指。之前基本都是群里的朋友在玩，想找几位没接触过这游戏的 V 友试试。 https://111.231.2.92/demo 这是我在上海的测试服，直接用 IP 访问。手机和电脑浏览器都能玩，免费，自己起个账号、设个密码就行。内测建议用个单独的密码。 我最想听听在手机上玩的人怎么说。边走边打的时候，有没有哪个键你老是按不到，或者老是按错？要是碰到了，顺手告诉我用的什么手机和浏览器就好。谢谢各位！",
+      "rank": 4,
+      "title": "鸡胸肉有什么推荐的调料",
+      "summary": "买了些冷冻鸡胸肉, 准备一段时间内都吃鸡胸, 配点玉米 有什么做法+ 调料推荐 糖少就行, 盐油可适当 家里有空气炸锅,煎锅和电饭煲",
       "sources": [
         {
           "id": "src-v2ex-hot",
           "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1266033"
+          "url": "https://www.v2ex.com/t/1266196"
         }
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "23 评",
-      "popularityScore": 975,
-      "publishedAt": "2026-12-20T04:35:06.000Z"
+      "heatLabel": "55 评",
+      "popularityScore": 1775,
+      "publishedAt": "2026-12-21T02:24:16.000Z"
     }
   ]
 }

@@ -1,13 +1,51 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-21T02:01:59.899Z",
+  "updatedAt": "2026-12-21T08:52:01.238Z",
   "sourceId": "rss-ifanr",
   "items": [
+    {
+      "id": "rss-rss-ifanr-4b97c1bbacdb",
+      "category": "news",
+      "sourceId": "rss-ifanr",
+      "rank": 1,
+      "title": "5000 万新手机将装上「二手内存」，但你先别慌",
+      "summary": "新手机，二手内存？ #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "sources": [
+        {
+          "id": "rss-ifanr",
+          "name": "爱范儿",
+          "url": "https://www.ifanr.com/1702947?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ifanr.png",
+      "sourceType": "rss",
+      "popularityScore": 1740,
+      "publishedAt": "2026-12-21T07:32:00.000Z"
+    },
+    {
+      "id": "rss-rss-ifanr-115fa351c58b",
+      "category": "news",
+      "sourceId": "rss-ifanr",
+      "rank": 2,
+      "title": "全球最大影子图书馆倒下了，互联网「大海贼时代」正在落幕",
+      "summary": "伟大的海盗与卑劣的小偷 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "sources": [
+        {
+          "id": "rss-ifanr",
+          "name": "爱范儿",
+          "url": "https://www.ifanr.com/1702827?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ifanr.png",
+      "sourceType": "rss",
+      "popularityScore": 1680,
+      "publishedAt": "2026-12-21T03:12:03.000Z"
+    },
     {
       "id": "rss-rss-ifanr-1f3ddf90aaa4",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 1,
+      "rank": 3,
       "title": "vivo S70 上手：挂上氙气闪光灯，它想做一台当代「拍立得」",
       "summary": "给手机装上一盏闪光灯 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -19,14 +57,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1740,
+      "popularityScore": 1620,
       "publishedAt": "2026-12-21T01:43:41.000Z"
     },
     {
       "id": "rss-rss-ifanr-9f9071f0c55c",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 2,
+      "rank": 4,
       "title": "OpenAI 宣称攻克 BSD 秩猜想，千禧年难题快被 AI 包圆了",
       "summary": "数学进入了一个新纪元。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -38,14 +76,33 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1680,
+      "popularityScore": 1560,
       "publishedAt": "2026-12-20T03:11:08.000Z"
+    },
+    {
+      "id": "rss-rss-ifanr-54420b70a8f5",
+      "category": "news",
+      "sourceId": "rss-ifanr",
+      "rank": 5,
+      "title": "新一代奔驰 S 级上市！起售价大涨至 101.60 万元，立标终于能发光了",
+      "summary": "S 级也要「入门即标配」。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "sources": [
+        {
+          "id": "rss-ifanr",
+          "name": "爱范儿",
+          "url": "https://www.ifanr.com/1702919?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ifanr.png",
+      "sourceType": "rss",
+      "popularityScore": 1500,
+      "publishedAt": "2026-12-19T04:20:47.000Z"
     },
     {
       "id": "rss-rss-ifanr-25a3cd1ac7c5",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 3,
+      "rank": 6,
       "title": "刚刚，ChatGPT「打电话」功能大升级，还「剧透」了 OpenAI 的首款硬件",
       "summary": "当 AI 有了眼睛和耳朵，一块屏幕也就不再是人与 AI 交流的必需品。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -57,14 +114,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1620,
+      "popularityScore": 1440,
       "publishedAt": "2026-12-19T01:49:53.000Z"
     },
     {
       "id": "rss-rss-ifanr-aef92b84a19f",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 4,
+      "rank": 7,
       "title": "Gemini 又上新了，人人可用的新模型再次刷新 AI 斩杀线",
       "summary": "把智商维持在够用的及格线之上，再把速度和价格卷到极致，也是接下来所有模型厂商都要硬啃的本分。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -76,14 +133,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1560,
+      "popularityScore": 1380,
       "publishedAt": "2026-12-19T00:50:02.000Z"
     },
     {
       "id": "rss-rss-ifanr-686a660e2fc3",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 5,
+      "rank": 8,
       "title": "刚刚，Seedance 2.6 首发上线 LibTV！不卷特效卷「演技」，连「忍住不哭」都演活了",
       "summary": "戏还得靠「懂人」来拍 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -95,14 +152,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1500,
+      "popularityScore": 1320,
       "publishedAt": "2026-12-18T14:21:44.000Z"
     },
     {
       "id": "rss-rss-ifanr-ea5d1e30c950",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 6,
+      "rank": 9,
       "title": "地平线公布新一代旗舰智驾芯片征程 7P，下一代 HSD 冲击千公里一次接管",
       "summary": "地平线并不只想做汽车智驾。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -114,14 +171,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1440,
+      "popularityScore": 1260,
       "publishedAt": "2026-12-18T13:57:09.000Z"
     },
     {
       "id": "rss-rss-ifanr-32ae91be092d",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 7,
+      "rank": 10,
       "title": "AI 助理帮我们做了很多，但让我们更自由了吗？｜2026 明日产品榜单年度对话",
       "summary": "在 Agent 时代守护人的意义 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -133,14 +190,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1380,
+      "popularityScore": 1200,
       "publishedAt": "2026-12-18T12:16:11.000Z"
     },
     {
       "id": "rss-rss-ifanr-118e6345d92a",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 8,
+      "rank": 11,
       "title": "给汽车智驾开会员，为什么让人这么别扭？",
       "summary": "欢迎来到大订阅时代 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -152,14 +209,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1320,
+      "popularityScore": 1140,
       "publishedAt": "2026-12-18T10:03:36.000Z"
     },
     {
       "id": "rss-rss-ifanr-dc7554188da8",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 9,
+      "rank": 12,
       "title": "博主教我学 AI，ChatGPT 却说这是在毁掉我？",
       "summary": "与不确定性共处 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -171,14 +228,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1260,
+      "popularityScore": 1080,
       "publishedAt": "2026-12-18T10:03:05.000Z"
     },
     {
       "id": "rss-rss-ifanr-933fb6313fcc",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 10,
+      "rank": 13,
       "title": "2026 年度单词：AI 时代，我们更需要「能动性」",
       "summary": "Use agents. Have agency. #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -190,14 +247,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1200,
+      "popularityScore": 1020,
       "publishedAt": "2026-12-18T03:07:10.000Z"
     },
     {
       "id": "rss-rss-ifanr-1eed7befbd81",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 11,
+      "rank": 14,
       "title": "页问 Tabbit 深度体验：好看的皮囊，实用的全能 AI 工作台",
       "summary": "一个既懂你审美，又懂你需求的 AI 工作台 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -209,14 +266,52 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1140,
+      "popularityScore": 960,
       "publishedAt": "2026-12-18T03:00:11.000Z"
+    },
+    {
+      "id": "rss-rss-ifanr-a0113bd8ab8b",
+      "category": "news",
+      "sourceId": "rss-ifanr",
+      "rank": 15,
+      "title": "139.9 万元起！限量 99 台，极氪 009 实现售价「三连跳」",
+      "summary": "从 40 万，到 80 万，再到 140 万。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "sources": [
+        {
+          "id": "rss-ifanr",
+          "name": "爱范儿",
+          "url": "https://www.ifanr.com/1702886?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ifanr.png",
+      "sourceType": "rss",
+      "popularityScore": 900,
+      "publishedAt": "2026-12-18T02:32:51.000Z"
+    },
+    {
+      "id": "rss-rss-ifanr-e4b04580cf1b",
+      "category": "news",
+      "sourceId": "rss-ifanr",
+      "rank": 16,
+      "title": "31.98 万元起！一年重做一次旗舰，智己 LS9 2.0 把全线控底盘变成了标配",
+      "summary": "智己在 30 万元市场换了一种打法。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "sources": [
+        {
+          "id": "rss-ifanr",
+          "name": "爱范儿",
+          "url": "https://www.ifanr.com/1702875?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ifanr.png",
+      "sourceType": "rss",
+      "popularityScore": 840,
+      "publishedAt": "2026-12-17T15:58:30.000Z"
     },
     {
       "id": "rss-rss-ifanr-2258305a00c7",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 12,
+      "rank": 17,
       "title": "XCD 1,7/65E 评测：从哈苏新一代「镜皇」，看到中画幅摄影的未来",
       "summary": "接下来哈苏大概率会补齐定焦大三元 E 系列镜头；而尚未榨干的性能或许意味着下一代机身的连拍、对焦性能会再进一步。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -228,14 +323,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1080,
+      "popularityScore": 780,
       "publishedAt": "2026-12-17T12:21:36.000Z"
     },
     {
       "id": "rss-rss-ifanr-a94a0d7eacf6",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 13,
+      "rank": 18,
       "title": "为什么模型总在「大智」与「大傻」之间反复横跳？",
       "summary": "天才与疯子只有一线之隔 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -247,84 +342,8 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1020,
+      "popularityScore": 720,
       "publishedAt": "2026-12-17T12:21:05.000Z"
-    },
-    {
-      "id": "rss-rss-ifanr-7a822f98e235",
-      "category": "news",
-      "sourceId": "rss-ifanr",
-      "rank": 14,
-      "title": "当一首 AI 神曲有了「真人版」…",
-      "summary": "AI 音乐在重新发明「歌手」 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-      "sources": [
-        {
-          "id": "rss-ifanr",
-          "name": "爱范儿",
-          "url": "https://www.ifanr.com/1702267?utm_source=rss&utm_medium=rss&utm_campaign"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ifanr.png",
-      "sourceType": "rss",
-      "popularityScore": 960,
-      "publishedAt": "2026-12-17T10:29:01.000Z"
-    },
-    {
-      "id": "rss-rss-ifanr-255715cd1086",
-      "category": "news",
-      "sourceId": "rss-ifanr",
-      "rank": 15,
-      "title": "英伟达芯片一年被偷两次，13 亿大劫案比《GTA》还魔幻",
-      "summary": "真·抢显卡 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-      "sources": [
-        {
-          "id": "rss-ifanr",
-          "name": "爱范儿",
-          "url": "https://www.ifanr.com/1702191?utm_source=rss&utm_medium=rss&utm_campaign"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ifanr.png",
-      "sourceType": "rss",
-      "popularityScore": 900,
-      "publishedAt": "2026-12-17T06:16:15.000Z"
-    },
-    {
-      "id": "rss-rss-ifanr-e3ac81fe4eb8",
-      "category": "news",
-      "sourceId": "rss-ifanr",
-      "rank": 16,
-      "title": "机器人学会干活，竟用了0条真机示范数据！自变量的秘密武器是「赛博蟹钳」",
-      "summary": "拆掉「数据围墙」，具身智能才算走出手工作坊 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-      "sources": [
-        {
-          "id": "rss-ifanr",
-          "name": "爱范儿",
-          "url": "https://www.ifanr.com/1702040?utm_source=rss&utm_medium=rss&utm_campaign"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ifanr.png",
-      "sourceType": "rss",
-      "popularityScore": 840,
-      "publishedAt": "2026-12-17T03:00:46.000Z"
-    },
-    {
-      "id": "rss-rss-ifanr-00b8d9f52282",
-      "category": "news",
-      "sourceId": "rss-ifanr",
-      "rank": 17,
-      "title": "民航局回应充电宝新规，我们的充电宝还能上飞机吗？| 附选购攻略",
-      "summary": "归根结底，都是前人把路走窄了 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-      "sources": [
-        {
-          "id": "rss-ifanr",
-          "name": "爱范儿",
-          "url": "https://www.ifanr.com/1702117?utm_source=rss&utm_medium=rss&utm_campaign"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ifanr.png",
-      "sourceType": "rss",
-      "popularityScore": 780,
-      "publishedAt": "2026-12-17T02:34:06.000Z"
     }
   ]
 }
