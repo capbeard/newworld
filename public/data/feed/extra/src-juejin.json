@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T22:22:16.373Z",
+  "updatedAt": "2026-12-21T02:01:59.899Z",
   "sourceId": "src-juejin",
   "items": [
     {
@@ -19,9 +19,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "1.2K 热度",
-      "popularityScore": 1224,
-      "publishedAt": "2026-12-20T22:22:21.653Z"
+      "heatLabel": "1.3K 热度",
+      "popularityScore": 1269,
+      "publishedAt": "2026-12-21T02:02:04.698Z"
     },
     {
       "id": "src-juejin-25ff2521034a",
@@ -39,9 +39,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "801 热度",
-      "popularityScore": 801,
-      "publishedAt": "2026-12-20T22:22:21.653Z"
+      "heatLabel": "828 热度",
+      "popularityScore": 828,
+      "publishedAt": "2026-12-21T02:02:04.698Z"
     },
     {
       "id": "src-juejin-a46f4731d2e2",
@@ -59,9 +59,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "576 热度",
-      "popularityScore": 576,
-      "publishedAt": "2026-12-20T22:22:21.653Z"
+      "heatLabel": "603 热度",
+      "popularityScore": 603,
+      "publishedAt": "2026-12-21T02:02:04.698Z"
     },
     {
       "id": "src-juejin-fffb07a723a9",
@@ -79,9 +79,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "360 热度",
-      "popularityScore": 360,
-      "publishedAt": "2026-12-20T22:22:21.653Z"
+      "heatLabel": "396 热度",
+      "popularityScore": 396,
+      "publishedAt": "2026-12-21T02:02:04.698Z"
     },
     {
       "id": "src-juejin-cbf4d9e5f4a9",
@@ -99,35 +99,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "351 热度",
-      "popularityScore": 351,
-      "publishedAt": "2026-12-20T22:22:21.653Z"
-    },
-    {
-      "id": "src-juejin-f7f32e2a862e",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 6,
-      "title": "AI 写代码越来越快，我反而更需要统一的架构：开源 kdev，让四端代码长成一个样",
-      "summary": "作者 麦客奥德彪",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7720206324656357410"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "270 热度",
-      "popularityScore": 270,
-      "publishedAt": "2026-12-20T22:22:21.653Z"
+      "heatLabel": "360 热度",
+      "popularityScore": 360,
+      "publishedAt": "2026-12-21T02:02:04.698Z"
     },
     {
       "id": "src-juejin-16f4cc7ed7b8",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 7,
+      "rank": 6,
       "title": "不用买 $99 苹果证书，我做了一个工具解决 Electron 跨平台应用内自动更新",
       "summary": "作者 PZRvm",
       "sources": [
@@ -139,9 +119,29 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "261 热度",
-      "popularityScore": 261,
-      "publishedAt": "2026-12-20T22:22:21.653Z"
+      "heatLabel": "288 热度",
+      "popularityScore": 288,
+      "publishedAt": "2026-12-21T02:02:04.698Z"
+    },
+    {
+      "id": "src-juejin-f7f32e2a862e",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 7,
+      "title": "AI 写代码越来越快，我反而更需要统一的架构：开源 kdev，让四端代码长成一个样",
+      "summary": "作者 麦客奥德彪",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7720206324656357410"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "279 热度",
+      "popularityScore": 279,
+      "publishedAt": "2026-12-21T02:02:04.698Z"
     },
     {
       "id": "src-juejin-e76a4de9933e",
@@ -159,9 +159,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "261 热度",
-      "popularityScore": 261,
-      "publishedAt": "2026-12-20T22:22:21.653Z"
+      "heatLabel": "279 热度",
+      "popularityScore": 279,
+      "publishedAt": "2026-12-21T02:02:04.698Z"
     },
     {
       "id": "src-juejin-108ee501916f",
@@ -181,7 +181,7 @@
       "sourceType": "hotrank",
       "heatLabel": "252 热度",
       "popularityScore": 252,
-      "publishedAt": "2026-12-20T22:22:21.653Z"
+      "publishedAt": "2026-12-21T02:02:04.698Z"
     },
     {
       "id": "src-juejin-206e230eb270",
@@ -199,15 +199,35 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
+      "heatLabel": "243 热度",
+      "popularityScore": 243,
+      "publishedAt": "2026-12-21T02:02:04.698Z"
+    },
+    {
+      "id": "src-juejin-a73ed0739f23",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 11,
+      "title": "为什么越来越多人用Orca？",
+      "summary": "作者 苏三说技术",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7720915913462366218"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
       "heatLabel": "234 热度",
       "popularityScore": 234,
-      "publishedAt": "2026-12-20T22:22:21.653Z"
+      "publishedAt": "2026-12-21T02:02:04.698Z"
     },
     {
       "id": "src-juejin-9d1d602288cc",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 11,
+      "rank": 12,
       "title": "不预测下一个词：JEPA 全景拆解，从 I-JEPA 到 H-JEPA",
       "summary": "作者 Cosolar",
       "sources": [
@@ -219,15 +239,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "216 热度",
-      "popularityScore": 216,
-      "publishedAt": "2026-12-20T22:22:21.653Z"
+      "heatLabel": "225 热度",
+      "popularityScore": 225,
+      "publishedAt": "2026-12-21T02:02:04.698Z"
     },
     {
       "id": "src-juejin-b5fd646434c6",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 12,
+      "rank": 13,
       "title": "如何稳定的用Codex CLI、Claude Code、Antigravity CLI？",
       "summary": "作者 周末程序猿",
       "sources": [
@@ -239,15 +259,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "198 热度",
-      "popularityScore": 198,
-      "publishedAt": "2026-12-20T22:22:21.653Z"
+      "heatLabel": "207 热度",
+      "popularityScore": 207,
+      "publishedAt": "2026-12-21T02:02:04.698Z"
     },
     {
       "id": "src-juejin-958be9c1ab2f",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 13,
+      "rank": 14,
       "title": "Dart 3.14 修了一个 DNS Rebinding 安全问题，把 iOS 无线调试给修坏了",
       "summary": "作者 恋猫de小郭",
       "sources": [
@@ -259,15 +279,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "198 热度",
-      "popularityScore": 198,
-      "publishedAt": "2026-12-20T22:22:21.653Z"
+      "heatLabel": "207 热度",
+      "popularityScore": 207,
+      "publishedAt": "2026-12-21T02:02:04.698Z"
     },
     {
       "id": "src-juejin-8cf191ed93ad",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 14,
+      "rank": 15,
       "title": "vibe coding 做小游戏上线篇：真正的瓶颈在 38 天备案和严格审核",
       "summary": "作者 ZzT",
       "sources": [
@@ -281,27 +301,7 @@
       "sourceType": "hotrank",
       "heatLabel": "180 热度",
       "popularityScore": 180,
-      "publishedAt": "2026-12-20T22:22:21.653Z"
-    },
-    {
-      "id": "src-juejin-1a8e7d498cee",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 15,
-      "title": "别再直接导 CSV 了：运营打开全是乱码，我踩了6个坑",
-      "summary": "作者 kyriewen",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7720212588693372979"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "171 热度",
-      "popularityScore": 171,
-      "publishedAt": "2026-12-20T22:22:21.653Z"
+      "publishedAt": "2026-12-21T02:02:04.698Z"
     },
     {
       "id": "src-juejin-9495cdb9eb97",
@@ -319,15 +319,35 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "171 热度",
-      "popularityScore": 171,
-      "publishedAt": "2026-12-20T22:22:21.653Z"
+      "heatLabel": "180 热度",
+      "popularityScore": 180,
+      "publishedAt": "2026-12-21T02:02:04.698Z"
+    },
+    {
+      "id": "src-juejin-1a8e7d498cee",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 17,
+      "title": "别再直接导 CSV 了：运营打开全是乱码，我踩了6个坑",
+      "summary": "作者 kyriewen",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7720212588693372979"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "180 热度",
+      "popularityScore": 180,
+      "publishedAt": "2026-12-21T02:02:04.698Z"
     },
     {
       "id": "src-juejin-aa5d34239dde",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 17,
+      "rank": 18,
       "title": "ChatGPT 变笨了吗？社区 6 种「降智」检测法，我整理成了一张表（附糖果题答案）",
       "summary": "作者 afumu",
       "sources": [
@@ -339,15 +359,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "162 热度",
-      "popularityScore": 162,
-      "publishedAt": "2026-12-20T22:22:21.653Z"
+      "heatLabel": "171 热度",
+      "popularityScore": 171,
+      "publishedAt": "2026-12-21T02:02:04.698Z"
     },
     {
       "id": "src-juejin-16a554cc1be1",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 18,
+      "rank": 19,
       "title": "大促库存扣减实战：MySQL + RocketMQ 事务消息，怎么做到不超卖、不丢消息、不怕重复？",
       "summary": "作者 Rain的Java大神之路",
       "sources": [
@@ -359,49 +379,29 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "162 热度",
-      "popularityScore": 162,
-      "publishedAt": "2026-12-20T22:22:21.653Z"
+      "heatLabel": "171 热度",
+      "popularityScore": 171,
+      "publishedAt": "2026-12-21T02:02:04.698Z"
     },
     {
-      "id": "src-juejin-a73ed0739f23",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 19,
-      "title": "为什么越来越多人用Orca？",
-      "summary": "作者 苏三说技术",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7720915913462366218"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "162 热度",
-      "popularityScore": 162,
-      "publishedAt": "2026-12-20T22:22:21.653Z"
-    },
-    {
-      "id": "src-juejin-a2fcec95601a",
+      "id": "src-juejin-1610acecfa00",
       "category": "news",
       "sourceId": "src-juejin",
       "rank": 20,
-      "title": "Bun 1.5 发布：TypeScript 能编译成原生程序，启动快 4.7 倍",
-      "summary": "作者 前端之虎陈随易",
+      "title": "用天气接口做一个实时天气页面（JS 实战，附完整代码）",
+      "summary": "作者 用户2514801322274",
       "sources": [
         {
           "id": "src-juejin",
           "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7720607429013454886"
+          "url": "https://juejin.cn/post/7720151342279442474"
         }
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "153 热度",
-      "popularityScore": 153,
-      "publishedAt": "2026-12-20T22:22:21.653Z"
+      "heatLabel": "162 热度",
+      "popularityScore": 162,
+      "publishedAt": "2026-12-21T02:02:04.698Z"
     }
   ]
 }

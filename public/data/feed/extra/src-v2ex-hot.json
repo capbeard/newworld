@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T22:22:16.373Z",
+  "updatedAt": "2026-12-21T02:01:59.899Z",
   "sourceId": "src-v2ex-hot",
   "items": [
     {
@@ -20,8 +20,8 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "62 评",
-      "popularityScore": 1950,
+      "heatLabel": "72 评",
+      "popularityScore": 2200,
       "publishedAt": "2026-12-20T05:37:12.000Z"
     },
     {
@@ -40,8 +40,8 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "40 评",
-      "popularityScore": 1400,
+      "heatLabel": "49 评",
+      "popularityScore": 1625,
       "publishedAt": "2026-12-20T02:14:30.000Z"
     },
     {
@@ -60,15 +60,56 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "20 评",
-      "popularityScore": 900,
+      "heatLabel": "39 评",
+      "popularityScore": 1375,
       "publishedAt": "2026-12-20T08:48:37.000Z"
+    },
+    {
+      "id": "v2ex-hot-1266111",
+      "category": "news",
+      "sourceId": "src-v2ex-hot",
+      "rank": 4,
+      "title": "让 Astra 审核一个大型代码库，每一轮都可以找出新的 P2 P3 问题，你遇到这种情况你怎么办？",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1266111"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "34 评",
+      "popularityScore": 1250,
+      "publishedAt": "2026-12-20T14:43:04.000Z"
+    },
+    {
+      "id": "v2ex-hot-1266141",
+      "category": "news",
+      "sourceId": "src-v2ex-hot",
+      "rank": 5,
+      "title": "做了个免费开源的 Typora 平替，Windows 安装包 3.33 MB，这次把 Mermaid 也补上了",
+      "summary": "**在线试写：[https://betterblueblue.github.io/blue-editor/](https://betterblueblue.github.io/blue-editor/)** 刚把官网做完，纯静态页面，托管在",
+      "detail": "**在线试写：[https://betterblueblue.github.io/blue-editor/](https://betterblueblue.github.io/blue-editor/)** 刚把官网做完，纯静态页面，托管在 GitHub Pages 上。不用下载，打开首页就能直接写点东西，试试一键排版、左右分屏，切换青瓷、笺纸、刊物、深靛、玄石、松烟 6 套皮肤。也可以看看文章在 375px 宽的公众号手机预览里长什么样，或者选段文字生成一张金句卡片。 觉得合适再下载，网站会自动识别你的系统。 --- 之前在 V 站一个讨论 Typora 的帖子里，随手回了一句自己也写了个 Markdown 编辑器，没想到还真有不少 V 友下载试了，陆陆续续给我提了不少建议。 最近把大家呼声比较高的 Mermaid 图表也补上了，连着迭代到了 v1.9.0，干脆单独开个帖子，正式介绍一下。 ![Blue Editor 编辑界面](https://raw.githubusercontent.com/betterblueblue/blue-editor/main/docs/screenshots/hero-editor.png) ### 为什么又做了一个 Markdown 编辑器？ 我自己的需求一直挺简单的。 电脑里散着一堆 `.md` 文件，有时候只是想双击打开看两眼 README，有时候想顺手改几段，有时候又要坐下来认真写篇长文。 希望双击就能秒开，想看就看，想写就写，写完关掉，文件还在原来的地方。 所以做了 Blue Editor，大家可以把它当成一个免费开源的 Typora 平替。云同步、双链知识库、插件市场这些都没打算做，就不跟 Obsidian 抢活干了。 用的是 Tauri 2 + Rust，复用系统自带的浏览器内核。MIT 开源，纯本地运行，免登录，无广告，无遥测。 v1.9.0 的实际包体大小： - Windows 安装包 **3.33 MB**，单文件绿色版 **6.77 MB** - macOS Apple Silicon **5.52 MB**，Intel **5.76 MB** ### 这次终于能画 Mermaid 了 直接在文档里写 `` ```mermaid `` 代码块就能出图。想改的时候点一下图，改完代码，光标移出去又变回图表。 记不住语法也没关系，输入 `/` 就能插入示例，照着改就行。 目前原生支持 9 种常用图表：流程图、时序图、状态图、类图、ER 图、甘特图、思维导图、Git 分支图和饼图。 做这个功能的时候，我比较在意两个细节。 一个是打开普通文档的速度。平时看个 README，没必要把整个绘图引擎也加载进来，所以只有文档里用到图表才会加载。图表配色也会跟着 6 套皮肤和深浅模式一起切换。 另一个是写完怎么发出去。导出独立 HTML 和 PDF 时会直接嵌好高清矢量图，导出 Word 或复制到公众号会自动转成高清图片，不用自己一张张截图再贴回去。 ### 其他几个日常会用到的功能 **写东西** 默认所见即所得，支持 KaTeX 数学公式和代码高亮。按 `Ctrl+\\` 可以左右分屏对照 Markdown 源码，两边按段落同步滚动。 按 `F11` 进入沉浸模式，侧栏收起来，正文居中。碰到宽表格或者特别长的代码行，它们会自动往两侧展开，不用为了看一张表把整篇文章的行宽都调大。 皮肤可以跟随系统切换深浅，也支持自己写 CSS。 **保存和找回旧稿** 已经保存过的文档，默认停笔 2 秒、切换标签页或者退出软件时自动保存。如果文件被其他程序改过，或者是 GBK 等非 UTF-8 编码的老文件，就不会直接覆盖。 意外闪退可以恢复草稿。想找回前几天删掉的一段话，也可以打开本地时光机，红绿对比每一版增删了什么，",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1266141"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "25 评",
+      "popularityScore": 1025,
+      "publishedAt": "2026-12-21T00:10:50.000Z"
     },
     {
       "id": "v2ex-hot-1266033",
       "category": "news",
       "sourceId": "src-v2ex-hot",
-      "rank": 4,
+      "rank": 6,
       "title": "自己做了个浏览器里能联机的搜打撤，想请 V 友帮忙试两局",
       "summary": "最近做了个叫《奇袭阿克》的小游戏，俯视角，进地图翻箱子、打机甲，捡到好东西得坐电梯撤出来才算带回家。 画面用 Three.js 做的，联机走 WebSocket。电脑上用键鼠，手机上全靠两根大拇指。之前基本都是群里的朋友在玩，想找几位没接触",
       "detail": "最近做了个叫《奇袭阿克》的小游戏，俯视角，进地图翻箱子、打机甲，捡到好东西得坐电梯撤出来才算带回家。 画面用 Three.js 做的，联机走 WebSocket。电脑上用键鼠，手机上全靠两根大拇指。之前基本都是群里的朋友在玩，想找几位没接触过这游戏的 V 友试试。 https://111.231.2.92/demo 这是我在上海的测试服，直接用 IP 访问。手机和电脑浏览器都能玩，免费，自己起个账号、设个密码就行。内测建议用个单独的密码。 我最想听听在手机上玩的人怎么说。边走边打的时候，有没有哪个键你老是按不到，或者老是按错？要是碰到了，顺手告诉我用的什么手机和浏览器就好。谢谢各位！",
@@ -81,30 +122,9 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "19 评",
-      "popularityScore": 875,
+      "heatLabel": "23 评",
+      "popularityScore": 975,
       "publishedAt": "2026-12-20T04:35:06.000Z"
-    },
-    {
-      "id": "v2ex-hot-1266032",
-      "category": "news",
-      "sourceId": "src-v2ex-hot",
-      "rank": 5,
-      "title": "为了充分利用 Gemini Ultra 订阅，做了个工具利用 Google Drive 给电脑扩容 30T 的磁盘空间，性能极其强悍",
-      "summary": "分享一下最近用 Go 写的一个开源工具 **Hollow**。 仓库地址：https://github.com/wspl/hollow 协议采用 MIT + NO CLAUDE License (MITNC-1.0)，支持 macOS / ",
-      "detail": "分享一下最近用 Go 写的一个开源工具 **Hollow**。 仓库地址：https://github.com/wspl/hollow 协议采用 MIT + NO CLAUDE License (MITNC-1.0)，支持 macOS / Linux / Windows。 ### 背景 手上持有的 Gemini Ultra 20x 订阅附带了 30TB 的 Google Drive 空间，平日里基本上用不完。而 MacBook 的硬盘比金子还贵，而且现在即便是单独买 NVME SSD 价格也机器夸张。 以前遇到需要网盘挂载的这类需求一般是用 rclone，但是这玩意对于大量密集小文件特别是代码文件或者是目前 AI 最喜欢造一大堆临时副产物的场景下，压力巨大，上万甚至几十万个文件在国内这种网络环境下可能要传输将近一周才能传完。这其实也是大量云盘的硬伤，以前部署过 seafile 之类的也都是一毛一样的问题。 所以为了解决这个问题，我和 Gemini 一起，设计了一种适配高延迟介质的文件系统。配合本地缓存，让体验尽可能近似本地，但是又能充分利用云端云盘空间。配合 E2EE 也能确保数据不会被谷歌偷窥。 ### 核心设计 Hollow 在 Google Drive 上实际是通过文件块进行存储的，避免大量小文件带来的请求风暴。 - **本地元数据 + 打包聚合上传**：目录树、文件属性和块索引全部保存在本地 SQLite WAL 中，`ls`、`stat`、`rename`、`rm` 均以本地磁盘速度完成。写入先落本地 staging，后台按目录聚合打包成 16–64 MiB 的大包并发上传，附带内容去重、zstd 压缩和客户端 XChaCha20-Poly1305 端到端加密。 - **64 KiB 随机读写帧 + 自适应缓存**：大文件按 64 KiB 加密帧切分，随机读（如直接查询云端 SQLite / Parquet，或 `ffmpeg` 拖动视频）只通过 HTTP Range 拉取所需区间，不需要下载整包。本地缓存采用 DRAM + SSD 两层结构（S3-GDSF 策略），避免单次顺序读大文件把热缓存冲空。 - **增量元数据快照与灾备恢复**：元数据支持自动增量备份（全量基线 + 加密逻辑增量日志），日常单次增量通常在几 KB 到几十 KB。更换设备时只需要主密钥即可直接恢复完整目录树，无需重新下载数据文件。 ### 性能实测 为了排除公网波动，我们在本地高延迟模拟环境（800 ms RTT、25 req/s 配额、100 Mbps 带宽，Linux FUSE3，均开启端到端加密）下对比了几款常见工具，部分冷缓存测试结果如下： - **200 × 64 KiB 小文件上传**：Hollow 5.61 s / JuiceFS 10.56 s / Restic 12.02 s / rclone+crypt 24.28 s - **冷读 30 张缩略图（串行）**：Hollow 1.90 s / JuiceFS 24.22 s / rclone+crypt 24.21 s / Restic 24.20 s - **冷读 100 张缩略图（16 并发）**：Hollow 1.10 s / JuiceFS 5.68 s / rclone+crypt 7.27 s / Restic 16.10 s - **32 次 4 KiB 随机读（耗时 / 实际流量）**：Hollow 1.62 s (1.9 MiB) / JuiceFS 7.62 s (84.0 MiB) / rclone+crypt 12.42 s (100.1 MiB) - **直接对云端 64 MiB SQLite 执行 SELECT**：Hollow 2.43 s (仅拉取 192 ",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1266032"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "18 评",
-      "popularityScore": 850,
-      "publishedAt": "2026-12-20T04:27:21.000Z"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-20T22:22:16.373Z",
+  "updatedAt": "2026-12-21T02:01:59.899Z",
   "sourceId": "tg-zaihua",
   "items": [
     {
@@ -18,9 +18,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 20400,
-      "heatLabel": "20.4K",
-      "popularityScore": 20400,
+      "views": 20900,
+      "heatLabel": "20.9K",
+      "popularityScore": 20900,
       "publishedAt": "2026-12-19T14:51:06+00:00",
       "rank": 1
     },
@@ -40,9 +40,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 20200,
-      "heatLabel": "20.2K",
-      "popularityScore": 20200,
+      "views": 20600,
+      "heatLabel": "20.6K",
+      "popularityScore": 20600,
       "publishedAt": "2026-12-19T11:44:57+00:00",
       "rank": 2
     },
@@ -62,11 +62,33 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 20000,
-      "heatLabel": "20K",
-      "popularityScore": 20000,
+      "views": 20400,
+      "heatLabel": "20.4K",
+      "popularityScore": 20400,
       "publishedAt": "2026-12-19T13:16:42+00:00",
       "rank": 3
+    },
+    {
+      "id": "tg-zaihuapd-45887",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "俄罗斯计划投入 590 亿卢布封堵 VPN 俄罗斯通信监管机构 Roskomnadzor 计划未来五年投入 590 亿卢布（约合人民币 45 亿）加强其网络流量过滤能力",
+      "summary": "这笔资金将用于升级过滤互联网流量的硬件，以及封堵或减慢特定资源的网速。俄罗斯在 2019 年通过了一项法律，允许完全切断与国际互联网的连接。俄罗斯声称此举旨在维护其互联网主权。在入侵乌克兰之后，俄罗斯屏蔽了多个外国社交媒体，迫使外国互联网公司退出，虽然很多服务仍然可通过 VPN ",
+      "detail": "这笔资金将用于升级过滤互联网流量的硬件，以及封堵或减慢特定资源的网速。俄罗斯在 2019 年通过了一项法律，允许完全切断与国际互联网的连接。俄罗斯声称此举旨在维护其互联网主权。在入侵乌克兰之后，俄罗斯屏蔽了多个外国社交媒体，迫使外国互联网公司退出，虽然很多服务仍然可通过 VPN 访问。网络过滤系统在升级之后将能更好的限制 VPN。Roskomnadzor…",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45887"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
+      "sourceType": "telegram",
+      "views": 20300,
+      "heatLabel": "20.3K",
+      "popularityScore": 20300,
+      "publishedAt": "2026-12-19T14:17:54+00:00",
+      "rank": 4
     },
     {
       "id": "tg-zaihuapd-45882",
@@ -87,28 +109,6 @@
       "heatLabel": "20K",
       "popularityScore": 20000,
       "publishedAt": "2026-12-19T09:00:17+00:00",
-      "rank": 4
-    },
-    {
-      "id": "tg-zaihuapd-45887",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "俄罗斯计划投入 590 亿卢布封堵 VPN 俄罗斯通信监管机构 Roskomnadzor 计划未来五年投入 590 亿卢布（约合人民币 45 亿）加强其网络流量过滤能力",
-      "summary": "这笔资金将用于升级过滤互联网流量的硬件，以及封堵或减慢特定资源的网速。俄罗斯在 2019 年通过了一项法律，允许完全切断与国际互联网的连接。俄罗斯声称此举旨在维护其互联网主权。在入侵乌克兰之后，俄罗斯屏蔽了多个外国社交媒体，迫使外国互联网公司退出，虽然很多服务仍然可通过 VPN ",
-      "detail": "这笔资金将用于升级过滤互联网流量的硬件，以及封堵或减慢特定资源的网速。俄罗斯在 2019 年通过了一项法律，允许完全切断与国际互联网的连接。俄罗斯声称此举旨在维护其互联网主权。在入侵乌克兰之后，俄罗斯屏蔽了多个外国社交媒体，迫使外国互联网公司退出，虽然很多服务仍然可通过 VPN 访问。网络过滤系统在升级之后将能更好的限制 VPN。Roskomnadzor…",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45887"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
-      "sourceType": "telegram",
-      "views": 19800,
-      "heatLabel": "19.8K",
-      "popularityScore": 19800,
-      "publishedAt": "2026-12-19T14:17:54+00:00",
       "rank": 5
     },
     {
@@ -169,120 +169,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 17900,
-      "heatLabel": "17.9K",
-      "popularityScore": 17900,
+      "views": 18600,
+      "heatLabel": "18.6K",
+      "popularityScore": 18600,
       "publishedAt": "2026-12-20T00:01:47+00:00",
       "rank": 8
-    },
-    {
-      "id": "tg-zaihuapd-45892",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "中国国安部披露攻击者利用 Optimizely 漏洞，向 BBC、汇丰银行等 178 个机构官网注入恶意代码",
-      "summary": "中国国家安全部披露，攻击者利用网站优化平台 Optimizely 的漏洞，向 BBC、CNN、汇丰银行、Zoom、宜家等 178 个机构的官网注入恶意代码。链上记录显示攻击者钱包已收到多笔加密货币，有多少银行卡号和登录凭据流向攻击者服务器仍不清楚。\n\n国家安全部称，受害网站服务器",
-      "detail": "中国国家安全部披露，攻击者利用网站优化平台 Optimizely 的漏洞，向 BBC、CNN、汇丰银行、Zoom、宜家等 178 个机构的官网注入恶意代码。链上记录显示攻击者钱包已收到多笔加密货币，有多少银行卡号和登录凭据流向攻击者服务器仍不清楚。\n\n国家安全部称，受害网站服务器未被攻破，恶意脚本经平台官方 CDN 随正常资源下发。事发当日恶意载荷被改写 26 次。\n\n国家安全部",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45892"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
-      "sourceType": "telegram",
-      "views": 17000,
-      "heatLabel": "17K",
-      "popularityScore": 17000,
-      "publishedAt": "2026-12-20T03:02:50+00:00",
-      "rank": 9
-    },
-    {
-      "id": "tg-zaihuapd-45897",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "鸿蒙系统研发费用达几百亿 余承东表示，鸿蒙系统的研发费用非常高，每年投入超过1万多人，持续了六年，研发费用是几百亿，非常巨大，代码1.3亿行",
-      "summary": "这些代码大部分是华为开发的，还有一部分是开源之后生态合作伙伴做的。但这个投入对国家是非常值得的，所有的智能终端、机器设备可以用一套操作系统解决。 新浪科技 via Tossed Maybe 频道",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45897"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
-      "sourceType": "telegram",
-      "views": 16600,
-      "heatLabel": "16.6K",
-      "popularityScore": 16600,
-      "publishedAt": "2026-12-20T07:22:17+00:00",
-      "rank": 10
-    },
-    {
-      "id": "tg-zaihuapd-45894",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "苹果据称最快明年让 Siri 更像智能体 苹果据称最快明年推出更主动的 Siri，让它更像能替用户执行任务的智能体",
-      "summary": "彭博记者 Mark Gurman 在 Power On 中称，Siri 已在 iOS 27 实现个性化，但仍缺少主动代为操作的能力；苹果可能最早 2027 年让 Siri 朝智能体方向转变。 为此苹果也在改进内部流程：iOS 28 首个开发周期把常规的四周编码、四周整合，改为六周",
-      "detail": "彭博记者 Mark Gurman 在 Power On 中称，Siri 已在 iOS 27 实现个性化，但仍缺少主动代为操作的能力；苹果可能最早 2027 年让 Siri 朝智能体方向转变。 为此苹果也在改进内部流程：iOS 28 首个开发周期把常规的四周编码、四周整合，改为六周编码探索加两周收敛，给工程师更多时间创新。 9To5Mac",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45894"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
-      "sourceType": "telegram",
-      "views": 16600,
-      "heatLabel": "16.6K",
-      "popularityScore": 16600,
-      "publishedAt": "2026-12-20T04:23:34+00:00",
-      "rank": 11
-    },
-    {
-      "id": "tg-zaihuapd-45893",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "马斯克称 Grok 机器人使用限额遵循“收入至少持平或允许用于训练”原则",
-      "summary": "埃隆·马斯克（Elon Musk）12 月 19 日在 X 上称，Grok 机器人的使用限额遵循一项原则：要么收入至少做到收支平衡，要么用户允许 Grok 使用其数据进行训练。\n\n马斯克说，既亏钱又不能通过训练改进 Grok，显然不可持续。他没有公布具体的限额数值或实施时间。\n\n",
-      "detail": "埃隆·马斯克（Elon Musk）12 月 19 日在 X 上称，Grok 机器人的使用限额遵循一项原则：要么收入至少做到收支平衡，要么用户允许 Grok 使用其数据进行训练。\n\n马斯克说，既亏钱又不能通过训练改进 Grok，显然不可持续。他没有公布具体的限额数值或实施时间。\n\nElon Musk",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45893"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
-      "sourceType": "telegram",
-      "views": 16600,
-      "heatLabel": "16.6K",
-      "popularityScore": 16600,
-      "publishedAt": "2026-12-20T03:36:09+00:00",
-      "rank": 12
-    },
-    {
-      "id": "tg-zaihuapd-45896",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "美国对华 AI 芯片管制被指失灵反噬：没拖慢中国，美国的 AI 领先也没保住",
-      "summary": "《大西洋月刊》12 月 19 日刊文，作者 Rakesh Kumar 与库普乾（Charles Kupchan）称，美国对华 AI 芯片出口管制没有奏效，反而在反噬。\n\n作者认为，黄仁勋风波掀起的管制热潮押注卡住最先进芯片就能决定中美谁赢下主导权，但芯片流量减少既没拖慢中国的技术",
-      "detail": "《大西洋月刊》12 月 19 日刊文，作者 Rakesh Kumar 与库普乾（Charles Kupchan）称，美国对华 AI 芯片出口管制没有奏效，反而在反噬。\n\n作者认为，黄仁勋风波掀起的管制热潮押注卡住最先进芯片就能决定中美谁赢下主导权，但芯片流量减少既没拖慢中国的技术进步，也没保住美国的 AI 领先优势。\n\nThe Atlantic",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45896"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
-      "sourceType": "telegram",
-      "views": 16200,
-      "heatLabel": "16.2K",
-      "popularityScore": 16200,
-      "publishedAt": "2026-12-20T07:08:14+00:00",
-      "rank": 13
     },
     {
       "id": "tg-zaihuapd-45901",
@@ -300,54 +191,54 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 15900,
-      "heatLabel": "15.9K",
-      "popularityScore": 15900,
+      "views": 17800,
+      "heatLabel": "17.8K",
+      "popularityScore": 17800,
       "publishedAt": "2026-12-20T11:18:04+00:00",
-      "rank": 14
+      "rank": 9
     },
     {
-      "id": "tg-zaihuapd-45895",
+      "id": "tg-zaihuapd-45892",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "英伟达 AI 账号发视频称限制研究令其困惑，强调开源对各行业加入 AI 变革必不可少",
-      "summary": "英伟达 AI 官方账号 12 月 20 日在 X 发布视频，称“试图限制研究让我们感到困惑”，并强调开源对 AI 普及的作用。\n\n视频中的发言者没有在材料中注明身份。他说，希望 AI 扩散到各国各行业以及每位研究者和学生；如果一切都是专有的，研究和在此基础上创新都很困难，开源对许",
-      "detail": "英伟达 AI 官方账号 12 月 20 日在 X 发布视频，称“试图限制研究让我们感到困惑”，并强调开源对 AI 普及的作用。\n\n视频中的发言者没有在材料中注明身份。他说，希望 AI 扩散到各国各行业以及每位研究者和学生；如果一切都是专有的，研究和在此基础上创新都很困难，开源对许多行业加入 AI 变革“从根本上是必要的”。帖文没有说明具体指哪项限制。\n\nNVIDIA AI\n\n前情提要：Anthropic 宣布从下一代模型起屏蔽 Claude 的大模型预训练研究",
+      "title": "中国国安部披露攻击者利用 Optimizely 漏洞，向 BBC、汇丰银行等 178 个机构官网注入恶意代码",
+      "summary": "中国国家安全部披露，攻击者利用网站优化平台 Optimizely 的漏洞，向 BBC、CNN、汇丰银行、Zoom、宜家等 178 个机构的官网注入恶意代码。链上记录显示攻击者钱包已收到多笔加密货币，有多少银行卡号和登录凭据流向攻击者服务器仍不清楚。\n\n国家安全部称，受害网站服务器",
+      "detail": "中国国家安全部披露，攻击者利用网站优化平台 Optimizely 的漏洞，向 BBC、CNN、汇丰银行、Zoom、宜家等 178 个机构的官网注入恶意代码。链上记录显示攻击者钱包已收到多笔加密货币，有多少银行卡号和登录凭据流向攻击者服务器仍不清楚。\n\n国家安全部称，受害网站服务器未被攻破，恶意脚本经平台官方 CDN 随正常资源下发。事发当日恶意载荷被改写 26 次。\n\n国家安全部",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45895"
+          "url": "https://t.me/zaihuapd/45892"
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 15700,
-      "heatLabel": "15.7K",
-      "popularityScore": 15700,
-      "publishedAt": "2026-12-20T06:23:11+00:00",
-      "rank": 15
+      "views": 17800,
+      "heatLabel": "17.8K",
+      "popularityScore": 17800,
+      "publishedAt": "2026-12-20T03:02:50+00:00",
+      "rank": 10
     },
     {
-      "id": "tg-zaihuapd-45899",
+      "id": "tg-zaihuapd-45897",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "Anthropic 宣布从下一代模型起屏蔽 Claude 的大模型预训练研究 Anthropic 宣布，从下一代 Opus 模型起，屏蔽大模型预训练数据、分词器、模型架构、优化器和扩展方面的研究。屏蔽对用户可见，应用内自动回退到早期 Claude 模型，API 开发者可选择启用。大部分强化学习和内核工作这次不受影响，但公司预计以后会增加限制，可能包括强化学习。 公司称，自 Claude Fable 5.2 发布以来已调整公开模型的训练，目标是让模型在该领域不大幅超过 Claude Opus 5.5…",
-      "summary": "",
+      "title": "鸿蒙系统研发费用达几百亿 余承东表示，鸿蒙系统的研发费用非常高，每年投入超过1万多人，持续了六年，研发费用是几百亿，非常巨大，代码1.3亿行",
+      "summary": "这些代码大部分是华为开发的，还有一部分是开源之后生态合作伙伴做的。但这个投入对国家是非常值得的，所有的智能终端、机器设备可以用一套操作系统解决。 新浪科技 via Tossed Maybe 频道",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45899"
+          "url": "https://t.me/zaihuapd/45897"
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 15200,
-      "heatLabel": "15.2K",
-      "popularityScore": 15200,
-      "publishedAt": "2026-12-20T09:46:34+00:00",
-      "rank": 16
+      "views": 17600,
+      "heatLabel": "17.6K",
+      "popularityScore": 17600,
+      "publishedAt": "2026-12-20T07:22:17+00:00",
+      "rank": 11
     },
     {
       "id": "tg-zaihuapd-45902",
@@ -365,10 +256,119 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 15100,
-      "heatLabel": "15.1K",
-      "popularityScore": 15100,
+      "views": 17400,
+      "heatLabel": "17.4K",
+      "popularityScore": 17400,
       "publishedAt": "2026-12-20T11:48:04+00:00",
+      "rank": 12
+    },
+    {
+      "id": "tg-zaihuapd-45894",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "苹果据称最快明年让 Siri 更像智能体 苹果据称最快明年推出更主动的 Siri，让它更像能替用户执行任务的智能体",
+      "summary": "彭博记者 Mark Gurman 在 Power On 中称，Siri 已在 iOS 27 实现个性化，但仍缺少主动代为操作的能力；苹果可能最早 2027 年让 Siri 朝智能体方向转变。 为此苹果也在改进内部流程：iOS 28 首个开发周期把常规的四周编码、四周整合，改为六周",
+      "detail": "彭博记者 Mark Gurman 在 Power On 中称，Siri 已在 iOS 27 实现个性化，但仍缺少主动代为操作的能力；苹果可能最早 2027 年让 Siri 朝智能体方向转变。 为此苹果也在改进内部流程：iOS 28 首个开发周期把常规的四周编码、四周整合，改为六周编码探索加两周收敛，给工程师更多时间创新。 9To5Mac",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45894"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
+      "sourceType": "telegram",
+      "views": 17400,
+      "heatLabel": "17.4K",
+      "popularityScore": 17400,
+      "publishedAt": "2026-12-20T04:23:34+00:00",
+      "rank": 13
+    },
+    {
+      "id": "tg-zaihuapd-45893",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "马斯克称 Grok 机器人使用限额遵循“收入至少持平或允许用于训练”原则",
+      "summary": "埃隆·马斯克（Elon Musk）12 月 19 日在 X 上称，Grok 机器人的使用限额遵循一项原则：要么收入至少做到收支平衡，要么用户允许 Grok 使用其数据进行训练。\n\n马斯克说，既亏钱又不能通过训练改进 Grok，显然不可持续。他没有公布具体的限额数值或实施时间。\n\n",
+      "detail": "埃隆·马斯克（Elon Musk）12 月 19 日在 X 上称，Grok 机器人的使用限额遵循一项原则：要么收入至少做到收支平衡，要么用户允许 Grok 使用其数据进行训练。\n\n马斯克说，既亏钱又不能通过训练改进 Grok，显然不可持续。他没有公布具体的限额数值或实施时间。\n\nElon Musk",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45893"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
+      "sourceType": "telegram",
+      "views": 17400,
+      "heatLabel": "17.4K",
+      "popularityScore": 17400,
+      "publishedAt": "2026-12-20T03:36:09+00:00",
+      "rank": 14
+    },
+    {
+      "id": "tg-zaihuapd-45896",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "美国对华 AI 芯片管制被指失灵反噬：没拖慢中国，美国的 AI 领先也没保住",
+      "summary": "《大西洋月刊》12 月 19 日刊文，作者 Rakesh Kumar 与库普乾（Charles Kupchan）称，美国对华 AI 芯片出口管制没有奏效，反而在反噬。\n\n作者认为，黄仁勋风波掀起的管制热潮押注卡住最先进芯片就能决定中美谁赢下主导权，但芯片流量减少既没拖慢中国的技术",
+      "detail": "《大西洋月刊》12 月 19 日刊文，作者 Rakesh Kumar 与库普乾（Charles Kupchan）称，美国对华 AI 芯片出口管制没有奏效，反而在反噬。\n\n作者认为，黄仁勋风波掀起的管制热潮押注卡住最先进芯片就能决定中美谁赢下主导权，但芯片流量减少既没拖慢中国的技术进步，也没保住美国的 AI 领先优势。\n\nThe Atlantic",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45896"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
+      "sourceType": "telegram",
+      "views": 17200,
+      "heatLabel": "17.2K",
+      "popularityScore": 17200,
+      "publishedAt": "2026-12-20T07:08:14+00:00",
+      "rank": 15
+    },
+    {
+      "id": "tg-zaihuapd-45895",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "英伟达 AI 账号发视频称限制研究令其困惑，强调开源对各行业加入 AI 变革必不可少",
+      "summary": "英伟达 AI 官方账号 12 月 20 日在 X 发布视频，称“试图限制研究让我们感到困惑”，并强调开源对 AI 普及的作用。\n\n视频中的发言者没有在材料中注明身份。他说，希望 AI 扩散到各国各行业以及每位研究者和学生；如果一切都是专有的，研究和在此基础上创新都很困难，开源对许",
+      "detail": "英伟达 AI 官方账号 12 月 20 日在 X 发布视频，称“试图限制研究让我们感到困惑”，并强调开源对 AI 普及的作用。\n\n视频中的发言者没有在材料中注明身份。他说，希望 AI 扩散到各国各行业以及每位研究者和学生；如果一切都是专有的，研究和在此基础上创新都很困难，开源对许多行业加入 AI 变革“从根本上是必要的”。帖文没有说明具体指哪项限制。\n\nNVIDIA AI\n\n前情提要：Anthropic 宣布从下一代模型起屏蔽 Claude 的大模型预训练研究",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45895"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
+      "sourceType": "telegram",
+      "views": 16700,
+      "heatLabel": "16.7K",
+      "popularityScore": 16700,
+      "publishedAt": "2026-12-20T06:23:11+00:00",
+      "rank": 16
+    },
+    {
+      "id": "tg-zaihuapd-45899",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Anthropic 宣布从下一代模型起屏蔽 Claude 的大模型预训练研究 Anthropic 宣布，从下一代 Opus 模型起，屏蔽大模型预训练数据、分词器、模型架构、优化器和扩展方面的研究。屏蔽对用户可见，应用内自动回退到早期 Claude 模型，API 开发者可选择启用。大部分强化学习和内核工作这次不受影响，但公司预计以后会增加限制，可能包括强化学习。 公司称，自 Claude Fable 5.2 发布以来已调整公开模型的训练，目标是让模型在该领域不大幅超过 Claude Opus 5.5…",
+      "summary": "",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45899"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
+      "sourceType": "telegram",
+      "views": 16600,
+      "heatLabel": "16.6K",
+      "popularityScore": 16600,
+      "publishedAt": "2026-12-20T09:46:34+00:00",
       "rank": 17
     },
     {
@@ -387,9 +387,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 14800,
-      "heatLabel": "14.8K",
-      "popularityScore": 14800,
+      "views": 16400,
+      "heatLabel": "16.4K",
+      "popularityScore": 16400,
       "publishedAt": "2026-12-20T10:38:14+00:00",
       "rank": 18
     },
@@ -408,9 +408,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 14600,
-      "heatLabel": "14.6K",
-      "popularityScore": 14600,
+      "views": 15800,
+      "heatLabel": "15.8K",
+      "popularityScore": 15800,
       "publishedAt": "2026-12-20T09:08:04+00:00",
       "rank": 19
     },
@@ -430,9 +430,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/ZSax2ugu_3DivSwyplghHU4AsJLmSd7cfp6ynsVk-BFioiNrJl4kirrJ-4m2WbDFhHLacpj7TWy0N119-V7FY0zaPW1z33LxH65tF58SrHkZK_BVPPATei_Y9G3p_vS-9U9Gl8ZqHgpmPNcPxCWkTPuiqZmii4RcMtXLZC4ReY-q7jlgkv5r24o11OyEmBuqiasT7KOH0hCtS1Q9byqcaCT6Uq8ETxVOtlf9OMlZ5drOxPyzTX_AIuK3psbU9SaRPONol9qy0QHTg1yZIaAFrUzsuM5PQ1zkvpLAlZvqDNO-Zd6y4WIA43Qr-NBxjNaLOr5BBgxpgo1I0uISY6PdvQ.jpg",
       "sourceType": "telegram",
-      "views": 5270,
-      "heatLabel": "5.3K",
-      "popularityScore": 5270,
+      "views": 10700,
+      "heatLabel": "10.7K",
+      "popularityScore": 10700,
       "publishedAt": "2026-12-20T16:56:48+00:00",
       "rank": 20
     }
