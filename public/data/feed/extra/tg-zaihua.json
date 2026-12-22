@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-22T16:44:37.158Z",
+  "updatedAt": "2026-12-22T21:57:45.453Z",
   "sourceId": "tg-zaihua",
   "items": [
     {
@@ -18,9 +18,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 17300,
-      "heatLabel": "17.3K",
-      "popularityScore": 17300,
+      "views": 17800,
+      "heatLabel": "17.8K",
+      "popularityScore": 17800,
       "publishedAt": "2026-12-22T03:08:33+00:00",
       "rank": 1
     },
@@ -40,9 +40,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 17100,
-      "heatLabel": "17.1K",
-      "popularityScore": 17100,
+      "views": 17600,
+      "heatLabel": "17.6K",
+      "popularityScore": 17600,
       "publishedAt": "2026-12-22T02:09:38+00:00",
       "rank": 2
     },
@@ -62,9 +62,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 17100,
-      "heatLabel": "17.1K",
-      "popularityScore": 17100,
+      "views": 17600,
+      "heatLabel": "17.6K",
+      "popularityScore": 17600,
       "publishedAt": "2026-12-22T00:46:38+00:00",
       "rank": 3
     },
@@ -84,33 +84,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 16900,
-      "heatLabel": "16.9K",
-      "popularityScore": 16900,
+      "views": 17400,
+      "heatLabel": "17.4K",
+      "popularityScore": 17400,
       "publishedAt": "2026-12-22T01:39:40+00:00",
       "rank": 4
-    },
-    {
-      "id": "tg-zaihuapd-45928",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Anthropic 试点为 AI 自我改进设“速度限制”，新模型上线后 14 天内暂停用于能力研究",
-      "summary": "Anthropic 12 月 21 日称，已完成首个前沿模型 14 天等待期试点，其间新模型 Model 8 可用于安全工作，暂停用于能力研究。初步结果显示，约 0.3%的用量直接流向受限研究，上一代前沿模型启用头 14 天约为 12%。\n\n试点旨在为人类监督 AI 自我改进留出",
-      "detail": "Anthropic 12 月 21 日称，已完成首个前沿模型 14 天等待期试点，其间新模型 Model 8 可用于安全工作，暂停用于能力研究。初步结果显示，约 0.3%的用量直接流向受限研究，上一代前沿模型启用头 14 天约为 12%。\n\n试点旨在为人类监督 AI 自我改进留出时间。公司称规则由自己制定和解释，未来可能延长等待期，相关立法仍待明确适用模型和用途界限。\n\nAnthropic",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45928"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 16400,
-      "heatLabel": "16.4K",
-      "popularityScore": 16400,
-      "publishedAt": "2026-12-22T03:43:33+00:00",
-      "rank": 5
     },
     {
       "id": "tg-zaihuapd-45931",
@@ -128,11 +106,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 16300,
-      "heatLabel": "16.3K",
-      "popularityScore": 16300,
+      "views": 17000,
+      "heatLabel": "17K",
+      "popularityScore": 17000,
       "publishedAt": "2026-12-22T05:53:13+00:00",
-      "rank": 6
+      "rank": 5
     },
     {
       "id": "tg-zaihuapd-45929",
@@ -150,10 +128,32 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 16300,
-      "heatLabel": "16.3K",
-      "popularityScore": 16300,
+      "views": 16900,
+      "heatLabel": "16.9K",
+      "popularityScore": 16900,
       "publishedAt": "2026-12-22T04:28:33+00:00",
+      "rank": 6
+    },
+    {
+      "id": "tg-zaihuapd-45928",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Anthropic 试点为 AI 自我改进设“速度限制”，新模型上线后 14 天内暂停用于能力研究",
+      "summary": "Anthropic 12 月 21 日称，已完成首个前沿模型 14 天等待期试点，其间新模型 Model 8 可用于安全工作，暂停用于能力研究。初步结果显示，约 0.3%的用量直接流向受限研究，上一代前沿模型启用头 14 天约为 12%。\n\n试点旨在为人类监督 AI 自我改进留出",
+      "detail": "Anthropic 12 月 21 日称，已完成首个前沿模型 14 天等待期试点，其间新模型 Model 8 可用于安全工作，暂停用于能力研究。初步结果显示，约 0.3%的用量直接流向受限研究，上一代前沿模型启用头 14 天约为 12%。\n\n试点旨在为人类监督 AI 自我改进留出时间。公司称规则由自己制定和解释，未来可能延长等待期，相关立法仍待明确适用模型和用途界限。\n\nAnthropic",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45928"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 16900,
+      "heatLabel": "16.9K",
+      "popularityScore": 16900,
+      "publishedAt": "2026-12-22T03:43:33+00:00",
       "rank": 7
     },
     {
@@ -171,9 +171,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 16000,
-      "heatLabel": "16K",
-      "popularityScore": 16000,
+      "views": 16700,
+      "heatLabel": "16.7K",
+      "popularityScore": 16700,
       "publishedAt": "2026-12-22T04:58:33+00:00",
       "rank": 8
     },
@@ -193,11 +193,55 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 15700,
-      "heatLabel": "15.7K",
-      "popularityScore": 15700,
+      "views": 16500,
+      "heatLabel": "16.5K",
+      "popularityScore": 16500,
       "publishedAt": "2026-12-22T07:23:04+00:00",
       "rank": 9
+    },
+    {
+      "id": "tg-zaihuapd-45932",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Samba 修复 CVSS 9.8 分漏洞，匿名攻击者可窃取密码哈希",
+      "summary": "Samba 发布 4.25.4、4.24.11 和 4.23.15 版，修复影响 3.4.0 以来所有版本的漏洞 CVE-2026-125632。攻击者无需认证，每次请求最多可读取 8 KiB 服务器内存，进而窃取密码哈希，甚至接管域控制器。\n\n已泄露的密码在更新后仍然有效，疑遭",
+      "detail": "Samba 发布 4.25.4、4.24.11 和 4.23.15 版，修复影响 3.4.0 以来所有版本的漏洞 CVE-2026-125632。攻击者无需认证，每次请求最多可读取 8 KiB 服务器内存，进而窃取密码哈希，甚至接管域控制器。\n\n已泄露的密码在更新后仍然有效，疑遭攻击的管理员应更换相关密码。设置“restrict anonymous = 2”只能阻止匿名攻击。\n\nSecurity Announcement Archive",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45932"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 16300,
+      "heatLabel": "16.3K",
+      "popularityScore": 16300,
+      "publishedAt": "2026-12-22T06:31:46+00:00",
+      "rank": 10
+    },
+    {
+      "id": "tg-zaihuapd-45933",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "德累斯顿工业大学研究者提交 IETF 草案，提议弃用 TLS 1.2",
+      "summary": "德累斯顿工业大学的 Muhammad Usama Sardar 于 12 月 12 日提交 IETF 个人草案，提议弃用 TLS 1.2，新应用不得再使用该协议，须改用支持后量子密码的 TLS 1.3。\n\n草案称，依据是近期密码分析进展和 NSA 公告，TLS 工作组将不再负责 ",
+      "detail": "德累斯顿工业大学的 Muhammad Usama Sardar 于 12 月 12 日提交 IETF 个人草案，提议弃用 TLS 1.2，新应用不得再使用该协议，须改用支持后量子密码的 TLS 1.3。\n\n草案称，依据是近期密码分析进展和 NSA 公告，TLS 工作组将不再负责 TLS 1.2 的紧急安全修复。此前 RFC 9851 不为 TLS 1.2 增加后量子支持，但仍允许紧急修复。\n\nIETF",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45933"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 16200,
+      "heatLabel": "16.2K",
+      "popularityScore": 16200,
+      "publishedAt": "2026-12-22T07:10:17+00:00",
+      "rank": 11
     },
     {
       "id": "tg-zaihuapd-45923",
@@ -219,51 +263,28 @@
       "heatLabel": "15.7K",
       "popularityScore": 15700,
       "publishedAt": "2026-12-21T22:21:33+00:00",
-      "rank": 10
-    },
-    {
-      "id": "tg-zaihuapd-45932",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Samba 修复 CVSS 9.8 分漏洞，匿名攻击者可窃取密码哈希",
-      "summary": "Samba 发布 4.25.4、4.24.11 和 4.23.15 版，修复影响 3.4.0 以来所有版本的漏洞 CVE-2026-125632。攻击者无需认证，每次请求最多可读取 8 KiB 服务器内存，进而窃取密码哈希，甚至接管域控制器。\n\n已泄露的密码在更新后仍然有效，疑遭",
-      "detail": "Samba 发布 4.25.4、4.24.11 和 4.23.15 版，修复影响 3.4.0 以来所有版本的漏洞 CVE-2026-125632。攻击者无需认证，每次请求最多可读取 8 KiB 服务器内存，进而窃取密码哈希，甚至接管域控制器。\n\n已泄露的密码在更新后仍然有效，疑遭攻击的管理员应更换相关密码。设置“restrict anonymous = 2”只能阻止匿名攻击。\n\nSecurity Announcement Archive",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45932"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 15600,
-      "heatLabel": "15.6K",
-      "popularityScore": 15600,
-      "publishedAt": "2026-12-22T06:31:46+00:00",
-      "rank": 11
-    },
-    {
-      "id": "tg-zaihuapd-45933",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "德累斯顿工业大学研究者提交 IETF 草案，提议弃用 TLS 1.2",
-      "summary": "德累斯顿工业大学的 Muhammad Usama Sardar 于 12 月 12 日提交 IETF 个人草案，提议弃用 TLS 1.2，新应用不得再使用该协议，须改用支持后量子密码的 TLS 1.3。\n\n草案称，依据是近期密码分析进展和 NSA 公告，TLS 工作组将不再负责 ",
-      "detail": "德累斯顿工业大学的 Muhammad Usama Sardar 于 12 月 12 日提交 IETF 个人草案，提议弃用 TLS 1.2，新应用不得再使用该协议，须改用支持后量子密码的 TLS 1.3。\n\n草案称，依据是近期密码分析进展和 NSA 公告，TLS 工作组将不再负责 TLS 1.2 的紧急安全修复。此前 RFC 9851 不为 TLS 1.2 增加后量子支持，但仍允许紧急修复。\n\nIETF",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45933"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 15500,
-      "heatLabel": "15.5K",
-      "popularityScore": 15500,
-      "publishedAt": "2026-12-22T07:10:17+00:00",
       "rank": 12
+    },
+    {
+      "id": "tg-zaihuapd-45936",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "追觅拖欠百万元合作款，将被停用飞书账号 针对停用追觅飞书账号一事，一位飞书内部人士向第一财经记者予以确认",
+      "summary": "另一位内部人士对记者表示，飞书不会主动对客户账号进行停服处理，除非多次追款仍无法追回，才会考虑停服处理。他预估，追觅公司体量造成的坏账规模将超过百万元，甚至更多。 第一财经",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45936"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 15300,
+      "heatLabel": "15.3K",
+      "popularityScore": 15300,
+      "publishedAt": "2026-12-22T09:30:44+00:00",
+      "rank": 13
     },
     {
       "id": "tg-zaihuapd-45935",
@@ -281,31 +302,10 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 14500,
-      "heatLabel": "14.5K",
-      "popularityScore": 14500,
+      "views": 15300,
+      "heatLabel": "15.3K",
+      "popularityScore": 15300,
       "publishedAt": "2026-12-22T09:00:44+00:00",
-      "rank": 13
-    },
-    {
-      "id": "tg-zaihuapd-45936",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "追觅拖欠百万元合作款，将被停用飞书账号 针对停用追觅飞书账号一事，一位飞书内部人士向第一财经记者予以确认",
-      "summary": "另一位内部人士对记者表示，飞书不会主动对客户账号进行停服处理，除非多次追款仍无法追回，才会考虑停服处理。他预估，追觅公司体量造成的坏账规模将超过百万元，甚至更多。 第一财经",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45936"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 14300,
-      "heatLabel": "14.3K",
-      "popularityScore": 14300,
-      "publishedAt": "2026-12-22T09:30:44+00:00",
       "rank": 14
     },
     {
@@ -323,33 +323,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 13500,
-      "heatLabel": "13.5K",
-      "popularityScore": 13500,
+      "views": 14700,
+      "heatLabel": "14.7K",
+      "popularityScore": 14700,
       "publishedAt": "2026-12-22T10:32:42+00:00",
       "rank": 15
-    },
-    {
-      "id": "tg-zaihuapd-45937",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "MiniMax 与四家国产 EDA 龙头达成战略合作，M4 模型完成百万门级芯片全流程设计",
-      "summary": "MiniMax 12 月 22 日宣布与四家国产 EDA 企业达成战略合作：与华大九天研发芯片设计智能体，与概伦电子、鸿芯微纳分别推进模拟和数字芯片设计，与芯和半导体探索封装方案。\n\nMiniMax 称，M4 模型已调用七款国产 EDA 工具，完成百万门级加速器从 RTL 到 5",
-      "detail": "MiniMax 12 月 22 日宣布与四家国产 EDA 企业达成战略合作：与华大九天研发芯片设计智能体，与概伦电子、鸿芯微纳分别推进模拟和数字芯片设计，与芯和半导体探索封装方案。\n\nMiniMax 称，M4 模型已调用七款国产 EDA 工具，完成百万门级加速器从 RTL 到 55 nm 版图的设计，并通过 FPGA 验证，尚未流片签核。\n\nMiniMax 稀宇科技",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45937"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 13000,
-      "heatLabel": "13K",
-      "popularityScore": 13000,
-      "publishedAt": "2026-12-22T10:15:44+00:00",
-      "rank": 16
     },
     {
       "id": "tg-zaihuapd-45939",
@@ -367,10 +345,32 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 12800,
-      "heatLabel": "12.8K",
-      "popularityScore": 12800,
+      "views": 14200,
+      "heatLabel": "14.2K",
+      "popularityScore": 14200,
       "publishedAt": "2026-12-22T11:40:42+00:00",
+      "rank": 16
+    },
+    {
+      "id": "tg-zaihuapd-45937",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "MiniMax 与四家国产 EDA 龙头达成战略合作，M4 模型完成百万门级芯片全流程设计",
+      "summary": "MiniMax 12 月 22 日宣布与四家国产 EDA 企业达成战略合作：与华大九天研发芯片设计智能体，与概伦电子、鸿芯微纳分别推进模拟和数字芯片设计，与芯和半导体探索封装方案。\n\nMiniMax 称，M4 模型已调用七款国产 EDA 工具，完成百万门级加速器从 RTL 到 5",
+      "detail": "MiniMax 12 月 22 日宣布与四家国产 EDA 企业达成战略合作：与华大九天研发芯片设计智能体，与概伦电子、鸿芯微纳分别推进模拟和数字芯片设计，与芯和半导体探索封装方案。\n\nMiniMax 称，M4 模型已调用七款国产 EDA 工具，完成百万门级加速器从 RTL 到 55 nm 版图的设计，并通过 FPGA 验证，尚未流片签核。\n\nMiniMax 稀宇科技",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45937"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 14100,
+      "heatLabel": "14.1K",
+      "popularityScore": 14100,
+      "publishedAt": "2026-12-22T10:15:44+00:00",
       "rank": 17
     },
     {
@@ -389,33 +389,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 12400,
-      "heatLabel": "12.4K",
-      "popularityScore": 12400,
+      "views": 14000,
+      "heatLabel": "14K",
+      "popularityScore": 14000,
       "publishedAt": "2026-12-22T12:01:45+00:00",
       "rank": 18
-    },
-    {
-      "id": "tg-zaihuapd-45941",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "清华毕业学子都去哪儿了？华为、比亚迪成最大赢家 昨日微博话题“清华毕业学子都去哪儿了”登上热门话题",
-      "summary": "清华校友总会“清华人”小程序注册信息显示清华大学 2023 届本科毕业生中选择继续深造的比例高达 80.8%，而硕士生选择继续深造的比例为 12.8%。 就业方面，最受清华学子青睐的国有企业为中国航天科技集团和国家电网公司，而在民营企业中，华为公司和比亚迪公司占据了前两名的位置。",
-      "detail": "清华校友总会“清华人”小程序注册信息显示清华大学 2023 届本科毕业生中选择继续深造的比例高达 80.8%，而硕士生选择继续深造的比例为 12.8%。 就业方面，最受清华学子青睐的国有企业为中国航天科技集团和国家电网公司，而在民营企业中，华为公司和比亚迪公司占据了前两名的位置。 参考比亚迪披露数据，2024 年比亚迪校招总人数为 1.13 万人，其中硕博占比 67% 以上，校招研发人员占所有校招人数的…",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45941"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 11100,
-      "heatLabel": "11.1K",
-      "popularityScore": 11100,
-      "publishedAt": "2026-12-22T13:13:44+00:00",
-      "rank": 19
     },
     {
       "id": "tg-zaihuapd-45942",
@@ -433,10 +411,32 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 10800,
-      "heatLabel": "10.8K",
-      "popularityScore": 10800,
+      "views": 13100,
+      "heatLabel": "13.1K",
+      "popularityScore": 13100,
       "publishedAt": "2026-12-22T13:43:44+00:00",
+      "rank": 19
+    },
+    {
+      "id": "tg-zaihuapd-45941",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "清华毕业学子都去哪儿了？华为、比亚迪成最大赢家 昨日微博话题“清华毕业学子都去哪儿了”登上热门话题",
+      "summary": "清华校友总会“清华人”小程序注册信息显示清华大学 2023 届本科毕业生中选择继续深造的比例高达 80.8%，而硕士生选择继续深造的比例为 12.8%。 就业方面，最受清华学子青睐的国有企业为中国航天科技集团和国家电网公司，而在民营企业中，华为公司和比亚迪公司占据了前两名的位置。",
+      "detail": "清华校友总会“清华人”小程序注册信息显示清华大学 2023 届本科毕业生中选择继续深造的比例高达 80.8%，而硕士生选择继续深造的比例为 12.8%。 就业方面，最受清华学子青睐的国有企业为中国航天科技集团和国家电网公司，而在民营企业中，华为公司和比亚迪公司占据了前两名的位置。 参考比亚迪披露数据，2024 年比亚迪校招总人数为 1.13 万人，其中硕博占比 67% 以上，校招研发人员占所有校招人数的…",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45941"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 13000,
+      "heatLabel": "13K",
+      "popularityScore": 13000,
+      "publishedAt": "2026-12-22T13:13:44+00:00",
       "rank": 20
     }
   ]

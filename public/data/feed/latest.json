@@ -1,13 +1,33 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-22T16:44:37.158Z",
+  "updatedAt": "2026-12-22T21:57:45.453Z",
   "archives": [],
   "items": [
+    {
+      "id": "src-sspai-5d2ef0bc57f8",
+      "category": "news",
+      "sourceId": "src-sspai",
+      "rank": 1,
+      "title": "社区速递 171｜iPhone Duo、宜家星星灯与派友们的年度使用数据",
+      "summary": "除了首页时间流和侧栏的精选展位，少数派Matrix社区还有很多优秀内容因条件所限无法得到有效曝光，因此我们决定重启Matrix周报，并在此基础上添加更多社区内容、作者投稿新玩意呈现给大家。上周社区速递 ...",
+      "sources": [
+        {
+          "id": "src-sspai",
+          "name": "少数派",
+          "url": "https://sspai.com/post/121233"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "hotrank",
+      "heatLabel": "6 赞",
+      "popularityScore": 500,
+      "publishedAt": "2026-12-22T21:57:48.135Z"
+    },
     {
       "id": "src-sspai-786954114c00",
       "category": "news",
       "sourceId": "src-sspai",
-      "rank": 1,
+      "rank": 2,
       "title": "派评 | 近期值得关注的 App",
       "summary": ">下载少数派客户端、关注少数派公众号，解锁全新阅读体验>实用、好用的正版软件，少数派为你呈现",
       "sources": [
@@ -20,14 +40,14 @@
       "sourceAvatar": "/icons/sources/sspai.png",
       "sourceType": "hotrank",
       "heatLabel": "25 赞 · 2 评",
-      "popularityScore": 960,
-      "publishedAt": "2026-12-22T16:44:41.205Z"
+      "popularityScore": 940,
+      "publishedAt": "2026-12-22T21:57:48.135Z"
     },
     {
       "id": "src-sspai-a7eb92ca4f55",
       "category": "news",
       "sourceId": "src-sspai",
-      "rank": 2,
+      "rank": 3,
       "title": "一起盘算盘算，2026 到底哪家盘划算？",
       "summary": "今天花出去的 1 块钱，在谁家买更实在、谁家又能玩出不同的花样？",
       "sources": [
@@ -39,15 +59,15 @@
       ],
       "sourceAvatar": "/icons/sources/sspai.png",
       "sourceType": "hotrank",
-      "heatLabel": "32 赞 · 31 评",
+      "heatLabel": "33 赞 · 31 评",
       "popularityScore": 2240,
-      "publishedAt": "2026-12-22T16:44:41.205Z"
+      "publishedAt": "2026-12-22T21:57:48.135Z"
     },
     {
       "id": "src-sspai-4a1bec0ea006",
       "category": "news",
       "sourceId": "src-sspai",
-      "rank": 3,
+      "rank": 4,
       "title": "尽管只有 70% 接近我理想中的样子，但依然是我又美又好住的家",
       "summary": "Matrix首页推荐Matrix是少数派的写作社区，我们主张分享真实的产品体验，有实用价值的经验与思考。我们会不定期挑选Matrix最优质的文章，展示来自用户的最真实的体验和观点。文章代表作者个人观点 ...",
       "sources": [
@@ -60,14 +80,54 @@
       "sourceAvatar": "/icons/sources/sspai.png",
       "sourceType": "hotrank",
       "heatLabel": "48 赞 · 16 评",
-      "popularityScore": 1940,
-      "publishedAt": "2026-12-22T16:44:41.205Z"
+      "popularityScore": 1920,
+      "publishedAt": "2026-12-22T21:57:48.135Z"
+    },
+    {
+      "id": "src-sspai-93fbeb40e463",
+      "category": "news",
+      "sourceId": "src-sspai",
+      "rank": 5,
+      "title": "回顾 2026 这一年，我的远程工作、开源与商业化",
+      "summary": "我时常在想，AI 时代，到底是人决定了上限，还是 AI 决定了上限？",
+      "sources": [
+        {
+          "id": "src-sspai",
+          "name": "少数派",
+          "url": "https://sspai.com/post/121051"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "hotrank",
+      "heatLabel": "38 赞 · 7 评",
+      "popularityScore": 1340,
+      "publishedAt": "2026-12-22T21:57:48.135Z"
+    },
+    {
+      "id": "src-sspai-01b1ec98aae9",
+      "category": "news",
+      "sourceId": "src-sspai",
+      "rank": 6,
+      "title": "App+1｜lil babel：集不同语言的独特表达，建大同世界的小巴别塔",
+      "summary": "在这个遍地大模型、追求大结果的大时代，我希望用小小的方式建造一座小小的巴别塔。",
+      "sources": [
+        {
+          "id": "src-sspai",
+          "name": "少数派",
+          "url": "https://sspai.com/post/120416"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/sspai.png",
+      "sourceType": "hotrank",
+      "heatLabel": "27 赞 · 3 评",
+      "popularityScore": 940,
+      "publishedAt": "2026-12-22T21:57:48.135Z"
     },
     {
       "id": "src-sspai-033f190b8d4e",
       "category": "news",
       "sourceId": "src-sspai",
-      "rank": 4,
+      "rank": 7,
       "title": "本周看什么 | 最近值得一看的 9 部作品",
       "summary": "TL;DR近期佳作推荐：[韩剧]梦响年代、[电影]沧海琴声、[电影]戴高乐之战：淬炼时代、[韩剧]好搭档2、[美剧]好女儿、[台剧]我们的蓝调时光、[英剧]我是海伦、[真人秀]钢铁女人团3、[综艺 ...",
       "sources": [
@@ -80,14 +140,14 @@
       "sourceAvatar": "/icons/sources/sspai.png",
       "sourceType": "hotrank",
       "heatLabel": "17 赞 · 3 评",
-      "popularityScore": 760,
-      "publishedAt": "2026-12-22T16:44:41.205Z"
+      "popularityScore": 700,
+      "publishedAt": "2026-12-22T21:57:48.135Z"
     },
     {
       "id": "src-sspai-6d3fd4769618",
       "category": "news",
       "sourceId": "src-sspai",
-      "rank": 5,
+      "rank": 8,
       "title": "11月音乐精选：听这6张专辑，开启新的缘分",
       "summary": "编者注：2026年我们将重启少数派音乐推荐栏目FM3.14，特邀资深音乐从业者及爱好者为大家推荐优质的华语独立、流行音乐，今年我们也很荣幸邀请到老朋友飞傲，为本栏目冠名。飞傲目前拥有品牌以音乐发烧友为 ...",
       "sources": [
@@ -99,15 +159,15 @@
       ],
       "sourceAvatar": "/icons/sources/sspai.png",
       "sourceType": "hotrank",
-      "heatLabel": "21 赞 · 7 评",
-      "popularityScore": 980,
-      "publishedAt": "2026-12-22T16:44:41.205Z"
+      "heatLabel": "22 赞 · 7 评",
+      "popularityScore": 940,
+      "publishedAt": "2026-12-22T21:57:48.135Z"
     },
     {
       "id": "src-sspai-7f6221647e4c",
       "category": "news",
       "sourceId": "src-sspai",
-      "rank": 6,
+      "rank": 9,
       "title": "社区速递 170｜雅西卡旁轴相机、米奇胶卷抱枕毯与入冬宅家好物",
       "summary": "除了首页时间流和侧栏的精选展位，少数派Matrix社区还有很多优秀内容因条件所限无法得到有效曝光，因此我们决定重启Matrix周报，并在此基础上添加更多社区内容、作者投稿新玩意呈现给大家。上周社区速递 ...",
       "sources": [
@@ -120,28 +180,8 @@
       "sourceAvatar": "/icons/sources/sspai.png",
       "sourceType": "hotrank",
       "heatLabel": "10 赞 · 1 评",
-      "popularityScore": 500,
-      "publishedAt": "2026-12-22T16:44:41.205Z"
-    },
-    {
-      "id": "src-sspai-c4f9fad10320",
-      "category": "news",
-      "sourceId": "src-sspai",
-      "rank": 7,
-      "title": "2026，我的游戏时光",
-      "summary": "每到十二月份，总是让人既激动又不舍。激动的是，年度报告会在这个月集中发布；不舍的是，这也意味着一年又将画上句号。不出所料，第一份年度报告是来自我的Steam游戏，也由此拉开了我这一年回顾之旅的序幕。一 ...",
-      "sources": [
-        {
-          "id": "src-sspai",
-          "name": "少数派",
-          "url": "https://sspai.com/post/121118"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/sspai.png",
-      "sourceType": "hotrank",
-      "heatLabel": "5 赞 · 5 评",
-      "popularityScore": 540,
-      "publishedAt": "2026-12-22T16:44:41.205Z"
+      "popularityScore": 440,
+      "publishedAt": "2026-12-22T21:57:48.135Z"
     },
     {
       "id": "rss-rss-landian-a55674607be1",
