@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-22T07:34:47.560Z",
+  "updatedAt": "2026-12-22T08:52:02.268Z",
   "sourceId": "tg-widget",
   "items": [
     {
@@ -62,9 +62,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
       "sourceType": "telegram",
-      "views": 5130,
+      "views": 5140,
       "heatLabel": "5.1K",
-      "popularityScore": 5130,
+      "popularityScore": 5140,
       "publishedAt": "2026-12-14T12:18:27+00:00",
       "rank": 3
     },
@@ -106,11 +106,33 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
       "sourceType": "telegram",
-      "views": 4740,
-      "heatLabel": "4.7K",
-      "popularityScore": 4740,
+      "views": 4760,
+      "heatLabel": "4.8K",
+      "popularityScore": 4760,
       "publishedAt": "2026-12-16T12:25:44+00:00",
       "rank": 5
+    },
+    {
+      "id": "tg-WidgetChannel-6326",
+      "category": "news",
+      "sourceId": "tg-widget",
+      "title": "GitHub 中文化",
+      "summary": "把 GitHub 界面翻译成中文的浏览器插件，内置两套超过 3 万词条的本地词典，支持仓库、Issues、Pull Requests、Actions 等不同页面，仅翻译菜单、按钮、标题等界面内容，不修改代码、README、评论和提交信息，支持动态页面实时汉化、相对时间本地化、路径",
+      "detail": "把 GitHub 界面翻译成中文的浏览器插件，内置两套超过 3 万词条的本地词典，支持仓库、Issues、Pull Requests、Actions 等不同页面，仅翻译菜单、按钮、标题等界面内容，不修改代码、README、评论和提交信息，支持动态页面实时汉化、相对时间本地化、路径排除及自定义词条导入导出，本地处理无需联网，免费开源，适用于 Chrome、Edge、Firefox 浏览器。",
+      "sources": [
+        {
+          "id": "tg-widget",
+          "name": "Widget 软件分享",
+          "url": "https://t.me/WidgetChannel/6326"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
+      "sourceType": "telegram",
+      "views": 4750,
+      "heatLabel": "4.8K",
+      "popularityScore": 4750,
+      "publishedAt": "2026-12-14T12:18:24+00:00",
+      "rank": 6
     },
     {
       "id": "tg-WidgetChannel-6338",
@@ -132,28 +154,6 @@
       "heatLabel": "4.7K",
       "popularityScore": 4740,
       "publishedAt": "2026-12-15T12:31:26+00:00",
-      "rank": 6
-    },
-    {
-      "id": "tg-WidgetChannel-6326",
-      "category": "news",
-      "sourceId": "tg-widget",
-      "title": "GitHub 中文化",
-      "summary": "把 GitHub 界面翻译成中文的浏览器插件，内置两套超过 3 万词条的本地词典，支持仓库、Issues、Pull Requests、Actions 等不同页面，仅翻译菜单、按钮、标题等界面内容，不修改代码、README、评论和提交信息，支持动态页面实时汉化、相对时间本地化、路径",
-      "detail": "把 GitHub 界面翻译成中文的浏览器插件，内置两套超过 3 万词条的本地词典，支持仓库、Issues、Pull Requests、Actions 等不同页面，仅翻译菜单、按钮、标题等界面内容，不修改代码、README、评论和提交信息，支持动态页面实时汉化、相对时间本地化、路径排除及自定义词条导入导出，本地处理无需联网，免费开源，适用于 Chrome、Edge、Firefox 浏览器。",
-      "sources": [
-        {
-          "id": "tg-widget",
-          "name": "Widget 软件分享",
-          "url": "https://t.me/WidgetChannel/6326"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
-      "sourceType": "telegram",
-      "views": 4740,
-      "heatLabel": "4.7K",
-      "popularityScore": 4740,
-      "publishedAt": "2026-12-14T12:18:24+00:00",
       "rank": 7
     },
     {
@@ -171,9 +171,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
       "sourceType": "telegram",
-      "views": 4690,
+      "views": 4700,
       "heatLabel": "4.7K",
-      "popularityScore": 4690,
+      "popularityScore": 4700,
       "publishedAt": "2026-12-16T12:26:49+00:00",
       "rank": 8
     },
@@ -193,9 +193,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
       "sourceType": "telegram",
-      "views": 4360,
+      "views": 4370,
       "heatLabel": "4.4K",
-      "popularityScore": 4360,
+      "popularityScore": 4370,
       "publishedAt": "2026-12-17T12:10:32+00:00",
       "rank": 9
     },
@@ -215,9 +215,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
       "sourceType": "telegram",
-      "views": 4260,
+      "views": 4280,
       "heatLabel": "4.3K",
-      "popularityScore": 4260,
+      "popularityScore": 4280,
       "publishedAt": "2026-12-16T12:25:41+00:00",
       "rank": 10
     },
@@ -236,9 +236,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
       "sourceType": "telegram",
-      "views": 4150,
+      "views": 4170,
       "heatLabel": "4.2K",
-      "popularityScore": 4150,
+      "popularityScore": 4170,
       "publishedAt": "2026-12-17T12:10:23+00:00",
       "rank": 11
     },
@@ -258,9 +258,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
       "sourceType": "telegram",
-      "views": 3960,
+      "views": 3980,
       "heatLabel": "4K",
-      "popularityScore": 3960,
+      "popularityScore": 3980,
       "publishedAt": "2026-12-18T12:21:36+00:00",
       "rank": 12
     },
@@ -280,9 +280,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
       "sourceType": "telegram",
-      "views": 3840,
-      "heatLabel": "3.8K",
-      "popularityScore": 3840,
+      "views": 3860,
+      "heatLabel": "3.9K",
+      "popularityScore": 3860,
       "publishedAt": "2026-12-17T12:10:21+00:00",
       "rank": 13
     },
@@ -301,9 +301,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
       "sourceType": "telegram",
-      "views": 3300,
+      "views": 3310,
       "heatLabel": "3.3K",
-      "popularityScore": 3300,
+      "popularityScore": 3310,
       "publishedAt": "2026-12-18T12:21:15+00:00",
       "rank": 14
     },
@@ -323,9 +323,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
       "sourceType": "telegram",
-      "views": 2710,
+      "views": 2730,
       "heatLabel": "2.7K",
-      "popularityScore": 2710,
+      "popularityScore": 2730,
       "publishedAt": "2026-12-19T12:21:42+00:00",
       "rank": 15
     },
@@ -345,9 +345,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
       "sourceType": "telegram",
-      "views": 2610,
+      "views": 2630,
       "heatLabel": "2.6K",
-      "popularityScore": 2610,
+      "popularityScore": 2630,
       "publishedAt": "2026-12-20T12:22:34+00:00",
       "rank": 16
     },
@@ -366,9 +366,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
       "sourceType": "telegram",
-      "views": 2300,
+      "views": 2320,
       "heatLabel": "2.3K",
-      "popularityScore": 2300,
+      "popularityScore": 2320,
       "publishedAt": "2026-12-20T12:21:20+00:00",
       "rank": 17
     },
@@ -387,9 +387,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
       "sourceType": "telegram",
-      "views": 1860,
+      "views": 1890,
       "heatLabel": "1.9K",
-      "popularityScore": 1860,
+      "popularityScore": 1890,
       "publishedAt": "2026-12-21T04:36:41+00:00",
       "rank": 18
     },
@@ -408,9 +408,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
       "sourceType": "telegram",
-      "views": 1590,
+      "views": 1650,
       "heatLabel": "1.6K",
-      "popularityScore": 1590,
+      "popularityScore": 1650,
       "publishedAt": "2026-12-21T12:09:51+00:00",
       "rank": 19
     },
@@ -430,9 +430,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
       "sourceType": "telegram",
-      "views": 1350,
+      "views": 1410,
       "heatLabel": "1.4K",
-      "popularityScore": 1350,
+      "popularityScore": 1410,
       "publishedAt": "2026-12-21T12:09:49+00:00",
       "rank": 20
     }

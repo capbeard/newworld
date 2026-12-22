@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-22T07:34:47.560Z",
+  "updatedAt": "2026-12-22T08:52:02.268Z",
   "sourceId": "src-v2ex-hot",
   "items": [
     {
@@ -20,8 +20,8 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "195 评",
-      "popularityScore": 5275,
+      "heatLabel": "233 评",
+      "popularityScore": 6225,
       "publishedAt": "2026-12-22T01:14:06.000Z"
     },
     {
@@ -41,8 +41,8 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "185 评",
-      "popularityScore": 5025,
+      "heatLabel": "191 评",
+      "popularityScore": 5175,
       "publishedAt": "2026-12-21T11:41:05.000Z"
     },
     {
@@ -62,35 +62,15 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "106 评",
-      "popularityScore": 3050,
+      "heatLabel": "109 评",
+      "popularityScore": 3125,
       "publishedAt": "2026-12-22T01:18:55.000Z"
-    },
-    {
-      "id": "v2ex-hot-1266335",
-      "category": "news",
-      "sourceId": "src-v2ex-hot",
-      "rank": 4,
-      "title": "公司想采购一批 Claude 账号，不考虑中转站，现在有什么好的办法搞到官方账号吗？",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1266335"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "70 评",
-      "popularityScore": 2150,
-      "publishedAt": "2026-12-21T07:38:43.000Z"
     },
     {
       "id": "v2ex-hot-1266522",
       "category": "news",
       "sourceId": "src-v2ex-hot",
-      "rank": 5,
+      "rank": 4,
       "title": "告别 surge/clash 等，做了个 AI 时代的更好看好用的智能代理软件",
       "summary": "开源的代理客户端我用过不少，内核一个比一个强，但说实话，很多界面和交互还停在上个世纪：出了问题只能翻日志猜，想让某个 App 换条线路得去手改配置，改完也不知道到底生效没有。 所以做了 Linker。我对它的要求就几条：界面和交互要自然，从",
       "detail": "开源的代理客户端我用过不少，内核一个比一个强，但说实话，很多界面和交互还停在上个世纪：出了问题只能翻日志猜，想让某个 App 换条线路得去手改配置，改完也不知道到底生效没有。 所以做了 Linker。我对它的要求就几条：界面和交互要自然，从用户要做的事出发，而不是把配置项堆到页面上；出问题能一眼定位；想怎么走就点一下。基于 sing-box 内核，设计参考了 Surge，GPL-3.0 开源。我们想做最舒服的 UI，品位和交互要超过 Surge 这些前辈。下面都是真实界面截图，欢迎挑刺。 GitHub：https://github.com/chenhg5/linker ![AI 时代的代理客户端，你和 agent 都能用](https://quick.go-admin.cn/promo/2026-12/linker-v2ex-cover-light-f34f1bcb.webp) ![首页](https://quick.go-admin.cn/promo/2026-12/linker-ui-home-f5fd4fec.webp) ## 问题定位：请求走了哪，一眼看清 首页能看到实时流量、每个应用的连接，还有网络体检。请求页里每个连接都写清楚：哪个 App、命中哪条规则、走哪条线路，正在跑的和刚结束的都在。 ![请求](https://quick.go-admin.cn/promo/2026-12/linker-ui-requests-7b94f602.webp) 习惯命令行的话，`linker route explain --host api.openai.com --process Cursor` 也会直接告诉你命中了哪条规则、用了哪条线路。 ![请求很慢或连不上，到底走了哪条线？一条命令看清](https://quick.go-admin.cn/promo/2026-12/linker-v2ex-pain1-light-a31aeac3.webp) ## 控制：想怎么走，点一下 按应用分流：每个 App 一行，跟首页、自动最快、指定地区或直连，点一下就换。想默认直连、只让几个应用走线路，一键就能设。 ![应用](https://quick.go-admin.cn/promo/2026-12/linker-ui-apps-7484535c.webp) 线路按地区分好组，延迟和信号一眼看清。自动选路我让它看真实下载速度，不只看延迟，延迟低但跑不动的线路太常见了。 ![线路](https://quick.go-admin.cn/promo/2026-12/linker-ui-locations-af6e5aaa.webp) 策略组和规则也都有界面，不用手写配置；已有的分享链接、订阅、Clash/mihomo 配置能直接导入，配置文件是能读懂的 YAML。 ![策略组](https://quick.go-admin.cn/promo/2026-12/linker-ui-policies-320c1d3d.webp) ![规则](https://quick.go-admin.cn/promo/2026-12/linker-ui-rules-f6d2b1ca.webp) ## 不只是这台电脑 同一网络的手机、平板，在设备页打开局域网共享，扫码拿到地址和端口，填进手动代理就能用；开了增强模式还能当局域网网关，把网关和 DNS 指过来，所有流量都走 Linker（只建议在可信网络里开）。每个应用用了多少流量也有统计。 ![设备](https://quick.go-admin.cn/promo/2026-12/linker-ui-devices-22f4b8f2.webp) ![流量统计](https://quick.go-admin.cn/promo/20",
@@ -103,8 +83,8 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "56 评",
-      "popularityScore": 1800,
+      "heatLabel": "80 评",
+      "popularityScore": 2400,
       "publishedAt": "2026-12-22T01:56:50.000Z"
     }
   ]

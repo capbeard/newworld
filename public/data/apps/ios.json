@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-22T07:33:13.360Z",
+  "updatedAt": "2026-12-22T08:50:30.118Z",
   "items": [
     {
       "canonicalId": "com.local.STV",
@@ -81,7 +81,7 @@
       "latestVersion": "0.1.1",
       "versionDate": "2026-12-19T12:01:39Z",
       "updatedAt": "2026-12-19T12:01:39Z",
-      "stars": 322,
+      "stars": 323,
       "releaseNotes": "## 本次更新\n\n- 修复游客登录后从播放队列选集时仍提示导入登录信息的问题。\n- 改进连续播放和音频中断后的重试，保留续播位置，移除出错章节后清除旧提示。\n- 统一播放倍速步长为 0.05 倍。调整片头、片尾和快进后退秒数时，加减按钮使用刚输入的数字。\n- 修复播放设置滚动跳动和下载设置自动保存时输入框失去焦点的问题。\n- 优化 iPad 分栏、账号页面和专辑标签。恢复备份时可选择是否替换播放队列。\n- 在「关于」页显示当前安装的版本号和构建号。\n\n## 下载与安装\n\n- 适用于 iOS 15.0 及以上版本。下载 `XMGO.ipa` 后需自行签名安装。\n- 校验文件为 `XMGO.ipa.sha256`。在 macOS 下将两个文件放在同一目录中，运行 `shasum -a 256 -c XMGO.ipa.sha256`。\n- 安装后可在侧边栏的「关于」页查看版本 **0.1.1（Build 11）**。\n\n历史版本",
       "author": "juzinailao",
       "repoUrl": "https://github.com/juzinailao/XMGO"
@@ -109,7 +109,7 @@
       "latestVersion": "0.12.5",
       "versionDate": "2026-12-21T09:24:33Z",
       "updatedAt": "2026-12-21T09:24:33Z",
-      "stars": 3257,
+      "stars": 3261,
       "releaseNotes": "**从 v0.12.3 升级？** 建议**两端同步更新**以获得完整「仅局域网 / 纯内网模式」（#60）、免密信任改为显式开启与强制验证 PIN 安全策略（#76、#85），以及恢复局域网低延迟的 QUIC Cubic 拥塞控制（#92）。**macOS** 升级为组织 Developer ID 签名分发包，新增一键重置权限重新授权、修复 Chrome/Electron 无法输入 `d`/`e`/`f`（#67）并支持等比缩放代理窗口（#50、#58）。**Windows** 新增 1:1 物理像素点对点清晰渲染（#95）、修复 HDR/WCG 采集偏暗闪屏（#69、#78）、托盘恢复崩溃与 Snug 窗口还原异常（#63、#71、#80），并解决 Rainmeter 悬浮小组件穿帮与滚动光标跳动（#86、#87）。**Android** 增强模式新增音频转发与特权文本注入（#82、#89）；**Linux** 修复 Intel/NVENC 硬编无画面（#83、#84）、滚轮过快（#70）与 GTK4 窗口被长票据撑宽问题（#81）。\n\n#### 1. 全平台纯内网 / 仅局域网模式与 QUIC Cubic 低延迟传输（#60、#92）\n\n- **全平台新增「仅局域网 / 纯内网模式」（#60）。** 在 `openuu-core` 及 macOS、Windows、Linux、iOS、Android、HarmonyOS NEXT 的**网络与日志 / 公网设置**中新增「仅局域网模式」。开启后自动跳过公网信令/中继注册与在线更新检查，并将连接严格限制在局域网、本机回环、链路本地、IPv6 ULA 与 Tailscale (`100.64.0.0/10`) 等内网地址范围内。\n- **QUIC 拥塞控制由实验性 BBR 回退至 Cubic（#92）。** 将 `openuu-core` QUIC 传输拥塞控制回退至 Cubic，解决 `v0.12.3` 中部分局域网直连延迟从 4–7 ms 飙升至 20–50 ms 及部分网络吞吐抖动的问题。\n\n#### 2. 访问安全升级：免密信任显式开启、强制 PIN 策略与一次性密码弹窗（#76、#85）\n\n- **免密信任改为显式勾选，被控端新增强制验证 PIN 策略（#76）。** 不再在首次连接后默认授予永久免密重连权限，免密信任现需主动开启；并在 `openuu-core` 及 macOS、Windows、Linux 被控端新增「始终要求输入访问密码」安全策略，即使已配对设备每次连接也必须校验访问密码。\n- **未保存密码的设备支持一次性密码输入弹窗（#85）。** 连接本地未保存密码的常用设备时自动弹出一次性密码输入框，满足不落盘保存密码、每次手动输入密码的安全需求。\n\n#### 3. 代理窗口交互增强：等...",
       "author": "onekb",
       "repoUrl": "https://github.com/onekb/OpenUU"
@@ -165,7 +165,7 @@
       "latestVersion": "1.1.1",
       "versionDate": "2026-11-13T16:46:05Z",
       "updatedAt": "2026-11-13T16:46:05Z",
-      "stars": 10092,
+      "stars": 10093,
       "releaseNotes": "构建号 `11140102`。\n\n### 新增\n\n- 应用音频库：支持替换通知铃声为自定义音频，在列表内未显示的应用需根据指引采集通知铃声路径。\n- 配对与设备连接：用于获取一些必要的路径。\n\n### 调整\n\n- 缓存 UUID 大小写比较（#131）\n- 日期字段尾部文本校验（#132）\n- 分享收件箱回退（#133）\n- 备份元数据文件名校验（#134）\n- 缓存描述符字符串扫描优化（#135）\n- 字段搜索复用预览快照（#136）\n- 字段编辑优先于布局预设（#137）\n- 编辑字段时保留已有键（#138）\n- plist 精确比较减少分配（#139）\n- 单次文档差异遍历（#140）\n- 修复开启 Apple Intelligence 后 Face ID 失效的问题（#128）\n- 补齐 #128 缺失的本地化字符串（#146）\n- 重装导致数据容器变化时，自动迁移配对文件路径。\n\n### 修复\n\n- 修复侧载发布包无法配对的问题。\n- 补齐 Face ID 恢复功能缺失的本地化字符串。\n- 修复侧载版本无法选择音频文件的问题。\n- 捕获后立即刷新采集结果，并缓存 App 音频列表。\n- 采集连接中显示 LocalDevVPN 指引，隧道连不上时自动停止。",
       "author": "huami1314",
       "repoUrl": "https://github.com/huami1314/GestaltX"
@@ -305,7 +305,7 @@
       "latestVersion": "6.2.0",
       "versionDate": "2026-12-08T03:28:41Z",
       "updatedAt": "2026-12-08T03:28:41Z",
-      "stars": 51475,
+      "stars": 51476,
       "releaseNotes": "# **Spotube 6.2.0 is out** \n\n## Highlights\n\n **Crossfade**: blend tracks into each other (2–12 s). Off by default, under Settings › Playback.\n **Smart transitions**: skips silence between tracks, follows a track's own fade-out and plays albums without gaps. On by default.\n **Loudness normalization**: Quiet, Normal or Loud, so tracks play at a similar volume. Off by default.\n **10-band equalizer** with presets, the same on every platform\n **Audio output picker**: choose where the sound goes, with a separate EQ curve per output\n **Playlist import/export**: M3U8, JSPF and CSV\n **Plugins**: a guided first-run tutorial, plus a WebSocket API for plugin developers\n\n### Features\n\n- Context menus, queue actions, alternative track search, scroll/sheet/download fixes\n- **playlist**: Single & bulk playlist import/export (M3U8, JSPF, CSV) (#3288)\n- **player**: 10-band equalizer on all platforms (#3289)\n- **player**: Crossfade between tracks on all platforms (#3291)\n- **player**: Smart transitions, loudness normalization and audio output switching (#3295)\n- **github**: Add support for fetching custom social preview images from GitHub repositories\n- **audio**: Add support for accessing current au...",
       "author": "team-spotube",
       "repoUrl": "https://github.com/team-spotube/spotube"
@@ -554,7 +554,7 @@
       "latestVersion": "0.18.0",
       "versionDate": "2026-12-22T06:35:38Z",
       "updatedAt": "2026-12-22T06:35:38Z",
-      "stars": 23957,
+      "stars": 24046,
       "releaseNotes": "## 中文\n\n### 新功能\n\n- iPhone、iPad 和 macOS 可使用原生客户端浏览站点、管理书库和阅读作品。Linux 桌面预览版提供 Ubuntu 26.04 x86_64 安装包。\n- Android、Apple、Windows 和 Web 可直接阅读本地漫画文件夹，每个子文件夹对应一本书，原文件保持只读。\n- Apple、Windows、Linux 和 Web 的站点列表可跳到指定页。Web 支持批量启停站点、调整顺序和更改发现分组。\n- Windows 和 Linux 的酒馆支持从中间消息创建分支、编辑和回滚。Web 可单独保存并导出一段会话。\n- Linux 漫画阅读器可拆分宽页、调整翻页区域，并设置灰度、反色、暖色和亮度。\n\n### 改进\n\n- 首次打开页面时，加载指示器居中显示在内容区。刷新和翻页时保留已有内容。\n- Android 短视频在拖动时继续播放，松手切换，页面停稳后再更新观看历史。\n- Android 小说可在调整字号和行距时预览排版，漫画阅读器改进了双页显示、缩放和翻页。\n- 作品详情按组展示标签。图片反搜可先裁剪图片，再选择一个或多个服务查找出处。\n- 视频拖动时可预览进度，长按加速后松手恢复原倍速。直播弹幕会避开播放控件。\n- Android 音声可从文件目录选择曲目，按字幕跳转。Web 重新打开音声时会恢复专辑曲目和时间轴。\n- 备份可用密码加密，仍可导入旧版明文备份。Web 支持通过 Docker Hub 或 GHCR 部署稳定版。\n\n### 修复\n\n- 修复 Android 漫画预加载完成后翻页或退出阅读时可能闪退的问题。\n- 修复 Android 音声开始播放后进度可能不更新的问题。\n- 修复 Windows 在收到较早的阅读进度时可能无法继续写入书库的问题，并改进收藏和历史的媒体类型识别。\n- 修复 Windows 切换分区后筛选范围和选中状态不一致的问题。\n- 修复游戏按键在隐藏控制区或窗口失去焦点后可能保持按下的问题。\n\n### 插件更新\n\n- 禁漫天堂 0.0.23 改用原站最新列表，修正后续页面的加载顺序。",
       "author": "twobirdsfly",
       "repoUrl": "https://github.com/twobirdsfly/Hentai-Park"
@@ -582,7 +582,7 @@
       "latestVersion": "2.2.0",
       "versionDate": "2026-12-20T14:20:57Z",
       "updatedAt": "2026-12-20T14:20:57Z",
-      "stars": 69368,
+      "stars": 69483,
       "releaseNotes": "**手机安装：只需下载 `dsh-go-2.2.0-arm64.apk`。**\n\n**Windows 桌面端一键安装包（推荐）：下载 `dsh-go-windows-x64-2.2.0-setup.exe`**（67.0 MiB，支持一键安装与自动更新）；免安装便携版：`dsh-go-windows-x64-2.2.0.zip`（98.6 MiB）。\n\n**Linux x64 桌面端一键运行包（推荐，单文件 AppImage）：下载 `dsh-go-linux-x64-2.2.0.AppImage`**（97.9 MiB，内置 Node 22.24.0 与托盘/密钥运行库，免 `libfuse2`，`chmod +x` 后直接双击运行；SHA-256：`640d6c7f1da5ea474c9aa98eed53bf597d62515741049e9cf9862fae8a865acd`）；便携压缩包：`dsh-go-linux-x64-2.2.0.tar.gz`（106.4 MiB）。\n\n`update.json` 和 `SHA256SUMS` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n**Install on your phone: download `dsh-go-2.2.0-arm64.apk`.**\n\n**Windows Desktop one-click installer (recommended): download `dsh-go-windows-x64-2.2.0-setup.exe`** (67.0 MiB, includes one-click install and in-app auto-updates); portable archive: `dsh-go-windows-x64-2.2.0.zip` (98.6 MiB).\n\n**Linux x64 Desktop one-click AppImage (recommended): download `dsh-go-linux-x64-2.2.0.AppImage`** (97.9 MiB, single runnable file with Node 22.24.0 & tray/secret libs bundled, no `libfuse2` required; `chmod +x` and run directly; SHA-256: `640d6c7f1da5ea474c9aa98eed53bf597d62515741049e9cf9862fae8a865acd`); portable archive: `dsh-go-linux-x64-2.2.0.tar.gz` (106.4 MiB).\n\n`upd...",
       "author": "ccch1mneyyy",
       "repoUrl": "https://github.com/ccch1mneyyy/dsh-Go"
@@ -610,7 +610,7 @@
       "latestVersion": "2.6.3.1",
       "versionDate": "2026-03-11T08:27:20Z",
       "updatedAt": "2026-03-11T08:27:20Z",
-      "stars": 1002,
+      "stars": 1003,
       "releaseNotes": "新版本上线啦！\n\n 全新分享口令功能上线，分享体验全面升级\n\n 登录验证码获取异常，支持邮箱验证\n\n 抽奖中奖可晒图，快乐一起分享\n\n 点播内容新增限免标识，福利一眼可见\n\n 永久会员专属 Icon 上线，尊贵身份展示\n\n 修复已知问题，全面提升稳定性与流畅度\n\n 下载后建议断网安装，若断网仍无法安装，请前往 官网下载最新安装包。\n 获取官网方式：发送邮件至 oneapp888@pm.me联系即可",
       "author": "oneApp2020",
       "repoUrl": "https://github.com/oneApp2020/OneApp"
@@ -694,7 +694,7 @@
       "latestVersion": "1.8.0",
       "versionDate": "2026-12-21T18:39:59Z",
       "updatedAt": "2026-12-21T18:39:59Z",
-      "stars": 1945,
+      "stars": 1948,
       "releaseNotes": "新增在线字幕检索与自动校准、自定义字幕字体渲染、iOS 端 VLC 兼容播放与 macOS Intel 安装包，统一全端轻提示与就地反馈，并修复首次登录闪退、Mali 机型播放黑屏及下载中断重试问题。\n\n## 修复\n\n- 修复 Android 端首次登录且尚未授予通知权限时，登录成功瞬间偶发闪退的问题。\n- 修复部分搭载 Mali 图形处理器的 Android 设备开启硬件解码直出时播放黑屏的问题，并在播放设置中新增「视频渲染兼容模式」开关。\n- 修复 Windows 端默认下载目录未跟随系统自定义「下载」文件夹位置的问题（#97 @sdpd2333）。\n- 优化下载任务在遇到连接意外中断或服务端提前截断时的容错处理，新增自动退避重试机制。\n\n## 变化\n\n- **在线字幕与自动校准**：内置播放器新增在线字幕检索、直接挂载与时间偏移调节（#81 @lililixxx1）；新增统一字幕校准面板，支持锚点校准、帧率变速补偿、基于音频特征的自动对齐，以及将校准后的字幕导出到本地或直接保存回网盘，并跨设备同步校准记录（#88 @lililixxx1）。\n- **自定义字幕字体与样式提示**：桌面端与 Android 端支持导入本地字体文件（TTF、OTF、TTC）或选用系统字体渲染字幕，样式预览与实播字体保持一致；新增持久化的「覆盖 ASS 样式」开关，明确区分图形字幕与 ASS 字幕的样式支持范围，无字幕轨且未开启实时 AI 字幕时自动收起样式入口。\n- **iOS 端 VLC 兼容播放**：iOS 内置播放器新增 VLC 兼容播放支持，改善部分视频封装与编码在系统播放器下无法正常播放的问题（#98 @lj487）。\n- **macOS Intel 安装包**：新增 macOS Intel（x64）架构安装包，与 Apple Silicon 版本同步提供。\n- **轻提示减噪与就地反馈**：统一各端底部提示条样式并精简重复提示，复制链接、发起下载等耗时操作改为就地展示加载与完成状态。\n\n## 下载\n\n| 系统 | 安装包 | 便携版与其他架构 |\n|---|---|---|\n| **Android** | piko-1.8.0-arm64-v8a.apk（绝大多数手机、平板） | 通用包 universal、旧 32 位 armeabi-v7a、模拟器 x86_64 |\n| **Windows** | piko-windows-x64-1.8.0.msi（Intel / AMD）<br>piko-windows-arm64-1.8.0.msi（ARM 骁龙等） | x64 便携版 .7z<br>ARM64 便携版 .7z |\n| **macOS**（实验性） | piko-macos-arm64-1.8.0.dmg（Apple 芯片，macOS 12+）<br>...",
       "author": "NihilDigit",
       "repoUrl": "https://github.com/NihilDigit/piko"
@@ -721,7 +721,7 @@
       "latestVersion": "mobile-v0.4.9",
       "versionDate": "2026-12-21T10:41:26Z",
       "updatedAt": "2026-12-21T10:41:26Z",
-      "stars": 5877,
+      "stars": 5895,
       "releaseNotes": "> [!TIP]\n> **下载 Android（手机 / 平板 / TV `.apk`）或 iOS（侧载 `.ipa`）？**\n> 桌面端与移动端已拆分独立发版，本页仅包含桌面端（macOS / Windows / Linux）与 Linux 伴侣安装包。\n> **点此直达移动端最新版（`mobile-latest`）下载 APK / IPA** · 官网全平台加速下载\n>\n> **Looking for Android APKs or iOS IPA?** Mobile builds are published separately on **`mobile-latest`**.\n\n- **官方内置 Emby 插件系统（MyEmby `v0.1.0`）与插件宿主安全升级** 插件宿主新增声明式密码配置项（`SettingKindPassword`）、`0600` 本地独立密文存储（`host.secretGet / secretSet / secretDelete`）与用户显式授权的动态私网/Tailscale/公网 Origin 放行机制，从架构层杜绝未授权内网 SSRF 与日志/异常密文泄露；正式内置 **MyEmby（`emby v0.1.0`）** 插件，支持直连自建 Emby Server 动态加载媒体库、继续观看与最近添加栏目、剧集选季选集、原片直连硬解与 HLS 自动转码回退、内嵌及外挂 ASS/SRT/VTT 字幕与多音轨切换、弹弹play 弹幕匹配以及跨设备双向播放进度同步（#1002）。\n- **跨模式免登录本地收藏夹、抖音合集收藏追更、本地视频外部播放与 B 站视频总结** **本地收藏（#1195）**：跨模式时间线与各模式左侧栏新增无需登录任何平台账号的「本地收藏」，支持对网络电台/全球直播、影视（TVBox 点播与直播）、小红书笔记、插件内容与各平台视频一键本地星标收藏，不受观看历史容量淘汰、清空历史与无痕模式影响，支持按来源芯片筛选与关键词秒搜。**抖音合集与本地视频**：抖音合集面板新增「收藏合集」开关并在「我的收藏 → 合集收藏」及「短剧 → 我的收藏短剧」展示「还有 N 集未观看」与「更新 +K 集」提醒角标，未看与已看剧集标题采用高低亮对比区分（#1189）；「设置 → 播放与弹幕 → 外部播放器高级选项」新增「本地视频默认使用外部播放器打开」，开启后在本地页点卡片或点「开始刷播」直接以原生路径拉起 PotPlayer、mpv、IINA 或 VLC 并统计播放次数，缺失外部程序时自动回退内置播放（#1311）。**哔哩哔哩（MyBili）**：右侧栏新增「总结」页签，接入 B 站 WBI 签名的官方 AI 视频总结接口并在无官方总结时自动回退章节与 CC 字幕分段脉络，支持点击时间戳跳转与一键复制 Markdown 总...",
       "author": "margbug01",
       "repoUrl": "https://github.com/margbug01/MyDouyin"
@@ -804,7 +804,7 @@
       "latestVersion": "0.2.6",
       "versionDate": "2026-12-20T17:15:54Z",
       "updatedAt": "2026-12-20T17:15:54Z",
-      "stars": 1718,
+      "stars": 1728,
       "releaseNotes": "### 新增\n\n- **隔空投送（AirDrop）永久「对所有人」**（首页 → 隔空投送）：解除 10 分钟后自动退回「仅限联系人」的限制（国行与外版机型通用），点击应用即刻生效，无需重启或注销，支持同步切换接收模式与一键还原。\n- **Apple Watch 手表跨版本配对**（首页 → 手表跨版配对）：解除 `NanoRegistry` 配对版本上下限与停更芯片限制，支持低系统 iPhone 免升级配对新款高版本 watchOS 手表，或在高系统 iOS 上配对旧款手表（不影响已配对手表数据）。\n- **液态玻璃定制**（首页 → 液态玻璃定制）：支持实时预览，刷新 SpringBoard 即生效：\n - **隐藏 iOS 27 透明液态玻璃底层黑色阴影**：移除透明液态玻璃控件与底栏下方的黑色投影，恢复干净通透观感。\n - **按区域独立去除边缘反光亮边**：可单独去除 Dock 栏、桌面文件夹、桌面小组件或全局界面的高亮反光白边，同时保留玻璃折射质感。\n - **材质与第三方应用兼容**：支持关闭 Dock 栏液态玻璃、开启桌面扁平图标、为未适配的旧版 SDK 应用启用液态玻璃、覆盖应用 `Info.plist` 的液态玻璃禁用声明，以及调节浮层高光与边框不透明度。\n- **CarPlay 车载壁纸替换**（首页 → CarPlay 壁纸）：支持深色与浅色壁纸预览、单槽位或一键批量替换、按原槽位分辨率写入及自动备份还原，重连 CarPlay 即生效。\n- **系统调整新增多项开关**（刷新 SpringBoard 即生效）：**状态栏显示数字信号强度 RSSI（`dBm`）**、**单击状态栏打开控制中心**、**无卡设备屏蔽「未安装 SIM 卡」弹窗**、**允许所有应用在多任务下小窗自由缩放**、跳过解锁桌面图标飞入动画、关闭退后台多任务截屏快照、关闭桌面壁纸视差、录屏与投屏时允许显示通知横幅、抬腕唤醒触感反馈、显示系统内部诊断小组件。\n- **锁屏密码主题**（#23）：支持导入包含 `0–9` 按键图案的 `.passthm` 或 ZIP 主题包、十键网格预览、按原生尺寸写入校验、本机主题保存及原始图案一键还原。\n- **钱包卡面画廊、文字叠加、批量替换与皮肤包**（#41）：内置 8 个分类 50+ 款卡面模板、裁剪页支持添加自定义文字叠加、一键将同一张图批量应用到全部卡片，以及 `.json` 皮肤包导入导出。\n- **图标批量导入、状态栏 SIM 徽章与预设、配置迁移**（#5、#30、#76、#82）：支持按 `BundleID.png` 批量匹配导入自定义图标、自定义或隐藏状态栏主/副卡 SIM 徽章文字（#68）、状态栏多套命名预设、全局配置与预设导入导出、AI 整理桌面高级接口参数及备份页卡面缩略图与大图预览。\n\n### 优化...",
       "author": "huami1314",
       "repoUrl": "https://github.com/huami1314/Facet"
@@ -931,7 +931,7 @@
           "status": "ok"
         }
       ],
-      "stars": 2197,
+      "stars": 2196,
       "author": "Mak5er",
       "repoUrl": "https://github.com/Mak5er/AirCard-iOS",
       "releaseNotes": "## What's Changed in v1.3.2 \n\nThis update brings full feature parity with AirCard macOS v1.2.6, restores robust card discovery across all iOS versions, introduces automatic bank/network recognition with custom card nicknames, delivers an ultra-fast tunnel cache (0.02s connections), and completely resolves wallpaper flashing for Collections and Mercury wallpapers.\n\n### Wallet Card Discovery & Bank Identification\n• **Universal Wallet Log Parser**: Ported the proven `WalletScanParser` from AirCard macOS. Captures cards from `Dashboard loading (...): for SOO+`, `passIDs[InSession]`, `passIDs[global]`, and modern JSON NFC activations (`\"identifier\": \"HEX\"`).\n• **Automatic Bank & Network Detection**: Recognizes Visa, Mastercard, American Express, UnionPay, Discover, and JCB via applet AIDs during selection.\n• **Card Nicknames (Rename)**: Added a direct **Rename** button () so you can give your cards friendly names like *\"Monobank\"*, *\"Salary Card\"*, or *\"Revolut\"*, safely persisted in app settings.\n• **28-Character Fallback Token Matcher**: Restores dependable card discovery on devices where standard log patterns are redacted.\n\n### Ultra-Fast Tunnel Routing (from 10s to 0.02s!)\n• **Worki..."
@@ -963,7 +963,7 @@
           "status": "ok"
         }
       ],
-      "stars": 15308,
+      "stars": 15309,
       "author": "altstoreio",
       "repoUrl": "https://github.com/altstoreio/AltStore",
       "releaseNotes": "### New\n\nRemote AltServer\n* Supports sideloading apps without a computer\n* Install, refresh, and (de-)activate apps from anywhere with a WiFi connection\n* Tap “Set up Remote AltServer” in AltStore settings to get started\n* Thanks @jkcoxson and the entire SideStore team for making this possible!\n\nLiquid Glass UI\n* Updated design to fit at home on iOS 26\n\n### Improved\n\n* Includes `ALT_CLASSIC_VER` header with current build version when fetching sources\n* Uses app's tint color as background color when loading app icon\n* Improved error messages for better troubleshooting guidance\n* Raised minimum iOS version to 17.4\n\n### Fixed\n* Fixed unreadable text in light mode for some news alerts (thanks @partyknightsdev!)\n* Fixed showing empty text view for updates with no description\n* Fixed extra space above version description for app updates\n* Fixed category cells not being accessible with VoiceOver\n* Fixed My Apps tab badge count showing incorrect number of app updates\n* Fixed memory leak due to strong-reference cycle in news tab"
@@ -995,7 +995,7 @@
           "status": "ok"
         }
       ],
-      "stars": 3918,
+      "stars": 3920,
       "author": "imxieyi",
       "repoUrl": "https://github.com/imxieyi/Kernarium",
       "releaseNotes": "### What's new\n- **Profiles**: keep several Androids on one device, each with its own apps, accounts, files and snapshots. Home's Snapshots row is now Profiles. A choice applies at the next start, so Andarium asks to be closed and reopened. Home Screen icons, Shortcuts and Search open apps only in the profile they belong to.\n- **Display**: Resolution, Screen area and 120 Hz now sit together under Display on Home (120 Hz moves out of Performance and shows on a ProMotion iPhone or iPad only for resolutions that support it).\n- **Performance**: apps open up to 20% faster than in 1.2. With JIT, apps open up to 51% faster than in 1.2, and 32-bit apps run up to 91% faster.\n- **Security patch**: Android's security patch level is now November 1, 2026 (1.2: October 1, 2026).\n- **Clipboard**: send text you copy on this device to Android's clipboard with one tap.\n- **Port forwarding**: reach a server running in Android from this device, or from other devices if you allow it, under Settings > Developer > Port forwarding. Up to 16 TCP or UDP forwards per profile; no Local Network permission is needed.\n- **Text to speech**: Android can now speak with this device's voices. Choose \"iOS voices\" in A..."
@@ -1059,7 +1059,7 @@
           "status": "ok"
         }
       ],
-      "stars": 9543,
+      "stars": 9544,
       "author": "Sle2p",
       "repoUrl": "https://github.com/Sle2p/AniCh",
       "releaseNotes": "- 新增热度、评分排序\n- 新增季度筛选\n- 新增最近更新加载更多功能\n- 修复共享元素过渡动画异常的问题\n- 修复弹弹PLAY弹幕获取失败的问题\n- 重构反馈功能\n- 适配应用协议\n~~~\nanich://bangumi/32186\nanich://b/32186\nanich://play/32186/1\nanich://search/进击的巨人\nanich://site/bgm/454684\nanich://open?site=tmdb&id=224207\nani://b/32186\nanime://b/32186\nac://b/32186\nch://b/32186\n~~~"
@@ -1091,7 +1091,7 @@
           "status": "ok"
         }
       ],
-      "stars": 873,
+      "stars": 874,
       "author": "openAnimeFlow",
       "repoUrl": "https://github.com/openAnimeFlow/AnimeFlow",
       "releaseNotes": "## 更新内容\n\n# 2.8.1 更新\n\n## 新增\n\n- Mpv、ExoPlayer(android)、AVPlayer(ios/macos)播放器新增更多挡位的超分辨率选择\n- 播放页数据源弹窗站点列表支持鼠标滚轮滑动 #148 #68\n- 弹幕显示区域调节支持更细挡位 #145\n- 优化数据源获取成功率 #145\n- 播放器添加屏幕锁定按钮 #145\n- 支持导入本地字体 #143\n- 新增制作人列表页面 #140\n- 播放页数据源弹窗支持别名搜索 #140\n\n## 优化\n\n- 优化主页底部导航栏样式并支持拖动切换\n- 重新设计播放页剧集列表布局样式\n\n## 修复\n\n- 修复播放页简介区域部分设备滑动ui时的动画异常问题\n\n---\n\n## 下载\n- 每个设备的安装包后缀: ``苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)``\n- android分多个包: ``v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) ``\n- windows分多个包: ``.zip(解压直接使用)、.exe(安装后使用，推荐用这个) ``"
@@ -1123,7 +1123,7 @@
           "status": "ok"
         }
       ],
-      "stars": 22736,
+      "stars": 22739,
       "author": "open-ani",
       "repoUrl": "https://github.com/open-ani/animeko",
       "releaseNotes": "- 安全性修复，请桌面端用户立刻更新\n\n----\n\n**Full Changelog**: https://github.com/open-ani/animeko/compare/v6.4.0...v6.4.1\n\n[//]: # (ANI-SERVER-MAGIC-SEPARATOR)\n\n[//]: # (注意: api server 依赖这个特殊分隔符)\n\n[//]: # (对于所有可用的变量列表, 参考 CI release.yml 的 step release-notes)\n\n[github-win-x64]: https://github.com/open-ani/ani/releases/download/v6.4.1/ani-6.4.1-windows-x86_64.zip\n\n[github-win-aarch64]: https://github.com/open-ani/ani/releases/download/v6.4.1/ani-6.4.1-windows-aarch64.zip\n\n[github-mac-x64]: https://github.com/open-ani/ani/releases/download/v6.4.1/ani-6.4.1-macos-x86_64.dmg\n\n[github-mac-aarch64]: https://github.com/open-ani/ani/releases/download/v6.4.1/ani-6.4.1-macos-aarch64.dmg\n\n[github-android]: https://github.com/open-ani/ani/releases/download/v6.4.1/ani-6.4.1-universal.apk\n\n[github-android-arm64-v8a]: https://github.com/open-ani/ani/releases/download/v6.4.1/ani-6.4.1-arm64-v8a.apk\n\n[github-android-armeabi-v7a]: https://github.com/open-ani/ani/releases/download/v6.4.1/ani-6.4.1-armeabi-v7a.apk\n\n[github-android-x86_64]: https://github.com/open-ani/ani/releases/download/v6.4.1/ani-6.4.1-x86_64.apk\n\n[cf-win-x64]: https://d.myani.org/v6.4.1/ani-6.4.1-windows-x86_64.zip\n\n[cf-win-aarch64]: https://d.mya..."
@@ -1187,7 +1187,7 @@
           "status": "ok"
         }
       ],
-      "stars": 543,
+      "stars": 544,
       "author": "pxx917144686",
       "repoUrl": "https://github.com/pxx917144686/APP",
       "releaseNotes": "```js\n\n1.新增：搜索页- APP ID查询 + 可以使用ID搜索\n\n```\n\n<img width=\"1320\" height=\"457\" alt=\"image\" src=\"https://github.com/user-attachments/assets/14874c37-b66f-4591-8fd4-38a5c8a12a70\" />\n\n<img width=\"1320\" height=\"2868\" alt=\"image\" src=\"https://github.com/user-attachments/assets/afd33fa0-4600-4332-9022-55db93f2d3b2\" />"
@@ -1410,7 +1410,7 @@
           "status": "ok"
         }
       ],
-      "stars": 1317,
+      "stars": 1320,
       "author": "CKopoer",
       "repoUrl": "https://github.com/CKopoer/BiliSail",
       "releaseNotes": "> ** 重要提醒**\n>\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观与显示 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\n>\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐与过滤 → 推荐来源」选择 **App 推荐**。\n\n**BiliSail 1.3.4+0 · 设置改版、游客推荐与移动端播放 **\n\n本次汇总自 1.3.3+9 以来的更新。设置页新增分类目录，首页、热门、精选和直播可独立启用游客推荐。Android 和 iOS 支持通话中手动静音续播，并可选择与其他应用同时播放。\n\n** 设置与宽屏布局**\n\n- **设置页改版** 设置按「界面与浏览」「视频与直播」「系统与工具」分组。宽屏并排显示目录和详情，窄屏点开分类后可返回目录。画质与声音、播放界面与手势各有独立入口，原有偏好继续生效。\n- **宽屏标签对齐** 首页、动态、直播、搜索结果等页面的分类标签默认靠左，可在「设置 → 导航与布局 → 宽屏顶部标签栏布局」切换为「居中」。「我的」页面将历史记录、稍后再看、收藏和下载标签放在个人资料下方，紧接对应内容。\n\n** 推荐、直播与消息**\n\n- **游客推荐** 在「设置 → 推荐与过滤 → 使用游客身份获取推荐」中，可分别切换「首页推荐」「综合热门」「精选与上下滑」和「直播推荐」。四项默认关闭，切换后对应列表从首批重新加载。已登录账号仍可正常互动，综合热门的开关只作用于主列表。\n- **直播分区** 宽屏展开直播推荐的分区后，可直接从分组列表选择子分区。展开前后，首行标签与右侧按钮保持对齐。\n- **消息未读提醒** 切回已打开的消息页时，会同步头像入口查到的新未读角标。私信列表可更新新会话及未读状态，同时保留已加载的会话和草稿，避免重复发送旧聊天的已读回执。\n\n** 播放与小窗**\n\n- **通话中继续观看** Android 和 iOS 上，通话暂停视频或直播后，可以在播放器或支持的媒体控件上手动继续。音频仍被占用时，可静音观看，通话结束后在播放器里点「恢复声音」。直播若暂停较久或已经断流，会先确认房间仍在播，再按原画质和线路偏好重连。反馈 #250\n- **与其他应用同时播放** Android 和 iOS 可在「设置 → 播放与进度」开启「允许与其他应用同时播放」，默认关闭。能否同时出声取决于系统和其他应用，来电时仍会暂停。\n- **桌面迷你窗** 沿用普通播放器的「点击」或「动态」控件交互设置，进入和还原迷你窗时保留控件的显示状态。鼠标悬停在控件上时..."
@@ -1506,7 +1506,7 @@
           "status": "ok"
         }
       ],
-      "stars": 3433,
+      "stars": 3435,
       "author": "breeze-project-org",
       "repoUrl": "https://github.com/breeze-project-org/Breeze",
       "releaseNotes": "## 更新日志\n## [v3.1.4]\n\n### 功能更新\n\n- 新增「搜索订阅」功能：可在搜索结果页右下角菜单中点击「订阅此搜索」，并在追更页的「搜索订阅」标签页中统一管理与检测更新，支持更新通知与云同步；也可在外观设置中通过「显示搜索订阅」开关随时隐藏或开启\n- 追更、搜索订阅、下载任务与搜索书签页新增列表内搜索功能，方便快速查找条目 by wCSnDb\n- 下载任务页新增已完成记录保留、按漫画分组查看、排序与清理功能，并可在内容与网络设置中通过「保留下载历史」开关控制是否在下载完成后自动清理记录 by wCSnDb\n- 阅读设置新增「图片解码模式」，提供「智能高清」「屏幕像素」「原图分辨率」三种选择；默认的「智能高清」会在放大图片时自动切换为原图分辨率，兼顾清晰度与内存占用\n- 阅读设置新增「条漫滑动」限速选项，支持开启「限制条漫滑动速度」并调节滑动惯性强度（仅本机生效）\n- 外观设置新增「使用旧版底部导航栏」开关，开启后可恢复原有的贴底导航栏样式\n- 漫画编辑（本地与已下载漫画）支持从系统相册选取图片、删除章节以及弹窗编辑标题 by wCSnDb\n- 鸿蒙端新增后台持续下载支持（支持在实况窗显示下载进度），并适配平板设备\n- 安卓端首次开始下载时新增电池优化设置引导，减少后台下载被系统中断的概率；同时新增适配系统主题图标的桌面图标 by wCSnDb\n- iOS 端在应用行为设置中新增「iOS 后台保活（实验性）」开关，用于尽量维持后台下载不被系统挂起\n- 关于页面新增 Matrix 交流群组入口（与 Telegram 群组消息互通）\n\n### 修复\n\n- 修复进出漫画详情页时封面转场动画闪烁、遮挡、列表滚动后位置错位、多层连续跳转返回异常及 iOS 侧滑返回显示异常的问题 by wCSnDb\n- 修复书架多选操作栏在移动端被悬浮底部导航栏遮挡的问题\n- 修复桌面端搜索框文字位置与字距显示异常的问题\n- 修复鼠标悬停与透明色过渡动画中界面短暂发灰的问题 by wCSnDb\n\n### 优化\n\n- 切换条漫/翻页阅读模式及单双页时保持当前阅读进度，并优化条漫列模式定位与放大切换原图时的画面衔接\n- 优化漫画编辑流程，操作即时保存并改善选图体验\n- 为 Windows、macOS、Linux 桌面端列表与弹窗添加鼠标滚轮平滑滚动，并改善无极滚轮的滚动流畅度 by wCSnDb\n- 优化追更页在大量记录下的加载流畅度，减少打开和刷新时的界面卡顿\n\n### ui调整\n\n- 移动端底部导航栏升级为悬浮胶囊样式，优化跨页切换动画与墨水屏适配，并为底栏与桌面端侧栏添加图标动效及按压反馈 by wCSnDb"
@@ -1634,7 +1634,7 @@
           "status": "ok"
         }
       ],
-      "stars": 329,
+      "stars": 328,
       "author": "Rone89",
       "repoUrl": "https://github.com/Rone89/cilicili",
       "releaseNotes": "## v2.2.3 更新说明（Build 1040）\n\n本版本在 `v2.2.2`（Build `1023`）基础上聚焦 **点播与直播全链路加载提速**、**合集/分P/番剧选集 Apple HIG 升级与观看记录番剧链路修复**、**个人空间「投稿」分类查看** 以及 **每日必看性能与体验精修**，累计合入 Build `1024`–`1040` 共 17 个迭代构建。\n\n---\n\n### 一、点播与直播全链路加载提速\n\n- **直播间首帧加速（核心提速三件套 + fMP4 本地预取代理）**：\n - 新增 `LiveHLSLocalPrefetchProxy` 本地回环 fMP4 预取代理与多节点熔断追踪（`LiveHLSNodeHealthTracker`）。\n - 探活（`LiveStreamCandidateFastProber`）与本地预取代理共享持久化 `URLSession` 连接池（`URLSessionLiveHLSFetcher.shared`），消除重复 DNS + TCP + TLS 冷握手。\n - 探活胜出后**零丢弃复用 `.m3u8` 播放列表**，并在点击进入直播间的过渡动画期提前并发预取 `EXT-X-MAP`（`init.mp4`）与末尾 3 个 `.m4s` 分片；`AVPlayer` 首帧请求直接从内存 `<1ms` 秒回。\n - 直播取流 `fetchLiveStreamInfo` 升级为 `web` -> `android` 错峰对冲策略，保留 HEVC 线路并降低弱网并发竞争。\n- **点播代理与多阶段调度升级**：\n - 新增代理层中途假死断点续传、全周期 Deadline 对冲、三级优先级调度队列与按需多节点分块并行下载，明显改善拖动与弱网起播体验。\n\n---\n\n### 二、选集体验升级与观看记录番剧链路修复\n\n- **合集 / 分P / 番剧选集 Apple HIG 重构**：\n - 详情页选集入口卡升级为双行卡片：首行展示真实合集名与 WCAG 达标进度徽章，次行支持「上一集 / 下一集」快捷切换。\n - 选集弹窗新增多章节横向切换胶囊、顶部单行无标题 Liquid Glass 搜索栏（与关闭、`定位当前`、`正/倒序` 同行排布）、单色「定位当前」按钮以及封面底部 3pt 本机已看进度条。\n- **观看记录打开番剧完整修复**：\n - 通过 `/x/web-interface/view` 返回的 `redirect_url`（`/bangumi/play/ep...`）自动还原 PGC 身份，并避免将普通合集顶层 `season_id` 误判为番剧；详情升级为 PGC 后即时取消无效推荐加载并切换为番剧分集区。\n - 番剧进度上报升级为 `type=4` 并附带 `epid` / `sid`；同时..."
@@ -1904,19 +1904,19 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "latestVersion": "1.8.4",
-      "versionDate": "2026-12-18T14:13:18Z",
-      "updatedAt": "2026-12-18T14:13:18Z",
+      "latestVersion": "1.8.7",
+      "versionDate": "2026-12-22T08:06:43Z",
+      "updatedAt": "2026-12-22T08:06:43Z",
       "channels": [
         {
           "kind": "official",
           "action": "ipa",
           "label": "GitHub Releases",
-          "url": "https://github.com/kuroyukihime0/DSMgr/releases/download/v1.8.4/DSMgr-1.8.4.ipa",
-          "releaseUrl": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.8.4",
-          "version": "1.8.4",
-          "releasedAt": "2026-12-18T14:13:18Z",
-          "sizeBytes": 16349084,
+          "url": "https://github.com/kuroyukihime0/DSMgr/releases/download/v1.8.7/DSMgr-1.8.7.ipa",
+          "releaseUrl": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.8.7",
+          "version": "1.8.7",
+          "releasedAt": "2026-12-22T08:06:43Z",
+          "sizeBytes": 16605854,
           "lastCheckedAt": "2026-12-18T05:09:14.408Z",
           "status": "ok"
         }
@@ -1924,7 +1924,7 @@
       "stars": 3,
       "author": "kuroyukihime0",
       "repoUrl": "https://github.com/kuroyukihime0/DSMgr",
-      "releaseNotes": "### AI 运维助手全链路工具能力全面补齐（内置 53 项工具）\n- **File Station 文件搜索、批量管理与视觉看图**：\n - 新增 `search_files`（递归通配符/关键字搜索）、`view_nas_image`（读取 800 KB 内 JPEG/PNG/WebP/GIF 图片供视觉模型分析，并通用化多模态附件提示文案）、`copy_or_move_files`（批量复制/移动并拦截自包含目录与原地移动）、`manage_archive`（ZIP 压缩/多格式解压并防止输出压缩包落入源目录）与 `empty_recycle_bin`（清空顶层共享文件夹 `#recycle` 回收站）；同步强化 `validateNasAbsolutePath` 控制字符过滤。\n- **Docker 镜像更新检测、一键重建与悬空清理**：\n - 新增 `check_docker_image_updates`（跨 Docker Hub、`ghcr.io`、`lscr.io`、`quay.io` 及私有仓库检测更新）与 `update_docker_image`（按与 UI 一致的归属规则无感重建受影响的运行中 Compose 项目与单容器，自动排除托管 `dsmgr-host-shell` 项目/容器并在共用镜像时禁用服务端原生升级防误重建）；\n - 增强 `manage_docker_image`（新增 `prune` 清理 `<none>` 悬空镜像、`pull` 改用轮询等待拉取完成、统一 `repo:tag` 拆分与校验）及 `control_compose_project`（新增 `rebuild` 干净重建与 fail-closed 保护）。\n- **套件中心升级、DSM 系统通知与 Synology Photos 搜索/相册管理**：\n - 增强 `list_packages` 展示可用更新版本，为 `control_package` 新增 `upgrade`（`DANGEROUS` + fail-closed 核验可用更新并透传升级链接）；\n - 增强 `get_control_panel_info` 新增 `notifications` 分区查看 DSM 系统告警通知，新增 `clear_dsm_notifications`（`DANGEROUS`）清空系统通知；\n - 新增 `search_photos`（个人/共享空间关键字搜索照片与视频）与 `manage_photo_album`（新建相册及向相册批量添加照片）；\n - 补齐全部 53 项工具的 5 种语言标题与摘要本地化、系统提示词与全覆盖回归单元测试。"
+      "releaseNotes": "### 客户端全屏文本编辑器与 AI 精准局部编辑能力\n- **File Station 全屏文本编辑器（支持最高 2 MB UTF-8 文本文件）**：\n - 替换原弹窗预览为全屏文本编辑器，内置 1:1 对齐行号栏（支持大字体自适应与关闭/开启自动换行切换）、YAML / JSON / INI & `.env` / Shell / 代码 / Markdown & XML 轻量语法高亮、折叠式查找与局部替换栏（支持大小写切换 `Aa`、匹配高亮与上/下一个自动滚动定位、`Enter / Shift+Enter` 快捷跳转、单处替换推进与全部替换）；\n - 全链路无损保存：下载与写回均严格保留原文件 `LF / CRLF` 换行符与 `UTF-8 BOM`，并在打开前自动拦截超过 2 MB、二进制（含 NUL 字节）及非 UTF-8 文件防止写坏原文件；\n - 交互与快捷键完善：支持未保存修改 `*` 脏标记、退出二次确认弹窗（保存并退出 / 放弃更改）、`Cmd/Ctrl + S` 保存 / `Cmd/Ctrl + F` 查找 / `Esc` 关闭、移动端返回键拦截保护，以及扩展常见配置文件（`Dockerfile`、`Makefile`、`.env*`、`.gitignore`、`toml`、`sql` 等）单击直达编辑，同时对图片与文本文件区分「预览」与「编辑文本」菜单项。\n- **AI 运维助手升级 `read_text_file` 并新增 `edit_text_file`（内置 54 项工具）**：\n - `read_text_file` 升级支持 2 MB 完整读取与可选 1-based `start_line` / `end_line` 按行切片、行号前缀及编码/换行符元信息，防越界与防超长单行死循环，超过 2 MB 的纯文本自动回退头段预览（二进制文件直接拦截防乱码）；\n - 新增 `edit_text_file`（`MUTATION` 风险确认），支持批量 `edits: [{old_text, new_text, replace_all?}]` 与单处快捷参数 `old_text` / `new_text`，严格唯一匹配校验（非唯一需提供上下文或显式 `replace_all=true`），保留原文件换行符与 BOM 写回并返回精简 Unified Diff（防大行距 32 位整数溢出）；\n - 补齐 5 种语言编辑器与工具本地化文案、系统提示词以及 `FileStationApiTest` / `TextFileEditEngineTest` / `DsmNewToolsTest` 全量回归单元测试。"
     },
     {
       "canonicalId": "ios:com.mafty.dukex",
@@ -2113,7 +2113,7 @@
           "status": "ok"
         }
       ],
-      "stars": 3746,
+      "stars": 3747,
       "author": "Kianuni",
       "repoUrl": "https://github.com/Kianuni/Erosion-CN",
       "releaseNotes": "## Erosion-CN v1.0.11 (Build 36)\n\n> [!IMPORTANT]\n> **System Compatibility / 系统兼容性提示** \n> - **Supported / 完整支持**：`iOS / iPadOS 27.0 – 27.2.1` and `27.3 beta 1` (`24C503*`). \n> - **Patched / 已封堵**：Apple patched `worse_query` starting in **`iOS 27.3 beta 2` (`24C5049d+`)**. Do **NOT** update past `27.3 beta 1` if you rely on Erosion-CN.\n\n---\n\n### What's New / 更新内容\n\n1. **Streamlined Main UI Footers & Removed Technical Jargon Clutter / 全面精简主界面分组脚注与技术副标题** *(Thanks to @undef1ned-dev0 in #107)*\n - **Trimmed Verbose Section Footers & Internal Key Subtitles / 移除长段原理脚注与内部键名副标题**：Cleaned up multi-line technical essays and internal symbol/flag names across Home, Tweaks, Settings, MobileGestalt, Lock-Screen Config, Splash Ad Blocker, Cache Cleaner, and Diagnostics views; detailed notes remain accessible on demand via each item's `(i)` info popup.\n - **Removed `[Beta]` Prefix Clutter & Redundant Healthy-State Rows / 去除常驻测试标签与无异常占位行**：Stripped repetitive `[测试特性]` / `[测试]` prefixes across feature lists, and collapsed healthy dynamic-offset rows and permanently guarded high-risk experimental toggles from the main list by default (auto-surfacing on conflicts or when *Show Hidden Tweaks* is enabled;..."
@@ -2305,7 +2305,7 @@
           "status": "ok"
         }
       ],
-      "stars": 486,
+      "stars": 487,
       "author": "Yoroin",
       "repoUrl": "https://github.com/Yoroin/GlobalRefresh-PiP",
       "releaseNotes": "# 全局高刷 1.1.2（26.11.20）\n\n本版本提供正式版通用未签名 IPA，可通过牛蛙助手、AltStore、Sideloadly 等工具自行签名安装。\n\n构建号：`2026112101`\n\nIPA 文件：`GlobalRefresh_1.1.2_2026112101_unsigned.ipa`\n\nSHA-256：`776b590301dc70314323d8f5b0d3055d6d04e7b093b184d8c8d05eb363537e74`\n\n## 重新打包说明（26.11.21）\n\n构建号更新为 `2026112101`，恢复 iPhone 和 iPad 的图标文件索引，解决部分签名工具导入 IPA 后不显示应用图标的问题。主包 `Info.plist` 仍为 XML；程序、悬浮窗逻辑及图标资源均未改动。\n\n遇到签名工具内图标空白的用户，请下载新版附件后重新导入。已正常安装使用的用户无需仅为此重新安装。\n\n## 更新内容\n\n- \\* 修复 iOS 16 及以上悬浮窗关闭按钮偶尔重新出现的问题（即屏幕中间的水滴图标）\n- \\* 修复部分 iOS 15 设备无法启动悬浮窗的问题，恢复原生启动流程\n- 优化画中画并存，增加当前会话内的检查和有限补试；系统暂时挂起悬浮窗时，不再误判为关闭\n- 默认 VideoCall 与仅 PiP 保活组合的内容更新由 60fps 调整为 30fps，减少后台刷新开销\n- 优化小屏首页布局，避免启动按钮被底栏遮挡\n- 新增当前 App 的运存和线程数显示\n- 修复线程统计资源未释放、离开帧率演示页后刷新驱动未清理的问题；PlayerLayer 兼容方案改为在后台准备视频素材，避免阻塞界面\n- 支持导出和分享诊断日志；减少日志重复写盘，覆盖更新后保留已有退出记录和系统诊断\n- 优化快捷指令链接识别，保留原有入口；修复切换更新渠道时可能显示旧结果的问题，支持检测同版本的新构建\n\n## 来源与署名\n\n感谢 CaiWanFeng 提供原始 PiP 示例。本项目由 Yoroin 在此基础上继续开发和维护。\n\n原 Demo 项目：CaiWanFeng/PiP\n\n当前项目：Yoroin/GlobalRefresh-PiP\n\n基于本项目继续开发或分发时，请保留原作者、后续维护者及对应项目地址，并注明代码来源。\n\n## 自签说明\n\n此 IPA 不绑定个人证书，主程序和内嵌框架均未签名，也不含 `embedded.mobileprovision` 或 `_CodeSignature`。安装前请使用自己的 Apple ID 或证书签名。\n\n---\n\n> <a href=\"https://apps.apple.com/app/id6847932147\"><img src=\"https://raw.githubusercontent.com/Y..."
@@ -2337,7 +2337,7 @@
           "status": "ok"
         }
       ],
-      "stars": 249,
+      "stars": 252,
       "author": "81199000",
       "repoUrl": "https://github.com/81199000/GuoDuo",
       "releaseNotes": "# 果多 2.0 · 专辑架成为首页 · 看到哪接着放\n\n## 首页\n- 首页默认换成「专辑」：一排影碟盒左右翻，停下就在盒面上放片段；底部胶囊切换继续观看 / 我的追剧 / 各榜单。想换回来在「我的 → 设置 → 首页主题」。\n- 盒面放到哪，点进去就从那一集那一秒接着播；退出播放页，盒面从刚才停下的地方接着放，不跳回开头。\n- 在「继续观看」里看完退回来，还停在原来那部，不会跳到别的剧；下次进来再按最近观看重新排。\n\n## 离线\n- 详情页可批量下载（全集 / 没看的 / 自选），封面一起存本机。\n- 「我的」切到离线模式，首页换成离线影片专辑架；新增离线管理页，可一键清理看过的或按剧删除。\n\n## 播放页\n- 菜单改成底部胶囊 + 气泡「更多」面板，点赞 / 评论 / 收藏移到底排；胶囊里点「首页」可直接退出视频。\n- 新增手势说明卡（首次进入弹出，设置里可重看）；双指下滑沉浸、上滑打开更多。\n- 环境光改为封面模糊铺底，更省电。\n\n## 适配\n- Duo 外屏竖屏视频靠左完整显示；直板机支持横屏（左专辑右信息）；半折叠时上专辑下信息。\n\n## 关注不走失\n项目在 GitHub 81199000/GuoDuo，作者抖音 抖音 · 無為（抖音号 102071606），官网 oneduo.app 是长期固定入口。"
@@ -2401,7 +2401,7 @@
           "status": "ok"
         }
       ],
-      "stars": 2973,
+      "stars": 2976,
       "author": "pookjw",
       "repoUrl": "https://github.com/pookjw/HermesEnabler",
       "releaseNotes": "Added support for watchOS 27.0 beta 1~8\n**NOT 27.3 beta 2**\n**NOT 26.x**"
@@ -2497,7 +2497,7 @@
           "status": "ok"
         }
       ],
-      "stars": 594,
+      "stars": 595,
       "author": "kuscholar",
       "repoUrl": "https://github.com/kuscholar/iDeck"
     },
@@ -2528,7 +2528,7 @@
           "status": "ok"
         }
       ],
-      "stars": 4066,
+      "stars": 4072,
       "author": "mengangs",
       "repoUrl": "https://github.com/mengangs/ipadn",
       "releaseNotes": "## iPadn 2.3.5\n\n本次为 **v2.3.5** 稳定性修复与体验升级版：根治 **iOS 16.0–16.2 强链接符号闪退**、**iOS 27.2 beta 2 历史版本加载闪退** 与 **iPadOS 全屏/专业模式导航栏异常**；**TestFlight 现支持切换下载 Apple TV 等多平台测试包**并统一展示单色客户端标识，同时修复大型/多变体游戏误报「产物校验失败，已清理」及详情页顶部虚化异常；在「设置 › 外观与图标」开放**自定义全部 177 个 Apple 商店地区**（支持搜索筛选、勾选、拖拽排序与国旗展示）；并修复 FairPlay 高熵插件误拒、登录 `5020`/2FA 提示、未购免费应用首次获取旧版报错与「应用包」批量导入打断问题。安装包均未签名，请使用自用签名工具签名后安装。\n\n### 核心修复与优化\n\n- **修复 iOS 16/27 闪退与 iPadOS 专业模式导航异常**\n - 移除强链接 iOS 17+/18+ 的 `UnevenRoundedRectangle` 与全部 `.onGeometryChange` 调用，改用向后兼容路径与几何读取实现，根治 iOS 16.0 / 16.0.2 / 16.2 打开界面或卡片时因动态符号缺失导致的闪退。\n - 修复 iOS 27.2 beta 2 在应用详情页加载历史版本时偶发崩溃的问题（修正版本行布局优先级与骨架屏几何回调防抖阈值）。\n - 修复 iPadOS 全屏及开启「专业模式」后导航栏切换错乱、标题丢失与工具栏按钮跨标签泄露的问题，改为按当前活动标签隔离独立导航栈。\n- **TestFlight 支持 Apple TV 多平台下载、校验修复与顶部优化**\n - TestFlight 详情页新增多平台切换（如 `iOS` / `Apple TV`），支持直接下载 Apple TV（tvOS）测试包，并与同一应用的 iOS 测试包独立索引、互不覆盖。\n - 在「下载」「应用包」「存储空间」「包体详情」「解密详情」等全应用页面为 Apple TV 等非 iPhone 包并列展示单色客户端图标（紧邻单色 TestFlight 图标）；点击 TestFlight 任务与安装包详情均可查看来源、客户端与对应最低系统版本（如 `tvOS`）；Apple TV 测试包下载后与常规商店包一致不显示「安装」按钮且不触发自动安装。\n - 修复 TestFlight 下载大型/多变体游戏（如多架构或超大二进制包）误报「产物校验失败，已清理」的问题：改用流式读取 Mach-O 头部前缀并兼容 FAT 32/64 位架构 `cryptid` 校验，修正替换 SINF 计数与完整变体（`packages.full`）筛选逻辑。\n - 修复进入 TestFlight 应用详情页..."
@@ -2591,7 +2591,7 @@
           "status": "ok"
         }
       ],
-      "stars": 1418,
+      "stars": 1420,
       "author": "copymuse",
       "repoUrl": "https://github.com/copymuse/iReloc",
       "releaseNotes": "- **Anti-Reselling & Disclaimer**: Added clear anti-reselling notices and legal disclaimers.\n- **Fixed Plaintext MFi-v3 Credential Exposure in IPA**: Removed plaintext `MFi/` files from the `.ipa` bundle and switched to encrypted embedded credential protection.\n- **Comprehensive AI-Assisted UI & UX Polish**: Refined the UI and interaction experience across all screens with AI assistance for a cleaner interface and smoother, friendlier interactions.\n- **Anti-Snapback & Background Keep-Alive Enhancements**: Eliminated void-fix gaps during live updates and soft reconnects, added high-authority distant NMEA output, smooth micro-drift, `CLBackgroundActivitySession` authorization guards, and expanded `gs-loc` anti-snapback rules.\n- **Copy & Localization Refinements**: Polished user-facing copy across all 6 languages into clear, plain guidance and added Settings navigation hints to the PiP refresh overlay."
@@ -2719,7 +2719,7 @@
           "status": "ok"
         }
       ],
-      "stars": 46715,
+      "stars": 46720,
       "author": "Predidit",
       "repoUrl": "https://github.com/Predidit/Kazumi",
       "releaseNotes": "- 为低功耗设备新增仅锐化超分辨率支持 (@StevenKxy)\n- 新增超分辨率着色器缓存支持 (@Predidit)\n- 改善 webdav 兼容性 (#2952) (@billet-doux-j)\n- 修复部分 Linux 设备上视频解析器可能导致主线程冻结的问题 (#2964) (@lhfchym)\n- 优化 macOS/iOS 播放器性能 (@tanyaoting)"
@@ -2847,7 +2847,7 @@
           "status": "ok"
         }
       ],
-      "stars": 575,
+      "stars": 574,
       "author": "liuliuya2333",
       "repoUrl": "https://github.com/liuliuya2333/LiLite",
       "releaseNotes": "### 新功能\n\n- 首页 ASMR 频道（默认不显示，在 设置 › 外观与布局 › 导航布局 › 首页频道 里添加）：\n - 顶上是「全部收听」「随机」「定时关闭」和频道内搜索（搜 UP 主、触发音）；定时关闭开着时按钮上显示剩余时间。\n - 按触发音分类：推荐、助眠、耳语、敲击、口腔音、采耳、按摩、翻书、心跳、情景、白噪音；可按综合、最多播放、最新发布、最多收藏排序，按时长筛选。\n - 自动去掉和 ASMR 无关的视频（游戏实况、翻唱、测评之类），充电专属（只能试听）的不显示。\n - 点一下视频，就以听视频的方式从这一条开始连着听当前列表，锁屏也不停；正在听的那条封面角上显示「收听中」。长按或 ⋮ 菜单里可以「看视频」「加入待播」。\n - iPad 和 iPhone Duo 展开时按首页推荐那样的卡片排列。\n\n### 改进\n\n- 听视频起播更快：从头播时音频的索引和开头一次取回；在 Wi-Fi 下会预先取好前后各一个，切过去基本不用等（走流量、低数据模式不预取）。手机 Wi-Fi 实测点下到出声：视频页切听视频约 0.6–0.9 秒，自动连播到下一 P 约 0.5 秒。\n- 视频页播放器下面那排按钮换成官方的图标：字幕是「CC」框（开着字幕时是实心的），全屏是四角框，播放/暂停也换成官方那套。\n- iPhone Duo 展开竖着拿时，视频页（含番剧）收起状态栏，画面和弹幕顶到屏幕最上面，不再空着一条黑带。\n\n### 修复\n\n- 下拉刷新拉得远一点时，列表会上下抽一下（各个列表页都有）；刷新很快就回来时，收回刷新图标那一下也会跳。\n- 1.0.79 起在 App 里看视频时灵动岛一直显示正在播放：撤回了「前台播放也登记到控制中心和锁屏」，改回 1.0.78 的样子（开着后台播放离开 App 后才出现）。1.0.79 说明里关于杜比全景声空间音频（GitHub #55）的那条推测也随之作废。\n- 系统内核播放时，视频需要转码的情况下偶发的闪退。这是偶发问题，本机没能再次复现，是按崩溃日志做的修复。\n- 听视频页点「下一首」时，偶尔整个页面会收起来。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。"
@@ -2911,7 +2911,7 @@
           "status": "ok"
         }
       ],
-      "stars": 15758,
+      "stars": 15763,
       "author": "LiveContainer",
       "repoUrl": "https://github.com/LiveContainer/LiveContainer",
       "releaseNotes": "# This build is OUTDATED. Please use nightly version instead.\n\n# LiveContainer 3.8.0\n\n> [!Warning]\n> The standalone version requires **SideStore 0.6.2+** or **AltStore 2.2.1+** for installation.\n> To install LiveContainer with built-in SideStore (`LiveContainer+SideStore.ipa`), please use Impactor or iloader. See our installation guide for details.\n\n# New Features\n\n## Storage Management\n\n- Added a new storage management view with a breakdown of app bundles, containers, temporary files, app group data, tweaks, and other files. (Hidden apps' size is included in \"other\" section until unlocked)\n- Added per-app storage details, including app bundle size, container sizes, and last-used date.\n- Added actions to clean temporary files and caches, including guest app caches and LiveContainer's own caches.\n\n## Multiple LiveContainers\n- Added configurable launch priority for multiple LiveContainer instances, making shared-app shortcuts choose available instances in the order you prefer. (#1367)\n\n## Share to Apps in LiveContainer\nAdded a share extension to LiveContainer. When you share a URL or a file from iOS's share sheet, LiveContainer will ask which app you would like to open the URL/file i..."
@@ -3231,7 +3231,7 @@
           "status": "ok"
         }
       ],
-      "stars": 626,
+      "stars": 627,
       "author": "coflyn",
       "repoUrl": "https://github.com/coflyn/Mori",
       "releaseNotes": "# What's New in Mori 4.9.0\n\n### New Features & Enhancements\n\n* **File Sizes Before Download (#52)**: Quality buttons in the app and Quick Save show the file size when the server reports it.\n* **Facebook 1080p (#52)**: Available when the post offers it. SnapSave renders the file first, so it takes a little longer than 720p.\n* **TikTok Live Photos**: Photo posts save live photos as MP4, still slides as photos, and the sound as MP3.\n* **Reddit Galleries**: Photo galleries now download at original size.\n* **Private DNS Shortcut**: Settings → Network opens Android's network settings, where you can set Private DNS for the whole phone.\n* **Privacy Page**: PRIVACY.md lists the third-party services Mori contacts.\n\n### UI & Design\n\n* **Classic Navigation Bar**: Brings back the bottom navbar and the 4.7.0 Home controls, with Paste inside the input and a full-width Analyze button. Turn it on in Settings → Look & feel.\n* **Liquid (Beta)**: A new glass style in Settings → Look & feel → Glassmorphism. With the Classic Navigation Bar on, hold the navbar to lift a water drop that follows your finger. On Android the glass edges bend what is behind them; iOS uses a plain blur.\n* **Translations**: Cor..."
@@ -3678,7 +3678,7 @@
           "status": "ok"
         }
       ],
-      "stars": 8560,
+      "stars": 8559,
       "author": "ComicSparks",
       "repoUrl": "https://github.com/ComicSparks/pikapika",
       "releaseNotes": "如果进去是浏览器, 在当前页面找密码输入到地址栏回车\n\n更新内容: 图片超分, 设置里找, 修复了patreon发电, 阅读器中的菜单变得丰富\n\n发电功能已经恢复, 订单有一小时到几天延迟 \n用爱发电 限时活动, 填写推荐人, 双方多拿时长. \n\n若在软件里点了“网络加速”买了年费加速器, 并且知道怎么加群, 请联系管理员领取赠送的发电\n\nThe author will not publish this software’s source code or build artifacts through any channel other than GitHub. This project is provided solely for programming communication and learning purposes. Please comply with all applicable laws and regulations in your jurisdiction. The author assumes no responsibility for any actions or consequences arising from your downloading, using, or distributing the source code or build artifacts of this project; any resulting legal disputes or liabilities shall be borne solely by you.\n\n作者不会在 GitHub 以外的任何渠道发布本软件的源代码或构建产物。本项目仅用于编程交流与学习之目的。请您遵守所在地适用的法律法规。对于您下载、使用、传播本项目源代码或构建产物所引发的任何行为与后果，作者不承担任何责任；由此产生的任何法律纠纷或责任均由您自行承担。\n\n作者は、GitHub 以外のいかなる手段でも本ソフトウェアのソースコードまたはビルド成果物を公開しません。本プロジェクトは、プログラミングに関する交流および学習目的のみに提供されます。居住地域で適用される法令を遵守してください。本プロジェクトのソースコードまたはビルド成果物のダウンロード、使用、配布等に起因する一切の行為および結果について、作者は責任を負いません。これにより生じたいかなる法的紛争または責任も、利用者ご自身が負担するものとします。\n\n작성자는 GitHub 이외의 어떠한 경로로도 본 소프트웨어의 소스 코드 및 빌드 산출물을 배포하지 않습니다. 본 프로젝트는 프로그래밍 교류 및 학습 목적에 한하여 제공됩니다. 거주 지역의 관련 법률 및 규정을 준수하시기 바랍니다. 본 프로젝트의 소스 코드..."
@@ -3710,7 +3710,7 @@
           "status": "ok"
         }
       ],
-      "stars": 22423,
+      "stars": 22424,
       "author": "bggRGjQaUbCoE",
       "repoUrl": "https://github.com/bggRGjQaUbCoE/PiliPlus",
       "releaseNotes": "支持管理粉丝勋章\n支持进入直播间自动佩戴对应粉丝牌，默认关\n动态支持查看全文 https://github.com/bggRGjQaUbCoE/PiliPlus/issues/3420#issuecomment-6716986635\n支持更新已缓存视频的合集信息\n支持缓存/更新视频字幕、分段信息、音量均衡信息\n支持桌面端推荐 #3463 by @liaolon\n直播画中画、媒体通知添加刷新、弹幕显示按钮\n直播支持上报心跳、观看直播增加亲密度 #2073\n楼中楼评论支持线程式显示、保存评论链 #3351 by @My-Responsitories\n\n修复 bug\n修复音视频音频焦点问题 #2702\n修复部分视频评论显示不全 #3504\n修复私信失效卡片显示 #3481 by @HChaZZY\n修复动态详情页刷新指示器 #3477 by @PYH0809\n修复 iOS 登录验证码验证 #3484 by @ngbyspy\n修复 iOS 直播全屏底部边距 #3499 by @freejool\n修复 #3553 by @Tobiichi-Origuchi\n修复乐播旧控制地址导致的投屏失败 #3507 by @TG-Twilight\n修复 niri 退出画中画导致鼠标操作异常 #3471 by @Tobiichi-Origuchi\n修复播放器音量超过 100% 后的削波失真 #3448 by @No-World co-by @My-Responsitories"
@@ -4156,7 +4156,7 @@
           "status": "ok"
         }
       ],
-      "stars": 9337,
+      "stars": 9339,
       "author": "lollipopkit",
       "repoUrl": "https://github.com/lollipopkit/ServerBox",
       "releaseNotes": "### Added\n\n- **Updated app icons and in-app icon switcher:** refreshed the default app icon (with a vertical charcoal dark-mode background gradient matching iOS home screen icons), added Berry and borderless Pride alternate icons, and added an icon switcher in settings for iOS and Android.\n- **macOS Dock icon mode:** added a three-state Dock icon setting (`Show`, `When closed`, `Hide`) on macOS, ensuring the menu bar tray icon is active before hiding the Dock icon.\n- **Connection trace and visual trace sheet:** added connection tracing with redacted export for bug reports and a graphical connection trace sheet opened from the route overview.\n- **Onboarding LAN discovery:** folded credential discovery sources in onboarding and added mobile LAN discovery with improved Tailscale onboarding handling.\n- **Release build provenance attestations:** added build provenance attestations for release artifacts.\n\n### Changed\n\n- **Snippet run flow, container ports, About page and status layout:** refined snippet execution into a single Pick, Confirm and Run sheet with password masking and countdown guards; pinned container port pills to the right with overflow handling; updated the About page wit..."
@@ -4346,7 +4346,7 @@
           "status": "ok"
         }
       ],
-      "stars": 3615,
+      "stars": 3616,
       "author": "StikDebug",
       "repoUrl": "https://github.com/StikDebug/StikDebug",
       "releaseNotes": "* Yet another loopback VPN migration\n* Proper Apple TV support\n* Misc fixes, including #507\n\n## What's Changed\n* feat: add Swipterm to supported apps by @nekohasekai in https://github.com/StikDebug/StikDebug/pull/505\n\n## New Contributors\n* @nekohasekai made their first contribution in https://github.com/StikDebug/StikDebug/pull/505\n\n**Full Changelog**: https://github.com/StikDebug/StikDebug/compare/3.3.0...3.4.0"
@@ -4537,7 +4537,7 @@
           "status": "ok"
         }
       ],
-      "stars": 7465,
+      "stars": 7475,
       "author": "InukaAsith",
       "repoUrl": "https://github.com/InukaAsith/TwinDesk",
       "releaseNotes": "## TwinDesk 3.3.5: Mesh mode reimagined, a reworked File Shelf, TwinDesk TV and more\n\nTwinDesk 3.3 rebuilds **Multi-device** around what each device can do: drag any screen onto any monitor, jump the pointer to a monitor with a shortcut, let one computer manage the others, and unlock them with your phone's fingerprint. The **File Shelf** holds files on their way somewhere, the **Deck** turns into a desk dashboard with coding agents, usage and build status, and **controllers**, **photos** and the **phone's internet** can now be shared too. iPhones connect over a USB cable, and **TwinDesk TV** brings your phone and computers to an Android TV. 3.3.5 makes an expired TwinDesk on the iPhone easy to bring back from the computer, adds Traditional Chinese everywhere, disconnect alerts, a backup of texts and calls, a Quick Settings tile, a new cursor portal editor, and fixes the clipboard on KDE Wayland, Linux input access, firewall and Full KVM checks, and Monitor 2's drop line.\n\n<details>\n<summary><b> What's new and fixed in 3.3.5</b> (26 changes)</summary>\n\n- **iPhone signing: an expired TwinDesk is easy to bring back.** TwinDesk iPhone on the computer says when TwinDesk or another app h..."
@@ -4601,7 +4601,7 @@
           "status": "ok"
         }
       ],
-      "stars": 37432,
+      "stars": 37435,
       "author": "utmapp",
       "repoUrl": "https://github.com/utmapp/UTM",
       "releaseNotes": "## Highlights\n* (macOS) **DirectX graphics support for Windows**: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\n* **Vulkan 1.3 graphics support for Linux**: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\n* **Snapshots**: Save your VM at any point and go back to it later from the new Snapshots tab. Works with QEMU VMs on macOS and iOS 26, and with Apple Virtualization VMs on macOS 27.\n* (macOS) **Apple Virtualization on macOS 27**: Pass USB devices through to your VM, turn on Secure Boot for Linux, run a VM without saving changes, and let VMs talk to each other with new networking modes.\n* (macOS) **Smoother displays**: VMs now follow your display's refresh rate, so motion is fluid at up to 120 Hz on ProMotion displays.\n* **More reliable USB**: Fast external SSDs can now be shared with a VM, and disconnecting a drive no longer freezes UTM. On macOS, drives are safely unmounted before they are handed to a VM.\n* (iOS) **Better touch controls**: G..."
@@ -4633,7 +4633,7 @@
           "status": "ok"
         }
       ],
-      "stars": 2993,
+      "stars": 2997,
       "author": "CyrilPeng",
       "repoUrl": "https://github.com/CyrilPeng/Venera-Next",
       "releaseNotes": "### WebDAV 升级提醒\n\n- 旧版仍可能上传过期数据。请先分别备份本机和云端数据，**所有参与同步的设备都升级后再恢复同步**。\n- 升级后，请在首页确认一次同步方向。若某台设备的数据最全，先在该设备「上传」，成功后再用其他设备「下载」。若云端数据最全，各设备直接「下载」即可。下载会替换本机数据，不会自动合并。\n\n### 修复\n\n- 修复 WebDAV 自动同步可能用本机旧数据覆盖云端新备份的问题。两端都改过时会暂停同步，上传失败也会保留原备份。仅修改同步模式或间隔不再触发首次上传。\n- 修复新版本弹窗展开「更新内容」后，右侧滚动条遮住行末文字的问题。"
@@ -4697,7 +4697,7 @@
           "status": "ok"
         }
       ],
-      "stars": 1229,
+      "stars": 1230,
       "author": "huami1314",
       "repoUrl": "https://github.com/huami1314/WCLab",
       "releaseNotes": "- 修复：显式声明非空 `UILaunchScreen` 与 `UIApplicationSceneManifest`，防止部分签名工具重签后偶发全面屏上下黑边问题"
@@ -4729,7 +4729,7 @@
           "status": "ok"
         }
       ],
-      "stars": 2335,
+      "stars": 2338,
       "author": "kolbicz",
       "repoUrl": "https://github.com/kolbicz/WQFiles",
       "releaseNotes": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See Signing: hotd0g.\n\n# Worse Query Files 0.9.80\n\nWindows let you keep several folders open and switch between them. Thumbnails load more reliably. SQLite databases now keep their -wal when you copy, delete, import or restore them, so rows don't go missing. Counts read correctly in every language. This version also has many smaller fixes from a full code review.\n\n## New\n\n- **Windows (#121):** keep several places open at once, like windows in Filza or tabs in Safari.\n - **Opening:** touch and hold a folder, a container on Home, a Favorite or an app's container in Apps, and choose **Open in New Window**. Or tap **+** in the switcher to copy the window you're in, with all its tabs.\n - **Switching..."
@@ -4793,7 +4793,7 @@
           "status": "ok"
         }
       ],
-      "stars": 490,
+      "stars": 491,
       "author": "hseons",
       "repoUrl": "https://github.com/hseons/WQManager",
       "releaseNotes": "**空间透镜移动与复制、崩溃记录、备份变化提示，HDManager 支持 LiveContainer 访客环境**\n\n- WQManager 与 HDManager 同步升级到 0.7.2：新增「移动到…」「复制到…」、意外退出后的崩溃报告、备份期间文件持续变化提示。\n- 修复扫描失败、项目受限和保留旧索引时的原因说明；开启「减弱动态效果」时进度提示不再被灵动岛遮挡。\n- HDManager 修复 LiveContainer 访客环境下的访问与 App 枚举：hotd0g 连接失败时在未修补系统上回落到 worse_query，解析真实 App Group 目录；直接列 App 容器失败后继续标准枚举，并在扫描诊断中记录失败原因。\n\n**安装**\n\n| 文件 | 说明 |\n| --- | --- |\n| `WQManager-0.7.2.ipa` | WQManager 0.7.2（构建 11），ldid 签名，`mumu.pduola.WQManager`，App Group `group.mumu.wqmanager` |\n| `WQManager-0.7.2.ipa.sha256` | WQManager SHA-256 |\n| `WQManager-0.7.2-dSYM.zip` | WQManager 调试符号 |\n| `HDmanager-0.7.2.ipa` | HDManager 0.7.2（构建 13），ldid 签名（Team `7CWD652HZ9`），`mumu.pduola.HDManager`，App Group `group.mumu.wqmanager.hotd0g` |\n| `HDmanager-0.7.2.ipa.sha256` | HDManager SHA-256 |\n| `HDmanager-0.7.2-dSYM.zip` | HDManager 调试符号 |\n\n```\ndf15fd5bbc556e5c44e2f772e489532a4fd4675150a6d1abebdc7d2e273e8eb7 WQManager-0.7.2.ipa\n7ba8e79392afe786cddc45843f6172e45da3f2d1f065f3c15bcf7e7afe0afa81 HDmanager-0.7.2.ipa\n```\n\n**升级提示**\n\n本次不更改备份格式或历史存储目录。升级前请另存重要备份，并确保能找到加密备份的恢复密码。HDManager 与 WQManager 共享备份格式，但保留各自的存储与发布记录。"
