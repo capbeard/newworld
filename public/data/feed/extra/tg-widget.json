@@ -1,30 +1,8 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-22T08:52:02.268Z",
+  "updatedAt": "2026-12-22T15:10:34.263Z",
   "sourceId": "tg-widget",
   "items": [
-    {
-      "id": "tg-WidgetChannel-6316",
-      "category": "news",
-      "sourceId": "tg-widget",
-      "title": "StackPrism 栈棱镜",
-      "summary": "网站技术栈检测插件，可识别网页使用的前端框架、后端技术、服务器、CDN、建站系统、第三方服务、支付系统、分析工具及安全策略等，覆盖 50 多个分类，采用四路并行检测机制，综合扫描 DOM、全局变量、CSS、响应头、动态加载资源和 JavaScript 版权注释，并合并结果、过滤误",
-      "detail": "网站技术栈检测插件，可识别网页使用的前端框架、后端技术、服务器、CDN、建站系统、第三方服务、支付系统、分析工具及安全策略等，覆盖 50 多个分类，采用四路并行检测机制，综合扫描 DOM、全局变量、CSS、响应头、动态加载资源和 JavaScript 版权注释，并合并结果、过滤误判，免费开源，适用于 Chrome、Edge 和 Firefox 浏览器。\n\nGitHub Chrome 扩展商店",
-      "sources": [
-        {
-          "id": "tg-widget",
-          "name": "Widget 软件分享",
-          "url": "https://t.me/WidgetChannel/6316"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
-      "sourceType": "telegram",
-      "views": 6010,
-      "heatLabel": "6K",
-      "popularityScore": 6010,
-      "publishedAt": "2026-12-13T05:06:32+00:00",
-      "rank": 1
-    },
     {
       "id": "tg-WidgetChannel-6329",
       "category": "news",
@@ -39,13 +17,13 @@
           "url": "https://t.me/WidgetChannel/6329"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
+      "sourceAvatar": "https://cdn5.telesco.pe/file/JskAagy-Bnm1audGdVnIiAjRcmoArF2OryOMGlKpcv30hcOO8B_7G0XxNwMaHOuf3zhJAORMugIrSf1BpYar7Fs8fmMBjdUuc8AkXrgHuEZWj_bKa6lksaqAON_Fntuyo-d_nAQt9cKaCx0jia_XvWMkN1aIve5jWqMLP7lKeDlzO5zpwr5Dyt8Wed90nDnI0xnBn5-UTPIyYXcvzTGGlMaaiwmcaKtUC9AyFWyALcdAq6b68qMTNbCq-N81bWMSf7e1VMP2i8_j0w5jAcD41LbYrNS1o0yJTEyrhDyHAKUk1KiGbF3iVEOzyPdQfh8P_8y0eciQ7shYhbx7n4bQsQ.jpg",
       "sourceType": "telegram",
-      "views": 5560,
-      "heatLabel": "5.6K",
-      "popularityScore": 5560,
+      "views": 5650,
+      "heatLabel": "5.7K",
+      "popularityScore": 5650,
       "publishedAt": "2026-12-14T12:18:32+00:00",
-      "rank": 2
+      "rank": 1
     },
     {
       "id": "tg-WidgetChannel-6327",
@@ -60,13 +38,13 @@
           "url": "https://t.me/WidgetChannel/6327"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
+      "sourceAvatar": "https://cdn5.telesco.pe/file/JskAagy-Bnm1audGdVnIiAjRcmoArF2OryOMGlKpcv30hcOO8B_7G0XxNwMaHOuf3zhJAORMugIrSf1BpYar7Fs8fmMBjdUuc8AkXrgHuEZWj_bKa6lksaqAON_Fntuyo-d_nAQt9cKaCx0jia_XvWMkN1aIve5jWqMLP7lKeDlzO5zpwr5Dyt8Wed90nDnI0xnBn5-UTPIyYXcvzTGGlMaaiwmcaKtUC9AyFWyALcdAq6b68qMTNbCq-N81bWMSf7e1VMP2i8_j0w5jAcD41LbYrNS1o0yJTEyrhDyHAKUk1KiGbF3iVEOzyPdQfh8P_8y0eciQ7shYhbx7n4bQsQ.jpg",
       "sourceType": "telegram",
       "views": 5140,
       "heatLabel": "5.1K",
       "popularityScore": 5140,
       "publishedAt": "2026-12-14T12:18:27+00:00",
-      "rank": 3
+      "rank": 2
     },
     {
       "id": "tg-WidgetChannel-6339",
@@ -82,13 +60,13 @@
           "url": "https://t.me/WidgetChannel/6339"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
+      "sourceAvatar": "https://cdn5.telesco.pe/file/JskAagy-Bnm1audGdVnIiAjRcmoArF2OryOMGlKpcv30hcOO8B_7G0XxNwMaHOuf3zhJAORMugIrSf1BpYar7Fs8fmMBjdUuc8AkXrgHuEZWj_bKa6lksaqAON_Fntuyo-d_nAQt9cKaCx0jia_XvWMkN1aIve5jWqMLP7lKeDlzO5zpwr5Dyt8Wed90nDnI0xnBn5-UTPIyYXcvzTGGlMaaiwmcaKtUC9AyFWyALcdAq6b68qMTNbCq-N81bWMSf7e1VMP2i8_j0w5jAcD41LbYrNS1o0yJTEyrhDyHAKUk1KiGbF3iVEOzyPdQfh8P_8y0eciQ7shYhbx7n4bQsQ.jpg",
       "sourceType": "telegram",
-      "views": 4970,
+      "views": 5030,
       "heatLabel": "5K",
-      "popularityScore": 4970,
+      "popularityScore": 5030,
       "publishedAt": "2026-12-15T12:31:28+00:00",
-      "rank": 4
+      "rank": 3
     },
     {
       "id": "tg-WidgetChannel-6350",
@@ -104,35 +82,34 @@
           "url": "https://t.me/WidgetChannel/6350"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
+      "sourceAvatar": "https://cdn5.telesco.pe/file/JskAagy-Bnm1audGdVnIiAjRcmoArF2OryOMGlKpcv30hcOO8B_7G0XxNwMaHOuf3zhJAORMugIrSf1BpYar7Fs8fmMBjdUuc8AkXrgHuEZWj_bKa6lksaqAON_Fntuyo-d_nAQt9cKaCx0jia_XvWMkN1aIve5jWqMLP7lKeDlzO5zpwr5Dyt8Wed90nDnI0xnBn5-UTPIyYXcvzTGGlMaaiwmcaKtUC9AyFWyALcdAq6b68qMTNbCq-N81bWMSf7e1VMP2i8_j0w5jAcD41LbYrNS1o0yJTEyrhDyHAKUk1KiGbF3iVEOzyPdQfh8P_8y0eciQ7shYhbx7n4bQsQ.jpg",
       "sourceType": "telegram",
-      "views": 4760,
-      "heatLabel": "4.8K",
-      "popularityScore": 4760,
+      "views": 4870,
+      "heatLabel": "4.9K",
+      "popularityScore": 4870,
       "publishedAt": "2026-12-16T12:25:44+00:00",
-      "rank": 5
+      "rank": 4
     },
     {
-      "id": "tg-WidgetChannel-6326",
+      "id": "tg-WidgetChannel-6352",
       "category": "news",
       "sourceId": "tg-widget",
-      "title": "GitHub 中文化",
-      "summary": "把 GitHub 界面翻译成中文的浏览器插件，内置两套超过 3 万词条的本地词典，支持仓库、Issues、Pull Requests、Actions 等不同页面，仅翻译菜单、按钮、标题等界面内容，不修改代码、README、评论和提交信息，支持动态页面实时汉化、相对时间本地化、路径",
-      "detail": "把 GitHub 界面翻译成中文的浏览器插件，内置两套超过 3 万词条的本地词典，支持仓库、Issues、Pull Requests、Actions 等不同页面，仅翻译菜单、按钮、标题等界面内容，不修改代码、README、评论和提交信息，支持动态页面实时汉化、相对时间本地化、路径排除及自定义词条导入导出，本地处理无需联网，免费开源，适用于 Chrome、Edge、Firefox 浏览器。",
+      "title": "ACG图库",
+      "summary": "二次元高清壁纸下载站，专注收录动漫、游戏及 ACG 相关图片，提供手机壁纸、电脑壁纸等不同尺寸，部分资源支持 4K、8K 高清规格，支持关键词搜索，下载方式为夸克网盘，但是图片的体积不大，所以还比较方便的，完全免费，无需注册。",
       "sources": [
         {
           "id": "tg-widget",
           "name": "Widget 软件分享",
-          "url": "https://t.me/WidgetChannel/6326"
+          "url": "https://t.me/WidgetChannel/6352"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
+      "sourceAvatar": "https://cdn5.telesco.pe/file/JskAagy-Bnm1audGdVnIiAjRcmoArF2OryOMGlKpcv30hcOO8B_7G0XxNwMaHOuf3zhJAORMugIrSf1BpYar7Fs8fmMBjdUuc8AkXrgHuEZWj_bKa6lksaqAON_Fntuyo-d_nAQt9cKaCx0jia_XvWMkN1aIve5jWqMLP7lKeDlzO5zpwr5Dyt8Wed90nDnI0xnBn5-UTPIyYXcvzTGGlMaaiwmcaKtUC9AyFWyALcdAq6b68qMTNbCq-N81bWMSf7e1VMP2i8_j0w5jAcD41LbYrNS1o0yJTEyrhDyHAKUk1KiGbF3iVEOzyPdQfh8P_8y0eciQ7shYhbx7n4bQsQ.jpg",
       "sourceType": "telegram",
-      "views": 4750,
+      "views": 4800,
       "heatLabel": "4.8K",
-      "popularityScore": 4750,
-      "publishedAt": "2026-12-14T12:18:24+00:00",
-      "rank": 6
+      "popularityScore": 4800,
+      "publishedAt": "2026-12-16T12:26:49+00:00",
+      "rank": 5
     },
     {
       "id": "tg-WidgetChannel-6338",
@@ -148,34 +125,13 @@
           "url": "https://t.me/WidgetChannel/6338"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
+      "sourceAvatar": "https://cdn5.telesco.pe/file/JskAagy-Bnm1audGdVnIiAjRcmoArF2OryOMGlKpcv30hcOO8B_7G0XxNwMaHOuf3zhJAORMugIrSf1BpYar7Fs8fmMBjdUuc8AkXrgHuEZWj_bKa6lksaqAON_Fntuyo-d_nAQt9cKaCx0jia_XvWMkN1aIve5jWqMLP7lKeDlzO5zpwr5Dyt8Wed90nDnI0xnBn5-UTPIyYXcvzTGGlMaaiwmcaKtUC9AyFWyALcdAq6b68qMTNbCq-N81bWMSf7e1VMP2i8_j0w5jAcD41LbYrNS1o0yJTEyrhDyHAKUk1KiGbF3iVEOzyPdQfh8P_8y0eciQ7shYhbx7n4bQsQ.jpg",
       "sourceType": "telegram",
-      "views": 4740,
-      "heatLabel": "4.7K",
-      "popularityScore": 4740,
+      "views": 4800,
+      "heatLabel": "4.8K",
+      "popularityScore": 4800,
       "publishedAt": "2026-12-15T12:31:26+00:00",
-      "rank": 7
-    },
-    {
-      "id": "tg-WidgetChannel-6352",
-      "category": "news",
-      "sourceId": "tg-widget",
-      "title": "ACG图库",
-      "summary": "二次元高清壁纸下载站，专注收录动漫、游戏及 ACG 相关图片，提供手机壁纸、电脑壁纸等不同尺寸，部分资源支持 4K、8K 高清规格，支持关键词搜索，下载方式为夸克网盘，但是图片的体积不大，所以还比较方便的，完全免费，无需注册。",
-      "sources": [
-        {
-          "id": "tg-widget",
-          "name": "Widget 软件分享",
-          "url": "https://t.me/WidgetChannel/6352"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
-      "sourceType": "telegram",
-      "views": 4700,
-      "heatLabel": "4.7K",
-      "popularityScore": 4700,
-      "publishedAt": "2026-12-16T12:26:49+00:00",
-      "rank": 8
+      "rank": 6
     },
     {
       "id": "tg-WidgetChannel-6363",
@@ -191,13 +147,13 @@
           "url": "https://t.me/WidgetChannel/6363"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
+      "sourceAvatar": "https://cdn5.telesco.pe/file/JskAagy-Bnm1audGdVnIiAjRcmoArF2OryOMGlKpcv30hcOO8B_7G0XxNwMaHOuf3zhJAORMugIrSf1BpYar7Fs8fmMBjdUuc8AkXrgHuEZWj_bKa6lksaqAON_Fntuyo-d_nAQt9cKaCx0jia_XvWMkN1aIve5jWqMLP7lKeDlzO5zpwr5Dyt8Wed90nDnI0xnBn5-UTPIyYXcvzTGGlMaaiwmcaKtUC9AyFWyALcdAq6b68qMTNbCq-N81bWMSf7e1VMP2i8_j0w5jAcD41LbYrNS1o0yJTEyrhDyHAKUk1KiGbF3iVEOzyPdQfh8P_8y0eciQ7shYhbx7n4bQsQ.jpg",
       "sourceType": "telegram",
-      "views": 4370,
+      "views": 4440,
       "heatLabel": "4.4K",
-      "popularityScore": 4370,
+      "popularityScore": 4440,
       "publishedAt": "2026-12-17T12:10:32+00:00",
-      "rank": 9
+      "rank": 7
     },
     {
       "id": "tg-WidgetChannel-6349",
@@ -213,13 +169,13 @@
           "url": "https://t.me/WidgetChannel/6349"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
+      "sourceAvatar": "https://cdn5.telesco.pe/file/JskAagy-Bnm1audGdVnIiAjRcmoArF2OryOMGlKpcv30hcOO8B_7G0XxNwMaHOuf3zhJAORMugIrSf1BpYar7Fs8fmMBjdUuc8AkXrgHuEZWj_bKa6lksaqAON_Fntuyo-d_nAQt9cKaCx0jia_XvWMkN1aIve5jWqMLP7lKeDlzO5zpwr5Dyt8Wed90nDnI0xnBn5-UTPIyYXcvzTGGlMaaiwmcaKtUC9AyFWyALcdAq6b68qMTNbCq-N81bWMSf7e1VMP2i8_j0w5jAcD41LbYrNS1o0yJTEyrhDyHAKUk1KiGbF3iVEOzyPdQfh8P_8y0eciQ7shYhbx7n4bQsQ.jpg",
       "sourceType": "telegram",
-      "views": 4280,
-      "heatLabel": "4.3K",
-      "popularityScore": 4280,
+      "views": 4380,
+      "heatLabel": "4.4K",
+      "popularityScore": 4380,
       "publishedAt": "2026-12-16T12:25:41+00:00",
-      "rank": 10
+      "rank": 8
     },
     {
       "id": "tg-WidgetChannel-6362",
@@ -234,13 +190,13 @@
           "url": "https://t.me/WidgetChannel/6362"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
+      "sourceAvatar": "https://cdn5.telesco.pe/file/JskAagy-Bnm1audGdVnIiAjRcmoArF2OryOMGlKpcv30hcOO8B_7G0XxNwMaHOuf3zhJAORMugIrSf1BpYar7Fs8fmMBjdUuc8AkXrgHuEZWj_bKa6lksaqAON_Fntuyo-d_nAQt9cKaCx0jia_XvWMkN1aIve5jWqMLP7lKeDlzO5zpwr5Dyt8Wed90nDnI0xnBn5-UTPIyYXcvzTGGlMaaiwmcaKtUC9AyFWyALcdAq6b68qMTNbCq-N81bWMSf7e1VMP2i8_j0w5jAcD41LbYrNS1o0yJTEyrhDyHAKUk1KiGbF3iVEOzyPdQfh8P_8y0eciQ7shYhbx7n4bQsQ.jpg",
       "sourceType": "telegram",
-      "views": 4170,
-      "heatLabel": "4.2K",
-      "popularityScore": 4170,
+      "views": 4270,
+      "heatLabel": "4.3K",
+      "popularityScore": 4270,
       "publishedAt": "2026-12-17T12:10:23+00:00",
-      "rank": 11
+      "rank": 9
     },
     {
       "id": "tg-WidgetChannel-6375",
@@ -256,13 +212,13 @@
           "url": "https://t.me/WidgetChannel/6375"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
+      "sourceAvatar": "https://cdn5.telesco.pe/file/JskAagy-Bnm1audGdVnIiAjRcmoArF2OryOMGlKpcv30hcOO8B_7G0XxNwMaHOuf3zhJAORMugIrSf1BpYar7Fs8fmMBjdUuc8AkXrgHuEZWj_bKa6lksaqAON_Fntuyo-d_nAQt9cKaCx0jia_XvWMkN1aIve5jWqMLP7lKeDlzO5zpwr5Dyt8Wed90nDnI0xnBn5-UTPIyYXcvzTGGlMaaiwmcaKtUC9AyFWyALcdAq6b68qMTNbCq-N81bWMSf7e1VMP2i8_j0w5jAcD41LbYrNS1o0yJTEyrhDyHAKUk1KiGbF3iVEOzyPdQfh8P_8y0eciQ7shYhbx7n4bQsQ.jpg",
       "sourceType": "telegram",
-      "views": 3980,
-      "heatLabel": "4K",
-      "popularityScore": 3980,
+      "views": 4100,
+      "heatLabel": "4.1K",
+      "popularityScore": 4100,
       "publishedAt": "2026-12-18T12:21:36+00:00",
-      "rank": 12
+      "rank": 10
     },
     {
       "id": "tg-WidgetChannel-6361",
@@ -278,13 +234,13 @@
           "url": "https://t.me/WidgetChannel/6361"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
+      "sourceAvatar": "https://cdn5.telesco.pe/file/JskAagy-Bnm1audGdVnIiAjRcmoArF2OryOMGlKpcv30hcOO8B_7G0XxNwMaHOuf3zhJAORMugIrSf1BpYar7Fs8fmMBjdUuc8AkXrgHuEZWj_bKa6lksaqAON_Fntuyo-d_nAQt9cKaCx0jia_XvWMkN1aIve5jWqMLP7lKeDlzO5zpwr5Dyt8Wed90nDnI0xnBn5-UTPIyYXcvzTGGlMaaiwmcaKtUC9AyFWyALcdAq6b68qMTNbCq-N81bWMSf7e1VMP2i8_j0w5jAcD41LbYrNS1o0yJTEyrhDyHAKUk1KiGbF3iVEOzyPdQfh8P_8y0eciQ7shYhbx7n4bQsQ.jpg",
       "sourceType": "telegram",
-      "views": 3860,
-      "heatLabel": "3.9K",
-      "popularityScore": 3860,
+      "views": 4010,
+      "heatLabel": "4K",
+      "popularityScore": 4010,
       "publishedAt": "2026-12-17T12:10:21+00:00",
-      "rank": 13
+      "rank": 11
     },
     {
       "id": "tg-WidgetChannel-6372",
@@ -299,13 +255,13 @@
           "url": "https://t.me/WidgetChannel/6372"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
+      "sourceAvatar": "https://cdn5.telesco.pe/file/JskAagy-Bnm1audGdVnIiAjRcmoArF2OryOMGlKpcv30hcOO8B_7G0XxNwMaHOuf3zhJAORMugIrSf1BpYar7Fs8fmMBjdUuc8AkXrgHuEZWj_bKa6lksaqAON_Fntuyo-d_nAQt9cKaCx0jia_XvWMkN1aIve5jWqMLP7lKeDlzO5zpwr5Dyt8Wed90nDnI0xnBn5-UTPIyYXcvzTGGlMaaiwmcaKtUC9AyFWyALcdAq6b68qMTNbCq-N81bWMSf7e1VMP2i8_j0w5jAcD41LbYrNS1o0yJTEyrhDyHAKUk1KiGbF3iVEOzyPdQfh8P_8y0eciQ7shYhbx7n4bQsQ.jpg",
       "sourceType": "telegram",
-      "views": 3310,
-      "heatLabel": "3.3K",
-      "popularityScore": 3310,
+      "views": 3430,
+      "heatLabel": "3.4K",
+      "popularityScore": 3430,
       "publishedAt": "2026-12-18T12:21:15+00:00",
-      "rank": 14
+      "rank": 12
     },
     {
       "id": "tg-WidgetChannel-6383",
@@ -321,13 +277,13 @@
           "url": "https://t.me/WidgetChannel/6383"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
+      "sourceAvatar": "https://cdn5.telesco.pe/file/JskAagy-Bnm1audGdVnIiAjRcmoArF2OryOMGlKpcv30hcOO8B_7G0XxNwMaHOuf3zhJAORMugIrSf1BpYar7Fs8fmMBjdUuc8AkXrgHuEZWj_bKa6lksaqAON_Fntuyo-d_nAQt9cKaCx0jia_XvWMkN1aIve5jWqMLP7lKeDlzO5zpwr5Dyt8Wed90nDnI0xnBn5-UTPIyYXcvzTGGlMaaiwmcaKtUC9AyFWyALcdAq6b68qMTNbCq-N81bWMSf7e1VMP2i8_j0w5jAcD41LbYrNS1o0yJTEyrhDyHAKUk1KiGbF3iVEOzyPdQfh8P_8y0eciQ7shYhbx7n4bQsQ.jpg",
       "sourceType": "telegram",
-      "views": 2730,
-      "heatLabel": "2.7K",
-      "popularityScore": 2730,
+      "views": 2860,
+      "heatLabel": "2.9K",
+      "popularityScore": 2860,
       "publishedAt": "2026-12-19T12:21:42+00:00",
-      "rank": 15
+      "rank": 13
     },
     {
       "id": "tg-WidgetChannel-6398",
@@ -343,13 +299,13 @@
           "url": "https://t.me/WidgetChannel/6398"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
+      "sourceAvatar": "https://cdn5.telesco.pe/file/JskAagy-Bnm1audGdVnIiAjRcmoArF2OryOMGlKpcv30hcOO8B_7G0XxNwMaHOuf3zhJAORMugIrSf1BpYar7Fs8fmMBjdUuc8AkXrgHuEZWj_bKa6lksaqAON_Fntuyo-d_nAQt9cKaCx0jia_XvWMkN1aIve5jWqMLP7lKeDlzO5zpwr5Dyt8Wed90nDnI0xnBn5-UTPIyYXcvzTGGlMaaiwmcaKtUC9AyFWyALcdAq6b68qMTNbCq-N81bWMSf7e1VMP2i8_j0w5jAcD41LbYrNS1o0yJTEyrhDyHAKUk1KiGbF3iVEOzyPdQfh8P_8y0eciQ7shYhbx7n4bQsQ.jpg",
       "sourceType": "telegram",
-      "views": 2630,
-      "heatLabel": "2.6K",
-      "popularityScore": 2630,
+      "views": 2800,
+      "heatLabel": "2.8K",
+      "popularityScore": 2800,
       "publishedAt": "2026-12-20T12:22:34+00:00",
-      "rank": 16
+      "rank": 14
     },
     {
       "id": "tg-WidgetChannel-6396",
@@ -364,13 +320,13 @@
           "url": "https://t.me/WidgetChannel/6396"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
+      "sourceAvatar": "https://cdn5.telesco.pe/file/JskAagy-Bnm1audGdVnIiAjRcmoArF2OryOMGlKpcv30hcOO8B_7G0XxNwMaHOuf3zhJAORMugIrSf1BpYar7Fs8fmMBjdUuc8AkXrgHuEZWj_bKa6lksaqAON_Fntuyo-d_nAQt9cKaCx0jia_XvWMkN1aIve5jWqMLP7lKeDlzO5zpwr5Dyt8Wed90nDnI0xnBn5-UTPIyYXcvzTGGlMaaiwmcaKtUC9AyFWyALcdAq6b68qMTNbCq-N81bWMSf7e1VMP2i8_j0w5jAcD41LbYrNS1o0yJTEyrhDyHAKUk1KiGbF3iVEOzyPdQfh8P_8y0eciQ7shYhbx7n4bQsQ.jpg",
       "sourceType": "telegram",
-      "views": 2320,
-      "heatLabel": "2.3K",
-      "popularityScore": 2320,
+      "views": 2470,
+      "heatLabel": "2.5K",
+      "popularityScore": 2470,
       "publishedAt": "2026-12-20T12:21:20+00:00",
-      "rank": 17
+      "rank": 15
     },
     {
       "id": "tg-WidgetChannel-6399",
@@ -385,34 +341,13 @@
           "url": "https://t.me/WidgetChannel/6399"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
+      "sourceAvatar": "https://cdn5.telesco.pe/file/JskAagy-Bnm1audGdVnIiAjRcmoArF2OryOMGlKpcv30hcOO8B_7G0XxNwMaHOuf3zhJAORMugIrSf1BpYar7Fs8fmMBjdUuc8AkXrgHuEZWj_bKa6lksaqAON_Fntuyo-d_nAQt9cKaCx0jia_XvWMkN1aIve5jWqMLP7lKeDlzO5zpwr5Dyt8Wed90nDnI0xnBn5-UTPIyYXcvzTGGlMaaiwmcaKtUC9AyFWyALcdAq6b68qMTNbCq-N81bWMSf7e1VMP2i8_j0w5jAcD41LbYrNS1o0yJTEyrhDyHAKUk1KiGbF3iVEOzyPdQfh8P_8y0eciQ7shYhbx7n4bQsQ.jpg",
       "sourceType": "telegram",
-      "views": 1890,
-      "heatLabel": "1.9K",
-      "popularityScore": 1890,
+      "views": 2080,
+      "heatLabel": "2.1K",
+      "popularityScore": 2080,
       "publishedAt": "2026-12-21T04:36:41+00:00",
-      "rank": 18
-    },
-    {
-      "id": "tg-WidgetChannel-6408",
-      "category": "news",
-      "sourceId": "tg-widget",
-      "title": "Epic 冬季假日连送 仅限当日领取",
-      "summary": "Graveyard Keeper\n\n价格 ¥62 → 免费\n\n无法领取更多游戏的解决办法",
-      "sources": [
-        {
-          "id": "tg-widget",
-          "name": "Widget 软件分享",
-          "url": "https://t.me/WidgetChannel/6408"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
-      "sourceType": "telegram",
-      "views": 1650,
-      "heatLabel": "1.6K",
-      "popularityScore": 1650,
-      "publishedAt": "2026-12-21T12:09:51+00:00",
-      "rank": 19
+      "rank": 16
     },
     {
       "id": "tg-WidgetChannel-6407",
@@ -428,12 +363,77 @@
           "url": "https://t.me/WidgetChannel/6407"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/lxxOkkTUD20qMx0hd1Acw7WVHs1J4gGeKD1FnrCiNLN3VbcHTc9JpcseR5M3R_KKabe8DPPJEyLmGJial3yxJYJlBHD5STU4XeYp0Ji36MgIQmF65Y5L0Snpy1bYGZWMOuxa-8d1jg44koQWnGUEY-y9ktCV2sgdJnU5hh9PY4xTn-endDXd7wquxeXSifmz-wvD-QzkVk9kul5a6y4UTPjYcEQF9TZav5CuF9SozG0qgGsIr_Z8Io-rgdvUYdOmC30Dae3o24bY3DwkbzugMGBpaHVJeR8mdeH1k0_Pu8XpikYTbdIWZS7-vc0Zghuwz3_yN7oSd74_8JsqrjFKzQ.jpg",
+      "sourceAvatar": "https://cdn5.telesco.pe/file/JskAagy-Bnm1audGdVnIiAjRcmoArF2OryOMGlKpcv30hcOO8B_7G0XxNwMaHOuf3zhJAORMugIrSf1BpYar7Fs8fmMBjdUuc8AkXrgHuEZWj_bKa6lksaqAON_Fntuyo-d_nAQt9cKaCx0jia_XvWMkN1aIve5jWqMLP7lKeDlzO5zpwr5Dyt8Wed90nDnI0xnBn5-UTPIyYXcvzTGGlMaaiwmcaKtUC9AyFWyALcdAq6b68qMTNbCq-N81bWMSf7e1VMP2i8_j0w5jAcD41LbYrNS1o0yJTEyrhDyHAKUk1KiGbF3iVEOzyPdQfh8P_8y0eciQ7shYhbx7n4bQsQ.jpg",
       "sourceType": "telegram",
-      "views": 1410,
-      "heatLabel": "1.4K",
-      "popularityScore": 1410,
+      "views": 1700,
+      "heatLabel": "1.7K",
+      "popularityScore": 1700,
       "publishedAt": "2026-12-21T12:09:49+00:00",
+      "rank": 17
+    },
+    {
+      "id": "tg-WidgetChannel-6420",
+      "category": "news",
+      "sourceId": "tg-widget",
+      "title": "CBZ Reader",
+      "summary": "CBZ 漫画在线阅读，支持包含 JPG、PNG、WebP、GIF、AVIF 或 BMP 页面格式的 CBZ 和 ZIP 压缩包，直接在浏览器中打开即可逐页阅读漫画，还内置 CBZ 转 PDF 功能，可按照原始图片尺寸或 A4 页面重新生成 PDF，支持日漫阅读模式、阅读进度、页面",
+      "detail": "CBZ 漫画在线阅读，支持包含 JPG、PNG、WebP、GIF、AVIF 或 BMP 页面格式的 CBZ 和 ZIP 压缩包，直接在浏览器中打开即可逐页阅读漫画，还内置 CBZ 转 PDF 功能，可按照原始图片尺寸或 A4 页面重新生成 PDF，支持日漫阅读模式、阅读进度、页面书签等，完全本地解析和处理，免费开源，无需注册。\n\n体验地址",
+      "sources": [
+        {
+          "id": "tg-widget",
+          "name": "Widget 软件分享",
+          "url": "https://t.me/WidgetChannel/6420"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/JskAagy-Bnm1audGdVnIiAjRcmoArF2OryOMGlKpcv30hcOO8B_7G0XxNwMaHOuf3zhJAORMugIrSf1BpYar7Fs8fmMBjdUuc8AkXrgHuEZWj_bKa6lksaqAON_Fntuyo-d_nAQt9cKaCx0jia_XvWMkN1aIve5jWqMLP7lKeDlzO5zpwr5Dyt8Wed90nDnI0xnBn5-UTPIyYXcvzTGGlMaaiwmcaKtUC9AyFWyALcdAq6b68qMTNbCq-N81bWMSf7e1VMP2i8_j0w5jAcD41LbYrNS1o0yJTEyrhDyHAKUk1KiGbF3iVEOzyPdQfh8P_8y0eciQ7shYhbx7n4bQsQ.jpg",
+      "sourceType": "telegram",
+      "views": 495,
+      "heatLabel": "495",
+      "popularityScore": 495,
+      "publishedAt": "2026-12-22T13:10:02+00:00",
+      "rank": 18
+    },
+    {
+      "id": "tg-WidgetChannel-6418",
+      "category": "news",
+      "sourceId": "tg-widget",
+      "title": "Epic 冬季假日连送 仅限当日领取",
+      "summary": "我在地府打麻将\n\n价格 ¥53 → 免费\n\n无法领取更多游戏的解决办法",
+      "sources": [
+        {
+          "id": "tg-widget",
+          "name": "Widget 软件分享",
+          "url": "https://t.me/WidgetChannel/6418"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/JskAagy-Bnm1audGdVnIiAjRcmoArF2OryOMGlKpcv30hcOO8B_7G0XxNwMaHOuf3zhJAORMugIrSf1BpYar7Fs8fmMBjdUuc8AkXrgHuEZWj_bKa6lksaqAON_Fntuyo-d_nAQt9cKaCx0jia_XvWMkN1aIve5jWqMLP7lKeDlzO5zpwr5Dyt8Wed90nDnI0xnBn5-UTPIyYXcvzTGGlMaaiwmcaKtUC9AyFWyALcdAq6b68qMTNbCq-N81bWMSf7e1VMP2i8_j0w5jAcD41LbYrNS1o0yJTEyrhDyHAKUk1KiGbF3iVEOzyPdQfh8P_8y0eciQ7shYhbx7n4bQsQ.jpg",
+      "sourceType": "telegram",
+      "views": 443,
+      "heatLabel": "443",
+      "popularityScore": 443,
+      "publishedAt": "2026-12-22T13:09:31+00:00",
+      "rank": 19
+    },
+    {
+      "id": "tg-WidgetChannel-6417",
+      "category": "news",
+      "sourceId": "tg-widget",
+      "title": "LayoutKeeper",
+      "summary": "macOS 窗口布局恢复工具，可记住不同外接显示器的窗口位置、大小及所属桌面，重新连接显示器后自动恢复，支持多套命名布局、历史版本、恢复前预览和一键撤销，可按显示器 EDID 区分不同屏幕，并设置关闭、询问或自动恢复模式，目前仅支持一台外接显示器，免费开源，支持 macOS 14",
+      "detail": "macOS 窗口布局恢复工具，可记住不同外接显示器的窗口位置、大小及所属桌面，重新连接显示器后自动恢复，支持多套命名布局、历史版本、恢复前预览和一键撤销，可按显示器 EDID 区分不同屏幕，并设置关闭、询问或自动恢复模式，目前仅支持一台外接显示器，免费开源，支持 macOS 14 及以上。",
+      "sources": [
+        {
+          "id": "tg-widget",
+          "name": "Widget 软件分享",
+          "url": "https://t.me/WidgetChannel/6417"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/JskAagy-Bnm1audGdVnIiAjRcmoArF2OryOMGlKpcv30hcOO8B_7G0XxNwMaHOuf3zhJAORMugIrSf1BpYar7Fs8fmMBjdUuc8AkXrgHuEZWj_bKa6lksaqAON_Fntuyo-d_nAQt9cKaCx0jia_XvWMkN1aIve5jWqMLP7lKeDlzO5zpwr5Dyt8Wed90nDnI0xnBn5-UTPIyYXcvzTGGlMaaiwmcaKtUC9AyFWyALcdAq6b68qMTNbCq-N81bWMSf7e1VMP2i8_j0w5jAcD41LbYrNS1o0yJTEyrhDyHAKUk1KiGbF3iVEOzyPdQfh8P_8y0eciQ7shYhbx7n4bQsQ.jpg",
+      "sourceType": "telegram",
+      "views": 413,
+      "heatLabel": "413",
+      "popularityScore": 413,
+      "publishedAt": "2026-12-22T13:09:29+00:00",
       "rank": 20
     }
   ]

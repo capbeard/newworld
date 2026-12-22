@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-22T08:52:02.268Z",
+  "updatedAt": "2026-12-22T15:10:34.263Z",
   "sourceId": "tg-xsbb",
   "items": [
     {
@@ -90,6 +90,27 @@
       "rank": 4
     },
     {
+      "id": "tg-me888888888888-10536",
+      "category": "news",
+      "sourceId": "tg-xsbb",
+      "title": "建议：配置后更换一下订阅地址、以及证书信息 俺去让AI给我调试了，如果今天或者明天没回话，说明AI给我调断网了…",
+      "summary": "",
+      "sources": [
+        {
+          "id": "tg-xsbb",
+          "name": "小声逼逼",
+          "url": "https://t.me/me888888888888/10536"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/MOcfqSsxTgOME7s5JHUcsWbAeYjat5222mzjrrZVph3eZnTfRj_Dz5cIYIAB6II7QBq4TbKqICAInLx5FojCHDVkfI62R31UNN9sGM2H-gTUnDlKLu5Tb1E6wF_SsQGkvcjp_NCGheiFL40NPeVVibkgMZysuRPO1D8VL1Z5HlPemM06G6EIFOinLTnJQpV0_VdH8KvrHtRvijTydWUE4DvdzTFOrZ-sr_SjH52CoFQl348uba-yQeML1jy5TvlE8F9hnfJo426OxPPtw0Gqwyobx-G2949O_zVLXeB7_q43GFytY332OgRUbvhicBZvT8ZytfPRC4Kfx7KqEmfhuw.jpg",
+      "sourceType": "telegram",
+      "views": 6540,
+      "heatLabel": "6.5K",
+      "popularityScore": 6540,
+      "publishedAt": "2026-12-21T02:29:43+00:00",
+      "rank": 5
+    },
+    {
       "id": "tg-me888888888888-10516",
       "category": "news",
       "sourceId": "tg-xsbb",
@@ -109,27 +130,6 @@
       "heatLabel": "6.5K",
       "popularityScore": 6480,
       "publishedAt": "2026-12-19T08:04:33+00:00",
-      "rank": 5
-    },
-    {
-      "id": "tg-me888888888888-10536",
-      "category": "news",
-      "sourceId": "tg-xsbb",
-      "title": "建议：配置后更换一下订阅地址、以及证书信息 俺去让AI给我调试了，如果今天或者明天没回话，说明AI给我调断网了…",
-      "summary": "",
-      "sources": [
-        {
-          "id": "tg-xsbb",
-          "name": "小声逼逼",
-          "url": "https://t.me/me888888888888/10536"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/MOcfqSsxTgOME7s5JHUcsWbAeYjat5222mzjrrZVph3eZnTfRj_Dz5cIYIAB6II7QBq4TbKqICAInLx5FojCHDVkfI62R31UNN9sGM2H-gTUnDlKLu5Tb1E6wF_SsQGkvcjp_NCGheiFL40NPeVVibkgMZysuRPO1D8VL1Z5HlPemM06G6EIFOinLTnJQpV0_VdH8KvrHtRvijTydWUE4DvdzTFOrZ-sr_SjH52CoFQl348uba-yQeML1jy5TvlE8F9hnfJo426OxPPtw0Gqwyobx-G2949O_zVLXeB7_q43GFytY332OgRUbvhicBZvT8ZytfPRC4Kfx7KqEmfhuw.jpg",
-      "sourceType": "telegram",
-      "views": 6330,
-      "heatLabel": "6.3K",
-      "popularityScore": 6330,
-      "publishedAt": "2026-12-21T02:29:43+00:00",
       "rank": 6
     },
     {
@@ -148,11 +148,54 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/MOcfqSsxTgOME7s5JHUcsWbAeYjat5222mzjrrZVph3eZnTfRj_Dz5cIYIAB6II7QBq4TbKqICAInLx5FojCHDVkfI62R31UNN9sGM2H-gTUnDlKLu5Tb1E6wF_SsQGkvcjp_NCGheiFL40NPeVVibkgMZysuRPO1D8VL1Z5HlPemM06G6EIFOinLTnJQpV0_VdH8KvrHtRvijTydWUE4DvdzTFOrZ-sr_SjH52CoFQl348uba-yQeML1jy5TvlE8F9hnfJo426OxPPtw0Gqwyobx-G2949O_zVLXeB7_q43GFytY332OgRUbvhicBZvT8ZytfPRC4Kfx7KqEmfhuw.jpg",
       "sourceType": "telegram",
-      "views": 5470,
-      "heatLabel": "5.5K",
-      "popularityScore": 5470,
+      "views": 5900,
+      "heatLabel": "5.9K",
+      "popularityScore": 5900,
       "publishedAt": "2026-12-21T13:37:09+00:00",
       "rank": 7
+    },
+    {
+      "id": "tg-me888888888888-10551",
+      "category": "news",
+      "sourceId": "tg-xsbb",
+      "title": "苹果 AppStore 充值限时额外送10% 苹果国区又又又又开展 AppStore 充值限时额外送10%活动，本次活动结束时间依旧未知",
+      "summary": "充值金额需介于 5 元至 1000 元之间，奖励上限为 1 次，是否可享此优惠则根据账户信息或购买记录（最终解释权归Apple所有） 参与步骤：AppStore — 右上角头像 — 选择为Apple账户充值 注意：额外送10%活动不等同于9折。",
+      "sources": [
+        {
+          "id": "tg-xsbb",
+          "name": "小声逼逼",
+          "url": "https://t.me/me888888888888/10551"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/MOcfqSsxTgOME7s5JHUcsWbAeYjat5222mzjrrZVph3eZnTfRj_Dz5cIYIAB6II7QBq4TbKqICAInLx5FojCHDVkfI62R31UNN9sGM2H-gTUnDlKLu5Tb1E6wF_SsQGkvcjp_NCGheiFL40NPeVVibkgMZysuRPO1D8VL1Z5HlPemM06G6EIFOinLTnJQpV0_VdH8KvrHtRvijTydWUE4DvdzTFOrZ-sr_SjH52CoFQl348uba-yQeML1jy5TvlE8F9hnfJo426OxPPtw0Gqwyobx-G2949O_zVLXeB7_q43GFytY332OgRUbvhicBZvT8ZytfPRC4Kfx7KqEmfhuw.jpg",
+      "sourceType": "telegram",
+      "views": 3970,
+      "heatLabel": "4K",
+      "popularityScore": 3970,
+      "publishedAt": "2026-12-22T09:10:10+00:00",
+      "rank": 8
+    },
+    {
+      "id": "tg-me888888888888-10554",
+      "category": "news",
+      "sourceId": "tg-xsbb",
+      "title": "【转存&引流】媒体托管机器人",
+      "summary": "【苹果限免】 App Store 限免应用 & ...\n\n【资源分享】小声逼逼\n\n【资源分享】浅秋分享社 | 软件 |游戏分享\n\n【科技分享】折腾啥\n\n【网络分享】书墨资源\n\n【频道推荐】Naruto 频道推荐\n\n【书籍分享】电子书资源分享\n\n【软件分享】DouHub | 软件",
+      "detail": "【苹果限免】 App Store 限免应用 & ...\n\n【资源分享】小声逼逼\n\n【资源分享】浅秋分享社 | 软件 |游戏分享\n\n【科技分享】折腾啥\n\n【网络分享】书墨资源\n\n【频道推荐】Naruto 频道推荐\n\n【书籍分享】电子书资源分享\n\n【软件分享】DouHub | 软件模块分享\n\nPowered by @Summer_Clear_Sky_Bot",
+      "sources": [
+        {
+          "id": "tg-xsbb",
+          "name": "小声逼逼",
+          "url": "https://t.me/me888888888888/10554"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/MOcfqSsxTgOME7s5JHUcsWbAeYjat5222mzjrrZVph3eZnTfRj_Dz5cIYIAB6II7QBq4TbKqICAInLx5FojCHDVkfI62R31UNN9sGM2H-gTUnDlKLu5Tb1E6wF_SsQGkvcjp_NCGheiFL40NPeVVibkgMZysuRPO1D8VL1Z5HlPemM06G6EIFOinLTnJQpV0_VdH8KvrHtRvijTydWUE4DvdzTFOrZ-sr_SjH52CoFQl348uba-yQeML1jy5TvlE8F9hnfJo426OxPPtw0Gqwyobx-G2949O_zVLXeB7_q43GFytY332OgRUbvhicBZvT8ZytfPRC4Kfx7KqEmfhuw.jpg",
+      "sourceType": "telegram",
+      "views": 3420,
+      "heatLabel": "3.4K",
+      "popularityScore": 3420,
+      "publishedAt": "2026-12-22T11:00:08+00:00",
+      "rank": 9
     }
   ]
 }

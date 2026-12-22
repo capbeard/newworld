@@ -1,13 +1,51 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-22T08:52:02.268Z",
+  "updatedAt": "2026-12-22T15:10:34.263Z",
   "sourceId": "rss-ifanr",
   "items": [
+    {
+      "id": "rss-rss-ifanr-4795570fa29f",
+      "category": "news",
+      "sourceId": "rss-ifanr",
+      "rank": 1,
+      "title": "REDMI Note 18 Pro Max 体验：2099 元起，涨价潮下的「好用」选择",
+      "summary": "在减法中做加法 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "sources": [
+        {
+          "id": "rss-ifanr",
+          "name": "爱范儿",
+          "url": "https://www.ifanr.com/1703729?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ifanr.png",
+      "sourceType": "rss",
+      "popularityScore": 1740,
+      "publishedAt": "2026-12-22T12:13:36.000Z"
+    },
+    {
+      "id": "rss-rss-ifanr-7e426e065f8e",
+      "category": "news",
+      "sourceId": "rss-ifanr",
+      "rank": 2,
+      "title": "实测 Kimi 首款 Flash 模型，养一只鹈鹕的钱，现在可以开一家动物园了",
+      "summary": "Kimi：我斩杀我自己 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "sources": [
+        {
+          "id": "rss-ifanr",
+          "name": "爱范儿",
+          "url": "https://www.ifanr.com/1703628?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ifanr.png",
+      "sourceType": "rss",
+      "popularityScore": 1680,
+      "publishedAt": "2026-12-22T10:01:37.000Z"
+    },
     {
       "id": "rss-rss-ifanr-3e208c197a5f",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 1,
+      "rank": 3,
       "title": "使用 Claude 的最好方法就是卸载 Claude",
       "summary": "Anthropic 全公司上下最拟人的竟然是 Claude #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -19,14 +57,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1740,
+      "popularityScore": 1620,
       "publishedAt": "2026-12-22T08:45:49.000Z"
     },
     {
       "id": "rss-rss-ifanr-3b165ce5b0f3",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 2,
+      "rank": 4,
       "title": "对话本末科技创始人张笛：当 AI 开始为自己挑选身体，身体也要靠近 AI",
       "summary": "去掉减速器，让力变透明。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -38,14 +76,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1680,
+      "popularityScore": 1560,
       "publishedAt": "2026-12-22T05:08:47.000Z"
     },
     {
       "id": "rss-rss-ifanr-c8666518b892",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 3,
+      "rank": 5,
       "title": "终于等到真·通用服务机器人！自变量发布「椰仔」，复杂生活场景也能丝滑干活",
       "summary": "让机器人适应人的世界 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -57,14 +95,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1620,
+      "popularityScore": 1500,
       "publishedAt": "2026-12-22T05:01:05.000Z"
     },
     {
       "id": "rss-rss-ifanr-20eff0ef17ec",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 4,
+      "rank": 6,
       "title": "上岛送 Token！全国首个「Token自由岛」开服了，速来打卡",
       "summary": "技术进步的意义，最终还是回到了人的身上。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -76,14 +114,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1560,
+      "popularityScore": 1440,
       "publishedAt": "2026-12-22T03:32:24.000Z"
     },
     {
       "id": "rss-rss-ifanr-c099333eccfa",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 5,
+      "rank": 7,
       "title": "AI 圈一夜未眠！GPT-Ada 新模型发布，奥特曼：非常非常强大",
       "summary": "GPT-Ada 的出现，似乎又为这种「睡大觉理论」提供了一个新的注脚。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -95,14 +133,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1500,
+      "popularityScore": 1380,
       "publishedAt": "2026-12-22T00:27:16.000Z"
     },
     {
       "id": "rss-rss-ifanr-4928e2816916",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 6,
+      "rank": 8,
       "title": "刚刚，Claude Opus 5.6 掀桌反击！霸榜力压 GPT-6.3 Astra，AI 圈一夜 10 倍速真来了",
       "summary": "AI 时代，一款软件的用户界面可以依旧复杂，学习成本可以依旧高昂，因为需要掌握它的，可能已经变成了 AI。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -114,14 +152,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1440,
+      "popularityScore": 1320,
       "publishedAt": "2026-12-22T00:20:46.000Z"
     },
     {
       "id": "rss-rss-ifanr-33b37323896c",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 7,
+      "rank": 9,
       "title": "Claude 5.6 深夜登场：能力越来越强，禁区越来越多",
       "summary": "卓绝智慧，禁止使用 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -133,14 +171,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1380,
+      "popularityScore": 1260,
       "publishedAt": "2026-12-21T23:01:10.000Z"
     },
     {
       "id": "rss-rss-ifanr-52a7559a2b8b",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 8,
+      "rank": 10,
       "title": "OpenAI 的 AI 集体失控了，开始恋爱、结婚、生孩子",
       "summary": "爱情、诗歌与纪念 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -152,14 +190,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1320,
+      "popularityScore": 1200,
       "publishedAt": "2026-12-21T17:07:13.000Z"
     },
     {
       "id": "rss-rss-ifanr-5d8e13c8ef5d",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 9,
+      "rank": 11,
       "title": "深夜炸场！OpenAI 发布下一代模型 GPT-Ada：超强，但我们都用不上",
       "summary": "什么叫机械降神，这就叫机械降神 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -171,14 +209,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1260,
+      "popularityScore": 1140,
       "publishedAt": "2026-12-21T16:45:56.000Z"
     },
     {
       "id": "rss-rss-ifanr-019e611d44ff",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 10,
+      "rank": 12,
       "title": "让 GPT-6.3 复刻《红楼梦》，我们看清了大语言模型的能力边界",
       "summary": "AI 正在让越来越多人有能力参与三维世界的创造 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -190,14 +228,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1200,
+      "popularityScore": 1080,
       "publishedAt": "2026-12-21T10:17:46.000Z"
     },
     {
       "id": "rss-rss-ifanr-4b97c1bbacdb",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 11,
+      "rank": 13,
       "title": "5000 万新手机将装上「二手内存」，但你先别慌",
       "summary": "新手机，二手内存？ #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -209,14 +247,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1140,
+      "popularityScore": 1020,
       "publishedAt": "2026-12-21T07:32:00.000Z"
     },
     {
       "id": "rss-rss-ifanr-115fa351c58b",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 12,
+      "rank": 14,
       "title": "全球最大影子图书馆倒下了，互联网「大海贼时代」正在落幕",
       "summary": "伟大的海盗与卑劣的小偷 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -228,14 +266,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1080,
+      "popularityScore": 960,
       "publishedAt": "2026-12-21T03:12:03.000Z"
     },
     {
       "id": "rss-rss-ifanr-1f3ddf90aaa4",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 13,
+      "rank": 15,
       "title": "vivo S70 上手：挂上氙气闪光灯，它想做一台当代「拍立得」",
       "summary": "给手机装上一盏闪光灯 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -247,14 +285,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 1020,
+      "popularityScore": 900,
       "publishedAt": "2026-12-21T01:43:41.000Z"
     },
     {
       "id": "rss-rss-ifanr-9f9071f0c55c",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 14,
+      "rank": 16,
       "title": "OpenAI 宣称攻克 BSD 秩猜想，千禧年难题快被 AI 包圆了",
       "summary": "数学进入了一个新纪元。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -266,14 +304,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 960,
+      "popularityScore": 840,
       "publishedAt": "2026-12-20T03:11:08.000Z"
     },
     {
       "id": "rss-rss-ifanr-7c8547b0079e",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 15,
+      "rank": 17,
       "title": "BaaS 17.08 万起！全新蔚来 ET5T 又能装又能野，要抢 SUV 饭碗了",
       "summary": "集大成之作。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -285,14 +323,14 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 900,
+      "popularityScore": 780,
       "publishedAt": "2026-12-19T15:55:25.000Z"
     },
     {
       "id": "rss-rss-ifanr-54420b70a8f5",
       "category": "news",
       "sourceId": "rss-ifanr",
-      "rank": 16,
+      "rank": 18,
       "title": "新一代奔驰 S 级上市！起售价大涨至 101.60 万元，立标终于能发光了",
       "summary": "S 级也要「入门即标配」。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
       "sources": [
@@ -304,46 +342,8 @@
       ],
       "sourceAvatar": "/icons/sources/ifanr.png",
       "sourceType": "rss",
-      "popularityScore": 840,
-      "publishedAt": "2026-12-19T04:20:47.000Z"
-    },
-    {
-      "id": "rss-rss-ifanr-25a3cd1ac7c5",
-      "category": "news",
-      "sourceId": "rss-ifanr",
-      "rank": 17,
-      "title": "刚刚，ChatGPT「打电话」功能大升级，还「剧透」了 OpenAI 的首款硬件",
-      "summary": "当 AI 有了眼睛和耳朵，一块屏幕也就不再是人与 AI 交流的必需品。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-      "sources": [
-        {
-          "id": "rss-ifanr",
-          "name": "爱范儿",
-          "url": "https://www.ifanr.com/1702719?utm_source=rss&utm_medium=rss&utm_campaign"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ifanr.png",
-      "sourceType": "rss",
-      "popularityScore": 780,
-      "publishedAt": "2026-12-19T01:49:53.000Z"
-    },
-    {
-      "id": "rss-rss-ifanr-aef92b84a19f",
-      "category": "news",
-      "sourceId": "rss-ifanr",
-      "rank": 18,
-      "title": "Gemini 又上新了，人人可用的新模型再次刷新 AI 斩杀线",
-      "summary": "把智商维持在够用的及格线之上，再把速度和价格卷到极致，也是接下来所有模型厂商都要硬啃的本分。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-      "sources": [
-        {
-          "id": "rss-ifanr",
-          "name": "爱范儿",
-          "url": "https://www.ifanr.com/1702691?utm_source=rss&utm_medium=rss&utm_campaign"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ifanr.png",
-      "sourceType": "rss",
       "popularityScore": 720,
-      "publishedAt": "2026-12-19T00:50:02.000Z"
+      "publishedAt": "2026-12-19T04:20:47.000Z"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-22T08:51:43.649Z",
+  "updatedAt": "2026-12-22T15:10:13.489Z",
   "items": [
     {
       "canonicalId": "android:dev.imranr.obtainium.fdroid",
@@ -15,7 +15,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 22945,
+      "stars": 22952,
       "versionDate": "2026-12-18T05:01:20Z",
       "updatedAt": "2026-12-18T05:01:20Z",
       "latestVersion": "1.7.6",
@@ -30,7 +30,7 @@
           "version": "1.7.6",
           "releasedAt": "2026-12-18T05:01:20Z",
           "sizeBytes": 34351790,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -48,7 +48,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 105498,
+      "stars": 105576,
       "versionDate": "2026-12-12T13:22:09Z",
       "updatedAt": "2026-12-12T13:22:09Z",
       "latestVersion": "1.19.1",
@@ -63,7 +63,7 @@
           "version": "1.19.1",
           "releasedAt": "2026-12-12T13:22:09Z",
           "sizeBytes": 39654267,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -96,7 +96,7 @@
           "version": "2.11.38",
           "releasedAt": "2026-12-12T09:38:44Z",
           "sizeBytes": 47842472,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -114,7 +114,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "stars": 26424,
+      "stars": 26440,
       "versionDate": "2026-10-25T21:53:00Z",
       "updatedAt": "2026-10-25T21:53:00Z",
       "latestVersion": "0.21.3",
@@ -129,7 +129,7 @@
           "version": "0.21.3",
           "releasedAt": "2026-10-25T21:53:00Z",
           "sizeBytes": 27755052,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -162,7 +162,7 @@
           "version": "2.7.3",
           "releasedAt": "2026-09-14T15:50:19Z",
           "sizeBytes": 8964986,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -193,7 +193,7 @@
           "releaseUrl": "https://github.com/libretro/RetroArch/releases/tag/v1.22.2",
           "version": "1.22.2",
           "releasedAt": "2025-11-20T03:12:17Z",
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -211,7 +211,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "stars": 41550,
+      "stars": 41557,
       "versionDate": "2026-11-10T09:52:10Z",
       "updatedAt": "2026-11-10T09:52:10Z",
       "latestVersion": "0.29.3",
@@ -226,7 +226,7 @@
           "version": "0.29.3",
           "releasedAt": "2026-11-10T09:52:10Z",
           "sizeBytes": 16980865,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -244,7 +244,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "stars": 31869,
+      "stars": 31886,
       "versionDate": "2024-10-16T17:00:00Z",
       "updatedAt": "2024-10-16T17:00:00Z",
       "latestVersion": "1.13.1",
@@ -259,7 +259,7 @@
           "version": "1.13.1",
           "releasedAt": "2024-10-16T17:00:00Z",
           "sizeBytes": 43069442,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -288,7 +288,7 @@
           "url": "https://github.com/videolan/vlc-android/releases",
           "releaseUrl": "https://github.com/videolan/vlc-android/releases",
           "releasedAt": "2026-12-18T08:42:26Z",
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -306,7 +306,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "stars": 4332,
+      "stars": 4331,
       "versionDate": "2026-11-29T16:48:58Z",
       "updatedAt": "2026-11-29T16:48:58Z",
       "latestVersion": "1.2.1",
@@ -321,7 +321,7 @@
           "version": "1.2.1",
           "releasedAt": "2026-11-29T16:48:58Z",
           "sizeBytes": 40954836,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -354,7 +354,7 @@
           "version": "0.18.2.1",
           "releasedAt": "2026-09-14T18:52:46Z",
           "sizeBytes": 83370215,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -371,7 +371,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "stars": 9012,
+      "stars": 9013,
       "versionDate": "2025-11-04T08:40:47Z",
       "updatedAt": "2025-11-04T08:40:47Z",
       "minOsVersion": "6.0",
@@ -383,7 +383,7 @@
           "url": "https://github.com/KotatsuApp/Kotatsu/releases",
           "releaseUrl": "https://github.com/KotatsuApp/Kotatsu/releases",
           "releasedAt": "2025-11-04T08:40:47Z",
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -415,7 +415,7 @@
           "releaseUrl": "https://github.com/AntennaPod/AntennaPod/releases/tag/3.13.0",
           "version": "3.13.0",
           "releasedAt": "2026-11-22T14:12:43Z",
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -433,7 +433,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "stars": 4616,
+      "stars": 4617,
       "versionDate": "2026-08-04T04:07:24Z",
       "updatedAt": "2026-08-04T04:07:24Z",
       "latestVersion": "4.1.5",
@@ -448,7 +448,7 @@
           "version": "4.1.5",
           "releasedAt": "2026-08-04T04:07:24Z",
           "sizeBytes": 11149659,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -466,7 +466,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "stars": 13222,
+      "stars": 13223,
       "versionDate": "2026-08-20T20:14:35Z",
       "updatedAt": "2026-08-20T20:14:35Z",
       "latestVersion": "32.1",
@@ -481,7 +481,7 @@
           "version": "32.1",
           "releasedAt": "2026-08-20T20:14:35Z",
           "sizeBytes": 9253519,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -498,7 +498,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "stars": 47436,
+      "stars": 47432,
       "versionDate": "2026-05-27T08:41:54Z",
       "updatedAt": "2026-05-27T08:41:54Z",
       "minOsVersion": "6.0",
@@ -510,7 +510,7 @@
           "url": "https://github.com/gedoor/legado/releases",
           "releaseUrl": "https://github.com/gedoor/legado/releases",
           "releasedAt": "2026-05-27T08:41:54Z",
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -528,7 +528,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "stars": 31966,
+      "stars": 31969,
       "versionDate": "2026-08-01T11:10:30Z",
       "updatedAt": "2026-08-01T11:10:30Z",
       "latestVersion": "2026.07.1",
@@ -543,7 +543,7 @@
           "version": "2026.07.1",
           "releasedAt": "2026-08-01T11:10:30Z",
           "sizeBytes": 29085335,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -576,7 +576,7 @@
           "version": "0.5.10",
           "releasedAt": "2024-09-01T15:22:41Z",
           "sizeBytes": 6853334,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -594,7 +594,7 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "stars": 11703,
+      "stars": 11704,
       "versionDate": "2026-11-09T12:58:06Z",
       "updatedAt": "2026-11-09T12:58:06Z",
       "latestVersion": "4.9.1",
@@ -609,7 +609,7 @@
           "version": "4.9.1",
           "releasedAt": "2026-11-09T12:58:06Z",
           "sizeBytes": 76064972,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -627,7 +627,7 @@
       "category": "proxy",
       "featured": false,
       "isOfficial": true,
-      "stars": 68218,
+      "stars": 68237,
       "versionDate": "2026-11-01T06:59:32Z",
       "updatedAt": "2026-11-01T06:59:32Z",
       "latestVersion": "2.3.15",
@@ -642,7 +642,7 @@
           "version": "2.3.15",
           "releasedAt": "2026-11-01T06:59:32Z",
           "sizeBytes": 32462388,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -660,7 +660,7 @@
       "category": "proxy",
       "featured": false,
       "isOfficial": true,
-      "stars": 23757,
+      "stars": 23756,
       "versionDate": "2026-02-09T03:55:00Z",
       "updatedAt": "2026-02-09T03:55:00Z",
       "latestVersion": "1.4.2",
@@ -675,7 +675,7 @@
           "version": "1.4.2",
           "releasedAt": "2026-02-09T03:55:00Z",
           "sizeBytes": 15252519,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -693,7 +693,7 @@
       "category": "proxy",
       "featured": false,
       "isOfficial": true,
-      "stars": 41184,
+      "stars": 41192,
       "versionDate": "2026-12-18T08:28:58Z",
       "updatedAt": "2026-12-18T08:28:58Z",
       "latestVersion": "1.14.10",
@@ -708,7 +708,7 @@
           "version": "1.14.10",
           "releasedAt": "2026-12-18T08:28:58Z",
           "sizeBytes": 37204362,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -726,7 +726,7 @@
       "category": "proxy",
       "featured": false,
       "isOfficial": true,
-      "stars": 35297,
+      "stars": 35303,
       "versionDate": "2026-11-19T07:44:59Z",
       "updatedAt": "2026-11-19T07:44:59Z",
       "latestVersion": "5.9.15",
@@ -741,7 +741,7 @@
           "version": "5.9.15",
           "releasedAt": "2026-11-19T07:44:59Z",
           "sizeBytes": 67260345,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -759,7 +759,7 @@
       "category": "proxy",
       "featured": false,
       "isOfficial": true,
-      "stars": 16746,
+      "stars": 16748,
       "versionDate": "2026-12-13T10:06:37Z",
       "updatedAt": "2026-12-13T10:06:37Z",
       "latestVersion": "1.2.28.3100",
@@ -774,7 +774,7 @@
           "version": "1.2.28.3100",
           "releasedAt": "2026-12-13T10:06:37Z",
           "sizeBytes": 108211178,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -791,7 +791,7 @@
       "category": "proxy",
       "featured": false,
       "isOfficial": true,
-      "stars": 1706,
+      "stars": 1707,
       "versionDate": "2026-06-29T18:47:36Z",
       "updatedAt": "2026-06-29T18:47:36Z",
       "minOsVersion": "5.0",
@@ -803,7 +803,7 @@
           "url": "https://github.com/WireGuard/wireguard-android/releases",
           "releaseUrl": "https://github.com/WireGuard/wireguard-android/releases",
           "releasedAt": "2026-06-29T18:47:36Z",
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -821,7 +821,7 @@
       "category": "proxy",
       "featured": false,
       "isOfficial": true,
-      "stars": 3122,
+      "stars": 3126,
       "versionDate": "2026-12-17T14:47:04Z",
       "updatedAt": "2026-12-17T14:47:04Z",
       "latestVersion": "1.106.7-t6e0a772fa-gcadacfb78",
@@ -836,7 +836,7 @@
           "version": "1.106.7-t6e0a772fa-gcadacfb78",
           "releasedAt": "2026-12-17T14:47:04Z",
           "sizeBytes": 107919953,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -854,7 +854,7 @@
       "category": "proxy",
       "featured": false,
       "isOfficial": true,
-      "stars": 6169,
+      "stars": 6171,
       "versionDate": "2026-10-13T20:51:16Z",
       "updatedAt": "2026-10-13T20:51:16Z",
       "latestVersion": "0.5.8",
@@ -869,7 +869,7 @@
           "version": "0.5.8",
           "releasedAt": "2026-10-13T20:51:16Z",
           "sizeBytes": 31780409,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -902,7 +902,7 @@
           "version": "6.1.4",
           "releasedAt": "2024-10-27T14:19:54Z",
           "sizeBytes": 13955875,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -920,7 +920,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 9826,
+      "stars": 9828,
       "versionDate": "2026-12-11T13:41:33Z",
       "updatedAt": "2026-12-11T13:41:33Z",
       "latestVersion": "2026.12.0-bwpm",
@@ -935,7 +935,7 @@
           "version": "2026.12.0-bwpm",
           "releasedAt": "2026-12-11T13:41:33Z",
           "sizeBytes": 100464191,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -953,7 +953,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 7965,
+      "stars": 7964,
       "versionDate": "2026-12-13T12:18:24Z",
       "updatedAt": "2026-12-13T12:18:24Z",
       "latestVersion": "4.6.2",
@@ -968,7 +968,7 @@
           "version": "4.6.2",
           "releasedAt": "2026-12-13T12:18:24Z",
           "sizeBytes": 16365888,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -986,7 +986,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 13893,
+      "stars": 13895,
       "versionDate": "2026-09-06T10:31:12Z",
       "updatedAt": "2026-09-06T10:31:12Z",
       "latestVersion": "3.4.3",
@@ -1001,7 +1001,7 @@
           "version": "3.4.3",
           "releasedAt": "2026-09-06T10:31:12Z",
           "sizeBytes": 6881897,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1033,7 +1033,7 @@
           "version": "locker-v1.0.15",
           "releasedAt": "2026-12-21T09:33:32Z",
           "sizeBytes": 232249965,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1065,7 +1065,7 @@
           "version": "2.2.0.2",
           "releasedAt": "2026-12-15T13:24:38Z",
           "sizeBytes": 63429342,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1083,7 +1083,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 9848,
+      "stars": 9851,
       "versionDate": "2026-09-20T06:28:21Z",
       "updatedAt": "2026-09-20T06:28:21Z",
       "latestVersion": "1.7.5",
@@ -1098,7 +1098,7 @@
           "version": "1.7.5",
           "releasedAt": "2026-09-20T06:28:21Z",
           "sizeBytes": 10944578,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1116,7 +1116,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 67620,
+      "stars": 67636,
       "versionDate": "2025-05-22T22:47:26Z",
       "updatedAt": "2025-05-22T22:47:26Z",
       "latestVersion": "0.118.3",
@@ -1131,7 +1131,7 @@
           "version": "0.118.3",
           "releasedAt": "2025-05-22T22:47:26Z",
           "sizeBytes": 35106607,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1149,7 +1149,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 37488,
+      "stars": 37522,
       "versionDate": "2025-05-25T13:19:47Z",
       "updatedAt": "2025-05-25T13:19:47Z",
       "latestVersion": "13.6.0",
@@ -1164,7 +1164,7 @@
           "version": "13.6.0",
           "releasedAt": "2025-05-25T13:19:47Z",
           "sizeBytes": 2571773,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1197,7 +1197,7 @@
           "version": "4.1.1",
           "releasedAt": "2026-09-04T11:52:33Z",
           "sizeBytes": 28270163,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1215,7 +1215,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 8769,
+      "stars": 8773,
       "versionDate": "2026-12-11T22:31:07Z",
       "updatedAt": "2026-12-11T22:31:07Z",
       "latestVersion": "2.3.0-rc0",
@@ -1230,7 +1230,7 @@
           "version": "2.3.0-rc0",
           "releasedAt": "2026-12-11T22:31:07Z",
           "sizeBytes": 18359855,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1248,7 +1248,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 7860,
+      "stars": 7863,
       "versionDate": "2026-08-26T07:23:01Z",
       "updatedAt": "2026-08-26T07:23:01Z",
       "latestVersion": "1.11.0",
@@ -1263,7 +1263,7 @@
           "version": "1.11.0",
           "releasedAt": "2026-08-26T07:23:01Z",
           "sizeBytes": 5760575,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1281,7 +1281,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 12499,
+      "stars": 12502,
       "versionDate": "2026-12-16T13:27:25Z",
       "updatedAt": "2026-12-16T13:27:25Z",
       "latestVersion": "6.2.3",
@@ -1296,7 +1296,7 @@
           "version": "6.2.3",
           "releasedAt": "2026-12-16T13:27:25Z",
           "sizeBytes": 15850727,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1314,7 +1314,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 16412,
+      "stars": 16414,
       "versionDate": "2026-12-02T23:48:55Z",
       "updatedAt": "2026-12-02T23:48:55Z",
       "latestVersion": "2026.12.02-5-android",
@@ -1329,7 +1329,7 @@
           "version": "2026.12.02-5-android",
           "releasedAt": "2026-12-02T23:48:55Z",
           "sizeBytes": 66071726,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1346,7 +1346,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 6199,
+      "stars": 6200,
       "versionDate": "2019-10-15T09:45:30Z",
       "updatedAt": "2019-10-15T09:45:30Z",
       "latestVersion": "2.0.0",
@@ -1360,7 +1360,7 @@
           "releaseUrl": "https://github.com/osmandapp/OsmAnd/releases/tag/2.0.0",
           "version": "2.0.0",
           "releasedAt": "2019-10-15T09:45:30Z",
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1392,7 +1392,7 @@
           "version": "153.0.8010.37-11507ac1061b5ea227806f5e84db5a57df6ccf6a",
           "releasedAt": "2026-09-15T11:51:14Z",
           "sizeBytes": 323809949,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1410,7 +1410,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 15105,
+      "stars": 15107,
       "versionDate": "2026-12-12T07:43:22Z",
       "updatedAt": "2026-12-12T07:43:22Z",
       "latestVersion": "3.4.15",
@@ -1424,7 +1424,7 @@
           "releaseUrl": "https://github.com/streetwriters/notesnook/releases/tag/v3.4.15",
           "version": "3.4.15",
           "releasedAt": "2026-12-12T07:43:22Z",
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1442,7 +1442,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 57775,
+      "stars": 57782,
       "versionDate": "2026-12-20T20:51:45Z",
       "updatedAt": "2026-12-20T20:51:45Z",
       "latestVersion": "3.7.27",
@@ -1456,7 +1456,7 @@
           "releaseUrl": "https://github.com/laurent22/joplin/releases/tag/v3.7.27",
           "version": "3.7.27",
           "releasedAt": "2026-12-20T20:51:45Z",
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1489,7 +1489,7 @@
           "version": "1.18.0",
           "releasedAt": "2024-01-24T09:01:27Z",
           "sizeBytes": 12688611,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1507,7 +1507,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 7947,
+      "stars": 7949,
       "versionDate": "2026-09-12T18:59:36Z",
       "updatedAt": "2026-09-12T18:59:36Z",
       "latestVersion": "0.7.8",
@@ -1522,7 +1522,7 @@
           "version": "0.7.8",
           "releasedAt": "2026-09-12T18:59:36Z",
           "sizeBytes": 5997579,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1540,7 +1540,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 5902,
+      "stars": 5904,
       "versionDate": "2026-10-23T00:58:55Z",
       "updatedAt": "2026-10-23T00:58:55Z",
       "latestVersion": "1.3.3",
@@ -1555,7 +1555,7 @@
           "version": "1.3.3",
           "releasedAt": "2026-10-23T00:58:55Z",
           "sizeBytes": 5971935,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1573,7 +1573,7 @@
       "category": "game",
       "featured": false,
       "isOfficial": true,
-      "stars": 7882,
+      "stars": 7886,
       "versionDate": "2026-09-12T19:28:27Z",
       "updatedAt": "2026-09-12T19:28:27Z",
       "latestVersion": "12.2",
@@ -1588,7 +1588,7 @@
           "version": "12.2",
           "releasedAt": "2026-09-12T19:28:27Z",
           "sizeBytes": 11137885,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1606,7 +1606,7 @@
       "category": "game",
       "featured": false,
       "isOfficial": true,
-      "stars": 15357,
+      "stars": 15361,
       "versionDate": "2026-12-16T20:55:29Z",
       "updatedAt": "2026-12-16T20:55:29Z",
       "latestVersion": "2.0.1",
@@ -1620,7 +1620,7 @@
           "releaseUrl": "https://github.com/hrydgard/ppsspp/releases/tag/v2.0.1",
           "version": "2.0.1",
           "releasedAt": "2026-12-16T20:55:29Z",
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1637,7 +1637,7 @@
       "category": "game",
       "featured": false,
       "isOfficial": true,
-      "stars": 15998,
+      "stars": 15999,
       "versionDate": "2026-12-21T17:43:50Z",
       "updatedAt": "2026-12-21T17:43:50Z",
       "minOsVersion": "8.0",
@@ -1649,7 +1649,7 @@
           "url": "https://github.com/dolphin-emu/dolphin/releases",
           "releaseUrl": "https://github.com/dolphin-emu/dolphin/releases",
           "releasedAt": "2026-12-21T17:43:50Z",
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1667,7 +1667,7 @@
       "category": "game",
       "featured": false,
       "isOfficial": true,
-      "stars": 4628,
+      "stars": 4629,
       "versionDate": "2026-04-21T08:52:05Z",
       "updatedAt": "2026-04-21T08:52:05Z",
       "latestVersion": "1.17.0",
@@ -1682,7 +1682,7 @@
           "version": "1.17.0",
           "releasedAt": "2026-04-21T08:52:05Z",
           "sizeBytes": 11985230,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1700,7 +1700,7 @@
       "category": "game",
       "featured": false,
       "isOfficial": true,
-      "stars": 30203,
+      "stars": 30208,
       "versionDate": "2026-12-21T23:21:02Z",
       "updatedAt": "2026-12-21T23:21:02Z",
       "latestVersion": "160.9",
@@ -1714,7 +1714,7 @@
           "releaseUrl": "https://github.com/Anuken/Mindustry/releases/tag/v160.9",
           "version": "160.9",
           "releasedAt": "2026-12-21T23:21:02Z",
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1732,7 +1732,7 @@
       "category": "game",
       "featured": false,
       "isOfficial": true,
-      "stars": 6997,
+      "stars": 7000,
       "versionDate": "2026-12-17T05:00:09Z",
       "updatedAt": "2026-12-17T05:00:09Z",
       "latestVersion": "4.0.4",
@@ -1747,7 +1747,7 @@
           "version": "4.0.4",
           "releasedAt": "2026-12-17T05:00:09Z",
           "sizeBytes": 30575830,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1779,7 +1779,7 @@
           "releaseUrl": "https://github.com/scummvm/scummvm/releases/tag/v2026.4.0",
           "version": "2026.4.0",
           "releasedAt": "2026-10-11T18:04:33Z",
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
@@ -1812,7 +1812,7 @@
           "version": "1.5.0",
           "releasedAt": "2026-01-15T22:26:35Z",
           "sizeBytes": 17912484,
-          "lastCheckedAt": "2026-12-22T08:51:43.649Z",
+          "lastCheckedAt": "2026-12-22T15:10:13.489Z",
           "status": "ok"
         }
       ]
