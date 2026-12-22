@@ -553,7 +553,7 @@ async function fetchV2exSource(srcCfg, excludeKeywords) {
       heatLabel: `${replies} 评`,
       popularityScore: replies * 25 + 400,
       publishedAt:
-        typeof t.created === 'number'
+        typeof t.created === 'number' && Number.isFinite(t.created) && t.created > 0 && t.created < 4102444800
           ? new Date(t.created * 1000).toISOString()
           : new Date().toISOString()
     });
@@ -689,7 +689,15 @@ async function main() {
       ? [...new Set([...PURE_AD_ONLY_KEYWORDS, ...sourceExtraRules])]
       : [...new Set([...excludeKeywords, ...sourceExtraRules])];
 
-    const { items, avatar } = await fetchDiscoverSource(srcCfg, mergedExclude, cachedItems);
+    let items = cachedItems;
+    let avatar = srcCfg.avatarUrl;
+    try {
+      const fetched = await fetchDiscoverSource(srcCfg, mergedExclude, cachedItems);
+      items = fetched.items;
+      avatar = fetched.avatar;
+    } catch (err) {
+      console.log(`::warning title=Feed source failed::${srcCfg.id}: ${String(err?.message || err).slice(0, 300)} (reusing ${cachedItems.length} cached items)`);
+    }
     const safeAvatar = isValidAvatar(avatar) ? avatar : srcCfg.avatarUrl;
     const cleanItems = items
       .filter((it) => !hasBlockedKeyword(`${it?.title || ''} ${it?.summary || ''}`, mergedExclude))
