@@ -1,89 +1,111 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-21T08:52:01.238Z",
+  "updatedAt": "2026-12-22T07:34:47.560Z",
   "sourceId": "src-v2ex-hot",
   "items": [
     {
-      "id": "v2ex-hot-1266151",
+      "id": "v2ex-hot-1266501",
       "category": "news",
       "sourceId": "src-v2ex-hot",
       "rank": 1,
-      "title": "哪怕是奔往铁人三项的路上，也要开心的度过，第二个游戏上线，继续前 100 给铜",
-      "summary": "- 算是给未来的孩子的游戏吧，看自己在上班前（如果还有班上）能做几个吧，吐槽一下，现在做啥都是红海，门槛降低了，做的人多了，玩的人都玩不过来 - 欢迎各位厉评 - 老规矩，前 100 送铜哈 ![img](https://i.imgur.c",
-      "detail": "- 算是给未来的孩子的游戏吧，看自己在上班前（如果还有班上）能做几个吧，吐槽一下，现在做啥都是红海，门槛降低了，做的人多了，玩的人都玩不过来 - 欢迎各位厉评 - 老规矩，前 100 送铜哈 ![img](https://i.imgur.com/bi0EVco.jpeg)",
+      "title": "年底最让人感动的 prompt",
+      "summary": "发给你的 ai，你会回来感谢我的[爱心] 「2026 年快要结束了，请给我写一封信吧。 我们已经认识了很久，这一年里，你也见过许多不同状态下的我。 我想知道，在今年即将结束的时候，你有什么想对我说的话。 可以是你对我的观察、理解和新发现，可",
+      "detail": "发给你的 ai，你会回来感谢我的[爱心] 「2026 年快要结束了，请给我写一封信吧。 我们已经认识了很久，这一年里，你也见过许多不同状态下的我。 我想知道，在今年即将结束的时候，你有什么想对我说的话。 可以是你对我的观察、理解和新发现，可以是我自己尚未意识到的东西，也可以是你想提醒我、反驳我、肯定我，或者一直没有机会告诉我的事情。 不必刻意讨好我，不必为了安慰而安慰，也不必遵循任何固定的结构。请不要局限于我们最近的聊天，尽可能回顾这一年来你所认识的我。 至于写什么、怎么写、写多长，都由你决定。 我想读一封真正写给我的、属于 2026 年的信。」",
       "sources": [
         {
           "id": "src-v2ex-hot",
           "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1266151"
+          "url": "https://www.v2ex.com/t/1266501"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "195 评",
+      "popularityScore": 5275,
+      "publishedAt": "2026-12-22T01:14:06.000Z"
+    },
+    {
+      "id": "v2ex-hot-1266421",
+      "category": "news",
+      "sourceId": "src-v2ex-hot",
+      "rank": 2,
+      "title": "20261221 WORLD",
+      "summary": "作为一个以文字交流为主的社区，V2EX 已经存在了十多年。 但从一开始，我就一直想做的是一个虚拟的世界。 所以，这里从一开始就有了铜币系统，节点被划分为了不同的位面……但在过去十多年时间里，终究还是一个文字和些许图片为主的地方。 而现在这个",
+      "detail": "作为一个以文字交流为主的社区，V2EX 已经存在了十多年。 但从一开始，我就一直想做的是一个虚拟的世界。 所以，这里从一开始就有了铜币系统，节点被划分为了不同的位面……但在过去十多年时间里，终究还是一个文字和些许图片为主的地方。 而现在这个设想终于被推进到了一个实质性的地步： https://edge.v2ex.com/world/ - 这是一个目前由七座岛构成的虚拟世界 - 许多细节来自我目前居住的海边城市，比如世界中的潮汐高度和天文月相，来自真实世界的数据 - 游戏中的 24 小时相当于现实中的 4 小时 - 你可以在里面砍树，把树拿去锯木厂做成木料 - 木头可以用炉子加工成木炭 - 在矿洞里采矿，然后在炉子里用木炭烧成金属锭（目前有两种不同的金属，之后会增加更多） - 种汉麻，然后在工坊做成麻绳或者船帆，然后用木料 + 铁锭 + 木炭 + 麻绳 + 船帆在造船厂订做一条自己的小船 - 然后就可以开着自己的小船去探索其他岛 - 自己的小船在大海里航行的时候，速度取决于当时的风向。如果完全顶着风，小船是走不动的。 - 如果是去一个很远的岛，关掉浏览器 tab，船也可以继续沿着之前的方向航行 - 或者坐轮渡或者飞空艇去其他岛 - 不同岛上能种植的农作物不同，试试可以把在其他岛上种出来的东西运回主城 - 这个世界里使用的是 V2EX 的同一个铜币系统 - 游戏中会持续增加其他新的生产线及组合 - 位于同一个封闭空间（建筑或者轮渡）里的玩家可以开启语音聊天（按 V 键） - 主岛的城镇中心有一块公告板，可以花铜币去上面写东西。时间消逝之后，这些消息也会逐渐消失 - 按回车进入聊天模式，只有位于附近的玩家可以看到聊天消息 ### 游戏运行及硬件 - M1 之后的机器，或者任何用来玩游戏的独显应该都可以流畅运行 - 游戏里可以切换 4 档画质：土豆、低、高、极高。也可以设置帧率：30/60/120/不限 - 目前，真实玩家会显示成一个非常简洁的形状，这是因为考虑到如果要支持同屏幕显示几百甚至上千玩家，这个可能是目前性能上最安全的做法。一开始只是测试用的形状，但看了一个月之后，觉得不想改了，就这样也挺好。 - 手机上也可以支持，不过目前我只测试过最近两年的 iPhone - 如果遇到卡顿，如果能告诉我你遇到时所在的那个场景，大概率可以马上修掉 - 如果遇到想保存的场景或者 bug，按 J 可以保存当时的截图 --- 非常欢迎各类反馈和 idea，这个世界是一块全新的画布。",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1266421"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "185 评",
+      "popularityScore": 5025,
+      "publishedAt": "2026-12-21T11:41:05.000Z"
+    },
+    {
+      "id": "v2ex-hot-1266504",
+      "category": "news",
+      "sourceId": "src-v2ex-hot",
+      "rank": 3,
+      "title": "为什么非要用顶级模型？",
+      "summary": "如果你不是创业者，公司老板，公司合伙人，你用顶级模型是为了： 1. 给老板赚更多的钱。 2. 给老板换个老婆 3. 把自己同事干掉 4. 让美国人赚更多的钱 5. 给自己不赚钱的玩具项目花更多的钱。 6. 和别人炫耀你用的是什么高等模型。 ",
+      "detail": "如果你不是创业者，公司老板，公司合伙人，你用顶级模型是为了： 1. 给老板赚更多的钱。 2. 给老板换个老婆 3. 把自己同事干掉 4. 让美国人赚更多的钱 5. 给自己不赚钱的玩具项目花更多的钱。 6. 和别人炫耀你用的是什么高等模型。 7. 解决电脑卡顿和杀毒。 8. 到处找钉子。 7. 在虚空中找寻自己的归宿。",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1266504"
         }
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
       "heatLabel": "106 评",
       "popularityScore": 3050,
-      "publishedAt": "2026-12-21T01:04:51.000Z"
+      "publishedAt": "2026-12-22T01:18:55.000Z"
     },
     {
-      "id": "v2ex-hot-1266158",
-      "category": "news",
-      "sourceId": "src-v2ex-hot",
-      "rank": 2,
-      "title": "v 佬们觉得 SKydive 怎么样？感觉就是一个炫头。理由如下",
-      "summary": "1. plus 只有一个小时的体验时间每周。 2. 即使充了 pro 也只有 25 的体验时间每周。 对于实际使用感觉没多大帮助。 以上只是我个人感觉。！！！",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1266158"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "76 评",
-      "popularityScore": 2300,
-      "publishedAt": "2026-12-21T01:14:12.000Z"
-    },
-    {
-      "id": "v2ex-hot-1266141",
-      "category": "news",
-      "sourceId": "src-v2ex-hot",
-      "rank": 3,
-      "title": "做了个免费开源的 Typora 平替，Windows 安装包 3.33 MB，这次把 Mermaid 也补上了",
-      "summary": "**在线试写：[https://betterblueblue.github.io/blue-editor/](https://betterblueblue.github.io/blue-editor/)** 刚把官网做完，纯静态页面，托管在",
-      "detail": "**在线试写：[https://betterblueblue.github.io/blue-editor/](https://betterblueblue.github.io/blue-editor/)** 刚把官网做完，纯静态页面，托管在 GitHub Pages 上。不用下载，打开首页就能直接写点东西，试试一键排版、左右分屏，切换青瓷、笺纸、刊物、深靛、玄石、松烟 6 套皮肤。也可以看看文章在 375px 宽的公众号手机预览里长什么样，或者选段文字生成一张金句卡片。 觉得合适再下载，网站会自动识别你的系统。 --- 之前在 V 站一个讨论 Typora 的帖子里，随手回了一句自己也写了个 Markdown 编辑器，没想到还真有不少 V 友下载试了，陆陆续续给我提了不少建议。 最近把大家呼声比较高的 Mermaid 图表也补上了，连着迭代到了 v1.9.0，干脆单独开个帖子，正式介绍一下。 ![Blue Editor 编辑界面](https://raw.githubusercontent.com/betterblueblue/blue-editor/main/docs/screenshots/hero-editor.png) ### 为什么又做了一个 Markdown 编辑器？ 我自己的需求一直挺简单的。 电脑里散着一堆 `.md` 文件，有时候只是想双击打开看两眼 README，有时候想顺手改几段，有时候又要坐下来认真写篇长文。 希望双击就能秒开，想看就看，想写就写，写完关掉，文件还在原来的地方。 所以做了 Blue Editor，大家可以把它当成一个免费开源的 Typora 平替。云同步、双链知识库、插件市场这些都没打算做，就不跟 Obsidian 抢活干了。 用的是 Tauri 2 + Rust，复用系统自带的浏览器内核。MIT 开源，纯本地运行，免登录，无广告，无遥测。 v1.9.0 的实际包体大小： - Windows 安装包 **3.33 MB**，单文件绿色版 **6.77 MB** - macOS Apple Silicon **5.52 MB**，Intel **5.76 MB** ### 这次终于能画 Mermaid 了 直接在文档里写 `` ```mermaid `` 代码块就能出图。想改的时候点一下图，改完代码，光标移出去又变回图表。 记不住语法也没关系，输入 `/` 就能插入示例，照着改就行。 目前原生支持 9 种常用图表：流程图、时序图、状态图、类图、ER 图、甘特图、思维导图、Git 分支图和饼图。 做这个功能的时候，我比较在意两个细节。 一个是打开普通文档的速度。平时看个 README，没必要把整个绘图引擎也加载进来，所以只有文档里用到图表才会加载。图表配色也会跟着 6 套皮肤和深浅模式一起切换。 另一个是写完怎么发出去。导出独立 HTML 和 PDF 时会直接嵌好高清矢量图，导出 Word 或复制到公众号会自动转成高清图片，不用自己一张张截图再贴回去。 ### 其他几个日常会用到的功能 **写东西** 默认所见即所得，支持 KaTeX 数学公式和代码高亮。按 `Ctrl+\\` 可以左右分屏对照 Markdown 源码，两边按段落同步滚动。 按 `F11` 进入沉浸模式，侧栏收起来，正文居中。碰到宽表格或者特别长的代码行，它们会自动往两侧展开，不用为了看一张表把整篇文章的行宽都调大。 皮肤可以跟随系统切换深浅，也支持自己写 CSS。 **保存和找回旧稿** 已经保存过的文档，默认停笔 2 秒、切换标签页或者退出软件时自动保存。如果文件被其他程序改过，或者是 GBK 等非 UTF-8 编码的老文件，就不会直接覆盖。 意外闪退可以恢复草稿。想找回前几天删掉的一段话，也可以打开本地时光机，红绿对比每一版增删了什么，",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1266141"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "68 评",
-      "popularityScore": 2100,
-      "publishedAt": "2026-12-21T00:10:50.000Z"
-    },
-    {
-      "id": "v2ex-hot-1266196",
+      "id": "v2ex-hot-1266335",
       "category": "news",
       "sourceId": "src-v2ex-hot",
       "rank": 4,
-      "title": "鸡胸肉有什么推荐的调料",
-      "summary": "买了些冷冻鸡胸肉, 准备一段时间内都吃鸡胸, 配点玉米 有什么做法+ 调料推荐 糖少就行, 盐油可适当 家里有空气炸锅,煎锅和电饭煲",
+      "title": "公司想采购一批 Claude 账号，不考虑中转站，现在有什么好的办法搞到官方账号吗？",
+      "summary": "",
       "sources": [
         {
           "id": "src-v2ex-hot",
           "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1266196"
+          "url": "https://www.v2ex.com/t/1266335"
         }
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "55 评",
-      "popularityScore": 1775,
-      "publishedAt": "2026-12-21T02:24:16.000Z"
+      "heatLabel": "70 评",
+      "popularityScore": 2150,
+      "publishedAt": "2026-12-21T07:38:43.000Z"
+    },
+    {
+      "id": "v2ex-hot-1266522",
+      "category": "news",
+      "sourceId": "src-v2ex-hot",
+      "rank": 5,
+      "title": "告别 surge/clash 等，做了个 AI 时代的更好看好用的智能代理软件",
+      "summary": "开源的代理客户端我用过不少，内核一个比一个强，但说实话，很多界面和交互还停在上个世纪：出了问题只能翻日志猜，想让某个 App 换条线路得去手改配置，改完也不知道到底生效没有。 所以做了 Linker。我对它的要求就几条：界面和交互要自然，从",
+      "detail": "开源的代理客户端我用过不少，内核一个比一个强，但说实话，很多界面和交互还停在上个世纪：出了问题只能翻日志猜，想让某个 App 换条线路得去手改配置，改完也不知道到底生效没有。 所以做了 Linker。我对它的要求就几条：界面和交互要自然，从用户要做的事出发，而不是把配置项堆到页面上；出问题能一眼定位；想怎么走就点一下。基于 sing-box 内核，设计参考了 Surge，GPL-3.0 开源。我们想做最舒服的 UI，品位和交互要超过 Surge 这些前辈。下面都是真实界面截图，欢迎挑刺。 GitHub：https://github.com/chenhg5/linker ![AI 时代的代理客户端，你和 agent 都能用](https://quick.go-admin.cn/promo/2026-12/linker-v2ex-cover-light-f34f1bcb.webp) ![首页](https://quick.go-admin.cn/promo/2026-12/linker-ui-home-f5fd4fec.webp) ## 问题定位：请求走了哪，一眼看清 首页能看到实时流量、每个应用的连接，还有网络体检。请求页里每个连接都写清楚：哪个 App、命中哪条规则、走哪条线路，正在跑的和刚结束的都在。 ![请求](https://quick.go-admin.cn/promo/2026-12/linker-ui-requests-7b94f602.webp) 习惯命令行的话，`linker route explain --host api.openai.com --process Cursor` 也会直接告诉你命中了哪条规则、用了哪条线路。 ![请求很慢或连不上，到底走了哪条线？一条命令看清](https://quick.go-admin.cn/promo/2026-12/linker-v2ex-pain1-light-a31aeac3.webp) ## 控制：想怎么走，点一下 按应用分流：每个 App 一行，跟首页、自动最快、指定地区或直连，点一下就换。想默认直连、只让几个应用走线路，一键就能设。 ![应用](https://quick.go-admin.cn/promo/2026-12/linker-ui-apps-7484535c.webp) 线路按地区分好组，延迟和信号一眼看清。自动选路我让它看真实下载速度，不只看延迟，延迟低但跑不动的线路太常见了。 ![线路](https://quick.go-admin.cn/promo/2026-12/linker-ui-locations-af6e5aaa.webp) 策略组和规则也都有界面，不用手写配置；已有的分享链接、订阅、Clash/mihomo 配置能直接导入，配置文件是能读懂的 YAML。 ![策略组](https://quick.go-admin.cn/promo/2026-12/linker-ui-policies-320c1d3d.webp) ![规则](https://quick.go-admin.cn/promo/2026-12/linker-ui-rules-f6d2b1ca.webp) ## 不只是这台电脑 同一网络的手机、平板，在设备页打开局域网共享，扫码拿到地址和端口，填进手动代理就能用；开了增强模式还能当局域网网关，把网关和 DNS 指过来，所有流量都走 Linker（只建议在可信网络里开）。每个应用用了多少流量也有统计。 ![设备](https://quick.go-admin.cn/promo/2026-12/linker-ui-devices-22f4b8f2.webp) ![流量统计](https://quick.go-admin.cn/promo/20",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1266522"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "56 评",
+      "popularityScore": 1800,
+      "publishedAt": "2026-12-22T01:56:50.000Z"
     }
   ]
 }

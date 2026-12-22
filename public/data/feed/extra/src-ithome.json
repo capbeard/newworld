@@ -1,235 +1,235 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-21T08:52:01.238Z",
+  "updatedAt": "2026-12-22T07:34:47.560Z",
   "sourceId": "src-ithome",
   "items": [
     {
-      "id": "src-ithome-a391b8b64d2c",
+      "id": "src-ithome-accbad3ee1eb",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 1,
-      "title": "买 TCL 电视送爱奇艺“终身会员”结果 12 年失效，客服称电视超出“安全使用期限”",
+      "title": "消息称 DeepSeek 将首次向普通用户收费，采用按量计费",
       "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/904.htm"
+          "url": "https://www.ithome.com/1/045/360.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 3100,
-      "publishedAt": "2026-12-21T08:52:13.347Z"
+      "publishedAt": "2026-12-22T07:34:51.095Z"
     },
     {
-      "id": "src-ithome-b92a40ddf338",
+      "id": "src-ithome-62056b083936",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 2,
-      "title": "烧几万美元 Token 就能写出华为鸿蒙系统？李楠放话后“认错”，改口费用需要大约 221 万美元",
+      "title": "宝马回应 5 系起售价不足 23 万：官方建议零售价没有调整，以经销商实际说明为准",
       "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/861.htm"
+          "url": "https://www.ithome.com/1/045/333.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 3000,
-      "publishedAt": "2026-12-21T08:52:13.347Z"
+      "publishedAt": "2026-12-22T07:34:51.095Z"
     },
     {
-      "id": "src-ithome-dcbb73de3490",
+      "id": "src-ithome-98dfac3201e1",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 3,
-      "title": "消息称小米明年新机有望搭载 3D 人脸识别，数字系列无缘首款",
+      "title": "首款“纯血豆包车型”来了：赛力斯赛豆科技 AIVA ME7 开启预订，预售价 25-35 万元",
       "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/814.htm"
+          "url": "https://www.ithome.com/1/045/159.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2900,
-      "publishedAt": "2026-12-21T08:52:13.347Z"
+      "publishedAt": "2026-12-22T07:34:51.095Z"
     },
     {
-      "id": "src-ithome-0086f4f986b5",
+      "id": "src-ithome-5cb29d22c301",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 4,
-      "title": "全颜色全容量大补货：华为 Pura X View 阔直板手机京东次日达",
+      "title": "iOS / iPadOS 27.3.1 正式版发布：苹果修复 3 大漏洞，推荐 iPhone 11 及后续机型尽快升级",
       "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/816.htm"
+          "url": "https://www.ithome.com/1/045/423.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2800,
-      "publishedAt": "2026-12-21T08:52:13.347Z"
+      "publishedAt": "2026-12-22T07:34:51.095Z"
     },
     {
-      "id": "src-ithome-6ba8944ccf4c",
+      "id": "src-ithome-d40a3703991b",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 5,
-      "title": "新款小米 SU7 Ultra 动力信息曝光：最大续航 630km，综合功率 1138kW",
+      "title": "DeepSeek 包揽全球 AI 大模型周调用榜前三，新版本上线首周“吃掉”百万亿 Token",
       "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/838.htm"
+          "url": "https://www.ithome.com/1/045/217.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2700,
-      "publishedAt": "2026-12-21T08:52:13.347Z"
+      "publishedAt": "2026-12-22T07:34:51.095Z"
     },
     {
-      "id": "src-ithome-552ad2ceaef2",
+      "id": "src-ithome-2c4af6ea88aa",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 6,
-      "title": "江淮汽车开盘大跌超 7%，超 2.5 万辆尊界汽车由于制动踏板总成设计原因将召回",
+      "title": "12GB 显存 RTX 3060 显卡跑起 5520 亿参数 DeepSeek，借助 SSD 每秒生成 6 个 Token",
       "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/894.htm"
+          "url": "https://www.ithome.com/1/045/534.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2600,
-      "publishedAt": "2026-12-21T08:52:13.347Z"
+      "publishedAt": "2026-12-22T07:34:51.095Z"
     },
     {
-      "id": "src-ithome-e9dbefd4b2da",
+      "id": "src-ithome-e32f5558c65c",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 7,
-      "title": "央视解读“充电宝新规”：过渡期内乘坐境内航班仍可正常随身携带",
+      "title": "月之暗面首个 Flash 模型 Kimi K3.2 Flash 发布：百万 Tokens 上下文，针对国产芯片优化适配",
       "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/818.htm"
+          "url": "https://www.ithome.com/1/045/486.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2500,
-      "publishedAt": "2026-12-21T08:52:13.347Z"
+      "publishedAt": "2026-12-22T07:34:51.095Z"
     },
     {
-      "id": "src-ithome-7af7824f9172",
+      "id": "src-ithome-7ad9a4c3ff80",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 8,
-      "title": "蔚来李斌：芯片涨了好几倍，还得感谢人家愿意供货",
+      "title": "曝苹果重新设计 iOS“照片”应用：新照片移至屏幕顶部、筛选操作大幅简化",
       "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/829.htm"
+          "url": "https://www.ithome.com/1/045/411.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2400,
-      "publishedAt": "2026-12-21T08:52:13.347Z"
+      "publishedAt": "2026-12-22T07:34:51.095Z"
     },
     {
-      "id": "src-ithome-e5ad698d3af3",
+      "id": "src-ithome-4901a07fa3e6",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 9,
-      "title": "多名百万粉丝吃播网红遭禁言，吃播内容被清空",
+      "title": "不到一杯咖啡钱：模拟网络战 DeepSeek 拿下 AI 攻击榜第一，单次约 1.5 元击穿企业内网",
       "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/993.htm"
+          "url": "https://www.ithome.com/1/045/449.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2300,
-      "publishedAt": "2026-12-21T08:52:13.347Z"
+      "publishedAt": "2026-12-22T07:34:51.095Z"
     },
     {
-      "id": "src-ithome-8cda1285a8ac",
+      "id": "src-ithome-1be1b24a5e2d",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 10,
-      "title": "蔚来李斌：换电是解决车电不同寿的终极解决方案，非常乐于看到更多汽车厂商加入",
+      "title": "ChatGPT 订阅忠诚计划曝光，取消将失去奖励",
       "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/757.htm"
+          "url": "https://www.ithome.com/1/045/165.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2200,
-      "publishedAt": "2026-12-21T08:52:13.347Z"
+      "publishedAt": "2026-12-22T07:34:51.095Z"
     },
     {
-      "id": "src-ithome-96d41dd5a86d",
+      "id": "src-ithome-c3c1ec2e67c5",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 11,
-      "title": "《复仇者联盟 5》北美首日票房 1.8 亿美元创纪录，超越《蜘蛛侠：崭新之日》",
+      "title": "追觅回应供应商欠款、员工工资传言：“200 亿欠款”消息不实，将依法依规履行支付义务",
       "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/827.htm"
+          "url": "https://www.ithome.com/1/045/366.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2100,
-      "publishedAt": "2026-12-21T08:52:13.347Z"
+      "publishedAt": "2026-12-22T07:34:51.095Z"
     },
     {
-      "id": "src-ithome-1fbe9a4f931b",
+      "id": "src-ithome-7a523a3ea12d",
       "category": "news",
       "sourceId": "src-ithome",
       "rank": 12,
-      "title": "开发者为 OPPO Pad Mini 近乎完美移植苹果 macOS 27.3，虚拟键盘 / 原彩显示 / 手写笔 / 自动旋屏都能用",
+      "title": "微软晒 Win11 今年改进：8GB 内存 PC 多任务提速 40%、任务栏支持四边贴靠等",
       "summary": "",
       "sources": [
         {
           "id": "src-ithome",
           "name": "IT之家",
-          "url": "https://www.ithome.com/1/044/890.htm"
+          "url": "https://www.ithome.com/1/045/425.htm"
         }
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2000,
-      "publishedAt": "2026-12-21T08:52:13.347Z"
+      "publishedAt": "2026-12-22T07:34:51.095Z"
     }
   ]
 }

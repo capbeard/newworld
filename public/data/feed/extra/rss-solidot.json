@@ -1,13 +1,203 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-21T08:52:01.238Z",
+  "updatedAt": "2026-12-22T07:34:47.560Z",
   "sourceId": "rss-solidot",
   "items": [
+    {
+      "id": "rss-rss-solidot-ff4aac79c77b",
+      "category": "news",
+      "sourceId": "rss-solidot",
+      "rank": 1,
+      "title": "Anthropic 对模型的安全限制引发广泛争议",
+      "summary": "Anthropic 发布了新模型 Claude 5.6 Sonnet 和 Opus，一同更新还包括它的新安全限制。除了新模型，旧模型也应用了更严格的安全护栏。用户通过社交媒体报告他们在使用过程中频繁被 Claude 以安全理由拒绝回应。An",
+      "sources": [
+        {
+          "id": "rss-solidot",
+          "name": "Solidot",
+          "url": "https://www.solidot.org/story?sid=86229"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/solidot.png",
+      "sourceType": "rss",
+      "popularityScore": 1740,
+      "publishedAt": "2026-12-22T06:40:55.000Z"
+    },
+    {
+      "id": "rss-rss-solidot-1b7697735f1e",
+      "category": "news",
+      "sourceId": "rss-solidot",
+      "rank": 2,
+      "title": "OpenWrt 25.12.7 释出修复高危漏洞",
+      "summary": "面向路由器的发行版项目 OpenWrt 释出了 v25.12.7，该版本修复了多个安全问题，其中包括一个高危漏洞。该漏洞位于 uHTTPd web server 中，允许任何能访问 Web 界面的人无需身份验证以 root 权限执行命令。O",
+      "sources": [
+        {
+          "id": "rss-solidot",
+          "name": "Solidot",
+          "url": "https://www.solidot.org/story?sid=86228"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/solidot.png",
+      "sourceType": "rss",
+      "popularityScore": 1680,
+      "publishedAt": "2026-12-22T06:24:28.000Z"
+    },
+    {
+      "id": "rss-rss-solidot-3f63c0c423ff",
+      "category": "news",
+      "sourceId": "rss-solidot",
+      "rank": 3,
+      "title": "2026 年度汉字是“智”",
+      "summary": "由中国国家语言资源监测与研究中心、商务印书馆联合主办的一个活动宣布了 2026 年的年度汉字为智。经语料库大数据推荐、专家评议和网民投票，“智”“词元（token）”“人”“人工智能治理”分别当选中国 2026 年度国内字、国内词、国际字、",
+      "sources": [
+        {
+          "id": "rss-solidot",
+          "name": "Solidot",
+          "url": "https://www.solidot.org/story?sid=86227"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/solidot.png",
+      "sourceType": "rss",
+      "popularityScore": 1620,
+      "publishedAt": "2026-12-22T06:15:02.000Z"
+    },
+    {
+      "id": "rss-rss-solidot-53371d2f0735",
+      "category": "news",
+      "sourceId": "rss-solidot",
+      "rank": 4,
+      "title": "darktable 5.8.0 释出",
+      "summary": "照片编辑软件 Darktable 释出了 5.8.0 版本。主要新变化包括：基于 spektrafilm 项目的新模拟胶片色调映射，模拟胶片曝光、显影、光学放大和扫描过程；HDR 自动对齐不同曝光的照片；Model Context Prot",
+      "sources": [
+        {
+          "id": "rss-solidot",
+          "name": "Solidot",
+          "url": "https://www.solidot.org/story?sid=86226"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/solidot.png",
+      "sourceType": "rss",
+      "popularityScore": 1560,
+      "publishedAt": "2026-12-21T16:27:57.000Z"
+    },
+    {
+      "id": "rss-rss-solidot-9156ebb30dce",
+      "category": "news",
+      "sourceId": "rss-solidot",
+      "rank": 5,
+      "title": "日本智能手机竞争法生效一年之后佣金下降",
+      "summary": "日本智能手机竞争法于 2025 年 12 月 18 日生效，至今已实施一年。日本公平贸易委员会（JFTC）公布报告称应用商店的应用内购买佣金出现了下降，但很少有用户会切换浏览器。苹果的应用内购买佣金目前为 26%，替代支付方案佣金为 21%",
+      "sources": [
+        {
+          "id": "rss-solidot",
+          "name": "Solidot",
+          "url": "https://www.solidot.org/story?sid=86225"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/solidot.png",
+      "sourceType": "rss",
+      "popularityScore": 1500,
+      "publishedAt": "2026-12-21T15:15:40.000Z"
+    },
+    {
+      "id": "rss-rss-solidot-70c18cbd1506",
+      "category": "news",
+      "sourceId": "rss-solidot",
+      "rank": 6,
+      "title": "AI 辅助论文中的引用错误在 2026 年显著减少",
+      "summary": "AI 辅助完成的论文手稿包含错误的引用曾引起广泛的关注，以至于预印本平台 arXiv 在 2026 年 5 月宣布了一项政策：如果因使用 AI 而导致论文引用文献不准确，作者将被禁止在该平台上发表论文一年。随着 AI 模型的进步，这个问题实",
+      "sources": [
+        {
+          "id": "rss-solidot",
+          "name": "Solidot",
+          "url": "https://www.solidot.org/story?sid=86224"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/solidot.png",
+      "sourceType": "rss",
+      "popularityScore": 1440,
+      "publishedAt": "2026-12-21T14:38:31.000Z"
+    },
+    {
+      "id": "rss-rss-solidot-020551ce75b7",
+      "category": "news",
+      "sourceId": "rss-solidot",
+      "rank": 7,
+      "title": "为解决网络攻击风险孟加拉国众多银行暂停服务",
+      "summary": "为解决网络攻击风险，孟加拉国银行 Sonali Bank、Agrani Bank、Rupali Bank、Bangladesh Development Bank (BDBL)、City Bank、United Commercial Bank",
+      "sources": [
+        {
+          "id": "rss-solidot",
+          "name": "Solidot",
+          "url": "https://www.solidot.org/story?sid=86222"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/solidot.png",
+      "sourceType": "rss",
+      "popularityScore": 1380,
+      "publishedAt": "2026-12-21T14:10:31.000Z"
+    },
+    {
+      "id": "rss-rss-solidot-cda37352e6a1",
+      "category": "news",
+      "sourceId": "rss-solidot",
+      "rank": 8,
+      "title": "中国向 WHO 通报中东呼吸综合征病例",
+      "summary": "中国向 WHO 通报了三例中东呼吸综合征病例（MERS-CoV）感染确诊病例，其中一例死亡。三例病例均在新疆乌鲁木齐确诊，是中国自 2015 年以来首次报告的中东呼吸综合征病例。三名患者的年龄均超过 50 岁，患有基础疾病。中东呼吸综合征是",
+      "sources": [
+        {
+          "id": "rss-solidot",
+          "name": "Solidot",
+          "url": "https://www.solidot.org/story?sid=86220"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/solidot.png",
+      "sourceType": "rss",
+      "popularityScore": 1320,
+      "publishedAt": "2026-12-21T09:54:39.000Z"
+    },
+    {
+      "id": "rss-rss-solidot-a0f6991e1263",
+      "category": "news",
+      "sourceId": "rss-solidot",
+      "rank": 9,
+      "title": "MIT 研究显示能从太空监视 AI 数据中心的污染排放",
+      "summary": "MIT 研究人员利用 NASA TEMPO 卫星，测量了位于田纳西州孟菲斯附近 SpaceX Colossus 2 数据中心所产生的氮氧化物污染。这项研究首次利用卫星观测数据量化了 AI 数据中心的排放量。Colossus 2 于 2026",
+      "sources": [
+        {
+          "id": "rss-solidot",
+          "name": "Solidot",
+          "url": "https://www.solidot.org/story?sid=86218"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/solidot.png",
+      "sourceType": "rss",
+      "popularityScore": 1260,
+      "publishedAt": "2026-12-21T08:30:33.000Z"
+    },
+    {
+      "id": "rss-rss-solidot-bcee7cba1545",
+      "category": "news",
+      "sourceId": "rss-solidot",
+      "rank": 10,
+      "title": "Linux 7.4 释出",
+      "summary": "Linus Torvalds 在内核邮件列表上宣布释出 Linux 7.4。该版本创下了多个记录：包含了来自近 3,500 名贡献者的近 24,000 个非合并变更集，其中逾千开发者是首次贡献。主要新特性包括：io_uring 支持通过 D",
+      "sources": [
+        {
+          "id": "rss-solidot",
+          "name": "Solidot",
+          "url": "https://www.solidot.org/story?sid=86217"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/solidot.png",
+      "sourceType": "rss",
+      "popularityScore": 1200,
+      "publishedAt": "2026-12-21T08:03:55.000Z"
+    },
     {
       "id": "rss-rss-solidot-d535987f9e1d",
       "category": "news",
       "sourceId": "rss-solidot",
-      "rank": 1,
+      "rank": 11,
       "title": "越来越多的欧美男性终身未婚",
       "summary": "根据发表在《Biodemography and Social Biology》期刊上的一项研究，对欧美 11 国逾 2900 万成年人的人口普查记录分析显示，越来越多的欧美男性终身未婚。这一现象与女性受教育程度提高同步发生。研究人员考虑了同",
       "sources": [
@@ -19,14 +209,14 @@
       ],
       "sourceAvatar": "/icons/sources/solidot.png",
       "sourceType": "rss",
-      "popularityScore": 1740,
+      "popularityScore": 1140,
       "publishedAt": "2026-12-20T15:47:31.000Z"
     },
     {
       "id": "rss-rss-solidot-a6526008d578",
       "category": "news",
       "sourceId": "rss-solidot",
-      "rank": 2,
+      "rank": 12,
       "title": "伊朗以暴力和裸露为由禁售 GTA 6",
       "summary": "伊朗游戏监管机构以暴力和裸露为由禁售 GTA 6。伊朗官员 Reza Ahmadi 称，游戏含有不适合儿童的性内容、吸毒以及非传统关系。伊拉克也于 12 月 9 日禁售了 GTA 6，理由是含有有悖公共道德的内容。约旦也计划以保护儿童的名义",
       "sources": [
@@ -38,14 +228,14 @@
       ],
       "sourceAvatar": "/icons/sources/solidot.png",
       "sourceType": "rss",
-      "popularityScore": 1680,
+      "popularityScore": 1080,
       "publishedAt": "2026-12-20T13:55:28.000Z"
     },
     {
       "id": "rss-rss-solidot-65d496d8c702",
       "category": "news",
       "sourceId": "rss-solidot",
-      "rank": 3,
+      "rank": 13,
       "title": "大部分 985 高校研究生新生人数超过本科",
       "summary": "中国 39 所 985 顶尖高校中，绝大多数高校的研究生新生都超过本科新生。复旦大学 2026 级研究生新生 1 万 3664 人，约为本科新生 5100 人的 2.68 倍。浙江大学研究生新生 1 万 4236 人，本科新生 6748 人",
       "sources": [
@@ -57,14 +247,14 @@
       ],
       "sourceAvatar": "/icons/sources/solidot.png",
       "sourceType": "rss",
-      "popularityScore": 1620,
+      "popularityScore": 1020,
       "publishedAt": "2026-12-20T12:24:18.000Z"
     },
     {
       "id": "rss-rss-solidot-c387d1b4eaaf",
       "category": "news",
       "sourceId": "rss-solidot",
-      "rank": 4,
+      "rank": 14,
       "title": "母亲起诉 Google，指控 Gemini 鼓励其女儿离家出走",
       "summary": "美国马里兰州一位神经非典型高中生的母亲起诉 Google，指控其 AI 工具 Gemini 鼓励女儿 Kimora Dean 离家出走。诉状称，Kimora 原本学习成绩优异，从不惹麻烦，人际关系健康。然而在学校提供 Chromebook ",
       "sources": [
@@ -76,14 +266,14 @@
       ],
       "sourceAvatar": "/icons/sources/solidot.png",
       "sourceType": "rss",
-      "popularityScore": 1560,
+      "popularityScore": 960,
       "publishedAt": "2026-12-19T17:02:42.000Z"
     },
     {
       "id": "rss-rss-solidot-f618529ec9a0",
       "category": "news",
       "sourceId": "rss-solidot",
-      "rank": 5,
+      "rank": 15,
       "title": "YouTube 将电视端视频队列功能设为付费会员专用",
       "summary": "YouTube 将电视端视频队列功能设为 Premium 订阅会员专用，虽然该功能在 PC 桌面端已免费提供了 7 年之久。用户在主页浏览视频时，只需长按遥控器上的选择键，即可将视频加入播放队列。在观看过程中，用户可选择让下一段视频立即播放",
       "sources": [
@@ -95,14 +285,14 @@
       ],
       "sourceAvatar": "/icons/sources/solidot.png",
       "sourceType": "rss",
-      "popularityScore": 1500,
+      "popularityScore": 900,
       "publishedAt": "2026-12-19T16:48:10.000Z"
     },
     {
       "id": "rss-rss-solidot-1c2ed7a81750",
       "category": "news",
       "sourceId": "rss-solidot",
-      "rank": 6,
+      "rank": 16,
       "title": "一名女性在冬天会进入类冬眠状态",
       "summary": "很多动物会在冬季冬眠，这种适应机制帮助它们在寒冷天气和食物匮乏的环境中生存下来。包括人类在内的灵长类动物通常不会冬眠。阿姆斯特丹大学医学中心 Chun-Xia Yi 副教授领导的团队报告了一个不同寻常的病例：一名女性会在冬季进入某种类冬眠综",
       "sources": [
@@ -114,179 +304,8 @@
       ],
       "sourceAvatar": "/icons/sources/solidot.png",
       "sourceType": "rss",
-      "popularityScore": 1440,
+      "popularityScore": 840,
       "publishedAt": "2026-12-19T12:42:47.000Z"
-    },
-    {
-      "id": "rss-rss-solidot-cfcf4c61ed19",
-      "category": "news",
-      "sourceId": "rss-solidot",
-      "rank": 7,
-      "title": "思科 CVSS 10.0 防火墙高危漏洞正被利用",
-      "summary": "思科披露了其 Secure Firewall Adaptive Security Appliance (ASA)软件和 Cisco Secure Firewall Threat Defense(FTD)的一个 CVSS 严重性评分 10.0",
-      "sources": [
-        {
-          "id": "rss-solidot",
-          "name": "Solidot",
-          "url": "https://www.solidot.org/story?sid=86209"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/solidot.png",
-      "sourceType": "rss",
-      "popularityScore": 1380,
-      "publishedAt": "2026-12-18T15:46:54.000Z"
-    },
-    {
-      "id": "rss-rss-solidot-f096502f5760",
-      "category": "news",
-      "sourceId": "rss-solidot",
-      "rank": 8,
-      "title": "苹果限制账号换区",
-      "summary": "苹果中国官网发布了“更改 Apple 账户国家或地区”的新规定，将从 2027 年 1 月 21 日起实行。新规增加了 90 天的等待期。苹果称，如果你将国家或地区更改为中国大陆，或从中国大陆更改为其他国家或地区，那么临时前往其他国家或地区",
-      "sources": [
-        {
-          "id": "rss-solidot",
-          "name": "Solidot",
-          "url": "https://www.solidot.org/story?sid=86208"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/solidot.png",
-      "sourceType": "rss",
-      "popularityScore": 1320,
-      "publishedAt": "2026-12-18T15:36:26.000Z"
-    },
-    {
-      "id": "rss-rss-solidot-6683156344ec",
-      "category": "news",
-      "sourceId": "rss-solidot",
-      "rank": 9,
-      "title": "Linux Mint 27 释出",
-      "summary": "代号为 Adrien 的 Linux Mint 27 释出，它是一个长期支持版本，将一直支持到 2031 年。主要变化包括：新日历应用 Clockenstein，一系列新的系统管理工具，恢复休眠模式，桌面环境 Cinnamon 6.8，等等",
-      "sources": [
-        {
-          "id": "rss-solidot",
-          "name": "Solidot",
-          "url": "https://www.solidot.org/story?sid=86207"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/solidot.png",
-      "sourceType": "rss",
-      "popularityScore": 1260,
-      "publishedAt": "2026-12-18T15:22:47.000Z"
-    },
-    {
-      "id": "rss-rss-solidot-11d20d653ab9",
-      "category": "news",
-      "sourceId": "rss-solidot",
-      "rank": 10,
-      "title": "Anthropic 提供 1 亿美元去验证 AI 生成的生物学猜想",
-      "summary": "Anthropic 称其 Claude AI 智能体团队通过分析公开的基因组数据，仅用两个月时间就生成了数万个新生物学假说。Anthropic 将其中数百个假说汇成一份猜想集 Claude Conjectures，提供最高 1 亿美元的资金",
-      "sources": [
-        {
-          "id": "rss-solidot",
-          "name": "Solidot",
-          "url": "https://www.solidot.org/story?sid=86206"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/solidot.png",
-      "sourceType": "rss",
-      "popularityScore": 1200,
-      "publishedAt": "2026-12-18T08:35:43.000Z"
-    },
-    {
-      "id": "rss-rss-solidot-a1d9ad3847c5",
-      "category": "news",
-      "sourceId": "rss-solidot",
-      "rank": 11,
-      "title": "Windows 11 KB5135566 问题可能需要用户重新安装操作系统",
-      "summary": "大量用户报告了 Windows 11 累积更新 KB5135566 安装失败返回错误码 0x800f081f 的问题。微软证实了该 bug，表示解决问题可能需要用户重新安装操作系统。该问题影响运行 Windows 11 24H2 及更高版本",
-      "sources": [
-        {
-          "id": "rss-solidot",
-          "name": "Solidot",
-          "url": "https://www.solidot.org/story?sid=86205"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/solidot.png",
-      "sourceType": "rss",
-      "popularityScore": 1140,
-      "publishedAt": "2026-12-18T08:05:09.000Z"
-    },
-    {
-      "id": "rss-rss-solidot-95d3dbadb960",
-      "category": "news",
-      "sourceId": "rss-solidot",
-      "rank": 12,
-      "title": "加州警方破获价值逾 2 亿美元的英伟达芯片盗窃案",
-      "summary": "在南加州发生的一起涉及一辆大型半挂卡车的高速公路追捕行动中，警方查获了价值约 2 亿美元的被盗英伟达计算芯片。警方还发现了第二辆被盗卡车，有两人遭到逮捕。警方正在判断这起盗窃案是否属于一起更大规模犯罪计划的一部分，以及是否还有其他人涉案。被",
-      "sources": [
-        {
-          "id": "rss-solidot",
-          "name": "Solidot",
-          "url": "https://www.solidot.org/story?sid=86204"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/solidot.png",
-      "sourceType": "rss",
-      "popularityScore": 1080,
-      "publishedAt": "2026-12-18T07:51:10.000Z"
-    },
-    {
-      "id": "rss-rss-solidot-b8f2e68569c0",
-      "category": "news",
-      "sourceId": "rss-solidot",
-      "rank": 13,
-      "title": "Google 开始限制向非登陆用户展示搜索结果",
-      "summary": "Google 开始对未登陆的桌面用户限制展示搜索结果，未登陆用户只能查看搜索结果的前三页，如果想要查看更多结果则需要登陆以验证是不是人类。此举被认为是遏制 Web 抓取行为。Google 的限制针对的是搜索结果的页数，而不是搜索结果数，直接",
-      "sources": [
-        {
-          "id": "rss-solidot",
-          "name": "Solidot",
-          "url": "https://www.solidot.org/story?sid=86202"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/solidot.png",
-      "sourceType": "rss",
-      "popularityScore": 1020,
-      "publishedAt": "2026-12-18T06:42:20.000Z"
-    },
-    {
-      "id": "rss-rss-solidot-cc49f013b1a7",
-      "category": "news",
-      "sourceId": "rss-solidot",
-      "rank": 14,
-      "title": "英国手语新增 100 个 AI 相关词汇",
-      "summary": "英国手语新增 100 个 AI 相关词汇和短语，其中包括 Deepfake,、AI slop、machine learning、AI psychosis、disinformation、guardrails、data bias 和 anthr",
-      "sources": [
-        {
-          "id": "rss-solidot",
-          "name": "Solidot",
-          "url": "https://www.solidot.org/story?sid=86201"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/solidot.png",
-      "sourceType": "rss",
-      "popularityScore": 960,
-      "publishedAt": "2026-12-18T06:04:08.000Z"
-    },
-    {
-      "id": "rss-rss-solidot-d44e4e8ef206",
-      "category": "news",
-      "sourceId": "rss-solidot",
-      "rank": 15,
-      "title": "男子从电竞酒店盗窃逾 70 根内存条",
-      "summary": "湖北宜城警方破获了一起盗窃电竞酒店电脑内存条案件。因为 AI 热导致内存短缺，目前市场上内存价格几乎称得上天价。报道称，宜城市公安局龙头派出所接到辖区某电竞酒店负责人报警，称店内多台电脑内存条被盗。接警后，民警立即赶赴现场核查。通过调取酒店",
-      "sources": [
-        {
-          "id": "rss-solidot",
-          "name": "Solidot",
-          "url": "https://www.solidot.org/story?sid=86200"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/solidot.png",
-      "sourceType": "rss",
-      "popularityScore": 900,
-      "publishedAt": "2026-12-18T05:54:23.000Z"
     }
   ]
 }
