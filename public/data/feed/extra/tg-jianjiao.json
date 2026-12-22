@@ -1,52 +1,8 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-22T15:10:34.263Z",
+  "updatedAt": "2026-12-22T16:44:37.158Z",
   "sourceId": "tg-jianjiao",
   "items": [
-    {
-      "id": "tg-jianjiaoPD-12094",
-      "category": "news",
-      "sourceId": "tg-jianjiao",
-      "title": "群友自荐 | Filament：刚在线撸完猫，评论区又推荐了一个「摸腿腿」网页",
-      "summary": "前脚刚给大家分享了在线撸猫网站，评论区就有群友表示想摸腿腿，顺手推荐了一个更有意思的网页 Filament（织物实验室）\n\n这次不撸猫了，改成了在线互动撕丝袜。打开网页就能看到一双丝袜腿，用鼠标或手指拖动丝袜，布料会随着操作拉伸、变形，甚至出现破洞，细节做得还挺有意思\n\n除了随手",
-      "detail": "前脚刚给大家分享了在线撸猫网站，评论区就有群友表示想摸腿腿，顺手推荐了一个更有意思的网页 Filament（织物实验室）\n\n这次不撸猫了，改成了在线互动撕丝袜。打开网页就能看到一双丝袜腿，用鼠标或手指拖动丝袜，布料会随着操作拉伸、变形，甚至出现破洞，细节做得还挺有意思\n\n除了随手拉扯，还可以切换不同的丝袜材质、调整拉伸效果，放大视角观察丝袜变化，互动时也有声音反馈\n\n检索\n\n推荐人：xxs | 在线体验 · 原作者\n\n频道 | 群聊 | 中文包 | 搜索",
-      "sources": [
-        {
-          "id": "tg-jianjiao",
-          "name": "秀儿科技软件",
-          "url": "https://t.me/jianjiaoPD/12094"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/B895JmyDS4Tc5muRTSdvSD4DE6O1G2wbK6GctnZ3PUJu2u2oYb0StvRktELfMxjz0pgqBjN82tjMrjzf24qLGMI--EmWe-nqBdADG_5QdRa-TsUxsdpO32tjVAxmp_KwyfeE0pfYwk8qpThDURT7adzfafW51lzEAqdJC7DctAo1wA6UiqYc-M0Hqd55oiEYAxMG3wm4TiNygFQZ4tCDEFlKdYhysRkJL_PKp0asxleIqK5yNI_eIARoxmfKeRsl2iTE7MTqg2ilbOAAnSpKeE2mCERccgGYycwt_mZKfDNB5zSBChn_MAqpy7ozjnv_NjdVdfMlnfm8Za2WuhpkHw.jpg",
-      "sourceType": "telegram",
-      "views": 13600,
-      "heatLabel": "13.6K",
-      "popularityScore": 13600,
-      "publishedAt": "2026-11-30T16:04:05+00:00",
-      "rank": 1
-    },
-    {
-      "id": "tg-jianjiaoPD-12093",
-      "category": "news",
-      "sourceId": "tg-jianjiao",
-      "title": "Pet the Cat：免费网页撸猫模拟器，滑动屏幕猫毛就会动，还能听到猫咪呼噜声",
-      "summary": "想撸猫又没条件养？可以试试 Pet the Cat，一个免费的在线撸猫网站\n\n打开网页就能看到一只趴在沙发上的小猫，用鼠标或手指轻轻划过它的脑袋、后背，毛发会跟着手势摆动，身体也会像果冻一样柔软变形，打开声音还能听到猫咪呼噜呼噜的声音\n\n网站提供 13 种猫咪花色，包括橘猫、黑猫",
-      "detail": "想撸猫又没条件养？可以试试 Pet the Cat，一个免费的在线撸猫网站\n\n打开网页就能看到一只趴在沙发上的小猫，用鼠标或手指轻轻划过它的脑袋、后背，毛发会跟着手势摆动，身体也会像果冻一样柔软变形，打开声音还能听到猫咪呼噜呼噜的声音\n\n网站提供 13 种猫咪花色，包括橘猫、黑猫、奶牛猫、暹罗猫等，还能通过滑块调整猫咪的体型和胖瘦，切换夜间场景\n\n检索\n\n来源： 猫咪·在线撸猫\n\n频道 | 群聊 | 中文包 | 搜索",
-      "sources": [
-        {
-          "id": "tg-jianjiao",
-          "name": "秀儿科技软件",
-          "url": "https://t.me/jianjiaoPD/12093"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/B895JmyDS4Tc5muRTSdvSD4DE6O1G2wbK6GctnZ3PUJu2u2oYb0StvRktELfMxjz0pgqBjN82tjMrjzf24qLGMI--EmWe-nqBdADG_5QdRa-TsUxsdpO32tjVAxmp_KwyfeE0pfYwk8qpThDURT7adzfafW51lzEAqdJC7DctAo1wA6UiqYc-M0Hqd55oiEYAxMG3wm4TiNygFQZ4tCDEFlKdYhysRkJL_PKp0asxleIqK5yNI_eIARoxmfKeRsl2iTE7MTqg2ilbOAAnSpKeE2mCERccgGYycwt_mZKfDNB5zSBChn_MAqpy7ozjnv_NjdVdfMlnfm8Za2WuhpkHw.jpg",
-      "sourceType": "telegram",
-      "views": 12200,
-      "heatLabel": "12.2K",
-      "popularityScore": 12200,
-      "publishedAt": "2026-11-30T14:41:12+00:00",
-      "rank": 2
-    },
     {
       "id": "tg-jianjiaoPD-12099",
       "category": "news",
@@ -67,7 +23,7 @@
       "heatLabel": "12.1K",
       "popularityScore": 12100,
       "publishedAt": "2026-12-02T13:56:51+00:00",
-      "rank": 3
+      "rank": 1
     },
     {
       "id": "tg-jianjiaoPD-12135",
@@ -89,7 +45,7 @@
       "heatLabel": "11.2K",
       "popularityScore": 11200,
       "publishedAt": "2026-12-10T15:43:17+00:00",
-      "rank": 4
+      "rank": 2
     },
     {
       "id": "tg-jianjiaoPD-12124",
@@ -111,7 +67,7 @@
       "heatLabel": "11K",
       "popularityScore": 11000,
       "publishedAt": "2026-12-08T15:35:49+00:00",
-      "rank": 5
+      "rank": 3
     },
     {
       "id": "tg-jianjiaoPD-12119",
@@ -133,7 +89,29 @@
       "heatLabel": "10.8K",
       "popularityScore": 10800,
       "publishedAt": "2026-12-07T12:41:00+00:00",
-      "rank": 6
+      "rank": 4
+    },
+    {
+      "id": "tg-jianjiaoPD-12103",
+      "category": "news",
+      "sourceId": "tg-jianjiao",
+      "title": "时隔10年回归•豆瓣评分9.2 韩剧《信号》续作《第二个信号》定档12月7日(后天上映）首周播出3集",
+      "summary": "2016 年播出的经典韩剧《信号》终于等来了续集！tvN 正式宣布，《信号2》（第二个信号）将于 2026 年 12 月 7 日首播，由李帝勋、金惠秀、赵震雄等原班主演回归。全剧共 8 集，原计划作为 tvN 成立 20 周年纪念剧在今年 6 月播出，却因演员赵震雄争议一度搁置，",
+      "detail": "2016 年播出的经典韩剧《信号》终于等来了续集！tvN 正式宣布，《信号2》（第二个信号）将于 2026 年 12 月 7 日首播，由李帝勋、金惠秀、赵震雄等原班主演回归。全剧共 8 集，原计划作为 tvN 成立 20 周年纪念剧在今年 6 月播出，却因演员赵震雄争议一度搁置，那究竟什么事儿呢？\n\n以下是详情（赵震雄饰演李财韩）\n\n延期主要与主演赵震雄的少年时期犯罪记录争议有关［搜了一下网上的消息说的是：赵震雄年轻的时候偷车、无证驾驶入狱、霸凌同学、性暴行(*奸）、酒驾打人］影片25年8月杀青，因为这个事儿，同年 12 月他宣布退出演艺圈，剧集播出就陷入僵局了\n\n官方曾尝试通过视频技术修改画面，甚至测试过 AI 换脸替换演员，但由于赵震雄角色戏份占比超40%，无法自然呈现人物表演和剧情衔接，最终放弃这一方案，决定保留演员原有表演播出\n\n播出安排：\n\n12 月 7 日（周一）晚 10 点连播第 1、2 集\n\n12 月 8 日播出第 3 集，此后每周一、周二更新\n\n官方确认，首集会进行少量删减和调整，并非整部剧完全未经修改\n\n检索\n\n来源：韩联社 ·StarNews\n\n频道 | 群聊 | 中文包 | 搜索",
+      "sources": [
+        {
+          "id": "tg-jianjiao",
+          "name": "秀儿科技软件",
+          "url": "https://t.me/jianjiaoPD/12103"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/B895JmyDS4Tc5muRTSdvSD4DE6O1G2wbK6GctnZ3PUJu2u2oYb0StvRktELfMxjz0pgqBjN82tjMrjzf24qLGMI--EmWe-nqBdADG_5QdRa-TsUxsdpO32tjVAxmp_KwyfeE0pfYwk8qpThDURT7adzfafW51lzEAqdJC7DctAo1wA6UiqYc-M0Hqd55oiEYAxMG3wm4TiNygFQZ4tCDEFlKdYhysRkJL_PKp0asxleIqK5yNI_eIARoxmfKeRsl2iTE7MTqg2ilbOAAnSpKeE2mCERccgGYycwt_mZKfDNB5zSBChn_MAqpy7ozjnv_NjdVdfMlnfm8Za2WuhpkHw.jpg",
+      "sourceType": "telegram",
+      "views": 10500,
+      "heatLabel": "10.5K",
+      "popularityScore": 10500,
+      "publishedAt": "2026-12-04T12:11:30+00:00",
+      "rank": 5
     },
     {
       "id": "tg-jianjiaoPD-12132",
@@ -155,29 +133,7 @@
       "heatLabel": "10.4K",
       "popularityScore": 10400,
       "publishedAt": "2026-12-10T02:52:35+00:00",
-      "rank": 7
-    },
-    {
-      "id": "tg-jianjiaoPD-12103",
-      "category": "news",
-      "sourceId": "tg-jianjiao",
-      "title": "时隔10年回归•豆瓣评分9.2 韩剧《信号》续作《第二个信号》定档12月7日(后天上映）首周播出3集",
-      "summary": "2016 年播出的经典韩剧《信号》终于等来了续集！tvN 正式宣布，《信号2》（第二个信号）将于 2026 年 12 月 7 日首播，由李帝勋、金惠秀、赵震雄等原班主演回归。全剧共 8 集，原计划作为 tvN 成立 20 周年纪念剧在今年 6 月播出，却因演员赵震雄争议一度搁置，",
-      "detail": "2016 年播出的经典韩剧《信号》终于等来了续集！tvN 正式宣布，《信号2》（第二个信号）将于 2026 年 12 月 7 日首播，由李帝勋、金惠秀、赵震雄等原班主演回归。全剧共 8 集，原计划作为 tvN 成立 20 周年纪念剧在今年 6 月播出，却因演员赵震雄争议一度搁置，那究竟什么事儿呢？\n\n以下是详情（赵震雄饰演李财韩）\n\n延期主要与主演赵震雄的少年时期犯罪记录争议有关［搜了一下网上的消息说的是：赵震雄年轻的时候偷车、无证驾驶入狱、霸凌同学、性暴行(*奸）、酒驾打人］影片25年8月杀青，因为这个事儿，同年 12 月他宣布退出演艺圈，剧集播出就陷入僵局了\n\n官方曾尝试通过视频技术修改画面，甚至测试过 AI 换脸替换演员，但由于赵震雄角色戏份占比超40%，无法自然呈现人物表演和剧情衔接，最终放弃这一方案，决定保留演员原有表演播出\n\n播出安排：\n\n12 月 7 日（周一）晚 10 点连播第 1、2 集\n\n12 月 8 日播出第 3 集，此后每周一、周二更新\n\n官方确认，首集会进行少量删减和调整，并非整部剧完全未经修改\n\n检索\n\n来源：韩联社 ·StarNews\n\n频道 | 群聊 | 中文包 | 搜索",
-      "sources": [
-        {
-          "id": "tg-jianjiao",
-          "name": "秀儿科技软件",
-          "url": "https://t.me/jianjiaoPD/12103"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/B895JmyDS4Tc5muRTSdvSD4DE6O1G2wbK6GctnZ3PUJu2u2oYb0StvRktELfMxjz0pgqBjN82tjMrjzf24qLGMI--EmWe-nqBdADG_5QdRa-TsUxsdpO32tjVAxmp_KwyfeE0pfYwk8qpThDURT7adzfafW51lzEAqdJC7DctAo1wA6UiqYc-M0Hqd55oiEYAxMG3wm4TiNygFQZ4tCDEFlKdYhysRkJL_PKp0asxleIqK5yNI_eIARoxmfKeRsl2iTE7MTqg2ilbOAAnSpKeE2mCERccgGYycwt_mZKfDNB5zSBChn_MAqpy7ozjnv_NjdVdfMlnfm8Za2WuhpkHw.jpg",
-      "sourceType": "telegram",
-      "views": 10400,
-      "heatLabel": "10.4K",
-      "popularityScore": 10400,
-      "publishedAt": "2026-12-04T12:11:30+00:00",
-      "rank": 8
+      "rank": 6
     },
     {
       "id": "tg-jianjiaoPD-12110",
@@ -194,11 +150,11 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/B895JmyDS4Tc5muRTSdvSD4DE6O1G2wbK6GctnZ3PUJu2u2oYb0StvRktELfMxjz0pgqBjN82tjMrjzf24qLGMI--EmWe-nqBdADG_5QdRa-TsUxsdpO32tjVAxmp_KwyfeE0pfYwk8qpThDURT7adzfafW51lzEAqdJC7DctAo1wA6UiqYc-M0Hqd55oiEYAxMG3wm4TiNygFQZ4tCDEFlKdYhysRkJL_PKp0asxleIqK5yNI_eIARoxmfKeRsl2iTE7MTqg2ilbOAAnSpKeE2mCERccgGYycwt_mZKfDNB5zSBChn_MAqpy7ozjnv_NjdVdfMlnfm8Za2WuhpkHw.jpg",
       "sourceType": "telegram",
-      "views": 9950,
-      "heatLabel": "9.9K",
-      "popularityScore": 9950,
+      "views": 9980,
+      "heatLabel": "10K",
+      "popularityScore": 9980,
       "publishedAt": "2026-12-05T16:00:54+00:00",
-      "rank": 9
+      "rank": 7
     },
     {
       "id": "tg-jianjiaoPD-12114",
@@ -216,11 +172,11 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/B895JmyDS4Tc5muRTSdvSD4DE6O1G2wbK6GctnZ3PUJu2u2oYb0StvRktELfMxjz0pgqBjN82tjMrjzf24qLGMI--EmWe-nqBdADG_5QdRa-TsUxsdpO32tjVAxmp_KwyfeE0pfYwk8qpThDURT7adzfafW51lzEAqdJC7DctAo1wA6UiqYc-M0Hqd55oiEYAxMG3wm4TiNygFQZ4tCDEFlKdYhysRkJL_PKp0asxleIqK5yNI_eIARoxmfKeRsl2iTE7MTqg2ilbOAAnSpKeE2mCERccgGYycwt_mZKfDNB5zSBChn_MAqpy7ozjnv_NjdVdfMlnfm8Za2WuhpkHw.jpg",
       "sourceType": "telegram",
-      "views": 9890,
+      "views": 9900,
       "heatLabel": "9.9K",
-      "popularityScore": 9890,
+      "popularityScore": 9900,
       "publishedAt": "2026-12-06T15:48:58+00:00",
-      "rank": 10
+      "rank": 8
     },
     {
       "id": "tg-jianjiaoPD-12109",
@@ -238,11 +194,11 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/B895JmyDS4Tc5muRTSdvSD4DE6O1G2wbK6GctnZ3PUJu2u2oYb0StvRktELfMxjz0pgqBjN82tjMrjzf24qLGMI--EmWe-nqBdADG_5QdRa-TsUxsdpO32tjVAxmp_KwyfeE0pfYwk8qpThDURT7adzfafW51lzEAqdJC7DctAo1wA6UiqYc-M0Hqd55oiEYAxMG3wm4TiNygFQZ4tCDEFlKdYhysRkJL_PKp0asxleIqK5yNI_eIARoxmfKeRsl2iTE7MTqg2ilbOAAnSpKeE2mCERccgGYycwt_mZKfDNB5zSBChn_MAqpy7ozjnv_NjdVdfMlnfm8Za2WuhpkHw.jpg",
       "sourceType": "telegram",
-      "views": 9380,
+      "views": 9420,
       "heatLabel": "9.4K",
-      "popularityScore": 9380,
+      "popularityScore": 9420,
       "publishedAt": "2026-12-05T15:46:37+00:00",
-      "rank": 11
+      "rank": 9
     },
     {
       "id": "tg-jianjiaoPD-12140",
@@ -260,11 +216,11 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/B895JmyDS4Tc5muRTSdvSD4DE6O1G2wbK6GctnZ3PUJu2u2oYb0StvRktELfMxjz0pgqBjN82tjMrjzf24qLGMI--EmWe-nqBdADG_5QdRa-TsUxsdpO32tjVAxmp_KwyfeE0pfYwk8qpThDURT7adzfafW51lzEAqdJC7DctAo1wA6UiqYc-M0Hqd55oiEYAxMG3wm4TiNygFQZ4tCDEFlKdYhysRkJL_PKp0asxleIqK5yNI_eIARoxmfKeRsl2iTE7MTqg2ilbOAAnSpKeE2mCERccgGYycwt_mZKfDNB5zSBChn_MAqpy7ozjnv_NjdVdfMlnfm8Za2WuhpkHw.jpg",
       "sourceType": "telegram",
-      "views": 9340,
-      "heatLabel": "9.3K",
-      "popularityScore": 9340,
+      "views": 9390,
+      "heatLabel": "9.4K",
+      "popularityScore": 9390,
       "publishedAt": "2026-12-12T15:19:03+00:00",
-      "rank": 12
+      "rank": 10
     },
     {
       "id": "tg-jianjiaoPD-12118",
@@ -282,11 +238,11 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/B895JmyDS4Tc5muRTSdvSD4DE6O1G2wbK6GctnZ3PUJu2u2oYb0StvRktELfMxjz0pgqBjN82tjMrjzf24qLGMI--EmWe-nqBdADG_5QdRa-TsUxsdpO32tjVAxmp_KwyfeE0pfYwk8qpThDURT7adzfafW51lzEAqdJC7DctAo1wA6UiqYc-M0Hqd55oiEYAxMG3wm4TiNygFQZ4tCDEFlKdYhysRkJL_PKp0asxleIqK5yNI_eIARoxmfKeRsl2iTE7MTqg2ilbOAAnSpKeE2mCERccgGYycwt_mZKfDNB5zSBChn_MAqpy7ozjnv_NjdVdfMlnfm8Za2WuhpkHw.jpg",
       "sourceType": "telegram",
-      "views": 9130,
-      "heatLabel": "9.1K",
-      "popularityScore": 9130,
+      "views": 9160,
+      "heatLabel": "9.2K",
+      "popularityScore": 9160,
       "publishedAt": "2026-12-07T12:40:45+00:00",
-      "rank": 13
+      "rank": 11
     },
     {
       "id": "tg-jianjiaoPD-12139",
@@ -304,11 +260,11 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/B895JmyDS4Tc5muRTSdvSD4DE6O1G2wbK6GctnZ3PUJu2u2oYb0StvRktELfMxjz0pgqBjN82tjMrjzf24qLGMI--EmWe-nqBdADG_5QdRa-TsUxsdpO32tjVAxmp_KwyfeE0pfYwk8qpThDURT7adzfafW51lzEAqdJC7DctAo1wA6UiqYc-M0Hqd55oiEYAxMG3wm4TiNygFQZ4tCDEFlKdYhysRkJL_PKp0asxleIqK5yNI_eIARoxmfKeRsl2iTE7MTqg2ilbOAAnSpKeE2mCERccgGYycwt_mZKfDNB5zSBChn_MAqpy7ozjnv_NjdVdfMlnfm8Za2WuhpkHw.jpg",
       "sourceType": "telegram",
-      "views": 8770,
+      "views": 8830,
       "heatLabel": "8.8K",
-      "popularityScore": 8770,
+      "popularityScore": 8830,
       "publishedAt": "2026-12-12T15:03:58+00:00",
-      "rank": 14
+      "rank": 12
     },
     {
       "id": "tg-jianjiaoPD-12108",
@@ -326,11 +282,11 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/B895JmyDS4Tc5muRTSdvSD4DE6O1G2wbK6GctnZ3PUJu2u2oYb0StvRktELfMxjz0pgqBjN82tjMrjzf24qLGMI--EmWe-nqBdADG_5QdRa-TsUxsdpO32tjVAxmp_KwyfeE0pfYwk8qpThDURT7adzfafW51lzEAqdJC7DctAo1wA6UiqYc-M0Hqd55oiEYAxMG3wm4TiNygFQZ4tCDEFlKdYhysRkJL_PKp0asxleIqK5yNI_eIARoxmfKeRsl2iTE7MTqg2ilbOAAnSpKeE2mCERccgGYycwt_mZKfDNB5zSBChn_MAqpy7ozjnv_NjdVdfMlnfm8Za2WuhpkHw.jpg",
       "sourceType": "telegram",
-      "views": 8550,
+      "views": 8570,
       "heatLabel": "8.6K",
-      "popularityScore": 8550,
+      "popularityScore": 8570,
       "publishedAt": "2026-12-05T15:46:29+00:00",
-      "rank": 15
+      "rank": 13
     },
     {
       "id": "tg-jianjiaoPD-12152",
@@ -348,11 +304,11 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/B895JmyDS4Tc5muRTSdvSD4DE6O1G2wbK6GctnZ3PUJu2u2oYb0StvRktELfMxjz0pgqBjN82tjMrjzf24qLGMI--EmWe-nqBdADG_5QdRa-TsUxsdpO32tjVAxmp_KwyfeE0pfYwk8qpThDURT7adzfafW51lzEAqdJC7DctAo1wA6UiqYc-M0Hqd55oiEYAxMG3wm4TiNygFQZ4tCDEFlKdYhysRkJL_PKp0asxleIqK5yNI_eIARoxmfKeRsl2iTE7MTqg2ilbOAAnSpKeE2mCERccgGYycwt_mZKfDNB5zSBChn_MAqpy7ozjnv_NjdVdfMlnfm8Za2WuhpkHw.jpg",
       "sourceType": "telegram",
-      "views": 6980,
+      "views": 7050,
       "heatLabel": "7K",
-      "popularityScore": 6980,
+      "popularityScore": 7050,
       "publishedAt": "2026-12-16T16:30:02+00:00",
-      "rank": 16
+      "rank": 14
     },
     {
       "id": "tg-jianjiaoPD-12151",
@@ -370,11 +326,11 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/B895JmyDS4Tc5muRTSdvSD4DE6O1G2wbK6GctnZ3PUJu2u2oYb0StvRktELfMxjz0pgqBjN82tjMrjzf24qLGMI--EmWe-nqBdADG_5QdRa-TsUxsdpO32tjVAxmp_KwyfeE0pfYwk8qpThDURT7adzfafW51lzEAqdJC7DctAo1wA6UiqYc-M0Hqd55oiEYAxMG3wm4TiNygFQZ4tCDEFlKdYhysRkJL_PKp0asxleIqK5yNI_eIARoxmfKeRsl2iTE7MTqg2ilbOAAnSpKeE2mCERccgGYycwt_mZKfDNB5zSBChn_MAqpy7ozjnv_NjdVdfMlnfm8Za2WuhpkHw.jpg",
       "sourceType": "telegram",
-      "views": 6770,
+      "views": 6840,
       "heatLabel": "6.8K",
-      "popularityScore": 6770,
+      "popularityScore": 6840,
       "publishedAt": "2026-12-16T15:53:36+00:00",
-      "rank": 17
+      "rank": 15
     },
     {
       "id": "tg-jianjiaoPD-12163",
@@ -391,11 +347,11 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/B895JmyDS4Tc5muRTSdvSD4DE6O1G2wbK6GctnZ3PUJu2u2oYb0StvRktELfMxjz0pgqBjN82tjMrjzf24qLGMI--EmWe-nqBdADG_5QdRa-TsUxsdpO32tjVAxmp_KwyfeE0pfYwk8qpThDURT7adzfafW51lzEAqdJC7DctAo1wA6UiqYc-M0Hqd55oiEYAxMG3wm4TiNygFQZ4tCDEFlKdYhysRkJL_PKp0asxleIqK5yNI_eIARoxmfKeRsl2iTE7MTqg2ilbOAAnSpKeE2mCERccgGYycwt_mZKfDNB5zSBChn_MAqpy7ozjnv_NjdVdfMlnfm8Za2WuhpkHw.jpg",
       "sourceType": "telegram",
-      "views": 6500,
-      "heatLabel": "6.5K",
-      "popularityScore": 6500,
+      "views": 6600,
+      "heatLabel": "6.6K",
+      "popularityScore": 6600,
       "publishedAt": "2026-12-18T15:49:00+00:00",
-      "rank": 18
+      "rank": 16
     },
     {
       "id": "tg-jianjiaoPD-12157",
@@ -413,11 +369,11 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/B895JmyDS4Tc5muRTSdvSD4DE6O1G2wbK6GctnZ3PUJu2u2oYb0StvRktELfMxjz0pgqBjN82tjMrjzf24qLGMI--EmWe-nqBdADG_5QdRa-TsUxsdpO32tjVAxmp_KwyfeE0pfYwk8qpThDURT7adzfafW51lzEAqdJC7DctAo1wA6UiqYc-M0Hqd55oiEYAxMG3wm4TiNygFQZ4tCDEFlKdYhysRkJL_PKp0asxleIqK5yNI_eIARoxmfKeRsl2iTE7MTqg2ilbOAAnSpKeE2mCERccgGYycwt_mZKfDNB5zSBChn_MAqpy7ozjnv_NjdVdfMlnfm8Za2WuhpkHw.jpg",
       "sourceType": "telegram",
-      "views": 5910,
-      "heatLabel": "5.9K",
-      "popularityScore": 5910,
+      "views": 5980,
+      "heatLabel": "6K",
+      "popularityScore": 5980,
       "publishedAt": "2026-12-17T15:50:06+00:00",
-      "rank": 19
+      "rank": 17
     },
     {
       "id": "tg-jianjiaoPD-12172",
@@ -434,10 +390,53 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/B895JmyDS4Tc5muRTSdvSD4DE6O1G2wbK6GctnZ3PUJu2u2oYb0StvRktELfMxjz0pgqBjN82tjMrjzf24qLGMI--EmWe-nqBdADG_5QdRa-TsUxsdpO32tjVAxmp_KwyfeE0pfYwk8qpThDURT7adzfafW51lzEAqdJC7DctAo1wA6UiqYc-M0Hqd55oiEYAxMG3wm4TiNygFQZ4tCDEFlKdYhysRkJL_PKp0asxleIqK5yNI_eIARoxmfKeRsl2iTE7MTqg2ilbOAAnSpKeE2mCERccgGYycwt_mZKfDNB5zSBChn_MAqpy7ozjnv_NjdVdfMlnfm8Za2WuhpkHw.jpg",
       "sourceType": "telegram",
-      "views": 4110,
-      "heatLabel": "4.1K",
-      "popularityScore": 4110,
+      "views": 4300,
+      "heatLabel": "4.3K",
+      "popularityScore": 4300,
       "publishedAt": "2026-12-21T10:24:29+00:00",
+      "rank": 18
+    },
+    {
+      "id": "tg-jianjiaoPD-12177",
+      "category": "news",
+      "sourceId": "tg-jianjiao",
+      "title": "开发者自荐｜vPaste 2.0：免费开源的 Windows 与 macOS 双端原生剪贴板管理器",
+      "summary": "收到开发者投稿，分享了其开发的 vPaste，一款免费开源的可视化剪贴板管理器，能够将复制过的文本、图片、链接、颜色和文件以卡片形式呈现，随时通过快捷键呼出、查找并再次使用\n\n最近的2.0 版本对Windows、macOS 双端界面进行了原生重构，前者采用 WinUI 3 原生界",
+      "detail": "收到开发者投稿，分享了其开发的 vPaste，一款免费开源的可视化剪贴板管理器，能够将复制过的文本、图片、链接、颜色和文件以卡片形式呈现，随时通过快捷键呼出、查找并再次使用\n\n最近的2.0 版本对Windows、macOS 双端界面进行了原生重构，前者采用 WinUI 3 原生界面，后者macOS 基于 SwiftUI 构建，并适配了液态玻璃效果。\n\n支持内容搜索、快速预览、收藏分类及本地 OCR 文字识别\n\n比较实用的是粘贴队列和跨应用拖拽，可以连续复制多项内容，再按顺序逐项粘贴，也能直接将文本、图片及文件拖入其他应用\n\n官网 · GitHub · 下载\n\n检索\n\n开发者：Shawn XoX\n\n频道 | 群聊 | 中文包 | 搜索",
+      "sources": [
+        {
+          "id": "tg-jianjiao",
+          "name": "秀儿科技软件",
+          "url": "https://t.me/jianjiaoPD/12177"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/B895JmyDS4Tc5muRTSdvSD4DE6O1G2wbK6GctnZ3PUJu2u2oYb0StvRktELfMxjz0pgqBjN82tjMrjzf24qLGMI--EmWe-nqBdADG_5QdRa-TsUxsdpO32tjVAxmp_KwyfeE0pfYwk8qpThDURT7adzfafW51lzEAqdJC7DctAo1wA6UiqYc-M0Hqd55oiEYAxMG3wm4TiNygFQZ4tCDEFlKdYhysRkJL_PKp0asxleIqK5yNI_eIARoxmfKeRsl2iTE7MTqg2ilbOAAnSpKeE2mCERccgGYycwt_mZKfDNB5zSBChn_MAqpy7ozjnv_NjdVdfMlnfm8Za2WuhpkHw.jpg",
+      "sourceType": "telegram",
+      "views": 922,
+      "heatLabel": "922",
+      "popularityScore": 922,
+      "publishedAt": "2026-12-22T15:06:40+00:00",
+      "rank": 19
+    },
+    {
+      "id": "tg-jianjiaoPD-12176",
+      "category": "news",
+      "sourceId": "tg-jianjiao",
+      "title": "喜马拉雅亲友卡 | 官方这个月又送了我四张 7 天 VIP亲友卡 ［手慢无］大家可以再领一次",
+      "summary": "点击领取7天VIP亲友卡吧\n\n检索\n\n频道 | 群聊 | 中文包 | 搜索",
+      "sources": [
+        {
+          "id": "tg-jianjiao",
+          "name": "秀儿科技软件",
+          "url": "https://t.me/jianjiaoPD/12176"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/B895JmyDS4Tc5muRTSdvSD4DE6O1G2wbK6GctnZ3PUJu2u2oYb0StvRktELfMxjz0pgqBjN82tjMrjzf24qLGMI--EmWe-nqBdADG_5QdRa-TsUxsdpO32tjVAxmp_KwyfeE0pfYwk8qpThDURT7adzfafW51lzEAqdJC7DctAo1wA6UiqYc-M0Hqd55oiEYAxMG3wm4TiNygFQZ4tCDEFlKdYhysRkJL_PKp0asxleIqK5yNI_eIARoxmfKeRsl2iTE7MTqg2ilbOAAnSpKeE2mCERccgGYycwt_mZKfDNB5zSBChn_MAqpy7ozjnv_NjdVdfMlnfm8Za2WuhpkHw.jpg",
+      "sourceType": "telegram",
+      "views": 884,
+      "heatLabel": "884",
+      "popularityScore": 884,
+      "publishedAt": "2026-12-22T15:06:28+00:00",
       "rank": 20
     }
   ]

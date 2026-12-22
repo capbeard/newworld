@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-22T15:10:34.263Z",
+  "updatedAt": "2026-12-22T16:44:37.158Z",
   "sourceId": "src-ithome",
   "items": [
     {
@@ -20,7 +20,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 3100,
-      "publishedAt": "2026-12-22T15:10:38.040Z"
+      "publishedAt": "2026-12-22T16:44:41.435Z"
     },
     {
       "id": "src-ithome-cb3f87cdeabe",
@@ -39,7 +39,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 3000,
-      "publishedAt": "2026-12-22T15:10:38.040Z"
+      "publishedAt": "2026-12-22T16:44:41.435Z"
     },
     {
       "id": "src-ithome-2c4af6ea88aa",
@@ -58,7 +58,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2900,
-      "publishedAt": "2026-12-22T15:10:38.040Z"
+      "publishedAt": "2026-12-22T16:44:41.435Z"
     },
     {
       "id": "src-ithome-4901a07fa3e6",
@@ -77,7 +77,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2800,
-      "publishedAt": "2026-12-22T15:10:38.040Z"
+      "publishedAt": "2026-12-22T16:44:41.435Z"
     },
     {
       "id": "src-ithome-e32f5558c65c",
@@ -96,32 +96,13 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 2700,
-      "publishedAt": "2026-12-22T15:10:38.040Z"
-    },
-    {
-      "id": "src-ithome-7ad9a4c3ff80",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 6,
-      "title": "曝苹果重新设计 iOS“照片”应用：新照片移至屏幕顶部、筛选操作大幅简化",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/045/411.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2600,
-      "publishedAt": "2026-12-22T15:10:38.040Z"
+      "publishedAt": "2026-12-22T16:44:41.435Z"
     },
     {
       "id": "src-ithome-19cbac5cd387",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 7,
+      "rank": 6,
       "title": "阿里宣布全国首个“Token 自由岛”落地浙江黄龙岛，登岛住宿免费申领一年 AI 会员",
       "summary": "",
       "sources": [
@@ -133,14 +114,14 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2500,
-      "publishedAt": "2026-12-22T15:10:38.040Z"
+      "popularityScore": 2600,
+      "publishedAt": "2026-12-22T16:44:41.435Z"
     },
     {
       "id": "src-ithome-a27f9cac502a",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 8,
+      "rank": 7,
       "title": "Anthropic 修订《Claude 宪法》：未经人类确认不得执行破坏性操作，不得盲从其它 AI 指令",
       "summary": "",
       "sources": [
@@ -152,14 +133,14 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2400,
-      "publishedAt": "2026-12-22T15:10:38.040Z"
+      "popularityScore": 2500,
+      "publishedAt": "2026-12-22T16:44:41.435Z"
     },
     {
       "id": "src-ithome-7a523a3ea12d",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 9,
+      "rank": 8,
       "title": "微软晒 Win11 今年改进：8GB 内存 PC 多任务提速 40%、任务栏支持四边贴靠等",
       "summary": "",
       "sources": [
@@ -171,52 +152,33 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
+      "popularityScore": 2400,
+      "publishedAt": "2026-12-22T16:44:41.435Z"
+    },
+    {
+      "id": "src-ithome-25a31aeafa6f",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 9,
+      "title": "小米 REDMI Note 18 Pro Max 手机发布：天玑 7550-Ultra 处理器、10080mAh 电池，国补 1784.15 元",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/045/913.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
       "popularityScore": 2300,
-      "publishedAt": "2026-12-22T15:10:38.040Z"
-    },
-    {
-      "id": "src-ithome-6c48252e7dba",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 10,
-      "title": "(更新：活动已结束) 苹果 Apple 账户充值立享 10% 额外奖励，最高可充 1000 元",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/045/557.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2200,
-      "publishedAt": "2026-12-22T15:10:38.040Z"
-    },
-    {
-      "id": "src-ithome-0b25c0b6bd4e",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 11,
-      "title": "Epic 喜加一：《我地麻》游戏免费领取",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/045/416.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2100,
-      "publishedAt": "2026-12-22T15:10:38.040Z"
+      "publishedAt": "2026-12-22T16:44:41.435Z"
     },
     {
       "id": "src-ithome-822896ba0c80",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 12,
+      "rank": 10,
       "title": "华为第三款阔直板将至：nova 新机外观预测图曝光，有望采用三摄 + 长焦方案",
       "summary": "",
       "sources": [
@@ -228,8 +190,46 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
+      "popularityScore": 2200,
+      "publishedAt": "2026-12-22T16:44:41.435Z"
+    },
+    {
+      "id": "src-ithome-76b1a1ba34c4",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 11,
+      "title": "华为第三款阔直板手机来了，nova 17 View 命名确认",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/045/898.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
+      "popularityScore": 2100,
+      "publishedAt": "2026-12-22T16:44:41.435Z"
+    },
+    {
+      "id": "src-ithome-6c48252e7dba",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 12,
+      "title": "(更新：活动已结束) 苹果 Apple 账户充值立享 10% 额外奖励，最高可充 1000 元",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/045/557.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
       "popularityScore": 2000,
-      "publishedAt": "2026-12-22T15:10:38.040Z"
+      "publishedAt": "2026-12-22T16:44:41.435Z"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-22T15:10:34.263Z",
+  "updatedAt": "2026-12-22T16:44:37.158Z",
   "sourceId": "tg-zaihua",
   "items": [
     {
@@ -16,35 +16,13 @@
           "url": "https://t.me/zaihuapd/45927"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/kX85mOZsq0Wez-aCmJBk8dj0nkZBP5N6t1N4AXoGHq2AObVC5tysmpn8kDeRtambLPk57dcxzkdkh8_MEeMRj5ZpwtUV16aeARqW3_34OpMfAletKSZ4vGJuKCmfCdrpt-LnypCdIcBjsrvfo62dm6UUQke5X_nxMf43xsQxHbugqYSwUUmy5Mpl1vXaPMycXBDlxwI6i4FfZh1Zzilg3UqncRWDQRWob7CrEY_q8uZBxiiDibqZkYF7xHRpwAkx8rAX3vREf8XAbK5hGgj9tmEiMcfw1nwoynx0qRopFsAUlCTiLGBgotFEGJmV6UxQz7p5fmAyL5bhA3_nY47jmQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 16700,
-      "heatLabel": "16.7K",
-      "popularityScore": 16700,
+      "views": 17300,
+      "heatLabel": "17.3K",
+      "popularityScore": 17300,
       "publishedAt": "2026-12-22T03:08:33+00:00",
       "rank": 1
-    },
-    {
-      "id": "tg-zaihuapd-45924",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "OpenAI 发布 GPT-6.2 Cyber，称其在 ExploitBench Plus 的 Chrome ACE 率达 82.7%",
-      "summary": "OpenAI 发布网络安全模型 GPT-6.2 Cyber，称其是该公司发现漏洞利用、写补丁并红队测试修复的最佳模型。据 OpenAI 图表，其在 ExploitBench Plus 的 Chrome ACE 率为 82.7%。\n\nOpenAI 同时扩大 GPT-6 Astra ",
-      "detail": "OpenAI 发布网络安全模型 GPT-6.2 Cyber，称其是该公司发现漏洞利用、写补丁并红队测试修复的最佳模型。据 OpenAI 图表，其在 ExploitBench Plus 的 Chrome ACE 率为 82.7%。\n\nOpenAI 同时扩大 GPT-6 Astra 和 GPT-6.1 Sol 的 Daybreak Blue alpha，并计划新年向防御方开放更多模型。\n\nOpenAI",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45924"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/kX85mOZsq0Wez-aCmJBk8dj0nkZBP5N6t1N4AXoGHq2AObVC5tysmpn8kDeRtambLPk57dcxzkdkh8_MEeMRj5ZpwtUV16aeARqW3_34OpMfAletKSZ4vGJuKCmfCdrpt-LnypCdIcBjsrvfo62dm6UUQke5X_nxMf43xsQxHbugqYSwUUmy5Mpl1vXaPMycXBDlxwI6i4FfZh1Zzilg3UqncRWDQRWob7CrEY_q8uZBxiiDibqZkYF7xHRpwAkx8rAX3vREf8XAbK5hGgj9tmEiMcfw1nwoynx0qRopFsAUlCTiLGBgotFEGJmV6UxQz7p5fmAyL5bhA3_nY47jmQ.jpg",
-      "sourceType": "telegram",
-      "views": 16600,
-      "heatLabel": "16.6K",
-      "popularityScore": 16600,
-      "publishedAt": "2026-12-22T00:46:38+00:00",
-      "rank": 2
     },
     {
       "id": "tg-zaihuapd-45926",
@@ -60,12 +38,34 @@
           "url": "https://t.me/zaihuapd/45926"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/kX85mOZsq0Wez-aCmJBk8dj0nkZBP5N6t1N4AXoGHq2AObVC5tysmpn8kDeRtambLPk57dcxzkdkh8_MEeMRj5ZpwtUV16aeARqW3_34OpMfAletKSZ4vGJuKCmfCdrpt-LnypCdIcBjsrvfo62dm6UUQke5X_nxMf43xsQxHbugqYSwUUmy5Mpl1vXaPMycXBDlxwI6i4FfZh1Zzilg3UqncRWDQRWob7CrEY_q8uZBxiiDibqZkYF7xHRpwAkx8rAX3vREf8XAbK5hGgj9tmEiMcfw1nwoynx0qRopFsAUlCTiLGBgotFEGJmV6UxQz7p5fmAyL5bhA3_nY47jmQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 16500,
-      "heatLabel": "16.5K",
-      "popularityScore": 16500,
+      "views": 17100,
+      "heatLabel": "17.1K",
+      "popularityScore": 17100,
       "publishedAt": "2026-12-22T02:09:38+00:00",
+      "rank": 2
+    },
+    {
+      "id": "tg-zaihuapd-45924",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "OpenAI 发布 GPT-6.2 Cyber，称其在 ExploitBench Plus 的 Chrome ACE 率达 82.7%",
+      "summary": "OpenAI 发布网络安全模型 GPT-6.2 Cyber，称其是该公司发现漏洞利用、写补丁并红队测试修复的最佳模型。据 OpenAI 图表，其在 ExploitBench Plus 的 Chrome ACE 率为 82.7%。\n\nOpenAI 同时扩大 GPT-6 Astra ",
+      "detail": "OpenAI 发布网络安全模型 GPT-6.2 Cyber，称其是该公司发现漏洞利用、写补丁并红队测试修复的最佳模型。据 OpenAI 图表，其在 ExploitBench Plus 的 Chrome ACE 率为 82.7%。\n\nOpenAI 同时扩大 GPT-6 Astra 和 GPT-6.1 Sol 的 Daybreak Blue alpha，并计划新年向防御方开放更多模型。\n\nOpenAI",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45924"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 17100,
+      "heatLabel": "17.1K",
+      "popularityScore": 17100,
+      "publishedAt": "2026-12-22T00:46:38+00:00",
       "rank": 3
     },
     {
@@ -82,11 +82,11 @@
           "url": "https://t.me/zaihuapd/45925"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/kX85mOZsq0Wez-aCmJBk8dj0nkZBP5N6t1N4AXoGHq2AObVC5tysmpn8kDeRtambLPk57dcxzkdkh8_MEeMRj5ZpwtUV16aeARqW3_34OpMfAletKSZ4vGJuKCmfCdrpt-LnypCdIcBjsrvfo62dm6UUQke5X_nxMf43xsQxHbugqYSwUUmy5Mpl1vXaPMycXBDlxwI6i4FfZh1Zzilg3UqncRWDQRWob7CrEY_q8uZBxiiDibqZkYF7xHRpwAkx8rAX3vREf8XAbK5hGgj9tmEiMcfw1nwoynx0qRopFsAUlCTiLGBgotFEGJmV6UxQz7p5fmAyL5bhA3_nY47jmQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 16300,
-      "heatLabel": "16.3K",
-      "popularityScore": 16300,
+      "views": 16900,
+      "heatLabel": "16.9K",
+      "popularityScore": 16900,
       "publishedAt": "2026-12-22T01:39:40+00:00",
       "rank": 4
     },
@@ -104,34 +104,34 @@
           "url": "https://t.me/zaihuapd/45928"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/kX85mOZsq0Wez-aCmJBk8dj0nkZBP5N6t1N4AXoGHq2AObVC5tysmpn8kDeRtambLPk57dcxzkdkh8_MEeMRj5ZpwtUV16aeARqW3_34OpMfAletKSZ4vGJuKCmfCdrpt-LnypCdIcBjsrvfo62dm6UUQke5X_nxMf43xsQxHbugqYSwUUmy5Mpl1vXaPMycXBDlxwI6i4FfZh1Zzilg3UqncRWDQRWob7CrEY_q8uZBxiiDibqZkYF7xHRpwAkx8rAX3vREf8XAbK5hGgj9tmEiMcfw1nwoynx0qRopFsAUlCTiLGBgotFEGJmV6UxQz7p5fmAyL5bhA3_nY47jmQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 15700,
-      "heatLabel": "15.7K",
-      "popularityScore": 15700,
+      "views": 16400,
+      "heatLabel": "16.4K",
+      "popularityScore": 16400,
       "publishedAt": "2026-12-22T03:43:33+00:00",
       "rank": 5
     },
     {
-      "id": "tg-zaihuapd-45923",
+      "id": "tg-zaihuapd-45931",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6，价格与上一代相同",
-      "summary": "Anthropic 发布 Opus 5.6 和 Sonnet 5.6，每百万输入/输出 token 分别收费 4/20 美元和 2/10 美元。Sonnet 5.6 成为 Free 计划默认模型。\n\n生物、网络安全等高风险领域的部分请求会转给早期模型。12 月 21 日至 1 月",
-      "detail": "Anthropic 发布 Opus 5.6 和 Sonnet 5.6，每百万输入/输出 token 分别收费 4/20 美元和 2/10 美元。Sonnet 5.6 成为 Free 计划默认模型。\n\n生物、网络安全等高风险领域的部分请求会转给早期模型。12 月 21 日至 1 月 3 日，部分付费计划用量上限最高翻倍。\n\nAnthropicAI | Claude",
+      "title": "Git 2.98 发布，从 2.56.1 跳号为 3.0 版铺路",
+      "summary": "开源项目 Git 发布 2.98 版，提升向大型仓库推送的速度，并改善通过 alternates 共享对象的仓库性能。新版含 707 个非合并提交，git history 新增 squash 子命令。\n\n版本号从 2.56.1 跳至 2.98，意在提示 Git 3.0 临近。按现",
+      "detail": "开源项目 Git 发布 2.98 版，提升向大型仓库推送的速度，并改善通过 alternates 共享对象的仓库性能。新版含 707 个非合并提交，git history 新增 squash 子命令。\n\n版本号从 2.56.1 跳至 2.98，意在提示 Git 3.0 临近。按现有计划，2.99 之后将推出 3.0，新仓库默认改用 SHA-256 和 reftable，从源码构建需 Rust，具体时间未定。\n\nThe GitHub Blog",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45923"
+          "url": "https://t.me/zaihuapd/45931"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/kX85mOZsq0Wez-aCmJBk8dj0nkZBP5N6t1N4AXoGHq2AObVC5tysmpn8kDeRtambLPk57dcxzkdkh8_MEeMRj5ZpwtUV16aeARqW3_34OpMfAletKSZ4vGJuKCmfCdrpt-LnypCdIcBjsrvfo62dm6UUQke5X_nxMf43xsQxHbugqYSwUUmy5Mpl1vXaPMycXBDlxwI6i4FfZh1Zzilg3UqncRWDQRWob7CrEY_q8uZBxiiDibqZkYF7xHRpwAkx8rAX3vREf8XAbK5hGgj9tmEiMcfw1nwoynx0qRopFsAUlCTiLGBgotFEGJmV6UxQz7p5fmAyL5bhA3_nY47jmQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 15700,
-      "heatLabel": "15.7K",
-      "popularityScore": 15700,
-      "publishedAt": "2026-12-21T22:21:33+00:00",
+      "views": 16300,
+      "heatLabel": "16.3K",
+      "popularityScore": 16300,
+      "publishedAt": "2026-12-22T05:53:13+00:00",
       "rank": 6
     },
     {
@@ -148,35 +148,13 @@
           "url": "https://t.me/zaihuapd/45929"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/kX85mOZsq0Wez-aCmJBk8dj0nkZBP5N6t1N4AXoGHq2AObVC5tysmpn8kDeRtambLPk57dcxzkdkh8_MEeMRj5ZpwtUV16aeARqW3_34OpMfAletKSZ4vGJuKCmfCdrpt-LnypCdIcBjsrvfo62dm6UUQke5X_nxMf43xsQxHbugqYSwUUmy5Mpl1vXaPMycXBDlxwI6i4FfZh1Zzilg3UqncRWDQRWob7CrEY_q8uZBxiiDibqZkYF7xHRpwAkx8rAX3vREf8XAbK5hGgj9tmEiMcfw1nwoynx0qRopFsAUlCTiLGBgotFEGJmV6UxQz7p5fmAyL5bhA3_nY47jmQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 15600,
-      "heatLabel": "15.6K",
-      "popularityScore": 15600,
+      "views": 16300,
+      "heatLabel": "16.3K",
+      "popularityScore": 16300,
       "publishedAt": "2026-12-22T04:28:33+00:00",
       "rank": 7
-    },
-    {
-      "id": "tg-zaihuapd-45931",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Git 2.98 发布，从 2.56.1 跳号为 3.0 版铺路",
-      "summary": "开源项目 Git 发布 2.98 版，提升向大型仓库推送的速度，并改善通过 alternates 共享对象的仓库性能。新版含 707 个非合并提交，git history 新增 squash 子命令。\n\n版本号从 2.56.1 跳至 2.98，意在提示 Git 3.0 临近。按现",
-      "detail": "开源项目 Git 发布 2.98 版，提升向大型仓库推送的速度，并改善通过 alternates 共享对象的仓库性能。新版含 707 个非合并提交，git history 新增 squash 子命令。\n\n版本号从 2.56.1 跳至 2.98，意在提示 Git 3.0 临近。按现有计划，2.99 之后将推出 3.0，新仓库默认改用 SHA-256 和 reftable，从源码构建需 Rust，具体时间未定。\n\nThe GitHub Blog",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45931"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/kX85mOZsq0Wez-aCmJBk8dj0nkZBP5N6t1N4AXoGHq2AObVC5tysmpn8kDeRtambLPk57dcxzkdkh8_MEeMRj5ZpwtUV16aeARqW3_34OpMfAletKSZ4vGJuKCmfCdrpt-LnypCdIcBjsrvfo62dm6UUQke5X_nxMf43xsQxHbugqYSwUUmy5Mpl1vXaPMycXBDlxwI6i4FfZh1Zzilg3UqncRWDQRWob7CrEY_q8uZBxiiDibqZkYF7xHRpwAkx8rAX3vREf8XAbK5hGgj9tmEiMcfw1nwoynx0qRopFsAUlCTiLGBgotFEGJmV6UxQz7p5fmAyL5bhA3_nY47jmQ.jpg",
-      "sourceType": "telegram",
-      "views": 15400,
-      "heatLabel": "15.4K",
-      "popularityScore": 15400,
-      "publishedAt": "2026-12-22T05:53:13+00:00",
-      "rank": 8
     },
     {
       "id": "tg-zaihuapd-45930",
@@ -191,13 +169,13 @@
           "url": "https://t.me/zaihuapd/45930"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/kX85mOZsq0Wez-aCmJBk8dj0nkZBP5N6t1N4AXoGHq2AObVC5tysmpn8kDeRtambLPk57dcxzkdkh8_MEeMRj5ZpwtUV16aeARqW3_34OpMfAletKSZ4vGJuKCmfCdrpt-LnypCdIcBjsrvfo62dm6UUQke5X_nxMf43xsQxHbugqYSwUUmy5Mpl1vXaPMycXBDlxwI6i4FfZh1Zzilg3UqncRWDQRWob7CrEY_q8uZBxiiDibqZkYF7xHRpwAkx8rAX3vREf8XAbK5hGgj9tmEiMcfw1nwoynx0qRopFsAUlCTiLGBgotFEGJmV6UxQz7p5fmAyL5bhA3_nY47jmQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 15300,
-      "heatLabel": "15.3K",
-      "popularityScore": 15300,
+      "views": 16000,
+      "heatLabel": "16K",
+      "popularityScore": 16000,
       "publishedAt": "2026-12-22T04:58:33+00:00",
-      "rank": 9
+      "rank": 8
     },
     {
       "id": "tg-zaihuapd-45934",
@@ -213,12 +191,34 @@
           "url": "https://t.me/zaihuapd/45934"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/kX85mOZsq0Wez-aCmJBk8dj0nkZBP5N6t1N4AXoGHq2AObVC5tysmpn8kDeRtambLPk57dcxzkdkh8_MEeMRj5ZpwtUV16aeARqW3_34OpMfAletKSZ4vGJuKCmfCdrpt-LnypCdIcBjsrvfo62dm6UUQke5X_nxMf43xsQxHbugqYSwUUmy5Mpl1vXaPMycXBDlxwI6i4FfZh1Zzilg3UqncRWDQRWob7CrEY_q8uZBxiiDibqZkYF7xHRpwAkx8rAX3vREf8XAbK5hGgj9tmEiMcfw1nwoynx0qRopFsAUlCTiLGBgotFEGJmV6UxQz7p5fmAyL5bhA3_nY47jmQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 14800,
-      "heatLabel": "14.8K",
-      "popularityScore": 14800,
+      "views": 15700,
+      "heatLabel": "15.7K",
+      "popularityScore": 15700,
       "publishedAt": "2026-12-22T07:23:04+00:00",
+      "rank": 9
+    },
+    {
+      "id": "tg-zaihuapd-45923",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6，价格与上一代相同",
+      "summary": "Anthropic 发布 Opus 5.6 和 Sonnet 5.6，每百万输入/输出 token 分别收费 4/20 美元和 2/10 美元。Sonnet 5.6 成为 Free 计划默认模型。\n\n生物、网络安全等高风险领域的部分请求会转给早期模型。12 月 21 日至 1 月",
+      "detail": "Anthropic 发布 Opus 5.6 和 Sonnet 5.6，每百万输入/输出 token 分别收费 4/20 美元和 2/10 美元。Sonnet 5.6 成为 Free 计划默认模型。\n\n生物、网络安全等高风险领域的部分请求会转给早期模型。12 月 21 日至 1 月 3 日，部分付费计划用量上限最高翻倍。\n\nAnthropicAI | Claude",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45923"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 15700,
+      "heatLabel": "15.7K",
+      "popularityScore": 15700,
+      "publishedAt": "2026-12-21T22:21:33+00:00",
       "rank": 10
     },
     {
@@ -235,11 +235,11 @@
           "url": "https://t.me/zaihuapd/45932"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/kX85mOZsq0Wez-aCmJBk8dj0nkZBP5N6t1N4AXoGHq2AObVC5tysmpn8kDeRtambLPk57dcxzkdkh8_MEeMRj5ZpwtUV16aeARqW3_34OpMfAletKSZ4vGJuKCmfCdrpt-LnypCdIcBjsrvfo62dm6UUQke5X_nxMf43xsQxHbugqYSwUUmy5Mpl1vXaPMycXBDlxwI6i4FfZh1Zzilg3UqncRWDQRWob7CrEY_q8uZBxiiDibqZkYF7xHRpwAkx8rAX3vREf8XAbK5hGgj9tmEiMcfw1nwoynx0qRopFsAUlCTiLGBgotFEGJmV6UxQz7p5fmAyL5bhA3_nY47jmQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 14700,
-      "heatLabel": "14.7K",
-      "popularityScore": 14700,
+      "views": 15600,
+      "heatLabel": "15.6K",
+      "popularityScore": 15600,
       "publishedAt": "2026-12-22T06:31:46+00:00",
       "rank": 11
     },
@@ -257,11 +257,11 @@
           "url": "https://t.me/zaihuapd/45933"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/kX85mOZsq0Wez-aCmJBk8dj0nkZBP5N6t1N4AXoGHq2AObVC5tysmpn8kDeRtambLPk57dcxzkdkh8_MEeMRj5ZpwtUV16aeARqW3_34OpMfAletKSZ4vGJuKCmfCdrpt-LnypCdIcBjsrvfo62dm6UUQke5X_nxMf43xsQxHbugqYSwUUmy5Mpl1vXaPMycXBDlxwI6i4FfZh1Zzilg3UqncRWDQRWob7CrEY_q8uZBxiiDibqZkYF7xHRpwAkx8rAX3vREf8XAbK5hGgj9tmEiMcfw1nwoynx0qRopFsAUlCTiLGBgotFEGJmV6UxQz7p5fmAyL5bhA3_nY47jmQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 14500,
-      "heatLabel": "14.5K",
-      "popularityScore": 14500,
+      "views": 15500,
+      "heatLabel": "15.5K",
+      "popularityScore": 15500,
       "publishedAt": "2026-12-22T07:10:17+00:00",
       "rank": 12
     },
@@ -279,11 +279,11 @@
           "url": "https://t.me/zaihuapd/45935"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/kX85mOZsq0Wez-aCmJBk8dj0nkZBP5N6t1N4AXoGHq2AObVC5tysmpn8kDeRtambLPk57dcxzkdkh8_MEeMRj5ZpwtUV16aeARqW3_34OpMfAletKSZ4vGJuKCmfCdrpt-LnypCdIcBjsrvfo62dm6UUQke5X_nxMf43xsQxHbugqYSwUUmy5Mpl1vXaPMycXBDlxwI6i4FfZh1Zzilg3UqncRWDQRWob7CrEY_q8uZBxiiDibqZkYF7xHRpwAkx8rAX3vREf8XAbK5hGgj9tmEiMcfw1nwoynx0qRopFsAUlCTiLGBgotFEGJmV6UxQz7p5fmAyL5bhA3_nY47jmQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 13300,
-      "heatLabel": "13.3K",
-      "popularityScore": 13300,
+      "views": 14500,
+      "heatLabel": "14.5K",
+      "popularityScore": 14500,
       "publishedAt": "2026-12-22T09:00:44+00:00",
       "rank": 13
     },
@@ -300,11 +300,11 @@
           "url": "https://t.me/zaihuapd/45936"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/kX85mOZsq0Wez-aCmJBk8dj0nkZBP5N6t1N4AXoGHq2AObVC5tysmpn8kDeRtambLPk57dcxzkdkh8_MEeMRj5ZpwtUV16aeARqW3_34OpMfAletKSZ4vGJuKCmfCdrpt-LnypCdIcBjsrvfo62dm6UUQke5X_nxMf43xsQxHbugqYSwUUmy5Mpl1vXaPMycXBDlxwI6i4FfZh1Zzilg3UqncRWDQRWob7CrEY_q8uZBxiiDibqZkYF7xHRpwAkx8rAX3vREf8XAbK5hGgj9tmEiMcfw1nwoynx0qRopFsAUlCTiLGBgotFEGJmV6UxQz7p5fmAyL5bhA3_nY47jmQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 13000,
-      "heatLabel": "13K",
-      "popularityScore": 13000,
+      "views": 14300,
+      "heatLabel": "14.3K",
+      "popularityScore": 14300,
       "publishedAt": "2026-12-22T09:30:44+00:00",
       "rank": 14
     },
@@ -321,11 +321,11 @@
           "url": "https://t.me/zaihuapd/45938"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/kX85mOZsq0Wez-aCmJBk8dj0nkZBP5N6t1N4AXoGHq2AObVC5tysmpn8kDeRtambLPk57dcxzkdkh8_MEeMRj5ZpwtUV16aeARqW3_34OpMfAletKSZ4vGJuKCmfCdrpt-LnypCdIcBjsrvfo62dm6UUQke5X_nxMf43xsQxHbugqYSwUUmy5Mpl1vXaPMycXBDlxwI6i4FfZh1Zzilg3UqncRWDQRWob7CrEY_q8uZBxiiDibqZkYF7xHRpwAkx8rAX3vREf8XAbK5hGgj9tmEiMcfw1nwoynx0qRopFsAUlCTiLGBgotFEGJmV6UxQz7p5fmAyL5bhA3_nY47jmQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 11900,
-      "heatLabel": "11.9K",
-      "popularityScore": 11900,
+      "views": 13500,
+      "heatLabel": "13.5K",
+      "popularityScore": 13500,
       "publishedAt": "2026-12-22T10:32:42+00:00",
       "rank": 15
     },
@@ -343,11 +343,11 @@
           "url": "https://t.me/zaihuapd/45937"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/kX85mOZsq0Wez-aCmJBk8dj0nkZBP5N6t1N4AXoGHq2AObVC5tysmpn8kDeRtambLPk57dcxzkdkh8_MEeMRj5ZpwtUV16aeARqW3_34OpMfAletKSZ4vGJuKCmfCdrpt-LnypCdIcBjsrvfo62dm6UUQke5X_nxMf43xsQxHbugqYSwUUmy5Mpl1vXaPMycXBDlxwI6i4FfZh1Zzilg3UqncRWDQRWob7CrEY_q8uZBxiiDibqZkYF7xHRpwAkx8rAX3vREf8XAbK5hGgj9tmEiMcfw1nwoynx0qRopFsAUlCTiLGBgotFEGJmV6UxQz7p5fmAyL5bhA3_nY47jmQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 11600,
-      "heatLabel": "11.6K",
-      "popularityScore": 11600,
+      "views": 13000,
+      "heatLabel": "13K",
+      "popularityScore": 13000,
       "publishedAt": "2026-12-22T10:15:44+00:00",
       "rank": 16
     },
@@ -365,11 +365,11 @@
           "url": "https://t.me/zaihuapd/45939"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/kX85mOZsq0Wez-aCmJBk8dj0nkZBP5N6t1N4AXoGHq2AObVC5tysmpn8kDeRtambLPk57dcxzkdkh8_MEeMRj5ZpwtUV16aeARqW3_34OpMfAletKSZ4vGJuKCmfCdrpt-LnypCdIcBjsrvfo62dm6UUQke5X_nxMf43xsQxHbugqYSwUUmy5Mpl1vXaPMycXBDlxwI6i4FfZh1Zzilg3UqncRWDQRWob7CrEY_q8uZBxiiDibqZkYF7xHRpwAkx8rAX3vREf8XAbK5hGgj9tmEiMcfw1nwoynx0qRopFsAUlCTiLGBgotFEGJmV6UxQz7p5fmAyL5bhA3_nY47jmQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 10800,
-      "heatLabel": "10.8K",
-      "popularityScore": 10800,
+      "views": 12800,
+      "heatLabel": "12.8K",
+      "popularityScore": 12800,
       "publishedAt": "2026-12-22T11:40:42+00:00",
       "rank": 17
     },
@@ -387,11 +387,11 @@
           "url": "https://t.me/zaihuapd/45940"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/kX85mOZsq0Wez-aCmJBk8dj0nkZBP5N6t1N4AXoGHq2AObVC5tysmpn8kDeRtambLPk57dcxzkdkh8_MEeMRj5ZpwtUV16aeARqW3_34OpMfAletKSZ4vGJuKCmfCdrpt-LnypCdIcBjsrvfo62dm6UUQke5X_nxMf43xsQxHbugqYSwUUmy5Mpl1vXaPMycXBDlxwI6i4FfZh1Zzilg3UqncRWDQRWob7CrEY_q8uZBxiiDibqZkYF7xHRpwAkx8rAX3vREf8XAbK5hGgj9tmEiMcfw1nwoynx0qRopFsAUlCTiLGBgotFEGJmV6UxQz7p5fmAyL5bhA3_nY47jmQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 10200,
-      "heatLabel": "10.2K",
-      "popularityScore": 10200,
+      "views": 12400,
+      "heatLabel": "12.4K",
+      "popularityScore": 12400,
       "publishedAt": "2026-12-22T12:01:45+00:00",
       "rank": 18
     },
@@ -409,11 +409,11 @@
           "url": "https://t.me/zaihuapd/45941"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/kX85mOZsq0Wez-aCmJBk8dj0nkZBP5N6t1N4AXoGHq2AObVC5tysmpn8kDeRtambLPk57dcxzkdkh8_MEeMRj5ZpwtUV16aeARqW3_34OpMfAletKSZ4vGJuKCmfCdrpt-LnypCdIcBjsrvfo62dm6UUQke5X_nxMf43xsQxHbugqYSwUUmy5Mpl1vXaPMycXBDlxwI6i4FfZh1Zzilg3UqncRWDQRWob7CrEY_q8uZBxiiDibqZkYF7xHRpwAkx8rAX3vREf8XAbK5hGgj9tmEiMcfw1nwoynx0qRopFsAUlCTiLGBgotFEGJmV6UxQz7p5fmAyL5bhA3_nY47jmQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 8370,
-      "heatLabel": "8.4K",
-      "popularityScore": 8370,
+      "views": 11100,
+      "heatLabel": "11.1K",
+      "popularityScore": 11100,
       "publishedAt": "2026-12-22T13:13:44+00:00",
       "rank": 19
     },
@@ -431,11 +431,11 @@
           "url": "https://t.me/zaihuapd/45942"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/kX85mOZsq0Wez-aCmJBk8dj0nkZBP5N6t1N4AXoGHq2AObVC5tysmpn8kDeRtambLPk57dcxzkdkh8_MEeMRj5ZpwtUV16aeARqW3_34OpMfAletKSZ4vGJuKCmfCdrpt-LnypCdIcBjsrvfo62dm6UUQke5X_nxMf43xsQxHbugqYSwUUmy5Mpl1vXaPMycXBDlxwI6i4FfZh1Zzilg3UqncRWDQRWob7CrEY_q8uZBxiiDibqZkYF7xHRpwAkx8rAX3vREf8XAbK5hGgj9tmEiMcfw1nwoynx0qRopFsAUlCTiLGBgotFEGJmV6UxQz7p5fmAyL5bhA3_nY47jmQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 7440,
-      "heatLabel": "7.4K",
-      "popularityScore": 7440,
+      "views": 10800,
+      "heatLabel": "10.8K",
+      "popularityScore": 10800,
       "publishedAt": "2026-12-22T13:43:44+00:00",
       "rank": 20
     }
