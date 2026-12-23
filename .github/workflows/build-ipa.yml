@@ -2,23 +2,56 @@ name: Build Unsigned iOS IPA
 
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: Semantic version without v prefix (e.g. 0.1.0)
+        type: string
+        default: '0.1.0'
+        required: false
   push:
-    branches:
-      - feat/ipa-mvp
+    tags:
+      - 'ipa-v*'
 
 concurrency:
   group: build-ipa-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
   build-unsigned-ipa:
-    name: Unsigned iOS Build (Capacitor 9 / SPM)
+    name: Unsigned iOS Build & Release (Capacitor 9 / SPM)
     runs-on: macos-latest
     timeout-minutes: 25
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Resolve version and tag
+        id: meta
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/ipa-v* ]]; then
+            TAG_NAME="${GITHUB_REF_NAME}"
+            IPA_VERSION="${TAG_NAME#ipa-v}"
+          else
+            RAW="${INPUT_VERSION:-0.1.0}"
+            RAW="${RAW#ipa-v}"
+            RAW="${RAW#v}"
+            IPA_VERSION="${RAW}"
+            TAG_NAME="ipa-v${IPA_VERSION}"
+          fi
+          if ! [[ "${IPA_VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Invalid IPA version: ${IPA_VERSION} (expected semver like 0.1.0)"
+            exit 1
+          fi
+          IPA_NAME="newworld-v${IPA_VERSION}-unsigned.ipa"
+          echo "version=${IPA_VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "tag=${TAG_NAME}" >> "${GITHUB_OUTPUT}"
+          echo "ipa_name=${IPA_NAME}" >> "${GITHUB_OUTPUT}"
+          echo "Resolved tag=${TAG_NAME}, version=${IPA_VERSION}, ipa_name=${IPA_NAME}"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -44,6 +77,8 @@ jobs:
           test "${DISPLAY_NAME}" = "新世界"
 
       - name: Build unsigned Release app (iphoneos)
+        env:
+          IPA_VERSION: ${{ steps.meta.outputs.version }}
         run: |
           set -o pipefail
           if ! xcodebuild \
@@ -52,6 +87,8 @@ jobs:
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath ios/build \
+            MARKETING_VERSION="${IPA_VERSION}" \
+            CURRENT_PROJECT_VERSION="${GITHUB_RUN_NUMBER}" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -64,19 +101,109 @@ jobs:
           fi
 
       - name: Package unsigned IPA
+        id: pkg
+        env:
+          IPA_VERSION: ${{ steps.meta.outputs.version }}
+          IPA_NAME: ${{ steps.meta.outputs.ipa_name }}
         run: |
           APP_PATH="ios/build/Build/Products/Release-iphoneos/App.app"
+          EXT_PATH="${APP_PATH}/PlugIns/ShareExtension.appex"
           test -d "${APP_PATH}"
-          test -d "${APP_PATH}/PlugIns/ShareExtension.appex"
+          test -d "${EXT_PATH}"
+
+          APP_VER=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "${APP_PATH}/Info.plist")
+          EXT_VER=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "${EXT_PATH}/Info.plist")
+          echo "App version=${APP_VER}, ShareExtension version=${EXT_VER}, expected=${IPA_VERSION}"
+          test "${APP_VER}" = "${IPA_VERSION}"
+          test "${EXT_VER}" = "${IPA_VERSION}"
+
+          test ! -f "${APP_PATH}/embedded.mobileprovision"
+
           rm -rf build-ipa-out Payload
           mkdir -p build-ipa-out Payload
           cp -R "${APP_PATH}" Payload/App.app
-          zip -qry build-ipa-out/newworld-unsigned-check.ipa Payload
-          ls -lh build-ipa-out/newworld-unsigned-check.ipa
+          zip -qry "build-ipa-out/${IPA_NAME}" Payload
+          (cd build-ipa-out && shasum -a 256 "${IPA_NAME}" > "${IPA_NAME}.sha256")
+          SHA256=$(awk '{print $1}' "build-ipa-out/${IPA_NAME}.sha256")
+          SIZE_BYTES=$(wc -c < "build-ipa-out/${IPA_NAME}" | tr -d ' ')
+          echo "sha256=${SHA256}" >> "${GITHUB_OUTPUT}"
+          echo "size_bytes=${SIZE_BYTES}" >> "${GITHUB_OUTPUT}"
+          echo "Packaged ${IPA_NAME}: size=${SIZE_BYTES} bytes, sha256=${SHA256}"
+          ls -lh build-ipa-out/
 
       - name: Upload unsigned IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: newworld-unsigned-check-ipa
-          path: build-ipa-out/newworld-unsigned-check.ipa
-          retention-days: 7
+          name: newworld-v${{ steps.meta.outputs.version }}-unsigned-ipa
+          path: build-ipa-out/
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/ipa-v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ steps.meta.outputs.tag }}
+          IPA_VERSION: ${{ steps.meta.outputs.version }}
+          IPA_NAME: ${{ steps.meta.outputs.ipa_name }}
+          SHA256: ${{ steps.pkg.outputs.sha256 }}
+          SIZE_BYTES: ${{ steps.pkg.outputs.size_bytes }}
+        run: |
+          SIZE_MB=$(awk "BEGIN {printf \"%.2f\", ${SIZE_BYTES}/1048576}")
+          cat > build-ipa-out/release-notes.md <<EOF
+          ## 版本信息
+
+          - 版本号：\`v${IPA_VERSION}\`（Tag：\`${TAG_NAME}\`）
+          - 附件：\`${IPA_NAME}\`（未签名 IPA）
+          - 文件大小：${SIZE_MB} MB（${SIZE_BYTES} 字节）
+          - SHA-256：\`${SHA256}\`
+          - 最低系统：iOS 16.0
+          - 技术基线：Capacitor 9 / SwiftUI 入口 / 纯 SPM（复用 PWA 同一套 Astro 前端）
+
+          ## 本次变更（IPA MVP 核心能力）
+
+          - 五页套壳（发现 / 应用 / 私服 / 收藏 / 设置）与线上 PWA 同源同数据，外链走系统浏览器，本地 JSON 备份与 PWA 无损互通。
+          - Network-First 离线缓存（IndexedDB + 随包快照兜底），带缓存时间戳与离线轻提示，恢复联网或切回前台自动刷新。
+          - 本地通知检查收藏更新（不依赖 APNs）：启动 + 每日最多一次后台检查，同版本不重复通知，点击直达收藏待更新筛选，设置页可关闭。
+          - 一键转 LCSign（\`loadcontroller://import\`）支持安装探测，未装时自动复制 \`.ipa\` 直链并提示，同时自动收藏记录版本。
+          - iOS 分享扩展支持从 Safari 等应用分享 AltSource / F-Droid / 新世界 JSON 源链接，预览确认后加入自定义源，坏链接或非法协议仅报人话错误不写坏数据。
+          - 数据契约版本化（\`schemaVersion: 1\`）：缺省兼容、未知字段忽略，遇到更高契约版本仅展示非阻塞更新横幅，绝不白屏。
+
+          ## 签名与安装方法
+
+          ### 1. LCSign 导入签名
+          1. 在本页 Assets 下载 \`${IPA_NAME}\`（切勿下载 Source code），或通过站长公开 \`ipa-source\` 源直接导入。
+          2. 在 LCSign 中导入你的个人证书 / 描述文件，直接签名并安装。
+          3. 本包为纯未签名产物，已校验不含 \`embedded.mobileprovision\`，签名工具会自动注入描述文件。
+
+          ### 2. Bundle ID 可自由改写
+          - 默认主包 Bundle ID：\`app.newworld.ios\`
+          - 默认分享扩展 Bundle ID：\`app.newworld.ios.ShareExtension\`
+          - 若使用显式 App ID 证书或 LCSign 签名，可自由改写主包 Bundle ID（如需保留分享扩展，请保持扩展为 \`<主包ID>.ShareExtension\`）。
+          - 分享扩展已采用 \`newworld://import-source\` URL Scheme 传参，不强依赖 App Group 能力，避免改写 Bundle ID 后导入失效。
+
+          ### 3. 移除 Embedded 与扩展说明
+          - 若你的证书或免费自签工具不支持签名 App Extension，请在签名工具中移除 \`PlugIns/ShareExtension.appex\` 后仅签主包。
+          - 移除扩展不影响五页浏览、离线缓存、本地通知、一键转 LCSign 与手动添加自定义源等全部核心功能。
+          - 如提示存在旧的 Embedded 配置或扩展签名冲突，勾选「移除扩展 / 仅签主应用」或删除 \`embedded.mobileprovision\` 后重新签名即可。
+
+          ## 合规与定位说明
+
+          - 线上 PWA（https://newworld.finn199502.workers.dev）继续作为免费免签入口长期维护，不停服、不降级。
+          - 本项目仅聚合官方直链与开源自建信息，不提供签名服务或证书销售；第三方社区源仅支持用户自行粘贴或分享导入。
+          EOF
+
+          if gh release view "${TAG_NAME}" >/dev/null 2>&1; then
+            gh release edit "${TAG_NAME}" \
+              --title "新世界 iOS IPA v${IPA_VERSION}" \
+              --notes-file build-ipa-out/release-notes.md
+            gh release upload "${TAG_NAME}" \
+              "build-ipa-out/${IPA_NAME}" \
+              "build-ipa-out/${IPA_NAME}.sha256" \
+              --clobber
+          else
+            gh release create "${TAG_NAME}" \
+              "build-ipa-out/${IPA_NAME}" \
+              "build-ipa-out/${IPA_NAME}.sha256" \
+              --title "新世界 iOS IPA v${IPA_VERSION}" \
+              --notes-file build-ipa-out/release-notes.md
+          fi

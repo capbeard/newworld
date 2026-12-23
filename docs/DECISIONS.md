@@ -234,3 +234,10 @@
 - 分享扩展降级方案：新增 `ios/App/ShareExtension`（纯 UIKit + `UniformTypeIdentifiers`，`APPLICATION_EXTENSION_API_ONLY = YES`），不强依赖 App Group 能力（便于自签改 Bundle ID），经 `newworld://import-source?url=...` 交回主 App 实时解析；原生端使用 `CapacitorHttp.get` 避开 WKWebView CORS，Web PWA 保持纯浏览器 `fetch()`（严禁服务端代理）。坏链接/非法协议（非 `https://`、Telegram 域名等）只弹人话错误、不写入坏数据。
 - 数据契约版本化：`scripts/pipeline/lib.mjs` 与 `sync-feed.mjs` 及全部 31 个 `public/data/**/*.json` 统一增加 `schemaVersion: 1`、`generatedAt` 及可选 `minAppVersion`，同时保留既有 `version` 与 `updatedAt`；客户端采用容错解析（缺省视为 `1`、忽略未知字段），高版本或 `minAppVersion` 不满足时仅展示可关闭非阻塞横幅 `#nw-schema-banner`，绝不白屏。规范同步写入 `DATA_CONTRACT.md`。
 - CI Node 24 与共享 Scheme：定位 run `51314025526` 失败根因为 `@capacitor/cli@9.2.1` 要求 Node `>=24.0.0` 而 workflow 使用 Node 22；升级 `.github/workflows/build-ipa.yml` 为 `node-version: 24`，补充 `xcodebuild` 失败注解汇总与 `ShareExtension.appex` 产物校验，并补齐共享 `ios/App/App.xcodeproj/xcshareddata/xcschemes/App.xcscheme`。
+
+
+## 2026-12-23 (feat/ipa-mvp · 第 4 段)：Tag 驱动无签名 IPA Release 与 `ipa-source` 同步契约
+
+- 触发隔离：`.github/workflows/build-ipa.yml` 改为 `workflow_dispatch`（可选 `version`）+ `push: tags: ['ipa-v*']`，移除分支 push 触发，确保常规提交与每小时 `sync-data.yml` 不触发 macOS 构建，三套 workflow 互不阻塞。
+- 版本与双留：由 tag 自动推导 `MARKETING_VERSION` 并通过 `PlistBuddy` 双重校验主包与 `ShareExtension.appex` 版本一致、断言无 `embedded.mobileprovision`；产物同时留存 Actions artifact（30 天）与 GitHub Release（`.ipa` + `.sha256` + 完整签名与移除扩展说明，支持幂等覆盖）。工程基准 `MARKETING_VERSION` 对齐 `0.1.0`。
+- `ipa-source` 同步契约：本地 Deploy Key 仅限 `capbeard/newworld` 写入，无法直推 `capbeard/ipa-source`。由 Muse/站长将 `capbeard/newworld` 的真实 Release 条目写入 `capbeard/ipa-source/apps.json`，并同步处理 star 保活与 `clean_version()` 对 `ipa-v` 前缀的剥离，确保每小时 `update-source.yml` 自动刷新 `lcsign.json` 不误删不误显。
