@@ -13,7 +13,7 @@ concurrency:
 jobs:
   build-unsigned-ipa:
     name: Unsigned iOS Build (Capacitor 9 / SPM)
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 25
 
     steps:
