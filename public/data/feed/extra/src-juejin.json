@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-23T17:16:13.908Z",
+  "updatedAt": "2026-12-23T21:59:17.392Z",
   "sourceId": "src-juejin",
   "items": [
     {
@@ -20,8 +20,8 @@
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
       "heatLabel": "1.2K 热度",
-      "popularityScore": 1197,
-      "publishedAt": "2026-12-23T17:16:20.448Z"
+      "popularityScore": 1215,
+      "publishedAt": "2026-12-23T21:59:22.530Z"
     },
     {
       "id": "src-juejin-a98d4fbcee16",
@@ -39,9 +39,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "801 热度",
-      "popularityScore": 801,
-      "publishedAt": "2026-12-23T17:16:20.448Z"
+      "heatLabel": "810 热度",
+      "popularityScore": 810,
+      "publishedAt": "2026-12-23T21:59:22.530Z"
     },
     {
       "id": "src-juejin-e8e7251f6c2a",
@@ -59,9 +59,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "720 热度",
-      "popularityScore": 720,
-      "publishedAt": "2026-12-23T17:16:20.448Z"
+      "heatLabel": "738 热度",
+      "popularityScore": 738,
+      "publishedAt": "2026-12-23T21:59:22.530Z"
     },
     {
       "id": "src-juejin-9b05a47a654b",
@@ -79,9 +79,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "648 热度",
-      "popularityScore": 648,
-      "publishedAt": "2026-12-23T17:16:20.448Z"
+      "heatLabel": "666 热度",
+      "popularityScore": 666,
+      "publishedAt": "2026-12-23T21:59:22.530Z"
     },
     {
       "id": "src-juejin-eadf56a267d5",
@@ -99,9 +99,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "513 热度",
-      "popularityScore": 513,
-      "publishedAt": "2026-12-23T17:16:20.448Z"
+      "heatLabel": "540 热度",
+      "popularityScore": 540,
+      "publishedAt": "2026-12-23T21:59:22.530Z"
     },
     {
       "id": "src-juejin-5c5b8b2891c3",
@@ -119,55 +119,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "360 热度",
-      "popularityScore": 360,
-      "publishedAt": "2026-12-23T17:16:20.448Z"
-    },
-    {
-      "id": "src-juejin-fc29ad30c3f9",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 7,
-      "title": "浅析大模型推理十二篇之 AI Accelerator：模型为什么能跑得快，也为什么会卡住？",
-      "summary": "作者 周末程序猿",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7721301601008992266"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "324 热度",
-      "popularityScore": 324,
-      "publishedAt": "2026-12-23T17:16:20.448Z"
-    },
-    {
-      "id": "src-juejin-ce0cbdf75749",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 8,
-      "title": "我把项目里的 `v-if=\"role === 'admin'\"` 全删了：中后台权限系统，别让 AI 给你写成一锅粥",
-      "summary": "作者 涛涛ing",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7721330782039752746"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "297 热度",
-      "popularityScore": 297,
-      "publishedAt": "2026-12-23T17:16:20.448Z"
+      "heatLabel": "378 热度",
+      "popularityScore": 378,
+      "publishedAt": "2026-12-23T21:59:22.530Z"
     },
     {
       "id": "src-juejin-162a478b4776",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 9,
+      "rank": 7,
       "title": "为什么大厂前端出来，在小公司反而干不下去？",
       "summary": "作者 ErpanOmer",
       "sources": [
@@ -179,9 +139,49 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "297 热度",
-      "popularityScore": 297,
-      "publishedAt": "2026-12-23T17:16:20.448Z"
+      "heatLabel": "333 热度",
+      "popularityScore": 333,
+      "publishedAt": "2026-12-23T21:59:22.530Z"
+    },
+    {
+      "id": "src-juejin-fc29ad30c3f9",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 8,
+      "title": "浅析大模型推理十二篇之 AI Accelerator：模型为什么能跑得快，也为什么会卡住？",
+      "summary": "作者 周末程序猿",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7721301601008992266"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "333 热度",
+      "popularityScore": 333,
+      "publishedAt": "2026-12-23T21:59:22.530Z"
+    },
+    {
+      "id": "src-juejin-ce0cbdf75749",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 9,
+      "title": "我把项目里的 `v-if=\"role === 'admin'\"` 全删了：中后台权限系统，别让 AI 给你写成一锅粥",
+      "summary": "作者 涛涛ing",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7721330782039752746"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "306 热度",
+      "popularityScore": 306,
+      "publishedAt": "2026-12-23T21:59:22.530Z"
     },
     {
       "id": "src-juejin-65b791198881",
@@ -199,9 +199,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "288 热度",
-      "popularityScore": 288,
-      "publishedAt": "2026-12-23T17:16:20.448Z"
+      "heatLabel": "297 热度",
+      "popularityScore": 297,
+      "publishedAt": "2026-12-23T21:59:22.530Z"
     },
     {
       "id": "src-juejin-467ef9a8a8c3",
@@ -219,9 +219,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "279 热度",
-      "popularityScore": 279,
-      "publishedAt": "2026-12-23T17:16:20.448Z"
+      "heatLabel": "288 热度",
+      "popularityScore": 288,
+      "publishedAt": "2026-12-23T21:59:22.530Z"
     },
     {
       "id": "src-juejin-01bbe1ea3240",
@@ -239,29 +239,29 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "252 热度",
-      "popularityScore": 252,
-      "publishedAt": "2026-12-23T17:16:20.448Z"
+      "heatLabel": "261 热度",
+      "popularityScore": 261,
+      "publishedAt": "2026-12-23T21:59:22.530Z"
     },
     {
-      "id": "src-juejin-27217226a06d",
+      "id": "src-juejin-9966dfa550e5",
       "category": "news",
       "sourceId": "src-juejin",
       "rank": 13,
-      "title": "Rattle 与 MoonBit，谁才是 Rust 的替代者？",
-      "summary": "作者 前端之虎陈随易",
+      "title": "2026 JueJinXLab 年度大会将于 12 月 26 日在深圳举行，四大分会场议程公布",
+      "summary": "作者 XCaptain",
       "sources": [
         {
           "id": "src-juejin",
           "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7721788891703656475"
+          "url": "https://juejin.cn/post/7721559128947507209"
         }
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "243 热度",
-      "popularityScore": 243,
-      "publishedAt": "2026-12-23T17:16:20.448Z"
+      "heatLabel": "261 热度",
+      "popularityScore": 261,
+      "publishedAt": "2026-12-23T21:59:22.530Z"
     },
     {
       "id": "src-juejin-fa173d079d61",
@@ -279,15 +279,35 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "234 热度",
-      "popularityScore": 234,
-      "publishedAt": "2026-12-23T17:16:20.448Z"
+      "heatLabel": "252 热度",
+      "popularityScore": 252,
+      "publishedAt": "2026-12-23T21:59:22.530Z"
+    },
+    {
+      "id": "src-juejin-27217226a06d",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 15,
+      "title": "Rattle 与 MoonBit，谁才是 Rust 的替代者？",
+      "summary": "作者 前端之虎陈随易",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7721788891703656475"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "252 热度",
+      "popularityScore": 252,
+      "publishedAt": "2026-12-23T21:59:22.530Z"
     },
     {
       "id": "src-juejin-4ca3fcecb97c",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 15,
+      "rank": 16,
       "title": "GPT-Ada 再次论证了大睡理论的合理性",
       "summary": "作者 陈大鱼头",
       "sources": [
@@ -299,29 +319,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "225 热度",
-      "popularityScore": 225,
-      "publishedAt": "2026-12-23T17:16:20.448Z"
-    },
-    {
-      "id": "src-juejin-9966dfa550e5",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 16,
-      "title": "2026 JueJinXLab 年度大会将于 12 月 26 日在深圳举行，四大分会场议程公布",
-      "summary": "作者 XCaptain",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7721559128947507209"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "225 热度",
-      "popularityScore": 225,
-      "publishedAt": "2026-12-23T17:16:20.448Z"
+      "heatLabel": "234 热度",
+      "popularityScore": 234,
+      "publishedAt": "2026-12-23T21:59:22.530Z"
     },
     {
       "id": "src-juejin-90cec4378a9e",
@@ -339,9 +339,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "216 热度",
-      "popularityScore": 216,
-      "publishedAt": "2026-12-23T17:16:20.448Z"
+      "heatLabel": "225 热度",
+      "popularityScore": 225,
+      "publishedAt": "2026-12-23T21:59:22.530Z"
     },
     {
       "id": "src-juejin-078c848e97c1",
@@ -359,9 +359,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "216 热度",
-      "popularityScore": 216,
-      "publishedAt": "2026-12-23T17:16:20.448Z"
+      "heatLabel": "225 热度",
+      "popularityScore": 225,
+      "publishedAt": "2026-12-23T21:59:22.530Z"
     },
     {
       "id": "src-juejin-058ec7281bbb",
@@ -379,29 +379,29 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "207 热度",
-      "popularityScore": 207,
-      "publishedAt": "2026-12-23T17:16:20.448Z"
+      "heatLabel": "216 热度",
+      "popularityScore": 216,
+      "publishedAt": "2026-12-23T21:59:22.530Z"
     },
     {
-      "id": "src-juejin-92bff5df144a",
+      "id": "src-juejin-b839e7b40c04",
       "category": "news",
       "sourceId": "src-juejin",
       "rank": 20,
-      "title": "人类不再逐行看代码，拿什么验收：从 Rattle 看黑灯软件工厂的信任基线",
-      "summary": "作者 Cosolar",
+      "title": "分享4 个高颜值 WebGL 3D 圣诞网页（附技术拆解与开源源码）",
+      "summary": "作者 海拥",
       "sources": [
         {
           "id": "src-juejin",
           "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7721232857575161892"
+          "url": "https://juejin.cn/post/7721920019420299318"
         }
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
       "heatLabel": "207 热度",
       "popularityScore": 207,
-      "publishedAt": "2026-12-23T17:16:20.448Z"
+      "publishedAt": "2026-12-23T21:59:22.530Z"
     }
   ]
 }
