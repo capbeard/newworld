@@ -95,7 +95,8 @@ export function getDefaultPrefs(): UserPrefs {
       channelUrl: '',
       feedbackUrl: ''
     },
-    botRemindersEnabled: false
+    botRemindersEnabled: false,
+    localUpdateNotifyEnabled: true
   };
 }
 
@@ -462,7 +463,11 @@ export function getPrefs(): UserPrefs {
     botRemindersEnabled:
       typeof raw.botRemindersEnabled === 'boolean'
         ? raw.botRemindersEnabled
-        : defaults.botRemindersEnabled
+        : defaults.botRemindersEnabled,
+    localUpdateNotifyEnabled:
+      typeof raw.localUpdateNotifyEnabled === 'boolean'
+        ? raw.localUpdateNotifyEnabled
+        : true
   };
 }
 
@@ -719,7 +724,11 @@ export function importBackupJson(rawText: string): ImportResult {
       enabledFeedSources: Array.isArray(p.enabledFeedSources)
         ? p.enabledFeedSources
         : undefined,
-      botRemindersEnabled: p.botRemindersEnabled
+      botRemindersEnabled: p.botRemindersEnabled,
+      localUpdateNotifyEnabled:
+        typeof p.localUpdateNotifyEnabled === 'boolean'
+          ? p.localUpdateNotifyEnabled
+          : undefined
     });
   }
 

@@ -1,0 +1,70 @@
+name: Build Unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: build-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-unsigned-ipa:
+    name: Unsigned iOS Build (Capacitor 9 / SPM)
+    runs-on: macos-15
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build web assets (Astro)
+        run: npm run build
+
+      - name: Sync Capacitor iOS (SPM)
+        run: npx cap sync ios
+
+      - name: Validate Info.plist and display name
+        run: |
+          plutil -lint ios/App/App/Info.plist
+          DISPLAY_NAME=$(/usr/libexec/PlistBuddy -c "Print :CFBundleDisplayName" ios/App/App/Info.plist)
+          echo "CFBundleDisplayName=${DISPLAY_NAME}"
+          test "${DISPLAY_NAME}" = "新世界"
+
+      - name: Build unsigned Release app (iphoneos)
+        run: |
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath ios/build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package unsigned IPA
+        run: |
+          APP_PATH="ios/build/Build/Products/Release-iphoneos/App.app"
+          test -d "${APP_PATH}"
+          rm -rf build-ipa-out Payload
+          mkdir -p build-ipa-out Payload
+          cp -R "${APP_PATH}" Payload/App.app
+          zip -qry build-ipa-out/newworld-unsigned-check.ipa Payload
+          ls -lh build-ipa-out/newworld-unsigned-check.ipa
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: newworld-unsigned-check-ipa
+          path: build-ipa-out/newworld-unsigned-check.ipa
+          retention-days: 7

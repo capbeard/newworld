@@ -219,3 +219,11 @@
 - 分支与标识：在 `feat/ipa-mvp` 推进，保持 `main` 与线上 PWA 发布完全隔离。Bundle ID 采用 `app.newworld.ios`（签名/LCSign 阶段可自由改写）；`Info.plist` 预留 `LSApplicationQueriesSchemes: [loadcontroller]` 与 `CFBundleURLTypes: [newworld]` 供第 2/3 段接入。
 - 原生桥与零假状态：新增 `src/lib/native/`，`pushNotifications` / `icloudSync` / `appGroup` 均以能力探测结果严格置 `false`、无假入口；原生壳通过 `CapacitorHttp` 拉取线上同源数据并兜底随包 `/data/*` 快照，外链经 `@capacitor/browser`（`SFSafariViewController`）打开，自动同步状态栏前景色，并在 WKWebView 中跳过 Service Worker 注册与 Web 刷新横幅。
 - 互通与图标：备份导入补全恢复 `enabledFeedSources` 与 `appIcon` 确保 PWA/IPA JSON 无损互通；由 `public/icons/icon-1024.png` 生成 18 个不透明 RGB iOS AppIcon PNG；Windows 无 symlink 权限时忽略 `App/CapApp-SPM/symlinks`，由 macOS runner `cap sync ios` 管理。
+
+## 2026-12-23 (feat/ipa-mvp · 第 2 段)：离线缓存 + 本地通知 + LCSign 回退 + 最小 macOS 编译验证
+
+- 条件修复：`Info.plist` 的 `CFBundleDisplayName` 规范为 Tab 缩进字面量 `新世界`（无 BOM），`CFBundleDevelopmentRegion` 设为 `zh_CN`。
+- 离线缓存与恢复刷新：新增 `IndexedDB`（`nw-offline-cache-v1`）承载 Network-First 缓存兜底与 timestamps（原生壳末级兜底随包快照），`#nw-offline-banner` 在线零占位、离线标明缓存时间，恢复联网/前台自动触发当前页（含收藏页）`nw:tab-refresh`。
+- 本地更新通知：新增纯 SPM 插件 `@capacitor/local-notifications@^9.0.1`（无 APNs），仅原生端具备能力时在设置页展示开关与手动检查按钮（Web PWA 隐藏零假入口）；启动检查 + 切回前台每日最多 1 次，按 `canonicalId -> latestVersion` 持久化去重，点击直达 `/favorites?filter=updatable`。
+- LCSign 回退：新增纯 SPM 插件 `@capacitor/app-launcher@^9.0.3`，原生 iOS 用 `canOpenUrl('loadcontroller://')` 探测、Web/Safari 用 1.1s 可见性检测回退复制 `.ipa` 直链，且均自动入藏记录 `downloadedVersion`。
+- 提前暴露编译风险：新增仅 `workflow_dispatch` 的 `.github/workflows/build-ipa.yml`（`macos-15`），验证 `cap sync ios` + `plutil` + `xcodebuild` 无签名编译并上传 `newworld-unsigned-check.ipa` artifact（第 4 段再补 tag Release 与 LCSign 源同步）。`tsconfig.json` `exclude` 加入 `"ios"`。

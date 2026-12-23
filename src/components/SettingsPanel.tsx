@@ -18,6 +18,13 @@ import {
 import type { OnboardingFlow } from './OnboardingModal';
 import { fetchJsonWithTimeout, fetchSiteConfig } from '@/lib/data';
 import {
+  checkFavoriteUpdatesAndNotify,
+  formatCacheTimestamp,
+  getLocalNotifySummary,
+  getNativeCapabilities,
+  requestLocalNotifyPermission
+} from '@/lib/native';
+import {
   benchmarkMirrors,
   compareVersions,
   type MirrorBenchmarkReport
@@ -88,6 +95,9 @@ export default function SettingsPanel() {
   const [mirrorTesting, setMirrorTesting] = useState(false);
   const [mirrorReport, setMirrorReport] = useState<MirrorBenchmarkReport | null>(null);
   const autoBenchmarkedRef = useRef(false);
+  const [hasLocalNotifyCap, setHasLocalNotifyCap] = useState(false);
+  const [lastNotifyCheckAt, setLastNotifyCheckAt] = useState<string | null>(null);
+  const [checkingLocalNotify, setCheckingLocalNotify] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const showToast = useCallback((msg: string) => {
@@ -109,6 +119,11 @@ export default function SettingsPanel() {
 
   useEffect(() => {
     syncAll();
+    const caps = getNativeCapabilities();
+    setHasLocalNotifyCap(caps.isNative && caps.localNotifications);
+    if (caps.isNative && caps.localNotifications) {
+      setLastNotifyCheckAt(getLocalNotifySummary().lastCheckAt);
+    }
     try {
       const sub = new URLSearchParams(window.location.search).get('submenu');
       if (sub === 'prefs' || sub === 'telegram' || sub === 'backup') {
@@ -607,6 +622,90 @@ export default function SettingsPanel() {
             <ChevronRight size={14} />
           </span>
         </button>
+
+        {hasLocalNotifyCap && (
+          <div
+            className="px-4 py-3 space-y-2"
+            style={{ borderColor: 'var(--nw-border)' }}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0 space-y-0.5">
+                <div className="font-medium text-sm">本地更新通知</div>
+                <div className="text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
+                  {lastNotifyCheckAt
+                    ? `启动 + 每日最多 1 次（上次 ${formatCacheTimestamp(lastNotifyCheckAt)}）`
+                    : '启动 + 每日最多 1 次检查收藏更新，同版本不重复'}
+                </div>
+              </div>
+              <div className="shrink-0 flex items-center gap-1.5">
+                <button
+                  type="button"
+                  disabled={checkingLocalNotify || prefs.localUpdateNotifyEnabled === false}
+                  onClick={() => {
+                    void (async () => {
+                      setCheckingLocalNotify(true);
+                      const res = await checkFavoriteUpdatesAndNotify('manual');
+                      setLastNotifyCheckAt(getLocalNotifySummary().lastCheckAt);
+                      setCheckingLocalNotify(false);
+                      if (res.newlyNotified > 0) {
+                        showToast(`已发送 ${res.newlyNotified} 项新版通知`);
+                      } else if (res.permission === 'denied') {
+                        showToast('未获得系统通知权限，请在系统设置开启');
+                      } else if (res.updatableTotal > 0) {
+                        showToast('当前版本已提醒过，不重复通知');
+                      } else {
+                        showToast('收藏应用均已是最新');
+                      }
+                    })();
+                  }}
+                  className="px-2.5 py-1 rounded-full border text-[11px] font-medium disabled:opacity-50"
+                  style={{
+                    backgroundColor: 'var(--nw-surface)',
+                    borderColor: 'var(--nw-border)',
+                    color: 'var(--nw-text)'
+                  }}
+                >
+                  {checkingLocalNotify ? '检查中' : '立即检查'}
+                </button>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={prefs.localUpdateNotifyEnabled !== false}
+                  onClick={() => {
+                    void (async () => {
+                      const nextEnabled = prefs.localUpdateNotifyEnabled === false;
+                      if (nextEnabled) {
+                        const perm = await requestLocalNotifyPermission();
+                        if (perm === 'denied') {
+                          showToast('未获得系统通知权限，可在 iOS 设置中开启');
+                        }
+                      }
+                      const next = savePrefs({ localUpdateNotifyEnabled: nextEnabled });
+                      setPrefs(next);
+                      showToast(nextEnabled ? '已开启本地更新通知' : '已关闭本地更新通知');
+                    })();
+                  }}
+                  className="px-2.5 py-1 rounded-full border text-[11px] font-semibold transition-colors"
+                  style={
+                    prefs.localUpdateNotifyEnabled !== false
+                      ? {
+                          backgroundColor: 'var(--nw-gold)',
+                          color: 'var(--nw-gold-fg)',
+                          borderColor: 'var(--nw-gold)'
+                        }
+                      : {
+                          backgroundColor: 'var(--nw-surface)',
+                          color: 'var(--nw-muted)',
+                          borderColor: 'var(--nw-border)'
+                        }
+                  }
+                >
+                  {prefs.localUpdateNotifyEnabled !== false ? '已开' : '已关'}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         <button
           type="button"

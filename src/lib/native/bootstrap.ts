@@ -1,4 +1,5 @@
 import { installExternalLinkInterceptor } from './externalLinks';
+import { initLocalNotifications } from './notifications';
 import { isNativeApp } from './platform';
 import { syncNativeStatusBar } from './statusBar';
 
@@ -15,4 +16,5 @@ export function initNativeShell(): void {
   document.documentElement.setAttribute('data-nw-shell', 'native');
   syncNativeStatusBar();
   installExternalLinkInterceptor();
+  initLocalNotifications();
 }

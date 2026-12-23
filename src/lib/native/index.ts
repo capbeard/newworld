@@ -1,6 +1,26 @@
 export { initNativeShell } from './bootstrap';
 export { installExternalLinkInterceptor, openExternalUrl } from './externalLinks';
 export { getRemoteDataBaseUrl, nativeFetchJson } from './http';
+export { openInLcSignWithFallback } from './lcsign';
+export {
+  checkFavoriteUpdatesAndNotify,
+  getLocalNotifySummary,
+  initLocalNotifications,
+  requestLocalNotifyPermission
+} from './notifications';
+export type { UpdateCheckResult } from './notifications';
+export { initOfflineBanner } from './offlineBanner';
+export {
+  NETWORK_STATE_EVENT,
+  extractDataUpdatedAt,
+  formatCacheTimestamp,
+  getOfflineBannerState,
+  readCachedJson,
+  reportNetworkOnline,
+  reportOfflineCacheHit,
+  saveCachedJson
+} from './offlineCache';
+export type { CachedJsonRecord, OfflineBannerState, OfflineReason } from './offlineCache';
 export { getNativeCapabilities, isNativeApp, isNativeIos } from './platform';
 export type { NativeCapabilities } from './platform';
 export { syncNativeStatusBar } from './statusBar';

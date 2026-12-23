@@ -6,7 +6,7 @@ export interface NativeCapabilities {
   browser: boolean;
   statusBar: boolean;
   app: boolean;
-  /** 第 2 段接入本地通知插件后改为运行时真实探测 */
+  appLauncher: boolean;
   localNotifications: boolean;
   /** MVP 无 APNs 服务端，严格为 false，禁止展示假入口 */
   pushNotifications: false;
@@ -55,6 +55,7 @@ export function getNativeCapabilities(): NativeCapabilities {
     browser: hasPlugin('Browser'),
     statusBar: hasPlugin('StatusBar'),
     app: hasPlugin('App'),
+    appLauncher: hasPlugin('AppLauncher'),
     localNotifications: hasPlugin('LocalNotifications'),
     pushNotifications: false,
     icloudSync: false,

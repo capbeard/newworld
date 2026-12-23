@@ -312,6 +312,8 @@ export interface UserPrefs {
   enabledFeedSources?: string[];
   feedSourcesVersion?: number;
   botRemindersEnabled: boolean;
+  /** 原生壳本地更新通知开关（仅具备 LocalNotifications 能力时展示） */
+  localUpdateNotifyEnabled?: boolean;
 }
 
 export interface ExportPayloadV3 {

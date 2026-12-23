@@ -7,6 +7,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { deriveGitHubRepoUrl, fetchReleaseNotesForItem } from '@/lib/data';
+import { openInLcSignWithFallback } from '@/lib/native';
 import { applyMirrorUrl, compareVersions } from '@/lib/mirror';
 import { findMatchingFavorite, isAppFavorited, recordDownloadFavorite } from '@/lib/storage';
 import { formatGitHubStars } from '@/lib/format';
@@ -440,12 +441,20 @@ export default function AppCard({
           </div>
 
           <div className="shrink-0 flex items-center gap-1.5">
-            {lcSignHref && (
+            {lcSignHref && mirroredAction && (
               <a
                 href={lcSignHref}
                 onClick={(e) => {
+                  e.preventDefault();
                   e.stopPropagation();
                   handleRecordDownload();
+                  void openInLcSignWithFallback({
+                    lcSignUrl: lcSignHref,
+                    ipaUrl: mirroredAction.url,
+                    onFallbackCopy: (fallbackUrl, message) => {
+                      onCopy(fallbackUrl, message);
+                    }
+                  });
                 }}
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium transition-colors"
                 style={{

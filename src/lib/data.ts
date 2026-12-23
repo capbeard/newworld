@@ -21,7 +21,14 @@ import type {
   UseCaseId
 } from '@/types/contract';
 import { classifyAppCategory } from './classify';
-import { isNativeApp, nativeFetchJson } from './native';
+import {
+  isNativeApp,
+  nativeFetchJson,
+  readCachedJson,
+  reportNetworkOnline,
+  reportOfflineCacheHit,
+  saveCachedJson
+} from './native';
 import { sanitizeAvatarSrc, sanitizeHttpsUrl } from './url';
 
 const DEFAULT_SITE_CONFIG: SiteConfig = {
@@ -203,6 +210,9 @@ export async function fetchJsonWithTimeout<T>(
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      throw new Error('当前处于离线状态');
+    }
     const res = await fetch(url, {
       signal: controller.signal,
       cache: opts?.bypassCache ? 'no-store' : 'default'
@@ -210,8 +220,20 @@ export async function fetchJsonWithTimeout<T>(
     if (!res.ok) {
       throw new Error(`数据请求失败（HTTP ${res.status}）`);
     }
-    return (await res.json()) as T;
+    const parsed = (await res.json()) as T;
+    void saveCachedJson(cleanPath, parsed);
+    reportNetworkOnline();
+    return parsed;
   } catch (err) {
+    const reason =
+      typeof navigator !== 'undefined' && navigator.onLine === false
+        ? 'offline'
+        : 'network-error';
+    const cached = await readCachedJson<T>(cleanPath);
+    if (cached) {
+      reportOfflineCacheHit(cached.fetchedAt || cached.dataUpdatedAt, reason);
+      return cached.data;
+    }
     if (err instanceof DOMException && err.name === 'AbortError') {
       throw new Error('请求超时，请检查网络后重试');
     }

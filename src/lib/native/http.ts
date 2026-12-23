@@ -1,4 +1,11 @@
 import { CapacitorHttp } from '@capacitor/core';
+import {
+  extractDataUpdatedAt,
+  readCachedJson,
+  reportNetworkOnline,
+  reportOfflineCacheHit,
+  saveCachedJson
+} from './offlineCache';
 
 const DEFAULT_REMOTE_DATA_BASE = 'https://newworld.finn199502.workers.dev/data';
 
@@ -27,8 +34,9 @@ async function fetchBundledJsonFallback<T>(cleanPath: string, timeoutMs: number)
 }
 
 /**
- * 原生壳数据拉取：优先通过 CapacitorHttp 直连线上同源 JSON（与 PWA 完全同数据），
- * 网络失败或超时时自动降级读取随包内置的 /data/* 快照，保证冷启动与弱网不白屏。
+ * 原生壳数据拉取（Network-First + IndexedDB 缓存兜底 + 随包快照末级兜底）：
+ * - 在线成功：写入 IndexedDB 并带 fetchedAt 时间戳，消除离线提示；
+ * - 离线/失败：优先返回最近一次 IndexedDB 缓存并展示缓存时间戳；无缓存时读随包 /data/* 快照。
  */
 export async function nativeFetchJson<T>(
   relativePath: string,
@@ -42,6 +50,9 @@ export async function nativeFetchJson<T>(
     : `${remoteBase}/${cleanPath}`;
 
   try {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      throw new Error('当前处于离线状态');
+    }
     const res = await CapacitorHttp.get({
       url,
       connectTimeout: timeoutMs,
@@ -54,13 +65,24 @@ export async function nativeFetchJson<T>(
     if (res.status < 200 || res.status >= 300) {
       throw new Error(`数据请求失败（HTTP ${res.status}）`);
     }
-    if (typeof res.data === 'string') {
-      return JSON.parse(res.data) as T;
-    }
-    return res.data as T;
+    const parsed = (typeof res.data === 'string' ? JSON.parse(res.data) : res.data) as T;
+    void saveCachedJson(cleanPath, parsed);
+    reportNetworkOnline();
+    return parsed;
   } catch (remoteErr) {
+    const reason =
+      typeof navigator !== 'undefined' && navigator.onLine === false
+        ? 'offline'
+        : 'network-error';
+    const cached = await readCachedJson<T>(cleanPath);
+    if (cached) {
+      reportOfflineCacheHit(cached.fetchedAt || cached.dataUpdatedAt, reason);
+      return cached.data;
+    }
     try {
-      return await fetchBundledJsonFallback<T>(cleanPath, Math.min(timeoutMs, 4000));
+      const bundled = await fetchBundledJsonFallback<T>(cleanPath, Math.min(timeoutMs, 4000));
+      reportOfflineCacheHit(extractDataUpdatedAt(bundled), 'bundled-snapshot');
+      return bundled;
     } catch {
       throw remoteErr instanceof Error ? remoteErr : new Error('数据加载失败');
     }

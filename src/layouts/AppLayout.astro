@@ -123,6 +123,24 @@ const navItems = [
 
       <!-- 主内容区域（留足底栏间距，不遮挡底部卡片） -->
       <main class="flex-1 px-4 pt-1 pb-28">
+        <!-- 离线/缓存兜底轻提示条（在线态完全隐藏、零占位偏移） -->
+        <div
+          id="nw-offline-banner"
+          role="status"
+          aria-live="polite"
+          class="hidden mb-2.5 rounded-xl border px-3 py-2 text-[11px] items-center justify-between gap-2"
+          style="background-color: var(--nw-gold-soft); border-color: var(--nw-gold-border); color: var(--nw-gold);"
+        >
+          <span id="nw-offline-banner-text" class="min-w-0 truncate">当前离线 · 展示缓存数据</span>
+          <button
+            id="nw-offline-banner-refresh"
+            type="button"
+            class="shrink-0 px-2 py-0.5 rounded-full border font-medium"
+            style="background-color: var(--nw-card); border-color: var(--nw-gold-border); color: var(--nw-gold);"
+          >
+            刷新
+          </button>
+        </div>
         <slot />
       </main>
 
@@ -564,8 +582,9 @@ const navItems = [
       })();
     </script>
     <script>
-      import { initNativeShell } from '@/lib/native';
+      import { initNativeShell, initOfflineBanner } from '@/lib/native';
       initNativeShell();
+      initOfflineBanner();
     </script>
     {cfBeaconToken && (
       <script
