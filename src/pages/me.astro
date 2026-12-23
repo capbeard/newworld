@@ -17,14 +17,21 @@ import AppLayout from '@/layouts/AppLayout.astro';
   </div>
   <script is:inline>
     (function () {
+      var isNative = Boolean(
+        window.Capacitor &&
+          typeof window.Capacitor.isNativePlatform === 'function' &&
+          window.Capacitor.isNativePlatform()
+      );
+      var favBase = isNative ? '/favorites/index.html' : '/favorites';
+      var settingsBase = isNative ? '/settings/index.html' : '/settings';
       var p = new URLSearchParams(window.location.search);
       var f = p.get('filter');
       if (f === 'updatable' || f === 'downloaded') {
-        window.location.replace('/favorites?filter=' + encodeURIComponent(f));
+        window.location.replace(favBase + '?filter=' + encodeURIComponent(f));
       } else if (p.get('submenu')) {
-        window.location.replace('/settings' + window.location.search);
+        window.location.replace(settingsBase + window.location.search);
       } else {
-        window.location.replace('/settings');
+        window.location.replace(settingsBase);
       }
     })();
   </script>

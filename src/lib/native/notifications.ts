@@ -7,6 +7,7 @@ import {
 } from '@/lib/data';
 import { compareVersions } from '@/lib/mirror';
 import { getFavorites, getPrefs } from '@/lib/storage';
+import { toNativeRouteUrl } from './internalLinks';
 import { getNativeCapabilities, isNativeApp } from './platform';
 
 const NOTIFY_STATE_KEY = 'nw:local-notify-state:v1';
@@ -249,7 +250,7 @@ export function initLocalNotifications(): void {
       (action.notification?.extra as { route?: unknown } | undefined)?.route ||
       '/favorites?filter=updatable';
     if (typeof route === 'string' && route.startsWith('/')) {
-      window.location.href = route;
+      window.location.href = toNativeRouteUrl(route);
     }
   }).catch(() => {});
 

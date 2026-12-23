@@ -364,9 +364,8 @@ const navItems = [
             try {
               dismissed = sessionStorage.getItem('nw:update-popup-dismissed') === '1';
             } catch (e) {}
-            var onFavPage =
-              window.location.pathname === '/favorites' ||
-              window.location.pathname === '/favorites/';
+            var normPath = (window.location.pathname || '/').replace(/\/index\.html$/i, '').replace(/\/+$/, '') || '/';
+            var onFavPage = normPath === '/favorites';
             if (n > 0 && !onFavPage && !dismissed) {
               if (popupText) popupText.textContent = '发现 ' + n + ' 款已下载应用有新版本';
               popup.classList.remove('hidden');

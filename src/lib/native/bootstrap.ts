@@ -1,4 +1,5 @@
 import { installExternalLinkInterceptor } from './externalLinks';
+import { installInternalLinkInterceptor } from './internalLinks';
 import { initLocalNotifications } from './notifications';
 import { isNativeApp } from './platform';
 import { initShareImportListener } from './shareImport';
@@ -17,6 +18,7 @@ export function initNativeShell(): void {
   document.documentElement.setAttribute('data-nw-shell', 'native');
   syncNativeStatusBar();
   installExternalLinkInterceptor();
+  installInternalLinkInterceptor();
   initLocalNotifications();
   initShareImportListener();
 }

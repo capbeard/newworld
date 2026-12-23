@@ -1,5 +1,6 @@
 import { App } from '@capacitor/app';
 import { isSafeHttpsUrl } from '@/lib/url';
+import { normalizeRoutePathname, toNativeRouteUrl } from './internalLinks';
 import { getNativeCapabilities, isNativeApp } from './platform';
 
 export const SHARE_IMPORT_EVENT = 'nw:share-import';
@@ -53,8 +54,7 @@ export function extractImportSourceUrl(rawUrl: string): ShareImportPayload | nul
 }
 
 function routeShareImport(payload: ShareImportPayload): void {
-  const onAppsPage =
-    window.location.pathname === '/apps' || window.location.pathname === '/apps/';
+  const onAppsPage = normalizeRoutePathname(window.location.pathname) === '/apps';
   if (onAppsPage) {
     window.dispatchEvent(new CustomEvent<ShareImportPayload>(SHARE_IMPORT_EVENT, { detail: payload }));
     return;
@@ -63,7 +63,7 @@ function routeShareImport(payload: ShareImportPayload): void {
   params.set('tab', 'sources');
   if (payload.url) params.set('importSource', payload.url);
   if (payload.error) params.set('importError', payload.error);
-  window.location.href = `/apps?${params.toString()}`;
+  window.location.href = toNativeRouteUrl(`/apps?${params.toString()}`);
 }
 
 export function initShareImportListener(): void {

@@ -1,4 +1,5 @@
 import { App } from '@capacitor/app';
+import { normalizeRoutePathname } from './internalLinks';
 import {
   NETWORK_STATE_EVENT,
   formatCacheTimestamp,
@@ -14,7 +15,7 @@ let wasOffline = false;
 let recoverTimer: ReturnType<typeof setTimeout> | null = null;
 
 function resolveActiveTabId(): 'discover' | 'apps' | 'selfhost' | 'favorites' | 'settings' {
-  const p = window.location.pathname || '/';
+  const p = normalizeRoutePathname(window.location.pathname || '/');
   if (p.startsWith('/apps')) return 'apps';
   if (p.startsWith('/selfhost')) return 'selfhost';
   if (p.startsWith('/favorites')) return 'favorites';

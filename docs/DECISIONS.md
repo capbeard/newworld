@@ -241,3 +241,10 @@
 - 触发隔离：`.github/workflows/build-ipa.yml` 改为 `workflow_dispatch`（可选 `version`）+ `push: tags: ['ipa-v*']`，移除分支 push 触发，确保常规提交与每小时 `sync-data.yml` 不触发 macOS 构建，三套 workflow 互不阻塞。
 - 版本与双留：由 tag 自动推导 `MARKETING_VERSION` 并通过 `PlistBuddy` 双重校验主包与 `ShareExtension.appex` 版本一致、断言无 `embedded.mobileprovision`；产物同时留存 Actions artifact（30 天）与 GitHub Release（`.ipa` + `.sha256` + 完整签名与移除扩展说明，支持幂等覆盖）。工程基准 `MARKETING_VERSION` 对齐 `0.1.0`。
 - `ipa-source` 同步契约：本地 Deploy Key 仅限 `capbeard/newworld` 写入，无法直推 `capbeard/ipa-source`。由 Muse/站长将 `capbeard/newworld` 的真实 Release 条目写入 `capbeard/ipa-source/apps.json`，并同步处理 star 保活与 `clean_version()` 对 `ipa-v` 前缀的剥离，确保每小时 `update-source.yml` 自动刷新 `lcsign.json` 不误删不误显。
+
+
+## 2026-12-23 (feat/ipa-mvp · `ipa-v0.1.1`)：修复 iOS 原生壳无扩展名路由跳转（方案 A）
+
+- 根因：iOS 27.3 / iPhone 17 真机实测 `ipa-v0.1.0` 时，Capacitor 本地静态服务器（`capacitor://localhost`）无 Cloudflare 307 层，对无扩展名路径一律回退根 `index.html`，导致底栏 `/apps`、`/selfhost`、`/favorites`、`/settings` 全部落回发现页。
+- 决定：采用方案 A，不改动 Astro `build.format`。新增 `src/lib/native/internalLinks.ts`（仅 `isNativeApp()` 生效），同源判定基于 `protocol + host`，在冒泡阶段将同源无扩展名非根路径改写为 `<path>/index.html` 并保留 query/hash（保留激活态底栏回顶与 `nw:tab-refresh`）；`notifications.ts`、`shareImport.ts`、`offlineBanner.ts` 统一复用；`AppLayout.astro` 与旧路径重定向页兼容 `/index.html`。
+- 发版：保留 `ipa-v0.1.0` 不覆盖，新建 annotated tag `ipa-v0.1.1` 出新包验证真机底栏与深链跳转。

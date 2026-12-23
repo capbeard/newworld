@@ -24,6 +24,13 @@ import AppLayout from '@/layouts/AppLayout.astro';
   </div>
   <meta http-equiv="refresh" content="0;url=/selfhost" />
   <script is:inline>
-    window.location.replace('/selfhost' + window.location.search);
+    (function () {
+      var isNative = Boolean(
+        window.Capacitor &&
+          typeof window.Capacitor.isNativePlatform === 'function' &&
+          window.Capacitor.isNativePlatform()
+      );
+      window.location.replace((isNative ? '/selfhost/index.html' : '/selfhost') + window.location.search);
+    })();
   </script>
 </AppLayout>

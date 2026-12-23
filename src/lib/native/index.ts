@@ -1,5 +1,11 @@
 export { initNativeShell } from './bootstrap';
 export { installExternalLinkInterceptor, openExternalUrl } from './externalLinks';
+export {
+  installInternalLinkInterceptor,
+  normalizeRoutePathname,
+  rewritePathForNativeStatic,
+  toNativeRouteUrl
+} from './internalLinks';
 export { getRemoteDataBaseUrl, nativeFetchJson } from './http';
 export { openInLcSignWithFallback } from './lcsign';
 export {
