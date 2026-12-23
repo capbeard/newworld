@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-22T21:57:45.453Z",
+  "updatedAt": "2026-12-23T02:18:26.726Z",
   "sourceId": "tg-zaihua",
   "items": [
     {
@@ -18,11 +18,77 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 17800,
-      "heatLabel": "17.8K",
-      "popularityScore": 17800,
+      "views": 18500,
+      "heatLabel": "18.5K",
+      "popularityScore": 18500,
       "publishedAt": "2026-12-22T03:08:33+00:00",
       "rank": 1
+    },
+    {
+      "id": "tg-zaihuapd-45931",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Git 2.98 发布，从 2.56.1 跳号为 3.0 版铺路",
+      "summary": "开源项目 Git 发布 2.98 版，提升向大型仓库推送的速度，并改善通过 alternates 共享对象的仓库性能。新版含 707 个非合并提交，git history 新增 squash 子命令。\n\n版本号从 2.56.1 跳至 2.98，意在提示 Git 3.0 临近。按现",
+      "detail": "开源项目 Git 发布 2.98 版，提升向大型仓库推送的速度，并改善通过 alternates 共享对象的仓库性能。新版含 707 个非合并提交，git history 新增 squash 子命令。\n\n版本号从 2.56.1 跳至 2.98，意在提示 Git 3.0 临近。按现有计划，2.99 之后将推出 3.0，新仓库默认改用 SHA-256 和 reftable，从源码构建需 Rust，具体时间未定。\n\nThe GitHub Blog",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45931"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 18000,
+      "heatLabel": "18K",
+      "popularityScore": 18000,
+      "publishedAt": "2026-12-22T05:53:13+00:00",
+      "rank": 2
+    },
+    {
+      "id": "tg-zaihuapd-45929",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Claude 假期用量翻倍，老订户再送一次重置",
+      "summary": "北京时间 12 月 22 日 3 时至 1 月 4 日 8 时，Anthropic 为答谢用户，将 Claude 付费订阅用量翻倍，覆盖 Pro、Max、Ultra、Team 及按席位计费的企业版。\n\n用量减半计入 5 小时和每周限额，自动生效，Claude Code 同享；账号",
+      "detail": "北京时间 12 月 22 日 3 时至 1 月 4 日 8 时，Anthropic 为答谢用户，将 Claude 付费订阅用量翻倍，覆盖 Pro、Max、Ultra、Team 及按席位计费的企业版。\n\n用量减半计入 5 小时和每周限额，自动生效，Claude Code 同享；账号或组织须在 22 日 2 时前创建。此前已开始的订阅另获一次重置，须在 25 日 15:59 前到“设置-用量”使用。免费版、API 不参与，Pro 和标准席位的 Fable 用量也不翻倍。\n\nClaude Help Center",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45929"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 17600,
+      "heatLabel": "17.6K",
+      "popularityScore": 17600,
+      "publishedAt": "2026-12-22T04:28:33+00:00",
+      "rank": 3
+    },
+    {
+      "id": "tg-zaihuapd-45928",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Anthropic 试点为 AI 自我改进设“速度限制”，新模型上线后 14 天内暂停用于能力研究",
+      "summary": "Anthropic 12 月 21 日称，已完成首个前沿模型 14 天等待期试点，其间新模型 Model 8 可用于安全工作，暂停用于能力研究。初步结果显示，约 0.3%的用量直接流向受限研究，上一代前沿模型启用头 14 天约为 12%。\n\n试点旨在为人类监督 AI 自我改进留出",
+      "detail": "Anthropic 12 月 21 日称，已完成首个前沿模型 14 天等待期试点，其间新模型 Model 8 可用于安全工作，暂停用于能力研究。初步结果显示，约 0.3%的用量直接流向受限研究，上一代前沿模型启用头 14 天约为 12%。\n\n试点旨在为人类监督 AI 自我改进留出时间。公司称规则由自己制定和解释，未来可能延长等待期，相关立法仍待明确适用模型和用途界限。\n\nAnthropic",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45928"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 17600,
+      "heatLabel": "17.6K",
+      "popularityScore": 17600,
+      "publishedAt": "2026-12-22T03:43:33+00:00",
+      "rank": 4
     },
     {
       "id": "tg-zaihuapd-45926",
@@ -44,29 +110,50 @@
       "heatLabel": "17.6K",
       "popularityScore": 17600,
       "publishedAt": "2026-12-22T02:09:38+00:00",
-      "rank": 2
+      "rank": 5
     },
     {
-      "id": "tg-zaihuapd-45924",
+      "id": "tg-zaihuapd-45934",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "OpenAI 发布 GPT-6.2 Cyber，称其在 ExploitBench Plus 的 Chrome ACE 率达 82.7%",
-      "summary": "OpenAI 发布网络安全模型 GPT-6.2 Cyber，称其是该公司发现漏洞利用、写补丁并红队测试修复的最佳模型。据 OpenAI 图表，其在 ExploitBench Plus 的 Chrome ACE 率为 82.7%。\n\nOpenAI 同时扩大 GPT-6 Astra ",
-      "detail": "OpenAI 发布网络安全模型 GPT-6.2 Cyber，称其是该公司发现漏洞利用、写补丁并红队测试修复的最佳模型。据 OpenAI 图表，其在 ExploitBench Plus 的 Chrome ACE 率为 82.7%。\n\nOpenAI 同时扩大 GPT-6 Astra 和 GPT-6.1 Sol 的 Daybreak Blue alpha，并计划新年向防御方开放更多模型。\n\nOpenAI",
+      "title": "小红书将于 2027 年 1 月推出众筹功能，首期面向四个方向征集项目",
+      "summary": "据新浪科技报道，小红书预计 2027 年 1 月推出众筹功能，首期面向科技硬件、文创衍生、独立游戏、家居设计征集项目，报名至 1 月 5 日，入选结果 1 月公布。用户可从笔记直接进入众筹详情页。\n\n首期重点关注尚未量产的产品，团队需提供原型、Demo 等阶段性成果及交付计划。项",
+      "detail": "据新浪科技报道，小红书预计 2027 年 1 月推出众筹功能，首期面向科技硬件、文创衍生、独立游戏、家居设计征集项目，报名至 1 月 5 日，入选结果 1 月公布。用户可从笔记直接进入众筹详情页。\n\n首期重点关注尚未量产的产品，团队需提供原型、Demo 等阶段性成果及交付计划。项目须在中国大陆独家首发，众筹价为全渠道最低，此后三个月其他渠道不得低于该价。\n\n新浪科技",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45924"
+          "url": "https://t.me/zaihuapd/45934"
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 17600,
-      "heatLabel": "17.6K",
-      "popularityScore": 17600,
-      "publishedAt": "2026-12-22T00:46:38+00:00",
-      "rank": 3
+      "views": 17500,
+      "heatLabel": "17.5K",
+      "popularityScore": 17500,
+      "publishedAt": "2026-12-22T07:23:04+00:00",
+      "rank": 6
+    },
+    {
+      "id": "tg-zaihuapd-45930",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Meta 推出高效 AI 模型 Muse Ember，主打低成本智能体任务 Meta 发布轻量级 AI 模型 Muse Ember，面向复杂推理和智能体任务，支持 100 万 Token 上下文窗口，可处理文本、图像、音频和视频，并能调用工具、执行跨应用工作流及自动修复代码。 Meta 称，该模型在 Artificial Analysis 智能指数上的表现可媲美 Claude Haiku 5.5，但单任务成本仅为其三分之一，并在多项测试中超过 GPT-6 Luna。目前已通过 Meta Model…",
+      "summary": "",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45930"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 17500,
+      "heatLabel": "17.5K",
+      "popularityScore": 17500,
+      "publishedAt": "2026-12-22T04:58:33+00:00",
+      "rank": 7
     },
     {
       "id": "tg-zaihuapd-45925",
@@ -88,116 +175,7 @@
       "heatLabel": "17.4K",
       "popularityScore": 17400,
       "publishedAt": "2026-12-22T01:39:40+00:00",
-      "rank": 4
-    },
-    {
-      "id": "tg-zaihuapd-45931",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Git 2.98 发布，从 2.56.1 跳号为 3.0 版铺路",
-      "summary": "开源项目 Git 发布 2.98 版，提升向大型仓库推送的速度，并改善通过 alternates 共享对象的仓库性能。新版含 707 个非合并提交，git history 新增 squash 子命令。\n\n版本号从 2.56.1 跳至 2.98，意在提示 Git 3.0 临近。按现",
-      "detail": "开源项目 Git 发布 2.98 版，提升向大型仓库推送的速度，并改善通过 alternates 共享对象的仓库性能。新版含 707 个非合并提交，git history 新增 squash 子命令。\n\n版本号从 2.56.1 跳至 2.98，意在提示 Git 3.0 临近。按现有计划，2.99 之后将推出 3.0，新仓库默认改用 SHA-256 和 reftable，从源码构建需 Rust，具体时间未定。\n\nThe GitHub Blog",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45931"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 17000,
-      "heatLabel": "17K",
-      "popularityScore": 17000,
-      "publishedAt": "2026-12-22T05:53:13+00:00",
-      "rank": 5
-    },
-    {
-      "id": "tg-zaihuapd-45929",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Claude 假期用量翻倍，老订户再送一次重置",
-      "summary": "北京时间 12 月 22 日 3 时至 1 月 4 日 8 时，Anthropic 为答谢用户，将 Claude 付费订阅用量翻倍，覆盖 Pro、Max、Ultra、Team 及按席位计费的企业版。\n\n用量减半计入 5 小时和每周限额，自动生效，Claude Code 同享；账号",
-      "detail": "北京时间 12 月 22 日 3 时至 1 月 4 日 8 时，Anthropic 为答谢用户，将 Claude 付费订阅用量翻倍，覆盖 Pro、Max、Ultra、Team 及按席位计费的企业版。\n\n用量减半计入 5 小时和每周限额，自动生效，Claude Code 同享；账号或组织须在 22 日 2 时前创建。此前已开始的订阅另获一次重置，须在 25 日 15:59 前到“设置-用量”使用。免费版、API 不参与，Pro 和标准席位的 Fable 用量也不翻倍。\n\nClaude Help Center",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45929"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 16900,
-      "heatLabel": "16.9K",
-      "popularityScore": 16900,
-      "publishedAt": "2026-12-22T04:28:33+00:00",
-      "rank": 6
-    },
-    {
-      "id": "tg-zaihuapd-45928",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Anthropic 试点为 AI 自我改进设“速度限制”，新模型上线后 14 天内暂停用于能力研究",
-      "summary": "Anthropic 12 月 21 日称，已完成首个前沿模型 14 天等待期试点，其间新模型 Model 8 可用于安全工作，暂停用于能力研究。初步结果显示，约 0.3%的用量直接流向受限研究，上一代前沿模型启用头 14 天约为 12%。\n\n试点旨在为人类监督 AI 自我改进留出",
-      "detail": "Anthropic 12 月 21 日称，已完成首个前沿模型 14 天等待期试点，其间新模型 Model 8 可用于安全工作，暂停用于能力研究。初步结果显示，约 0.3%的用量直接流向受限研究，上一代前沿模型启用头 14 天约为 12%。\n\n试点旨在为人类监督 AI 自我改进留出时间。公司称规则由自己制定和解释，未来可能延长等待期，相关立法仍待明确适用模型和用途界限。\n\nAnthropic",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45928"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 16900,
-      "heatLabel": "16.9K",
-      "popularityScore": 16900,
-      "publishedAt": "2026-12-22T03:43:33+00:00",
-      "rank": 7
-    },
-    {
-      "id": "tg-zaihuapd-45930",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Meta 推出高效 AI 模型 Muse Ember，主打低成本智能体任务 Meta 发布轻量级 AI 模型 Muse Ember，面向复杂推理和智能体任务，支持 100 万 Token 上下文窗口，可处理文本、图像、音频和视频，并能调用工具、执行跨应用工作流及自动修复代码。 Meta 称，该模型在 Artificial Analysis 智能指数上的表现可媲美 Claude Haiku 5.5，但单任务成本仅为其三分之一，并在多项测试中超过 GPT-6 Luna。目前已通过 Meta Model…",
-      "summary": "",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45930"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 16700,
-      "heatLabel": "16.7K",
-      "popularityScore": 16700,
-      "publishedAt": "2026-12-22T04:58:33+00:00",
       "rank": 8
-    },
-    {
-      "id": "tg-zaihuapd-45934",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "小红书将于 2027 年 1 月推出众筹功能，首期面向四个方向征集项目",
-      "summary": "据新浪科技报道，小红书预计 2027 年 1 月推出众筹功能，首期面向科技硬件、文创衍生、独立游戏、家居设计征集项目，报名至 1 月 5 日，入选结果 1 月公布。用户可从笔记直接进入众筹详情页。\n\n首期重点关注尚未量产的产品，团队需提供原型、Demo 等阶段性成果及交付计划。项",
-      "detail": "据新浪科技报道，小红书预计 2027 年 1 月推出众筹功能，首期面向科技硬件、文创衍生、独立游戏、家居设计征集项目，报名至 1 月 5 日，入选结果 1 月公布。用户可从笔记直接进入众筹详情页。\n\n首期重点关注尚未量产的产品，团队需提供原型、Demo 等阶段性成果及交付计划。项目须在中国大陆独家首发，众筹价为全渠道最低，此后三个月其他渠道不得低于该价。\n\n新浪科技",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45934"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 16500,
-      "heatLabel": "16.5K",
-      "popularityScore": 16500,
-      "publishedAt": "2026-12-22T07:23:04+00:00",
-      "rank": 9
     },
     {
       "id": "tg-zaihuapd-45932",
@@ -215,11 +193,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 16300,
-      "heatLabel": "16.3K",
-      "popularityScore": 16300,
+      "views": 17300,
+      "heatLabel": "17.3K",
+      "popularityScore": 17300,
       "publishedAt": "2026-12-22T06:31:46+00:00",
-      "rank": 10
+      "rank": 9
     },
     {
       "id": "tg-zaihuapd-45933",
@@ -237,33 +215,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 16200,
-      "heatLabel": "16.2K",
-      "popularityScore": 16200,
+      "views": 17200,
+      "heatLabel": "17.2K",
+      "popularityScore": 17200,
       "publishedAt": "2026-12-22T07:10:17+00:00",
-      "rank": 11
-    },
-    {
-      "id": "tg-zaihuapd-45923",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6，价格与上一代相同",
-      "summary": "Anthropic 发布 Opus 5.6 和 Sonnet 5.6，每百万输入/输出 token 分别收费 4/20 美元和 2/10 美元。Sonnet 5.6 成为 Free 计划默认模型。\n\n生物、网络安全等高风险领域的部分请求会转给早期模型。12 月 21 日至 1 月",
-      "detail": "Anthropic 发布 Opus 5.6 和 Sonnet 5.6，每百万输入/输出 token 分别收费 4/20 美元和 2/10 美元。Sonnet 5.6 成为 Free 计划默认模型。\n\n生物、网络安全等高风险领域的部分请求会转给早期模型。12 月 21 日至 1 月 3 日，部分付费计划用量上限最高翻倍。\n\nAnthropicAI | Claude",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45923"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 15700,
-      "heatLabel": "15.7K",
-      "popularityScore": 15700,
-      "publishedAt": "2026-12-21T22:21:33+00:00",
-      "rank": 12
+      "rank": 10
     },
     {
       "id": "tg-zaihuapd-45936",
@@ -280,11 +236,33 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 15300,
-      "heatLabel": "15.3K",
-      "popularityScore": 15300,
+      "views": 16800,
+      "heatLabel": "16.8K",
+      "popularityScore": 16800,
       "publishedAt": "2026-12-22T09:30:44+00:00",
-      "rank": 13
+      "rank": 11
+    },
+    {
+      "id": "tg-zaihuapd-45942",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "SemiAnalysis 估算内蒙古数据中心承诺容量达 34GW，已交付约 4GW",
+      "summary": "SemiAnalysis 发布报告称，截至 11 月，内蒙古数据中心承诺容量约 34GW，其中乌兰察布约 25GW。全区已交付和在建容量各约 4GW，预计在运容量在 2026 年至 2028 年间增至三倍。\n\n电力输送是扩张的主要瓶颈。报告称，当地发电充足，但难以送达园区，预计 ",
+      "detail": "SemiAnalysis 发布报告称，截至 11 月，内蒙古数据中心承诺容量约 34GW，其中乌兰察布约 25GW。全区已交付和在建容量各约 4GW，预计在运容量在 2026 年至 2028 年间增至三倍。\n\n电力输送是扩张的主要瓶颈。报告称，当地发电充足，但难以送达园区，预计 2027 年供电偏紧；在建专用电力设施按规划可支撑 7.6GW 负载，仍不足以满足全部承诺容量。\n\nSemiAnalysis",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45942"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 16700,
+      "heatLabel": "16.7K",
+      "popularityScore": 16700,
+      "publishedAt": "2026-12-22T13:43:44+00:00",
+      "rank": 12
     },
     {
       "id": "tg-zaihuapd-45935",
@@ -302,10 +280,32 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 15300,
-      "heatLabel": "15.3K",
-      "popularityScore": 15300,
+      "views": 16700,
+      "heatLabel": "16.7K",
+      "popularityScore": 16700,
       "publishedAt": "2026-12-22T09:00:44+00:00",
+      "rank": 13
+    },
+    {
+      "id": "tg-zaihuapd-45940",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "美国堪萨斯州因失业保险系统遭 AI 网络攻击宣布进入紧急状态",
+      "summary": "美国堪萨斯州州长劳拉·凯利 12 月 21 日宣布该州进入灾难紧急状态，并签署行政令，临时放宽失业金补报期限，以应对迫使失业保险系统下线的 AI 网络攻击。\n\n州劳工部称，2018 年 7 月 1 日至 2026 年 12 月 9 日申领者的社会安全号码、银行账户等信息可能外泄。",
+      "detail": "美国堪萨斯州州长劳拉·凯利 12 月 21 日宣布该州进入灾难紧急状态，并签署行政令，临时放宽失业金补报期限，以应对迫使失业保险系统下线的 AI 网络攻击。\n\n州劳工部称，2018 年 7 月 1 日至 2026 年 12 月 9 日申领者的社会安全号码、银行账户等信息可能外泄。攻击已得到控制，系统全面恢复时间尚未确定。行政令称，30 多个州的失业保险系统受到此类攻击影响。\n\n堪萨斯州州长办公室 | KCUR - Kansas City news and NPR",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45940"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 16600,
+      "heatLabel": "16.6K",
+      "popularityScore": 16600,
+      "publishedAt": "2026-12-22T12:01:45+00:00",
       "rank": 14
     },
     {
@@ -323,9 +323,9 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 14700,
-      "heatLabel": "14.7K",
-      "popularityScore": 14700,
+      "views": 16600,
+      "heatLabel": "16.6K",
+      "popularityScore": 16600,
       "publishedAt": "2026-12-22T10:32:42+00:00",
       "rank": 15
     },
@@ -345,77 +345,11 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 14200,
-      "heatLabel": "14.2K",
-      "popularityScore": 14200,
+      "views": 16400,
+      "heatLabel": "16.4K",
+      "popularityScore": 16400,
       "publishedAt": "2026-12-22T11:40:42+00:00",
       "rank": 16
-    },
-    {
-      "id": "tg-zaihuapd-45937",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "MiniMax 与四家国产 EDA 龙头达成战略合作，M4 模型完成百万门级芯片全流程设计",
-      "summary": "MiniMax 12 月 22 日宣布与四家国产 EDA 企业达成战略合作：与华大九天研发芯片设计智能体，与概伦电子、鸿芯微纳分别推进模拟和数字芯片设计，与芯和半导体探索封装方案。\n\nMiniMax 称，M4 模型已调用七款国产 EDA 工具，完成百万门级加速器从 RTL 到 5",
-      "detail": "MiniMax 12 月 22 日宣布与四家国产 EDA 企业达成战略合作：与华大九天研发芯片设计智能体，与概伦电子、鸿芯微纳分别推进模拟和数字芯片设计，与芯和半导体探索封装方案。\n\nMiniMax 称，M4 模型已调用七款国产 EDA 工具，完成百万门级加速器从 RTL 到 55 nm 版图的设计，并通过 FPGA 验证，尚未流片签核。\n\nMiniMax 稀宇科技",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45937"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 14100,
-      "heatLabel": "14.1K",
-      "popularityScore": 14100,
-      "publishedAt": "2026-12-22T10:15:44+00:00",
-      "rank": 17
-    },
-    {
-      "id": "tg-zaihuapd-45940",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "美国堪萨斯州因失业保险系统遭 AI 网络攻击宣布进入紧急状态",
-      "summary": "美国堪萨斯州州长劳拉·凯利 12 月 21 日宣布该州进入灾难紧急状态，并签署行政令，临时放宽失业金补报期限，以应对迫使失业保险系统下线的 AI 网络攻击。\n\n州劳工部称，2018 年 7 月 1 日至 2026 年 12 月 9 日申领者的社会安全号码、银行账户等信息可能外泄。",
-      "detail": "美国堪萨斯州州长劳拉·凯利 12 月 21 日宣布该州进入灾难紧急状态，并签署行政令，临时放宽失业金补报期限，以应对迫使失业保险系统下线的 AI 网络攻击。\n\n州劳工部称，2018 年 7 月 1 日至 2026 年 12 月 9 日申领者的社会安全号码、银行账户等信息可能外泄。攻击已得到控制，系统全面恢复时间尚未确定。行政令称，30 多个州的失业保险系统受到此类攻击影响。\n\n堪萨斯州州长办公室 | KCUR - Kansas City news and NPR",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45940"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 14000,
-      "heatLabel": "14K",
-      "popularityScore": 14000,
-      "publishedAt": "2026-12-22T12:01:45+00:00",
-      "rank": 18
-    },
-    {
-      "id": "tg-zaihuapd-45942",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "SemiAnalysis 估算内蒙古数据中心承诺容量达 34GW，已交付约 4GW",
-      "summary": "SemiAnalysis 发布报告称，截至 11 月，内蒙古数据中心承诺容量约 34GW，其中乌兰察布约 25GW。全区已交付和在建容量各约 4GW，预计在运容量在 2026 年至 2028 年间增至三倍。\n\n电力输送是扩张的主要瓶颈。报告称，当地发电充足，但难以送达园区，预计 ",
-      "detail": "SemiAnalysis 发布报告称，截至 11 月，内蒙古数据中心承诺容量约 34GW，其中乌兰察布约 25GW。全区已交付和在建容量各约 4GW，预计在运容量在 2026 年至 2028 年间增至三倍。\n\n电力输送是扩张的主要瓶颈。报告称，当地发电充足，但难以送达园区，预计 2027 年供电偏紧；在建专用电力设施按规划可支撑 7.6GW 负载，仍不足以满足全部承诺容量。\n\nSemiAnalysis",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45942"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 13100,
-      "heatLabel": "13.1K",
-      "popularityScore": 13100,
-      "publishedAt": "2026-12-22T13:43:44+00:00",
-      "rank": 19
     },
     {
       "id": "tg-zaihuapd-45941",
@@ -433,10 +367,76 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 13000,
-      "heatLabel": "13K",
-      "popularityScore": 13000,
+      "views": 16000,
+      "heatLabel": "16K",
+      "popularityScore": 16000,
       "publishedAt": "2026-12-22T13:13:44+00:00",
+      "rank": 17
+    },
+    {
+      "id": "tg-zaihuapd-45937",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "MiniMax 与四家国产 EDA 龙头达成战略合作，M4 模型完成百万门级芯片全流程设计",
+      "summary": "MiniMax 12 月 22 日宣布与四家国产 EDA 企业达成战略合作：与华大九天研发芯片设计智能体，与概伦电子、鸿芯微纳分别推进模拟和数字芯片设计，与芯和半导体探索封装方案。\n\nMiniMax 称，M4 模型已调用七款国产 EDA 工具，完成百万门级加速器从 RTL 到 5",
+      "detail": "MiniMax 12 月 22 日宣布与四家国产 EDA 企业达成战略合作：与华大九天研发芯片设计智能体，与概伦电子、鸿芯微纳分别推进模拟和数字芯片设计，与芯和半导体探索封装方案。\n\nMiniMax 称，M4 模型已调用七款国产 EDA 工具，完成百万门级加速器从 RTL 到 55 nm 版图的设计，并通过 FPGA 验证，尚未流片签核。\n\nMiniMax 稀宇科技",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45937"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 15800,
+      "heatLabel": "15.8K",
+      "popularityScore": 15800,
+      "publishedAt": "2026-12-22T10:15:44+00:00",
+      "rank": 18
+    },
+    {
+      "id": "tg-zaihuapd-45944",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "SpaceX 星舰第 16 次试飞回收整箭，轨道发射系统首次全回收",
+      "summary": "SpaceX 星舰第 16 次试飞于 12 月 21 日从得克萨斯州 Starbase 的 2 号发射台升空，12 月 22 日返回上面级，实现轨道发射系统首次完整回收。\n\n超级重型助推器在 33 台猛禽发动机推动下升空，完成热分离和返航流程，并被 2 号塔的机械臂捕获，成为首枚",
+      "detail": "SpaceX 星舰第 16 次试飞于 12 月 21 日从得克萨斯州 Starbase 的 2 号发射台升空，12 月 22 日返回上面级，实现轨道发射系统首次完整回收。\n\n超级重型助推器在 33 台猛禽发动机推动下升空，完成热分离和返航流程，并被 2 号塔的机械臂捕获，成为首枚完成发射与返回的 V3 助推器。星舰在轨部署 24 颗 Starlink V3 卫星，在太空飞行约 22 小时后点火再入，最终同样被发射塔机械臂捕获。\n\nSpaceX",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45944"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 5830,
+      "heatLabel": "5.8K",
+      "popularityScore": 5830,
+      "publishedAt": "2026-12-23T00:58:33+00:00",
+      "rank": 19
+    },
+    {
+      "id": "tg-zaihuapd-45945",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "标普将英伟达长期信用评级下调至 AA-，展望为负面",
+      "summary": "标普全球评级 12 月 22 日将英伟达长期发行人信用评级从 AA 下调一档至 AA-，展望为负面，理由包括内部控制重大缺陷、高管监督不足和持续进行的调查。英伟达股价当日收跌 4.6%。\n\n标普称，英伟达业务和财务基本面依然强劲，但潜在的出口管制违规和相关调查带来信用下行风险。若",
+      "detail": "标普全球评级 12 月 22 日将英伟达长期发行人信用评级从 AA 下调一档至 AA-，展望为负面，理由包括内部控制重大缺陷、高管监督不足和持续进行的调查。英伟达股价当日收跌 4.6%。\n\n标普称，英伟达业务和财务基本面依然强劲，但潜在的出口管制违规和相关调查带来信用下行风险。若调查结果显示公司声誉或业务前景严重受损，评级可能再次下调。\n\nS&P Global RatingsS&P Global Ratings | CNBC",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45945"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 3830,
+      "heatLabel": "3.8K",
+      "popularityScore": 3830,
+      "publishedAt": "2026-12-23T01:43:20+00:00",
       "rank": 20
     }
   ]

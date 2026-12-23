@@ -1,387 +1,387 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-22T21:57:45.453Z",
+  "updatedAt": "2026-12-23T02:18:26.726Z",
   "sourceId": "src-36kr",
   "items": [
     {
-      "id": "src-36kr-c0c0ce823e95",
+      "id": "src-36kr-a924b98e08c9",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 1,
-      "title": "现货白银日内跌幅扩大至3%",
+      "title": "中国信通院联合发布《信息光子技术发展与应用研究报告（2026年）》",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4123398913511686?f=rss"
+          "url": "https://36kr.com/newsflashes/4124148240945156?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 3100,
-      "publishedAt": "2026-12-22T21:57:49.564Z"
+      "publishedAt": "2026-12-23T02:18:31.244Z"
     },
     {
-      "id": "src-36kr-6b4f08c27b8c",
+      "id": "src-36kr-b1d13f174440",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 2,
-      "title": "粤宏远A：金旺达机器人相关应用微型丝杠产品收入占比极低",
+      "title": "今年以来水上交通运输多项指标稳步增长，2.7亿人次旅客出行出游",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4123393899467013?f=rss"
+          "url": "https://36kr.com/newsflashes/4124111262388485?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 3000,
-      "publishedAt": "2026-12-22T21:57:49.564Z"
+      "publishedAt": "2026-12-23T02:18:31.244Z"
     },
     {
-      "id": "src-36kr-95c04eabce78",
+      "id": "src-36kr-7bef0efd9402",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 3,
-      "title": "热门中概股美股盘前多数下跌，阿里巴巴跌超2%",
+      "title": "商务部：1-11月消费品以旧换新带动相关商品销售超2.2万亿元，惠及超2.8亿人次",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4123391605723398?f=rss"
+          "url": "https://36kr.com/newsflashes/4124142546505732?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 2900,
-      "publishedAt": "2026-12-22T21:57:49.564Z"
+      "publishedAt": "2026-12-23T02:18:31.244Z"
     },
     {
-      "id": "src-36kr-99832c7c2519",
+      "id": "src-36kr-ce94ac54d7f1",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 4,
-      "title": "美股大型科技股盘前多数下跌，英伟达跌超4%",
+      "title": "商务部：1-11月智能助行外骨骼、智能穿戴网上零售额分别增长281.4%和14.5%",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4123389187723526?f=rss"
+          "url": "https://36kr.com/newsflashes/4124141660049412?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 2800,
-      "publishedAt": "2026-12-22T21:57:49.564Z"
+      "publishedAt": "2026-12-23T02:18:31.244Z"
     },
     {
-      "id": "src-36kr-c7fae3e5cc16",
+      "id": "src-36kr-aa1c3cebe6da",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 5,
-      "title": "*ST国中：股票收盘价低于1元，存在被终止上市风险",
+      "title": "A股三大指数开盘涨跌不一，餐饮旅游板块领跌",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4123381554515976?f=rss"
+          "url": "https://36kr.com/newsflashes/4124137652932871?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 2700,
-      "publishedAt": "2026-12-22T21:57:49.564Z"
+      "publishedAt": "2026-12-23T02:18:31.244Z"
     },
     {
-      "id": "src-36kr-d67b39f34c82",
+      "id": "src-36kr-bbac89698658",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 6,
-      "title": "*ST香雪：公司重整计划获得法院裁定批准",
+      "title": "奢当家发布《2026二奢经营报告》：头部300家商户1—11月成交额161亿元",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4123378142613509?f=rss"
+          "url": "https://36kr.com/newsflashes/4124134582456585?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 2600,
-      "publishedAt": "2026-12-22T21:57:49.564Z"
+      "publishedAt": "2026-12-23T02:18:31.244Z"
     },
     {
-      "id": "src-36kr-b5e35447a5fa",
+      "id": "src-36kr-36395325af60",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 7,
-      "title": "美银：网络安全迎来新黄金时代，2027年市场增速有望达18%",
+      "title": "央行今日进行1170亿元人民币隔夜逆回购操作",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4123371381985286?f=rss"
+          "url": "https://36kr.com/newsflashes/4124132252356867?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 2500,
-      "publishedAt": "2026-12-22T21:57:49.564Z"
+      "publishedAt": "2026-12-23T02:18:31.244Z"
     },
     {
-      "id": "src-36kr-4e8f72290b87",
+      "id": "src-36kr-3bcb319f5649",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 8,
-      "title": "新加坡电信公司MyRepublic遭未授权访问，部分用户信息受影响",
+      "title": "恒指开盘涨0.86%，恒生科技指数涨1.03%",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4123363809349639?f=rss"
+          "url": "https://36kr.com/newsflashes/4124131899166723?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 2400,
-      "publishedAt": "2026-12-22T21:57:49.564Z"
+      "publishedAt": "2026-12-23T02:18:31.244Z"
     },
     {
-      "id": "src-36kr-bc4a0ac08cb8",
+      "id": "src-36kr-cefa5b090bca",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 9,
-      "title": "青山纸业：拟22亿元投资国家储备林建设项目",
+      "title": "人民币兑美元中间价报6.7081",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4123362852147459?f=rss"
+          "url": "https://36kr.com/newsflashes/4124125141061636?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 2300,
-      "publishedAt": "2026-12-22T21:57:49.564Z"
+      "publishedAt": "2026-12-23T02:18:31.244Z"
     },
     {
-      "id": "src-36kr-f1c769b550c9",
+      "id": "src-36kr-8d64373081e4",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 10,
-      "title": "佳禾食品：控股股东筹划公司控制权变更事项，股票23日起停牌",
+      "title": "财政部部长助理常军红视频出席2026年第三次金砖国家财政和央行副手会议",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4123361430573057?f=rss"
+          "url": "https://36kr.com/newsflashes/4124116870041861?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 2200,
-      "publishedAt": "2026-12-22T21:57:49.564Z"
+      "publishedAt": "2026-12-23T02:18:31.244Z"
     },
     {
-      "id": "src-36kr-6d0404ed40cb",
+      "id": "src-36kr-c2ad0ebe2056",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 11,
-      "title": "追觅俞浩：感谢京东，深刻反思，不辜负每一份信任",
+      "title": "比特币大涨，Anthropic发布研究数字钱包如何抵御量子威胁的报告",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4123356990116105?f=rss"
+          "url": "https://36kr.com/newsflashes/4124070342054148?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 2100,
-      "publishedAt": "2026-12-22T21:57:49.564Z"
+      "publishedAt": "2026-12-23T02:18:31.244Z"
     },
     {
-      "id": "src-36kr-e975f33556e8",
+      "id": "src-36kr-5b94e5d3a23d",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 12,
-      "title": "2026年，年轻人又在玩什么新东西？AppGallery Awards 2026说透了",
+      "title": "两部门：有序扩大服务业数字领域开放",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/p/4123352844079106?f=rss"
+          "url": "https://36kr.com/newsflashes/4124105990738182?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 2000,
-      "publishedAt": "2026-12-22T21:57:49.564Z"
+      "publishedAt": "2026-12-23T02:18:31.244Z"
     },
     {
-      "id": "src-36kr-17c4a7769197",
+      "id": "src-36kr-22ab2b2d6c21",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 13,
-      "title": "REDMI Note 18系列正式发布",
+      "title": "两部门：加力支持软件、研发、数据等无形资产投资，加强数字经济创新型企业培育",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4123353215914240?f=rss"
+          "url": "https://36kr.com/newsflashes/4124103988793346?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 1900,
-      "publishedAt": "2026-12-22T21:57:49.564Z"
+      "publishedAt": "2026-12-23T02:18:31.244Z"
     },
     {
-      "id": "src-36kr-3ce6207696ab",
+      "id": "src-36kr-b1eb47a52063",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 14,
-      "title": "蠡湖股份：拟2000万元—3000万元回购公司股份",
+      "title": "DRAM市场预期扩容，12月以来10只存储芯片概念股获融资净买入超1亿元",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4123342953418758?f=rss"
+          "url": "https://36kr.com/newsflashes/4124062486630402?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 1800,
-      "publishedAt": "2026-12-22T21:57:49.564Z"
+      "publishedAt": "2026-12-23T02:18:31.244Z"
     },
     {
-      "id": "src-36kr-0ddf5fa9e175",
+      "id": "src-36kr-06ffdb6fc2a2",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 15,
-      "title": "印度L&T拟收购电力锅炉及涡轮机合资企业剩余股权，预计2027年3月底前完成交易",
+      "title": "两部门：支持金融机构构建适配服务业轻资产特征的风控模型，开展智能化风控和监测",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4123336152469765?f=rss"
+          "url": "https://36kr.com/newsflashes/4124103232393225?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 1700,
-      "publishedAt": "2026-12-22T21:57:49.564Z"
+      "publishedAt": "2026-12-23T02:18:31.244Z"
     },
     {
-      "id": "src-36kr-3175744bc0b1",
+      "id": "src-36kr-b87a31bbe695",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 16,
-      "title": "知情人士：京东注资追觅系经中间人牵线，金额约20亿元",
+      "title": "两部门：开展数据赋能服务业扩能提质行动",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4123330991575043?f=rss"
+          "url": "https://36kr.com/newsflashes/4124102331470089?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 1600,
-      "publishedAt": "2026-12-22T21:57:49.564Z"
+      "publishedAt": "2026-12-23T02:18:31.244Z"
     },
     {
-      "id": "src-36kr-e1d8a5269f57",
+      "id": "src-36kr-9d7048403ddb",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 17,
-      "title": "2027年起，Booking.com中国合作住宿将仅向国际旅客展示",
+      "title": "澳大利亚伍德赛德125亿美元的斯卡伯勒项目首批液化天然气顺利发运",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4123327717708039?f=rss"
+          "url": "https://36kr.com/newsflashes/4124060329267461?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 1500,
-      "publishedAt": "2026-12-22T21:57:49.564Z"
+      "publishedAt": "2026-12-23T02:18:31.244Z"
     },
     {
-      "id": "src-36kr-0f847426d40b",
+      "id": "src-36kr-b052e77a8703",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 18,
-      "title": "通威股份：取得不超18亿元股票回购专项贷款承诺函",
+      "title": "两市融资余额减少85.67亿元",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4123323989840137?f=rss"
+          "url": "https://36kr.com/newsflashes/4124096194383878?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 1400,
-      "publishedAt": "2026-12-22T21:57:49.564Z"
+      "publishedAt": "2026-12-23T02:18:31.244Z"
     },
     {
-      "id": "src-36kr-a52e4208bb92",
+      "id": "src-36kr-884ecb5e8f58",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 19,
-      "title": "德国无人机制造商Quantum Systems估值升至110亿美元",
+      "title": "天锐星通启动上市辅导",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4123314034544648?f=rss"
+          "url": "https://36kr.com/newsflashes/4124092765114373?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 1300,
-      "publishedAt": "2026-12-22T21:57:49.564Z"
+      "publishedAt": "2026-12-23T02:18:31.244Z"
     },
     {
-      "id": "src-36kr-3412b61df4d3",
+      "id": "src-36kr-5ff1ba2d9c69",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 20,
-      "title": "南卫股份：公司实控人李平被检察机关批准逮捕",
+      "title": "美国银行CEO称该行每季度用于防御网络攻击的支出比两个季度前多出2亿美元",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4123309964546055?f=rss"
+          "url": "https://36kr.com/newsflashes/4124058104107016?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 1200,
-      "publishedAt": "2026-12-22T21:57:49.564Z"
+      "publishedAt": "2026-12-23T02:18:31.244Z"
     }
   ]
 }

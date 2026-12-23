@@ -1,13 +1,32 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-22T21:57:45.453Z",
+  "updatedAt": "2026-12-23T02:18:26.726Z",
   "sourceId": "rss-oschina",
   "items": [
+    {
+      "id": "rss-rss-oschina-a54adbb8e8f4",
+      "category": "news",
+      "sourceId": "rss-oschina",
+      "rank": 1,
+      "title": "水果票据 FruitInvoice v1.3.0：基于 RapidOCR 与 PySide6 的纯本地离线发票识别与查重台账工具",
+      "summary": "一、项目背景：为什么又造一个发票 OCR 工具 财务、出纳、代账、行政在报销季经常要处理大量电子发票：全电发票 PDF、截图、扫描件、手机拍照混在一起，最终都要整理成 Excel 台账。在线 OCR 工具虽然方便，但在企业场景里有几个硬伤：",
+      "sources": [
+        {
+          "id": "rss-oschina",
+          "name": "开源中国",
+          "url": "https://www.oschina.net/news/504474"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/oschina.png",
+      "sourceType": "rss",
+      "popularityScore": 1740,
+      "publishedAt": "2026-12-22T12:19:50.000Z"
+    },
     {
       "id": "rss-rss-oschina-15da359ea8eb",
       "category": "news",
       "sourceId": "rss-oschina",
-      "rank": 1,
+      "rank": 2,
       "title": "DeepSeek 包揽 OpenRouter 周榜前三，新模型首周调用量达 110 万亿 Token",
       "summary": "根据 OpenRouter 数据测算，12 月 14 日至 20 日，OpenRouter 平台处理了 308 万亿 Token，环比增长 23.20%。其中，12 月 14 日更新的 DeepSeek V4.1 Flash 1214 首周",
       "sources": [
@@ -19,14 +38,14 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "popularityScore": 1740,
+      "popularityScore": 1680,
       "publishedAt": "2026-12-22T11:40:19.000Z"
     },
     {
       "id": "rss-rss-oschina-50dc488b4708",
       "category": "news",
       "sourceId": "rss-oschina",
-      "rank": 2,
+      "rank": 3,
       "title": "移远开发者专访 | 物联之外，静待花开",
       "summary": "活泼、沉稳，看似两个相斥的词，同时出现在眼前这位孩子身上——她叫沈欣雨，重庆智能工程职业学院大二在读，也是物联网设计国赛“智能铁路除冰巡检系统”的作者。 她说，有时真的很羡慕那些周末可以和小姐妹、小男友一起逛街的同学，校实训室的灯，往往亮着",
       "sources": [
@@ -38,14 +57,14 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "popularityScore": 1680,
+      "popularityScore": 1620,
       "publishedAt": "2026-12-22T11:01:15.000Z"
     },
     {
       "id": "rss-rss-oschina-1454291a217c",
       "category": "news",
       "sourceId": "rss-oschina",
-      "rank": 3,
+      "rank": 4,
       "title": "GPUWorks 开源版 v26.13.0 版本发布！",
       "summary": "GPUWorks v26.13.0 相比 v26.12.0，重点扩展了内置模型目录与国产算力适配（新增支持摩尔线程 MTT S4000、天数智芯 MR-V100、沐曦 MXC550 单卡及 NVIDIA Ampere FP8 量化推理），支",
       "sources": [
@@ -57,14 +76,14 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "popularityScore": 1620,
+      "popularityScore": 1560,
       "publishedAt": "2026-12-22T10:03:05.000Z"
     },
     {
       "id": "rss-rss-oschina-ffce17460f55",
       "category": "news",
       "sourceId": "rss-oschina",
-      "rank": 4,
+      "rank": 5,
       "title": "“制裁” Anthropic 的许可证火了，有开发者称 Claude 拒绝处理这类代码",
       "summary": "一张 Claude 对话截图，把一份上线不到三天的许可证推到了更多人面前。X 用户 fullstack（@DavidFSWD）贴出的截图里，Claude 被问“为什么拒绝”时回答：许可证把所有权利授予除 Anthropic 及其系统之外的每",
       "sources": [
@@ -76,14 +95,14 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "popularityScore": 1560,
+      "popularityScore": 1500,
       "publishedAt": "2026-12-22T10:02:22.000Z"
     },
     {
       "id": "rss-rss-oschina-d17049ae35bc",
       "category": "news",
       "sourceId": "rss-oschina",
-      "rank": 5,
+      "rank": 6,
       "title": "多阶段 AI 推理，选最快的节点为何会让任务停下来？",
       "summary": "园区有四个入口，哪一个已经连续排队至少三分钟？视觉模型负责从监控视频中统计排队车辆和等待时间，语言模型读取统计结果后回答问题。如果把第一步交给最快的视觉服务，第二步却可能根本做不了。浙江工商大学的 Chuanhuang Li 等人与中兴通讯",
       "sources": [
@@ -95,14 +114,14 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "popularityScore": 1500,
+      "popularityScore": 1440,
       "publishedAt": "2026-12-22T09:46:56.000Z"
     },
     {
       "id": "rss-rss-oschina-0c005fc1b0c2",
       "category": "news",
       "sourceId": "rss-oschina",
-      "rank": 6,
+      "rank": 7,
       "title": "当另一个智能体接手 AI 写的代码",
       "summary": "一段 AI 生成的代码通过了当前测试，接手的人还能顺利修改它吗？北京大学、BOSS 直聘南北阁实验室和东南大学等团队，在这篇 29 页论文中提出 SpaghettiCodeBench，直接衡量代码库交给其他智能体之后的维护表现。第一阶段让构",
       "sources": [
@@ -114,14 +133,14 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "popularityScore": 1440,
+      "popularityScore": 1380,
       "publishedAt": "2026-12-22T09:45:01.000Z"
     },
     {
       "id": "rss-rss-oschina-1f660767b07f",
       "category": "news",
       "sourceId": "rss-oschina",
-      "rank": 7,
+      "rank": 8,
       "title": "AI 重写的科学软件算得准吗？",
       "summary": "科学软件能够启动、界面正常、输入输出格式正确，算出来的结果就可靠吗？卡内基梅隆大学的 Yuyang Wu 等人与多所高校合作，在这篇 22 页论文中提出 SciProgramBench，把软件功能与科学计算正确性分开检验。基准选取六个领域的",
       "sources": [
@@ -133,14 +152,14 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "popularityScore": 1380,
+      "popularityScore": 1320,
       "publishedAt": "2026-12-22T09:00:06.000Z"
     },
     {
       "id": "rss-rss-oschina-589b8038b18a",
       "category": "news",
       "sourceId": "rss-oschina",
-      "rank": 8,
+      "rank": 9,
       "title": "DBErp 3.0.11 正式发布：主程序更新改由 DBPanel 执行",
       "summary": "DBErp 进销存系统 3.0.11 正式发布（含 3.0.10）。 本次版本没有新增进销存业务功能，主要调整主程序更新方式：发现新版本后，请到 DBPanel 面板「珑大产品 → 产品更新」中安装。产品后台只保留检查和提醒。同时修正商城 ",
       "sources": [
@@ -152,14 +171,14 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "popularityScore": 1320,
+      "popularityScore": 1260,
       "publishedAt": "2026-12-22T08:27:30.000Z"
     },
     {
       "id": "rss-rss-oschina-efecd62bdd20",
       "category": "news",
       "sourceId": "rss-oschina",
-      "rank": 9,
+      "rank": 10,
       "title": "Git 从 2.56 直接跳到 2.98，下一个版本号是 3.0",
       "summary": "Git 2.98 发布了。上一个功能版本还是 2.56，中间隔了四十多个版本号，但官方博客特意说明：版本号是故意跳过的——这本身就是信号。Git 3.0 快要来了，而 3.0 会带一批需要使用者做准备的破坏性变更。 目前摆在台面上的有三条：",
       "sources": [
@@ -171,14 +190,14 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "popularityScore": 1260,
+      "popularityScore": 1200,
       "publishedAt": "2026-12-22T08:23:22.000Z"
     },
     {
       "id": "rss-rss-oschina-dc93a24d7ec2",
       "category": "news",
       "sourceId": "rss-oschina",
-      "rank": 10,
+      "rank": 11,
       "title": "DBPanel 1.1.9 发布：珑大产品可在面板内在线更新",
       "summary": "网站能装、能发，还差一点：产品自己出了新版本，往往还要手动下包、备份、覆盖、跑迁移，失败了也不好回。官方软件源换一次密钥，服务器更新页也可能卡住。 DBPanel 1.1.9 把珑大产品更新收进面板：检查新版本、预检、备份后升级，失败可恢复",
       "sources": [
@@ -190,14 +209,14 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "popularityScore": 1200,
+      "popularityScore": 1140,
       "publishedAt": "2026-12-22T08:13:00.000Z"
     },
     {
       "id": "rss-rss-oschina-a871569cebc9",
       "category": "news",
       "sourceId": "rss-oschina",
-      "rank": 11,
+      "rank": 12,
       "title": "开源组织权限底座 OrgAuth 1.0.0-rc14 发布，给业务系统和 AI Agent 一套共用的权限判定",
       "summary": "OrgAuth 1.0.0-rc14 发布：开源组织权限底座，给业务系统和 AI Agent 一套共用的权限判定 当 AI Agent 开始查数据、调接口、发邮件，企业遇到的第一个问题往往不是模型能力，而是权限：它代表谁？能看哪些行、哪些字",
       "sources": [
@@ -209,14 +228,14 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "popularityScore": 1140,
+      "popularityScore": 1080,
       "publishedAt": "2026-12-22T07:49:29.000Z"
     },
     {
       "id": "rss-rss-oschina-41cd1badb28d",
       "category": "news",
       "sourceId": "rss-oschina",
-      "rank": 12,
+      "rank": 13,
       "title": "MyPanel v2.1发布，新增内网穿透功能，本地网站直接外网访问！",
       "summary": "MyPanel 是一款面向 Windows 10 和 Windows 11 的开源本地开发环境管理面板，支持集中管理网站、运行环境、Web 服务器及数据库，同时支持 AI 编程助手接入。 MyPanel v2.1.1 已发布，支持内网穿透功",
       "sources": [
@@ -228,14 +247,14 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "popularityScore": 1080,
+      "popularityScore": 1020,
       "publishedAt": "2026-12-22T07:00:06.000Z"
     },
     {
       "id": "rss-rss-oschina-98cc4e8cde70",
       "category": "news",
       "sourceId": "rss-oschina",
-      "rank": 13,
+      "rank": 14,
       "title": "Linux Mint 27 “Adrien”正式发布，Wayland 摘掉“实验性”标签、休眠也回来了",
       "summary": "Linux Mint 27“Adrien”已正式发布，距 11 月 27 日的 beta 版正好三周。它是一个长期支持版本，安全更新到 2031 年，基于 Ubuntu 26.04 LTS，内核 7.0，提供 Cinnamon、MATE、X",
       "sources": [
@@ -247,14 +266,14 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "popularityScore": 1020,
+      "popularityScore": 960,
       "publishedAt": "2026-12-22T06:49:56.000Z"
     },
     {
       "id": "rss-rss-oschina-4a3e76a90e4f",
       "category": "news",
       "sourceId": "rss-oschina",
-      "rank": 14,
+      "rank": 15,
       "title": "qKnow 智能体构建平台专业版 v3.1.7 新版本发布：新增工作流参数校验，全面优化知识应用与私有化部署",
       "summary": "本次 qKnow 专业版 v3.1.7 围绕知识应用运行、私有化部署、基础数据管理及系统初始化配置进行多项优化，进一步完善工作流参数管控，提升知识应用运行稳定性与部署交付效率。 01 知识应用：完善工作流参数管控，提升应用运行稳定性 本次版",
       "sources": [
@@ -266,14 +285,14 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "popularityScore": 960,
+      "popularityScore": 900,
       "publishedAt": "2026-12-22T06:48:07.000Z"
     },
     {
       "id": "rss-rss-oschina-86574052fbe9",
       "category": "news",
       "sourceId": "rss-oschina",
-      "rank": 15,
+      "rank": 16,
       "title": "Claude Opus 5.6 和 Sonnet 5.6 发布，强化编程和复杂任务处理能力",
       "summary": "Anthropic 在 12 月 21 日同时发布 Opus 5.6 和 Sonnet 5.6，两个版本的价格都没有变化：Opus 5.6 仍是每百万输入 token 4 美元、输出 20 美元，Sonnet 5.6 是 2 美元和 10 ",
       "sources": [
@@ -285,14 +304,14 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "popularityScore": 900,
+      "popularityScore": 840,
       "publishedAt": "2026-12-22T06:16:13.000Z"
     },
     {
       "id": "rss-rss-oschina-3fe25f0cd22e",
       "category": "news",
       "sourceId": "rss-oschina",
-      "rank": 16,
+      "rank": 17,
       "title": "SeasAGI 0.2.7 发布：网关应该长在你自己的机器上",
       "summary": "1. SeasAGI 是什么？ SeasAGI 是一个本地的大模型 API 智能网关，开源客户端加开放核心服务端。它装在开发者自己的机器上，做你所有 agent 的本地母港：你的工具在本地跑，全球的 token 供给在外面，中间由这个母港收",
       "sources": [
@@ -304,14 +323,14 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "popularityScore": 840,
+      "popularityScore": 780,
       "publishedAt": "2026-12-22T05:34:18.000Z"
     },
     {
       "id": "rss-rss-oschina-a3748e99f3b4",
       "category": "news",
       "sourceId": "rss-oschina",
-      "rank": 17,
+      "rank": 18,
       "title": "DeepSeek 将在网页和 App 端推出付费功能，但不是订阅制",
       "summary": "12 月 21 日晚，《晚点 LatePost》放出独家消息：DeepSeek 即将在网页端和 App 端推出付费功能。报道里最值得关注的是它不打算做订阅制——网页和 App 默认免费，用户把免费额度用完之后自己打开付费开关，按量计费，单价",
       "sources": [
@@ -323,14 +342,14 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "popularityScore": 780,
+      "popularityScore": 720,
       "publishedAt": "2026-12-22T03:45:18.000Z"
     },
     {
       "id": "rss-rss-oschina-725d18df0335",
       "category": "news",
       "sourceId": "rss-oschina",
-      "rank": 18,
+      "rank": 19,
       "title": "Kimi 发布 K3.2 Flash：最高 100 万 tokens 上下文、原生支持图片和视频输入",
       "summary": "Kimi K3 发布之后，用户问得最多的一句话是「有没有更便宜、更快的」。月之暗面的回答是 K3.2 Flash，家族里第一个专职跑日常活的 Flash 模型，1M 上下文，原生支持图像和视频输入。 官方在公告里主动划线：在 Kimi 模型",
       "sources": [
@@ -342,14 +361,14 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "popularityScore": 720,
+      "popularityScore": 660,
       "publishedAt": "2026-12-22T03:26:09.000Z"
     },
     {
       "id": "rss-rss-oschina-355393c9f008",
       "category": "news",
       "sourceId": "rss-oschina",
-      "rank": 19,
+      "rank": 20,
       "title": "Dante Cloud 之 Spring Boot 4.2.0 升级实战指南",
       "summary": "自 Spring Boot 4.2.0 和 Spring Cloud 2026.0.0 发布至今也有月余。 之所以隔了这么长时间，才发布适配 Spring Boot 4.2.0 和 Spring Cloud 2026.0.0 的 Dante",
       "sources": [
@@ -361,27 +380,8 @@
       ],
       "sourceAvatar": "/icons/sources/oschina.png",
       "sourceType": "rss",
-      "popularityScore": 660,
-      "publishedAt": "2026-12-22T02:55:25.000Z"
-    },
-    {
-      "id": "rss-rss-oschina-9c2147c7c2f8",
-      "category": "news",
-      "sourceId": "rss-oschina",
-      "rank": 20,
-      "title": "GPT-Ada 两天写出 37.5 万行代码，OpenAI 先向少数伙伴开放",
-      "summary": "OpenAI Voyager 官方主视觉 GPT-Ada 的官方发布页上，反复出现的入口是“Get in touch”和“Register your interest”。没有“立即试用”，也没有标价。OpenAI 在 12 月 21 日发布",
-      "sources": [
-        {
-          "id": "rss-oschina",
-          "name": "开源中国",
-          "url": "https://www.oschina.net/news/504442/openai-voyager-gpt-ada"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/oschina.png",
-      "sourceType": "rss",
       "popularityScore": 600,
-      "publishedAt": "2026-12-22T02:48:23.000Z"
+      "publishedAt": "2026-12-22T02:55:25.000Z"
     }
   ]
 }

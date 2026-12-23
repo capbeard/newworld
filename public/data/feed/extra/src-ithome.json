@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-22T21:57:45.453Z",
+  "updatedAt": "2026-12-23T02:18:26.726Z",
   "sourceId": "src-ithome",
   "items": [
     {
@@ -20,7 +20,7 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 3100,
-      "publishedAt": "2026-12-22T21:57:48.354Z"
+      "publishedAt": "2026-12-23T02:18:30.025Z"
     },
     {
       "id": "src-ithome-2c4af6ea88aa",
@@ -39,32 +39,13 @@
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
       "popularityScore": 3000,
-      "publishedAt": "2026-12-22T21:57:48.354Z"
-    },
-    {
-      "id": "src-ithome-4901a07fa3e6",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 3,
-      "title": "不到一杯咖啡钱：模拟网络战 DeepSeek 拿下 AI 攻击榜第一，单次约 1.5 元击穿企业内网",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/045/449.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2900,
-      "publishedAt": "2026-12-22T21:57:48.354Z"
+      "publishedAt": "2026-12-23T02:18:30.025Z"
     },
     {
       "id": "src-ithome-e32f5558c65c",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 4,
+      "rank": 3,
       "title": "月之暗面首个 Flash 模型 Kimi K3.2 Flash 发布：百万 Tokens 上下文，针对国产芯片优化适配",
       "summary": "",
       "sources": [
@@ -76,14 +57,14 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2800,
-      "publishedAt": "2026-12-22T21:57:48.354Z"
+      "popularityScore": 2900,
+      "publishedAt": "2026-12-23T02:18:30.025Z"
     },
     {
       "id": "src-ithome-19cbac5cd387",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 5,
+      "rank": 4,
       "title": "阿里宣布全国首个“Token 自由岛”落地浙江黄龙岛，登岛住宿免费申领一年 AI 会员",
       "summary": "",
       "sources": [
@@ -95,52 +76,14 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2700,
-      "publishedAt": "2026-12-22T21:57:48.354Z"
-    },
-    {
-      "id": "src-ithome-a27f9cac502a",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 6,
-      "title": "Anthropic 修订《Claude 宪法》：未经人类确认不得执行破坏性操作，不得盲从其它 AI 指令",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/045/443.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2600,
-      "publishedAt": "2026-12-22T21:57:48.354Z"
-    },
-    {
-      "id": "src-ithome-7a523a3ea12d",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 7,
-      "title": "微软晒 Win11 今年改进：8GB 内存 PC 多任务提速 40%、任务栏支持四边贴靠等",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/045/425.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2500,
-      "publishedAt": "2026-12-22T21:57:48.354Z"
+      "popularityScore": 2800,
+      "publishedAt": "2026-12-23T02:18:30.025Z"
     },
     {
       "id": "src-ithome-25a31aeafa6f",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 8,
+      "rank": 5,
       "title": "小米 REDMI Note 18 Pro Max 手机发布：天玑 7550-Ultra 处理器、10080mAh 电池，国补 1784.15 元",
       "summary": "",
       "sources": [
@@ -152,14 +95,14 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2400,
-      "publishedAt": "2026-12-22T21:57:48.354Z"
+      "popularityScore": 2700,
+      "publishedAt": "2026-12-23T02:18:30.025Z"
     },
     {
       "id": "src-ithome-822896ba0c80",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 9,
+      "rank": 6,
       "title": "华为第三款阔直板将至：nova 新机外观预测图曝光，有望采用三摄 + 长焦方案",
       "summary": "",
       "sources": [
@@ -171,33 +114,14 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2300,
-      "publishedAt": "2026-12-22T21:57:48.354Z"
-    },
-    {
-      "id": "src-ithome-76b1a1ba34c4",
-      "category": "news",
-      "sourceId": "src-ithome",
-      "rank": 10,
-      "title": "华为第三款阔直板手机来了，nova 17 View 命名确认",
-      "summary": "",
-      "sources": [
-        {
-          "id": "src-ithome",
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/045/898.htm"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ithome.png",
-      "sourceType": "hotrank",
-      "popularityScore": 2200,
-      "publishedAt": "2026-12-22T21:57:48.354Z"
+      "popularityScore": 2600,
+      "publishedAt": "2026-12-23T02:18:30.025Z"
     },
     {
       "id": "src-ithome-cda9b52b4627",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 11,
+      "rank": 7,
       "title": "追觅俞浩回应注资：感谢东哥和京东，深刻反思、决不辜负每一份信任",
       "summary": "",
       "sources": [
@@ -209,14 +133,52 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2100,
-      "publishedAt": "2026-12-22T21:57:48.354Z"
+      "popularityScore": 2500,
+      "publishedAt": "2026-12-23T02:18:30.025Z"
+    },
+    {
+      "id": "src-ithome-76b1a1ba34c4",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 8,
+      "title": "华为第三款阔直板手机来了，nova 17 View 命名确认",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/045/898.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
+      "popularityScore": 2400,
+      "publishedAt": "2026-12-23T02:18:30.025Z"
+    },
+    {
+      "id": "src-ithome-a7a0f4aeeff0",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 9,
+      "title": "国补到手价 1529.15 元起：小米 REDMI Note 18 Pro 手机发布，天玑 7300e-Ultra 芯片",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/045/915.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
+      "popularityScore": 2300,
+      "publishedAt": "2026-12-23T02:18:30.025Z"
     },
     {
       "id": "src-ithome-6c48252e7dba",
       "category": "news",
       "sourceId": "src-ithome",
-      "rank": 12,
+      "rank": 10,
       "title": "(更新：活动已结束) 苹果 Apple 账户充值立享 10% 额外奖励，最高可充 1000 元",
       "summary": "",
       "sources": [
@@ -228,8 +190,27 @@
       ],
       "sourceAvatar": "/icons/sources/ithome.png",
       "sourceType": "hotrank",
-      "popularityScore": 2000,
-      "publishedAt": "2026-12-22T21:57:48.354Z"
+      "popularityScore": 2200,
+      "publishedAt": "2026-12-23T02:18:30.025Z"
+    },
+    {
+      "id": "src-ithome-55d97540f46d",
+      "category": "news",
+      "sourceId": "src-ithome",
+      "rank": 11,
+      "title": "国补后到手价 1274.15 元起：小米 REDMI Note 18 标准版发布，8888mAh 大电池、7 英寸大屏",
+      "summary": "",
+      "sources": [
+        {
+          "id": "src-ithome",
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/045/920.htm"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/ithome.png",
+      "sourceType": "hotrank",
+      "popularityScore": 2100,
+      "publishedAt": "2026-12-23T02:18:30.025Z"
     }
   ]
 }

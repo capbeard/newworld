@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-22T21:57:45.453Z",
+  "updatedAt": "2026-12-23T02:18:26.726Z",
   "sourceId": "src-juejin",
   "items": [
     {
@@ -19,9 +19,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "648 热度",
-      "popularityScore": 648,
-      "publishedAt": "2026-12-22T21:57:49.801Z"
+      "heatLabel": "756 热度",
+      "popularityScore": 756,
+      "publishedAt": "2026-12-23T02:18:31.482Z"
     },
     {
       "id": "src-juejin-a98d4fbcee16",
@@ -39,9 +39,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "621 热度",
-      "popularityScore": 621,
-      "publishedAt": "2026-12-22T21:57:49.801Z"
+      "heatLabel": "657 热度",
+      "popularityScore": 657,
+      "publishedAt": "2026-12-23T02:18:31.482Z"
     },
     {
       "id": "src-juejin-e8e7251f6c2a",
@@ -59,9 +59,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "504 热度",
-      "popularityScore": 504,
-      "publishedAt": "2026-12-22T21:57:49.801Z"
+      "heatLabel": "540 热度",
+      "popularityScore": 540,
+      "publishedAt": "2026-12-23T02:18:31.482Z"
     },
     {
       "id": "src-juejin-227e66d0690f",
@@ -79,35 +79,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "396 热度",
-      "popularityScore": 396,
-      "publishedAt": "2026-12-22T21:57:49.801Z"
-    },
-    {
-      "id": "src-juejin-4f9b5a3636b2",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 5,
-      "title": "流式 Hash 与普通 Hash：有什么区别，前端如何处理？",
-      "summary": "作者 excel",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7720699515728412706"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "315 热度",
-      "popularityScore": 315,
-      "publishedAt": "2026-12-22T21:57:49.801Z"
+      "heatLabel": "432 热度",
+      "popularityScore": 432,
+      "publishedAt": "2026-12-23T02:18:31.482Z"
     },
     {
       "id": "src-juejin-eadf56a267d5",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 6,
+      "rank": 5,
       "title": "Kimi K3.2 Flash 发布：首款 Flash 模型，把 1M 上下文做到 2 元/百万 token",
       "summary": "作者 Cosolar",
       "sources": [
@@ -119,35 +99,35 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "261 热度",
-      "popularityScore": 261,
-      "publishedAt": "2026-12-22T21:57:49.801Z"
+      "heatLabel": "351 热度",
+      "popularityScore": 351,
+      "publishedAt": "2026-12-23T02:18:31.482Z"
     },
     {
-      "id": "src-juejin-fc29ad30c3f9",
+      "id": "src-juejin-9b05a47a654b",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 7,
-      "title": "浅析大模型推理十二篇之 AI Accelerator：模型为什么能跑得快，也为什么会卡住？",
-      "summary": "作者 周末程序猿",
+      "rank": 6,
+      "title": "2026年 AI Coding最佳实践",
+      "summary": "作者 苏三说技术",
       "sources": [
         {
           "id": "src-juejin",
           "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7721301601008992266"
+          "url": "https://juejin.cn/post/7721908500590739510"
         }
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "252 热度",
-      "popularityScore": 252,
-      "publishedAt": "2026-12-22T21:57:49.801Z"
+      "heatLabel": "324 热度",
+      "popularityScore": 324,
+      "publishedAt": "2026-12-23T02:18:31.482Z"
     },
     {
       "id": "src-juejin-a049ed50064c",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 8,
+      "rank": 7,
       "title": "Dart 4 破坏性变更清单与迁移指南",
       "summary": "作者 LinXunFeng",
       "sources": [
@@ -159,9 +139,29 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "252 热度",
-      "popularityScore": 252,
-      "publishedAt": "2026-12-22T21:57:49.801Z"
+      "heatLabel": "288 热度",
+      "popularityScore": 288,
+      "publishedAt": "2026-12-23T02:18:31.482Z"
+    },
+    {
+      "id": "src-juejin-fc29ad30c3f9",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 8,
+      "title": "浅析大模型推理十二篇之 AI Accelerator：模型为什么能跑得快，也为什么会卡住？",
+      "summary": "作者 周末程序猿",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7721301601008992266"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "270 热度",
+      "popularityScore": 270,
+      "publishedAt": "2026-12-23T02:18:31.482Z"
     },
     {
       "id": "src-juejin-9cf717d433b5",
@@ -179,35 +179,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "225 热度",
-      "popularityScore": 225,
-      "publishedAt": "2026-12-22T21:57:49.801Z"
-    },
-    {
-      "id": "src-juejin-9b05a47a654b",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 10,
-      "title": "2026年 AI Coding最佳实践",
-      "summary": "作者 苏三说技术",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7721908500590739510"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "216 热度",
-      "popularityScore": 216,
-      "publishedAt": "2026-12-22T21:57:49.801Z"
+      "heatLabel": "252 热度",
+      "popularityScore": 252,
+      "publishedAt": "2026-12-23T02:18:31.482Z"
     },
     {
       "id": "src-juejin-4c57f7c453e2",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 11,
+      "rank": 10,
       "title": "从零设计一个AI漫剧生产平台：96个页面背后的技术思考",
       "summary": "作者 雨中飘荡的记忆",
       "sources": [
@@ -219,9 +199,29 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "207 热度",
-      "popularityScore": 207,
-      "publishedAt": "2026-12-22T21:57:49.801Z"
+      "heatLabel": "243 热度",
+      "popularityScore": 243,
+      "publishedAt": "2026-12-23T02:18:31.482Z"
+    },
+    {
+      "id": "src-juejin-5c5b8b2891c3",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 11,
+      "title": "一个前端工程师的 Java 后端学习之旅",
+      "summary": "作者 Lsx_",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7721590941194567730"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "234 热度",
+      "popularityScore": 234,
+      "publishedAt": "2026-12-23T02:18:31.482Z"
     },
     {
       "id": "src-juejin-fc2bb8955e38",
@@ -239,35 +239,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "207 热度",
-      "popularityScore": 207,
-      "publishedAt": "2026-12-22T21:57:49.801Z"
-    },
-    {
-      "id": "src-juejin-5c5b8b2891c3",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 13,
-      "title": "一个前端工程师的 Java 后端学习之旅",
-      "summary": "作者 Lsx_",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7721590941194567730"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "207 热度",
-      "popularityScore": 207,
-      "publishedAt": "2026-12-22T21:57:49.801Z"
+      "heatLabel": "225 热度",
+      "popularityScore": 225,
+      "publishedAt": "2026-12-23T02:18:31.482Z"
     },
     {
       "id": "src-juejin-65b791198881",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 14,
+      "rank": 13,
       "title": "Orca 已经把“AI 代理”做成了开源控制台",
       "summary": "作者 Sailing",
       "sources": [
@@ -279,15 +259,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "198 热度",
-      "popularityScore": 198,
-      "publishedAt": "2026-12-22T21:57:49.801Z"
+      "heatLabel": "216 热度",
+      "popularityScore": 216,
+      "publishedAt": "2026-12-23T02:18:31.482Z"
     },
     {
       "id": "src-juejin-467ef9a8a8c3",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 15,
+      "rank": 14,
       "title": "Android CLI 又更新了！40+ skills、77% 提速、自操作UI",
       "summary": "作者 Carson带你学Android",
       "sources": [
@@ -299,15 +279,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "198 热度",
-      "popularityScore": 198,
-      "publishedAt": "2026-12-22T21:57:49.801Z"
+      "heatLabel": "216 热度",
+      "popularityScore": 216,
+      "publishedAt": "2026-12-23T02:18:31.482Z"
     },
     {
       "id": "src-juejin-6931b0d6dbdd",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 16,
+      "rank": 15,
       "title": "Kotlin 2.5.0 新特性实战：几个值得关注的语言变化",
       "summary": "作者 潜龙勿用之化骨龙",
       "sources": [
@@ -319,9 +299,29 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "198 热度",
-      "popularityScore": 198,
-      "publishedAt": "2026-12-22T21:57:49.801Z"
+      "heatLabel": "216 热度",
+      "popularityScore": 216,
+      "publishedAt": "2026-12-23T02:18:31.482Z"
+    },
+    {
+      "id": "src-juejin-ce0cbdf75749",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 16,
+      "title": "我把项目里的 `v-if=\"role === 'admin'\"` 全删了：中后台权限系统，别让 AI 给你写成一锅粥",
+      "summary": "作者 涛涛ing",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7721330782039752746"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "189 热度",
+      "popularityScore": 189,
+      "publishedAt": "2026-12-23T02:18:31.482Z"
     },
     {
       "id": "src-juejin-318c5f6ee802",
@@ -339,35 +339,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "180 热度",
-      "popularityScore": 180,
-      "publishedAt": "2026-12-22T21:57:49.801Z"
-    },
-    {
-      "id": "src-juejin-ce0cbdf75749",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 18,
-      "title": "我把项目里的 `v-if=\"role === 'admin'\"` 全删了：中后台权限系统，别让 AI 给你写成一锅粥",
-      "summary": "作者 涛涛ing",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7721330782039752746"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "171 热度",
-      "popularityScore": 171,
-      "publishedAt": "2026-12-22T21:57:49.801Z"
+      "heatLabel": "189 热度",
+      "popularityScore": 189,
+      "publishedAt": "2026-12-23T02:18:31.482Z"
     },
     {
       "id": "src-juejin-27217226a06d",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 19,
+      "rank": 18,
       "title": "Rattle 与 MoonBit，谁才是 Rust 的替代者？",
       "summary": "作者 前端之虎陈随易",
       "sources": [
@@ -379,9 +359,29 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "153 热度",
-      "popularityScore": 153,
-      "publishedAt": "2026-12-22T21:57:49.801Z"
+      "heatLabel": "180 热度",
+      "popularityScore": 180,
+      "publishedAt": "2026-12-23T02:18:31.482Z"
+    },
+    {
+      "id": "src-juejin-01bbe1ea3240",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 19,
+      "title": "Rust 又出了一个跨平台 GUI 框架，基于 Skia",
+      "summary": "作者 RockByte",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7721650140255813683"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "162 热度",
+      "popularityScore": 162,
+      "publishedAt": "2026-12-23T02:18:31.482Z"
     },
     {
       "id": "src-juejin-77cae5b34e36",
@@ -399,9 +399,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "153 热度",
-      "popularityScore": 153,
-      "publishedAt": "2026-12-22T21:57:49.801Z"
+      "heatLabel": "162 热度",
+      "popularityScore": 162,
+      "publishedAt": "2026-12-23T02:18:31.482Z"
     }
   ]
 }
