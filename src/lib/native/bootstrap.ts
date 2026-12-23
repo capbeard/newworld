@@ -1,6 +1,7 @@
 import { installExternalLinkInterceptor } from './externalLinks';
 import { initLocalNotifications } from './notifications';
 import { isNativeApp } from './platform';
+import { initShareImportListener } from './shareImport';
 import { syncNativeStatusBar } from './statusBar';
 
 let booted = false;
@@ -17,4 +18,5 @@ export function initNativeShell(): void {
   syncNativeStatusBar();
   installExternalLinkInterceptor();
   initLocalNotifications();
+  initShareImportListener();
 }

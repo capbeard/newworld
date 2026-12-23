@@ -1,5 +1,7 @@
+import { CapacitorHttp } from '@capacitor/core';
 import type { AppEntry, Channel, CustomSourceKind } from '@/types/contract';
 import { classifyAppCategory } from './classify';
+import { isNativeApp } from './native';
 import { isSafeHttpsUrl, sanitizeHttpsUrl } from './url';
 
 export interface DetectedSourceInfo {
@@ -437,15 +439,38 @@ export async function fetchAndParseAltSource(
   const timer = setTimeout(() => controller.abort(), 6000);
 
   try {
-    const res = await fetch(url, { signal: controller.signal });
-    if (!res.ok) {
+    let status = 0;
+    let json: Record<string, unknown> | null = null;
+
+    if (isNativeApp()) {
+      const nativeRes = await CapacitorHttp.get({
+        url,
+        connectTimeout: 6000,
+        readTimeout: 6000,
+        headers: { Accept: 'application/json' }
+      });
+      status = nativeRes.status;
+      if (status >= 200 && status < 300) {
+        const rawData =
+          typeof nativeRes.data === 'string' ? JSON.parse(nativeRes.data) : nativeRes.data;
+        json = rawData && typeof rawData === 'object' ? (rawData as Record<string, unknown>) : null;
+      }
+    } else {
+      const res = await fetch(url, { signal: controller.signal });
+      status = res.status;
+      if (res.ok) {
+        const rawData = await res.json();
+        json = rawData && typeof rawData === 'object' ? (rawData as Record<string, unknown>) : null;
+      }
+    }
+
+    if (status < 200 || status >= 300) {
       return {
         ok: false,
         errorType: 'cors',
-        message: `该源返回状态 ${res.status}，暂无法网页预览，请一键复制源地址到常用工具中添加。`
+        message: `该源返回状态 ${status}，暂无法预览，请一键复制源地址到常用工具中添加。`
       };
     }
-    const json = (await res.json()) as Record<string, unknown>;
     if (!json || typeof json !== 'object') {
       return {
         ok: false,

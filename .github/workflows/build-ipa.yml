@@ -23,7 +23,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -38,13 +38,15 @@ jobs:
       - name: Validate Info.plist and display name
         run: |
           plutil -lint ios/App/App/Info.plist
+          plutil -lint ios/App/ShareExtension/Info.plist
           DISPLAY_NAME=$(/usr/libexec/PlistBuddy -c "Print :CFBundleDisplayName" ios/App/App/Info.plist)
           echo "CFBundleDisplayName=${DISPLAY_NAME}"
           test "${DISPLAY_NAME}" = "新世界"
 
       - name: Build unsigned Release app (iphoneos)
         run: |
-          xcodebuild \
+          set -o pipefail
+          if ! xcodebuild \
             -project ios/App/App.xcodeproj \
             -scheme App \
             -configuration Release \
@@ -53,12 +55,19 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            build
+            build 2>&1 | tee ios/xcodebuild.log; then
+            echo "=== xcodebuild failure summary ==="
+            (grep -E "error:|fatal|xcodebuild:" ios/xcodebuild.log || tail -n 20 ios/xcodebuild.log) | tail -n 20 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+            exit 1
+          fi
 
       - name: Package unsigned IPA
         run: |
           APP_PATH="ios/build/Build/Products/Release-iphoneos/App.app"
           test -d "${APP_PATH}"
+          test -d "${APP_PATH}/PlugIns/ShareExtension.appex"
           rm -rf build-ipa-out Payload
           mkdir -p build-ipa-out Payload
           cp -R "${APP_PATH}" Payload/App.app

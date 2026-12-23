@@ -243,16 +243,99 @@ export async function fetchJsonWithTimeout<T>(
   }
 }
 
+export const SUPPORTED_SCHEMA_VERSION = 1;
+export const SCHEMA_INCOMPATIBLE_EVENT = 'nw:schema-incompatible';
+
+function isSemverGreater(a: string, b: string): boolean {
+  const parse = (v: string) =>
+    String(v || '')
+      .trim()
+      .replace(/^v/i, '')
+      .split(/[+-]/)[0]
+      .split('.')
+      .map((n) => Number.parseInt(n, 10) || 0);
+  const pa = parse(a);
+  const pb = parse(b);
+  const len = Math.max(pa.length, pb.length);
+  for (let i = 0; i < len; i += 1) {
+    if ((pa[i] || 0) > (pb[i] || 0)) return true;
+    if ((pa[i] || 0) < (pb[i] || 0)) return false;
+  }
+  return false;
+}
+
+/**
+ * 容错契约校验：
+ * - 缺 schemaVersion（历史文件）视为兼容 1，未知字段自动忽略；
+ * - 若 schemaVersion > SUPPORTED_SCHEMA_VERSION 或 minAppVersion > 当前客户端版本，
+ *   派发非阻塞更新提示事件（nw:schema-incompatible），绝不白屏崩溃。
+ */
+export function checkContractCompatibility(data: unknown, label: string): void {
+  if (!data || typeof data !== 'object' || typeof window === 'undefined') return;
+  const obj = data as { schemaVersion?: unknown; minAppVersion?: unknown };
+  const remoteSchema =
+    typeof obj.schemaVersion === 'number' && Number.isFinite(obj.schemaVersion)
+      ? obj.schemaVersion
+      : SUPPORTED_SCHEMA_VERSION;
+  const minAppVersion = typeof obj.minAppVersion === 'string' ? obj.minAppVersion.trim() : '';
+  const currentAppVersion =
+    document.body?.getAttribute('data-app-version') || DEFAULT_SITE_CONFIG.appVersion;
+
+  if (remoteSchema > SUPPORTED_SCHEMA_VERSION) {
+    window.dispatchEvent(
+      new CustomEvent(SCHEMA_INCOMPATIBLE_EVENT, {
+        detail: {
+          label,
+          reason: `数据契约已升级至 v${remoteSchema}，建议更新新世界客户端以完整支持。`
+        }
+      })
+    );
+    return;
+  }
+
+  if (minAppVersion && isSemverGreater(minAppVersion, currentAppVersion)) {
+    window.dispatchEvent(
+      new CustomEvent(SCHEMA_INCOMPATIBLE_EVENT, {
+        detail: {
+          label,
+          reason: `当前数据建议搭配新世界 v${minAppVersion} 或更高版本使用。`
+        }
+      })
+    );
+  }
+}
+
 function assertCompatibleList(
   data: unknown,
   label: string
-): asserts data is { version: number; updatedAt: string; items: unknown[]; archives?: unknown } {
+): asserts data is {
+  schemaVersion?: number;
+  generatedAt?: string;
+  minAppVersion?: string;
+  version?: number;
+  updatedAt: string;
+  items: unknown[];
+  archives?: unknown;
+} {
   if (!data || typeof data !== 'object') {
     throw new Error(`${label} 数据格式无效`);
   }
+  checkContractCompatibility(data, label);
   const obj = data as { version?: unknown; items?: unknown };
-  if ((obj.version !== 1 && obj.version !== 2 && obj.version !== 3) || !Array.isArray(obj.items)) {
+  if (!Array.isArray(obj.items)) {
     throw new Error(`${label} 数据格式不符合契约`);
+  }
+  if (
+    obj.version !== undefined &&
+    obj.version !== 1 &&
+    obj.version !== 2 &&
+    obj.version !== 3
+  ) {
+    // 非阻塞容错：保留 items 数组继续渲染，同时派发更新提示
+    checkContractCompatibility(
+      { schemaVersion: SUPPORTED_SCHEMA_VERSION + 1 },
+      label
+    );
   }
 }
 
@@ -260,6 +343,7 @@ export async function fetchSiteConfig(): Promise<SiteConfig> {
   try {
     const raw = await fetchJsonWithTimeout<Partial<SiteConfig>>('config/site.json');
     if (!raw || typeof raw !== 'object') return DEFAULT_SITE_CONFIG;
+    checkContractCompatibility(raw, '站点配置');
     return {
       ...DEFAULT_SITE_CONFIG,
       ...raw,
@@ -417,7 +501,10 @@ export async function fetchFeedLatest(bypassCache = false): Promise<FeedLatestRe
     .map(normalizeFeedItem);
 
   return {
-    version: raw.version,
+    version: typeof raw.version === 'number' ? raw.version : 3,
+    schemaVersion: typeof raw.schemaVersion === 'number' ? raw.schemaVersion : undefined,
+    generatedAt: typeof raw.generatedAt === 'string' ? raw.generatedAt : undefined,
+    minAppVersion: typeof raw.minAppVersion === 'string' ? raw.minAppVersion : undefined,
     updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
     archives: Array.isArray(raw.archives)
       ? raw.archives.filter((m): m is string => typeof m === 'string')
@@ -431,7 +518,10 @@ export async function fetchFeedArchive(month: string): Promise<FeedArchiveRespon
   const raw = await fetchJsonWithTimeout<unknown>(`feed/archive/${safeMonth}.json`);
   assertCompatibleList(raw, `归档 ${safeMonth}`);
   return {
-    version: raw.version,
+    version: typeof raw.version === 'number' ? raw.version : 3,
+    schemaVersion: typeof raw.schemaVersion === 'number' ? raw.schemaVersion : undefined,
+    generatedAt: typeof raw.generatedAt === 'string' ? raw.generatedAt : undefined,
+    minAppVersion: typeof raw.minAppVersion === 'string' ? raw.minAppVersion : undefined,
     updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
     month: safeMonth,
     items: raw.items
@@ -465,7 +555,10 @@ export async function fetchFeedSources(bypassCache = false): Promise<FeedSources
     .sort((a, b) => a.order - b.order);
 
   return {
-    version: raw.version,
+    version: typeof raw.version === 'number' ? raw.version : 3,
+    schemaVersion: typeof raw.schemaVersion === 'number' ? raw.schemaVersion : undefined,
+    generatedAt: typeof raw.generatedAt === 'string' ? raw.generatedAt : undefined,
+    minAppVersion: typeof raw.minAppVersion === 'string' ? raw.minAppVersion : undefined,
     updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
     items
   };
@@ -482,7 +575,10 @@ export async function fetchExtraFeedSource(
   const raw = await fetchJsonWithTimeout<unknown>(`feed/extra/${safeId}.json`, { bypassCache });
   assertCompatibleList(raw, `来源 ${safeId}`);
   return {
-    version: raw.version,
+    version: typeof raw.version === 'number' ? raw.version : 3,
+    schemaVersion: typeof raw.schemaVersion === 'number' ? raw.schemaVersion : undefined,
+    generatedAt: typeof raw.generatedAt === 'string' ? raw.generatedAt : undefined,
+    minAppVersion: typeof raw.minAppVersion === 'string' ? raw.minAppVersion : undefined,
     updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
     sourceId: safeId,
     items: raw.items
@@ -689,7 +785,10 @@ async function fetchPlatformApps(
     });
 
   return {
-    version: raw.version,
+    version: typeof raw.version === 'number' ? raw.version : 3,
+    schemaVersion: typeof raw.schemaVersion === 'number' ? raw.schemaVersion : undefined,
+    generatedAt: typeof raw.generatedAt === 'string' ? raw.generatedAt : undefined,
+    minAppVersion: typeof raw.minAppVersion === 'string' ? raw.minAppVersion : undefined,
     updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
     items
   };
@@ -799,7 +898,10 @@ export async function fetchEnhancements(bypassCache = false): Promise<Enhancemen
     .filter((e) => Boolean(e.canonicalId && e.name) && e.group !== 'net-aggregate');
 
   return {
-    version: raw.version,
+    version: typeof raw.version === 'number' ? raw.version : 3,
+    schemaVersion: typeof raw.schemaVersion === 'number' ? raw.schemaVersion : undefined,
+    generatedAt: typeof raw.generatedAt === 'string' ? raw.generatedAt : undefined,
+    minAppVersion: typeof raw.minAppVersion === 'string' ? raw.minAppVersion : undefined,
     updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
     items
   };
@@ -939,7 +1041,10 @@ export async function fetchDockerProjects(bypassCache = false): Promise<DockerPr
   assertCompatibleList(raw, '私服容器');
 
   return {
-    version: raw.version,
+    version: typeof raw.version === 'number' ? raw.version : 3,
+    schemaVersion: typeof raw.schemaVersion === 'number' ? raw.schemaVersion : undefined,
+    generatedAt: typeof raw.generatedAt === 'string' ? raw.generatedAt : undefined,
+    minAppVersion: typeof raw.minAppVersion === 'string' ? raw.minAppVersion : undefined,
     updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
     items: raw.items
       .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))

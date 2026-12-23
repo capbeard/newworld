@@ -15,6 +15,7 @@ import {
 } from '@/lib/data';
 import { searchGitHubRepos, type GitHubRepoHit } from '@/lib/githubSearch';
 import { applyMirrorUrl } from '@/lib/mirror';
+import { SHARE_IMPORT_EVENT, type ShareImportPayload } from '@/lib/native';
 import {
   STORAGE_CHANGE_EVENT,
   getCustomSources,
@@ -75,6 +76,7 @@ export default function AppsHub() {
   } | null>(null);
 
   const [customSources, setCustomSources] = useState<CustomSource[]>([]);
+  const [pendingImport, setPendingImport] = useState<ShareImportPayload | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const platform: 'ios' | 'android' = prefs.platform === 'android' ? 'android' : 'ios';
@@ -109,10 +111,40 @@ export default function AppsHub() {
 
   useEffect(() => {
     syncLocalState();
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const tabParam = params.get('tab');
+      const importSource = params.get('importSource');
+      const importError = params.get('importError');
+      if (tabParam === 'sources' || importSource || importError) {
+        setActiveTab('sources');
+      }
+      if (importSource || importError) {
+        setPendingImport({
+          ...(importSource ? { url: importSource } : {}),
+          ...(importError ? { error: importError } : {})
+        });
+        params.delete('importSource');
+        params.delete('importError');
+        const nextQuery = params.toString();
+        const nextUrl = `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ''}${window.location.hash}`;
+        window.history.replaceState(null, '', nextUrl);
+      }
+    } catch {
+      // ignore
+    }
+    const onShareImport = (e: Event) => {
+      const detail = (e as CustomEvent<ShareImportPayload>).detail;
+      if (!detail) return;
+      setActiveTab('sources');
+      setPendingImport(detail);
+    };
     const onChange = () => syncLocalState();
+    window.addEventListener(SHARE_IMPORT_EVENT, onShareImport);
     window.addEventListener(STORAGE_CHANGE_EVENT, onChange);
     window.addEventListener('storage', onChange);
     return () => {
+      window.removeEventListener(SHARE_IMPORT_EVENT, onShareImport);
       window.removeEventListener(STORAGE_CHANGE_EVENT, onChange);
       window.removeEventListener('storage', onChange);
     };
@@ -810,6 +842,8 @@ export default function AppsHub() {
             siteConfig={siteConfig}
             customSources={customSources}
             favorites={favoritesList}
+            pendingImport={pendingImport}
+            onClearPendingImport={() => setPendingImport(null)}
             onToggleFavorite={handleToggleFav}
             onCopy={(text, msg) => void copyText(text, msg)}
             onToast={showToast}

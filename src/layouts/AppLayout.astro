@@ -141,6 +141,16 @@ const navItems = [
             刷新
           </button>
         </div>
+        <!-- 契约版本高于客户端时的非阻塞更新提示条（绝不白屏） -->
+        <div
+          id="nw-schema-banner"
+          role="status"
+          aria-live="polite"
+          class="hidden mb-2.5 rounded-xl border px-3 py-2 text-[11px] items-center justify-between gap-2"
+          style="background-color: var(--nw-surface); border-color: var(--nw-border); color: var(--nw-muted);"
+        >
+          <span id="nw-schema-banner-text" class="min-w-0 truncate">数据格式已升级，建议更新新世界客户端</span>
+        </div>
         <slot />
       </main>
 
@@ -548,6 +558,17 @@ const navItems = [
               .catch(function () {});
           } catch (e) {}
         })();
+
+        window.addEventListener('nw:schema-incompatible', function (ev) {
+          var banner = document.getElementById('nw-schema-banner');
+          var textEl = document.getElementById('nw-schema-banner-text');
+          var msg = ev && ev.detail && ev.detail.reason ? String(ev.detail.reason) : '';
+          if (banner && textEl && msg) {
+            textEl.textContent = msg;
+            banner.classList.remove('hidden');
+            banner.classList.add('flex');
+          }
+        });
 
         window.addEventListener('nw:storage-change', syncThemeFromStorage);
         window.addEventListener('nw:storage-change', syncAppIconFromStorage);

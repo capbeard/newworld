@@ -227,3 +227,10 @@
 - 本地更新通知：新增纯 SPM 插件 `@capacitor/local-notifications@^9.0.1`（无 APNs），仅原生端具备能力时在设置页展示开关与手动检查按钮（Web PWA 隐藏零假入口）；启动检查 + 切回前台每日最多 1 次，按 `canonicalId -> latestVersion` 持久化去重，点击直达 `/favorites?filter=updatable`。
 - LCSign 回退：新增纯 SPM 插件 `@capacitor/app-launcher@^9.0.3`，原生 iOS 用 `canOpenUrl('loadcontroller://')` 探测、Web/Safari 用 1.1s 可见性检测回退复制 `.ipa` 直链，且均自动入藏记录 `downloadedVersion`。
 - 提前暴露编译风险：新增仅 `workflow_dispatch` 的 `.github/workflows/build-ipa.yml`（`macos-15`），验证 `cap sync ios` + `plutil` + `xcodebuild` 无签名编译并上传 `newworld-unsigned-check.ipa` artifact（第 4 段再补 tag Release 与 LCSign 源同步）。`tsconfig.json` `exclude` 加入 `"ios"`。
+
+
+## 2026-12-23 (feat/ipa-mvp · 第 3 段)：分享扩展导入源 + 数据契约 `schemaVersion: 1` + CI Node 24 修复
+
+- 分享扩展降级方案：新增 `ios/App/ShareExtension`（纯 UIKit + `UniformTypeIdentifiers`，`APPLICATION_EXTENSION_API_ONLY = YES`），不强依赖 App Group 能力（便于自签改 Bundle ID），经 `newworld://import-source?url=...` 交回主 App 实时解析；原生端使用 `CapacitorHttp.get` 避开 WKWebView CORS，Web PWA 保持纯浏览器 `fetch()`（严禁服务端代理）。坏链接/非法协议（非 `https://`、Telegram 域名等）只弹人话错误、不写入坏数据。
+- 数据契约版本化：`scripts/pipeline/lib.mjs` 与 `sync-feed.mjs` 及全部 31 个 `public/data/**/*.json` 统一增加 `schemaVersion: 1`、`generatedAt` 及可选 `minAppVersion`，同时保留既有 `version` 与 `updatedAt`；客户端采用容错解析（缺省视为 `1`、忽略未知字段），高版本或 `minAppVersion` 不满足时仅展示可关闭非阻塞横幅 `#nw-schema-banner`，绝不白屏。规范同步写入 `DATA_CONTRACT.md`。
+- CI Node 24 与共享 Scheme：定位 run `51314025526` 失败根因为 `@capacitor/cli@9.2.1` 要求 Node `>=24.0.0` 而 workflow 使用 Node 22；升级 `.github/workflows/build-ipa.yml` 为 `node-version: 24`，补充 `xcodebuild` 失败注解汇总与 `ShareExtension.appex` 产物校验，并补齐共享 `ios/App/App.xcodeproj/xcshareddata/xcschemes/App.xcscheme`。

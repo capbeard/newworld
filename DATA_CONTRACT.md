@@ -1,6 +1,40 @@
-# 新世界（New World）— 数据契约 v3
+# 新世界（New World）— 数据契约 v3（schemaVersion: 1）
 
-本文档是前端与内容管线的唯一耦合面，严格对齐 `docs/DECISIONS.md`。字段变更必须先更新本契约并同步版本号。
+本文档是前端与内容管线的唯一耦合面，严格对齐 `docs/DECISIONS.md` 与 `docs/IPA-MVP.md`。字段变更必须先更新本契约并同步版本号。
+
+---
+
+## 零、数据契约版本化与兼容性规则（schemaVersion: 1）
+
+自 IPA MVP 第 3 段起，所有运行时 JSON 数据文件统一携带以下顶层信封字段：
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| `schemaVersion` | `number` | 是 | 整数契约版本号，初始值为 `1` |
+| `generatedAt` | `string` | 是 | ISO 8601 UTC 生成时间（如 `2026-12-23T10:00:00.000Z`） |
+| `minAppVersion` | `string` | 否 | 建议的最低客户端版本（可选，如 `"0.1.0"`）；缺省表示不限制 |
+
+兼容与废弃策略：
+- **增量兼容**：仅新增可选字段时保持 `schemaVersion` 不变，旧版 PWA 与 IPA 必须忽略未知字段，正常渲染。
+- **破坏性变更**：删除字段或修改字段语义时必须递增 `schemaVersion`，且至少保留上一版本数据文件 1 个发布周期，避免旧版客户端中断。
+- **缺省回退**：客户端读取到缺少 `schemaVersion` 的历史 JSON 时，按 `schemaVersion = 1` 容错解析。
+- **非阻塞提示**：当 `schemaVersion > 1`（当前客户端支持上限 `SUPPORTED_SCHEMA_VERSION = 1`）或 `minAppVersion` 高于当前客户端版本时，前端触发 `nw:schema-incompatible` 事件并在顶部展示可关闭的非阻塞横幅 `#nw-schema-banner`，严禁白屏或阻塞浏览。
+- **遗留字段保留**：原有 `version`、`updatedAt` 字段全部保留不变，确保已部署旧版 PWA 无回归。
+
+### 完整 JSON 文件清单（共 31 个，均已标记 `schemaVersion: 1`）
+
+| 路径 | 数量 | 说明 |
+|---|---|---|
+| `public/data/config/site.json` | 1 | 开源解耦配置与品牌/镜像/统计令牌 |
+| `public/data/apps/{ios,android,docker}.json` | 3 | 应用与私服完整目录 |
+| `public/data/apps/{ios,android,docker}-index.json` | 3 | 精简索引分片（首屏快速加载） |
+| `public/data/apps/{ios,android,docker}-notes.json` | 3 | 懒加载更新说明分片 |
+| `public/data/apps/enhancements.json` | 1 | 历史功能增强数据（UI 已移除入口） |
+| `public/data/feed/latest.json` | 1 | 发现页默认信息流 |
+| `public/data/feed/sources.json` | 1 | 发现页完整来源目录 |
+| `public/data/feed/extra/*.json` | 11 | 按源懒加载扩展分片（`rss-ifanr`、`rss-oschina`、`rss-solidot`、`src-36kr`、`src-ithome`、`src-juejin`、`src-v2ex-hot`、`tg-jianjiao`、`tg-widget`、`tg-xsbb`、`tg-zaihua`） |
+| `public/data/feed/archive/*.json` | 6 | 按月归档（`2025-12`、`2026-02`、`2026-09`、`2026-10`、`2026-11`、`2026-12`） |
+| `public/data/selfhost/roadmap.json` | 1 | 私服入门路线数据 |
 
 ---
 
@@ -193,9 +227,15 @@ src/content/guides/<slug>.md
 
 ## 八、前端本地存储与导入导出（`version: 3`，向下兼容 v1/v2）
 
-存储键：`nw:favorites:v3`、`nw:prefs:v3`、`nw:custom-sources:v3`、`nw:hidden-feed:v1`（首次读取自动迁移 v2 数据；`nw:custom-sources:v3` 自动过滤遗留 TG 频道项）。
+存储键：`nw:favorites:v3`、`nw:prefs:v3`、`nw:custom-sources:v3`、`nw:local-notify-state:v1`（首次读取自动迁移 v2 数据；`nw:custom-sources:v3` 自动过滤遗留 TG 频道项；`nw:hidden-feed:v1` 已随 v4.2.0 移除发现页隐藏功能而退役）。
 
 - `CustomSource`：`{ id, name, url, kind: "altsource" | "fdroid" | "newworld", platform: "ios" | "android", addedAt }`（已移除自填 TG 频道）
 - `FavoriteRecord`：`{ canonicalId, type: "app" | "docker" | "enhancement" | "feed" | "guide", starred: boolean, savedAt, downloadedVersion?, downloadedAt?, snapshot: { title, summary, category, url?, keyPoints?, background?, sourceName?, publishedAt?, feedId? } }`
-- `UserPrefs`：`{ theme, platform: "ios" | "android" | "windows" | "macos", onboarding: { appsIos, appsAndroid, selfhost }, mirror: { enabled, mode?: "auto" | "manual", activeMirrorId, customPrefix }, telegramOverride?: { channelUrl, feedbackUrl }, enabledFeedSources?, botRemindersEnabled: boolean }`
+- `UserPrefs`：`{ theme, platform: "ios" | "android" | "windows" | "macos", onboarding: { appsIos, appsAndroid, selfhost }, mirror: { enabled, mode?: "auto" | "manual", activeMirrorId, customPrefix }, telegramOverride?: { channelUrl, feedbackUrl }, enabledFeedSources?, botRemindersEnabled: boolean, localUpdateNotifyEnabled?: boolean }`
 - `syncMeta`（仅预留，三段内不实现云同步，绝不导出任何 WebDAV 密码或 Token）：`{ provider: "none" | "gist" | "webdav", lastSyncedAt: string | null }`
+
+---
+
+## 九、变更记录
+
+- **2026-12-23（IPA MVP Stage 3）**：全部 31 个运行时 JSON 与数据管线（`scripts/pipeline/lib.mjs`、`sync-feed.mjs`）统一新增 `schemaVersion: 1`、`generatedAt` 及可选 `minAppVersion`；客户端增加非阻塞契约兼容校验（`SUPPORTED_SCHEMA_VERSION = 1`）；记录 `localUpdateNotifyEnabled?: boolean` 与 `nw:hidden-feed:v1` 退役。

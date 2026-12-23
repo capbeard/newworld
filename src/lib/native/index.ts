@@ -23,4 +23,10 @@ export {
 export type { CachedJsonRecord, OfflineBannerState, OfflineReason } from './offlineCache';
 export { getNativeCapabilities, isNativeApp, isNativeIos } from './platform';
 export type { NativeCapabilities } from './platform';
+export {
+  SHARE_IMPORT_EVENT,
+  extractImportSourceUrl,
+  initShareImportListener
+} from './shareImport';
+export type { ShareImportPayload } from './shareImport';
 export { syncNativeStatusBar } from './statusBar';

@@ -8,6 +8,7 @@ import {
   fetchTextSafe,
   readJsonSafe,
   stripEmoji,
+  withContractEnvelope,
   writeJsonPretty
 } from './lib.mjs';
 
@@ -710,12 +711,18 @@ async function main() {
       }));
 
     if (isOptional) {
-      await writeJsonPretty(extraPath, {
-        version: 3,
-        updatedAt: nowIso,
-        sourceId: srcCfg.id,
-        items: cleanItems
-      });
+      await writeJsonPretty(
+        extraPath,
+        withContractEnvelope(
+          {
+            version: 3,
+            updatedAt: nowIso,
+            sourceId: srcCfg.id,
+            items: cleanItems
+          },
+          nowIso
+        )
+      );
     } else {
       rawDefaultItems.push(...cleanItems);
     }
@@ -773,18 +780,30 @@ async function main() {
     // Ignore if extraDir does not exist yet
   }
 
-  await writeJsonPretty(feedLatestPath, {
-    version: 3,
-    updatedAt: nowIso,
-    archives: [],
-    items: defaultItems
-  });
+  await writeJsonPretty(
+    feedLatestPath,
+    withContractEnvelope(
+      {
+        version: 3,
+        updatedAt: nowIso,
+        archives: [],
+        items: defaultItems
+      },
+      nowIso
+    )
+  );
 
-  await writeJsonPretty(feedSourcesPath, {
-    version: 3,
-    updatedAt: nowIso,
-    items: sourcesManifest
-  });
+  await writeJsonPretty(
+    feedSourcesPath,
+    withContractEnvelope(
+      {
+        version: 3,
+        updatedAt: nowIso,
+        items: sourcesManifest
+      },
+      nowIso
+    )
+  );
 
   console.log(
     `[sync-feed] wrote ${defaultItems.length} default items (cross-source deduped: ${dedupedCount}) + ${sourcesManifest.filter((s) => s.group === 'optional').length} optional shards (${summaryStats.join(', ')})`
