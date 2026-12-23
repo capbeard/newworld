@@ -482,8 +482,15 @@ const navItems = [
           });
         });
 
-        // 打开网页时自动检测新版本并提示刷新
+        var isNativeShell = Boolean(
+          window.Capacitor &&
+            typeof window.Capacitor.isNativePlatform === 'function' &&
+            window.Capacitor.isNativePlatform()
+        );
+
+        // 打开网页时自动检测新版本并提示刷新（原生 IPA 壳走 Release/LCSign 更新，不弹 Web 刷新条）
         (function checkSiteVersion() {
+          if (isNativeShell) return;
           try {
             var currentVer = (document.body && document.body.getAttribute('data-app-version')) || '';
             var base = (document.body && document.body.getAttribute('data-data-base')) || '/data';
@@ -531,7 +538,7 @@ const navItems = [
         window.addEventListener('storage', syncAppIconFromStorage);
         window.addEventListener('storage', syncUpdatableBadge);
 
-        if ('serviceWorker' in navigator) {
+        if (!isNativeShell && 'serviceWorker' in navigator) {
           var isLocalPreview =
             window.location.hostname === 'localhost' ||
             window.location.hostname === '127.0.0.1';
@@ -555,6 +562,10 @@ const navItems = [
           }
         }
       })();
+    </script>
+    <script>
+      import { initNativeShell } from '@/lib/native';
+      initNativeShell();
     </script>
     {cfBeaconToken && (
       <script

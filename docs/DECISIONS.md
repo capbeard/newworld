@@ -212,3 +212,10 @@
 - UI 美化：浅色模式 `--nw-muted` 加深至 `#525c6e`、`--nw-gold` 加深至 `#a6741b` 提升强光可读性；新增原生 CSS Grid `.nw-collapse` 平滑展开过渡（兼容 `prefers-reduced-motion`）；收藏页待更新卡片增加 `.nw-card-updatable` 3px 暖金左侧强调条。
 - 数据拆离与按需加载：管线 `writeCatalogWithSplitNotes` 保留全量 `ios/android/docker.json` 兼容，同步产出紧凑 `*-index.json`（总首屏 `628.2KB → 278.1KB`，减重 **56%**）与规范化 `*-notes.json` 字典；前端与 `AppLayout.astro` 全局徽章检查全部改拉 `*-index.json`，点击展开卡片时通过 `fetchReleaseNotesForItem` 按需懒加载并内存缓存（并发去重）。
 - SW 缓存升级：`sw.js` 升级 `nw-cache-v34` 预缓存 `*-index.json`，新增 `nw-img-v1` 有限容量（`120` 条 FIFO）跨源图标/头像缓存（纯前端 Cache API，不触碰服务端代理红线）。
+
+## 2026-12-23 (feat/ipa-mvp · 第 1 段)：Capacitor 9 SwiftUI + SPM 脚手架拍板落地
+
+- 路线锁定：按 `docs/IPA-MVP.md` 采用 Capacitor 9（`@capacitor/core` / `ios` / `cli` `^9.2.1`，`app` / `browser` / `status-bar` `^9.0.3`），SwiftUI `@main` 入口 + 纯 SPM 依赖，最低系统版本 **iOS 16.0**，复用现有 Astro `dist/` 双形态运行，禁止分叉前端。
+- 分支与标识：在 `feat/ipa-mvp` 推进，保持 `main` 与线上 PWA 发布完全隔离。Bundle ID 采用 `app.newworld.ios`（签名/LCSign 阶段可自由改写）；`Info.plist` 预留 `LSApplicationQueriesSchemes: [loadcontroller]` 与 `CFBundleURLTypes: [newworld]` 供第 2/3 段接入。
+- 原生桥与零假状态：新增 `src/lib/native/`，`pushNotifications` / `icloudSync` / `appGroup` 均以能力探测结果严格置 `false`、无假入口；原生壳通过 `CapacitorHttp` 拉取线上同源数据并兜底随包 `/data/*` 快照，外链经 `@capacitor/browser`（`SFSafariViewController`）打开，自动同步状态栏前景色，并在 WKWebView 中跳过 Service Worker 注册与 Web 刷新横幅。
+- 互通与图标：备份导入补全恢复 `enabledFeedSources` 与 `appIcon` 确保 PWA/IPA JSON 无损互通；由 `public/icons/icon-1024.png` 生成 18 个不透明 RGB iOS AppIcon PNG；Windows 无 symlink 权限时忽略 `App/CapApp-SPM/symlinks`，由 macOS runner `cap sync ios` 管理。

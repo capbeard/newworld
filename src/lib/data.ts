@@ -21,6 +21,7 @@ import type {
   UseCaseId
 } from '@/types/contract';
 import { classifyAppCategory } from './classify';
+import { isNativeApp, nativeFetchJson } from './native';
 import { sanitizeAvatarSrc, sanitizeHttpsUrl } from './url';
 
 const DEFAULT_SITE_CONFIG: SiteConfig = {
@@ -192,6 +193,9 @@ export async function fetchJsonWithTimeout<T>(
 ): Promise<T> {
   const timeoutMs = opts?.timeoutMs ?? 8000;
   const cleanPath = relativePath.replace(/^\/+/, '');
+  if (isNativeApp()) {
+    return nativeFetchJson<T>(cleanPath, opts);
+  }
   const base = `${getDataBaseUrl()}/${cleanPath}`;
   const url = opts?.bypassCache ? `${base}?t=${Date.now()}` : base;
 

@@ -711,10 +711,14 @@ export function importBackupJson(rawText: string): ImportResult {
     const p = obj.prefs as Partial<UserPrefs>;
     savePrefs({
       theme: p.theme,
+      appIcon: p.appIcon === 'piggy' ? 'piggy' : p.appIcon === 'pro' ? 'pro' : undefined,
       platform: p.platform,
       onboarding: p.onboarding,
       mirror: p.mirror,
       telegramOverride: p.telegramOverride,
+      enabledFeedSources: Array.isArray(p.enabledFeedSources)
+        ? p.enabledFeedSources
+        : undefined,
       botRemindersEnabled: p.botRemindersEnabled
     });
   }

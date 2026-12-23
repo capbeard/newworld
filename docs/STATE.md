@@ -1,32 +1,30 @@
 # STATE — 新世界当前状态
 
-更新：2026-12-20 12:55 +07（Antigravity · v4.3.0 UI 美化与性能优化专项）
+更新：2026-12-23 17:32 +07（Antigravity · IPA MVP 第 1 段脚手架可装，分支 `feat/ipa-mvp`）
 
-- 线上：https://newworld.finn199502.workers.dev（隔离CF账号 Workers Static Assets，不绑主域名）
-- 仓库：capbeard/newworld main（版本 `4.3.0`；`ENABLE_PIPELINE=true` 定时管线已开启，Secrets 已接入）
-- 本轮完成清单（逐项落地 UI 美化与性能优化审计建议）：
-  1. **UI 美化（`src/styles/global.css`）**：
-     - **浅色模式对比度加固**：`--nw-muted` `#6b7280 → #525c6e`、`--nw-gold` `#b8862d → #a6741b`、`--nw-border` `0.08 → 0.105`、`--nw-pill` `0.055 → 0.065`，户外强光下 10–11px 弱色小字更清晰。
-     - **深色模式微调**：`--nw-muted` `#98a2b3 → #9ca6b8`。
-     - **原生平滑展开/收起**：新增 `.nw-collapse`（CSS Grid `0fr ↔ 1fr` + `opacity`）与 `.nw-fade-in`，并兼容 `prefers-reduced-motion: reduce`；已接入 `AppCard`、`DockerCard` 与 `DiscoverFeed` TG 正文展开。
-     - **收藏页暖金强调条**：新增 `.nw-card-updatable`（3px 左侧暖金竖条 + 暖金描边），`AppCard` / `DockerCard` 在 `showDownloadedBanner && hasUpdate` 时自动启用，一扫即定位待更新项。
-  2. **性能优化 1：首屏目录 JSON 拆离 `releaseNotes`（总体积减重 56%）**：
-     - `scripts/pipeline/lib.mjs` 新增 `writeCatalogWithSplitNotes`，照常保留完整 `ios.json` / `android.json` / `docker.json` 兼容，同时产出紧凑索引 `*-index.json` 与独立说明字典 `*-notes.json`（统一补齐 `ios:`/`android:`/`docker:` 前缀）。
-     - 实测减重：
-       - `ios.json` `371.7 KB → ios-index.json 145.2 KB`（**-61%**），`ios-notes.json 187.1 KB`（160 条）
-       - `android.json` `100.4 KB → android-index.json 51.7 KB`（**-49%**），`android-notes.json 34.6 KB`（49 条）
-       - `docker.json` `156.1 KB → docker-index.json 81.2 KB`（**-48%**），`docker-notes.json 60.8 KB`（56 条）
-       - 合计首屏：`628.2 KB → 278.1 KB`（**-56%**）。
-     - `src/lib/data.ts` 优先读取 `*-index.json`（失败回退全量 JSON），新增内存缓存 + 并发去重 `fetchReleaseNotesForItem`（兼容有无平台前缀键名）；`src/layouts/AppLayout.astro` 全局徽章检查同步切换至 `*-index.json`，杜绝首屏误拉完整 `ios.json`。
-     - `src/components/apps/AppCard.tsx` 与 `src/components/selfhost/DockerCard.tsx` 展开时按需懒加载说明并展示轻脉动占位。
-  3. **性能优化 2：Service Worker 预缓存瘦身 + 有限容量图标/头像缓存（`public/sw.js`）**：
-     - 升级 `nw-cache-v34`，预缓存列表改为 `*-index.json`。
-     - 新增 `nw-img-v1` 图片缓存（`MAX_IMG_ENTRIES = 120`，FIFO 淘汰），对 `https:` 且 `destination === 'image'` 的跨源图标/头像做 Cache-First + 后台更新，纯前端无服务端代理，离线亦不破图。
-- 验收：
-  - `npm run build`：55 文件 `0 error / 0 warning / 0 hint`，`15` 页生成成功；`beacon.min.js === 1`；零 emoji；零 `iosawj`。
-  - 390×844 深色 + 浅色 + Network 真机复验：
-    - `/apps` 首载仅请求 `ios-index.json`，**未请求** `ios.json` 与 `ios-notes.json`；点击展开 `GestaltX` 按需拉取 `ios-notes.json`，`.nw-collapse[data-open="true"]`，官方简体中文说明完整渲染（`构建号 11140102`、`应用音频库`、`配对与设备连接`）。
-    - `/selfhost` 首载仅请求 `docker-index.json`，点击展开 `Watchtower` 按需拉取 `docker-notes.json`，渲染正常。
-    - `/favorites` 浅色模式文字对比度清晰，`GestaltX` 呈现 `.nw-card-updatable` 3px 暖金竖条 + `可更新` 胶囊 + `已下载 v1.0.0 → 最新 v1.1.1`；设置页底部显示 `v4.3.0`。
-    - 全页无横向溢出，控制台 **0 应用报错**。
-- 分工：Antigravity 负责前端与开源管线；Muse 负责线上运维与复验；站长拍板
+- 线上 PWA（不受影响）：https://newworld.finn199502.workers.dev（`main` 分支 `v4.3.0`；`ENABLE_PIPELINE=true` 定时管线已开启）
+- 开发分支：`feat/ipa-mvp`（基于 `main` `28085ea` 切出；按 `docs/IPA-MVP.md` 分四段交付，当前完成 **第 1 段：脚手架可装**）
+- **Capacitor 9 工程基线**：
+  - `@capacitor/core` / `@capacitor/ios` / `@capacitor/cli`：`^9.2.1`
+  - `@capacitor/app` / `@capacitor/browser` / `@capacitor/status-bar`：`^9.0.3`
+  - 入口与依赖：**SwiftUI `@main`**（`ios/App/App/App.swift` + `CapacitorView.swift`，无 `Main.storyboard`）+ **纯 SPM**（`ios/App/CapApp-SPM/Package.swift`，无 CocoaPods / `Podfile`）
+  - 最低 iOS 系统版本：**iOS `16.0`**（`.iOS(.v16)` / `IPHONEOS_DEPLOYMENT_TARGET = 16.0`）
+  - Bundle ID：`app.newworld.ios`（常规默认值，使用显式 App ID 证书或 LCSign 签名时可自由改写）
+  - AppIcon：由现有集装箱+玻璃方块 `public/icons/icon-1024.png` 生成全套 **18 个** 24 位不透明 iOS PNG（含 `1024x1024` 及 iPhone/iPad 各倍率），`Contents.json` 已校验无 BOM
+- 第 1 段完成清单：
+  1. 根目录新增 `capacitor.config.ts`（`webDir: 'dist'`、`contentInset: 'never'`、`StatusBar.overlaysWebView: true`）、`package.json` 新增 `cap:sync`、`public/_headers` 为 `/data/*` 增加 CORS 响应头。
+  2. 生成 `ios/` SwiftUI + SPM 工程：配置 `CFBundleDisplayName` = `新世界`、`LSApplicationQueriesSchemes` 含 `loadcontroller`、`CFBundleURLTypes` 注册 `newworld` scheme；`ios/App/CapApp-SPM/Package.swift` 写入 `@capacitor/ios` / `CapacitorApp` / `CapacitorBrowser` / `CapacitorStatusBar`；`ios/.gitignore` 补充忽略 `App/CapApp-SPM/symlinks`。
+  3. 新增 `src/lib/native/`（`platform.ts` / `http.ts` / `externalLinks.ts` / `statusBar.ts` / `bootstrap.ts` / `index.ts`）：
+     - 能力探测真实反映运行时状态，`pushNotifications` / `icloudSync` / `appGroup` 严格为 `false`，无假入口。
+     - 原生壳通过 `CapacitorHttp.get` 直连线上同源 JSON，断网/超时自动降级随包内置 `/data/*` 快照。
+     - 捕获阶段拦截外部 `http/https` 链接交由系统浏览器（`SFSafariViewController`）打开，放行同源路由及 `loadcontroller://` 等自定义协议。
+     - 状态栏前景色随 `data-theme` 自动切换（深色浅字 / 浅色暗字）。
+  4. 最小侵入接入 `src/lib/data.ts`、`src/layouts/AppLayout.astro`（原生壳跳过 SW 注册与 Web 刷新条）、`src/lib/storage.ts`（`importBackupJson` 补全恢复 `enabledFeedSources` 与 `appIcon`，保障 PWA/IPA 导出导入无损互通）。
+- 已知环境说明（Windows）：
+  - 本机无 macOS Developer Mode symlink 权限，`npx cap add ios` 末步 `update ios` 创建 `symlinks/capacitor-ios` 报 `EPERM`；`cap copy ios` 已通过（`117ms`），SPM `Package.swift` 已按直连相对路径写好，待第 4 段 macOS GitHub Actions runner 实测 `cap sync ios` + `xcodebuild`。
+- 验收结果（第 1 段）：
+  - `npm run build`：`62` 文件 **`0 errors / 0 warnings / 0 hints`**，`15` 页构建成功，`dist/index.html` 中 `beacon.min.js === 1`。
+  - 静态审计：新文件与配置 **`0` emoji、`0` 私有源地址**；`AppIcon/Contents.json` 合法 UTF-8（无 BOM）。
+  - 390×844 PWA 零回归浏览器复验：五页（`/`、`25/78`；`/apps`、`166` 款；`/selfhost`、`59` 款；`/favorites`、`1/1/1`；`/settings`、`v4.3.0`）全部正常、**零横向溢出**、**`0` 应用/原生桥报错**、无假推送/iCloud 入口；备份导出 JSON → 导入恢复校验通过（`已恢复 1 条收藏与 0 个软件源`）。
+- 下一步：**暂停等待站长/Muse 验收第 1 段**，确认后再启动 **第 2 段（离线缓存 + 本地通知 + LCSign 未装回退）**。
+- 分工：Antigravity 负责前端与开源管线/IPA 工程；Muse 负责验收与运维；站长拍板
