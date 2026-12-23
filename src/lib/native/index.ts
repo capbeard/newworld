@@ -9,6 +9,13 @@ export {
 export { getRemoteDataBaseUrl, nativeFetchJson } from './http';
 export { openInLcSignWithFallback } from './lcsign';
 export {
+  IOS_SIGNERS,
+  buildSignerUrl,
+  getSignerById,
+  openInSignerWithFallback
+} from './signers';
+export type { IosSignerDef, OpenSignerOptions } from './signers';
+export {
   checkFavoriteUpdatesAndNotify,
   getLocalNotifySummary,
   initLocalNotifications,

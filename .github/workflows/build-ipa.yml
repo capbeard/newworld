@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Semantic version without v prefix (e.g. 0.1.0)
+        description: Semantic version without v prefix (e.g. 0.2.0)
         type: string
-        default: '0.1.0'
+        default: '0.2.0'
         required: false
   push:
     tags:
@@ -37,17 +37,17 @@ jobs:
             TAG_NAME="${GITHUB_REF_NAME}"
             IPA_VERSION="${TAG_NAME#ipa-v}"
           else
-            RAW="${INPUT_VERSION:-0.1.0}"
+            RAW="${INPUT_VERSION:-0.2.0}"
             RAW="${RAW#ipa-v}"
             RAW="${RAW#v}"
             IPA_VERSION="${RAW}"
             TAG_NAME="ipa-v${IPA_VERSION}"
           fi
           if ! [[ "${IPA_VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
-            echo "::error::Invalid IPA version: ${IPA_VERSION} (expected semver like 0.1.0)"
+            echo "::error::Invalid IPA version: ${IPA_VERSION} (expected semver like 0.2.0)"
             exit 1
           fi
-          IPA_NAME="newworld-v${IPA_VERSION}-unsigned.ipa"
+          IPA_NAME="polaris-v${IPA_VERSION}-unsigned.ipa"
           echo "version=${IPA_VERSION}" >> "${GITHUB_OUTPUT}"
           echo "tag=${TAG_NAME}" >> "${GITHUB_OUTPUT}"
           echo "ipa_name=${IPA_NAME}" >> "${GITHUB_OUTPUT}"
@@ -63,6 +63,8 @@ jobs:
         run: npm ci
 
       - name: Build web assets (Astro)
+        env:
+          POLARIS_APP_VERSION: ${{ steps.meta.outputs.version }}
         run: npm run build
 
       - name: Sync Capacitor iOS (SPM)
@@ -74,7 +76,7 @@ jobs:
           plutil -lint ios/App/ShareExtension/Info.plist
           DISPLAY_NAME=$(/usr/libexec/PlistBuddy -c "Print :CFBundleDisplayName" ios/App/App/Info.plist)
           echo "CFBundleDisplayName=${DISPLAY_NAME}"
-          test "${DISPLAY_NAME}" = "新世界"
+          test "${DISPLAY_NAME}" = "Polaris"
 
       - name: Build unsigned Release app (iphoneos)
         env:
@@ -134,7 +136,7 @@ jobs:
       - name: Upload unsigned IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: newworld-v${{ steps.meta.outputs.version }}-unsigned-ipa
+          name: polaris-v${{ steps.meta.outputs.version }}-unsigned-ipa
           path: build-ipa-out/
           retention-days: 30
 
@@ -152,38 +154,38 @@ jobs:
           cat > build-ipa-out/release-notes.md <<EOF
           ## 版本信息
 
+          - 应用名称：Polaris（跟着北极星，找好应用）
           - 版本号：\`v${IPA_VERSION}\`（Tag：\`${TAG_NAME}\`）
           - 附件：\`${IPA_NAME}\`（未签名 IPA）
           - 文件大小：${SIZE_MB} MB（${SIZE_BYTES} 字节）
           - SHA-256：\`${SHA256}\`
           - 最低系统：iOS 16.0
-          - 技术基线：Capacitor 9 / SwiftUI 入口 / 纯 SPM（复用 PWA 同一套 Astro 前端）
+          - 技术基线：Capacitor 9 / SwiftUI 入口 / 纯 SPM（与 PWA 共用同一套 Astro 前端）
 
-          ## 本次变更（IPA MVP 核心能力）
+          ## 本次变更（Polaris v${IPA_VERSION}）
 
-          - 五页套壳（发现 / 应用 / 私服 / 收藏 / 设置）与线上 PWA 同源同数据，外链走系统浏览器，本地 JSON 备份与 PWA 无损互通。
-          - Network-First 离线缓存（IndexedDB + 随包快照兜底），带缓存时间戳与离线轻提示，恢复联网或切回前台自动刷新。
-          - 本地通知检查收藏更新（不依赖 APNs）：启动 + 每日最多一次后台检查，同版本不重复通知，点击直达收藏待更新筛选，设置页可关闭。
-          - 一键转 LCSign（\`loadcontroller://import\`）支持安装探测，未装时自动复制 \`.ipa\` 直链并提示，同时自动收藏记录版本。
-          - iOS 分享扩展支持从 Safari 等应用分享 AltSource / F-Droid / 新世界 JSON 源链接，预览确认后加入自定义源，坏链接或非法协议仅报人话错误不写坏数据。
-          - 数据契约版本化（\`schemaVersion: 1\`）：缺省兼容、未知字段忽略，遇到更高契约版本仅展示非阻塞更新横幅，绝不白屏。
+          - 品牌升级为 Polaris，口号「跟着北极星，找好应用」，启用北极星浅色/深色双版图标（Xcode 16 Universal 1024x1024 自适应深浅外观；PWA 同步支持）。
+          - 定位聚焦第三方应用发现、收藏与下载：底栏精简为四页（发现 / 应用 / 收藏 / 设置）；私服容器完整保留并收进「设置 -> 进阶 -> 私服容器」。
+          - 修复 iOS 原生壳无扩展名路径回退根首页问题，四底栏、私服进阶入口、本地通知及分享导入全部自动适配 \`/index.html\`。
+          - 转签名工具支持长按切换：短按使用默认工具（默认 LCSign），长按弹出已核验公开 URL Scheme 工具列表（LCSign / Feather / SideStore / AltStore / TrollStore），选择即记住为默认，未装保留复制直链回退。
+          - 镜像下载加速默认开启并自动测速择优（全不可达时自动回退官方直连）；设置页清理为单一开关，移除 Bot 假绑定入口，保留「使用说明」站内弹窗，版本号构建期自动注入真实值。
+          - 发现页缩短种草到收藏路径：卡片支持一键收藏，命中站内目录的应用支持「直达应用」直跳并自动展开详情。
 
           ## 签名与安装方法
 
-          ### 1. LCSign 导入签名
-          1. 在本页 Assets 下载 \`${IPA_NAME}\`（切勿下载 Source code），或通过站长公开 \`ipa-source\` 源直接导入。
-          2. 在 LCSign 中导入你的个人证书 / 描述文件，直接签名并安装。
-          3. 本包为纯未签名产物，已校验不含 \`embedded.mobileprovision\`，签名工具会自动注入描述文件。
+          ### 1. 支持的签名与安装工具
+          - 下载本页 Assets 中的 \`${IPA_NAME}\`（切勿下载 Source code），或通过站长公开 \`ipa-source\` 源导入。
+          - 可使用 **LCSign**、**Feather**、**SideStore**、**AltStore** 或 **TrollStore**（支持版本）直接导入安装；本包为纯未签名产物，已校验不含 \`embedded.mobileprovision\`。
 
           ### 2. Bundle ID 可自由改写
-          - 默认主包 Bundle ID：\`app.newworld.ios\`
+          - 默认主包 Bundle ID：\`app.newworld.ios\`（为保证已有源与链接连续性，本轮保留不改）
           - 默认分享扩展 Bundle ID：\`app.newworld.ios.ShareExtension\`
-          - 若使用显式 App ID 证书或 LCSign 签名，可自由改写主包 Bundle ID（如需保留分享扩展，请保持扩展为 \`<主包ID>.ShareExtension\`）。
-          - 分享扩展已采用 \`newworld://import-source\` URL Scheme 传参，不强依赖 App Group 能力，避免改写 Bundle ID 后导入失效。
+          - 显式 App ID 证书或 LCSign 签名时可自由改写主包 Bundle ID（保留扩展时需保持 \`<主包ID>.ShareExtension\` 同前缀）。
+          - 分享扩展采用 \`newworld://import-source\` URL Scheme 传参，不强依赖 App Group 能力。
 
           ### 3. 移除 Embedded 与扩展说明
           - 若你的证书或免费自签工具不支持签名 App Extension，请在签名工具中移除 \`PlugIns/ShareExtension.appex\` 后仅签主包。
-          - 移除扩展不影响五页浏览、离线缓存、本地通知、一键转 LCSign 与手动添加自定义源等全部核心功能。
+          - 移除扩展不影响四页浏览、离线缓存、本地通知、转签名长按切换与手动添加自定义源等全部核心功能。
           - 如提示存在旧的 Embedded 配置或扩展签名冲突，勾选「移除扩展 / 仅签主应用」或删除 \`embedded.mobileprovision\` 后重新签名即可。
 
           ## 合规与定位说明
@@ -194,7 +196,7 @@ jobs:
 
           if gh release view "${TAG_NAME}" >/dev/null 2>&1; then
             gh release edit "${TAG_NAME}" \
-              --title "新世界 iOS IPA v${IPA_VERSION}" \
+              --title "Polaris iOS IPA v${IPA_VERSION}" \
               --notes-file build-ipa-out/release-notes.md
             gh release upload "${TAG_NAME}" \
               "build-ipa-out/${IPA_NAME}" \
@@ -204,6 +206,6 @@ jobs:
             gh release create "${TAG_NAME}" \
               "build-ipa-out/${IPA_NAME}" \
               "build-ipa-out/${IPA_NAME}.sha256" \
-              --title "新世界 iOS IPA v${IPA_VERSION}" \
+              --title "Polaris iOS IPA v${IPA_VERSION}" \
               --notes-file build-ipa-out/release-notes.md
           fi

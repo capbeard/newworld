@@ -248,3 +248,12 @@
 - 根因：iOS 27.3 / iPhone 17 真机实测 `ipa-v0.1.0` 时，Capacitor 本地静态服务器（`capacitor://localhost`）无 Cloudflare 307 层，对无扩展名路径一律回退根 `index.html`，导致底栏 `/apps`、`/selfhost`、`/favorites`、`/settings` 全部落回发现页。
 - 决定：采用方案 A，不改动 Astro `build.format`。新增 `src/lib/native/internalLinks.ts`（仅 `isNativeApp()` 生效），同源判定基于 `protocol + host`，在冒泡阶段将同源无扩展名非根路径改写为 `<path>/index.html` 并保留 query/hash（保留激活态底栏回顶与 `nw:tab-refresh`）；`notifications.ts`、`shareImport.ts`、`offlineBanner.ts` 统一复用；`AppLayout.astro` 与旧路径重定向页兼容 `/index.html`。
 - 发版：保留 `ipa-v0.1.0` 不覆盖，新建 annotated tag `ipa-v0.1.1` 出新包验证真机底栏与深链跳转。
+
+
+## 2026-12-23 (feat/ipa-mvp · `ipa-v0.2.0`)：Polaris 品牌升级、四底栏、设置清理与多签名工具切换
+
+- 品牌与标识：产品更名为 **Polaris**（口号「跟着北极星，找好应用」），启用浅色/深色双版北极星图标（iOS Xcode 16 Universal 1024×1024 `luminosity: dark`；PWA 随主题与系统自动切换）。仓库名、频道、Bundle ID（`app.newworld.ios`）、`newworld://` Scheme 与 `nw:*` 存储键保持不变，确保旧链接与备份兼容。
+- 定位聚焦与导航：底栏精简为四页（发现 / 应用 / 收藏 / 设置），私服容器完整保留并收进「设置 -> 进阶 -> 私服容器」，原生壳经 `internalLinks.ts` 自动适配 `/selfhost/index.html`。
+- 设置页清理与版本注入：版本号改由构建期 `__APP_VERSION__` 注入（CI 同步 tag），彻底移除 Bot 假绑定入口，引导改名「使用说明」且不自动弹出；镜像加速默认开启并自动测速（全不通透明回退直连），设置页只留单一开关。
+- 多签名工具长按切换：经源码/官方文档核验后接入 LCSign、Feather（`feather://install/<raw https://>` 明文未编码）、SideStore、AltStore、TrollStore（`apple-magnifier://`）；短按直达默认工具，长按切换并记住为默认，未装保留复制直链回退。未核验闭源工具不纳入。
+- 发现页缩短路径：卡片提供一键收藏，命中站内目录的应用支持「直达应用」跳至 `/apps?app=<canonicalId>` 并自动展开详情。

@@ -212,7 +212,7 @@ export async function checkFavoriteUpdatesAndNotify(
       notifications: [
         {
           id: SUMMARY_NOTIFICATION_ID,
-          title: `新世界 · 发现 ${freshItems.length} 款收藏有新版本`,
+          title: `Polaris · 发现 ${freshItems.length} 款收藏有新版本`,
           body: `${preview}${suffix}，点击前往待更新列表`,
           schedule: { at: new Date(Date.now() + 800) },
           extra: { route: '/favorites?filter=updatable' }

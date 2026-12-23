@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>zh_CN</string>
 	<key>CFBundleDisplayName</key>
-	<string>新世界</string>
+	<string>Polaris</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -51,6 +51,10 @@
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>loadcontroller</string>
+		<string>feather</string>
+		<string>sidestore</string>
+		<string>altstore</string>
+		<string>apple-magnifier</string>
 	</array>
 	<key>CFBundleURLTypes</key>
 	<array>

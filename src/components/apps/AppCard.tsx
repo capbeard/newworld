@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Bookmark,
   Copy,
@@ -7,9 +7,18 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { deriveGitHubRepoUrl, fetchReleaseNotesForItem } from '@/lib/data';
-import { openInLcSignWithFallback } from '@/lib/native';
+import {
+  buildSignerUrl,
+  getSignerById,
+  openInSignerWithFallback
+} from '@/lib/native';
 import { applyMirrorUrl, compareVersions } from '@/lib/mirror';
-import { findMatchingFavorite, isAppFavorited, recordDownloadFavorite } from '@/lib/storage';
+import {
+  findMatchingFavorite,
+  isAppFavorited,
+  recordDownloadFavorite,
+  savePrefs
+} from '@/lib/storage';
 import { formatGitHubStars } from '@/lib/format';
 import { formatRelativeTime } from '@/lib/time';
 import { sanitizeHttpsUrl } from '@/lib/url';
@@ -17,10 +26,12 @@ import {
   APP_CATEGORY_META,
   type AppEntry,
   type FavoriteRecord,
+  type IosSignerId,
   type SiteConfig,
   type UserPrefs
 } from '@/types/contract';
 import ReleaseNotesView from '../ReleaseNotesView';
+import SignerPickerModal from './SignerPickerModal';
 
 interface Props {
   app: AppEntry;
@@ -34,6 +45,7 @@ interface Props {
   onToast?: (msg: string) => void;
   nested?: boolean;
   showDownloadedBanner?: boolean;
+  initialExpanded?: boolean;
 }
 
 function formatCompactSize(bytes?: number): string | null {
@@ -75,13 +87,33 @@ export default function AppCard({
   onCopy,
   onToast,
   nested = false,
-  showDownloadedBanner = false
+  showDownloadedBanner = false,
+  initialExpanded = false
 }: Props) {
-  const [expanded, setExpanded] = useState(false);
-  const [hasOpened, setHasOpened] = useState(false);
+  const [expanded, setExpanded] = useState(initialExpanded);
+  const [hasOpened, setHasOpened] = useState(initialExpanded);
   const [lazyNotes, setLazyNotes] = useState<string | undefined>(undefined);
   const [loadingNotes, setLoadingNotes] = useState(false);
   const [iconFailed, setIconFailed] = useState(false);
+  const [showSignerPicker, setShowSignerPicker] = useState(false);
+  const longPressTimerRef = useRef<number | null>(null);
+  const longPressTriggeredRef = useRef(false);
+  const pressStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    if (initialExpanded) {
+      setExpanded(true);
+      setHasOpened(true);
+    }
+  }, [initialExpanded]);
+
+  useEffect(() => {
+    return () => {
+      if (longPressTimerRef.current !== null) {
+        window.clearTimeout(longPressTimerRef.current);
+      }
+    };
+  }, []);
 
   const resolvedNotes = app.releaseNotes || lazyNotes;
 
@@ -131,12 +163,35 @@ export default function AppCard({
   const primaryButtonLabel =
     app.platform === 'android' && !isAndroidApk ? '发布页' : isDirectPackage ? '下载' : '打开';
 
-  const lcSignHref =
+  const activeSigner = getSignerById(prefs.defaultSigner || 'lcsign');
+  const ipaFileName = isIosIpa && mirroredAction
+    ? extractFileNameFromUrl(mirroredAction.originalUrl, app.name, '.ipa')
+    : '';
+  const signerHref =
     isIosIpa && mirroredAction
-      ? `loadcontroller://import?url=${encodeURIComponent(mirroredAction.url)}&name=${encodeURIComponent(
-          extractFileNameFromUrl(mirroredAction.originalUrl, app.name, '.ipa')
-        )}`
+      ? buildSignerUrl(activeSigner.id, mirroredAction.url, ipaFileName)
       : null;
+
+  const cancelLongPress = () => {
+    if (longPressTimerRef.current !== null) {
+      window.clearTimeout(longPressTimerRef.current);
+      longPressTimerRef.current = null;
+    }
+    pressStartRef.current = null;
+  };
+
+  const launchSigner = (signerId: IosSignerId) => {
+    if (!mirroredAction || !isIosIpa) return;
+    handleRecordDownload();
+    void openInSignerWithFallback({
+      signerId,
+      ipaUrl: mirroredAction.url,
+      fileName: ipaFileName,
+      onFallbackCopy: (fallbackUrl, message) => {
+        onCopy(fallbackUrl, message);
+      }
+    });
+  };
 
   const favLookup = { canonicalId: app.canonicalId, name: app.name, url: rawPrimaryUrl };
   const isFav = isAppFavorited(favorites, favLookup);
@@ -441,29 +496,54 @@ export default function AppCard({
           </div>
 
           <div className="shrink-0 flex items-center gap-1.5">
-            {lcSignHref && mirroredAction && (
+            {signerHref && mirroredAction && (
               <a
-                href={lcSignHref}
+                href={signerHref}
+                title="短按直达当前默认签名工具，长按切换"
+                onPointerDown={(e) => {
+                  if (e.button !== 0 && e.pointerType === 'mouse') return;
+                  longPressTriggeredRef.current = false;
+                  pressStartRef.current = { x: e.clientX, y: e.clientY };
+                  cancelLongPress();
+                  longPressTimerRef.current = window.setTimeout(() => {
+                    longPressTimerRef.current = null;
+                    longPressTriggeredRef.current = true;
+                    setShowSignerPicker(true);
+                  }, 450);
+                }}
+                onPointerMove={(e) => {
+                  if (!pressStartRef.current) return;
+                  const dx = Math.abs(e.clientX - pressStartRef.current.x);
+                  const dy = Math.abs(e.clientY - pressStartRef.current.y);
+                  if (dx > 10 || dy > 10) cancelLongPress();
+                }}
+                onPointerUp={cancelLongPress}
+                onPointerCancel={cancelLongPress}
+                onPointerLeave={cancelLongPress}
+                onContextMenu={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  cancelLongPress();
+                  longPressTriggeredRef.current = true;
+                  setShowSignerPicker(true);
+                }}
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
-                  handleRecordDownload();
-                  void openInLcSignWithFallback({
-                    lcSignUrl: lcSignHref,
-                    ipaUrl: mirroredAction.url,
-                    onFallbackCopy: (fallbackUrl, message) => {
-                      onCopy(fallbackUrl, message);
-                    }
-                  });
+                  if (longPressTriggeredRef.current) {
+                    longPressTriggeredRef.current = false;
+                    return;
+                  }
+                  launchSigner(activeSigner.id);
                 }}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium transition-colors select-none touch-manipulation"
                 style={{
                   backgroundColor: nested ? 'var(--nw-card)' : 'var(--nw-surface)',
                   borderColor: 'var(--nw-gold-border)',
                   color: 'var(--nw-gold)'
                 }}
               >
-                <span>转 LCSign</span>
+                <span>转 {activeSigner.shortLabel}</span>
               </a>
             )}
 
@@ -526,6 +606,21 @@ export default function AppCard({
             </div>
           </div>
         </div>
+      )}
+
+      {showSignerPicker && isIosIpa && (
+        <SignerPickerModal
+          activeSignerId={activeSigner.id}
+          appName={app.name}
+          onClose={() => setShowSignerPicker(false)}
+          onSelect={(chosenId) => {
+            savePrefs({ defaultSigner: chosenId });
+            setShowSignerPicker(false);
+            const chosen = getSignerById(chosenId);
+            onToast?.(`已设为默认签名工具：${chosen.name}`);
+            launchSigner(chosenId);
+          }}
+        />
       )}
     </article>
   );

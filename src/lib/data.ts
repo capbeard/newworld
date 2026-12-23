@@ -30,21 +30,22 @@ import {
   saveCachedJson
 } from './native';
 import { sanitizeAvatarSrc, sanitizeHttpsUrl } from './url';
+import { APP_VERSION } from './version';
 
 const DEFAULT_SITE_CONFIG: SiteConfig = {
   version: 3,
-  brandLeft: '新',
-  brandRight: '世界',
-  slogan: '推开门，就是新世界',
+  brandLeft: 'Polaris',
+  brandRight: '',
+  slogan: '跟着北极星，找好应用',
   curatorName: 'capbeard',
-  appVersion: '4.3.0',
+  appVersion: APP_VERSION,
   repoUrl: 'https://github.com/capbeard/newworld',
   telegramChannelUrl: '',
   telegramFeedbackUrl: '',
   telegramGroupUrl: '',
   telegramNote: '待站长确认',
   telegramBotUsername: '',
-  telegramBotNote: '待站长接入 Bot Token 后启用',
+  telegramBotNote: '',
   mirrors: [
     { id: 'ghfast', name: 'GHFast 镜像', prefix: 'https://ghfast.top/' },
     { id: 'ghproxy', name: 'GHProxy 镜像', prefix: 'https://gh-proxy.com/' },
@@ -144,7 +145,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
     }
   ],
   aboutText:
-    '新世界面向小白与折腾爱好者，聚合降噪科技新闻、开源应用直链与可落地私服容器方案。',
+    'Polaris 专注于优质第三方开源应用的发现、收藏与版本追踪，同时在「设置 -> 进阶」中保留自建私服容器索引。',
   termsSummary:
     '本站仅提供公开开源项目索引、资讯摘要与外链跳转，不托管安装包或影视资源本体。',
   privacySummary:
@@ -286,7 +287,7 @@ export function checkContractCompatibility(data: unknown, label: string): void {
       new CustomEvent(SCHEMA_INCOMPATIBLE_EVENT, {
         detail: {
           label,
-          reason: `数据契约已升级至 v${remoteSchema}，建议更新新世界客户端以完整支持。`
+          reason: `数据契约已升级至 v${remoteSchema}，建议更新 Polaris 客户端以完整支持。`
         }
       })
     );
@@ -298,7 +299,7 @@ export function checkContractCompatibility(data: unknown, label: string): void {
       new CustomEvent(SCHEMA_INCOMPATIBLE_EVENT, {
         detail: {
           label,
-          reason: `当前数据建议搭配新世界 v${minAppVersion} 或更高版本使用。`
+          reason: `当前数据建议搭配 Polaris v${minAppVersion} 或更高版本使用。`
         }
       })
     );

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nw-cache-v34';
+const CACHE_NAME = 'nw-cache-v35';
 const IMG_CACHE_NAME = 'nw-img-v1';
 const MAX_IMG_ENTRIES = 120;
 const APP_SHELL = [
@@ -7,13 +7,13 @@ const APP_SHELL = [
   '/selfhost',
   '/favorites',
   '/settings',
-  '/manifest.webmanifest?v=20',
-  '/icons/favicon-32.png?v=20',
-  '/icons/icon-192.png?v=20',
-  '/icons/apple-touch-icon.png?v=20',
-  '/icons/themes/piggy-192.png?v=20',
-  '/icons/themes/piggy-180.png?v=20',
-  '/icons/themes/piggy.svg',
+  '/manifest.webmanifest?v=21',
+  '/icons/favicon-32.png?v=21',
+  '/icons/icon-192.png?v=21',
+  '/icons/apple-touch-icon.png?v=21',
+  '/icons/favicon-light-32.png?v=21',
+  '/icons/icon-light-192.png?v=21',
+  '/icons/icon-light-180.png?v=21',
   '/data/config/site.json',
   '/data/feed/sources.json',
   '/data/feed/latest.json',

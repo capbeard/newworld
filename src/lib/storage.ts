@@ -5,6 +5,7 @@ import {
   type ExportPayloadV3,
   type FavoriteRecord,
   type FavoriteType,
+  type IosSignerId,
   type Platform,
   type ThemeMode,
   type UserPrefs
@@ -75,10 +76,19 @@ function detectInitialPlatform(): Platform {
   return 'ios';
 }
 
+const VALID_IOS_SIGNERS = new Set<IosSignerId>([
+  'lcsign',
+  'feather',
+  'sidestore',
+  'altstore',
+  'trollstore'
+]);
+
 export function getDefaultPrefs(): UserPrefs {
   return {
     theme: 'dark',
     appIcon: 'pro',
+    defaultSigner: 'lcsign',
     platform: 'ios',
     onboarding: {
       appsIos: 'pending',
@@ -86,7 +96,7 @@ export function getDefaultPrefs(): UserPrefs {
       selfhost: 'pending'
     },
     mirror: {
-      enabled: false,
+      enabled: true,
       mode: 'auto',
       activeMirrorId: 'ghfast',
       customPrefix: ''
@@ -95,7 +105,6 @@ export function getDefaultPrefs(): UserPrefs {
       channelUrl: '',
       feedbackUrl: ''
     },
-    botRemindersEnabled: false,
     localUpdateNotifyEnabled: true
   };
 }
@@ -424,6 +433,10 @@ export function getPrefs(): UserPrefs {
   };
 
   const appIcon: AppIconTheme = raw.appIcon === 'piggy' ? 'piggy' : 'pro';
+  const defaultSigner: IosSignerId =
+    typeof raw.defaultSigner === 'string' && VALID_IOS_SIGNERS.has(raw.defaultSigner as IosSignerId)
+      ? (raw.defaultSigner as IosSignerId)
+      : 'lcsign';
   const enabledFeedSources = Array.isArray(raw.enabledFeedSources)
     ? [
         ...new Set(
@@ -438,6 +451,7 @@ export function getPrefs(): UserPrefs {
   return {
     theme,
     appIcon,
+    defaultSigner,
     platform,
     onboarding: {
       appsIos: validOb(obRaw.appsIos),
@@ -461,9 +475,7 @@ export function getPrefs(): UserPrefs {
       ? { enabledFeedSources, feedSourcesVersion: 4 }
       : { feedSourcesVersion: 4 }),
     botRemindersEnabled:
-      typeof raw.botRemindersEnabled === 'boolean'
-        ? raw.botRemindersEnabled
-        : defaults.botRemindersEnabled,
+      typeof raw.botRemindersEnabled === 'boolean' ? raw.botRemindersEnabled : false,
     localUpdateNotifyEnabled:
       typeof raw.localUpdateNotifyEnabled === 'boolean'
         ? raw.localUpdateNotifyEnabled
@@ -717,6 +729,10 @@ export function importBackupJson(rawText: string): ImportResult {
     savePrefs({
       theme: p.theme,
       appIcon: p.appIcon === 'piggy' ? 'piggy' : p.appIcon === 'pro' ? 'pro' : undefined,
+      defaultSigner:
+        typeof p.defaultSigner === 'string' && VALID_IOS_SIGNERS.has(p.defaultSigner as IosSignerId)
+          ? (p.defaultSigner as IosSignerId)
+          : undefined,
       platform: p.platform,
       onboarding: p.onboarding,
       mirror: p.mirror,

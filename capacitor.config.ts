@@ -6,7 +6,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
  */
 const config: CapacitorConfig = {
   appId: 'app.newworld.ios',
-  appName: '新世界',
+  appName: 'Polaris',
   webDir: 'dist',
   ios: {
     contentInset: 'never',

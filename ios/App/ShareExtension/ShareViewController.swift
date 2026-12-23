@@ -31,7 +31,7 @@ final class ShareViewController: UIViewController {
         titleLabel.font = UIFont.systemFont(ofSize: 16, weight: .semibold)
         titleLabel.textColor = UIColor(red: 0.96, green: 0.96, blue: 0.97, alpha: 1.0)
         titleLabel.textAlignment = .center
-        titleLabel.text = "导入软件源到新世界"
+        titleLabel.text = "导入软件源到 Polaris"
         cardView.addSubview(titleLabel)
 
         spinner.translatesAutoresizingMaskIntoConstraints = false
@@ -167,7 +167,7 @@ final class ShareViewController: UIViewController {
             if opened {
                 self.extensionContext?.completeRequest(returningItems: nil, completionHandler: nil)
             } else {
-                self.showError("未能自动打开新世界主应用，请回到应用内「应用 -> 自定义源」手动粘贴该链接。")
+                self.showError("未能自动打开 Polaris 主应用，请回到应用内「应用 -> 自定义源」手动粘贴该链接。")
             }
         }
     }

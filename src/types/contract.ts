@@ -313,10 +313,12 @@ export interface CustomSource {
 export type ThemeMode = 'dark' | 'light' | 'system';
 export type OnboardingStatus = 'pending' | 'done' | 'skipped';
 export type AppIconTheme = 'pro' | 'piggy';
+export type IosSignerId = 'lcsign' | 'feather' | 'sidestore' | 'altstore' | 'trollstore';
 
 export interface UserPrefs {
   theme: ThemeMode;
   appIcon?: AppIconTheme;
+  defaultSigner?: IosSignerId;
   platform: Platform;
   onboarding: {
     appsIos: OnboardingStatus;
@@ -335,7 +337,8 @@ export interface UserPrefs {
   };
   enabledFeedSources?: string[];
   feedSourcesVersion?: number;
-  botRemindersEnabled: boolean;
+  /** 历史兼容字段（Polaris 已移除 Bot 假绑定入口） */
+  botRemindersEnabled?: boolean;
   /** 原生壳本地更新通知开关（仅具备 LocalNotifications 能力时展示） */
   localUpdateNotifyEnabled?: boolean;
 }

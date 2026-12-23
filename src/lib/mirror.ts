@@ -1,5 +1,27 @@
 import type { MirrorSource, SiteConfig, UserPrefs } from '@/types/contract';
+import { getPrefs, savePrefs } from './storage';
 import { isSafeHttpsUrl } from './url';
+
+const MIRROR_BENCH_SESSION_KEY = 'nw:mirror-bench:v1';
+const MIRROR_BENCH_TTL_MS = 30 * 60 * 1000;
+let runtimeFallbackDirect = false;
+let benchInFlight: Promise<MirrorBenchmarkReport | null> | null = null;
+
+export function isMirrorRuntimeFallbackDirect(): boolean {
+  return runtimeFallbackDirect;
+}
+
+export function getMirrorRuntimeLabel(
+  prefs: UserPrefs,
+  config: SiteConfig | null
+): string {
+  if (!prefs.mirror.enabled) return '已关闭 · 官方直连';
+  if (runtimeFallbackDirect) return '全部镜像暂不可用 · 已自动回退直连';
+  const resolved = resolveMirrorConfig(prefs, config);
+  return resolved.enabled && resolved.prefix
+    ? `自动择优 · ${resolved.label}`
+    : '自动择优 · 官方直连';
+}
 
 export interface MirrorProbeResult {
   id: string;
@@ -151,6 +173,76 @@ export async function benchmarkMirrors(
   };
 }
 
+/**
+ * 会话级自动测速（30 分钟节流）：
+ * - 若有可用镜像则静默切换至最快源（保持用户开关开启）；
+ * - 若全部镜像均不可达，则设置运行时回退标记，由 applyMirrorUrl 透明回退官方直连，不关掉用户开关。
+ */
+export async function ensureAutoMirrorSpeedtest(
+  config: SiteConfig | null,
+  force = false
+): Promise<MirrorBenchmarkReport | null> {
+  const mirrors = config?.mirrors || [];
+  if (mirrors.length === 0) return null;
+  const curr = getPrefs();
+  if (!curr.mirror.enabled) return null;
+
+  if (!force && typeof window !== 'undefined' && typeof window.sessionStorage !== 'undefined') {
+    try {
+      const raw = window.sessionStorage.getItem(MIRROR_BENCH_SESSION_KEY);
+      if (raw) {
+        const cached = JSON.parse(raw) as { testedAt?: number; fastestId?: string | null };
+        if (
+          typeof cached.testedAt === 'number' &&
+          Date.now() - cached.testedAt < MIRROR_BENCH_TTL_MS
+        ) {
+          runtimeFallbackDirect = cached.fastestId === null;
+          return null;
+        }
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  if (benchInFlight) return benchInFlight;
+  benchInFlight = benchmarkMirrors(mirrors, 4000)
+    .then((report) => {
+      if (report.fastestId) {
+        runtimeFallbackDirect = false;
+        const latest = getPrefs();
+        if (latest.mirror.enabled && latest.mirror.activeMirrorId !== report.fastestId) {
+          savePrefs({
+            mirror: {
+              ...latest.mirror,
+              mode: 'auto',
+              activeMirrorId: report.fastestId,
+              customPrefix: ''
+            }
+          });
+        }
+      } else {
+        runtimeFallbackDirect = true;
+      }
+      if (typeof window !== 'undefined' && typeof window.sessionStorage !== 'undefined') {
+        try {
+          window.sessionStorage.setItem(
+            MIRROR_BENCH_SESSION_KEY,
+            JSON.stringify({ testedAt: report.testedAt, fastestId: report.fastestId })
+          );
+        } catch {
+          // ignore
+        }
+      }
+      return report;
+    })
+    .finally(() => {
+      benchInFlight = null;
+    });
+
+  return benchInFlight;
+}
+
 /** Rewrite GitHub download links when mirror mode is enabled; keep others untouched. */
 export function applyMirrorUrl(
   rawUrl: string,
@@ -166,7 +258,7 @@ export function applyMirrorUrl(
   const eligible = isGitHubDownloadUrl(rawUrl);
   const resolved = resolveMirrorConfig(prefs, config);
 
-  if (eligible && resolved.enabled && resolved.prefix) {
+  if (eligible && resolved.enabled && resolved.prefix && !runtimeFallbackDirect) {
     return {
       url: `${resolved.prefix}${rawUrl}`,
       originalUrl: rawUrl,

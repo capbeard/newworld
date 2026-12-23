@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import { APP_VERSION } from '@/lib/version';
 import siteConfigJson from '../../public/data/config/site.json';
 
 interface Props {
@@ -11,11 +12,11 @@ interface Props {
 }
 
 const {
-  title = '新世界',
-  description = '推开门，就是新世界。先发现好东西，再照着一步步搭出来。',
+  title = 'Polaris',
+  description = '跟着北极星，找好应用。发现优质第三方开源应用，收藏追踪新版。',
   activeTab,
-  subtitle = '推开门，就是新世界',
-  ogImage = '/icons/icon-512.png?v=20'
+  subtitle = '跟着北极星，找好应用',
+  ogImage = '/icons/icon-512.png?v=21'
 } = Astro.props;
 
 const siteBase = Astro.site || new URL('https://newworld.example.com');
@@ -34,7 +35,6 @@ const dataBaseUrl = String(import.meta.env.PUBLIC_DATA_BASE_URL || '/data').repl
 const navItems = [
   { id: 'discover', label: '发现', href: '/' },
   { id: 'apps', label: '应用', href: '/apps' },
-  { id: 'selfhost', label: '私服', href: '/selfhost' },
   { id: 'favorites', label: '收藏', href: '/favorites' },
   { id: 'settings', label: '设置', href: '/settings' }
 ] as const;
@@ -48,11 +48,11 @@ const navItems = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b0d13" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=20" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=20" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=20" />
-    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/icons/apple-touch-icon.png?v=20" />
-    <link rel="manifest" href="/manifest.webmanifest?v=20" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=21" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=21" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=21" />
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/icons/apple-touch-icon.png?v=21" />
+    <link rel="manifest" href="/manifest.webmanifest?v=21" />
     <link rel="canonical" href={canonicalUrl} />
 
     <meta property="og:type" content="website" />
@@ -78,14 +78,13 @@ const navItems = [
             resolved = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
           }
           document.documentElement.setAttribute('data-theme', resolved);
-          var iconTheme = parsed && parsed.appIcon === 'piggy' ? 'piggy' : 'pro';
           document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="apple-touch-icon-precomposed"]').forEach(function (el) {
             var sizes = el.getAttribute('sizes');
             var rel = el.getAttribute('rel') || '';
-            if (iconTheme === 'piggy') {
-              el.setAttribute('href', rel.indexOf('apple-touch-icon') === 0 ? '/icons/themes/piggy-180.png?v=20' : '/icons/themes/piggy-192.png?v=20');
+            if (resolved === 'light') {
+              el.setAttribute('href', sizes === '32x32' ? '/icons/favicon-light-32.png?v=21' : rel.indexOf('apple-touch-icon') === 0 ? '/icons/icon-light-180.png?v=21' : '/icons/icon-light-192.png?v=21');
             } else {
-              el.setAttribute('href', sizes === '32x32' ? '/icons/favicon-32.png?v=20' : rel.indexOf('apple-touch-icon') === 0 ? '/icons/apple-touch-icon.png?v=20' : '/icons/icon-192.png?v=20');
+              el.setAttribute('href', sizes === '32x32' ? '/icons/favicon-32.png?v=21' : rel.indexOf('apple-touch-icon') === 0 ? '/icons/apple-touch-icon.png?v=21' : '/icons/icon-192.png?v=21');
             }
           });
         } catch (e) {
@@ -94,7 +93,7 @@ const navItems = [
       })();
     </script>
   </head>
-  <body class="min-h-dvh antialiased" data-data-base={dataBaseUrl} data-app-version={siteConfigJson.appVersion}>
+  <body class="min-h-dvh antialiased" data-data-base={dataBaseUrl} data-app-version={APP_VERSION}>
     <div class="relative mx-auto w-full max-w-[480px] min-h-dvh flex flex-col">
       <!-- 顶部微弱门光光晕 -->
       <div
@@ -102,19 +101,19 @@ const navItems = [
         style="background: radial-gradient(ellipse 68% 72% at 50% -18%, var(--nw-gold-soft), transparent 72%);"
       ></div>
 
-      <!-- 顶部简洁品牌栏：图标 + 纯白新 + 暖金世界 + 副标题（含安全区适配） -->
+      <!-- 顶部简洁品牌栏：北极星双版图标 + Polaris + 口号（含安全区适配） -->
       <header class="relative z-10 px-4 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-3">
         <a href="/" class="min-w-0 flex items-center gap-3 focus:outline-none">
           <img
             id="nw-brand-icon"
-            src="/icons/icon-192.png?v=20"
-            alt="新世界图标"
+            src="/icons/icon-192.png?v=21"
+            alt="Polaris 图标"
             class="w-10 h-10 rounded-[11px] border object-cover shrink-0 shadow-sm"
             style="border-color: var(--nw-border); background-color: var(--nw-card);"
           />
           <div class="min-w-0">
-            <div class="text-[24px] font-extrabold tracking-tight leading-none">
-              <span style="color: var(--nw-text);">新</span><span style="color: var(--nw-gold);">世界</span>
+            <div class="text-[24px] font-extrabold tracking-tight leading-none" style="color: var(--nw-text);">
+              Polaris
             </div>
             <p class="text-xs mt-1 truncate" style="color: var(--nw-muted);">{subtitle}</p>
           </div>
@@ -149,7 +148,7 @@ const navItems = [
           class="hidden mb-2.5 rounded-xl border px-3 py-2 text-[11px] items-center justify-between gap-2"
           style="background-color: var(--nw-surface); border-color: var(--nw-border); color: var(--nw-muted);"
         >
-          <span id="nw-schema-banner-text" class="min-w-0 truncate">数据格式已升级，建议更新新世界客户端</span>
+          <span id="nw-schema-banner-text" class="min-w-0 truncate">数据格式已升级，建议更新 Polaris 客户端</span>
         </div>
         <slot />
       </main>
@@ -228,20 +227,22 @@ const navItems = [
         style="background: linear-gradient(to top, var(--nw-bg) 52%, transparent 100%);"
       ></div>
 
-      <!-- 底部五 Tab 悬浮毛玻璃导航（发现 / 应用 / 私服 / 收藏 / 设置） -->
+      <!-- 底部四 Tab 悬浮毛玻璃导航（发现 / 应用 / 收藏 / 设置） -->
       <nav
         aria-label="主导航"
-        class="fixed bottom-[calc(0.5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-30 w-[calc(100%-1.5rem)] max-w-[456px] rounded-[22px] border px-1.5 py-1.5 nw-tabbar grid grid-cols-5 gap-0.5"
+        class="fixed bottom-[calc(0.5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-30 w-[calc(100%-1.5rem)] max-w-[456px] rounded-[22px] border px-1.5 py-1.5 nw-tabbar grid grid-cols-4 gap-0.5"
         style="border-color: var(--nw-border);"
       >
         {
           navItems.map((item) => {
-            const isActive = item.id === activeTab;
+            const isActive =
+              item.id === activeTab || (activeTab === 'selfhost' && item.id === 'settings');
+            const isDirectCurrent = item.id === activeTab;
             return (
               <a
                 id={item.id === 'favorites' ? 'nw-nav-me' : undefined}
                 data-tab-id={item.id}
-                data-active={isActive ? 'true' : 'false'}
+                data-active={isDirectCurrent ? 'true' : 'false'}
                 href={item.href}
                 aria-current={isActive ? 'page' : undefined}
                 class="relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl text-[10.5px] font-medium whitespace-nowrap transition-all active:scale-95"
@@ -262,14 +263,6 @@ const navItems = [
                     <rect x="14" y="3" width="7" height="7" rx="1.5" />
                     <rect x="3" y="14" width="7" height="7" rx="1.5" />
                     <rect x="14" y="14" width="7" height="7" rx="1.5" />
-                  </svg>
-                )}
-                {item.id === 'selfhost' && (
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={isActive ? '2.1' : '1.8'} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2" y="3" width="20" height="8" rx="2" />
-                    <rect x="2" y="13" width="20" height="8" rx="2" />
-                    <line x1="6" y1="7" x2="6.01" y2="7" />
-                    <line x1="6" y1="17" x2="6.01" y2="17" />
                   </svg>
                 )}
                 {item.id === 'favorites' && (
@@ -320,26 +313,24 @@ const navItems = [
 
         function syncAppIconFromStorage() {
           try {
-            var raw = localStorage.getItem('nw:prefs:v3') || localStorage.getItem('nw:prefs:v2');
-            var parsed = raw ? JSON.parse(raw) : null;
-            var iconTheme = parsed && parsed.appIcon === 'piggy' ? 'piggy' : 'pro';
+            var resolved = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
             var brandImg = document.getElementById('nw-brand-icon');
             if (brandImg) {
-              brandImg.setAttribute('src', iconTheme === 'piggy' ? '/icons/themes/piggy-192.png?v=20' : '/icons/icon-192.png?v=20');
+              brandImg.setAttribute('src', resolved === 'light' ? '/icons/icon-light-192.png?v=21' : '/icons/icon-192.png?v=21');
             }
             document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="apple-touch-icon-precomposed"]').forEach(function (el) {
               var sizes = el.getAttribute('sizes');
               var rel = el.getAttribute('rel') || '';
-              if (iconTheme === 'piggy') {
-                el.setAttribute('href', rel.indexOf('apple-touch-icon') === 0 ? '/icons/themes/piggy-180.png?v=20' : '/icons/themes/piggy-192.png?v=20');
+              if (resolved === 'light') {
+                el.setAttribute('href', sizes === '32x32' ? '/icons/favicon-light-32.png?v=21' : rel.indexOf('apple-touch-icon') === 0 ? '/icons/icon-light-180.png?v=21' : '/icons/icon-light-192.png?v=21');
               } else {
                 el.setAttribute(
                   'href',
                   sizes === '32x32'
-                    ? '/icons/favicon-32.png?v=20'
+                    ? '/icons/favicon-32.png?v=21'
                     : rel.indexOf('apple-touch-icon') === 0
-                      ? '/icons/apple-touch-icon.png?v=20'
-                      : '/icons/icon-192.png?v=20'
+                      ? '/icons/apple-touch-icon.png?v=21'
+                      : '/icons/icon-192.png?v=21'
                 );
               }
             });
@@ -575,6 +566,11 @@ const navItems = [
         window.addEventListener('storage', syncThemeFromStorage);
         window.addEventListener('storage', syncAppIconFromStorage);
         window.addEventListener('storage', syncUpdatableBadge);
+        if (window.matchMedia) {
+          var mqLight = window.matchMedia('(prefers-color-scheme: light)');
+          var onSchemeChange = function () { syncThemeFromStorage(); syncAppIconFromStorage(); };
+          if (mqLight.addEventListener) mqLight.addEventListener('change', onSchemeChange);
+        }
 
         if (!isNativeShell && 'serviceWorker' in navigator) {
           var isLocalPreview =
