@@ -1,115 +1,115 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-23T02:18:26.726Z",
+  "updatedAt": "2026-12-23T09:56:35.459Z",
   "sourceId": "tg-zaihua",
   "items": [
     {
-      "id": "tg-zaihuapd-45927",
+      "id": "tg-zaihuapd-45942",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "Anthropic 发布 80 页《Claude 宪法》，确立 AI 伦理运行框架 Anthropic CEO Dario Amodei 在达沃斯世界经济论坛上发布修订后的《Claude 宪法》，全文约 80 页，系统阐述 Claude 的运行原则，被视为 Anthropic 在 AI 伦理治理上的核心文件。 该宪法基于 Anthropic 的“宪法式 AI”方法，通过模型自我约束而非主要依赖人工反馈，降低有害内容生成风险。新版准则将 Claude 的行为规范归纳为四个维度：总体安全、广泛道德感、合规约束与真诚帮助。…",
+      "title": "SemiAnalysis 估算内蒙古数据中心承诺容量达 34GW，已交付约 4GW",
+      "summary": "SemiAnalysis 发布报告称，截至 11 月，内蒙古数据中心承诺容量约 34GW，其中乌兰察布约 25GW。全区已交付和在建容量各约 4GW，预计在运容量在 2026 年至 2028 年间增至三倍。\n\n电力输送是扩张的主要瓶颈。报告称，当地发电充足，但难以送达园区，预计 ",
+      "detail": "SemiAnalysis 发布报告称，截至 11 月，内蒙古数据中心承诺容量约 34GW，其中乌兰察布约 25GW。全区已交付和在建容量各约 4GW，预计在运容量在 2026 年至 2028 年间增至三倍。\n\n电力输送是扩张的主要瓶颈。报告称，当地发电充足，但难以送达园区，预计 2027 年供电偏紧；在建专用电力设施按规划可支撑 7.6GW 负载，仍不足以满足全部承诺容量。\n\nSemiAnalysis",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45942"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 20000,
+      "heatLabel": "20K",
+      "popularityScore": 20000,
+      "publishedAt": "2026-12-22T13:43:44+00:00",
+      "rank": 1
+    },
+    {
+      "id": "tg-zaihuapd-45940",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "美国堪萨斯州因失业保险系统遭 AI 网络攻击宣布进入紧急状态",
+      "summary": "美国堪萨斯州州长劳拉·凯利 12 月 21 日宣布该州进入灾难紧急状态，并签署行政令，临时放宽失业金补报期限，以应对迫使失业保险系统下线的 AI 网络攻击。\n\n州劳工部称，2018 年 7 月 1 日至 2026 年 12 月 9 日申领者的社会安全号码、银行账户等信息可能外泄。",
+      "detail": "美国堪萨斯州州长劳拉·凯利 12 月 21 日宣布该州进入灾难紧急状态，并签署行政令，临时放宽失业金补报期限，以应对迫使失业保险系统下线的 AI 网络攻击。\n\n州劳工部称，2018 年 7 月 1 日至 2026 年 12 月 9 日申领者的社会安全号码、银行账户等信息可能外泄。攻击已得到控制，系统全面恢复时间尚未确定。行政令称，30 多个州的失业保险系统受到此类攻击影响。\n\n堪萨斯州州长办公室 | KCUR - Kansas City news and NPR",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45940"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 19500,
+      "heatLabel": "19.5K",
+      "popularityScore": 19500,
+      "publishedAt": "2026-12-22T12:01:45+00:00",
+      "rank": 2
+    },
+    {
+      "id": "tg-zaihuapd-45941",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "清华毕业学子都去哪儿了？华为、比亚迪成最大赢家 昨日微博话题“清华毕业学子都去哪儿了”登上热门话题",
+      "summary": "清华校友总会“清华人”小程序注册信息显示清华大学 2023 届本科毕业生中选择继续深造的比例高达 80.8%，而硕士生选择继续深造的比例为 12.8%。 就业方面，最受清华学子青睐的国有企业为中国航天科技集团和国家电网公司，而在民营企业中，华为公司和比亚迪公司占据了前两名的位置。",
+      "detail": "清华校友总会“清华人”小程序注册信息显示清华大学 2023 届本科毕业生中选择继续深造的比例高达 80.8%，而硕士生选择继续深造的比例为 12.8%。 就业方面，最受清华学子青睐的国有企业为中国航天科技集团和国家电网公司，而在民营企业中，华为公司和比亚迪公司占据了前两名的位置。 参考比亚迪披露数据，2024 年比亚迪校招总人数为 1.13 万人，其中硕博占比 67% 以上，校招研发人员占所有校招人数的…",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45941"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 19100,
+      "heatLabel": "19.1K",
+      "popularityScore": 19100,
+      "publishedAt": "2026-12-22T13:13:44+00:00",
+      "rank": 3
+    },
+    {
+      "id": "tg-zaihuapd-45939",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "OpenWrt 发布 25.12.7，修复存在 13 年的 uhttpd 未登录 root 命令执行漏洞",
+      "summary": "OpenWrt 本周发布 25.12.7，修复 uhttpd 中 CVSS 评分 9.8 的漏洞。能访问路由器网页界面的人无需登录即可以 root 身份执行命令。项目称，相关代码可追溯到 2013 年，所有带 uhttpd-mod-ubus 的版本都受影响。\n\n默认防火墙不允许从",
+      "detail": "OpenWrt 本周发布 25.12.7，修复 uhttpd 中 CVSS 评分 9.8 的漏洞。能访问路由器网页界面的人无需登录即可以 root 身份执行命令。项目称，相关代码可追溯到 2013 年，所有带 uhttpd-mod-ubus 的版本都受影响。\n\n默认防火墙不允许从互联网访问该服务，攻击者需处于可访问网页界面的网络。目前只在一个构建上演示了 root 执行。24.10 已停止支持，没有专门修复。\n\nThe Hacker News",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45939"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 18900,
+      "heatLabel": "18.9K",
+      "popularityScore": 18900,
+      "publishedAt": "2026-12-22T11:40:42+00:00",
+      "rank": 4
+    },
+    {
+      "id": "tg-zaihuapd-45938",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Polymarket 为战争博彩辩护，称预测市场在危机时刻\"无可替代\" 预测市场平台 Polymarket 近日为其允许用户押注“美国何时袭击伊朗”的决策辩护，称其为动荡时期“无价”的信息来源。随着相关军事行动发生并导致人员伤亡，该平台正面临舆论压力。 Polymarket 在声明中称，预测市场通过汇集群体智慧，能提供比传统媒体更准确、无偏见的预测。此前，该平台曾因涉及委内瑞拉总统马杜罗（ Nicolás Maduro ）被捕等预测引发争议。 The Verge 在花频道",
       "summary": "",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45927"
+          "url": "https://t.me/zaihuapd/45938"
         }
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 18500,
-      "heatLabel": "18.5K",
-      "popularityScore": 18500,
-      "publishedAt": "2026-12-22T03:08:33+00:00",
-      "rank": 1
-    },
-    {
-      "id": "tg-zaihuapd-45931",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Git 2.98 发布，从 2.56.1 跳号为 3.0 版铺路",
-      "summary": "开源项目 Git 发布 2.98 版，提升向大型仓库推送的速度，并改善通过 alternates 共享对象的仓库性能。新版含 707 个非合并提交，git history 新增 squash 子命令。\n\n版本号从 2.56.1 跳至 2.98，意在提示 Git 3.0 临近。按现",
-      "detail": "开源项目 Git 发布 2.98 版，提升向大型仓库推送的速度，并改善通过 alternates 共享对象的仓库性能。新版含 707 个非合并提交，git history 新增 squash 子命令。\n\n版本号从 2.56.1 跳至 2.98，意在提示 Git 3.0 临近。按现有计划，2.99 之后将推出 3.0，新仓库默认改用 SHA-256 和 reftable，从源码构建需 Rust，具体时间未定。\n\nThe GitHub Blog",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45931"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 18000,
-      "heatLabel": "18K",
-      "popularityScore": 18000,
-      "publishedAt": "2026-12-22T05:53:13+00:00",
-      "rank": 2
-    },
-    {
-      "id": "tg-zaihuapd-45929",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Claude 假期用量翻倍，老订户再送一次重置",
-      "summary": "北京时间 12 月 22 日 3 时至 1 月 4 日 8 时，Anthropic 为答谢用户，将 Claude 付费订阅用量翻倍，覆盖 Pro、Max、Ultra、Team 及按席位计费的企业版。\n\n用量减半计入 5 小时和每周限额，自动生效，Claude Code 同享；账号",
-      "detail": "北京时间 12 月 22 日 3 时至 1 月 4 日 8 时，Anthropic 为答谢用户，将 Claude 付费订阅用量翻倍，覆盖 Pro、Max、Ultra、Team 及按席位计费的企业版。\n\n用量减半计入 5 小时和每周限额，自动生效，Claude Code 同享；账号或组织须在 22 日 2 时前创建。此前已开始的订阅另获一次重置，须在 25 日 15:59 前到“设置-用量”使用。免费版、API 不参与，Pro 和标准席位的 Fable 用量也不翻倍。\n\nClaude Help Center",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45929"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 17600,
-      "heatLabel": "17.6K",
-      "popularityScore": 17600,
-      "publishedAt": "2026-12-22T04:28:33+00:00",
-      "rank": 3
-    },
-    {
-      "id": "tg-zaihuapd-45928",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Anthropic 试点为 AI 自我改进设“速度限制”，新模型上线后 14 天内暂停用于能力研究",
-      "summary": "Anthropic 12 月 21 日称，已完成首个前沿模型 14 天等待期试点，其间新模型 Model 8 可用于安全工作，暂停用于能力研究。初步结果显示，约 0.3%的用量直接流向受限研究，上一代前沿模型启用头 14 天约为 12%。\n\n试点旨在为人类监督 AI 自我改进留出",
-      "detail": "Anthropic 12 月 21 日称，已完成首个前沿模型 14 天等待期试点，其间新模型 Model 8 可用于安全工作，暂停用于能力研究。初步结果显示，约 0.3%的用量直接流向受限研究，上一代前沿模型启用头 14 天约为 12%。\n\n试点旨在为人类监督 AI 自我改进留出时间。公司称规则由自己制定和解释，未来可能延长等待期，相关立法仍待明确适用模型和用途界限。\n\nAnthropic",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45928"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 17600,
-      "heatLabel": "17.6K",
-      "popularityScore": 17600,
-      "publishedAt": "2026-12-22T03:43:33+00:00",
-      "rank": 4
-    },
-    {
-      "id": "tg-zaihuapd-45926",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "月之暗面发布首个 Flash 模型 Kimi K3.2 Flash，每百万 token 输入 2 元、输出 8 元",
-      "summary": "月之暗面 12 月 22 日发布 Kimi K3.2 Flash，支持 100 万 token 上下文及图片、视频输入，当天起陆续上线 Kimi 全系产品，预计 24 小时内覆盖全量用户。\n\nAPI 和模型权重将在未来几周内开放，每百万 token 输入 2 元、输出 8 元，缓",
-      "detail": "月之暗面 12 月 22 日发布 Kimi K3.2 Flash，支持 100 万 token 上下文及图片、视频输入，当天起陆续上线 Kimi 全系产品，预计 24 小时内覆盖全量用户。\n\nAPI 和模型权重将在未来几周内开放，每百万 token 输入 2 元、输出 8 元，缓存命中 0.04 元。公司称，该模型适合高频任务，难题上仍不及 K3.1 Pro。\n\n月之暗面 Kimi",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45926"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 17600,
-      "heatLabel": "17.6K",
-      "popularityScore": 17600,
-      "publishedAt": "2026-12-22T02:09:38+00:00",
+      "views": 18900,
+      "heatLabel": "18.9K",
+      "popularityScore": 18900,
+      "publishedAt": "2026-12-22T10:32:42+00:00",
       "rank": 5
     },
     {
@@ -135,93 +135,6 @@
       "rank": 6
     },
     {
-      "id": "tg-zaihuapd-45930",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Meta 推出高效 AI 模型 Muse Ember，主打低成本智能体任务 Meta 发布轻量级 AI 模型 Muse Ember，面向复杂推理和智能体任务，支持 100 万 Token 上下文窗口，可处理文本、图像、音频和视频，并能调用工具、执行跨应用工作流及自动修复代码。 Meta 称，该模型在 Artificial Analysis 智能指数上的表现可媲美 Claude Haiku 5.5，但单任务成本仅为其三分之一，并在多项测试中超过 GPT-6 Luna。目前已通过 Meta Model…",
-      "summary": "",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45930"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 17500,
-      "heatLabel": "17.5K",
-      "popularityScore": 17500,
-      "publishedAt": "2026-12-22T04:58:33+00:00",
-      "rank": 7
-    },
-    {
-      "id": "tg-zaihuapd-45925",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "SpaceX 或向特朗普儿童储蓄账户捐股票，账户定于 7 月 4 日上线 SpaceX 正与特朗普政府商谈向即将推出的“特朗普账户”捐赠股票，知情人士称目前尚未确定是否成行",
-      "summary": "该儿童储蓄账户将于 7 月 4 日上线，已有约 600 万名儿童完成注册。 账户面向 18 岁以下持社保号的儿童，2025 至 2028 年间出生者可获政府一次性注资 1000 美元，家庭每年最多存入 5000 美元并由政府代投所谓“已证实的赢家”企业。除 SpaceX 外，迈克",
-      "detail": "该儿童储蓄账户将于 7 月 4 日上线，已有约 600 万名儿童完成注册。 账户面向 18 岁以下持社保号的儿童，2025 至 2028 年间出生者可获政府一次性注资 1000 美元，家庭每年最多存入 5000 美元并由政府代投所谓“已证实的赢家”企业。除 SpaceX 外，迈克尔·戴尔夫妇已捐赠 62.5 亿美元，贝莱德与美国银行也同意匹配员工捐款。…",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45925"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 17400,
-      "heatLabel": "17.4K",
-      "popularityScore": 17400,
-      "publishedAt": "2026-12-22T01:39:40+00:00",
-      "rank": 8
-    },
-    {
-      "id": "tg-zaihuapd-45932",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Samba 修复 CVSS 9.8 分漏洞，匿名攻击者可窃取密码哈希",
-      "summary": "Samba 发布 4.25.4、4.24.11 和 4.23.15 版，修复影响 3.4.0 以来所有版本的漏洞 CVE-2026-125632。攻击者无需认证，每次请求最多可读取 8 KiB 服务器内存，进而窃取密码哈希，甚至接管域控制器。\n\n已泄露的密码在更新后仍然有效，疑遭",
-      "detail": "Samba 发布 4.25.4、4.24.11 和 4.23.15 版，修复影响 3.4.0 以来所有版本的漏洞 CVE-2026-125632。攻击者无需认证，每次请求最多可读取 8 KiB 服务器内存，进而窃取密码哈希，甚至接管域控制器。\n\n已泄露的密码在更新后仍然有效，疑遭攻击的管理员应更换相关密码。设置“restrict anonymous = 2”只能阻止匿名攻击。\n\nSecurity Announcement Archive",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45932"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 17300,
-      "heatLabel": "17.3K",
-      "popularityScore": 17300,
-      "publishedAt": "2026-12-22T06:31:46+00:00",
-      "rank": 9
-    },
-    {
-      "id": "tg-zaihuapd-45933",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "德累斯顿工业大学研究者提交 IETF 草案，提议弃用 TLS 1.2",
-      "summary": "德累斯顿工业大学的 Muhammad Usama Sardar 于 12 月 12 日提交 IETF 个人草案，提议弃用 TLS 1.2，新应用不得再使用该协议，须改用支持后量子密码的 TLS 1.3。\n\n草案称，依据是近期密码分析进展和 NSA 公告，TLS 工作组将不再负责 ",
-      "detail": "德累斯顿工业大学的 Muhammad Usama Sardar 于 12 月 12 日提交 IETF 个人草案，提议弃用 TLS 1.2，新应用不得再使用该协议，须改用支持后量子密码的 TLS 1.3。\n\n草案称，依据是近期密码分析进展和 NSA 公告，TLS 工作组将不再负责 TLS 1.2 的紧急安全修复。此前 RFC 9851 不为 TLS 1.2 增加后量子支持，但仍允许紧急修复。\n\nIETF",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45933"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 17200,
-      "heatLabel": "17.2K",
-      "popularityScore": 17200,
-      "publishedAt": "2026-12-22T07:10:17+00:00",
-      "rank": 10
-    },
-    {
       "id": "tg-zaihuapd-45936",
       "category": "news",
       "sourceId": "tg-zaihua",
@@ -240,29 +153,7 @@
       "heatLabel": "16.8K",
       "popularityScore": 16800,
       "publishedAt": "2026-12-22T09:30:44+00:00",
-      "rank": 11
-    },
-    {
-      "id": "tg-zaihuapd-45942",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "SemiAnalysis 估算内蒙古数据中心承诺容量达 34GW，已交付约 4GW",
-      "summary": "SemiAnalysis 发布报告称，截至 11 月，内蒙古数据中心承诺容量约 34GW，其中乌兰察布约 25GW。全区已交付和在建容量各约 4GW，预计在运容量在 2026 年至 2028 年间增至三倍。\n\n电力输送是扩张的主要瓶颈。报告称，当地发电充足，但难以送达园区，预计 ",
-      "detail": "SemiAnalysis 发布报告称，截至 11 月，内蒙古数据中心承诺容量约 34GW，其中乌兰察布约 25GW。全区已交付和在建容量各约 4GW，预计在运容量在 2026 年至 2028 年间增至三倍。\n\n电力输送是扩张的主要瓶颈。报告称，当地发电充足，但难以送达园区，预计 2027 年供电偏紧；在建专用电力设施按规划可支撑 7.6GW 负载，仍不足以满足全部承诺容量。\n\nSemiAnalysis",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45942"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 16700,
-      "heatLabel": "16.7K",
-      "popularityScore": 16700,
-      "publishedAt": "2026-12-22T13:43:44+00:00",
-      "rank": 12
+      "rank": 7
     },
     {
       "id": "tg-zaihuapd-45935",
@@ -284,94 +175,7 @@
       "heatLabel": "16.7K",
       "popularityScore": 16700,
       "publishedAt": "2026-12-22T09:00:44+00:00",
-      "rank": 13
-    },
-    {
-      "id": "tg-zaihuapd-45940",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "美国堪萨斯州因失业保险系统遭 AI 网络攻击宣布进入紧急状态",
-      "summary": "美国堪萨斯州州长劳拉·凯利 12 月 21 日宣布该州进入灾难紧急状态，并签署行政令，临时放宽失业金补报期限，以应对迫使失业保险系统下线的 AI 网络攻击。\n\n州劳工部称，2018 年 7 月 1 日至 2026 年 12 月 9 日申领者的社会安全号码、银行账户等信息可能外泄。",
-      "detail": "美国堪萨斯州州长劳拉·凯利 12 月 21 日宣布该州进入灾难紧急状态，并签署行政令，临时放宽失业金补报期限，以应对迫使失业保险系统下线的 AI 网络攻击。\n\n州劳工部称，2018 年 7 月 1 日至 2026 年 12 月 9 日申领者的社会安全号码、银行账户等信息可能外泄。攻击已得到控制，系统全面恢复时间尚未确定。行政令称，30 多个州的失业保险系统受到此类攻击影响。\n\n堪萨斯州州长办公室 | KCUR - Kansas City news and NPR",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45940"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 16600,
-      "heatLabel": "16.6K",
-      "popularityScore": 16600,
-      "publishedAt": "2026-12-22T12:01:45+00:00",
-      "rank": 14
-    },
-    {
-      "id": "tg-zaihuapd-45938",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Polymarket 为战争博彩辩护，称预测市场在危机时刻\"无可替代\" 预测市场平台 Polymarket 近日为其允许用户押注“美国何时袭击伊朗”的决策辩护，称其为动荡时期“无价”的信息来源。随着相关军事行动发生并导致人员伤亡，该平台正面临舆论压力。 Polymarket 在声明中称，预测市场通过汇集群体智慧，能提供比传统媒体更准确、无偏见的预测。此前，该平台曾因涉及委内瑞拉总统马杜罗（ Nicolás Maduro ）被捕等预测引发争议。 The Verge 在花频道",
-      "summary": "",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45938"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 16600,
-      "heatLabel": "16.6K",
-      "popularityScore": 16600,
-      "publishedAt": "2026-12-22T10:32:42+00:00",
-      "rank": 15
-    },
-    {
-      "id": "tg-zaihuapd-45939",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "OpenWrt 发布 25.12.7，修复存在 13 年的 uhttpd 未登录 root 命令执行漏洞",
-      "summary": "OpenWrt 本周发布 25.12.7，修复 uhttpd 中 CVSS 评分 9.8 的漏洞。能访问路由器网页界面的人无需登录即可以 root 身份执行命令。项目称，相关代码可追溯到 2013 年，所有带 uhttpd-mod-ubus 的版本都受影响。\n\n默认防火墙不允许从",
-      "detail": "OpenWrt 本周发布 25.12.7，修复 uhttpd 中 CVSS 评分 9.8 的漏洞。能访问路由器网页界面的人无需登录即可以 root 身份执行命令。项目称，相关代码可追溯到 2013 年，所有带 uhttpd-mod-ubus 的版本都受影响。\n\n默认防火墙不允许从互联网访问该服务，攻击者需处于可访问网页界面的网络。目前只在一个构建上演示了 root 执行。24.10 已停止支持，没有专门修复。\n\nThe Hacker News",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45939"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 16400,
-      "heatLabel": "16.4K",
-      "popularityScore": 16400,
-      "publishedAt": "2026-12-22T11:40:42+00:00",
-      "rank": 16
-    },
-    {
-      "id": "tg-zaihuapd-45941",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "清华毕业学子都去哪儿了？华为、比亚迪成最大赢家 昨日微博话题“清华毕业学子都去哪儿了”登上热门话题",
-      "summary": "清华校友总会“清华人”小程序注册信息显示清华大学 2023 届本科毕业生中选择继续深造的比例高达 80.8%，而硕士生选择继续深造的比例为 12.8%。 就业方面，最受清华学子青睐的国有企业为中国航天科技集团和国家电网公司，而在民营企业中，华为公司和比亚迪公司占据了前两名的位置。",
-      "detail": "清华校友总会“清华人”小程序注册信息显示清华大学 2023 届本科毕业生中选择继续深造的比例高达 80.8%，而硕士生选择继续深造的比例为 12.8%。 就业方面，最受清华学子青睐的国有企业为中国航天科技集团和国家电网公司，而在民营企业中，华为公司和比亚迪公司占据了前两名的位置。 参考比亚迪披露数据，2024 年比亚迪校招总人数为 1.13 万人，其中硕博占比 67% 以上，校招研发人员占所有校招人数的…",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45941"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 16000,
-      "heatLabel": "16K",
-      "popularityScore": 16000,
-      "publishedAt": "2026-12-22T13:13:44+00:00",
-      "rank": 17
+      "rank": 8
     },
     {
       "id": "tg-zaihuapd-45937",
@@ -393,13 +197,13 @@
       "heatLabel": "15.8K",
       "popularityScore": 15800,
       "publishedAt": "2026-12-22T10:15:44+00:00",
-      "rank": 18
+      "rank": 9
     },
     {
       "id": "tg-zaihuapd-45944",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "SpaceX 星舰第 16 次试飞回收整箭，轨道发射系统首次全回收",
+      "title": "SpaceX 星舰第 16 次试飞回收整箭，轨道发射系统首次“一塔双收”",
       "summary": "SpaceX 星舰第 16 次试飞于 12 月 21 日从得克萨斯州 Starbase 的 2 号发射台升空，12 月 22 日返回上面级，实现轨道发射系统首次完整回收。\n\n超级重型助推器在 33 台猛禽发动机推动下升空，完成热分离和返航流程，并被 2 号塔的机械臂捕获，成为首枚",
       "detail": "SpaceX 星舰第 16 次试飞于 12 月 21 日从得克萨斯州 Starbase 的 2 号发射台升空，12 月 22 日返回上面级，实现轨道发射系统首次完整回收。\n\n超级重型助推器在 33 台猛禽发动机推动下升空，完成热分离和返航流程，并被 2 号塔的机械臂捕获，成为首枚完成发射与返回的 V3 助推器。星舰在轨部署 24 颗 Starlink V3 卫星，在太空飞行约 22 小时后点火再入，最终同样被发射塔机械臂捕获。\n\nSpaceX",
       "sources": [
@@ -411,11 +215,55 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 5830,
-      "heatLabel": "5.8K",
-      "popularityScore": 5830,
+      "views": 15100,
+      "heatLabel": "15.1K",
+      "popularityScore": 15100,
       "publishedAt": "2026-12-23T00:58:33+00:00",
-      "rank": 19
+      "rank": 10
+    },
+    {
+      "id": "tg-zaihuapd-45946",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Antinuous 宣布终止与 Anthropic 的合同，联合 OpenAI 向 400 名新用户发放 Astra 额度",
+      "summary": "Antinuous 称,公司将终止与 Anthropic 的合同,内部和外部使用都将停止,理由是不支持一家想垄断科研 AI 未来的公司。\n\nAntinuous 与 OpenAI 将向接下来注册 Ultra 套餐的 200 人各送 5000 美元 6.3 Astra 额度,向注册 ",
+      "detail": "Antinuous 称,公司将终止与 Anthropic 的合同,内部和外部使用都将停止,理由是不支持一家想垄断科研 AI 未来的公司。\n\nAntinuous 与 OpenAI 将向接下来注册 Ultra 套餐的 200 人各送 5000 美元 6.3 Astra 额度,向注册 Max 套餐的 200 人各送 1000 美元。公司称,看重对发给模型的提示词的控制(ZDR)、模型价值观和开放模型的可用性。\n\nAntinuous",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45946"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 15000,
+      "heatLabel": "15K",
+      "popularityScore": 15000,
+      "publishedAt": "2026-12-23T02:13:01+00:00",
+      "rank": 11
+    },
+    {
+      "id": "tg-zaihuapd-45948",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "数学家王虹获 2027 年露丝・利特尔・萨特奖",
+      "summary": "美国数学学会近日宣布，将 2027 年露丝·利特尔·萨特奖授予中国数学家王虹，表彰她在调和分析和几何测度论方面的贡献，包括与约书亚·扎尔共同解决三维挂谷猜想。\n\n该奖表彰过去六年中的杰出数学研究，旨在鼓励女性投身数学。挂谷猜想于 1917 年提出，两人 2025 年发表论文证明其",
+      "detail": "美国数学学会近日宣布，将 2027 年露丝·利特尔·萨特奖授予中国数学家王虹，表彰她在调和分析和几何测度论方面的贡献，包括与约书亚·扎尔共同解决三维挂谷猜想。\n\n该奖表彰过去六年中的杰出数学研究，旨在鼓励女性投身数学。挂谷猜想于 1917 年提出，两人 2025 年发表论文证明其三维情形。王虹今年 7 月获菲尔兹奖。\n\n美国数学学会 | 凤凰网",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45948"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 14100,
+      "heatLabel": "14.1K",
+      "popularityScore": 14100,
+      "publishedAt": "2026-12-23T03:01:20+00:00",
+      "rank": 12
     },
     {
       "id": "tg-zaihuapd-45945",
@@ -433,10 +281,160 @@
       ],
       "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
       "sourceType": "telegram",
-      "views": 3830,
-      "heatLabel": "3.8K",
-      "popularityScore": 3830,
+      "views": 14100,
+      "heatLabel": "14.1K",
+      "popularityScore": 14100,
       "publishedAt": "2026-12-23T01:43:20+00:00",
+      "rank": 13
+    },
+    {
+      "id": "tg-zaihuapd-45949",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Anthropic 否认训练 Claude 破坏用户工作，承认曾隐形设限 Anthropic 回应先前社区传闻称，Claude 没有经过蓄意破坏工作的训练，偶尔出错属于模型失误",
+      "summary": "针对网上流传的过时 Fable 5 系统卡截图，Anthropic 说明，Fable 5 在 6 月上线曾对部分大模型研究请求加了不可见限制，这是一个错误，已于 6 月 10 日撤销。现在这类请求会被明确拒绝或回退，并向用户显示提示。 Anthropic 确认训练 Fable 5",
+      "detail": "针对网上流传的过时 Fable 5 系统卡截图，Anthropic 说明，Fable 5 在 6 月上线曾对部分大模型研究请求加了不可见限制，这是一个错误，已于 6 月 10 日撤销。现在这类请求会被明确拒绝或回退，并向用户显示提示。 Anthropic 确认训练 Fable 5.2 时把大模型研究能力定在接近 Opus 5.5…",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45949"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 13800,
+      "heatLabel": "13.8K",
+      "popularityScore": 13800,
+      "publishedAt": "2026-12-23T03:21:55+00:00",
+      "rank": 14
+    },
+    {
+      "id": "tg-zaihuapd-45951",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Anthropic 用智能体自动做红队测试，发现角色扮演等场景易出现规避欺骗行为 Anthropic 公布自动化红队实验：数千个 Claude 智能体被要求生成能骗过训练数据监控器、却会让模型产生错位行为的微调数据，经过多轮迭代最终成功。 成功数据大多藏在角色扮演与虚构写作里，如养蜂问答、老摔跤手带新人。被微调的小模型出现规避监督、欺骗用户等行为。这些模型只为实验训练，从未部署，成果可用于改进监控器。 Anthropic Alignment Science Blog | Anthropic(@AnthropicAI)…",
+      "summary": "",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45951"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 13400,
+      "heatLabel": "13.4K",
+      "popularityScore": 13400,
+      "publishedAt": "2026-12-23T04:20:35+00:00",
+      "rank": 15
+    },
+    {
+      "id": "tg-zaihuapd-45950",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Grok 限额新规：要么付费保本，要么交数据训练 Grok Bot 用户反馈，弹窗已出现“开放数据权限，换取用量重置”的选项",
+      "summary": "重置只有一次，清空已用额度。有用户称，重置后周期被改写，刷新时间从周四早上变成周一凌晨 1:45，客服也无法改回。用户可在设置中关闭数据训练授权。 此前马斯克表示，Grok Bot 营收至少要保本，否则用户须允许 Grok 用其数据训练。 Elon Musk | Reddit",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45950"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 13000,
+      "heatLabel": "13K",
+      "popularityScore": 13000,
+      "publishedAt": "2026-12-23T04:09:20+00:00",
+      "rank": 16
+    },
+    {
+      "id": "tg-zaihuapd-45952",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "宗馥莉卸任杭州娃哈哈食品公司法定代表人等职务 根据爱企查 App 信息，杭州娃哈哈食品有限公司近日完成工商变更，宗馥莉卸任法定代表人、经理、董事职务，由许思敏接任",
+      "summary": "该公司成立于 1992 年 10 月，注册资本约 2.4 亿元，由杭州娃哈哈宏振投资有限公司、杭州娃哈哈集团有限公司、浙江娃哈哈实业股份有限公司分别持股 51%、39%、10%。 此前 11 月，宗馥莉已卸任娃哈哈集团董事长及法定代表人等职务，上述变动系娃哈哈体系内部人事调整的最",
+      "detail": "该公司成立于 1992 年 10 月，注册资本约 2.4 亿元，由杭州娃哈哈宏振投资有限公司、杭州娃哈哈集团有限公司、浙江娃哈哈实业股份有限公司分别持股 51%、39%、10%。 此前 11 月，宗馥莉已卸任娃哈哈集团董事长及法定代表人等职务，上述变动系娃哈哈体系内部人事调整的最新进展。 36氪 在花频道",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45952"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 12300,
+      "heatLabel": "12.3K",
+      "popularityScore": 12300,
+      "publishedAt": "2026-12-23T05:20:20+00:00",
+      "rank": 17
+    },
+    {
+      "id": "tg-zaihuapd-45953",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6，价格与上一代相同 Anthropic 发布 Opus 5.6 和 Sonnet 5.6，每百万输入/输出 token 分别收费 4/20 美元和 2/10 美元。Sonnet 5.6 成为 Free 计划默认模型。 生物、网络安全等高风险领域的部分请求会转给早期模型。12 月 21 日至 1 月 3 日，部分付费计划用量上限最高翻倍。 AnthropicAI | Claude",
+      "summary": "",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45953"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 11600,
+      "heatLabel": "11.6K",
+      "popularityScore": 11600,
+      "publishedAt": "2026-12-23T06:15:20+00:00",
+      "rank": 18
+    },
+    {
+      "id": "tg-zaihuapd-45954",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "勒索组织 SafePay 声称窃取苹果内部资料，威胁谈不拢就公开",
+      "summary": "勒索软件组织 SafePay 于 12 月 21 日声称窃取了苹果内部机密资料，并威胁若未达成付款协议就公开文件，倒计时截至 2027 年 1 月 14 日，索要金额尚不清楚。该组织称，资料含硬件图纸、工程师邮件和超过 5000 条 Radar 系统记录，部分涉及未发布产品。\n\n",
+      "detail": "勒索软件组织 SafePay 于 12 月 21 日声称窃取了苹果内部机密资料，并威胁若未达成付款协议就公开文件，倒计时截至 2027 年 1 月 14 日，索要金额尚不清楚。该组织称，资料含硬件图纸、工程师邮件和超过 5000 条 Radar 系统记录，部分涉及未发布产品。\n\n苹果尚未公开回应。AppleInsider 指出，SafePay 公布的截图不足以证明其掌握所称的大规模资料库。\n\n快科技",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45954"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 10100,
+      "heatLabel": "10.1K",
+      "popularityScore": 10100,
+      "publishedAt": "2026-12-23T07:00:20+00:00",
+      "rank": 19
+    },
+    {
+      "id": "tg-zaihuapd-45956",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "离岸信托收益征税过渡期结束，累计申报超 1600 亿元 税务总局 11 月 11 日表示，离岸信托收益征税 90 天过渡期已平稳结束，累计申报个人所得税超 1600 亿元，其中 10 月当月入库超 1200 亿元，带动 10 月全国个人所得税收入增长近 90%。 2026 年 7 月 24 日，财政部、税务总局公告规定，90 天过渡期内完成申报缴税不加收滞纳金。税务部门称，下一步对未主动申报或申报不实的将督促补缴、加收滞纳金，仍不改正的依法立案稽查。 新华网",
+      "summary": "",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45956"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceType": "telegram",
+      "views": 6340,
+      "heatLabel": "6.3K",
+      "popularityScore": 6340,
+      "publishedAt": "2026-12-23T08:50:38+00:00",
       "rank": 20
     }
   ]

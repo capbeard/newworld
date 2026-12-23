@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-23T02:18:26.726Z",
+  "updatedAt": "2026-12-23T09:56:35.459Z",
   "items": [
     {
       "id": "rss-appinn",
@@ -12,7 +12,7 @@
       "summary": "发现并分享实用、有趣、小众的软件与效率工具",
       "order": 1,
       "itemCount": 9,
-      "updatedAt": "2026-12-23T02:18:26.726Z"
+      "updatedAt": "2026-12-23T09:56:35.459Z"
     },
     {
       "id": "rss-iplaysoft",
@@ -24,7 +24,7 @@
       "summary": "精选优质正版、开源与跨平台软件推荐",
       "order": 2,
       "itemCount": 20,
-      "updatedAt": "2026-12-23T02:18:26.726Z"
+      "updatedAt": "2026-12-23T09:56:35.459Z"
     },
     {
       "id": "rss-landian",
@@ -36,7 +36,7 @@
       "summary": "系统更新、安全动态与浏览器软件资讯",
       "order": 3,
       "itemCount": 20,
-      "updatedAt": "2026-12-23T02:18:26.726Z"
+      "updatedAt": "2026-12-23T09:56:35.459Z"
     },
     {
       "id": "src-sspai",
@@ -47,8 +47,8 @@
       "kind": "hotrank",
       "summary": "高效工作、软件测评与数字生活热门文章",
       "order": 4,
-      "itemCount": 7,
-      "updatedAt": "2026-12-23T02:18:26.726Z"
+      "itemCount": 9,
+      "updatedAt": "2026-12-23T09:56:35.459Z"
     },
     {
       "id": "src-ithome",
@@ -59,8 +59,8 @@
       "kind": "hotrank",
       "summary": "科技数码与软硬件热点排行榜",
       "order": 6,
-      "itemCount": 11,
-      "updatedAt": "2026-12-23T02:18:26.726Z",
+      "itemCount": 10,
+      "updatedAt": "2026-12-23T09:56:35.459Z",
       "dataUrl": "feed/extra/src-ithome.json"
     },
     {
@@ -73,7 +73,7 @@
       "summary": "消费电子、苹果生态与数码新品速递",
       "order": 7,
       "itemCount": 18,
-      "updatedAt": "2026-12-23T02:18:26.726Z",
+      "updatedAt": "2026-12-23T09:56:35.459Z",
       "dataUrl": "feed/extra/rss-ifanr.json"
     },
     {
@@ -86,7 +86,7 @@
       "summary": "创投与前沿科技快讯热榜",
       "order": 8,
       "itemCount": 20,
-      "updatedAt": "2026-12-23T02:18:26.726Z",
+      "updatedAt": "2026-12-23T09:56:35.459Z",
       "dataUrl": "feed/extra/src-36kr.json"
     },
     {
@@ -99,7 +99,7 @@
       "summary": "开发者热门技术文章与 AI 工程实践",
       "order": 9,
       "itemCount": 20,
-      "updatedAt": "2026-12-23T02:18:26.726Z",
+      "updatedAt": "2026-12-23T09:56:35.459Z",
       "dataUrl": "feed/extra/src-juejin.json"
     },
     {
@@ -111,8 +111,8 @@
       "kind": "hotrank",
       "summary": "开发者热议话题榜（已过滤水帖与求职）",
       "order": 10,
-      "itemCount": 4,
-      "updatedAt": "2026-12-23T02:18:26.726Z",
+      "itemCount": 3,
+      "updatedAt": "2026-12-23T09:56:35.459Z",
       "dataUrl": "feed/extra/src-v2ex-hot.json"
     },
     {
@@ -124,8 +124,8 @@
       "kind": "rss",
       "summary": "开源、安全与硬核科技简讯",
       "order": 11,
-      "itemCount": 17,
-      "updatedAt": "2026-12-23T02:18:26.726Z",
+      "itemCount": 16,
+      "updatedAt": "2026-12-23T09:56:35.459Z",
       "dataUrl": "feed/extra/rss-solidot.json"
     },
     {
@@ -138,7 +138,7 @@
       "summary": "国产与全球开源项目发布资讯",
       "order": 12,
       "itemCount": 20,
-      "updatedAt": "2026-12-23T02:18:26.726Z",
+      "updatedAt": "2026-12-23T09:56:35.459Z",
       "dataUrl": "feed/extra/rss-oschina.json"
     },
     {
@@ -151,7 +151,7 @@
       "summary": "实用软件、效率工具与网站资源频道",
       "order": 13,
       "itemCount": 20,
-      "updatedAt": "2026-12-23T02:18:26.726Z",
+      "updatedAt": "2026-12-23T09:56:35.459Z",
       "dataUrl": "feed/extra/tg-widget.json"
     },
     {
@@ -164,20 +164,20 @@
       "summary": "精选实用软件、AI 工具与 GitHub 开源项目",
       "order": 14,
       "itemCount": 20,
-      "updatedAt": "2026-12-23T02:18:26.726Z",
+      "updatedAt": "2026-12-23T09:56:35.459Z",
       "dataUrl": "feed/extra/tg-jianjiao.json"
     },
     {
       "id": "tg-xsbb",
       "name": "小声逼逼",
       "shortName": "小声逼逼",
-      "avatarUrl": "https://cdn5.telesco.pe/file/MOcfqSsxTgOME7s5JHUcsWbAeYjat5222mzjrrZVph3eZnTfRj_Dz5cIYIAB6II7QBq4TbKqICAInLx5FojCHDVkfI62R31UNN9sGM2H-gTUnDlKLu5Tb1E6wF_SsQGkvcjp_NCGheiFL40NPeVVibkgMZysuRPO1D8VL1Z5HlPemM06G6EIFOinLTnJQpV0_VdH8KvrHtRvijTydWUE4DvdzTFOrZ-sr_SjH52CoFQl348uba-yQeML1jy5TvlE8F9hnfJo426OxPPtw0Gqwyobx-G2949O_zVLXeB7_q43GFytY332OgRUbvhicBZvT8ZytfPRC4Kfx7KqEmfhuw.jpg",
+      "avatarUrl": "https://cdn5.telesco.pe/file/cvU1HoH0UEFWJYLg0WObUBlA2_DHmTv09iqyzpV0ceBWJRuFZOK8o6WBy3-bd4O9txbKOWtuO44_I1OqSn6evUGTRqWm8caKuIinsxVTZ16tE9dA1yH4zxGZBjzX5TUBNYpVykIBURC1eddB90kz-DrZMmDaeQczQnyu93ZXnf_DgTF9_Fm2A1vNwHsFHBJEV-aefbdct1n0ZzN9XpuAgTq4vBUiG1_ZQ_gowyFqvBMqJ2tzrCgreT9jS4xnQXvmkT7WTN1g3UdRwoRsAkMmjXoed95-6AKlFwGkopAqWUifQEJDehPM6NVv4WctMbzv9MeGWmEJuzkNFiCmD0PyzQ.jpg",
       "group": "optional",
       "kind": "telegram",
       "summary": "AppleTV / iOS / Mac 挖宝与数码玩机频道",
       "order": 15,
       "itemCount": 9,
-      "updatedAt": "2026-12-23T02:18:26.726Z",
+      "updatedAt": "2026-12-23T09:56:35.459Z",
       "dataUrl": "feed/extra/tg-xsbb.json"
     },
     {
@@ -190,7 +190,7 @@
       "summary": "Telegram 科技、AI 与互联网前沿快讯频道",
       "order": 16,
       "itemCount": 20,
-      "updatedAt": "2026-12-23T02:18:26.726Z",
+      "updatedAt": "2026-12-23T09:56:35.459Z",
       "dataUrl": "feed/extra/tg-zaihua.json"
     }
   ]

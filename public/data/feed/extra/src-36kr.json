@@ -1,387 +1,387 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-23T02:18:26.726Z",
+  "updatedAt": "2026-12-23T09:56:35.459Z",
   "sourceId": "src-36kr",
   "items": [
     {
-      "id": "src-36kr-a924b98e08c9",
+      "id": "src-36kr-3ad72cd39bf5",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 1,
-      "title": "中国信通院联合发布《信息光子技术发展与应用研究报告（2026年）》",
+      "title": "三星、SK海力士据报将内存芯片长期供货协议延长至7年，客户锁定供应至2033年",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4124148240945156?f=rss"
+          "url": "https://36kr.com/newsflashes/4124599659303175?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 3100,
-      "publishedAt": "2026-12-23T02:18:31.244Z"
+      "publishedAt": "2026-12-23T09:56:41.113Z"
     },
     {
-      "id": "src-36kr-b1d13f174440",
+      "id": "src-36kr-c46a78edbc95",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 2,
-      "title": "今年以来水上交通运输多项指标稳步增长，2.7亿人次旅客出行出游",
+      "title": "康华生物：拟5000万元—1亿元回购公司股份",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4124111262388485?f=rss"
+          "url": "https://36kr.com/newsflashes/4124598199226632?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 3000,
-      "publishedAt": "2026-12-23T02:18:31.244Z"
+      "publishedAt": "2026-12-23T09:56:41.113Z"
     },
     {
-      "id": "src-36kr-7bef0efd9402",
+      "id": "src-36kr-646b94e6a0f3",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 3,
-      "title": "商务部：1-11月消费品以旧换新带动相关商品销售超2.2万亿元，惠及超2.8亿人次",
+      "title": "ST海龙：董事长12月23日增持公司股份50万股",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4124142546505732?f=rss"
+          "url": "https://36kr.com/newsflashes/4124594794680327?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 2900,
-      "publishedAt": "2026-12-23T02:18:31.244Z"
+      "publishedAt": "2026-12-23T09:56:41.113Z"
     },
     {
-      "id": "src-36kr-ce94ac54d7f1",
+      "id": "src-36kr-94dd2440db19",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 4,
-      "title": "商务部：1-11月智能助行外骨骼、智能穿戴网上零售额分别增长281.4%和14.5%",
+      "title": "三星电子2027年营业利润目标约580万亿韩元，较今年预期增长逾五成",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4124141660049412?f=rss"
+          "url": "https://36kr.com/newsflashes/4124584263536641?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 2800,
-      "publishedAt": "2026-12-23T02:18:31.244Z"
+      "publishedAt": "2026-12-23T09:56:41.113Z"
     },
     {
-      "id": "src-36kr-aa1c3cebe6da",
+      "id": "src-36kr-cf91aa1b0499",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 5,
-      "title": "A股三大指数开盘涨跌不一，餐饮旅游板块领跌",
+      "title": "万泰生物：四价肠道病毒灭活疫苗临床试验申请获受理",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4124137652932871?f=rss"
+          "url": "https://36kr.com/newsflashes/4124583464046848?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 2700,
-      "publishedAt": "2026-12-23T02:18:31.244Z"
+      "publishedAt": "2026-12-23T09:56:41.113Z"
     },
     {
-      "id": "src-36kr-bbac89698658",
+      "id": "src-36kr-6da4072e9244",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 6,
-      "title": "奢当家发布《2026二奢经营报告》：头部300家商户1—11月成交额161亿元",
+      "title": "北方稀土：控股股东拟6亿元—12亿元增持公司股份",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4124134582456585?f=rss"
+          "url": "https://36kr.com/newsflashes/4124579365261315?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 2600,
-      "publishedAt": "2026-12-23T02:18:31.244Z"
+      "publishedAt": "2026-12-23T09:56:41.113Z"
     },
     {
-      "id": "src-36kr-36395325af60",
+      "id": "src-36kr-cd3ec029e249",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 7,
-      "title": "央行今日进行1170亿元人民币隔夜逆回购操作",
+      "title": "德国监管机构批准特斯拉收购EMAG部分资产",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4124132252356867?f=rss"
+          "url": "https://36kr.com/newsflashes/4124574541828105?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 2500,
-      "publishedAt": "2026-12-23T02:18:31.244Z"
+      "publishedAt": "2026-12-23T09:56:41.113Z"
     },
     {
-      "id": "src-36kr-3bcb319f5649",
+      "id": "src-36kr-8c12c22d9595",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 8,
-      "title": "恒指开盘涨0.86%，恒生科技指数涨1.03%",
+      "title": "超图软件：中标印尼船级社约2293.99万元项目",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4124131899166723?f=rss"
+          "url": "https://36kr.com/newsflashes/4124573560066056?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 2400,
-      "publishedAt": "2026-12-23T02:18:31.244Z"
+      "publishedAt": "2026-12-23T09:56:41.113Z"
     },
     {
-      "id": "src-36kr-cefa5b090bca",
+      "id": "src-36kr-ad7ac0593168",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 9,
-      "title": "人民币兑美元中间价报6.7081",
+      "title": "兄弟科技：全资子公司甲磺酸沙非胺原料药上市申请获批",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4124125141061636?f=rss"
+          "url": "https://36kr.com/newsflashes/4124566015611137?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 2300,
-      "publishedAt": "2026-12-23T02:18:31.244Z"
+      "publishedAt": "2026-12-23T09:56:41.113Z"
     },
     {
-      "id": "src-36kr-8d64373081e4",
+      "id": "src-36kr-4086e8705e9b",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 10,
-      "title": "财政部部长助理常军红视频出席2026年第三次金砖国家财政和央行副手会议",
+      "title": "市场监管总局批准发布自测用体外诊断仪器国家标准",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4124116870041861?f=rss"
+          "url": "https://36kr.com/newsflashes/4124563477139463?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 2200,
-      "publishedAt": "2026-12-23T02:18:31.244Z"
+      "publishedAt": "2026-12-23T09:56:41.113Z"
     },
     {
-      "id": "src-36kr-c2ad0ebe2056",
+      "id": "src-36kr-2f5e23890b5d",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 11,
-      "title": "比特币大涨，Anthropic发布研究数字钱包如何抵御量子威胁的报告",
+      "title": "日本计划维持2027年长期及超长期国债的发行规模",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4124070342054148?f=rss"
+          "url": "https://36kr.com/newsflashes/4124560404451588?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 2100,
-      "publishedAt": "2026-12-23T02:18:31.244Z"
+      "publishedAt": "2026-12-23T09:56:41.113Z"
     },
     {
-      "id": "src-36kr-5b94e5d3a23d",
+      "id": "src-36kr-ef3d08cac0b5",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 12,
-      "title": "两部门：有序扩大服务业数字领域开放",
+      "title": "宝马在美召回468辆CE 02摩托车，制动液储液罐及轮胎标签字体过小",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4124105990738182?f=rss"
+          "url": "https://36kr.com/newsflashes/4124548320235520?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 2000,
-      "publishedAt": "2026-12-23T02:18:31.244Z"
+      "publishedAt": "2026-12-23T09:56:41.113Z"
     },
     {
-      "id": "src-36kr-22ab2b2d6c21",
+      "id": "src-36kr-5eccc438fd56",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 13,
-      "title": "两部门：加力支持软件、研发、数据等无形资产投资，加强数字经济创新型企业培育",
+      "title": "36氪AI测评「2026年度AI产品榜单」征集启动",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4124103988793346?f=rss"
+          "url": "https://36kr.com/p/4124458231222281?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 1900,
-      "publishedAt": "2026-12-23T02:18:31.244Z"
+      "publishedAt": "2026-12-23T09:56:41.113Z"
     },
     {
-      "id": "src-36kr-b1eb47a52063",
+      "id": "src-36kr-57f51a49ab70",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 14,
-      "title": "DRAM市场预期扩容，12月以来10只存储芯片概念股获融资净买入超1亿元",
+      "title": "日产汽车正考虑接受丰田投资",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4124062486630402?f=rss"
+          "url": "https://36kr.com/newsflashes/4124547552317697?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 1800,
-      "publishedAt": "2026-12-23T02:18:31.244Z"
+      "publishedAt": "2026-12-23T09:56:41.113Z"
     },
     {
-      "id": "src-36kr-06ffdb6fc2a2",
+      "id": "src-36kr-c8d5d2c8dd05",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 15,
-      "title": "两部门：支持金融机构构建适配服务业轻资产特征的风控模型，开展智能化风控和监测",
+      "title": "通用汽车在美召回309辆汽车，驾驶员安全气囊充气装置存在破裂风险",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4124103232393225?f=rss"
+          "url": "https://36kr.com/newsflashes/4124546309935111?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 1700,
-      "publishedAt": "2026-12-23T02:18:31.244Z"
+      "publishedAt": "2026-12-23T09:56:41.113Z"
     },
     {
-      "id": "src-36kr-b87a31bbe695",
+      "id": "src-36kr-f6ee43d9e461",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 16,
-      "title": "两部门：开展数据赋能服务业扩能提质行动",
+      "title": "日产汽车已与丰田汽车就发动机合作事宜展开谈判",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4124102331470089?f=rss"
+          "url": "https://36kr.com/newsflashes/4124545913212936?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 1600,
-      "publishedAt": "2026-12-23T02:18:31.244Z"
+      "publishedAt": "2026-12-23T09:56:41.113Z"
     },
     {
-      "id": "src-36kr-9d7048403ddb",
+      "id": "src-36kr-da63c7518472",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 17,
-      "title": "澳大利亚伍德赛德125亿美元的斯卡伯勒项目首批液化天然气顺利发运",
+      "title": "现代汽车在美召回约1.48万辆汽车，后悬架控制臂存在断裂风险",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4124060329267461?f=rss"
+          "url": "https://36kr.com/newsflashes/4124540377305089?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 1500,
-      "publishedAt": "2026-12-23T02:18:31.244Z"
+      "publishedAt": "2026-12-23T09:56:41.113Z"
     },
     {
-      "id": "src-36kr-b052e77a8703",
+      "id": "src-36kr-d0e8384fa246",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 18,
-      "title": "两市融资余额减少85.67亿元",
+      "title": "丰田在美召回约12.24万辆混合动力汽车，发动机轴承故障或导致车辆熄火",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4124096194383878?f=rss"
+          "url": "https://36kr.com/newsflashes/4124540047364361?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 1400,
-      "publishedAt": "2026-12-23T02:18:31.244Z"
+      "publishedAt": "2026-12-23T09:56:41.113Z"
     },
     {
-      "id": "src-36kr-884ecb5e8f58",
+      "id": "src-36kr-5b571e1ea6ca",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 19,
-      "title": "天锐星通启动上市辅导",
+      "title": "恒指收涨1.63%，恒生科技指数涨1.32%",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4124092765114373?f=rss"
+          "url": "https://36kr.com/newsflashes/4124532227608585?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 1300,
-      "publishedAt": "2026-12-23T02:18:31.244Z"
+      "publishedAt": "2026-12-23T09:56:41.113Z"
     },
     {
-      "id": "src-36kr-5ff1ba2d9c69",
+      "id": "src-36kr-b5d8949aa180",
       "category": "news",
       "sourceId": "src-36kr",
       "rank": 20,
-      "title": "美国银行CEO称该行每季度用于防御网络攻击的支出比两个季度前多出2亿美元",
+      "title": "荷兰零售集团Ahold Delhaize宣布启动10亿欧元股票回购计划",
       "summary": "",
       "sources": [
         {
           "id": "src-36kr",
           "name": "36氪",
-          "url": "https://36kr.com/newsflashes/4124058104107016?f=rss"
+          "url": "https://36kr.com/newsflashes/4124520076316933?f=rss"
         }
       ],
       "sourceAvatar": "/icons/sources/36kr.svg",
       "sourceType": "hotrank",
       "popularityScore": 1200,
-      "publishedAt": "2026-12-23T02:18:31.244Z"
+      "publishedAt": "2026-12-23T09:56:41.113Z"
     }
   ]
 }
