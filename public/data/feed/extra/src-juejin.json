@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-23T09:56:35.459Z",
+  "updatedAt": "2026-12-23T17:16:13.908Z",
   "sourceId": "src-juejin",
   "items": [
     {
@@ -19,9 +19,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "1.1K 热度",
-      "popularityScore": 1053,
-      "publishedAt": "2026-12-23T09:56:41.338Z"
+      "heatLabel": "1.2K 热度",
+      "popularityScore": 1197,
+      "publishedAt": "2026-12-23T17:16:20.448Z"
     },
     {
       "id": "src-juejin-a98d4fbcee16",
@@ -39,9 +39,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "765 热度",
-      "popularityScore": 765,
-      "publishedAt": "2026-12-23T09:56:41.338Z"
+      "heatLabel": "801 热度",
+      "popularityScore": 801,
+      "publishedAt": "2026-12-23T17:16:20.448Z"
     },
     {
       "id": "src-juejin-e8e7251f6c2a",
@@ -59,9 +59,9 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "648 热度",
-      "popularityScore": 648,
-      "publishedAt": "2026-12-23T09:56:41.338Z"
+      "heatLabel": "720 热度",
+      "popularityScore": 720,
+      "publishedAt": "2026-12-23T17:16:20.448Z"
     },
     {
       "id": "src-juejin-9b05a47a654b",
@@ -79,35 +79,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "567 热度",
-      "popularityScore": 567,
-      "publishedAt": "2026-12-23T09:56:41.338Z"
-    },
-    {
-      "id": "src-juejin-227e66d0690f",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 5,
-      "title": "Claude Code 连发两大工程升级：Skills over MCP 正式版与 /eval-builder 评测闭环拆解",
-      "summary": "作者 ZzT",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7720948298132504614"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "522 热度",
-      "popularityScore": 522,
-      "publishedAt": "2026-12-23T09:56:41.338Z"
+      "heatLabel": "648 热度",
+      "popularityScore": 648,
+      "publishedAt": "2026-12-23T17:16:20.448Z"
     },
     {
       "id": "src-juejin-eadf56a267d5",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 6,
+      "rank": 5,
       "title": "Kimi K3.2 Flash 发布：首款 Flash 模型，把 1M 上下文做到 2 元/百万 token",
       "summary": "作者 Cosolar",
       "sources": [
@@ -119,35 +99,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "459 热度",
-      "popularityScore": 459,
-      "publishedAt": "2026-12-23T09:56:41.338Z"
-    },
-    {
-      "id": "src-juejin-a049ed50064c",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 7,
-      "title": "Dart 4 破坏性变更清单与迁移指南",
-      "summary": "作者 LinXunFeng",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7721019134922653711"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "333 热度",
-      "popularityScore": 333,
-      "publishedAt": "2026-12-23T09:56:41.338Z"
+      "heatLabel": "513 热度",
+      "popularityScore": 513,
+      "publishedAt": "2026-12-23T17:16:20.448Z"
     },
     {
       "id": "src-juejin-5c5b8b2891c3",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 8,
+      "rank": 6,
       "title": "一个前端工程师的 Java 后端学习之旅",
       "summary": "作者 Lsx_",
       "sources": [
@@ -159,35 +119,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "306 热度",
-      "popularityScore": 306,
-      "publishedAt": "2026-12-23T09:56:41.338Z"
-    },
-    {
-      "id": "src-juejin-4c57f7c453e2",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 9,
-      "title": "从零设计一个AI漫剧生产平台：96个页面背后的技术思考",
-      "summary": "作者 雨中飘荡的记忆",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7720834968252284928"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "306 热度",
-      "popularityScore": 306,
-      "publishedAt": "2026-12-23T09:56:41.338Z"
+      "heatLabel": "360 热度",
+      "popularityScore": 360,
+      "publishedAt": "2026-12-23T17:16:20.448Z"
     },
     {
       "id": "src-juejin-fc29ad30c3f9",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 10,
+      "rank": 7,
       "title": "浅析大模型推理十二篇之 AI Accelerator：模型为什么能跑得快，也为什么会卡住？",
       "summary": "作者 周末程序猿",
       "sources": [
@@ -199,15 +139,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "306 热度",
-      "popularityScore": 306,
-      "publishedAt": "2026-12-23T09:56:41.338Z"
+      "heatLabel": "324 热度",
+      "popularityScore": 324,
+      "publishedAt": "2026-12-23T17:16:20.448Z"
     },
     {
       "id": "src-juejin-ce0cbdf75749",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 11,
+      "rank": 8,
       "title": "我把项目里的 `v-if=\"role === 'admin'\"` 全删了：中后台权限系统，别让 AI 给你写成一锅粥",
       "summary": "作者 涛涛ing",
       "sources": [
@@ -219,15 +159,35 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "270 热度",
-      "popularityScore": 270,
-      "publishedAt": "2026-12-23T09:56:41.338Z"
+      "heatLabel": "297 热度",
+      "popularityScore": 297,
+      "publishedAt": "2026-12-23T17:16:20.448Z"
+    },
+    {
+      "id": "src-juejin-162a478b4776",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 9,
+      "title": "为什么大厂前端出来，在小公司反而干不下去？",
+      "summary": "作者 ErpanOmer",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7722305708806176806"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "297 热度",
+      "popularityScore": 297,
+      "publishedAt": "2026-12-23T17:16:20.448Z"
     },
     {
       "id": "src-juejin-65b791198881",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 12,
+      "rank": 10,
       "title": "Orca 已经把“AI 代理”做成了开源控制台",
       "summary": "作者 Sailing",
       "sources": [
@@ -239,15 +199,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "261 热度",
-      "popularityScore": 261,
-      "publishedAt": "2026-12-23T09:56:41.338Z"
+      "heatLabel": "288 热度",
+      "popularityScore": 288,
+      "publishedAt": "2026-12-23T17:16:20.448Z"
     },
     {
       "id": "src-juejin-467ef9a8a8c3",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 13,
+      "rank": 11,
       "title": "Android CLI 又更新了！40+ skills、77% 提速、自操作UI",
       "summary": "作者 Carson带你学Android",
       "sources": [
@@ -259,55 +219,15 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "261 热度",
-      "popularityScore": 261,
-      "publishedAt": "2026-12-23T09:56:41.338Z"
-    },
-    {
-      "id": "src-juejin-6931b0d6dbdd",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 14,
-      "title": "Kotlin 2.5.0 新特性实战：几个值得关注的语言变化",
-      "summary": "作者 潜龙勿用之化骨龙",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7720858163885932607"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "234 热度",
-      "popularityScore": 234,
-      "publishedAt": "2026-12-23T09:56:41.338Z"
-    },
-    {
-      "id": "src-juejin-27217226a06d",
-      "category": "news",
-      "sourceId": "src-juejin",
-      "rank": 15,
-      "title": "Rattle 与 MoonBit，谁才是 Rust 的替代者？",
-      "summary": "作者 前端之虎陈随易",
-      "sources": [
-        {
-          "id": "src-juejin",
-          "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7721788891703656475"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/juejin.svg",
-      "sourceType": "hotrank",
-      "heatLabel": "225 热度",
-      "popularityScore": 225,
-      "publishedAt": "2026-12-23T09:56:41.338Z"
+      "heatLabel": "279 热度",
+      "popularityScore": 279,
+      "publishedAt": "2026-12-23T17:16:20.448Z"
     },
     {
       "id": "src-juejin-01bbe1ea3240",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 16,
+      "rank": 12,
       "title": "Rust 又出了一个跨平台 GUI 框架，基于 Skia",
       "summary": "作者 RockByte",
       "sources": [
@@ -319,15 +239,75 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
+      "heatLabel": "252 热度",
+      "popularityScore": 252,
+      "publishedAt": "2026-12-23T17:16:20.448Z"
+    },
+    {
+      "id": "src-juejin-27217226a06d",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 13,
+      "title": "Rattle 与 MoonBit，谁才是 Rust 的替代者？",
+      "summary": "作者 前端之虎陈随易",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7721788891703656475"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "243 热度",
+      "popularityScore": 243,
+      "publishedAt": "2026-12-23T17:16:20.448Z"
+    },
+    {
+      "id": "src-juejin-fa173d079d61",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 14,
+      "title": "我用 Tiptap 做了一款万能排版编辑器",
+      "summary": "作者 Moment",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7721932225416773641"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "234 热度",
+      "popularityScore": 234,
+      "publishedAt": "2026-12-23T17:16:20.448Z"
+    },
+    {
+      "id": "src-juejin-4ca3fcecb97c",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 15,
+      "title": "GPT-Ada 再次论证了大睡理论的合理性",
+      "summary": "作者 陈大鱼头",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7722023331121135656"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
       "heatLabel": "225 热度",
       "popularityScore": 225,
-      "publishedAt": "2026-12-23T09:56:41.338Z"
+      "publishedAt": "2026-12-23T17:16:20.448Z"
     },
     {
       "id": "src-juejin-9966dfa550e5",
       "category": "news",
       "sourceId": "src-juejin",
-      "rank": 17,
+      "rank": 16,
       "title": "2026 JueJinXLab 年度大会将于 12 月 26 日在深圳举行，四大分会场议程公布",
       "summary": "作者 XCaptain",
       "sources": [
@@ -339,9 +319,29 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "198 热度",
-      "popularityScore": 198,
-      "publishedAt": "2026-12-23T09:56:41.338Z"
+      "heatLabel": "225 热度",
+      "popularityScore": 225,
+      "publishedAt": "2026-12-23T17:16:20.448Z"
+    },
+    {
+      "id": "src-juejin-90cec4378a9e",
+      "category": "news",
+      "sourceId": "src-juejin",
+      "rank": 17,
+      "title": "写给 Captain 的一封信",
+      "summary": "作者 XCaptain",
+      "sources": [
+        {
+          "id": "src-juejin",
+          "name": "稀土掘金",
+          "url": "https://juejin.cn/post/7722332039302709284"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/juejin.svg",
+      "sourceType": "hotrank",
+      "heatLabel": "216 热度",
+      "popularityScore": 216,
+      "publishedAt": "2026-12-23T17:16:20.448Z"
     },
     {
       "id": "src-juejin-078c848e97c1",
@@ -359,49 +359,49 @@
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "189 热度",
-      "popularityScore": 189,
-      "publishedAt": "2026-12-23T09:56:41.338Z"
+      "heatLabel": "216 热度",
+      "popularityScore": 216,
+      "publishedAt": "2026-12-23T17:16:20.448Z"
     },
     {
-      "id": "src-juejin-fa173d079d61",
+      "id": "src-juejin-058ec7281bbb",
       "category": "news",
       "sourceId": "src-juejin",
       "rank": 19,
-      "title": "我用 Tiptap 做了一款万能排版编辑器",
-      "summary": "作者 Moment",
+      "title": "操，GPT给我骂爽了",
+      "summary": "作者 小帅不太帅",
       "sources": [
         {
           "id": "src-juejin",
           "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7721932225416773641"
+          "url": "https://juejin.cn/post/7722015328831225871"
         }
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "189 热度",
-      "popularityScore": 189,
-      "publishedAt": "2026-12-23T09:56:41.338Z"
+      "heatLabel": "207 热度",
+      "popularityScore": 207,
+      "publishedAt": "2026-12-23T17:16:20.448Z"
     },
     {
-      "id": "src-juejin-7c3f84f82add",
+      "id": "src-juejin-92bff5df144a",
       "category": "news",
       "sourceId": "src-juejin",
       "rank": 20,
-      "title": "我只想改个UI样式，不想先替 AI 找半天代码。装上我这个插件实现你的梦想",
-      "summary": "作者 寅时码",
+      "title": "人类不再逐行看代码，拿什么验收：从 Rattle 看黑灯软件工厂的信任基线",
+      "summary": "作者 Cosolar",
       "sources": [
         {
           "id": "src-juejin",
           "name": "稀土掘金",
-          "url": "https://juejin.cn/post/7721604146080006187"
+          "url": "https://juejin.cn/post/7721232857575161892"
         }
       ],
       "sourceAvatar": "/icons/sources/juejin.svg",
       "sourceType": "hotrank",
-      "heatLabel": "189 热度",
-      "popularityScore": 189,
-      "publishedAt": "2026-12-23T09:56:41.338Z"
+      "heatLabel": "207 热度",
+      "popularityScore": 207,
+      "publishedAt": "2026-12-23T17:16:20.448Z"
     }
   ]
 }

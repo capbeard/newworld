@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-23T09:56:35.459Z",
+  "updatedAt": "2026-12-23T17:16:13.908Z",
   "sourceId": "tg-zaihua",
   "items": [
     {
@@ -17,35 +17,13 @@
           "url": "https://t.me/zaihuapd/45942"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/o_QObp5pZIamrwafp2wRXtGEHFi7etHfeBTvTaSEqQMkvrhh49pc7GxYkB_sakpCCgyFnutla6RyXv4M6mdiqwG52hFY6A6l5Zzeboosv7Y2U4Ek5uK5qSYwMz2pcShTEVOjRlyjm9Dp5IEhKgIEI8uPD6GbtlHWrgXxt8gvHgPbgDOxFKlXPckHnQSzGfQQUqjm_p8G4eMQla5Bz5uUHR0WSeHZJWxfm6iiNKMC1umun2TZg4fPg1mSuKAbtyO_jBMQfjY-i75HLP0oAP0-IPnrT2ugvFFxzjbRb95XrhWwPee26kSfnd-7NrtO0Lha9xMI_mtWW_rOBidE77Pkmg.jpg",
       "sourceType": "telegram",
       "views": 20000,
       "heatLabel": "20K",
       "popularityScore": 20000,
       "publishedAt": "2026-12-22T13:43:44+00:00",
       "rank": 1
-    },
-    {
-      "id": "tg-zaihuapd-45940",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "美国堪萨斯州因失业保险系统遭 AI 网络攻击宣布进入紧急状态",
-      "summary": "美国堪萨斯州州长劳拉·凯利 12 月 21 日宣布该州进入灾难紧急状态，并签署行政令，临时放宽失业金补报期限，以应对迫使失业保险系统下线的 AI 网络攻击。\n\n州劳工部称，2018 年 7 月 1 日至 2026 年 12 月 9 日申领者的社会安全号码、银行账户等信息可能外泄。",
-      "detail": "美国堪萨斯州州长劳拉·凯利 12 月 21 日宣布该州进入灾难紧急状态，并签署行政令，临时放宽失业金补报期限，以应对迫使失业保险系统下线的 AI 网络攻击。\n\n州劳工部称，2018 年 7 月 1 日至 2026 年 12 月 9 日申领者的社会安全号码、银行账户等信息可能外泄。攻击已得到控制，系统全面恢复时间尚未确定。行政令称，30 多个州的失业保险系统受到此类攻击影响。\n\n堪萨斯州州长办公室 | KCUR - Kansas City news and NPR",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45940"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 19500,
-      "heatLabel": "19.5K",
-      "popularityScore": 19500,
-      "publishedAt": "2026-12-22T12:01:45+00:00",
-      "rank": 2
     },
     {
       "id": "tg-zaihuapd-45941",
@@ -61,165 +39,13 @@
           "url": "https://t.me/zaihuapd/45941"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/o_QObp5pZIamrwafp2wRXtGEHFi7etHfeBTvTaSEqQMkvrhh49pc7GxYkB_sakpCCgyFnutla6RyXv4M6mdiqwG52hFY6A6l5Zzeboosv7Y2U4Ek5uK5qSYwMz2pcShTEVOjRlyjm9Dp5IEhKgIEI8uPD6GbtlHWrgXxt8gvHgPbgDOxFKlXPckHnQSzGfQQUqjm_p8G4eMQla5Bz5uUHR0WSeHZJWxfm6iiNKMC1umun2TZg4fPg1mSuKAbtyO_jBMQfjY-i75HLP0oAP0-IPnrT2ugvFFxzjbRb95XrhWwPee26kSfnd-7NrtO0Lha9xMI_mtWW_rOBidE77Pkmg.jpg",
       "sourceType": "telegram",
       "views": 19100,
       "heatLabel": "19.1K",
       "popularityScore": 19100,
       "publishedAt": "2026-12-22T13:13:44+00:00",
-      "rank": 3
-    },
-    {
-      "id": "tg-zaihuapd-45939",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "OpenWrt 发布 25.12.7，修复存在 13 年的 uhttpd 未登录 root 命令执行漏洞",
-      "summary": "OpenWrt 本周发布 25.12.7，修复 uhttpd 中 CVSS 评分 9.8 的漏洞。能访问路由器网页界面的人无需登录即可以 root 身份执行命令。项目称，相关代码可追溯到 2013 年，所有带 uhttpd-mod-ubus 的版本都受影响。\n\n默认防火墙不允许从",
-      "detail": "OpenWrt 本周发布 25.12.7，修复 uhttpd 中 CVSS 评分 9.8 的漏洞。能访问路由器网页界面的人无需登录即可以 root 身份执行命令。项目称，相关代码可追溯到 2013 年，所有带 uhttpd-mod-ubus 的版本都受影响。\n\n默认防火墙不允许从互联网访问该服务，攻击者需处于可访问网页界面的网络。目前只在一个构建上演示了 root 执行。24.10 已停止支持，没有专门修复。\n\nThe Hacker News",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45939"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 18900,
-      "heatLabel": "18.9K",
-      "popularityScore": 18900,
-      "publishedAt": "2026-12-22T11:40:42+00:00",
-      "rank": 4
-    },
-    {
-      "id": "tg-zaihuapd-45938",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Polymarket 为战争博彩辩护，称预测市场在危机时刻\"无可替代\" 预测市场平台 Polymarket 近日为其允许用户押注“美国何时袭击伊朗”的决策辩护，称其为动荡时期“无价”的信息来源。随着相关军事行动发生并导致人员伤亡，该平台正面临舆论压力。 Polymarket 在声明中称，预测市场通过汇集群体智慧，能提供比传统媒体更准确、无偏见的预测。此前，该平台曾因涉及委内瑞拉总统马杜罗（ Nicolás Maduro ）被捕等预测引发争议。 The Verge 在花频道",
-      "summary": "",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45938"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 18900,
-      "heatLabel": "18.9K",
-      "popularityScore": 18900,
-      "publishedAt": "2026-12-22T10:32:42+00:00",
-      "rank": 5
-    },
-    {
-      "id": "tg-zaihuapd-45934",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "小红书将于 2027 年 1 月推出众筹功能，首期面向四个方向征集项目",
-      "summary": "据新浪科技报道，小红书预计 2027 年 1 月推出众筹功能，首期面向科技硬件、文创衍生、独立游戏、家居设计征集项目，报名至 1 月 5 日，入选结果 1 月公布。用户可从笔记直接进入众筹详情页。\n\n首期重点关注尚未量产的产品，团队需提供原型、Demo 等阶段性成果及交付计划。项",
-      "detail": "据新浪科技报道，小红书预计 2027 年 1 月推出众筹功能，首期面向科技硬件、文创衍生、独立游戏、家居设计征集项目，报名至 1 月 5 日，入选结果 1 月公布。用户可从笔记直接进入众筹详情页。\n\n首期重点关注尚未量产的产品，团队需提供原型、Demo 等阶段性成果及交付计划。项目须在中国大陆独家首发，众筹价为全渠道最低，此后三个月其他渠道不得低于该价。\n\n新浪科技",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45934"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 17500,
-      "heatLabel": "17.5K",
-      "popularityScore": 17500,
-      "publishedAt": "2026-12-22T07:23:04+00:00",
-      "rank": 6
-    },
-    {
-      "id": "tg-zaihuapd-45936",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "追觅拖欠百万元合作款，将被停用飞书账号 针对停用追觅飞书账号一事，一位飞书内部人士向第一财经记者予以确认",
-      "summary": "另一位内部人士对记者表示，飞书不会主动对客户账号进行停服处理，除非多次追款仍无法追回，才会考虑停服处理。他预估，追觅公司体量造成的坏账规模将超过百万元，甚至更多。 第一财经",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45936"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 16800,
-      "heatLabel": "16.8K",
-      "popularityScore": 16800,
-      "publishedAt": "2026-12-22T09:30:44+00:00",
-      "rank": 7
-    },
-    {
-      "id": "tg-zaihuapd-45935",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "千问办公落地 Token 自由岛，上岛可领一年会员",
-      "summary": "12 月 22 日，千问办公宣布联合浙江嵊泗黄龙岛、阿里巴巴公益推出“Token 自由岛”，向登岛游客赠送一年千问办公会员，离岛后仍可使用。\n\n游客需先在官网预约，再凭预约信息和指定住宿订单，到理想岛社区中心前台核验，领取年卡兑换码。长期旅居的创业者可申请专项 AI 权益，个人全",
-      "detail": "12 月 22 日，千问办公宣布联合浙江嵊泗黄龙岛、阿里巴巴公益推出“Token 自由岛”，向登岛游客赠送一年千问办公会员，离岛后仍可使用。\n\n游客需先在官网预约，再凭预约信息和指定住宿订单，到理想岛社区中心前台核验，领取年卡兑换码。长期旅居的创业者可申请专项 AI 权益，个人全年可免费申领约 10 亿 Token。岛上还开放小店视觉改造、公共空间微更新、文创设计等任务，验收通过可获额外 Token，上述三项各奖 1.5 万 Token，2027 年 3 月 31 日截止。\n\n千问办公 QwenWork",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45935"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 16700,
-      "heatLabel": "16.7K",
-      "popularityScore": 16700,
-      "publishedAt": "2026-12-22T09:00:44+00:00",
-      "rank": 8
-    },
-    {
-      "id": "tg-zaihuapd-45937",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "MiniMax 与四家国产 EDA 龙头达成战略合作，M4 模型完成百万门级芯片全流程设计",
-      "summary": "MiniMax 12 月 22 日宣布与四家国产 EDA 企业达成战略合作：与华大九天研发芯片设计智能体，与概伦电子、鸿芯微纳分别推进模拟和数字芯片设计，与芯和半导体探索封装方案。\n\nMiniMax 称，M4 模型已调用七款国产 EDA 工具，完成百万门级加速器从 RTL 到 5",
-      "detail": "MiniMax 12 月 22 日宣布与四家国产 EDA 企业达成战略合作：与华大九天研发芯片设计智能体，与概伦电子、鸿芯微纳分别推进模拟和数字芯片设计，与芯和半导体探索封装方案。\n\nMiniMax 称，M4 模型已调用七款国产 EDA 工具，完成百万门级加速器从 RTL 到 55 nm 版图的设计，并通过 FPGA 验证，尚未流片签核。\n\nMiniMax 稀宇科技",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45937"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 15800,
-      "heatLabel": "15.8K",
-      "popularityScore": 15800,
-      "publishedAt": "2026-12-22T10:15:44+00:00",
-      "rank": 9
-    },
-    {
-      "id": "tg-zaihuapd-45944",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "SpaceX 星舰第 16 次试飞回收整箭，轨道发射系统首次“一塔双收”",
-      "summary": "SpaceX 星舰第 16 次试飞于 12 月 21 日从得克萨斯州 Starbase 的 2 号发射台升空，12 月 22 日返回上面级，实现轨道发射系统首次完整回收。\n\n超级重型助推器在 33 台猛禽发动机推动下升空，完成热分离和返航流程，并被 2 号塔的机械臂捕获，成为首枚",
-      "detail": "SpaceX 星舰第 16 次试飞于 12 月 21 日从得克萨斯州 Starbase 的 2 号发射台升空，12 月 22 日返回上面级，实现轨道发射系统首次完整回收。\n\n超级重型助推器在 33 台猛禽发动机推动下升空，完成热分离和返航流程，并被 2 号塔的机械臂捕获，成为首枚完成发射与返回的 V3 助推器。星舰在轨部署 24 颗 Starlink V3 卫星，在太空飞行约 22 小时后点火再入，最终同样被发射塔机械臂捕获。\n\nSpaceX",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45944"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 15100,
-      "heatLabel": "15.1K",
-      "popularityScore": 15100,
-      "publishedAt": "2026-12-23T00:58:33+00:00",
-      "rank": 10
+      "rank": 2
     },
     {
       "id": "tg-zaihuapd-45946",
@@ -235,13 +61,13 @@
           "url": "https://t.me/zaihuapd/45946"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/o_QObp5pZIamrwafp2wRXtGEHFi7etHfeBTvTaSEqQMkvrhh49pc7GxYkB_sakpCCgyFnutla6RyXv4M6mdiqwG52hFY6A6l5Zzeboosv7Y2U4Ek5uK5qSYwMz2pcShTEVOjRlyjm9Dp5IEhKgIEI8uPD6GbtlHWrgXxt8gvHgPbgDOxFKlXPckHnQSzGfQQUqjm_p8G4eMQla5Bz5uUHR0WSeHZJWxfm6iiNKMC1umun2TZg4fPg1mSuKAbtyO_jBMQfjY-i75HLP0oAP0-IPnrT2ugvFFxzjbRb95XrhWwPee26kSfnd-7NrtO0Lha9xMI_mtWW_rOBidE77Pkmg.jpg",
       "sourceType": "telegram",
-      "views": 15000,
-      "heatLabel": "15K",
-      "popularityScore": 15000,
+      "views": 18200,
+      "heatLabel": "18.2K",
+      "popularityScore": 18200,
       "publishedAt": "2026-12-23T02:13:01+00:00",
-      "rank": 11
+      "rank": 3
     },
     {
       "id": "tg-zaihuapd-45948",
@@ -257,35 +83,55 @@
           "url": "https://t.me/zaihuapd/45948"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/o_QObp5pZIamrwafp2wRXtGEHFi7etHfeBTvTaSEqQMkvrhh49pc7GxYkB_sakpCCgyFnutla6RyXv4M6mdiqwG52hFY6A6l5Zzeboosv7Y2U4Ek5uK5qSYwMz2pcShTEVOjRlyjm9Dp5IEhKgIEI8uPD6GbtlHWrgXxt8gvHgPbgDOxFKlXPckHnQSzGfQQUqjm_p8G4eMQla5Bz5uUHR0WSeHZJWxfm6iiNKMC1umun2TZg4fPg1mSuKAbtyO_jBMQfjY-i75HLP0oAP0-IPnrT2ugvFFxzjbRb95XrhWwPee26kSfnd-7NrtO0Lha9xMI_mtWW_rOBidE77Pkmg.jpg",
       "sourceType": "telegram",
-      "views": 14100,
-      "heatLabel": "14.1K",
-      "popularityScore": 14100,
+      "views": 17800,
+      "heatLabel": "17.8K",
+      "popularityScore": 17800,
       "publishedAt": "2026-12-23T03:01:20+00:00",
-      "rank": 12
+      "rank": 4
     },
     {
-      "id": "tg-zaihuapd-45945",
+      "id": "tg-zaihuapd-45953",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "标普将英伟达长期信用评级下调至 AA-，展望为负面",
-      "summary": "标普全球评级 12 月 22 日将英伟达长期发行人信用评级从 AA 下调一档至 AA-，展望为负面，理由包括内部控制重大缺陷、高管监督不足和持续进行的调查。英伟达股价当日收跌 4.6%。\n\n标普称，英伟达业务和财务基本面依然强劲，但潜在的出口管制违规和相关调查带来信用下行风险。若",
-      "detail": "标普全球评级 12 月 22 日将英伟达长期发行人信用评级从 AA 下调一档至 AA-，展望为负面，理由包括内部控制重大缺陷、高管监督不足和持续进行的调查。英伟达股价当日收跌 4.6%。\n\n标普称，英伟达业务和财务基本面依然强劲，但潜在的出口管制违规和相关调查带来信用下行风险。若调查结果显示公司声誉或业务前景严重受损，评级可能再次下调。\n\nS&P Global RatingsS&P Global Ratings | CNBC",
+      "title": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6，价格与上一代相同 Anthropic 发布 Opus 5.6 和 Sonnet 5.6，每百万输入/输出 token 分别收费 4/20 美元和 2/10 美元。Sonnet 5.6 成为 Free 计划默认模型。 生物、网络安全等高风险领域的部分请求会转给早期模型。12 月 21 日至 1 月 3 日，部分付费计划用量上限最高翻倍。 AnthropicAI | Claude",
+      "summary": "",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45945"
+          "url": "https://t.me/zaihuapd/45953"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/o_QObp5pZIamrwafp2wRXtGEHFi7etHfeBTvTaSEqQMkvrhh49pc7GxYkB_sakpCCgyFnutla6RyXv4M6mdiqwG52hFY6A6l5Zzeboosv7Y2U4Ek5uK5qSYwMz2pcShTEVOjRlyjm9Dp5IEhKgIEI8uPD6GbtlHWrgXxt8gvHgPbgDOxFKlXPckHnQSzGfQQUqjm_p8G4eMQla5Bz5uUHR0WSeHZJWxfm6iiNKMC1umun2TZg4fPg1mSuKAbtyO_jBMQfjY-i75HLP0oAP0-IPnrT2ugvFFxzjbRb95XrhWwPee26kSfnd-7NrtO0Lha9xMI_mtWW_rOBidE77Pkmg.jpg",
       "sourceType": "telegram",
-      "views": 14100,
-      "heatLabel": "14.1K",
-      "popularityScore": 14100,
-      "publishedAt": "2026-12-23T01:43:20+00:00",
-      "rank": 13
+      "views": 17500,
+      "heatLabel": "17.5K",
+      "popularityScore": 17500,
+      "publishedAt": "2026-12-23T06:15:20+00:00",
+      "rank": 5
+    },
+    {
+      "id": "tg-zaihuapd-45951",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "Anthropic 用智能体自动做红队测试，发现角色扮演等场景易出现规避欺骗行为 Anthropic 公布自动化红队实验：数千个 Claude 智能体被要求生成能骗过训练数据监控器、却会让模型产生错位行为的微调数据，经过多轮迭代最终成功。 成功数据大多藏在角色扮演与虚构写作里，如养蜂问答、老摔跤手带新人。被微调的小模型出现规避监督、欺骗用户等行为。这些模型只为实验训练，从未部署，成果可用于改进监控器。 Anthropic Alignment Science Blog | Anthropic(@AnthropicAI)…",
+      "summary": "",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45951"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/o_QObp5pZIamrwafp2wRXtGEHFi7etHfeBTvTaSEqQMkvrhh49pc7GxYkB_sakpCCgyFnutla6RyXv4M6mdiqwG52hFY6A6l5Zzeboosv7Y2U4Ek5uK5qSYwMz2pcShTEVOjRlyjm9Dp5IEhKgIEI8uPD6GbtlHWrgXxt8gvHgPbgDOxFKlXPckHnQSzGfQQUqjm_p8G4eMQla5Bz5uUHR0WSeHZJWxfm6iiNKMC1umun2TZg4fPg1mSuKAbtyO_jBMQfjY-i75HLP0oAP0-IPnrT2ugvFFxzjbRb95XrhWwPee26kSfnd-7NrtO0Lha9xMI_mtWW_rOBidE77Pkmg.jpg",
+      "sourceType": "telegram",
+      "views": 17400,
+      "heatLabel": "17.4K",
+      "popularityScore": 17400,
+      "publishedAt": "2026-12-23T04:20:35+00:00",
+      "rank": 6
     },
     {
       "id": "tg-zaihuapd-45949",
@@ -301,55 +147,13 @@
           "url": "https://t.me/zaihuapd/45949"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/o_QObp5pZIamrwafp2wRXtGEHFi7etHfeBTvTaSEqQMkvrhh49pc7GxYkB_sakpCCgyFnutla6RyXv4M6mdiqwG52hFY6A6l5Zzeboosv7Y2U4Ek5uK5qSYwMz2pcShTEVOjRlyjm9Dp5IEhKgIEI8uPD6GbtlHWrgXxt8gvHgPbgDOxFKlXPckHnQSzGfQQUqjm_p8G4eMQla5Bz5uUHR0WSeHZJWxfm6iiNKMC1umun2TZg4fPg1mSuKAbtyO_jBMQfjY-i75HLP0oAP0-IPnrT2ugvFFxzjbRb95XrhWwPee26kSfnd-7NrtO0Lha9xMI_mtWW_rOBidE77Pkmg.jpg",
       "sourceType": "telegram",
-      "views": 13800,
-      "heatLabel": "13.8K",
-      "popularityScore": 13800,
+      "views": 17400,
+      "heatLabel": "17.4K",
+      "popularityScore": 17400,
       "publishedAt": "2026-12-23T03:21:55+00:00",
-      "rank": 14
-    },
-    {
-      "id": "tg-zaihuapd-45951",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Anthropic 用智能体自动做红队测试，发现角色扮演等场景易出现规避欺骗行为 Anthropic 公布自动化红队实验：数千个 Claude 智能体被要求生成能骗过训练数据监控器、却会让模型产生错位行为的微调数据，经过多轮迭代最终成功。 成功数据大多藏在角色扮演与虚构写作里，如养蜂问答、老摔跤手带新人。被微调的小模型出现规避监督、欺骗用户等行为。这些模型只为实验训练，从未部署，成果可用于改进监控器。 Anthropic Alignment Science Blog | Anthropic(@AnthropicAI)…",
-      "summary": "",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45951"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 13400,
-      "heatLabel": "13.4K",
-      "popularityScore": 13400,
-      "publishedAt": "2026-12-23T04:20:35+00:00",
-      "rank": 15
-    },
-    {
-      "id": "tg-zaihuapd-45950",
-      "category": "news",
-      "sourceId": "tg-zaihua",
-      "title": "Grok 限额新规：要么付费保本，要么交数据训练 Grok Bot 用户反馈，弹窗已出现“开放数据权限，换取用量重置”的选项",
-      "summary": "重置只有一次，清空已用额度。有用户称，重置后周期被改写，刷新时间从周四早上变成周一凌晨 1:45，客服也无法改回。用户可在设置中关闭数据训练授权。 此前马斯克表示，Grok Bot 营收至少要保本，否则用户须允许 Grok 用其数据训练。 Elon Musk | Reddit",
-      "sources": [
-        {
-          "id": "tg-zaihua",
-          "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45950"
-        }
-      ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
-      "sourceType": "telegram",
-      "views": 13000,
-      "heatLabel": "13K",
-      "popularityScore": 13000,
-      "publishedAt": "2026-12-23T04:09:20+00:00",
-      "rank": 16
+      "rank": 7
     },
     {
       "id": "tg-zaihuapd-45952",
@@ -365,34 +169,34 @@
           "url": "https://t.me/zaihuapd/45952"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/o_QObp5pZIamrwafp2wRXtGEHFi7etHfeBTvTaSEqQMkvrhh49pc7GxYkB_sakpCCgyFnutla6RyXv4M6mdiqwG52hFY6A6l5Zzeboosv7Y2U4Ek5uK5qSYwMz2pcShTEVOjRlyjm9Dp5IEhKgIEI8uPD6GbtlHWrgXxt8gvHgPbgDOxFKlXPckHnQSzGfQQUqjm_p8G4eMQla5Bz5uUHR0WSeHZJWxfm6iiNKMC1umun2TZg4fPg1mSuKAbtyO_jBMQfjY-i75HLP0oAP0-IPnrT2ugvFFxzjbRb95XrhWwPee26kSfnd-7NrtO0Lha9xMI_mtWW_rOBidE77Pkmg.jpg",
       "sourceType": "telegram",
-      "views": 12300,
-      "heatLabel": "12.3K",
-      "popularityScore": 12300,
+      "views": 17200,
+      "heatLabel": "17.2K",
+      "popularityScore": 17200,
       "publishedAt": "2026-12-23T05:20:20+00:00",
-      "rank": 17
+      "rank": 8
     },
     {
-      "id": "tg-zaihuapd-45953",
+      "id": "tg-zaihuapd-45950",
       "category": "news",
       "sourceId": "tg-zaihua",
-      "title": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6，价格与上一代相同 Anthropic 发布 Opus 5.6 和 Sonnet 5.6，每百万输入/输出 token 分别收费 4/20 美元和 2/10 美元。Sonnet 5.6 成为 Free 计划默认模型。 生物、网络安全等高风险领域的部分请求会转给早期模型。12 月 21 日至 1 月 3 日，部分付费计划用量上限最高翻倍。 AnthropicAI | Claude",
-      "summary": "",
+      "title": "Grok 限额新规：要么付费保本，要么交数据训练 Grok Bot 用户反馈，弹窗已出现“开放数据权限，换取用量重置”的选项",
+      "summary": "重置只有一次，清空已用额度。有用户称，重置后周期被改写，刷新时间从周四早上变成周一凌晨 1:45，客服也无法改回。用户可在设置中关闭数据训练授权。 此前马斯克表示，Grok Bot 营收至少要保本，否则用户须允许 Grok 用其数据训练。 Elon Musk | Reddit",
       "sources": [
         {
           "id": "tg-zaihua",
           "name": "在花科技圈",
-          "url": "https://t.me/zaihuapd/45953"
+          "url": "https://t.me/zaihuapd/45950"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/o_QObp5pZIamrwafp2wRXtGEHFi7etHfeBTvTaSEqQMkvrhh49pc7GxYkB_sakpCCgyFnutla6RyXv4M6mdiqwG52hFY6A6l5Zzeboosv7Y2U4Ek5uK5qSYwMz2pcShTEVOjRlyjm9Dp5IEhKgIEI8uPD6GbtlHWrgXxt8gvHgPbgDOxFKlXPckHnQSzGfQQUqjm_p8G4eMQla5Bz5uUHR0WSeHZJWxfm6iiNKMC1umun2TZg4fPg1mSuKAbtyO_jBMQfjY-i75HLP0oAP0-IPnrT2ugvFFxzjbRb95XrhWwPee26kSfnd-7NrtO0Lha9xMI_mtWW_rOBidE77Pkmg.jpg",
       "sourceType": "telegram",
-      "views": 11600,
-      "heatLabel": "11.6K",
-      "popularityScore": 11600,
-      "publishedAt": "2026-12-23T06:15:20+00:00",
-      "rank": 18
+      "views": 16800,
+      "heatLabel": "16.8K",
+      "popularityScore": 16800,
+      "publishedAt": "2026-12-23T04:09:20+00:00",
+      "rank": 9
     },
     {
       "id": "tg-zaihuapd-45954",
@@ -408,13 +212,13 @@
           "url": "https://t.me/zaihuapd/45954"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/o_QObp5pZIamrwafp2wRXtGEHFi7etHfeBTvTaSEqQMkvrhh49pc7GxYkB_sakpCCgyFnutla6RyXv4M6mdiqwG52hFY6A6l5Zzeboosv7Y2U4Ek5uK5qSYwMz2pcShTEVOjRlyjm9Dp5IEhKgIEI8uPD6GbtlHWrgXxt8gvHgPbgDOxFKlXPckHnQSzGfQQUqjm_p8G4eMQla5Bz5uUHR0WSeHZJWxfm6iiNKMC1umun2TZg4fPg1mSuKAbtyO_jBMQfjY-i75HLP0oAP0-IPnrT2ugvFFxzjbRb95XrhWwPee26kSfnd-7NrtO0Lha9xMI_mtWW_rOBidE77Pkmg.jpg",
       "sourceType": "telegram",
-      "views": 10100,
-      "heatLabel": "10.1K",
-      "popularityScore": 10100,
+      "views": 16600,
+      "heatLabel": "16.6K",
+      "popularityScore": 16600,
       "publishedAt": "2026-12-23T07:00:20+00:00",
-      "rank": 19
+      "rank": 10
     },
     {
       "id": "tg-zaihuapd-45956",
@@ -429,12 +233,209 @@
           "url": "https://t.me/zaihuapd/45956"
         }
       ],
-      "sourceAvatar": "https://cdn1.telesco.pe/file/FQWYm1zJNwKOQNcFjaiIrLHZ4h2FwGnNBrEYM9M7LHCywd9o99ozbqPjvr0TwdXiwqS3_C45uQRf92FNcaNkcfZezRrCpw3yVoJTkGrh5cQsDa3yTUV5mweqIIBw4iye3DJxl7Bn_iqhD1tRKCh6ECyeJbzo9nGEuNjrjrFifKA98iSf2Kttsq3g6N6yusxPz1CrrsTDKvGN5C1YPQ-3coCwBpiXfjNGIWeu-zrMQoUCXjBdwgp4zjVgGCxzot4XMdjSZgxd6KK3-7fuA4LbDG-3g1OadCoeZE1UdOBLDWBMm-Kg6H-OW7sskvTU4QiuAy-ywxqf_3rC0IKaLa3-mQ.jpg",
+      "sourceAvatar": "https://cdn1.telesco.pe/file/o_QObp5pZIamrwafp2wRXtGEHFi7etHfeBTvTaSEqQMkvrhh49pc7GxYkB_sakpCCgyFnutla6RyXv4M6mdiqwG52hFY6A6l5Zzeboosv7Y2U4Ek5uK5qSYwMz2pcShTEVOjRlyjm9Dp5IEhKgIEI8uPD6GbtlHWrgXxt8gvHgPbgDOxFKlXPckHnQSzGfQQUqjm_p8G4eMQla5Bz5uUHR0WSeHZJWxfm6iiNKMC1umun2TZg4fPg1mSuKAbtyO_jBMQfjY-i75HLP0oAP0-IPnrT2ugvFFxzjbRb95XrhWwPee26kSfnd-7NrtO0Lha9xMI_mtWW_rOBidE77Pkmg.jpg",
       "sourceType": "telegram",
-      "views": 6340,
-      "heatLabel": "6.3K",
-      "popularityScore": 6340,
+      "views": 16000,
+      "heatLabel": "16K",
+      "popularityScore": 16000,
       "publishedAt": "2026-12-23T08:50:38+00:00",
+      "rank": 11
+    },
+    {
+      "id": "tg-zaihuapd-45944",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "SpaceX 星舰第 16 次试飞回收整箭，轨道发射系统首次“一塔双收”",
+      "summary": "SpaceX 星舰第 16 次试飞于 12 月 21 日从得克萨斯州 Starbase 的 2 号发射台升空，12 月 22 日返回上面级，实现轨道发射系统首次完整回收。\n\n超级重型助推器在 33 台猛禽发动机推动下升空，完成热分离和返航流程，并被 2 号塔的机械臂捕获，成为首枚",
+      "detail": "SpaceX 星舰第 16 次试飞于 12 月 21 日从得克萨斯州 Starbase 的 2 号发射台升空，12 月 22 日返回上面级，实现轨道发射系统首次完整回收。\n\n超级重型助推器在 33 台猛禽发动机推动下升空，完成热分离和返航流程，并被 2 号塔的机械臂捕获，成为首枚完成发射与返回的 V3 助推器。星舰在轨部署 24 颗 Starlink V3 卫星，在太空飞行约 22 小时后点火再入，最终同样被发射塔机械臂捕获。\n\nSpaceX",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45944"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/o_QObp5pZIamrwafp2wRXtGEHFi7etHfeBTvTaSEqQMkvrhh49pc7GxYkB_sakpCCgyFnutla6RyXv4M6mdiqwG52hFY6A6l5Zzeboosv7Y2U4Ek5uK5qSYwMz2pcShTEVOjRlyjm9Dp5IEhKgIEI8uPD6GbtlHWrgXxt8gvHgPbgDOxFKlXPckHnQSzGfQQUqjm_p8G4eMQla5Bz5uUHR0WSeHZJWxfm6iiNKMC1umun2TZg4fPg1mSuKAbtyO_jBMQfjY-i75HLP0oAP0-IPnrT2ugvFFxzjbRb95XrhWwPee26kSfnd-7NrtO0Lha9xMI_mtWW_rOBidE77Pkmg.jpg",
+      "sourceType": "telegram",
+      "views": 15100,
+      "heatLabel": "15.1K",
+      "popularityScore": 15100,
+      "publishedAt": "2026-12-23T00:58:33+00:00",
+      "rank": 12
+    },
+    {
+      "id": "tg-zaihuapd-45959",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "国家发改委就虚拟货币“挖矿”活动释义公开征求意见，拟涵盖矿机产销和矿池运营",
+      "summary": "国家发展改革委会同有关部门起草通知，拟明确虚拟货币“挖矿”活动的释义，2026 年 12 月 22 日至 2027 年 1 月 21 日公开征求意见。\n\n征求意见稿拟将“矿机”进口、生产、销售、使用、维修，“矿池”搭建、运营，以及“挖矿”程序运行等纳入范围。释义对应《产业结构调整",
+      "detail": "国家发展改革委会同有关部门起草通知，拟明确虚拟货币“挖矿”活动的释义，2026 年 12 月 22 日至 2027 年 1 月 21 日公开征求意见。\n\n征求意见稿拟将“矿机”进口、生产、销售、使用、维修，“矿池”搭建、运营，以及“挖矿”程序运行等纳入范围。释义对应《产业结构调整指导目录（2024 年本）》相关条款，旨在防范和处置虚拟货币风险。",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45959"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/o_QObp5pZIamrwafp2wRXtGEHFi7etHfeBTvTaSEqQMkvrhh49pc7GxYkB_sakpCCgyFnutla6RyXv4M6mdiqwG52hFY6A6l5Zzeboosv7Y2U4Ek5uK5qSYwMz2pcShTEVOjRlyjm9Dp5IEhKgIEI8uPD6GbtlHWrgXxt8gvHgPbgDOxFKlXPckHnQSzGfQQUqjm_p8G4eMQla5Bz5uUHR0WSeHZJWxfm6iiNKMC1umun2TZg4fPg1mSuKAbtyO_jBMQfjY-i75HLP0oAP0-IPnrT2ugvFFxzjbRb95XrhWwPee26kSfnd-7NrtO0Lha9xMI_mtWW_rOBidE77Pkmg.jpg",
+      "sourceType": "telegram",
+      "views": 15000,
+      "heatLabel": "15K",
+      "popularityScore": 15000,
+      "publishedAt": "2026-12-23T11:20:38+00:00",
+      "rank": 13
+    },
+    {
+      "id": "tg-zaihuapd-45958",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "汽车强制性国标要求转向灯、挡位等关键功能保留实体操纵件，2027 年 7 月 1 日起实施",
+      "summary": "市场监管总局批准发布一项汽车强制性国家标准，要求转向灯、危险警告信号灯、喇叭、挡位、刮水器、除霜除雾、后雾灯、车载事故紧急呼叫系统（AECS）、电动汽车驱动系统电源切断等关键功能必须保留实体操纵件，2027 年 7 月 1 日起实施，适用于 M、N 类汽车。\n\n此举针对车载大屏卡",
+      "detail": "市场监管总局批准发布一项汽车强制性国家标准，要求转向灯、危险警告信号灯、喇叭、挡位、刮水器、除霜除雾、后雾灯、车载事故紧急呼叫系统（AECS）、电动汽车驱动系统电源切断等关键功能必须保留实体操纵件，2027 年 7 月 1 日起实施，适用于 M、N 类汽车。\n\n此举针对车载大屏卡顿、黑屏等失效风险。标准还要求故障和警报信息始终位于显示首层，并新增动力电池荷电状态、自动紧急制动关闭及故障等统一标志。\n\n南方都市报",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45958"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/o_QObp5pZIamrwafp2wRXtGEHFi7etHfeBTvTaSEqQMkvrhh49pc7GxYkB_sakpCCgyFnutla6RyXv4M6mdiqwG52hFY6A6l5Zzeboosv7Y2U4Ek5uK5qSYwMz2pcShTEVOjRlyjm9Dp5IEhKgIEI8uPD6GbtlHWrgXxt8gvHgPbgDOxFKlXPckHnQSzGfQQUqjm_p8G4eMQla5Bz5uUHR0WSeHZJWxfm6iiNKMC1umun2TZg4fPg1mSuKAbtyO_jBMQfjY-i75HLP0oAP0-IPnrT2ugvFFxzjbRb95XrhWwPee26kSfnd-7NrtO0Lha9xMI_mtWW_rOBidE77Pkmg.jpg",
+      "sourceType": "telegram",
+      "views": 14800,
+      "heatLabel": "14.8K",
+      "popularityScore": 14800,
+      "publishedAt": "2026-12-23T10:35:38+00:00",
+      "rank": 14
+    },
+    {
+      "id": "tg-zaihuapd-45945",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "标普将英伟达长期信用评级下调至 AA-，展望为负面",
+      "summary": "标普全球评级 12 月 22 日将英伟达长期发行人信用评级从 AA 下调一档至 AA-，展望为负面，理由包括内部控制重大缺陷、高管监督不足和持续进行的调查。英伟达股价当日收跌 4.6%。\n\n标普称，英伟达业务和财务基本面依然强劲，但潜在的出口管制违规和相关调查带来信用下行风险。若",
+      "detail": "标普全球评级 12 月 22 日将英伟达长期发行人信用评级从 AA 下调一档至 AA-，展望为负面，理由包括内部控制重大缺陷、高管监督不足和持续进行的调查。英伟达股价当日收跌 4.6%。\n\n标普称，英伟达业务和财务基本面依然强劲，但潜在的出口管制违规和相关调查带来信用下行风险。若调查结果显示公司声誉或业务前景严重受损，评级可能再次下调。\n\nS&P Global RatingsS&P Global Ratings | CNBC",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45945"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/o_QObp5pZIamrwafp2wRXtGEHFi7etHfeBTvTaSEqQMkvrhh49pc7GxYkB_sakpCCgyFnutla6RyXv4M6mdiqwG52hFY6A6l5Zzeboosv7Y2U4Ek5uK5qSYwMz2pcShTEVOjRlyjm9Dp5IEhKgIEI8uPD6GbtlHWrgXxt8gvHgPbgDOxFKlXPckHnQSzGfQQUqjm_p8G4eMQla5Bz5uUHR0WSeHZJWxfm6iiNKMC1umun2TZg4fPg1mSuKAbtyO_jBMQfjY-i75HLP0oAP0-IPnrT2ugvFFxzjbRb95XrhWwPee26kSfnd-7NrtO0Lha9xMI_mtWW_rOBidE77Pkmg.jpg",
+      "sourceType": "telegram",
+      "views": 14100,
+      "heatLabel": "14.1K",
+      "popularityScore": 14100,
+      "publishedAt": "2026-12-23T01:43:20+00:00",
+      "rank": 15
+    },
+    {
+      "id": "tg-zaihuapd-45960",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "上海将向 AI 初创微型企业发放词元补贴，每家最高 5 万元",
+      "summary": "上海市近日出台“沪十条”配套措施，将依托 OPC 社区向以人工智能驱动经营的初创微型企业（OPC）发放词元补贴，每月基础额度最高 5000 元，每家总计最高 5 万元。\n\n配套措施还支持社区建设和企业开办，对培育成效显著的 OPC 社区每年最高奖励 500 万元，OPC 可用社区",
+      "detail": "上海市近日出台“沪十条”配套措施，将依托 OPC 社区向以人工智能驱动经营的初创微型企业（OPC）发放词元补贴，每月基础额度最高 5000 元，每家总计最高 5 万元。\n\n配套措施还支持社区建设和企业开办，对培育成效显著的 OPC 社区每年最高奖励 500 万元，OPC 可用社区工位登记注册，1 天办结。",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45960"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/o_QObp5pZIamrwafp2wRXtGEHFi7etHfeBTvTaSEqQMkvrhh49pc7GxYkB_sakpCCgyFnutla6RyXv4M6mdiqwG52hFY6A6l5Zzeboosv7Y2U4Ek5uK5qSYwMz2pcShTEVOjRlyjm9Dp5IEhKgIEI8uPD6GbtlHWrgXxt8gvHgPbgDOxFKlXPckHnQSzGfQQUqjm_p8G4eMQla5Bz5uUHR0WSeHZJWxfm6iiNKMC1umun2TZg4fPg1mSuKAbtyO_jBMQfjY-i75HLP0oAP0-IPnrT2ugvFFxzjbRb95XrhWwPee26kSfnd-7NrtO0Lha9xMI_mtWW_rOBidE77Pkmg.jpg",
+      "sourceType": "telegram",
+      "views": 11600,
+      "heatLabel": "11.6K",
+      "popularityScore": 11600,
+      "publishedAt": "2026-12-23T13:11:33+00:00",
+      "rank": 16
+    },
+    {
+      "id": "tg-zaihuapd-45961",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "我国生成式人工智能用户规模达 5.15 亿人 中国互联网络信息中心发布的《生成式人工智能应用发展报告（2025）》显示，截至 2025 年 6 月，我国生成式人工智能用户规模达 5.15 亿人，较 2024 年 12 月增长 2.66 亿人，用户规模半年翻番，普及率为 36.5%。 报告显示，40 岁以下中青年用户占比达 74.6%，大专、本科及以上高学历用户占比为 37.5%。在应用场景方面，利用生成式人工智能产品回答问题的用户最为广泛，达 80.9%。截至 2025 年 4 月，我国人工智能专利申请量达…",
+      "summary": "",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45961"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/o_QObp5pZIamrwafp2wRXtGEHFi7etHfeBTvTaSEqQMkvrhh49pc7GxYkB_sakpCCgyFnutla6RyXv4M6mdiqwG52hFY6A6l5Zzeboosv7Y2U4Ek5uK5qSYwMz2pcShTEVOjRlyjm9Dp5IEhKgIEI8uPD6GbtlHWrgXxt8gvHgPbgDOxFKlXPckHnQSzGfQQUqjm_p8G4eMQla5Bz5uUHR0WSeHZJWxfm6iiNKMC1umun2TZg4fPg1mSuKAbtyO_jBMQfjY-i75HLP0oAP0-IPnrT2ugvFFxzjbRb95XrhWwPee26kSfnd-7NrtO0Lha9xMI_mtWW_rOBidE77Pkmg.jpg",
+      "sourceType": "telegram",
+      "views": 9290,
+      "heatLabel": "9.3K",
+      "popularityScore": 9290,
+      "publishedAt": "2026-12-23T14:34:55+00:00",
+      "rank": 17
+    },
+    {
+      "id": "tg-zaihuapd-45962",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "智谱 GLM-5.4 开源：智能对标 2-3 万亿参数",
+      "summary": "截至 12 月 23 日，智谱（Z.ai）已在 Hugging Face 上线 GLM-5.4，这是其首个基于 Loop Transformer 架构的旗舰模型，官方称其智能水平可比肩 2 万亿至 3 万亿参数模型。\n\n官方把它定位为「泛化编程」的起点：以代码为底座，解决更广泛的",
+      "detail": "截至 12 月 23 日，智谱（Z.ai）已在 Hugging Face 上线 GLM-5.4，这是其首个基于 Loop Transformer 架构的旗舰模型，官方称其智能水平可比肩 2 万亿至 3 万亿参数模型。\n\n官方把它定位为「泛化编程」的起点：以代码为底座，解决更广泛的任务。本地部署支持 SGLang、vLLM、TokenSpeed 和 Transformers，也可直接调用 Z.ai 平台的 API；Hugging Face Jobs 则支持微调、批量推理、跑基准测试和生成 4-bit 量化版本。\n\nHuggingface | 智谱公众号",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45962"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/o_QObp5pZIamrwafp2wRXtGEHFi7etHfeBTvTaSEqQMkvrhh49pc7GxYkB_sakpCCgyFnutla6RyXv4M6mdiqwG52hFY6A6l5Zzeboosv7Y2U4Ek5uK5qSYwMz2pcShTEVOjRlyjm9Dp5IEhKgIEI8uPD6GbtlHWrgXxt8gvHgPbgDOxFKlXPckHnQSzGfQQUqjm_p8G4eMQla5Bz5uUHR0WSeHZJWxfm6iiNKMC1umun2TZg4fPg1mSuKAbtyO_jBMQfjY-i75HLP0oAP0-IPnrT2ugvFFxzjbRb95XrhWwPee26kSfnd-7NrtO0Lha9xMI_mtWW_rOBidE77Pkmg.jpg",
+      "sourceType": "telegram",
+      "views": 8820,
+      "heatLabel": "8.8K",
+      "popularityScore": 8820,
+      "publishedAt": "2026-12-23T14:53:53+00:00",
+      "rank": 18
+    },
+    {
+      "id": "tg-zaihuapd-45964",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "苹果发布 iOS/macOS重要更新，修复可致网络流量被截获的漏洞，波及 27.3.1 之前的 iOS/macOS",
+      "summary": "苹果于 12 月 21 日发布 macOS Sequoia 15.8.5，修复了 boringssl 组件中的证书验证漏洞 CVE-2026-114015。苹果表示，处于特权网络位置的攻击者可能借此截获网络流量，新版本已通过改进证书验证机制予以修复。\n\n次日，GitHub 用户 ",
+      "detail": "苹果于 12 月 21 日发布 macOS Sequoia 15.8.5，修复了 boringssl 组件中的证书验证漏洞 CVE-2026-114015。苹果表示，处于特权网络位置的攻击者可能借此截获网络流量，新版本已通过改进证书验证机制予以修复。\n\n次日，GitHub 用户 3j27 向开源代理工具 mitmproxy 提交了 #8731 号拉取请求，拟加入对该漏洞的支持。相关内容称，攻击者可借此对 27.3.1 之前版本的 iOS 和 macOS 实施中间人攻击。鉴于已出现针对该漏洞的工具化利用尝试，受影响版本的苹果用户可将系统升级至最新安全版本（27.3.1，或18.7.13等）。\n\nApple Support",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45964"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/o_QObp5pZIamrwafp2wRXtGEHFi7etHfeBTvTaSEqQMkvrhh49pc7GxYkB_sakpCCgyFnutla6RyXv4M6mdiqwG52hFY6A6l5Zzeboosv7Y2U4Ek5uK5qSYwMz2pcShTEVOjRlyjm9Dp5IEhKgIEI8uPD6GbtlHWrgXxt8gvHgPbgDOxFKlXPckHnQSzGfQQUqjm_p8G4eMQla5Bz5uUHR0WSeHZJWxfm6iiNKMC1umun2TZg4fPg1mSuKAbtyO_jBMQfjY-i75HLP0oAP0-IPnrT2ugvFFxzjbRb95XrhWwPee26kSfnd-7NrtO0Lha9xMI_mtWW_rOBidE77Pkmg.jpg",
+      "sourceType": "telegram",
+      "views": 5760,
+      "heatLabel": "5.8K",
+      "popularityScore": 5760,
+      "publishedAt": "2026-12-23T15:58:28+00:00",
+      "rank": 19
+    },
+    {
+      "id": "tg-zaihuapd-45965",
+      "category": "news",
+      "sourceId": "tg-zaihua",
+      "title": "华为鸿蒙系统被曝内置“遥遥领先” Emoji，安卓和 iOS 无法正常显示",
+      "summary": "博主“鹏鹏君驾到”12 月 24 日前后分享了华为鸿蒙 HarmonyOS 系统的一个小彩蛋：“遥遥领先”Emoji 表情，并称“听说”只有鸿蒙手机才能看到。\n\n不同平台的显示效果存在差异。据 IT之家观察，该表情在鸿蒙手机上可正常显示，网页端无法看见，安卓端显示为空白，iOS ",
+      "detail": "博主“鹏鹏君驾到”12 月 24 日前后分享了华为鸿蒙 HarmonyOS 系统的一个小彩蛋：“遥遥领先”Emoji 表情，并称“听说”只有鸿蒙手机才能看到。\n\n不同平台的显示效果存在差异。据 IT之家观察，该表情在鸿蒙手机上可正常显示，网页端无法看见，安卓端显示为空白，iOS 端显示“？”。\n\nIT之家",
+      "sources": [
+        {
+          "id": "tg-zaihua",
+          "name": "在花科技圈",
+          "url": "https://t.me/zaihuapd/45965"
+        }
+      ],
+      "sourceAvatar": "https://cdn1.telesco.pe/file/o_QObp5pZIamrwafp2wRXtGEHFi7etHfeBTvTaSEqQMkvrhh49pc7GxYkB_sakpCCgyFnutla6RyXv4M6mdiqwG52hFY6A6l5Zzeboosv7Y2U4Ek5uK5qSYwMz2pcShTEVOjRlyjm9Dp5IEhKgIEI8uPD6GbtlHWrgXxt8gvHgPbgDOxFKlXPckHnQSzGfQQUqjm_p8G4eMQla5Bz5uUHR0WSeHZJWxfm6iiNKMC1umun2TZg4fPg1mSuKAbtyO_jBMQfjY-i75HLP0oAP0-IPnrT2ugvFFxzjbRb95XrhWwPee26kSfnd-7NrtO0Lha9xMI_mtWW_rOBidE77Pkmg.jpg",
+      "sourceType": "telegram",
+      "views": 4020,
+      "heatLabel": "4K",
+      "popularityScore": 4020,
+      "publishedAt": "2026-12-23T16:31:43+00:00",
       "rank": 20
     }
   ]
