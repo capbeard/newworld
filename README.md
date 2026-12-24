@@ -23,17 +23,14 @@
 2. **5 款签名工具分裂转签**：主按钮一键唤起默认签名工具，点右侧 `▾` 或长按切换 **LCSign / Feather / SideStore / AltStore / TrollStore**，未安装自动回退复制直链。
 3. **GHProxy 镜像自动测速**：默认开启并实测多节点延迟，全部不可达时透明回退官方直连，支持随时手动重测。
 4. **纯浏览器 AltSource / TeleStore 自定义源**：零后端、零 CORS 代理；兼容标准 AltSource、F-Droid、Polaris JSON 及 TeleStore 等外部转换源，支持 iOS 系统分享预览导入。
-5. **免登录本地备份与 ETag 实时追更**：收藏夹直连 GitHub Releases 并持久化 `ETag`（命中 `304` 不耗限额，可选在「设置 → 进阶」配置仅存本地的 GitHub Token 提限至 5,000 次/小时）；支持 `标为已装` / `跳过此版` 消除假红点及 `version: 4` JSON 备份恢复。
+5. **浅色极黑 + 深色黑金双主题**：浅色模式 `#111318` 极黑主色、深色模式黑金配色，默认跟随系统。
+6. **免登录本地备份与 ETag 实时追更**：收藏夹直连 GitHub Releases 并持久化 `ETag`（命中 `304` 不耗限额，可选在「设置 → 进阶」配置仅存本地的 GitHub Token 提限至 5,000 次/小时）；支持 `标为已装` / `跳过此版` 消除假红点及 `version: 4` JSON 备份恢复。
 
 ---
 
 ## 界面预览
 
-> 深浅双色真机截图预留位（上传至 `docs/assets/preview-dark.png` 与 `docs/assets/preview-light.png` 后可直接展示）：
-
-| 深色模式（Dark） | 浅色模式（Light） |
-| :---: | :---: |
-| *待补充 `docs/assets/preview-dark.png`* | *待补充 `docs/assets/preview-light.png`* |
+<p align="center"><img src="docs/assets/preview.webp" alt="Polaris iOS Preview" width="820" /></p>
 
 ---
 
@@ -56,7 +53,7 @@
 
 ### 2. 添加软件源
 
-- **应用内添加**：打开首页「应用 → 自定义源」，勾选预置公开源，或粘贴公开的 **AltSource / F-Droid / Polaris JSON / TeleStore**（`https://`）源链接。
+- **应用内添加**：打开首页「应用 → 自定义源」，勾选预置公开源，或粘贴公开的 **AltSource / F-Droid / Polaris JSON / TeleStore** 源链接。Web PWA 遵循浏览器 HTTPS 策略；iOS IPA 原生端支持局域网与 Tailscale（`100.64.0.0/10`）明文 `http://` 自定义源，并支持单源/全部强刷与 30 分钟 SWR 静默缓存刷新。
 - **系统分享导入（iOS IPA）**：在 Safari 或其他应用中将软件源链接分享给「导入到 Polaris」，预览确认后加入自定义源（通过 `polaris://import-source` 传回主应用）。
 - 第三方社区源仅支持用户浏览器端/本机自行添加，不内置、不经过任何服务端代理。
 
@@ -108,7 +105,7 @@ iOS 未签名 IPA 由 `.github/workflows/build-ipa.yml` 在 `macos-latest` 上�
 
 - 仅索引公开开源项目官方直链，不托管安装包或影视资源本体。
 - 不提供服务端 CORS 代理；用户自填软件源与实时追更仅在客户端直接请求。
-- 所有外部链接强制校验 `https:` 协议并附加 `rel="noopener noreferrer"`；外链图片统一 `referrerPolicy="no-referrer"`。
+- Web PWA 遵循浏览器 HTTPS 策略；iOS IPA 原生端支持局域网与 Tailscale（`100.64.0.0/10`）明文 `http://` 自定义源，并支持单源/全部强刷与 30 分钟 SWR 静默缓存刷新。外部链接附加 `rel="noopener noreferrer"`；外链图片统一 `referrerPolicy="no-referrer"`。
 - 界面仅展示来源类型、版本、同步时间等客观事实，不作任何安全担保承诺。
 - 不在公开仓库与配置中写入任何私有源地址。
 
