@@ -336,9 +336,9 @@ export default function SettingsPanel() {
               style={
                 prefs.mirror.enabled
                   ? {
-                      backgroundColor: 'var(--polaris-gold)',
-                      color: 'var(--polaris-gold-fg)',
-                      borderColor: 'var(--polaris-gold)'
+                      backgroundColor: 'var(--polaris-primary-bg)',
+                      color: 'var(--polaris-primary-fg)',
+                      borderColor: 'var(--polaris-primary-bg)'
                     }
                   : {
                       backgroundColor: 'var(--polaris-surface)',
@@ -453,9 +453,9 @@ export default function SettingsPanel() {
                   style={
                     prefs.localUpdateNotifyEnabled !== false
                       ? {
-                          backgroundColor: 'var(--polaris-gold)',
-                          color: 'var(--polaris-gold-fg)',
-                          borderColor: 'var(--polaris-gold)'
+                          backgroundColor: 'var(--polaris-primary-bg)',
+                          color: 'var(--polaris-primary-fg)',
+                          borderColor: 'var(--polaris-primary-bg)'
                         }
                       : {
                           backgroundColor: 'var(--polaris-surface)',
@@ -548,8 +548,8 @@ export default function SettingsPanel() {
                 }}
                 className="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold"
                 style={{
-                  backgroundColor: 'var(--polaris-gold)',
-                  color: 'var(--polaris-gold-fg)'
+                  backgroundColor: 'var(--polaris-primary-bg)',
+                  color: 'var(--polaris-primary-fg)'
                 }}
               >
                 保存
@@ -729,8 +729,8 @@ export default function SettingsPanel() {
                           style={
                             active
                               ? {
-                                  backgroundColor: 'var(--polaris-gold)',
-                                  color: 'var(--polaris-gold-fg)',
+                                  backgroundColor: 'var(--polaris-primary-bg)',
+                                  color: 'var(--polaris-primary-fg)',
                                   fontWeight: 600
                                 }
                               : { color: 'var(--polaris-muted)' }

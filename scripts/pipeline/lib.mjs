@@ -409,6 +409,44 @@ export async function fetchGitHubMetrics(ownerRepo, wantedExt = '') {
   };
 }
 
+export function pickBestReleaseAsset(assets, wantedExt = '') {
+  if (!wantedExt || !Array.isArray(assets)) return null;
+  const extLower = `.${wantedExt.toLowerCase()}`;
+  const candidates = assets.filter((a) => {
+    const n = String(a?.name || '').toLowerCase();
+    const u = typeof a?.browser_download_url === 'string' ? a.browser_download_url : '';
+    return n.endsWith(extLower) && u.startsWith('https://');
+  });
+  if (candidates.length === 0) return null;
+
+  if (wantedExt.toLowerCase() !== 'apk') {
+    return (
+      candidates.find((a) => !/debug/i.test(String(a?.name || ''))) ||
+      candidates[0]
+    );
+  }
+
+  const scoreApk = (asset) => {
+    const n = String(asset?.name || '').toLowerCase();
+    let score = 0;
+    const isArm64 = /(arm64-v8a|arm64v8|arm64|aarch64|v8a)/i.test(n);
+    const isArm32 = /(armeabi-v7a|arm32v7|armv7|arm32|armeabi|v7a)/i.test(n);
+    const isX86 = /(x86_64|x86|x64|mips)/i.test(n);
+    const isUniversal = /(universal|all|fat)/i.test(n);
+
+    if (isArm64) score += 300;
+    else if (isUniversal || (!isArm32 && !isX86)) score += 200;
+    else if (isArm32) score += 100;
+    else score += 10;
+
+    if (/debug/i.test(n)) score -= 500;
+    if (/(unsigned|wear|tv)/i.test(n)) score -= 200;
+    return score;
+  };
+
+  return [...candidates].sort((a, b) => scoreApk(b) - scoreApk(a))[0];
+}
+
 export async function fetchGitHubLatestReleaseOnly(ownerRepo, wantedExt = '') {
   if (!ownerRepo) return null;
   const release = await fetchJsonSafe(`https://api.github.com/repos/${ownerRepo}/releases/latest`);
@@ -426,18 +464,10 @@ export async function fetchGitHubLatestReleaseOnly(ownerRepo, wantedExt = '') {
     : undefined;
   let assetUrl;
   let assetSize;
-  if (wantedExt && Array.isArray(release.assets)) {
-    const extLower = `.${wantedExt.toLowerCase()}`;
-    const matched =
-      release.assets.find((a) => {
-        const n = String(a?.name || '').toLowerCase();
-        return n.endsWith(extLower) && !/debug|arm64-v8a-debug|armeabi/i.test(n);
-      }) ||
-      release.assets.find((a) => String(a?.name || '').toLowerCase().endsWith(extLower));
-    if (matched && typeof matched.browser_download_url === 'string' && matched.browser_download_url.startsWith('https://')) {
-      assetUrl = matched.browser_download_url;
-      assetSize = typeof matched.size === 'number' ? matched.size : undefined;
-    }
+  const matched = pickBestReleaseAsset(release.assets, wantedExt);
+  if (matched) {
+    assetUrl = matched.browser_download_url;
+    assetSize = typeof matched.size === 'number' ? matched.size : undefined;
   }
   return { latestVersion, updatedAt, publishedAt, releaseNotes, releaseUrl, assetUrl, assetSize };
 }

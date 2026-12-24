@@ -60,9 +60,18 @@ export function detectCustomSourceKind(rawUrl: string): DetectedSourceInfo | nul
   }
 }
 
+function normalizeTintColor(raw: unknown): string | undefined {
+  if (typeof raw !== 'string') return undefined;
+  const cleaned = raw.trim().replace(/^#/, '');
+  if (!/^[0-9a-f]{6}$/i.test(cleaned)) return undefined;
+  return `#${cleaned.toLowerCase()}`;
+}
+
 export interface ParsedSourceResult {
   ok: true;
   sourceName: string;
+  sourceIconUrl?: string;
+  tintColor?: string;
   apps: AppEntry[];
 }
 
@@ -186,7 +195,13 @@ function parseAltStoreApps(raw: Record<string, unknown>, sourceLabel: string): A
             ? obj.iconUrl
             : typeof obj.icon === 'string'
               ? obj.icon
-              : undefined
+              : typeof obj.icon_url === 'string'
+                ? obj.icon_url
+                : latestVerObj && typeof latestVerObj.iconURL === 'string'
+                  ? latestVerObj.iconURL
+                  : latestVerObj && typeof latestVerObj.icon === 'string'
+                    ? latestVerObj.icon
+                    : undefined
       ),
       summary: summary.slice(0, 120),
       releaseNotes,
@@ -259,7 +274,17 @@ function parseNewWorldApps(
         (typeof obj.repoUrl === 'string' ? sanitizeHttpsUrl(obj.repoUrl) : undefined) ||
         deriveRepoFromUrl(channels[0]?.url),
       bundleId: typeof obj.bundleId === 'string' ? obj.bundleId : undefined,
-      iconUrl: sanitizeHttpsUrl(typeof obj.iconUrl === 'string' ? obj.iconUrl : undefined),
+      iconUrl: sanitizeHttpsUrl(
+        typeof obj.iconUrl === 'string'
+          ? obj.iconUrl
+          : typeof obj.iconURL === 'string'
+            ? obj.iconURL
+            : typeof obj.icon === 'string'
+              ? obj.icon
+              : typeof obj.icon_url === 'string'
+                ? obj.icon_url
+                : undefined
+      ),
       summary,
       releaseNotes: cleanSourceNotes(obj.releaseNotes ?? obj.versionDescription),
       category: classifyAppCategory(name, summary, obj.category),
@@ -508,6 +533,15 @@ export async function fetchAndParseAltSource(
       (typeof json.name === 'string' && json.name.trim()) ||
       (repoObj && pickLocalizedText(repoObj.name)) ||
       fallbackHost;
+    const rawSourceIcon =
+      (typeof json.iconURL === 'string' && json.iconURL) ||
+      (typeof json.iconUrl === 'string' && json.iconUrl) ||
+      (typeof json.icon === 'string' && json.icon) ||
+      (typeof json.icon_url === 'string' && json.icon_url) ||
+      (repoObj && typeof repoObj.icon === 'string' && repoObj.icon) ||
+      undefined;
+    const sourceIconUrl = sanitizeHttpsUrl(rawSourceIcon);
+    const tintColor = normalizeTintColor(json.tintColor);
 
     let apps: AppEntry[] = [];
     if (json.packages && typeof json.packages === 'object' && !Array.isArray(json.packages)) {
@@ -532,7 +566,13 @@ export async function fetchAndParseAltSource(
       };
     }
 
-    return { ok: true, sourceName, apps };
+    return {
+      ok: true,
+      sourceName,
+      ...(sourceIconUrl ? { sourceIconUrl } : {}),
+      ...(tintColor ? { tintColor } : {}),
+      apps
+    };
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') {
       return {

@@ -127,8 +127,8 @@ export function ReviewFavoriteModal({ fav, latestHref, onClose }: ReviewModalPro
               href={latestHref}
               className="flex-1 py-2.5 rounded-xl text-center font-semibold"
               style={{
-                backgroundColor: 'var(--polaris-gold)',
-                color: 'var(--polaris-gold-fg)'
+                backgroundColor: 'var(--polaris-primary-bg)',
+                color: 'var(--polaris-primary-fg)'
               }}
             >
               前往对应页面查看
@@ -232,7 +232,7 @@ export function ExportBackupModal({ exportJson, onClose, onCopy, onDownload }: E
             type="button"
             onClick={onDownload}
             className="py-2 rounded-xl text-xs font-semibold"
-            style={{ backgroundColor: 'var(--polaris-gold)', color: 'var(--polaris-gold-fg)' }}
+            style={{ backgroundColor: 'var(--polaris-primary-bg)', color: 'var(--polaris-primary-fg)' }}
           >
             下载 .json 文件
           </button>
@@ -353,7 +353,7 @@ export function ImportBackupModal({
           type="button"
           onClick={onConfirm}
           className="w-full py-2.5 rounded-xl text-xs font-semibold"
-          style={{ backgroundColor: 'var(--polaris-gold)', color: 'var(--polaris-gold-fg)' }}
+          style={{ backgroundColor: 'var(--polaris-primary-bg)', color: 'var(--polaris-primary-fg)' }}
         >
           校验并恢复数据
         </button>

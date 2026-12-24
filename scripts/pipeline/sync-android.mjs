@@ -47,9 +47,13 @@ async function main() {
       /English\s*\|\s*简体中文|^\s*#{1,3}\s*English\b|###\s*English\s*\/|\*\*目录\s*\/\s*Contents\*\*/im.test(
         String(prev.releaseNotes || '')
       );
+    const hasLegacy32BitApk = /(?:arm32v7|arm32|armeabi-v7a|armeabi|armv7|x86)\.apk($|\?)/i.test(
+      String(prevChannel?.url || '')
+    );
     const needRelease =
       hasToken ||
       bilingualStale ||
+      hasLegacy32BitApk ||
       ((!prev.latestVersion || !prevChannel?.sizeBytes || !prev.releaseNotes) &&
         releaseCalls < maxLocalReleaseCalls);
     if (spec.githubOwnerRepo && needRelease) {

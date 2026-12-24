@@ -27,9 +27,11 @@ import {
   getDefaultPrefs,
   getFavorites,
   getPrefs,
+  getSavedAppsTab,
   isAppFavorited,
   recordDownloadFavorite,
   savePrefs,
+  setSavedAppsTab,
   toggleFavorite
 } from '@/lib/storage';
 import { formatRelativeTime } from '@/lib/time';
@@ -63,6 +65,10 @@ export default function AppsHub() {
   const [error, setError] = useState<string | null>(null);
 
   const [activeTab, setActiveTab] = useState<AppsTab>('trending');
+  const selectAppsTab = useCallback((next: AppsTab) => {
+    setActiveTab(next);
+    setSavedAppsTab(next);
+  }, []);
   const [selectedCategory, setSelectedCategory] = useState<'all' | AppCategory>('all');
   const [visibleCount, setVisibleCount] = useState<number>(APPS_PAGE_SIZE);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
@@ -129,18 +135,28 @@ export default function AppsHub() {
       const appParam = params.get('app')?.trim() || '';
       const importSource = params.get('importSource');
       const importError = params.get('importError');
+      let effectivePlatform: 'ios' | 'android' =
+        getPrefs().platform === 'android' ? 'android' : 'ios';
       if (appParam) {
         setFocusedAppId(appParam);
         setActiveTab('trending');
         setSelectedCategory('all');
         if (appParam.startsWith('android:')) {
           savePrefs({ platform: 'android' });
+          effectivePlatform = 'android';
         } else if (appParam.startsWith('ios:')) {
           savePrefs({ platform: 'ios' });
+          effectivePlatform = 'ios';
         }
       }
       if (tabParam === 'sources' || importSource || importError) {
         setActiveTab('sources');
+        if (tabParam === 'sources') setSavedAppsTab('sources');
+      } else if (tabParam === 'trending') {
+        setActiveTab('trending');
+        setSavedAppsTab('trending');
+      } else if (!appParam) {
+        setActiveTab(getSavedAppsTab(effectivePlatform));
       }
       if (importSource || importError) {
         setPendingImport({
@@ -381,13 +397,13 @@ export default function AppsHub() {
         if (idx !== -1 && idx < availableCategories.length - 1) {
           setSelectedCategory(availableCategories[idx + 1]);
         } else {
-          setActiveTab('sources');
+          selectAppsTab('sources');
         }
       }
     },
     onSwipeRight: () => {
       if (activeTab === 'sources') {
-        setActiveTab('trending');
+        selectAppsTab('trending');
       } else if (activeTab === 'trending') {
         const idx = availableCategories.indexOf(selectedCategory);
         if (idx > 0) {
@@ -450,13 +466,13 @@ export default function AppsHub() {
                 key={tab.id}
                 type="button"
                 data-active-pill={selected ? 'true' : undefined}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => selectAppsTab(tab.id)}
                 className="shrink-0 px-3 py-1.5 rounded-full text-xs transition-colors"
                 style={
                   selected
                     ? {
-                        backgroundColor: 'var(--polaris-gold)',
-                        color: 'var(--polaris-gold-fg)',
+                        backgroundColor: 'var(--polaris-primary-bg)',
+                        color: 'var(--polaris-primary-fg)',
                         fontWeight: 600
                       }
                     : {
@@ -747,8 +763,8 @@ export default function AppsHub() {
                               }
                               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold"
                               style={{
-                                backgroundColor: 'var(--polaris-gold)',
-                                color: 'var(--polaris-gold-fg)'
+                                backgroundColor: 'var(--polaris-primary-bg)',
+                                color: 'var(--polaris-primary-fg)'
                               }}
                             >
                               <span>下载</span>
@@ -910,8 +926,8 @@ export default function AppsHub() {
                     style={
                       active
                         ? {
-                            backgroundColor: 'var(--polaris-gold)',
-                            color: 'var(--polaris-gold-fg)',
+                            backgroundColor: 'var(--polaris-primary-bg)',
+                            color: 'var(--polaris-primary-fg)',
                             fontWeight: 600
                           }
                         : { color: 'var(--polaris-muted)' }
@@ -942,8 +958,8 @@ export default function AppsHub() {
                   onClick={() => void handleGitHubSearch()}
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold"
                   style={{
-                    backgroundColor: 'var(--polaris-gold)',
-                    color: 'var(--polaris-gold-fg)'
+                    backgroundColor: 'var(--polaris-primary-bg)',
+                    color: 'var(--polaris-primary-fg)'
                   }}
                 >
                   <Search size={12} />

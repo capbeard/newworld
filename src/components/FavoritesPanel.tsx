@@ -459,8 +459,8 @@ export default function FavoritesPanel() {
             href="/"
             className="inline-flex items-center justify-center px-4 py-2 rounded-full text-xs font-semibold transition-transform active:scale-95"
             style={{
-              backgroundColor: 'var(--polaris-gold)',
-              color: 'var(--polaris-gold-fg)'
+              backgroundColor: 'var(--polaris-primary-bg)',
+              color: 'var(--polaris-primary-fg)'
             }}
           >
             前往应用目录
@@ -505,11 +505,15 @@ export default function FavoritesPanel() {
               const active = favFilter === seg.id;
               const prevActive = idx > 0 && favFilter === segments[idx - 1].id;
               const showLeftDivider = idx > 0 && !active && !prevActive;
-              const numberColor = seg.highlightGold
-                ? 'var(--polaris-gold)'
-                : seg.count === 0
-                  ? 'var(--polaris-muted)'
-                  : 'var(--polaris-text)';
+              const numberColor = active
+                ? seg.highlightGold
+                  ? 'var(--polaris-amber-on-primary)'
+                  : 'var(--polaris-segment-active-fg)'
+                : seg.highlightGold
+                  ? 'var(--polaris-amber)'
+                  : seg.count === 0
+                    ? 'var(--polaris-muted)'
+                    : 'var(--polaris-text)';
 
               return (
                 <button
@@ -522,8 +526,8 @@ export default function FavoritesPanel() {
                   style={
                     active
                       ? {
-                          backgroundColor: 'var(--polaris-card)',
-                          boxShadow: '0 1px 4px rgba(0,0,0,0.18)',
+                          backgroundColor: 'var(--polaris-segment-active-bg)',
+                          boxShadow: '0 1px 4px rgba(0,0,0,0.16)',
                           border: '1px solid var(--polaris-border)'
                         }
                       : {
@@ -543,12 +547,16 @@ export default function FavoritesPanel() {
                     <span
                       aria-hidden="true"
                       className="absolute top-2 right-3 w-1.5 h-1.5 rounded-full"
-                      style={{ backgroundColor: 'var(--polaris-gold)' }}
+                      style={{
+                        backgroundColor: active
+                          ? 'var(--polaris-amber-on-primary)'
+                          : 'var(--polaris-amber)'
+                      }}
                     />
                   )}
                   <span
                     className={`text-[20px] font-semibold leading-tight tabular-nums polaris-num ${
-                      seg.count === 0 && !seg.highlightGold ? 'opacity-45' : ''
+                      seg.count === 0 && !seg.highlightGold && !active ? 'opacity-45' : ''
                     }`}
                     style={{ color: numberColor }}
                   >
@@ -556,7 +564,7 @@ export default function FavoritesPanel() {
                   </span>
                   <span
                     className="text-[11px] font-medium leading-none"
-                    style={{ color: active ? 'var(--polaris-text)' : 'var(--polaris-muted)' }}
+                    style={{ color: active ? 'var(--polaris-segment-active-sub)' : 'var(--polaris-muted)' }}
                   >
                     {seg.label}
                   </span>

@@ -301,3 +301,9 @@
 - **零后端 ETag 实时追更与本地 GitHub PAT**：新增 `src/lib/githubReleases.ts`，收藏页支持手动「检查更新」与 30 分钟静默自动核对（并发 4，持久化 `ETag` 发送 `If-None-Match` 命中 `304` 不耗限额）；「设置 → 进阶」提供可选本地 `GitHub Personal Access Token`（仅存 `polaris:github-pat:v1`，绝不随备份导出，不经任何服务端，将限额提至 5,000 次/小时）。主目录文案改为诚实的 `目录同步于 X 前`。
 - **零水合闪烁**：`/favorites` 与 `/settings` 改用 `client:only="react"` + 中性骨架 fallback，组件首帧同步读取 `localStorage`，彻底消除 `0 → 1` 与 `LCSign → Feather` 跳变。
 - **TeleStore 兼容、对外 Slogan 与域名规划**：`url.ts`/`altsource.ts` 增强对含空格/中文 `https://` URL、缺失 `bundleIdentifier`、字符串 `size`/数字 `version` 的容错及明确错误提示；对外 Slogan（`<title>`、`description`、OG、Manifest、`设置 → 关于`、`README.md`）统一为 **「Polaris — 开源应用与侧载雷达 / Open-source app & sideload radar.」**，首页 `/` 顶栏严格维持极简 `[北极星图标] Polaris` 不加口号。个人域名 `fnhubx.com` 留待终版定型后绑定，本轮不动生产路由与 `wrangler.jsonc`。
+
+
+## 2026-12-24 (main · v0.3.3 出包前精修)：浅色极黑主题规范、Sticky View、源图标与直链镜像修正
+
+- **浅色模式色彩规范（深色黑金保持不变）**：建立语义 Token `--polaris-primary-bg/fg`、`--polaris-nav-active-bg/fg`、`--polaris-segment-active-bg/fg/sub` 与 `--polaris-amber(-on-primary)`。深色模式维持黑底 + `#f5c04f` 暖金不变；浅色模式主按钮与大块选中态（「高星热门 / 自定义源」「iOS / 安卓」「下载」、分段指标条激活态、设置开关/保存、确认操作）统一改为 **深炭黑 `#111318` + 纯白字 `#FFFFFF`**；底部毛玻璃导航激活态改为 `rgba(17, 19, 24, 0.06)` + `#111318` 图标文字；暖琥珀 `#D97706` 退居极小面积语义点缀（如「可更新」圆点与微描边/淡底标签），在炭黑激活底上使用 `#f5c04f` 保证对比可读。
+- **体验收口与管线修正**：新增 `polaris:apps-tab:v1` 记住上次「高星热门 / 自定义源」视图（仅当前平台有源时恢复）；自定义源已有订阅时默认折叠表单，顶部保留紧凑 `管理源 (N)` / `+ 添加源` 栏；源及源内应用完整解析 `iconURL` / `icon` / `icon_url` 与 `tintColor`（`referrerPolicy="no-referrer"` + 优雅首字母回退并持久化离线快照）；`isGitHubDownloadUrl` 严格限定仅对 `/releases/download/` 及 GitHub 二进制资产 CDN 套镜像前缀，禁止代理 `/releases/tag/` HTML 发布页；安卓 APK 架构匹配优先级调整为 `arm64-v8a` > `universal`/无架构 > `armeabi-v7a`/`arm32v7`。

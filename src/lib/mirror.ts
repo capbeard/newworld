@@ -90,20 +90,24 @@ const MIRROR_PROBE_TARGET =
   'https://raw.githubusercontent.com/capbeard/polaris/main/public/data/config/site.json';
 
 const GITHUB_DOWNLOAD_HOSTS = new Set([
-  'github.com',
-  'raw.githubusercontent.com',
   'objects.githubusercontent.com',
-  'release-assets.githubusercontent.com',
-  'codeload.github.com',
-  'gist.githubusercontent.com'
+  'release-assets.githubusercontent.com'
 ]);
 
-/** Return true if URL points to a GitHub domain suitable for mirror prefixing. */
+/**
+ * Return true ONLY for GitHub binary release asset direct downloads.
+ * Strictly excludes HTML pages such as `/releases/tag/...`, `/releases`, or repo homepages.
+ */
 export function isGitHubDownloadUrl(rawUrl?: string): boolean {
   if (!rawUrl || !isSafeHttpsUrl(rawUrl)) return false;
   try {
-    const { hostname } = new URL(rawUrl);
-    return GITHUB_DOWNLOAD_HOSTS.has(hostname.toLowerCase());
+    const parsed = new URL(rawUrl);
+    const host = parsed.hostname.toLowerCase();
+    if (GITHUB_DOWNLOAD_HOSTS.has(host)) return true;
+    if (host === 'github.com') {
+      return /^\/[^/]+\/[^/]+\/releases\/download\/.+/i.test(parsed.pathname);
+    }
+    return false;
   } catch {
     return false;
   }

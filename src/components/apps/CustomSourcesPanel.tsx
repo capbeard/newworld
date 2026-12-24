@@ -6,14 +6,13 @@ import {
   ChevronDown,
   ChevronUp,
   Copy,
-  Package,
   Plus,
   Trash2,
   X
 } from 'lucide-react';
 import { fetchAndParseAltSource } from '@/lib/altsource';
 import type { ShareImportPayload } from '@/lib/native';
-import { addCustomSource, removeCustomSource } from '@/lib/storage';
+import { addCustomSource, removeCustomSource, updateCustomSourceMeta } from '@/lib/storage';
 import { isSafeHttpsUrl, sanitizeHttpsUrl } from '@/lib/url';
 import type {
   AppEntry,
@@ -28,8 +27,78 @@ interface SourceLoadState {
   loading: boolean;
   expanded: boolean;
   sourceName?: string;
+  sourceIconUrl?: string;
+  tintColor?: string;
   apps?: AppEntry[];
   errorMsg?: string;
+}
+
+const FALLBACK_TINTS = [
+  '#334155',
+  '#3f4f6b',
+  '#3b5249',
+  '#52435e',
+  '#5c4738',
+  '#36515c'
+] as const;
+
+function pickDeterministicTint(name: string): string {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) {
+    hash = (hash * 31 + name.charCodeAt(i)) | 0;
+  }
+  return FALLBACK_TINTS[Math.abs(hash) % FALLBACK_TINTS.length];
+}
+
+function SourceIconBadge({
+  name,
+  iconUrl,
+  tintColor,
+  sizeClass = 'w-8 h-8 rounded-xl text-xs'
+}: {
+  name: string;
+  iconUrl?: string;
+  tintColor?: string;
+  sizeClass?: string;
+}) {
+  const [failed, setFailed] = useState(false);
+  const safeIcon = sanitizeHttpsUrl(iconUrl);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [safeIcon]);
+
+  if (safeIcon && !failed) {
+    return (
+      <img
+        src={safeIcon}
+        alt={name}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onError={() => setFailed(true)}
+        className={`${sizeClass} object-cover shrink-0 border`}
+        style={{
+          borderColor: 'var(--polaris-border)',
+          backgroundColor: 'var(--polaris-surface)'
+        }}
+      />
+    );
+  }
+
+  const validTint =
+    tintColor && /^#[0-9a-f]{6}$/i.test(tintColor.trim())
+      ? tintColor.trim()
+      : pickDeterministicTint(name || 'S');
+
+  return (
+    <div
+      className={`${sizeClass} flex items-center justify-center font-bold shrink-0 text-white`}
+      style={{ backgroundColor: validTint }}
+      aria-hidden="true"
+    >
+      {(name || 'S').trim().slice(0, 1).toUpperCase()}
+    </div>
+  );
 }
 
 interface Props {
@@ -60,7 +129,7 @@ export default function CustomSourcesPanel({
   const [sourceStates, setSourceStates] = useState<Record<string, SourceLoadState>>({});
   const [selectedPresets, setSelectedPresets] = useState<Record<string, boolean>>({});
   const [addingPresets, setAddingPresets] = useState(false);
-  const [subCardOpen, setSubCardOpen] = useState(false);
+  const [subCardOpen, setSubCardOpen] = useState(() => customSources.length === 0);
   const [sourceInput, setSourceInput] = useState('');
   const [sourceError, setSourceError] = useState<string | null>(null);
   const [addingSource, setAddingSource] = useState(false);
@@ -68,11 +137,19 @@ export default function CustomSourcesPanel({
     loading: boolean;
     url?: string;
     sourceName?: string;
+    sourceIconUrl?: string;
+    tintColor?: string;
     apps?: AppEntry[];
     errorMsg?: string;
     duplicate?: boolean;
   } | null>(null);
   const autoLoadedIdsRef = useRef<Set<string>>(new Set());
+
+  useEffect(() => {
+    if (customSources.length === 0) {
+      setSubCardOpen(true);
+    }
+  }, [customSources.length]);
 
   const presetList = useMemo(() => {
     return (siteConfig?.presetSources || []).filter((p) => p.platform === platform);
@@ -90,12 +167,19 @@ export default function CustomSourcesPanel({
       }));
       const parsed = await fetchAndParseAltSource(src.url, platform);
       if (parsed.ok) {
+        updateCustomSourceMeta(src.id, {
+          name: parsed.sourceName,
+          iconUrl: parsed.sourceIconUrl,
+          tintColor: parsed.tintColor
+        });
         setSourceStates((prev) => ({
           ...prev,
           [src.id]: {
             loading: false,
             expanded: true,
             sourceName: parsed.sourceName,
+            sourceIconUrl: parsed.sourceIconUrl,
+            tintColor: parsed.tintColor,
             apps: parsed.apps
           }
         }));
@@ -166,6 +250,8 @@ export default function CustomSourcesPanel({
           loading: false,
           url: rawUrl,
           sourceName: parsed.sourceName,
+          sourceIconUrl: parsed.sourceIconUrl,
+          tintColor: parsed.tintColor,
           apps: parsed.apps,
           duplicate: isDup
         });
@@ -212,15 +298,23 @@ export default function CustomSourcesPanel({
       return;
     }
     autoLoadedIdsRef.current.add(res.source.id);
+    updateCustomSourceMeta(res.source.id, {
+      name: importPreview.sourceName,
+      iconUrl: importPreview.sourceIconUrl,
+      tintColor: importPreview.tintColor
+    });
     setSourceStates((prev) => ({
       ...prev,
       [res.source.id]: {
         loading: false,
         expanded: true,
         sourceName: importPreview.sourceName,
+        sourceIconUrl: importPreview.sourceIconUrl,
+        tintColor: importPreview.tintColor,
         apps: importPreview.apps
       }
     }));
+    setSubCardOpen(false);
     onToast(`已加入「${importPreview.sourceName || res.source.name}」（${importPreview.apps.length} 款应用）`);
     closeImportPreview();
   };
@@ -249,6 +343,7 @@ export default function CustomSourcesPanel({
     setSelectedPresets({});
     await Promise.all(createdSources.map((src) => loadCustomJsonSource(src)));
     setAddingPresets(false);
+    if (addedCount > 0) setSubCardOpen(false);
     onToast(`已添加 ${addedCount} 个推荐公开软件源`);
   };
 
@@ -273,6 +368,7 @@ export default function CustomSourcesPanel({
     const count = await loadCustomJsonSource(created);
     setAddingSource(false);
     if (count > 0) {
+      setSubCardOpen(false);
       onToast(`已添加软件源，解析出 ${count} 个应用`);
     } else {
       onToast('已保存源地址，可在下方复制或检查跨域限制');
@@ -281,7 +377,37 @@ export default function CustomSourcesPanel({
 
   return (
     <div className="space-y-3">
-      {/* 软件源订阅卡片（默认折叠，点击展开） */}
+      {/* 有订阅源时顶部仅留紧凑管理栏，默认折叠表单，首屏直显已订阅应用 */}
+      {customSources.length > 0 && (
+        <div className="flex items-center justify-between gap-2 px-0.5 text-xs">
+          <button
+            type="button"
+            aria-expanded={subCardOpen}
+            onClick={() => setSubCardOpen((prev) => !prev)}
+            className="inline-flex items-center gap-1 font-medium polaris-num"
+            style={{ color: 'var(--polaris-muted)' }}
+          >
+            <span>管理源 ({customSources.length})</span>
+            {subCardOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+          </button>
+          <button
+            type="button"
+            onClick={() => setSubCardOpen((prev) => !prev)}
+            className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold transition-transform active:scale-95"
+            style={{
+              backgroundColor: subCardOpen ? 'var(--polaris-surface)' : 'var(--polaris-primary-bg)',
+              color: subCardOpen ? 'var(--polaris-text)' : 'var(--polaris-primary-fg)',
+              border: subCardOpen ? '1px solid var(--polaris-border)' : '1px solid transparent'
+            }}
+          >
+            {subCardOpen ? <ChevronUp size={12} /> : <Plus size={12} />}
+            <span>{subCardOpen ? '收起' : '添加源'}</span>
+          </button>
+        </div>
+      )}
+
+      {/* 软件源订阅卡片（无订阅源时默认展开；有订阅源时默认收起） */}
+      {(customSources.length === 0 || subCardOpen) && (
       <section className="polaris-card border p-4 space-y-3">
         <button
           type="button"
@@ -294,7 +420,7 @@ export default function CustomSourcesPanel({
             <p className="text-xs" style={{ color: 'var(--polaris-muted)' }}>
               {customSources.length > 0
                 ? `已添加 ${customSources.length} 个源 · 点击${subCardOpen ? '收起' : '展开'}添加更多`
-                : `点击${subCardOpen ? '收起' : '展开'}勾选推荐公开源或粘贴自定义 JSON 源`}
+                : `勾选推荐公开源或粘贴自定义 JSON 源`}
             </p>
           </div>
           <span
@@ -337,12 +463,12 @@ export default function CustomSourcesPanel({
                         }
                         className="mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0"
                         style={
-                          alreadyAdded || checked
-                            ? {
-                                backgroundColor: 'var(--polaris-gold)',
-                                borderColor: 'var(--polaris-gold)',
-                                color: 'var(--polaris-gold-fg)'
-                              }
+                            alreadyAdded || checked
+                              ? {
+                                  backgroundColor: 'var(--polaris-primary-bg)',
+                                  borderColor: 'var(--polaris-primary-bg)',
+                                  color: 'var(--polaris-primary-fg)'
+                                }
                             : {
                                 backgroundColor: 'var(--polaris-bg)',
                                 borderColor: 'var(--polaris-border)'
@@ -373,8 +499,8 @@ export default function CustomSourcesPanel({
                     onClick={() => void handleAddCheckedPresets()}
                     className="w-full py-2 rounded-xl text-xs font-semibold disabled:opacity-50"
                     style={{
-                      backgroundColor: 'var(--polaris-gold)',
-                      color: 'var(--polaris-gold-fg)'
+                      backgroundColor: 'var(--polaris-primary-bg)',
+                      color: 'var(--polaris-primary-fg)'
                     }}
                   >
                     {addingPresets
@@ -448,6 +574,7 @@ export default function CustomSourcesPanel({
           </div>
         )}
       </section>
+      )}
 
       {/* 已添加软件源列表（统一 AppCard 格式） */}
       {customSources.length > 0 && (
@@ -482,16 +609,11 @@ export default function CustomSourcesPanel({
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-start gap-2.5 min-w-0">
-                    <div
-                      className="w-8 h-8 rounded-xl border flex items-center justify-center shrink-0"
-                      style={{
-                        backgroundColor: 'var(--polaris-surface)',
-                        borderColor: 'var(--polaris-border)',
-                        color: 'var(--polaris-muted)'
-                      }}
-                    >
-                      <Package size={15} />
-                    </div>
+                    <SourceIconBadge
+                      name={st?.sourceName || src.name}
+                      iconUrl={st?.sourceIconUrl || src.iconUrl}
+                      tintColor={st?.tintColor || src.tintColor}
+                    />
                     <div className="min-w-0 space-y-0.5">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="text-sm font-semibold truncate">
@@ -696,7 +818,6 @@ export default function CustomSourcesPanel({
 
                   <div className="space-y-1.5">
                     {importPreview.apps.slice(0, 6).map((previewApp) => {
-                      const icon = sanitizeHttpsUrl(previewApp.iconUrl);
                       const ver = previewApp.latestVersion || previewApp.channels[0]?.version;
                       return (
                         <div
@@ -707,23 +828,11 @@ export default function CustomSourcesPanel({
                             borderColor: 'var(--polaris-border)'
                           }}
                         >
-                          {icon ? (
-                            <img
-                              src={icon}
-                              alt={previewApp.name}
-                              loading="lazy"
-                              referrerPolicy="no-referrer"
-                              className="w-8 h-8 rounded-lg object-cover shrink-0 border"
-                              style={{ borderColor: 'var(--polaris-border)' }}
-                            />
-                          ) : (
-                            <div
-                              className="w-8 h-8 rounded-lg border flex items-center justify-center font-bold shrink-0"
-                              style={{ borderColor: 'var(--polaris-border)' }}
-                            >
-                              {previewApp.name.slice(0, 1).toUpperCase()}
-                            </div>
-                          )}
+                          <SourceIconBadge
+                            name={previewApp.name}
+                            iconUrl={previewApp.iconUrl}
+                            sizeClass="w-8 h-8 rounded-lg text-xs"
+                          />
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-1.5">
                               <span className="font-medium truncate">{previewApp.name}</span>
@@ -773,8 +882,8 @@ export default function CustomSourcesPanel({
                   onClick={handleConfirmImportSource}
                   className="px-4 py-2 rounded-xl font-semibold disabled:opacity-50"
                   style={{
-                    backgroundColor: 'var(--polaris-gold)',
-                    color: 'var(--polaris-gold-fg)'
+                    backgroundColor: 'var(--polaris-primary-bg)',
+                    color: 'var(--polaris-primary-fg)'
                   }}
                 >
                   {importPreview.duplicate ? '已添加' : '确认加入自定义源'}

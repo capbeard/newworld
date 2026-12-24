@@ -100,6 +100,10 @@ export default function AppCard({
   const [loadingNotes, setLoadingNotes] = useState(false);
   const [iconFailed, setIconFailed] = useState(false);
   const [showSignerPicker, setShowSignerPicker] = useState(false);
+
+  useEffect(() => {
+    setIconFailed(false);
+  }, [app.iconUrl]);
   const longPressTimerRef = useRef<number | null>(null);
   const longPressTriggeredRef = useRef(false);
   const pressStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -622,8 +626,8 @@ export default function AppCard({
                 }}
                 className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold shadow-sm transition-transform active:scale-95"
                 style={{
-                  backgroundColor: 'var(--polaris-gold)',
-                  color: 'var(--polaris-gold-fg)'
+                  backgroundColor: 'var(--polaris-primary-bg)',
+                  color: 'var(--polaris-primary-fg)'
                 }}
               >
                 {isDirectPackage ? <Download size={12} /> : <ExternalLink size={12} />}

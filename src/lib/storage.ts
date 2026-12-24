@@ -21,7 +21,8 @@ export const STORAGE_KEYS = {
   customSources: 'polaris:custom-sources:v3',
   updatableCount: 'polaris:updatable-count:v1',
   notifyState: 'polaris:local-notify-state:v1',
-  githubToken: 'polaris:github-pat:v1'
+  githubToken: 'polaris:github-pat:v1',
+  appsTab: 'polaris:apps-tab:v1'
 } as const;
 
 const ORPHANED_STORAGE_KEYS = [
@@ -751,6 +752,10 @@ function normalizeCustomSource(raw: unknown): CustomSource | null {
 
   const platform: Platform =
     s.platform === 'ios' || s.platform === 'android' ? s.platform : 'ios';
+  const rawIcon = typeof s.iconUrl === 'string' ? s.iconUrl.trim() : '';
+  const safeIcon = rawIcon ? sanitizeHttpsUrl(rawIcon) : undefined;
+  const rawTint = typeof s.tintColor === 'string' ? s.tintColor.trim() : '';
+  const safeTint = /^#[0-9a-f]{6}$/i.test(rawTint) ? rawTint.toLowerCase() : undefined;
 
   return {
     id: typeof s.id === 'string' && s.id ? s.id : `src-${Date.now()}`,
@@ -761,7 +766,9 @@ function normalizeCustomSource(raw: unknown): CustomSource | null {
     url,
     kind,
     platform,
-    addedAt: typeof s.addedAt === 'string' ? s.addedAt : new Date().toISOString()
+    addedAt: typeof s.addedAt === 'string' ? s.addedAt : new Date().toISOString(),
+    ...(safeIcon ? { iconUrl: safeIcon } : {}),
+    ...(safeTint ? { tintColor: safeTint } : {})
   };
 }
 
@@ -844,6 +851,62 @@ export function updateCustomSourceName(id: string, name: string): void {
   if (!clean) return;
   const next = getCustomSources().map((s) => (s.id === id ? { ...s, name: clean } : s));
   writeJson(STORAGE_KEYS.customSources, next);
+}
+
+export function updateCustomSourceMeta(
+  id: string,
+  meta: { name?: string; iconUrl?: string; tintColor?: string }
+): void {
+  const current = getCustomSources();
+  let changed = false;
+  const next = current.map((s) => {
+    if (s.id !== id) return s;
+    const cleanName = meta.name?.trim();
+    const safeIcon = meta.iconUrl ? sanitizeHttpsUrl(meta.iconUrl) : undefined;
+    const safeTint =
+      meta.tintColor && /^#[0-9a-f]{6}$/i.test(meta.tintColor.trim())
+        ? meta.tintColor.trim().toLowerCase()
+        : undefined;
+    const updated: CustomSource = {
+      ...s,
+      ...(cleanName && cleanName !== s.name ? { name: cleanName } : {}),
+      ...(safeIcon && safeIcon !== s.iconUrl ? { iconUrl: safeIcon } : {}),
+      ...(safeTint && safeTint !== s.tintColor ? { tintColor: safeTint } : {})
+    };
+    if (
+      updated.name !== s.name ||
+      updated.iconUrl !== s.iconUrl ||
+      updated.tintColor !== s.tintColor
+    ) {
+      changed = true;
+    }
+    return updated;
+  });
+  if (changed) {
+    writeJson(STORAGE_KEYS.customSources, next);
+  }
+}
+
+/** Remember last selected apps sub-tab; only restores `sources` when that platform has >=1 custom source. */
+export function getSavedAppsTab(platform: Platform): 'trending' | 'sources' {
+  if (!isBrowser()) return 'trending';
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEYS.appsTab);
+    if (saved !== 'sources') return 'trending';
+    const hasSources = getCustomSources().some((s) => (s.platform || 'ios') === platform);
+    return hasSources ? 'sources' : 'trending';
+  } catch {
+    return 'trending';
+  }
+}
+
+export function setSavedAppsTab(tab: 'trending' | 'sources'): void {
+  if (!isBrowser()) return;
+  try {
+    window.localStorage.setItem(STORAGE_KEYS.appsTab, tab);
+  } catch {
+    // ignore quota errors
+  }
 }
 
 export function removeCustomSource(id: string): void {

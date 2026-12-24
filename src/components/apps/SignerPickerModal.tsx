@@ -115,8 +115,8 @@ export default function SignerPickerModal({
                   <span
                     className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold"
                     style={{
-                      backgroundColor: 'var(--polaris-gold)',
-                      color: 'var(--polaris-gold-fg)'
+                      backgroundColor: 'var(--polaris-primary-bg)',
+                      color: 'var(--polaris-primary-fg)'
                     }}
                   >
                     <Check size={11} />

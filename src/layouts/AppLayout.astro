@@ -189,7 +189,7 @@ const navItems = [
             id="polaris-app-reload-btn"
             type="button"
             class="px-2.5 py-1 rounded-full text-[11px] font-semibold"
-            style="background-color: var(--polaris-gold); color: var(--polaris-gold-fg);"
+            style="background-color: var(--polaris-primary-bg); color: var(--polaris-primary-fg);"
           >
             刷新
           </button>
@@ -222,7 +222,7 @@ const navItems = [
           <a
             href="/favorites?filter=updatable"
             class="px-2.5 py-1 rounded-full text-[11px] font-semibold"
-            style="background-color: var(--polaris-gold); color: var(--polaris-gold-fg);"
+            style="background-color: var(--polaris-primary-bg); color: var(--polaris-primary-fg);"
           >
             立即查看
           </a>
@@ -262,8 +262,8 @@ const navItems = [
                 aria-current={isActive ? 'page' : undefined}
                 class="relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl text-[10.5px] font-medium whitespace-nowrap transition-all active:scale-95"
                 style={{
-                  color: isActive ? 'var(--polaris-gold)' : 'var(--polaris-muted)',
-                  backgroundColor: isActive ? 'var(--polaris-gold-soft)' : 'transparent'
+                  color: isActive ? 'var(--polaris-nav-active-fg)' : 'var(--polaris-muted)',
+                  backgroundColor: isActive ? 'var(--polaris-nav-active-bg)' : 'transparent'
                 }}
               >
                 {item.id === 'apps' && (

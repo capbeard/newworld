@@ -228,6 +228,8 @@ export interface CustomSource {
   kind: CustomSourceKind;
   platform: Platform;
   addedAt: string;
+  iconUrl?: string;
+  tintColor?: string;
 }
 
 export type ThemeMode = 'dark' | 'light' | 'system';
