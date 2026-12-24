@@ -7,12 +7,20 @@ import {
   ChevronUp,
   Copy,
   Plus,
+  RefreshCw,
   Trash2,
   X
 } from 'lucide-react';
 import { fetchAndParseAltSource } from '@/lib/altsource';
+import {
+  isCustomSourceStale,
+  readCustomSourceCache,
+  removeCustomSourceCacheEntry,
+  saveCustomSourceCacheEntry
+} from '@/lib/customSourceCache';
 import type { ShareImportPayload } from '@/lib/native';
 import { addCustomSource, removeCustomSource, updateCustomSourceMeta } from '@/lib/storage';
+import { formatRelativeTime } from '@/lib/time';
 import {
   isGitHubAvatarUrl,
   isPolarisSelfApp,
@@ -30,12 +38,37 @@ import AppCard from './AppCard';
 
 interface SourceLoadState {
   loading: boolean;
+  refreshing?: boolean;
   expanded: boolean;
   sourceName?: string;
   sourceIconUrl?: string;
   tintColor?: string;
   apps?: AppEntry[];
+  lastRefreshedAt?: number;
   errorMsg?: string;
+}
+
+function buildInitialSourceStates(
+  customSources: CustomSource[]
+): Record<string, SourceLoadState> {
+  const cache = readCustomSourceCache();
+  const initial: Record<string, SourceLoadState> = {};
+  for (const src of customSources) {
+    const entry = cache[src.id];
+    if (entry && Array.isArray(entry.apps)) {
+      initial[src.id] = {
+        loading: false,
+        refreshing: false,
+        expanded: true,
+        sourceName: entry.sourceName || src.name,
+        sourceIconUrl: entry.sourceIconUrl || src.iconUrl,
+        tintColor: entry.tintColor || src.tintColor,
+        apps: entry.apps,
+        lastRefreshedAt: entry.lastRefreshedAt
+      };
+    }
+  }
+  return initial;
 }
 
 const FALLBACK_TINTS = [
@@ -131,7 +164,10 @@ export default function CustomSourcesPanel({
   onCopy,
   onToast
 }: Props) {
-  const [sourceStates, setSourceStates] = useState<Record<string, SourceLoadState>>({});
+  const [sourceStates, setSourceStates] = useState<Record<string, SourceLoadState>>(() =>
+    buildInitialSourceStates(customSources)
+  );
+  const [refreshingAll, setRefreshingAll] = useState(false);
   const [selectedPresets, setSelectedPresets] = useState<Record<string, boolean>>({});
   const [addingPresets, setAddingPresets] = useState(false);
   const [subCardOpen, setSubCardOpen] = useState(() => customSources.length === 0);
@@ -164,14 +200,42 @@ export default function CustomSourcesPanel({
     return new Set(customSources.map((s) => s.url));
   }, [customSources]);
 
-  const loadCustomJsonSource = useCallback(
-    async (src: CustomSource) => {
-      setSourceStates((prev) => ({
-        ...prev,
-        [src.id]: { ...prev[src.id], loading: true, expanded: true, errorMsg: undefined }
-      }));
-      const parsed = await fetchAndParseAltSource(src.url, platform);
+  const refreshCustomSource = useCallback(
+    async (
+      src: CustomSource,
+      opts?: { silent?: boolean; bypassCache?: boolean; suppressToast?: boolean }
+    ): Promise<{ ok: boolean; count: number; error?: string }> => {
+      const silent = Boolean(opts?.silent);
+      const bypassCache = Boolean(opts?.bypassCache);
+      const suppressToast = Boolean(opts?.suppressToast);
+      const cached = readCustomSourceCache()[src.id];
+      const hasCachedApps = Boolean(cached && Array.isArray(cached.apps) && cached.apps.length > 0);
+
+      setSourceStates((prev) => {
+        const existing = prev[src.id];
+        const hasApps = hasCachedApps || Boolean(existing?.apps && existing.apps.length > 0);
+        return {
+          ...prev,
+          [src.id]: {
+            ...existing,
+            loading: !hasApps && !silent,
+            refreshing: hasApps || silent,
+            expanded: existing?.expanded ?? true,
+            ...(hasApps ? {} : { errorMsg: undefined })
+          }
+        };
+      });
+
+      const parsed = await fetchAndParseAltSource(src.url, platform, { bypassCache });
       if (parsed.ok) {
+        const nowMs = Date.now();
+        saveCustomSourceCacheEntry(src.id, {
+          sourceName: parsed.sourceName,
+          sourceIconUrl: parsed.sourceIconUrl,
+          tintColor: parsed.tintColor,
+          apps: parsed.apps,
+          lastRefreshedAt: nowMs
+        });
         updateCustomSourceMeta(src.id, {
           name: parsed.sourceName,
           iconUrl: parsed.sourceIconUrl,
@@ -181,35 +245,104 @@ export default function CustomSourcesPanel({
           ...prev,
           [src.id]: {
             loading: false,
-            expanded: true,
+            refreshing: false,
+            expanded: prev[src.id]?.expanded ?? true,
             sourceName: parsed.sourceName,
             sourceIconUrl: parsed.sourceIconUrl,
             tintColor: parsed.tintColor,
-            apps: parsed.apps
+            apps: parsed.apps,
+            lastRefreshedAt: nowMs,
+            errorMsg: undefined
           }
         }));
-        return parsed.apps.length;
-      }
-      setSourceStates((prev) => ({
-        ...prev,
-        [src.id]: {
-          loading: false,
-          expanded: true,
-          errorMsg: parsed.message
+        if (!silent && !suppressToast) {
+          onToast(`已刷新「${parsed.sourceName}」：共 ${parsed.apps.length} 款`);
         }
-      }));
-      return 0;
+        return { ok: true, count: parsed.apps.length };
+      }
+
+      setSourceStates((prev) => {
+        const existing = prev[src.id];
+        const hasApps = hasCachedApps || Boolean(existing?.apps && existing.apps.length > 0);
+        return {
+          ...prev,
+          [src.id]: {
+            ...existing,
+            loading: false,
+            refreshing: false,
+            expanded: existing?.expanded ?? true,
+            // Preserve last cached data silently when refresh fails
+            ...(hasApps ? {} : { errorMsg: parsed.message })
+          }
+        };
+      });
+      if (!silent && !suppressToast) {
+        onToast(parsed.message);
+      }
+      return { ok: false, count: 0, error: parsed.message };
     },
-    [platform]
+    [platform, onToast]
   );
 
+  const handleRefreshAllSources = useCallback(async () => {
+    if (customSources.length === 0 || refreshingAll) return;
+    setRefreshingAll(true);
+    try {
+      const results = await Promise.all(
+        customSources.map((src) =>
+          refreshCustomSource(src, { silent: false, bypassCache: true, suppressToast: true })
+        )
+      );
+      const okResults = results.filter((r) => r.ok);
+      const failResults = results.filter((r) => !r.ok);
+      const totalApps = okResults.reduce((acc, r) => acc + r.count, 0);
+      if (failResults.length === 0) {
+        onToast(`已刷新全部 ${okResults.length} 个源：共 ${totalApps} 款`);
+      } else if (okResults.length > 0) {
+        onToast(`已刷新 ${okResults.length}/${customSources.length} 个源（共 ${totalApps} 款），${failResults.length} 个源暂不可达`);
+      } else {
+        onToast(failResults[0]?.error || '刷新失败，已保留本地缓存数据');
+      }
+    } finally {
+      setRefreshingAll(false);
+    }
+  }, [customSources, refreshingAll, refreshCustomSource, onToast]);
+
+  // 0ms SWR hydration + 30-minute throttled silent background refresh
   useEffect(() => {
+    const cache = readCustomSourceCache();
     for (const src of customSources) {
       if (autoLoadedIdsRef.current.has(src.id)) continue;
       autoLoadedIdsRef.current.add(src.id);
-      void loadCustomJsonSource(src);
+      const cached = cache[src.id];
+      if (cached && Array.isArray(cached.apps)) {
+        setSourceStates((prev) =>
+          prev[src.id]?.apps
+            ? prev
+            : {
+                ...prev,
+                [src.id]: {
+                  loading: false,
+                  refreshing: false,
+                  expanded: true,
+                  sourceName: cached.sourceName || src.name,
+                  sourceIconUrl: cached.sourceIconUrl || src.iconUrl,
+                  tintColor: cached.tintColor || src.tintColor,
+                  apps: cached.apps,
+                  lastRefreshedAt: cached.lastRefreshedAt
+                }
+              }
+        );
+      }
+      if (isCustomSourceStale(cached)) {
+        void refreshCustomSource(src, {
+          silent: Boolean(cached && Array.isArray(cached.apps) && cached.apps.length > 0),
+          bypassCache: false,
+          suppressToast: true
+        });
+      }
     }
-  }, [customSources, loadCustomJsonSource]);
+  }, [customSources, refreshCustomSource]);
 
   useEffect(() => {
     if (!pendingImport) return;
@@ -303,6 +436,14 @@ export default function CustomSourcesPanel({
       return;
     }
     autoLoadedIdsRef.current.add(res.source.id);
+    const nowMs = Date.now();
+    saveCustomSourceCacheEntry(res.source.id, {
+      sourceName: importPreview.sourceName || res.source.name,
+      sourceIconUrl: importPreview.sourceIconUrl,
+      tintColor: importPreview.tintColor,
+      apps: importPreview.apps,
+      lastRefreshedAt: nowMs
+    });
     updateCustomSourceMeta(res.source.id, {
       name: importPreview.sourceName,
       iconUrl: importPreview.sourceIconUrl,
@@ -312,11 +453,13 @@ export default function CustomSourcesPanel({
       ...prev,
       [res.source.id]: {
         loading: false,
+        refreshing: false,
         expanded: true,
         sourceName: importPreview.sourceName,
         sourceIconUrl: importPreview.sourceIconUrl,
         tintColor: importPreview.tintColor,
-        apps: importPreview.apps
+        apps: importPreview.apps,
+        lastRefreshedAt: nowMs
       }
     }));
     setSubCardOpen(false);
@@ -346,7 +489,12 @@ export default function CustomSourcesPanel({
       }
     }
     setSelectedPresets({});
-    await Promise.all(createdSources.map((src) => loadCustomJsonSource(src)));
+    createdSources.forEach((src) => autoLoadedIdsRef.current.add(src.id));
+    await Promise.all(
+      createdSources.map((src) =>
+        refreshCustomSource(src, { silent: false, bypassCache: true, suppressToast: true })
+      )
+    );
     setAddingPresets(false);
     if (addedCount > 0) setSubCardOpen(false);
     onToast(`已添加 ${addedCount} 个推荐公开软件源`);
@@ -369,12 +517,17 @@ export default function CustomSourcesPanel({
 
     setSourceInput('');
     const created = res.source;
+    autoLoadedIdsRef.current.add(created.id);
     setAddingSource(true);
-    const count = await loadCustomJsonSource(created);
+    const result = await refreshCustomSource(created, {
+      silent: false,
+      bypassCache: true,
+      suppressToast: true
+    });
     setAddingSource(false);
-    if (count > 0) {
+    if (result.ok && result.count > 0) {
       setSubCardOpen(false);
-      onToast(`已添加软件源，解析出 ${count} 个应用`);
+      onToast(`已添加软件源，解析出 ${result.count} 个应用`);
     } else {
       onToast('已保存源地址，可在下方复制或检查跨域限制');
     }
@@ -395,19 +548,36 @@ export default function CustomSourcesPanel({
             <span>管理源 ({customSources.length})</span>
             {subCardOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
           </button>
-          <button
-            type="button"
-            onClick={() => setSubCardOpen((prev) => !prev)}
-            className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold transition-transform active:scale-95"
-            style={{
-              backgroundColor: subCardOpen ? 'var(--polaris-surface)' : 'var(--polaris-primary-bg)',
-              color: subCardOpen ? 'var(--polaris-text)' : 'var(--polaris-primary-fg)',
-              border: subCardOpen ? '1px solid var(--polaris-border)' : '1px solid transparent'
-            }}
-          >
-            {subCardOpen ? <ChevronUp size={12} /> : <Plus size={12} />}
-            <span>{subCardOpen ? '收起' : '添加源'}</span>
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              aria-label="刷新全部软件源"
+              title="全部刷新"
+              disabled={refreshingAll}
+              onClick={() => void handleRefreshAllSources()}
+              className="inline-flex items-center justify-center w-7 h-7 rounded-full border transition-opacity hover:opacity-85 disabled:opacity-60"
+              style={{
+                backgroundColor: 'var(--polaris-card)',
+                borderColor: 'var(--polaris-border)',
+                color: 'var(--polaris-text)'
+              }}
+            >
+              <RefreshCw size={12} className={refreshingAll ? 'animate-spin' : ''} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setSubCardOpen((prev) => !prev)}
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold transition-transform active:scale-95"
+              style={{
+                backgroundColor: subCardOpen ? 'var(--polaris-surface)' : 'var(--polaris-primary-bg)',
+                color: subCardOpen ? 'var(--polaris-text)' : 'var(--polaris-primary-fg)',
+                border: subCardOpen ? '1px solid var(--polaris-border)' : '1px solid transparent'
+              }}
+            >
+              {subCardOpen ? <ChevronUp size={12} /> : <Plus size={12} />}
+              <span>{subCardOpen ? '收起' : '添加源'}</span>
+            </button>
+          </div>
         </div>
       )}
 
@@ -606,8 +776,8 @@ export default function CustomSourcesPanel({
                       ...prev,
                       [src.id]: { ...prev[src.id], expanded: !prev[src.id]?.expanded }
                     }));
-                  } else if (!st?.loading) {
-                    void loadCustomJsonSource(src);
+                  } else if (!st?.loading && !st?.refreshing) {
+                    void refreshCustomSource(src, { silent: false, bypassCache: true });
                   }
                 }}
                 className="polaris-card border px-2.5 py-3.5 sm:px-3.5 space-y-2.5 cursor-pointer"
@@ -644,8 +814,25 @@ export default function CustomSourcesPanel({
                   <div className="shrink-0 flex items-center gap-1">
                     <button
                       type="button"
+                      aria-label="刷新该软件源"
+                      title="刷新此源"
+                      disabled={Boolean(st?.loading || st?.refreshing)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        void refreshCustomSource(src, { silent: false, bypassCache: true });
+                      }}
+                      className="p-1.5 rounded-lg border disabled:opacity-60"
+                      style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
+                    >
+                      <RefreshCw size={12} className={st?.loading || st?.refreshing ? 'animate-spin' : ''} />
+                    </button>
+                    <button
+                      type="button"
                       aria-label="复制源地址"
-                      onClick={() => onCopy(src.url, '已复制源地址')}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onCopy(src.url, '已复制源地址');
+                      }}
                       className="p-1.5 rounded-lg border"
                       style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
                     >
@@ -654,7 +841,9 @@ export default function CustomSourcesPanel({
                     <button
                       type="button"
                       aria-label="删除软件源"
-                      onClick={() => {
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        removeCustomSourceCacheEntry(src.id);
                         removeCustomSource(src.id);
                         onToast('已删除该软件源');
                       }}
@@ -667,11 +856,17 @@ export default function CustomSourcesPanel({
                 </div>
 
                 <div className="pt-2 border-t space-y-2" style={{ borderColor: 'var(--polaris-border)' }}>
-                  <div className="text-xs px-1 sm:px-0" style={{ color: 'var(--polaris-muted)' }}>
+                  <div className="text-xs px-1 sm:px-0 polaris-num" style={{ color: 'var(--polaris-muted)' }}>
                     {st?.loading
-                      ? '正在浏览器直连解析...'
+                      ? '正在直连解析...'
                       : st?.apps
-                        ? `已解析 ${st.apps.length} 款 · 点击头部${st.expanded ? '收起' : '展开'}`
+                        ? `已解析 ${st.apps.length} 款${
+                            st.refreshing
+                              ? ' · 刷新中…'
+                              : st.lastRefreshedAt
+                                ? ` · ${formatRelativeTime(new Date(st.lastRefreshedAt).toISOString())}`
+                                : ''
+                          } · 点击头部${st.expanded ? '收起' : '展开'}`
                         : st?.errorMsg
                           ? `解析异常 · 点击${st.expanded ? '收起' : '查看详情'}`
                           : '点击加载并展开应用列表'}

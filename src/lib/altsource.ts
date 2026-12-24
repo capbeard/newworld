@@ -492,10 +492,21 @@ function parseFDroidApps(
   return parsed;
 }
 
+function withCacheBuster(rawUrl: string): string {
+  try {
+    const parsed = new URL(rawUrl);
+    parsed.searchParams.set('_t', String(Date.now()));
+    return parsed.toString();
+  } catch {
+    return `${rawUrl}${rawUrl.includes('?') ? '&' : '?'}_t=${Date.now()}`;
+  }
+}
+
 /** Directly fetch and parse a custom JSON repository in the browser without any server proxy. */
 export async function fetchAndParseAltSource(
   url: string,
-  platform: 'ios' | 'android' = 'ios'
+  platform: 'ios' | 'android' = 'ios',
+  opts?: { bypassCache?: boolean }
 ): Promise<ParsedSourceResult | ParsedSourceError> {
   if (!isSafeSourceUrl(url)) {
     return {
@@ -505,6 +516,8 @@ export async function fetchAndParseAltSource(
     };
   }
 
+  const bypassCache = Boolean(opts?.bypassCache);
+  const requestUrl = bypassCache ? withCacheBuster(url) : url;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 6000);
 
@@ -513,11 +526,16 @@ export async function fetchAndParseAltSource(
     let json: Record<string, unknown> | null = null;
 
     if (isNativeApp()) {
+      const headers: Record<string, string> = { Accept: 'application/json' };
+      if (bypassCache) {
+        headers['Cache-Control'] = 'no-cache, no-store';
+        headers.Pragma = 'no-cache';
+      }
       const nativeRes = await CapacitorHttp.get({
-        url,
+        url: requestUrl,
         connectTimeout: 6000,
         readTimeout: 6000,
-        headers: { Accept: 'application/json' }
+        headers
       });
       status = nativeRes.status;
       if (status >= 200 && status < 300) {
@@ -526,7 +544,10 @@ export async function fetchAndParseAltSource(
         json = rawData && typeof rawData === 'object' ? (rawData as Record<string, unknown>) : null;
       }
     } else {
-      const res = await fetch(url, { signal: controller.signal });
+      const res = await fetch(requestUrl, {
+        signal: controller.signal,
+        ...(bypassCache ? { cache: 'no-store' as const } : {})
+      });
       status = res.status;
       if (res.ok) {
         const rawData = await res.json();
