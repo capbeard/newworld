@@ -14,24 +14,22 @@ let initialized = false;
 let wasOffline = false;
 let recoverTimer: ReturnType<typeof setTimeout> | null = null;
 
-function resolveActiveTabId(): 'discover' | 'apps' | 'selfhost' | 'favorites' | 'settings' {
+function resolveActiveTabId(): 'apps' | 'favorites' | 'settings' {
   const p = normalizeRoutePathname(window.location.pathname || '/');
-  if (p.startsWith('/apps')) return 'apps';
-  if (p.startsWith('/selfhost')) return 'selfhost';
   if (p.startsWith('/favorites')) return 'favorites';
   if (p.startsWith('/settings')) return 'settings';
-  return 'discover';
+  return 'apps';
 }
 
 function triggerCurrentTabRefresh(): void {
   const tab = resolveActiveTabId();
-  window.dispatchEvent(new CustomEvent('nw:tab-refresh', { detail: { tab } }));
+  window.dispatchEvent(new CustomEvent('polaris:tab-refresh', { detail: { tab } }));
 }
 
 function renderBanner(state: OfflineBannerState, recoveredMsg?: string): void {
-  const banner = document.getElementById('nw-offline-banner');
-  const textEl = document.getElementById('nw-offline-banner-text');
-  const btnEl = document.getElementById('nw-offline-banner-refresh');
+  const banner = document.getElementById('polaris-offline-banner');
+  const textEl = document.getElementById('polaris-offline-banner-text');
+  const btnEl = document.getElementById('polaris-offline-banner-refresh');
   if (!banner || !textEl) return;
 
   if (recoveredMsg) {
@@ -75,7 +73,7 @@ export function initOfflineBanner(): void {
 
   wasOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
 
-  const btnEl = document.getElementById('nw-offline-banner-refresh');
+  const btnEl = document.getElementById('polaris-offline-banner-refresh');
   if (btnEl) {
     btnEl.addEventListener('click', () => {
       triggerCurrentTabRefresh();

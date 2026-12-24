@@ -1,9 +1,11 @@
 import {
+  type AppEntry,
   type AppIconTheme,
   type CustomSource,
   type CustomSourceKind,
-  type ExportPayloadV3,
+  type ExportPayloadV4,
   type FavoriteRecord,
+  type FavoriteSnapshot,
   type FavoriteType,
   type IosSignerId,
   type Platform,
@@ -11,18 +13,99 @@ import {
   type UserPrefs
 } from '@/types/contract';
 import { detectCustomSourceKind } from './altsource';
-import { isSafeHttpsUrl } from './url';
+import { isSafeHttpsUrl, sanitizeHttpsUrl } from './url';
 
 export const STORAGE_KEYS = {
-  favorites: 'nw:favorites:v3',
-  prefs: 'nw:prefs:v3',
-  customSources: 'nw:custom-sources:v3',
-  legacyFavoritesV2: 'nw:favorites:v2',
-  legacyPrefsV2: 'nw:prefs:v2',
-  legacyCustomSourcesV2: 'nw:custom-sources:v2'
+  favorites: 'polaris:favorites:v3',
+  prefs: 'polaris:prefs:v3',
+  customSources: 'polaris:custom-sources:v3',
+  updatableCount: 'polaris:updatable-count:v1',
+  notifyState: 'polaris:local-notify-state:v1'
 } as const;
 
-export const STORAGE_CHANGE_EVENT = 'nw:storage-change';
+const ORPHANED_STORAGE_KEYS = [
+  'polaris:read-picks:v1',
+  'polaris:daily-picks-collapsed:v1',
+  'nw:read-picks:v1',
+  'nw:daily-picks-collapsed:v1'
+] as const;
+
+const LEGACY_MIGRATION_PAIRS: ReadonlyArray<{ target: string; sources: readonly string[] }> = [
+  { target: STORAGE_KEYS.favorites, sources: ['nw:favorites:v3', 'nw:favorites:v2'] },
+  { target: STORAGE_KEYS.prefs, sources: ['nw:prefs:v3', 'nw:prefs:v2'] },
+  { target: STORAGE_KEYS.customSources, sources: ['nw:custom-sources:v3', 'nw:custom-sources:v2'] },
+  { target: STORAGE_KEYS.updatableCount, sources: ['nw:updatable-count:v1'] },
+  { target: STORAGE_KEYS.notifyState, sources: ['nw:local-notify-state:v1'] }
+];
+
+export const STORAGE_CHANGE_EVENT = 'polaris:storage-change';
+
+let migrationDone = false;
+
+/**
+ * Lossless one-shot migration from legacy `nw:*` localStorage/sessionStorage keys to `polaris:*`.
+ * Verifies copied JSON before deleting legacy keys so no user data is lost.
+ */
+export function migrateLegacyNwStorage(): void {
+  if (!isBrowser()) return;
+  try {
+    for (const pair of LEGACY_MIGRATION_PAIRS) {
+      const hasTarget = window.localStorage.getItem(pair.target) !== null;
+      let migrated = hasTarget;
+      for (const legacyKey of pair.sources) {
+        const legacyRaw = window.localStorage.getItem(legacyKey);
+        if (legacyRaw === null) continue;
+        if (!migrated) {
+          try {
+            // Validate JSON before copying (updatableCount may be numeric string)
+            JSON.parse(legacyRaw);
+            window.localStorage.setItem(pair.target, legacyRaw);
+            const verified = window.localStorage.getItem(pair.target);
+            if (verified !== null) {
+              JSON.parse(verified);
+              migrated = true;
+            }
+          } catch {
+            // Leave legacy key untouched if corrupt
+            continue;
+          }
+        }
+        if (migrated) {
+          window.localStorage.removeItem(legacyKey);
+        }
+      }
+    }
+
+    // One-shot cleanup of orphaned keys from removed Daily Picks feature
+    for (const orphanKey of ORPHANED_STORAGE_KEYS) {
+      window.localStorage.removeItem(orphanKey);
+    }
+
+    if (typeof window.sessionStorage !== 'undefined') {
+      const sessionPairs: ReadonlyArray<[string, string]> = [
+        ['nw:mirror-bench:v1', 'polaris:mirror-bench:v1'],
+        ['nw:update-popup-dismissed', 'polaris:update-popup-dismissed']
+      ];
+      for (const [oldKey, newKey] of sessionPairs) {
+        const oldVal = window.sessionStorage.getItem(oldKey);
+        if (oldVal !== null) {
+          if (window.sessionStorage.getItem(newKey) === null) {
+            window.sessionStorage.setItem(newKey, oldVal);
+          }
+          window.sessionStorage.removeItem(oldKey);
+        }
+      }
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+}
+
+function ensureMigrated(): void {
+  if (migrationDone || !isBrowser()) return;
+  migrationDone = true;
+  migrateLegacyNwStorage();
+}
 
 const VALID_FAVORITE_TYPES = new Set<FavoriteType>([
   'feed',
@@ -35,6 +118,7 @@ const VALID_FAVORITE_TYPES = new Set<FavoriteType>([
 const VALID_SOURCE_KINDS = new Set<CustomSourceKind>([
   'altsource',
   'fdroid',
+  'polaris',
   'newworld'
 ]);
 
@@ -117,6 +201,36 @@ function normalizeCanonical(type: FavoriteType, id: string): string {
   return `${type}:${id}`;
 }
 
+export function buildAppFavoriteSnapshot(app: AppEntry): FavoriteSnapshot {
+  const primary = app.channels[0];
+  const safeUrl = sanitizeHttpsUrl(primary?.url);
+  const safeIcon = sanitizeHttpsUrl(app.iconUrl);
+  const safeRepo = sanitizeHttpsUrl(app.repoUrl);
+  const version = primary?.version || app.latestVersion;
+  const sizeBytes =
+    typeof primary?.sizeBytes === 'number' && primary.sizeBytes > 0
+      ? primary.sizeBytes
+      : undefined;
+  const stars =
+    typeof app.stars === 'number' && app.stars > 0 ? app.stars : undefined;
+  const updatedAt = app.versionDate || app.updatedAt || primary?.releasedAt;
+
+  return {
+    title: app.name,
+    summary: app.summary,
+    category: app.category,
+    ...(safeUrl ? { url: safeUrl } : {}),
+    ...(safeIcon ? { iconUrl: safeIcon } : {}),
+    ...(version ? { version } : {}),
+    ...(stars !== undefined ? { stars } : {}),
+    ...(sizeBytes !== undefined ? { sizeBytes } : {}),
+    ...(updatedAt ? { updatedAt } : {}),
+    ...(app.author ? { author: app.author } : {}),
+    ...(safeRepo ? { repoUrl: safeRepo } : {}),
+    ...(typeof app.isOfficial === 'boolean' ? { isOfficial: app.isOfficial } : {})
+  };
+}
+
 function normalizeFavoriteItem(raw: unknown): FavoriteRecord | null {
   if (!raw || typeof raw !== 'object') return null;
   const rec = raw as Record<string, unknown>;
@@ -132,6 +246,8 @@ function normalizeFavoriteItem(raw: unknown): FavoriteRecord | null {
       ? (rec.snapshot as Record<string, unknown>)
       : {};
   const rawUrl = typeof snapRaw.url === 'string' ? snapRaw.url.trim() : '';
+  const rawIconUrl = typeof snapRaw.iconUrl === 'string' ? snapRaw.iconUrl.trim() : '';
+  const rawRepoUrl = typeof snapRaw.repoUrl === 'string' ? snapRaw.repoUrl.trim() : '';
 
   return {
     canonicalId:
@@ -150,6 +266,21 @@ function normalizeFavoriteItem(raw: unknown): FavoriteRecord | null {
       summary: typeof snapRaw.summary === 'string' ? snapRaw.summary : '',
       category: typeof snapRaw.category === 'string' ? snapRaw.category : 'other',
       url: rawUrl && isSafeHttpsUrl(rawUrl) ? rawUrl : undefined,
+      iconUrl: rawIconUrl && isSafeHttpsUrl(rawIconUrl) ? rawIconUrl : undefined,
+      version: typeof snapRaw.version === 'string' && snapRaw.version ? snapRaw.version : undefined,
+      stars:
+        typeof snapRaw.stars === 'number' && Number.isFinite(snapRaw.stars) && snapRaw.stars > 0
+          ? snapRaw.stars
+          : undefined,
+      sizeBytes:
+        typeof snapRaw.sizeBytes === 'number' && Number.isFinite(snapRaw.sizeBytes) && snapRaw.sizeBytes > 0
+          ? snapRaw.sizeBytes
+          : undefined,
+      updatedAt:
+        typeof snapRaw.updatedAt === 'string' && snapRaw.updatedAt ? snapRaw.updatedAt : undefined,
+      author: typeof snapRaw.author === 'string' && snapRaw.author ? snapRaw.author : undefined,
+      repoUrl: rawRepoUrl && isSafeHttpsUrl(rawRepoUrl) ? rawRepoUrl : undefined,
+      isOfficial: typeof snapRaw.isOfficial === 'boolean' ? snapRaw.isOfficial : undefined,
       archiveMonth:
         typeof snapRaw.archiveMonth === 'string' ? snapRaw.archiveMonth : undefined,
       keyPoints: Array.isArray(snapRaw.keyPoints)
@@ -253,11 +384,8 @@ export function findMatchingFavorite(
 }
 
 export function getFavorites(): FavoriteRecord[] {
-  let list = readJson<unknown>(STORAGE_KEYS.favorites, null);
-  if (!Array.isArray(list)) {
-    const legacy = readJson<unknown>(STORAGE_KEYS.legacyFavoritesV2, []);
-    list = Array.isArray(legacy) ? legacy : [];
-  }
+  ensureMigrated();
+  const list = readJson<unknown>(STORAGE_KEYS.favorites, []);
   if (!Array.isArray(list)) return [];
   const normalized = list
     .map(normalizeFavoriteItem)
@@ -368,8 +496,12 @@ export function recordDownloadFavorite(record: {
     downloadedVersion: record.version?.trim() || existing?.downloadedVersion,
     downloadedAt: now,
     snapshot: {
+      ...(existing?.snapshot || {}),
       ...record.snapshot,
       url: safeUrl,
+      ...(existing?.snapshot.iconUrl && !record.snapshot.iconUrl
+        ? { iconUrl: existing.snapshot.iconUrl }
+        : {}),
       ...(existing?.snapshot.feedId && !record.snapshot.feedId
         ? { feedId: existing.snapshot.feedId }
         : {}),
@@ -387,11 +519,9 @@ export function recordDownloadFavorite(record: {
 }
 
 export function getPrefs(): UserPrefs {
+  ensureMigrated();
   const defaults = getDefaultPrefs();
-  let raw = readJson<Record<string, unknown> | null>(STORAGE_KEYS.prefs, null);
-  if (!raw || typeof raw !== 'object') {
-    raw = readJson<Record<string, unknown> | null>(STORAGE_KEYS.legacyPrefsV2, null);
-  }
+  const raw = readJson<Record<string, unknown> | null>(STORAGE_KEYS.prefs, null);
   if (!raw || typeof raw !== 'object') {
     return {
       ...defaults,
@@ -437,16 +567,6 @@ export function getPrefs(): UserPrefs {
     typeof raw.defaultSigner === 'string' && VALID_IOS_SIGNERS.has(raw.defaultSigner as IosSignerId)
       ? (raw.defaultSigner as IosSignerId)
       : 'lcsign';
-  const enabledFeedSources = Array.isArray(raw.enabledFeedSources)
-    ? [
-        ...new Set(
-          raw.enabledFeedSources
-            .filter((s): s is string => typeof s === 'string')
-            .map((s) => s.trim())
-            .filter((s) => /^[a-z0-9-]+$/i.test(s))
-        )
-      ]
-    : undefined;
 
   return {
     theme,
@@ -471,9 +591,6 @@ export function getPrefs(): UserPrefs {
       channelUrl: validHttps(tgRaw.channelUrl),
       feedbackUrl: validHttps(tgRaw.feedbackUrl)
     },
-    ...(enabledFeedSources && enabledFeedSources.length > 0
-      ? { enabledFeedSources, feedSourcesVersion: 4 }
-      : { feedSourcesVersion: 4 }),
     botRemindersEnabled:
       typeof raw.botRemindersEnabled === 'boolean' ? raw.botRemindersEnabled : false,
     localUpdateNotifyEnabled:
@@ -494,7 +611,9 @@ export function resolveEffectiveTheme(mode: ThemeMode): 'dark' | 'light' {
 
 export function applyThemeToDocument(mode: ThemeMode): void {
   if (typeof document === 'undefined') return;
-  document.documentElement.setAttribute('data-theme', resolveEffectiveTheme(mode));
+  const resolved = resolveEffectiveTheme(mode);
+  document.documentElement.setAttribute('data-theme', resolved);
+  document.documentElement.style.colorScheme = resolved;
 }
 
 export function savePrefs(partial: Partial<UserPrefs>): UserPrefs {
@@ -510,17 +629,6 @@ export function savePrefs(partial: Partial<UserPrefs>): UserPrefs {
       ...(partial.telegramOverride || {})
     }
   };
-  if ('enabledFeedSources' in partial) {
-    if (Array.isArray(partial.enabledFeedSources) && partial.enabledFeedSources.length > 0) {
-      next.enabledFeedSources = [
-        ...new Set(partial.enabledFeedSources.filter((s) => /^[a-z0-9-]+$/i.test(s)))
-      ];
-      next.feedSourcesVersion = 4;
-    } else {
-      delete next.enabledFeedSources;
-      next.feedSourcesVersion = 4;
-    }
-  }
   writeJson(STORAGE_KEYS.prefs, next);
   applyThemeToDocument(next.theme);
   return next;
@@ -535,8 +643,10 @@ function normalizeCustomSource(raw: unknown): CustomSource | null {
   const detected = detectCustomSourceKind(url);
   const kind: CustomSourceKind =
     typeof s.kind === 'string' && VALID_SOURCE_KINDS.has(s.kind as CustomSourceKind)
-      ? (s.kind as CustomSourceKind)
-      : detected?.kind || 'altsource';
+      ? (s.kind === 'newworld' ? 'polaris' : (s.kind as CustomSourceKind))
+      : detected?.kind === 'newworld'
+        ? 'polaris'
+        : detected?.kind || 'altsource';
 
   const platform: Platform =
     s.platform === 'ios' || s.platform === 'android' ? s.platform : 'ios';
@@ -564,13 +674,9 @@ function isTelegramUrl(rawUrl: string): boolean {
 }
 
 export function getCustomSources(): CustomSource[] {
-  const storedV3 = readJson<unknown>(STORAGE_KEYS.customSources, null);
-  let raw = storedV3;
-  if (!Array.isArray(raw)) {
-    const legacy = readJson<unknown>(STORAGE_KEYS.legacyCustomSourcesV2, []);
-    raw = Array.isArray(legacy) ? legacy : [];
-  }
-  if (!Array.isArray(raw)) return [];
+  ensureMigrated();
+  const storedV3 = readJson<unknown>(STORAGE_KEYS.customSources, []);
+  const raw = Array.isArray(storedV3) ? storedV3 : [];
   const cleaned = raw
     .map(normalizeCustomSource)
     .filter((item): item is CustomSource => item !== null && !isTelegramUrl(item.url));
@@ -644,9 +750,10 @@ export function removeCustomSource(id: string): void {
   writeJson(STORAGE_KEYS.customSources, next);
 }
 
-export function exportBackupJson(): ExportPayloadV3 {
+export function exportBackupJson(): ExportPayloadV4 {
   return {
-    version: 3,
+    app: 'polaris',
+    version: 4,
     exportedAt: new Date().toISOString(),
     prefs: getPrefs(),
     syncMeta: {
@@ -654,7 +761,9 @@ export function exportBackupJson(): ExportPayloadV3 {
       lastSyncedAt: null
     },
     favorites: getFavorites(),
-    customSources: getCustomSources()
+    customSources: getCustomSources().map((s) =>
+      s.kind === 'newworld' ? { ...s, kind: 'polaris' as const } : s
+    )
   };
 }
 
@@ -692,40 +801,53 @@ export function importBackupJson(rawText: string): ImportResult {
   }
 
   const obj = parsed as Record<string, unknown>;
-  if (obj.version !== 1 && obj.version !== 2 && obj.version !== 3) {
+  if (obj.version !== 1 && obj.version !== 2 && obj.version !== 3 && obj.version !== 4) {
     return {
       ok: false,
-      message: '不支持的备份版本（支持 version 1 / 2 / 3）',
+      message: '不支持的备份版本（支持 version 1 / 2 / 3 / 4）',
       warnings,
       favoritesCount: 0,
       sourcesCount: 0
     };
   }
 
+  // Dual-read compatibility: accept both new Polaris keys and legacy nw-prefixed keys
+  const rawFavorites = Array.isArray(obj.favorites)
+    ? obj.favorites
+    : Array.isArray(obj.nwFavorites)
+      ? obj.nwFavorites
+      : [];
   const nextFavorites: FavoriteRecord[] = [];
-  if (Array.isArray(obj.favorites)) {
-    for (const rawItem of obj.favorites) {
-      const normalized = normalizeFavoriteItem(rawItem);
-      if (normalized) {
-        nextFavorites.push(normalized);
-      }
+  for (const rawItem of rawFavorites) {
+    const normalized = normalizeFavoriteItem(rawItem);
+    if (normalized) {
+      nextFavorites.push(normalized);
     }
   }
 
+  const rawSources = Array.isArray(obj.customSources)
+    ? obj.customSources
+    : Array.isArray(obj.nwCustomSources)
+      ? obj.nwCustomSources
+      : [];
   const nextSources: CustomSource[] = [];
-  if (Array.isArray(obj.customSources)) {
-    for (const rawSrc of obj.customSources) {
-      const normalized = normalizeCustomSource(rawSrc);
-      if (normalized) {
-        nextSources.push(normalized);
-      } else {
-        warnings.push('已自动过滤格式无效或非 https:// 的自填源');
-      }
+  for (const rawSrc of rawSources) {
+    const normalized = normalizeCustomSource(rawSrc);
+    if (normalized) {
+      nextSources.push(normalized);
+    } else {
+      warnings.push('已自动过滤格式无效或非 https:// 的自填源');
     }
   }
 
-  if (obj.prefs && typeof obj.prefs === 'object') {
-    const p = obj.prefs as Partial<UserPrefs>;
+  const rawPrefs =
+    obj.prefs && typeof obj.prefs === 'object'
+      ? obj.prefs
+      : obj.nwPrefs && typeof obj.nwPrefs === 'object'
+        ? obj.nwPrefs
+        : null;
+  if (rawPrefs) {
+    const p = rawPrefs as Partial<UserPrefs>;
     savePrefs({
       theme: p.theme,
       appIcon: p.appIcon === 'piggy' ? 'piggy' : p.appIcon === 'pro' ? 'pro' : undefined,
@@ -737,9 +859,6 @@ export function importBackupJson(rawText: string): ImportResult {
       onboarding: p.onboarding,
       mirror: p.mirror,
       telegramOverride: p.telegramOverride,
-      enabledFeedSources: Array.isArray(p.enabledFeedSources)
-        ? p.enabledFeedSources
-        : undefined,
       botRemindersEnabled: p.botRemindersEnabled,
       localUpdateNotifyEnabled:
         typeof p.localUpdateNotifyEnabled === 'boolean'

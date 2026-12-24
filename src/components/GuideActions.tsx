@@ -68,12 +68,12 @@ export default function GuideActions({ guide }: Props) {
           type="button"
           onClick={handleToggleFav}
           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium ${
-            popping ? 'nw-pop' : ''
+            popping ? 'polaris-pop' : ''
           }`}
           style={{
-            backgroundColor: 'var(--nw-card)',
-            borderColor: 'var(--nw-border)',
-            color: isFav ? 'var(--nw-gold)' : 'var(--nw-text)'
+            backgroundColor: 'var(--polaris-card)',
+            borderColor: 'var(--polaris-border)',
+            color: isFav ? 'var(--polaris-gold)' : 'var(--polaris-text)'
           }}
         >
           <Bookmark size={14} fill={isFav ? 'currentColor' : 'none'} />
@@ -86,9 +86,9 @@ export default function GuideActions({ guide }: Props) {
             onClick={() => void handleCopyPrompt()}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium"
             style={{
-              backgroundColor: 'var(--nw-surface)',
-              borderColor: 'var(--nw-border)',
-              color: 'var(--nw-text)'
+              backgroundColor: 'var(--polaris-surface)',
+              borderColor: 'var(--polaris-border)',
+              color: 'var(--polaris-text)'
             }}
           >
             <Sparkles size={13} />
@@ -100,7 +100,7 @@ export default function GuideActions({ guide }: Props) {
       {guide.aiPrompt && (
         <div
           className="rounded-2xl border p-3.5 space-y-2"
-          style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+          style={{ backgroundColor: 'var(--polaris-card)', borderColor: 'var(--polaris-border)' }}
         >
           <div className="flex items-center justify-between gap-2 text-xs">
             <span className="font-semibold">AI 一句话部署（懒得动手直接复制给 AI）</span>
@@ -108,13 +108,13 @@ export default function GuideActions({ guide }: Props) {
               type="button"
               onClick={() => void handleCopyPrompt()}
               className="inline-flex items-center gap-1 px-2 py-0.5 rounded border text-xs shrink-0"
-              style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-text)' }}
+              style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-text)' }}
             >
               <Copy size={11} />
               <span>复制</span>
             </button>
           </div>
-          <p className="text-xs leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
+          <p className="text-xs leading-relaxed" style={{ color: 'var(--polaris-muted)' }}>
             {guide.aiPrompt}
           </p>
         </div>
@@ -123,11 +123,11 @@ export default function GuideActions({ guide }: Props) {
       {toastMsg && (
         <div
           role="status"
-          className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 nw-glass px-4 py-2 rounded-full text-xs font-medium border whitespace-nowrap"
+          className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 polaris-glass px-4 py-2 rounded-full text-xs font-medium border whitespace-nowrap"
           style={{
-            backgroundColor: 'var(--nw-surface)',
-            borderColor: 'var(--nw-gold-border)',
-            color: 'var(--nw-text)'
+            backgroundColor: 'var(--polaris-surface)',
+            borderColor: 'var(--polaris-gold-border)',
+            color: 'var(--polaris-text)'
           }}
         >
           {toastMsg}

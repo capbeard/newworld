@@ -7,7 +7,7 @@ import {
   saveCachedJson
 } from './offlineCache';
 
-const DEFAULT_REMOTE_DATA_BASE = 'https://newworld.finn199502.workers.dev/data';
+const DEFAULT_REMOTE_DATA_BASE = 'https://polaris.finn199502.workers.dev/data';
 
 export function getRemoteDataBaseUrl(): string {
   const raw =

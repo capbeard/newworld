@@ -442,32 +442,6 @@ export async function fetchGitHubLatestReleaseOnly(ownerRepo, wantedExt = '') {
   return { latestVersion, updatedAt, publishedAt, releaseNotes, releaseUrl, assetUrl, assetSize };
 }
 
-export async function fetchDockerHubMetrics(dockerHubRepo) {
-  if (!dockerHubRepo) return null;
-  const parts = dockerHubRepo.split('/');
-  const ns = parts.length === 2 ? parts[0] : 'library';
-  const name = parts.length === 2 ? parts[1] : parts[0];
-  const baseUrl = `https://hub.docker.com/v2/repositories/${ns}/${name}`;
-  const [data, tagsRes] = await Promise.all([
-    fetchJsonSafe(`${baseUrl}/`),
-    fetchJsonSafe(`${baseUrl}/tags/?page_size=4`).catch(() => null)
-  ]);
-  if (!data || typeof data !== 'object') return null;
-  const results = Array.isArray(tagsRes?.results) ? tagsRes.results : [];
-  const tag = results.find((t) => t?.name === 'latest') || results[0];
-  const amd64Size = Array.isArray(tag?.images)
-    ? tag.images.find((img) => img?.architecture === 'amd64' && typeof img?.size === 'number' && img.size > 0)?.size
-    : undefined;
-  const rawSize = amd64Size || (typeof tag?.full_size === 'number' && tag.full_size > 0 ? tag.full_size : undefined);
-
-  return {
-    pulls: typeof data.pull_count === 'number' ? data.pull_count : undefined,
-    updatedAt: typeof data.last_updated === 'string' ? data.last_updated : undefined,
-    isOfficialImage: ns === 'library',
-    ...(typeof rawSize === 'number' && rawSize > 0 ? { imageSizeBytes: rawSize } : {})
-  };
-}
-
 export async function translateEnToZhSafe(text) {
   const clean = stripEmoji(String(text || '')).trim();
   if (!clean) return '';
@@ -529,68 +503,4 @@ export function classifyAppCategoryNode(name, summary, rawCategory) {
   if (GAME_RE.test(text)) return 'game';
   if (TOOL_RE.test(text)) return 'tool';
   return 'other';
-}
-
-/**
- * Optional CI LLM hook: when GEMINI_API_KEY is injected via Actions Secrets,
- * polish up to 12 incoming feed items into crisp beginner-friendly Chinese summaries.
- * Zero-cost no-op locally or when key is unset; falls back cleanly on any network error.
- */
-export async function polishFeedWithGeminiIfConfigured(items, maxItems = 12) {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey || !Array.isArray(items) || items.length === 0) return 0;
-
-  const candidates = items
-    .filter((it) => it && (it.sourceType === 'hn' || it.sourceType === 'ph' || it.sourceType === 'telegram'))
-    .slice(0, maxItems);
-  if (candidates.length === 0) return 0;
-
-  const payloadLines = candidates.map((it, idx) => ({
-    i: idx,
-    title: String(it.title || '').slice(0, 80),
-    summary: String(it.summary || '').slice(0, 180)
-  }));
-
-  try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const prompt =
-      '请把下面科技动态整理成适合普通用户的简明中文（严禁 emoji）。返回 JSON 数组，每项字段为 {"i": 序号, "updateSummary": "20-42字单行更新总结", "keyPoints": ["要点1", "要点2"]}。输入：' +
-      JSON.stringify(payloadLines);
-
-    const res = await fetchWithTimeout(
-      endpoint,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: 'application/json', temperature: 0.3 }
-        })
-      },
-      12000
-    );
-    if (!res.ok) return 0;
-    const data = await res.json();
-    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!text) return 0;
-    const parsed = JSON.parse(text);
-    if (!Array.isArray(parsed)) return 0;
-
-    let updated = 0;
-    for (const row of parsed) {
-      const target = candidates[Number(row?.i)];
-      if (!target) continue;
-      if (typeof row.updateSummary === 'string' && row.updateSummary.trim()) {
-        target.updateSummary = stripEmoji(row.updateSummary).slice(0, 52);
-      }
-      if (Array.isArray(row.keyPoints) && row.keyPoints.length > 0) {
-        const cleanPts = row.keyPoints.map((k) => stripEmoji(String(k))).filter(Boolean).slice(0, 3);
-        if (cleanPts.length > 0) target.keyPoints = cleanPts;
-      }
-      updated += 1;
-    }
-    return updated;
-  } catch {
-    return 0;
-  }
 }

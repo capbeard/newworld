@@ -114,7 +114,7 @@ function renderInline(line: string, keyPrefix: string): ReactNode[] {
         <strong
           key={`${keyPrefix}-b-${idx}`}
           className="font-semibold"
-          style={{ color: 'var(--nw-text)' }}
+          style={{ color: 'var(--polaris-text)' }}
         >
           {match[2]}
         </strong>
@@ -125,8 +125,8 @@ function renderInline(line: string, keyPrefix: string): ReactNode[] {
           key={`${keyPrefix}-c-${idx}`}
           className="px-1 py-0.5 rounded font-mono text-[11px]"
           style={{
-            backgroundColor: 'var(--nw-bg)',
-            color: 'var(--nw-text)'
+            backgroundColor: 'var(--polaris-bg)',
+            color: 'var(--polaris-text)'
           }}
         >
           {match[3]}
@@ -143,7 +143,7 @@ function renderInline(line: string, keyPrefix: string): ReactNode[] {
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
             className="underline underline-offset-2"
-            style={{ color: 'var(--nw-text)' }}
+            style={{ color: 'var(--polaris-text)' }}
           >
             {match[4]}
           </a>
@@ -173,7 +173,7 @@ interface Props {
 export default function ReleaseNotesView({ text }: Props) {
   const preferred = pickPreferredReleaseNotes(text);
   if (!preferred) {
-    return <p style={{ color: 'var(--nw-muted)' }}>暂无更新说明</p>;
+    return <p style={{ color: 'var(--polaris-muted)' }}>暂无更新说明</p>;
   }
 
   const lines = preferred.split('\n');
@@ -189,7 +189,7 @@ export default function ReleaseNotesView({ text }: Props) {
         <ol
           key={`ol-${blockKey++}`}
           className="list-decimal pl-4 space-y-1 leading-relaxed break-words"
-          style={{ color: 'var(--nw-muted)' }}
+          style={{ color: 'var(--polaris-muted)' }}
         >
           {listItems}
         </ol>
@@ -199,7 +199,7 @@ export default function ReleaseNotesView({ text }: Props) {
         <ul
           key={`ul-${blockKey++}`}
           className="list-disc pl-4 space-y-1 leading-relaxed break-words"
-          style={{ color: 'var(--nw-muted)' }}
+          style={{ color: 'var(--polaris-muted)' }}
         >
           {listItems}
         </ul>
@@ -224,7 +224,7 @@ export default function ReleaseNotesView({ text }: Props) {
         <hr
           key={`hr-${blockKey++}`}
           className="border-t my-1.5"
-          style={{ borderColor: 'var(--nw-border)' }}
+          style={{ borderColor: 'var(--polaris-border)' }}
         />
       );
       continue;
@@ -237,7 +237,7 @@ export default function ReleaseNotesView({ text }: Props) {
         <div
           key={`h-${blockKey++}`}
           className="font-semibold pt-1 leading-snug"
-          style={{ color: 'var(--nw-text)' }}
+          style={{ color: 'var(--polaris-text)' }}
         >
           {renderInline(headingMatch[1].trim(), `h-${i}`)}
         </div>
@@ -252,7 +252,7 @@ export default function ReleaseNotesView({ text }: Props) {
         <blockquote
           key={`q-${blockKey++}`}
           className="pl-2.5 border-l-2 leading-relaxed break-words"
-          style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+          style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
         >
           {renderInline(quoteMatch[1], `q-${i}`)}
         </blockquote>
@@ -289,7 +289,7 @@ export default function ReleaseNotesView({ text }: Props) {
       <p
         key={`p-${blockKey++}`}
         className="leading-relaxed break-words"
-        style={{ color: 'var(--nw-muted)' }}
+        style={{ color: 'var(--polaris-muted)' }}
       >
         {renderInline(trimmed, `p-${i}`)}
       </p>

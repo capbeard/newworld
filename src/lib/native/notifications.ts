@@ -1,16 +1,12 @@
 import { App } from '@capacitor/app';
 import { LocalNotifications } from '@capacitor/local-notifications';
-import {
-  fetchAndroidApps,
-  fetchDockerProjects,
-  fetchIosApps
-} from '@/lib/data';
+import { fetchAndroidApps, fetchIosApps } from '@/lib/data';
 import { compareVersions } from '@/lib/mirror';
 import { getFavorites, getPrefs } from '@/lib/storage';
 import { toNativeRouteUrl } from './internalLinks';
 import { getNativeCapabilities, isNativeApp } from './platform';
 
-const NOTIFY_STATE_KEY = 'nw:local-notify-state:v1';
+const NOTIFY_STATE_KEY = 'polaris:local-notify-state:v1';
 const CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000;
 const SUMMARY_NOTIFICATION_ID = 9001;
 
@@ -115,7 +111,7 @@ export async function checkFavoriteUpdatesAndNotify(
   }
 
   const trackedFavs = getFavorites().filter(
-    (f) => (f.type === 'app' || f.type === 'docker') && Boolean(f.downloadedVersion?.trim())
+    (f) => f.type === 'app' && Boolean(f.downloadedVersion?.trim())
   );
   if (trackedFavs.length === 0) {
     writeState({ ...state, lastCheckAt: new Date().toISOString() });
@@ -130,23 +126,16 @@ export async function checkFavoriteUpdatesAndNotify(
     const needAndroid = trackedFavs.some(
       (f) => f.type === 'app' && f.canonicalId.startsWith('android:')
     );
-    const needDocker = trackedFavs.some((f) => f.type === 'docker');
 
-    const [iosRes, androidRes, dockerRes] = await Promise.all([
+    const [iosRes, androidRes] = await Promise.all([
       needIos ? fetchIosApps().catch(() => null) : Promise.resolve(null),
-      needAndroid ? fetchAndroidApps().catch(() => null) : Promise.resolve(null),
-      needDocker ? fetchDockerProjects().catch(() => null) : Promise.resolve(null)
+      needAndroid ? fetchAndroidApps().catch(() => null) : Promise.resolve(null)
     ]);
 
     const latestMap = new Map<string, { name: string; version: string }>();
     for (const app of [...(iosRes?.items || []), ...(androidRes?.items || [])]) {
       const ver = app.latestVersion || app.channels[0]?.version;
       if (ver) latestMap.set(app.canonicalId, { name: app.name, version: ver });
-    }
-    for (const proj of dockerRes?.items || []) {
-      if (proj.latestVersion) {
-        latestMap.set(proj.canonicalId, { name: proj.name, version: proj.latestVersion });
-      }
     }
 
     const updatable: Array<{ canonicalId: string; name: string; latestVersion: string }> = [];

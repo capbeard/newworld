@@ -5,24 +5,22 @@ import AppLayout from '@/layouts/AppLayout.astro';
 <AppLayout
   title="页面未找到 · Polaris"
   description="你访问的页面不存在或已被移动。"
-  activeTab="discover"
-  subtitle="跟着北极星，找好应用"
+  activeTab="apps"
 >
   <section
-    class="rounded-2xl border p-6 text-center space-y-3"
-    style="background-color: var(--nw-card); border-color: var(--nw-border);"
+    class="polaris-card border p-6 text-center space-y-3 mt-4"
   >
     <h1 class="text-base font-semibold">这个页面不存在</h1>
-    <p class="text-xs leading-relaxed" style="color: var(--nw-muted);">
-      链接可能已调整或输入有误，回到「发现」页继续浏览最新动态。
+    <p class="text-xs leading-relaxed" style="color: var(--polaris-muted);">
+      链接可能已调整或输入有误，回到「应用」首页继续浏览。
     </p>
     <div>
       <a
         href="/"
         class="inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-semibold"
-        style="background-color: var(--nw-gold); color: var(--nw-gold-fg);"
+        style="background-color: var(--polaris-gold); color: var(--polaris-gold-fg);"
       >
-        返回发现页
+        返回首页
       </a>
     </div>
   </section>

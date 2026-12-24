@@ -15,7 +15,7 @@ export function initNativeShell(): void {
   if (booted || !isNativeApp()) return;
   booted = true;
 
-  document.documentElement.setAttribute('data-nw-shell', 'native');
+  document.documentElement.setAttribute('data-polaris-shell', 'native');
   syncNativeStatusBar();
   installExternalLinkInterceptor();
   installInternalLinkInterceptor();

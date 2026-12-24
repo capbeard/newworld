@@ -3,26 +3,21 @@ import AppLayout from '@/layouts/AppLayout.astro';
 ---
 
 <AppLayout
-  title="正在前往应用 · Polaris"
-  description="页面已升级为「应用」，正在自动跳转。"
+  title="正在前往首页 · Polaris"
+  description="页面已合并至首页「应用」。"
   activeTab="apps"
-  subtitle="高星热门 · 精选直链 · 我的软件源"
 >
-  <div
-    class="rounded-2xl border p-5 text-center space-y-3"
-    style="background-color: var(--nw-card); border-color: var(--nw-border);"
-  >
-    <p class="text-sm font-semibold">「侧载」已升级为「应用」</p>
-    <p class="text-xs" style="color: var(--nw-muted);">正在为你跳转至最新应用页...</p>
+  <div class="polaris-card border p-5 text-center space-y-3 text-xs" style="color: var(--polaris-muted);">
+    <p>页面已合并至首页「应用」，正在跳转...</p>
     <a
-      href="/apps"
-      class="inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-semibold"
-      style="background-color: var(--nw-gold); color: var(--nw-gold-fg);"
+      href="/"
+      class="inline-flex items-center justify-center px-4 py-2 rounded-xl font-semibold"
+      style="background-color: var(--polaris-gold); color: var(--polaris-gold-fg);"
     >
-      立即前往应用
+      立即前往
     </a>
   </div>
-  <meta http-equiv="refresh" content="0;url=/apps" />
+  <meta http-equiv="refresh" content="0;url=/" />
   <script is:inline>
     (function () {
       var isNative = Boolean(
@@ -30,7 +25,7 @@ import AppLayout from '@/layouts/AppLayout.astro';
           typeof window.Capacitor.isNativePlatform === 'function' &&
           window.Capacitor.isNativePlatform()
       );
-      window.location.replace((isNative ? '/apps/index.html' : '/apps') + window.location.search);
+      window.location.replace((isNative ? '/index.html' : '/') + window.location.search + window.location.hash);
     })();
   </script>
 </AppLayout>

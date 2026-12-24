@@ -1,5 +1,0 @@
-{ "version": 1, "updatedAt": "2026-12-17T12:00:00Z", "items": [
-  { "id": "seed-20261217-1", "category": "sideload", "title": "i短剧 v1.0.36：修复 Cloudflare 人机验证", "summary": "免费短剧播放器更新，官方直链已收录精选层。", "sourceName": "ipa-source", "sourceUrl": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.36-release", "publishedAt": "2026-12-17T08:00:00Z", "appId": "com.local.STV" },
-  { "id": "seed-20261217-2", "category": "selfhost", "title": "家庭影院怎么搭：飞牛 + Emby 全流程", "summary": "改装笔记本当 NAS，4K 直放不转码，朋友也能远程看。", "sourceName": "新世界标杆教程", "sourceUrl": "/guides/fnos-emby-home-theater", "publishedAt": "2026-12-17T08:00:00Z", "guideId": "fnos-emby-home-theater" },
-  { "id": "seed-20261217-3", "category": "sideload", "title": "小白第一课：iPhone 装 IPA 三步走", "summary": "先装签名工具，再加源，最后点获取，全程十分钟。", "sourceName": "新世界标杆教程", "sourceUrl": "/guides/ios-sideload-first-steps", "publishedAt": "2026-12-17T08:00:00Z", "guideId": "ios-sideload-first-steps" }
-] }

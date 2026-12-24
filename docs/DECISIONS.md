@@ -266,3 +266,23 @@
 - **新手引导迁出应用至 README**：删除 `src/components/OnboardingModal.tsx` 及无引用旧组件 `MePanel.tsx`、`RoadmapGuideSheet.tsx`；移除设置页「使用说明」三按钮卡片，改为唯一外链「新手指南（README）」直达仓库主页 `#快速上手`；`README.md` 完整重写为 Polaris 首页与四步快速上手指南（安装 IPA / 添加软件源 / 收藏与下载追踪 / 长按切换签名工具）。保留 `UserPrefs.onboarding` 可选字段以兼容旧 JSON 备份导入。
 - **去顶栏与顶部防透遮罩**：移除 `AppLayout.astro` 顶部品牌 `<header>`（图标 + Polaris + 口号），所有页面直达内容（品牌保留在设置页关于弹窗与 README）；新增固定 `.nw-status-backdrop`（`fixed top-0 inset-x-0 z-30 h-[env(safe-area-inset-top)]`）适配深浅双色毛玻璃/近不透明底，同步更新 `meta[name="theme-color"]`（深色 `#090b10` / 浅色 `#f2f2f7`）；`DiscoverFeed` / `AppsHub` / `SelfhostHub` 吸顶筛选栏改为 `sticky top-[env(safe-area-inset-top)]` 紧贴安全区下沿。
 - **保留与外部待办**：Bundle ID（`app.newworld.ios` / `.ShareExtension`）、`newworld://` Scheme、`nw:*` 存储键、四底栏、进阶私服、深浅双版图标、镜像加速默认开启与长按 5 款签名工具全部保持不变。仓外引用（`capbeard/ipa-source` 下载链接、Cloudflare Workers Git 连接与 `newworld.finn199502.workers.dev`、Telegram `@newworld_app*`、Deploy Key 标题）不在本仓修改范围，已列清单交站长/Muse 处理。
+
+
+## 2026-12-24 (feat/ipa-mvp · `v0.3.0`)：架构收口、Bundle ID 改名 `app.polaris.ios`、体验精修与桌面端适配
+
+- **砍掉私服容器与 3 底栏收口**：彻底移除 `设置 → 进阶 → 私服容器`、`/selfhost`、`/build`、`DockerCard`、`SelfhostHub`、`pipeline:docker`、Docker JSON 数据与相关指南。根路由 `/` 直接展示「应用」主页面，底栏精简为 3 项（应用 / 收藏 / 设置）；旧路径 `/apps`、`/sideload` 自动重定向至 `/`。
+- **极简品牌头与「今日种草」收编**：仅在 `/` 吸顶顶栏左侧放置北极星图标 + `<h1>Polaris</h1>`（无口号，不增加顶栏高度）。信息流源严格精简为 6 个（默认开启：小众软件 / 异次元 / 少数派；可选开启：Widget / 秀儿科技 / 开源中国），裁撤其余 9 个源并本地化全部 6 枚源图标，收编为「应用」页顶部紧凑可折叠「今日种草」横滑条，仅保留已读置灰、收藏、直达原链、一键搜应用 4 个动作。
+- **命名与包名彻底收口**：Bundle ID 正式改名为 `app.polaris.ios` 与 `app.polaris.ios.ShareExtension`；URL Scheme 注册 `polaris://` 并双注册 `newworld://` 过渡一个版本；`localStorage` 由 `nw:*` 自动无损迁移至 `polaris:*`（校验后删旧键），备份导出升为 `version: 4` 并双读兼容旧字段；SW 缓存升级为 `polaris-cache-v1` / `polaris-img-v1`；IndexedDB、事件名、CSS 变量与类名统一改为 `polaris`。
+- **域名与外部入口**：按站长拍板，设置页隐藏 Telegram 群组入口（清理硬编码 `@newworld_app` 回退与「待站长填地址」文案）；Cloudflare Workers 服务名切至 `polaris`（`https://polaris.finn199502.workers.dev`），新增 `worker/index.ts` 通过 `ENABLE_LEGACY_REDIRECT` 开关控制旧域名 301 跳转。
+- **核心体验与桌面端优化**：设置页使用构建时静态 `site.json` 初始渲染消除 CLS；镜像加速先显示 `自动择优 · 测速中…`，完成显示节点与实测毫秒延迟并支持重测；收藏离线快照持久化完整元数据（图标/版本/Star/体积/更新时间/作者/仓库）并在收藏页复用 `AppCard`；转签名主按钮升级为分裂按钮（Split Button）并在设置页新增「默认签名工具」；`>=1024px` 放宽至 `880px` 双列网格，新增 `Esc` / `/` / `Cmd+K` 快捷键、主题同步细滚动条与横向胶囊右侧渐隐遮罩。
+
+
+## 2026-12-24 (feat/ipa-mvp · `ipa-v0.3.1`)：彻底砍掉「今日种草」与 Telegram 推送残留，回归纯净应用目录
+
+- **站长拍板砍掉「今日种草」（取代 v0.3.0 的 6 源收编方案）**：不再重做、不留隐藏开关/折叠入口/占位提示。「应用」页回归纯粹的高星应用目录（搜索 + 分类 + 列表直达首屏），产品结构固定为 **应用 / 收藏 / 设置** 三底栏。
+- **全面清理代码、管线与静态数据**：
+  - UI/数据层：删除 `DailyPicksStrip.tsx`、`src/lib/feedDedupe.ts`、`src/lib/data.ts` 中全部 `fetchFeed*`/`normalizeFeedItem`/`mapLegacyFeedCategory`、`src/types/contract.ts` 中全部 Feed 类型与 `FEED_CATEGORY_META`；`FavoritesPanel` 与 `ReviewFavoriteModal` 不再拉取 `feed/latest.json`。
+  - 存储与向后兼容：`src/lib/storage.ts` 移除 `VALID_DISCOVER_SOURCE_IDS`/`DEFAULT_DISCOVER_SOURCE_IDS`、`readPicks`/`dailyPicksCollapsed`、`enabledFeedSources`/`feedSourcesVersion`，并在启动迁移中一次性清理孤儿键 `polaris:read-picks:v1`、`polaris:daily-picks-collapsed:v1`（含 `nw:` 旧名）；保留 `FavoriteType` 中的 `'feed'` 枚举，确保导入含 `feed` 收藏与 `enabledFeedSources` 的旧备份 JSON 不崩溃、不丢失既有应用/教程收藏。
+  - 管线与 Telegram 残留：删除 `sync-feed.mjs`、`notify-telegram.mjs`、`alert-failure.mjs`、`polishFeedWithGeminiIfConfigured`、`package.json` 的 `pipeline:feed`/`pipeline:notify`；`run-all.mjs` 仅保留 `sync-ios.mjs` + `sync-android.mjs`；`sources.config.json` 移除 `discoverSources`、`adKeywords` 及 feed-only 阈值；`.github/workflows/sync-data.yml` 移除 Telegram/Gemini Secrets 与告警步骤。
+  - 数据与资源：删除 `data/feed/**`、`public/data/feed/**` 及 6 枚 feed 专属源图标（保留 `github.png`）；`public/sw.js` 缓存升至 `polaris-cache-v2` 并移除旧 feed 预缓存路径。
+- **保持不变**：三底栏、iOS/安卓切换、搜索与 GitHub 搜索、自定义源、镜像默认开、分裂按钮与长按 5 款签名工具、`app.polaris.ios` Bundle ID、双 URL Scheme（`polaris://` + `newworld://`）、顶部状态栏防透遮罩及 Cloudflare 生产域名配置。

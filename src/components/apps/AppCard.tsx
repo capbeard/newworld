@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   Bookmark,
+  ChevronDown,
   Copy,
   Download,
   ExternalLink,
@@ -14,6 +15,7 @@ import {
 } from '@/lib/native';
 import { applyMirrorUrl, compareVersions } from '@/lib/mirror';
 import {
+  buildAppFavoriteSnapshot,
   findMatchingFavorite,
   isAppFavorited,
   recordDownloadFavorite,
@@ -227,12 +229,7 @@ export default function AppCard({
       id: app.canonicalId,
       canonicalId: app.canonicalId,
       version: rawVersion || undefined,
-      snapshot: {
-        title: app.name,
-        summary: app.summary,
-        category: app.category,
-        url: actionBaseUrl
-      }
+      snapshot: buildAppFavoriteSnapshot(app)
     });
     if (onToast && mirroredAction?.mirrored) {
       onToast(`已通过${mirroredAction.mirrorLabel}打开`);
@@ -247,15 +244,15 @@ export default function AppCard({
       referrerPolicy="no-referrer"
       onError={() => setIconFailed(true)}
       className="w-10 h-10 rounded-xl border object-cover shrink-0"
-      style={{ borderColor: 'var(--nw-border)', backgroundColor: 'var(--nw-surface)' }}
+      style={{ borderColor: 'var(--polaris-border)', backgroundColor: 'var(--polaris-surface)' }}
     />
   ) : (
     <div
       className="w-10 h-10 rounded-xl border flex items-center justify-center text-sm font-bold shrink-0"
       style={{
-        backgroundColor: 'var(--nw-surface)',
-        borderColor: 'var(--nw-border)',
-        color: 'var(--nw-text)'
+        backgroundColor: 'var(--polaris-surface)',
+        borderColor: 'var(--polaris-border)',
+        color: 'var(--polaris-text)'
       }}
     >
       {app.name.slice(0, 1).toUpperCase()}
@@ -276,11 +273,11 @@ export default function AppCard({
         });
       }}
       className={`border cursor-pointer space-y-2.5 ${
-        nested ? 'rounded-xl p-3' : 'nw-card nw-card-press p-4'
-      } ${showDownloadedBanner && hasUpdate ? 'nw-card-updatable' : ''}`}
+        nested ? 'rounded-xl p-3' : 'polaris-card polaris-card-press p-4'
+      } ${showDownloadedBanner && hasUpdate ? 'polaris-card-updatable' : ''}`}
       style={
         nested
-          ? { backgroundColor: 'var(--nw-surface)', borderColor: 'var(--nw-border)' }
+          ? { backgroundColor: 'var(--polaris-surface)', borderColor: 'var(--polaris-border)' }
           : undefined
       }
     >
@@ -309,9 +306,9 @@ export default function AppCard({
                 <span
                   className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] border"
                   style={{
-                    backgroundColor: 'var(--nw-surface)',
-                    borderColor: 'var(--nw-border)',
-                    color: 'var(--nw-muted)'
+                    backgroundColor: 'var(--polaris-surface)',
+                    borderColor: 'var(--polaris-border)',
+                    color: 'var(--polaris-muted)'
                   }}
                 >
                   <ShieldCheck size={10} />
@@ -322,9 +319,9 @@ export default function AppCard({
                 <span
                   className="px-1.5 py-0.5 rounded-full text-[10px] border font-medium"
                   style={{
-                    backgroundColor: 'var(--nw-gold-soft)',
-                    borderColor: 'var(--nw-gold-border)',
-                    color: 'var(--nw-gold)'
+                    backgroundColor: 'var(--polaris-gold-soft)',
+                    borderColor: 'var(--polaris-gold-border)',
+                    color: 'var(--polaris-gold)'
                   }}
                 >
                   可更新
@@ -333,12 +330,12 @@ export default function AppCard({
             </div>
 
             {app.author && (
-              <div className="text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
+              <div className="text-[11px] truncate" style={{ color: 'var(--polaris-muted)' }}>
                 {app.author}
               </div>
             )}
 
-            <p className="text-xs leading-relaxed pt-0.5" style={{ color: 'var(--nw-muted)' }}>
+            <p className="text-xs leading-relaxed pt-0.5" style={{ color: 'var(--polaris-muted)' }}>
               {app.summary}
             </p>
           </div>
@@ -346,11 +343,11 @@ export default function AppCard({
 
         {starsText && (
           <span
-            className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-medium nw-num"
+            className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-medium polaris-num"
             style={{
-              backgroundColor: 'var(--nw-surface)',
-              borderColor: 'var(--nw-border)',
-              color: 'var(--nw-muted)'
+              backgroundColor: 'var(--polaris-surface)',
+              borderColor: 'var(--polaris-border)',
+              color: 'var(--polaris-muted)'
             }}
             title={`GitHub 星标 ${starsText}`}
           >
@@ -365,18 +362,18 @@ export default function AppCard({
       {/* 收藏页版本对比提示行 */}
       {showDownloadedBanner && favRecord?.downloadedVersion && (
         <div
-          className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border text-[11px] nw-num"
+          className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border text-[11px] polaris-num"
           style={
             hasUpdate
               ? {
-                  backgroundColor: 'var(--nw-gold-soft)',
-                  borderColor: 'var(--nw-gold-border)',
-                  color: 'var(--nw-gold)'
+                  backgroundColor: 'var(--polaris-gold-soft)',
+                  borderColor: 'var(--polaris-gold-border)',
+                  color: 'var(--polaris-gold)'
                 }
               : {
-                  backgroundColor: nested ? 'var(--nw-card)' : 'var(--nw-surface)',
-                  borderColor: 'var(--nw-border)',
-                  color: 'var(--nw-muted)'
+                  backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
+                  borderColor: 'var(--polaris-border)',
+                  color: 'var(--polaris-muted)'
                 }
           }
         >
@@ -391,10 +388,10 @@ export default function AppCard({
         </div>
       )}
 
-      {/* 元信息行：分类胶囊 + 版本胶囊 + 体积胶囊，日期右对齐弱色（与应用/私服统一） */}
+      {/* 元信息行：分类胶囊 + 版本胶囊 + 体积胶囊，日期右对齐弱色 */}
       <div
-        className="flex items-center justify-between gap-2 text-[10px] nw-num"
-        style={{ color: 'var(--nw-muted)' }}
+        className="flex items-center justify-between gap-2 text-[10px] polaris-num"
+        style={{ color: 'var(--polaris-muted)' }}
       >
         <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
           {showCategoryBadge && (
@@ -413,9 +410,9 @@ export default function AppCard({
             <span
               className="px-2 py-0.5 rounded-full border leading-none"
               style={{
-                backgroundColor: nested ? 'var(--nw-card)' : 'var(--nw-surface)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-text)'
+                backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
+                borderColor: 'var(--polaris-border)',
+                color: 'var(--polaris-text)'
               }}
             >
               {versionText}
@@ -425,9 +422,9 @@ export default function AppCard({
             <span
               className="px-2 py-0.5 rounded-full border leading-none"
               style={{
-                backgroundColor: nested ? 'var(--nw-card)' : 'var(--nw-surface)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-muted)'
+                backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
+                borderColor: 'var(--polaris-border)',
+                color: 'var(--polaris-muted)'
               }}
             >
               {sizeText}
@@ -440,7 +437,7 @@ export default function AppCard({
       {/* 直接操作栏：收藏 / 复制 / (iOS .ipa 转 LCSign) / 下载或发布页 */}
       <div
         className="pt-2 border-t space-y-1.5"
-        style={{ borderColor: 'var(--nw-border)' }}
+        style={{ borderColor: 'var(--polaris-border)' }}
       >
         <div className="flex items-center justify-between gap-1.5 flex-wrap">
           <div className="flex items-center gap-1.5 min-w-0">
@@ -449,19 +446,19 @@ export default function AppCard({
               aria-label={isFav ? `取消收藏 ${app.name}` : `收藏 ${app.name}`}
               onClick={(e) => onToggleFavorite(e, app)}
               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium transition-colors ${
-                isPopping ? 'nw-pop' : ''
+                isPopping ? 'polaris-pop' : ''
               }`}
               style={
                 isFav
                   ? {
-                      backgroundColor: 'var(--nw-gold-soft)',
-                      borderColor: 'var(--nw-gold-border)',
-                      color: 'var(--nw-gold)'
+                      backgroundColor: 'var(--polaris-gold-soft)',
+                      borderColor: 'var(--polaris-gold-border)',
+                      color: 'var(--polaris-gold)'
                     }
                   : {
-                      backgroundColor: nested ? 'var(--nw-card)' : 'var(--nw-surface)',
-                      borderColor: 'var(--nw-border)',
-                      color: 'var(--nw-text)'
+                      backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
+                      borderColor: 'var(--polaris-border)',
+                      color: 'var(--polaris-text)'
                     }
               }
             >
@@ -484,9 +481,9 @@ export default function AppCard({
                 }}
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium transition-colors"
                 style={{
-                  backgroundColor: nested ? 'var(--nw-card)' : 'var(--nw-surface)',
-                  borderColor: 'var(--nw-border)',
-                  color: 'var(--nw-text)'
+                  backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
+                  borderColor: 'var(--polaris-border)',
+                  color: 'var(--polaris-text)'
                 }}
               >
                 <Copy size={11} />
@@ -497,54 +494,71 @@ export default function AppCard({
 
           <div className="shrink-0 flex items-center gap-1.5">
             {signerHref && mirroredAction && (
-              <a
-                href={signerHref}
-                title="短按直达当前默认签名工具，长按切换"
-                onPointerDown={(e) => {
-                  if (e.button !== 0 && e.pointerType === 'mouse') return;
-                  longPressTriggeredRef.current = false;
-                  pressStartRef.current = { x: e.clientX, y: e.clientY };
-                  cancelLongPress();
-                  longPressTimerRef.current = window.setTimeout(() => {
-                    longPressTimerRef.current = null;
-                    longPressTriggeredRef.current = true;
-                    setShowSignerPicker(true);
-                  }, 450);
-                }}
-                onPointerMove={(e) => {
-                  if (!pressStartRef.current) return;
-                  const dx = Math.abs(e.clientX - pressStartRef.current.x);
-                  const dy = Math.abs(e.clientY - pressStartRef.current.y);
-                  if (dx > 10 || dy > 10) cancelLongPress();
-                }}
-                onPointerUp={cancelLongPress}
-                onPointerCancel={cancelLongPress}
-                onPointerLeave={cancelLongPress}
-                onContextMenu={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  cancelLongPress();
-                  longPressTriggeredRef.current = true;
-                  setShowSignerPicker(true);
-                }}
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  if (longPressTriggeredRef.current) {
-                    longPressTriggeredRef.current = false;
-                    return;
-                  }
-                  launchSigner(activeSigner.id);
-                }}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium transition-colors select-none touch-manipulation"
+              <div
+                className="inline-flex items-stretch rounded-full border overflow-hidden select-none"
                 style={{
-                  backgroundColor: nested ? 'var(--nw-card)' : 'var(--nw-surface)',
-                  borderColor: 'var(--nw-gold-border)',
-                  color: 'var(--nw-gold)'
+                  backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
+                  borderColor: 'var(--polaris-gold-border)',
+                  color: 'var(--polaris-gold)'
                 }}
               >
-                <span>转 {activeSigner.shortLabel}</span>
-              </a>
+                <a
+                  href={signerHref}
+                  title={`用 ${activeSigner.name} 打开（短按直接唤起，长按或点右侧箭头切换）`}
+                  onPointerDown={(e) => {
+                    if (e.button !== 0 && e.pointerType === 'mouse') return;
+                    longPressTriggeredRef.current = false;
+                    pressStartRef.current = { x: e.clientX, y: e.clientY };
+                    cancelLongPress();
+                    longPressTimerRef.current = window.setTimeout(() => {
+                      longPressTimerRef.current = null;
+                      longPressTriggeredRef.current = true;
+                      setShowSignerPicker(true);
+                    }, 450);
+                  }}
+                  onPointerMove={(e) => {
+                    if (!pressStartRef.current) return;
+                    const dx = Math.abs(e.clientX - pressStartRef.current.x);
+                    const dy = Math.abs(e.clientY - pressStartRef.current.y);
+                    if (dx > 10 || dy > 10) cancelLongPress();
+                  }}
+                  onPointerUp={cancelLongPress}
+                  onPointerCancel={cancelLongPress}
+                  onPointerLeave={cancelLongPress}
+                  onContextMenu={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    cancelLongPress();
+                    longPressTriggeredRef.current = true;
+                    setShowSignerPicker(true);
+                  }}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (longPressTriggeredRef.current) {
+                      longPressTriggeredRef.current = false;
+                      return;
+                    }
+                    launchSigner(activeSigner.id);
+                  }}
+                  className="inline-flex items-center pl-2.5 pr-1.5 py-1 text-[11px] font-medium whitespace-nowrap touch-manipulation transition-opacity hover:opacity-85"
+                >
+                  <span>用 {activeSigner.shortLabel} 打开</span>
+                </a>
+                <button
+                  type="button"
+                  aria-label="切换签名工具"
+                  title="切换默认签名工具"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setShowSignerPicker(true);
+                  }}
+                  className="inline-flex items-center justify-center px-1.5 py-1 border-l transition-colors hover:opacity-85"
+                  style={{ borderColor: 'var(--polaris-gold-border)' }}
+                >
+                  <ChevronDown size={12} />
+                </button>
+              </div>
             )}
 
             {mirroredAction && (
@@ -558,8 +572,8 @@ export default function AppCard({
                 }}
                 className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold shadow-sm transition-transform active:scale-95"
                 style={{
-                  backgroundColor: 'var(--nw-gold)',
-                  color: 'var(--nw-gold-fg)'
+                  backgroundColor: 'var(--polaris-gold)',
+                  color: 'var(--polaris-gold-fg)'
                 }}
               >
                 {isDirectPackage ? <Download size={12} /> : <ExternalLink size={12} />}
@@ -572,19 +586,19 @@ export default function AppCard({
 
       {/* 展开当前版更新说明（平滑过渡 + 按需懒加载 + Markdown 渲染） */}
       {hasOpened && (
-        <div className="nw-collapse" data-open={expanded ? 'true' : 'false'}>
-          <div className="nw-collapse-inner">
+        <div className="polaris-collapse" data-open={expanded ? 'true' : 'false'}>
+          <div className="polaris-collapse-inner">
             <div
-              className="pt-2.5 border-t space-y-2 text-xs nw-fade-in"
-              style={{ borderColor: 'var(--nw-border)' }}
+              className="pt-2.5 border-t space-y-2 text-xs polaris-fade-in"
+              style={{ borderColor: 'var(--polaris-border)' }}
             >
-              <div className="font-semibold" style={{ color: 'var(--nw-text)' }}>
+              <div className="font-semibold" style={{ color: 'var(--polaris-text)' }}>
                 更新说明
               </div>
               {loadingNotes ? (
                 <div className="space-y-1.5 py-1 animate-pulse">
-                  <div className="h-3 w-4/5 rounded" style={{ backgroundColor: 'var(--nw-surface)' }} />
-                  <div className="h-3 w-3/5 rounded" style={{ backgroundColor: 'var(--nw-surface)' }} />
+                  <div className="h-3 w-4/5 rounded" style={{ backgroundColor: 'var(--polaris-surface)' }} />
+                  <div className="h-3 w-3/5 rounded" style={{ backgroundColor: 'var(--polaris-surface)' }} />
                 </div>
               ) : (
                 <ReleaseNotesView text={resolvedNotes} />
@@ -597,7 +611,7 @@ export default function AppCard({
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
                   className="inline-flex items-center gap-1 underline underline-offset-4"
-                  style={{ color: 'var(--nw-muted)' }}
+                  style={{ color: 'var(--polaris-muted)' }}
                 >
                   <span>前往官方仓库</span>
                   <ExternalLink size={11} />
@@ -610,9 +624,15 @@ export default function AppCard({
 
       {showSignerPicker && isIosIpa && (
         <SignerPickerModal
+          mode="launch"
           activeSignerId={activeSigner.id}
           appName={app.name}
           onClose={() => setShowSignerPicker(false)}
+          onSetDefault={(chosenId) => {
+            savePrefs({ defaultSigner: chosenId });
+            const chosen = getSignerById(chosenId);
+            onToast?.(`已设为默认签名工具：${chosen.name}`);
+          }}
           onSelect={(chosenId) => {
             savePrefs({ defaultSigner: chosenId });
             setShowSignerPicker(false);

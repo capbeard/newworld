@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Semantic version without v prefix (e.g. 0.2.1)
+        description: Semantic version without v prefix (e.g. 0.3.1)
         type: string
-        default: '0.2.1'
+        default: '0.3.1'
         required: false
   push:
     tags:
@@ -37,14 +37,14 @@ jobs:
             TAG_NAME="${GITHUB_REF_NAME}"
             IPA_VERSION="${TAG_NAME#ipa-v}"
           else
-            RAW="${INPUT_VERSION:-0.2.1}"
+            RAW="${INPUT_VERSION:-0.3.1}"
             RAW="${RAW#ipa-v}"
             RAW="${RAW#v}"
             IPA_VERSION="${RAW}"
             TAG_NAME="ipa-v${IPA_VERSION}"
           fi
           if ! [[ "${IPA_VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
-            echo "::error::Invalid IPA version: ${IPA_VERSION} (expected semver like 0.2.1)"
+            echo "::error::Invalid IPA version: ${IPA_VERSION} (expected semver like 0.3.1)"
             exit 1
           fi
           IPA_NAME="polaris-v${IPA_VERSION}-unsigned.ipa"
@@ -164,12 +164,13 @@ jobs:
 
           ## 本次变更（Polaris v${IPA_VERSION}）
 
-          - 仓库已更名为 \`capbeard/polaris\`，仓内硬编码旧仓库 URL 已全部更新，不再依赖重定向。
-          - 站内新手引导弹窗（OnboardingModal）与重复说明入口已移除；完整新手上手指南迁移至仓库主页 README「快速上手」，设置页仅保留一条 README 指南链接。
-          - 移除顶部品牌栏（图标 + Polaris + 口号），所有页面直达内容；品牌保留在设置页「关于 Polaris」与 README。
-          - 新增顶部安全区/状态栏防透毛玻璃遮罩（\`nw-status-backdrop\`），深浅双色模式下滚动内容不再透到时间/电量下方，吸顶筛选栏同步贴合安全区下沿。
-          - 同步合入 \`main\` 分支最新每小时数据管线产物（保留 \`schemaVersion: 1\` 与 \`generatedAt\`）。
-          - 保持不变：Bundle ID（\`app.newworld.ios\`）、URL Scheme（\`newworld://\`）、四底栏（发现 / 应用 / 收藏 / 设置）、设置页进阶私服入口、浅色/深色双版图标、镜像加速默认开启与长按切换 5 款签名工具。
+          > **从 v0.2.x 及更早版本升级的迁移指南**：由于包名已收口为 \`app.polaris.ios\`，老版本用户需先在旧 App 的『设置 → 备份与恢复』导出 JSON，卸载旧包后安装新包，再导入 JSON 恢复收藏与配置。
+
+          - 彻底移除「今日种草」及全部 RSS/TG 信息流管线与缓存数据，应用页回归纯净高星应用目录（搜索 + 分类 + 列表直达首屏）。
+          - 清理旧版 Telegram 推送管线残留（\`notify-telegram.mjs\`、\`alert-failure.mjs\` 及相关 Actions secrets/告警步骤）。
+          - 启动时自动清理孤儿 localStorage 键（\`polaris:read-picks:v1\`、\`polaris:daily-picks-collapsed:v1\`），旧版含 \`feed\` 收藏与 \`enabledFeedSources\` 的备份 JSON 仍可无损兼容导入。
+          - Service Worker 缓存升至 \`polaris-cache-v2\`，自动淘汰旧信息流缓存。
+          - 保留不变：三底栏（应用 / 收藏 / 设置）、iOS / 安卓切换、自定义源、镜像默认开启、分裂按钮与长按切换 5 款签名工具、Bundle ID \`app.polaris.ios\` 与双 URL Scheme（\`polaris://\` + \`newworld://\`）。
 
           ## 签名与安装方法
 
@@ -177,21 +178,21 @@ jobs:
           - 下载本页 Assets 中的 \`${IPA_NAME}\`（切勿下载 Source code），或通过站长公开 \`ipa-source\` 源导入。
           - 可使用 **LCSign**、**Feather**、**SideStore**、**AltStore** 或 **TrollStore**（支持版本）直接导入安装；本包为纯未签名产物，已校验不含 \`embedded.mobileprovision\`。
 
-          ### 2. Bundle ID 可自由改写
-          - 默认主包 Bundle ID：\`app.newworld.ios\`（为保证已有源与链接连续性，本轮保留不改）
-          - 默认分享扩展 Bundle ID：\`app.newworld.ios.ShareExtension\`
+          ### 2. Bundle ID 与 URL Scheme
+          - 默认主包 Bundle ID：\`app.polaris.ios\`
+          - 默认分享扩展 Bundle ID：\`app.polaris.ios.ShareExtension\`
           - 显式 App ID 证书或 LCSign 签名时可自由改写主包 Bundle ID（保留扩展时需保持 \`<主包ID>.ShareExtension\` 同前缀）。
-          - 分享扩展采用 \`newworld://import-source\` URL Scheme 传参，不强依赖 App Group 能力。
+          - 分享扩展采用 \`polaris://import-source\` URL Scheme 传参（主包同时兼容 \`newworld://\` 过渡），不强依赖 App Group 能力。
 
           ### 3. 移除 Embedded 与扩展说明
           - 若你的证书或免费自签工具不支持签名 App Extension，请在签名工具中移除 \`PlugIns/ShareExtension.appex\` 后仅签主包。
-          - 移除扩展不影响四页浏览、离线缓存、本地通知、转签名长按切换与手动添加自定义源等全部核心功能。
+          - 移除扩展不影响三页浏览、离线缓存、本地通知、转签名分裂按钮与手动添加自定义源等全部核心功能。
           - 如提示存在旧的 Embedded 配置或扩展签名冲突，勾选「移除扩展 / 仅签主应用」或删除 \`embedded.mobileprovision\` 后重新签名即可。
 
           ## 合规与定位说明
 
-          - 线上 PWA（https://newworld.finn199502.workers.dev）继续作为免费免签入口长期维护，不停服、不降级。
-          - 本项目仅聚合官方直链与开源自建信息，不提供签名服务或证书销售；第三方社区源仅支持用户自行粘贴或分享导入。
+          - 线上 PWA（https://polaris.finn199502.workers.dev）继续作为免费免签入口长期维护，不停服、不降级。
+          - 本项目仅聚合官方直链与开源应用动态，不提供签名服务或证书销售；第三方社区源仅支持用户自行粘贴或分享导入。
           EOF
 
           if gh release view "${TAG_NAME}" >/dev/null 2>&1; then

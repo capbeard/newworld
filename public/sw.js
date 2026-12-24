@@ -1,10 +1,8 @@
-const CACHE_NAME = 'nw-cache-v36';
-const IMG_CACHE_NAME = 'nw-img-v1';
+const CACHE_NAME = 'polaris-cache-v2';
+const IMG_CACHE_NAME = 'polaris-img-v1';
 const MAX_IMG_ENTRIES = 120;
 const APP_SHELL = [
   '/',
-  '/apps',
-  '/selfhost',
   '/favorites',
   '/settings',
   '/manifest.webmanifest?v=21',
@@ -15,11 +13,8 @@ const APP_SHELL = [
   '/icons/icon-light-192.png?v=21',
   '/icons/icon-light-180.png?v=21',
   '/data/config/site.json',
-  '/data/feed/sources.json',
-  '/data/feed/latest.json',
   '/data/apps/ios-index.json',
-  '/data/apps/android-index.json',
-  '/data/apps/docker-index.json'
+  '/data/apps/android-index.json'
 ];
 
 async function trimImageCache(cache, maxEntries) {

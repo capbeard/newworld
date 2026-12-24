@@ -1,10 +1,10 @@
 import { ExternalLink, X } from 'lucide-react';
 import { sanitizeHttpsUrl } from '@/lib/url';
-import type { FavoriteRecord, FavoriteType, FeedItem, SiteConfig } from '@/types/contract';
+import type { FavoriteRecord, FavoriteType, SiteConfig } from '@/types/contract';
 
 const FAVORITE_TYPE_LABELS: Record<'all' | FavoriteType, string> = {
   all: '全部',
-  feed: '动态',
+  feed: '历史动态',
   app: '应用',
   docker: '容器',
   guide: '教程',
@@ -20,19 +20,14 @@ function formatShortDate(iso?: string): string {
 
 interface ReviewModalProps {
   fav: FavoriteRecord;
-  resolvedFeed?: FeedItem;
   latestHref?: string;
   onClose: () => void;
 }
 
-export function ReviewFavoriteModal({ fav, resolvedFeed, latestHref, onClose }: ReviewModalProps) {
-  const safeExternalUrl = sanitizeHttpsUrl(fav.snapshot.url || resolvedFeed?.sources[0]?.url);
-  const resolvedKeyPoints =
-    (fav.snapshot.keyPoints && fav.snapshot.keyPoints.length > 0
-      ? fav.snapshot.keyPoints
-      : resolvedFeed?.keyPoints) || [];
-  const resolvedBackground =
-    fav.snapshot.background || resolvedFeed?.background || resolvedFeed?.detail;
+export function ReviewFavoriteModal({ fav, latestHref, onClose }: ReviewModalProps) {
+  const safeExternalUrl = sanitizeHttpsUrl(fav.snapshot.url);
+  const resolvedKeyPoints = fav.snapshot.keyPoints || [];
+  const resolvedBackground = fav.snapshot.background;
 
   return (
     <div
@@ -44,16 +39,16 @@ export function ReviewFavoriteModal({ fav, resolvedFeed, latestHref, onClose }: 
         aria-modal="true"
         aria-label={fav.snapshot.title}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[480px] max-h-[82dvh] nw-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
+        className="w-full max-w-[480px] max-h-[82dvh] polaris-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
         style={{
-          color: 'var(--nw-text)',
+          color: 'var(--polaris-text)',
           paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
         }}
       >
-        <div className="nw-sheet-handle" />
+        <div className="polaris-sheet-handle" />
         <div
           className="flex items-start justify-between gap-2 pb-2 border-b"
-          style={{ borderColor: 'var(--nw-border)' }}
+          style={{ borderColor: 'var(--polaris-border)' }}
         >
           <h3 className="text-sm font-semibold leading-snug">{fav.snapshot.title}</h3>
           <button
@@ -61,25 +56,25 @@ export function ReviewFavoriteModal({ fav, resolvedFeed, latestHref, onClose }: 
             aria-label="关闭详情回顾"
             onClick={onClose}
             className="shrink-0 p-1 rounded-lg border"
-            style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+            style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
           >
             <X size={15} />
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs" style={{ color: 'var(--nw-muted)' }}>
+        <div className="flex flex-wrap items-center gap-2 text-xs" style={{ color: 'var(--polaris-muted)' }}>
           <span>{FAVORITE_TYPE_LABELS[fav.type] || '收藏'}</span>
-          {(fav.snapshot.sourceName || resolvedFeed?.sources[0]?.name) && (
-            <span>· 来源：{fav.snapshot.sourceName || resolvedFeed?.sources[0]?.name}</span>
+          {(fav.snapshot.sourceName) && (
+            <span>· 来源：{fav.snapshot.sourceName}</span>
           )}
-          {(fav.snapshot.publishedAt || resolvedFeed?.publishedAt) && (
-            <span>· {formatShortDate(fav.snapshot.publishedAt || resolvedFeed?.publishedAt)}</span>
+          {(fav.snapshot.publishedAt) && (
+            <span>· {formatShortDate(fav.snapshot.publishedAt)}</span>
           )}
         </div>
 
-        {(fav.snapshot.summary || resolvedFeed?.summary) && (
+        {(fav.snapshot.summary) && (
           <p className="text-xs leading-relaxed">
-            {fav.snapshot.summary || resolvedFeed?.summary}
+            {fav.snapshot.summary}
           </p>
         )}
 
@@ -87,12 +82,12 @@ export function ReviewFavoriteModal({ fav, resolvedFeed, latestHref, onClose }: 
           <div
             className="p-3 rounded-xl border space-y-1.5 text-xs"
             style={{
-              backgroundColor: 'var(--nw-surface)',
-              borderColor: 'var(--nw-border)'
+              backgroundColor: 'var(--polaris-surface)',
+              borderColor: 'var(--polaris-border)'
             }}
           >
             <div className="font-semibold">核心要点</div>
-            <ul className="list-disc pl-4 space-y-1" style={{ color: 'var(--nw-muted)' }}>
+            <ul className="list-disc pl-4 space-y-1" style={{ color: 'var(--polaris-muted)' }}>
               {resolvedKeyPoints.map((pt, i) => (
                 <li key={i} className="leading-relaxed">
                   {pt}
@@ -106,12 +101,12 @@ export function ReviewFavoriteModal({ fav, resolvedFeed, latestHref, onClose }: 
           <div
             className="p-3 rounded-xl border space-y-1 text-xs leading-relaxed"
             style={{
-              backgroundColor: 'var(--nw-bg)',
-              borderColor: 'var(--nw-border)'
+              backgroundColor: 'var(--polaris-bg)',
+              borderColor: 'var(--polaris-border)'
             }}
           >
             <div className="font-semibold">背景说明</div>
-            <p style={{ color: 'var(--nw-muted)' }}>{resolvedBackground}</p>
+            <p style={{ color: 'var(--polaris-muted)' }}>{resolvedBackground}</p>
           </div>
         )}
 
@@ -121,8 +116,8 @@ export function ReviewFavoriteModal({ fav, resolvedFeed, latestHref, onClose }: 
               href={latestHref}
               className="flex-1 py-2.5 rounded-xl text-center font-semibold"
               style={{
-                backgroundColor: 'var(--nw-gold)',
-                color: 'var(--nw-gold-fg)'
+                backgroundColor: 'var(--polaris-gold)',
+                color: 'var(--polaris-gold-fg)'
               }}
             >
               前往对应页面查看
@@ -135,9 +130,9 @@ export function ReviewFavoriteModal({ fav, resolvedFeed, latestHref, onClose }: 
               rel="noopener noreferrer"
               className="flex-1 inline-flex items-center justify-center gap-1 py-2.5 rounded-xl border font-medium"
               style={{
-                backgroundColor: 'var(--nw-surface)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-text)'
+                backgroundColor: 'var(--polaris-surface)',
+                borderColor: 'var(--polaris-border)',
+                color: 'var(--polaris-text)'
               }}
             >
               <span>前往原链接</span>
@@ -168,22 +163,22 @@ export function ExportBackupModal({ exportJson, onClose, onCopy, onDownload }: E
         aria-modal="true"
         aria-label="导出备份"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[480px] max-h-[82dvh] nw-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
+        className="w-full max-w-[480px] max-h-[82dvh] polaris-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
         style={{
           paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
         }}
       >
-        <div className="nw-sheet-handle" />
+        <div className="polaris-sheet-handle" />
         <div
           className="flex items-center justify-between pb-2 border-b"
-          style={{ borderColor: 'var(--nw-border)' }}
+          style={{ borderColor: 'var(--polaris-border)' }}
         >
-          <h3 className="text-sm font-semibold">导出备份（version: 3）</h3>
+          <h3 className="text-sm font-semibold">导出备份（version: 4）</h3>
           <button
             type="button"
             onClick={onClose}
             className="p-1 rounded-lg border"
-            style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+            style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
           >
             <X size={15} />
           </button>
@@ -191,9 +186,9 @@ export function ExportBackupModal({ exportJson, onClose, onCopy, onDownload }: E
         <pre
           className="p-3 rounded-xl border font-mono text-xs overflow-x-auto max-h-60"
           style={{
-            backgroundColor: 'var(--nw-bg)',
-            borderColor: 'var(--nw-border)',
-            color: 'var(--nw-muted)'
+            backgroundColor: 'var(--polaris-bg)',
+            borderColor: 'var(--polaris-border)',
+            color: 'var(--polaris-muted)'
           }}
         >
           {exportJson}
@@ -204,9 +199,9 @@ export function ExportBackupModal({ exportJson, onClose, onCopy, onDownload }: E
             onClick={() => onCopy(exportJson, '已复制完整备份 JSON')}
             className="py-2 rounded-xl border text-xs font-medium"
             style={{
-              backgroundColor: 'var(--nw-surface)',
-              borderColor: 'var(--nw-border)',
-              color: 'var(--nw-text)'
+              backgroundColor: 'var(--polaris-surface)',
+              borderColor: 'var(--polaris-border)',
+              color: 'var(--polaris-text)'
             }}
           >
             一键复制
@@ -215,7 +210,7 @@ export function ExportBackupModal({ exportJson, onClose, onCopy, onDownload }: E
             type="button"
             onClick={onDownload}
             className="py-2 rounded-xl text-xs font-semibold"
-            style={{ backgroundColor: 'var(--nw-gold)', color: 'var(--nw-gold-fg)' }}
+            style={{ backgroundColor: 'var(--polaris-gold)', color: 'var(--polaris-gold-fg)' }}
           >
             下载 .json 文件
           </button>
@@ -252,35 +247,35 @@ export function ImportBackupModal({
         aria-modal="true"
         aria-label="导入恢复"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[480px] max-h-[82dvh] nw-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
+        className="w-full max-w-[480px] max-h-[82dvh] polaris-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
         style={{
           paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
         }}
       >
-        <div className="nw-sheet-handle" />
+        <div className="polaris-sheet-handle" />
         <div
           className="flex items-center justify-between pb-2 border-b"
-          style={{ borderColor: 'var(--nw-border)' }}
+          style={{ borderColor: 'var(--polaris-border)' }}
         >
           <h3 className="text-sm font-semibold">导入恢复（JSON）</h3>
           <button
             type="button"
             onClick={onClose}
             className="p-1 rounded-lg border"
-            style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+            style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
           >
             <X size={15} />
           </button>
         </div>
-        <p className="text-xs" style={{ color: 'var(--nw-muted)' }}>
-          兼容 version 1 / 2 / 3 备份文件；自动校验 https:// 协议并忽略未知字段。
+        <p className="text-xs" style={{ color: 'var(--polaris-muted)' }}>
+          兼容 version 1 / 2 / 3 / 4 及旧版备份字段；自动校验 https:// 协议并忽略未知字段。
         </p>
         <label
           className="block w-full py-2 px-3 rounded-xl border text-xs text-center cursor-pointer"
           style={{
-            backgroundColor: 'var(--nw-surface)',
-            borderColor: 'var(--nw-border)',
-            color: 'var(--nw-text)'
+            backgroundColor: 'var(--polaris-surface)',
+            borderColor: 'var(--polaris-border)',
+            color: 'var(--polaris-text)'
           }}
         >
           选择本地 .json 文件
@@ -295,27 +290,27 @@ export function ImportBackupModal({
           rows={5}
           value={importText}
           onChange={(e) => onChangeText(e.target.value)}
-          placeholder='粘贴备份 JSON，例如 {"version":3,"favorites":[],"customSources":[]}'
+          placeholder='粘贴备份 JSON，例如 {"version":4,"favorites":[],"customSources":[]}'
           className="w-full p-2.5 rounded-xl border font-mono text-xs outline-none"
           style={{
-            backgroundColor: 'var(--nw-bg)',
-            borderColor: 'var(--nw-border)',
-            color: 'var(--nw-text)'
+            backgroundColor: 'var(--polaris-bg)',
+            borderColor: 'var(--polaris-border)',
+            color: 'var(--polaris-text)'
           }}
         />
         {importFeedback && (
           <div
             className="p-2.5 rounded-xl border text-xs space-y-1"
             style={{
-              backgroundColor: 'var(--nw-surface)',
-              borderColor: 'var(--nw-border)'
+              backgroundColor: 'var(--polaris-surface)',
+              borderColor: 'var(--polaris-border)'
             }}
           >
             <div className={importFeedback.ok ? 'text-emerald-400' : 'text-red-400'}>
               {importFeedback.message}
             </div>
             {importFeedback.warnings.map((w, i) => (
-              <div key={i} style={{ color: 'var(--nw-muted)' }}>
+              <div key={i} style={{ color: 'var(--polaris-muted)' }}>
                 {w}
               </div>
             ))}
@@ -325,7 +320,7 @@ export function ImportBackupModal({
           type="button"
           onClick={onConfirm}
           className="w-full py-2.5 rounded-xl text-xs font-semibold"
-          style={{ backgroundColor: 'var(--nw-gold)', color: 'var(--nw-gold-fg)' }}
+          style={{ backgroundColor: 'var(--polaris-gold)', color: 'var(--polaris-gold-fg)' }}
         >
           校验并恢复数据
         </button>
@@ -352,15 +347,15 @@ export function InfoLegalModal({ mode, appVersion, siteConfig, onClose }: InfoMo
         aria-modal="true"
         aria-label={mode === 'about' ? '关于 Polaris' : '用户协议与隐私说明'}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[480px] max-h-[80dvh] nw-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
+        className="w-full max-w-[480px] max-h-[80dvh] polaris-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
         style={{
           paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
         }}
       >
-        <div className="nw-sheet-handle" />
+        <div className="polaris-sheet-handle" />
         <div
           className="flex items-center justify-between pb-2 border-b"
-          style={{ borderColor: 'var(--nw-border)' }}
+          style={{ borderColor: 'var(--polaris-border)' }}
         >
           <h3 className="text-sm font-semibold">
             {mode === 'about' ? '关于 Polaris' : '用户协议与隐私说明'}
@@ -369,28 +364,28 @@ export function InfoLegalModal({ mode, appVersion, siteConfig, onClose }: InfoMo
             type="button"
             onClick={onClose}
             className="p-1 rounded-lg border"
-            style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+            style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
           >
             <X size={15} />
           </button>
         </div>
         {mode === 'about' ? (
-          <div className="space-y-2 text-xs leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
-            <p style={{ color: 'var(--nw-text)' }} className="font-medium">
+          <div className="space-y-2 text-xs leading-relaxed" style={{ color: 'var(--polaris-muted)' }}>
+            <p style={{ color: 'var(--polaris-text)' }} className="font-medium">
               Polaris v{appVersion} · {siteConfig?.slogan || '跟着北极星，找好应用'}
             </p>
             <p>{siteConfig?.aboutText}</p>
           </div>
         ) : (
-          <div className="space-y-3 text-xs leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
+          <div className="space-y-3 text-xs leading-relaxed" style={{ color: 'var(--polaris-muted)' }}>
             <div>
-              <div className="font-semibold mb-1" style={{ color: 'var(--nw-text)' }}>
+              <div className="font-semibold mb-1" style={{ color: 'var(--polaris-text)' }}>
                 用户协议
               </div>
               <p>{siteConfig?.termsSummary}</p>
             </div>
             <div>
-              <div className="font-semibold mb-1" style={{ color: 'var(--nw-text)' }}>
+              <div className="font-semibold mb-1" style={{ color: 'var(--polaris-text)' }}>
                 隐私说明
               </div>
               <p>{siteConfig?.privacySummary}</p>

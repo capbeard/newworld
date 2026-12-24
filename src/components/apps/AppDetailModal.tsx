@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Copy, ExternalLink, X, Zap } from 'lucide-react';
 import { applyMirrorUrl } from '@/lib/mirror';
 import { recordDownloadFavorite, savePrefs } from '@/lib/storage';
@@ -39,6 +40,12 @@ export default function AppDetailModal({
   onCopy,
   onToast
 }: Props) {
+  useEffect(() => {
+    const onEsc = () => onClose();
+    window.addEventListener('polaris:escape', onEsc);
+    return () => window.removeEventListener('polaris:escape', onEsc);
+  }, [onClose]);
+
   const handleDownloadChannel = (ch: Channel, originalUrl: string) => {
     recordDownloadFavorite({
       type: 'app',
@@ -75,21 +82,21 @@ export default function AppDetailModal({
         aria-modal="true"
         aria-label={`获取 ${app.name}`}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[480px] max-h-[84dvh] nw-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
+        className="w-full max-w-[480px] max-h-[84dvh] polaris-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
         style={{
-          color: 'var(--nw-text)',
+          color: 'var(--polaris-text)',
           paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
         }}
       >
-        <div className="nw-sheet-handle" />
+        <div className="polaris-sheet-handle" />
         <div
           className="flex items-start justify-between gap-2 pb-2.5 border-b"
-          style={{ borderColor: 'var(--nw-border)' }}
+          style={{ borderColor: 'var(--polaris-border)' }}
         >
           <div>
             <h3 className="text-sm font-semibold">获取 {app.name}</h3>
             {app.bundleId && (
-              <p className="text-xs font-mono mt-0.5" style={{ color: 'var(--nw-muted)' }}>
+              <p className="text-xs font-mono mt-0.5" style={{ color: 'var(--polaris-muted)' }}>
                 {app.bundleId}（应用唯一标识）
               </p>
             )}
@@ -99,13 +106,13 @@ export default function AppDetailModal({
             aria-label="关闭获取窗口"
             onClick={onClose}
             className="shrink-0 p-1 rounded-lg border"
-            style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+            style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
           >
             <X size={15} />
           </button>
         </div>
 
-        <p className="text-xs leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
+        <p className="text-xs leading-relaxed" style={{ color: 'var(--polaris-muted)' }}>
           客观说明：仅整理公开下载直链或原帖地址与检查时间，不代表对第三方包的安全担保；点击下载将自动存入你的收藏并记录版本。
         </p>
 
@@ -123,8 +130,8 @@ export default function AppDetailModal({
                 key={`${ch.label}-${idx}`}
                 className="rounded-xl border p-3 space-y-2 text-xs"
                 style={{
-                  backgroundColor: 'var(--nw-surface)',
-                  borderColor: 'var(--nw-border)'
+                  backgroundColor: 'var(--polaris-surface)',
+                  borderColor: 'var(--polaris-border)'
                 }}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -132,14 +139,14 @@ export default function AppDetailModal({
                     {idx === 0 ? '推荐 · ' : '备选 · '}
                     {CHANNEL_KIND_LABELS[ch.kind]}（{ch.label}）
                   </span>
-                  <span style={{ color: 'var(--nw-muted)' }}>
+                  <span style={{ color: 'var(--polaris-muted)' }}>
                     {CHANNEL_STATUS_LABELS[ch.status]}
                   </span>
                 </div>
 
                 <div
                   className="flex flex-wrap items-center gap-x-3 gap-y-1"
-                  style={{ color: 'var(--nw-muted)' }}
+                  style={{ color: 'var(--polaris-muted)' }}
                 >
                   {ch.version && <span>版本 v{ch.version}</span>}
                   {sizeMb && <span>体积 {sizeMb}</span>}
@@ -150,14 +157,14 @@ export default function AppDetailModal({
                       style={
                         mirrorInfo.mirrored
                           ? {
-                              backgroundColor: 'var(--nw-gold-soft)',
-                              borderColor: 'var(--nw-gold-border)',
-                              color: 'var(--nw-gold)'
+                              backgroundColor: 'var(--polaris-gold-soft)',
+                              borderColor: 'var(--polaris-gold-border)',
+                              color: 'var(--polaris-gold)'
                             }
                           : {
-                              backgroundColor: 'var(--nw-card)',
-                              borderColor: 'var(--nw-border)',
-                              color: 'var(--nw-muted)'
+                              backgroundColor: 'var(--polaris-card)',
+                              borderColor: 'var(--polaris-border)',
+                              color: 'var(--polaris-muted)'
                             }
                       }
                     >
@@ -169,7 +176,7 @@ export default function AppDetailModal({
                 </div>
 
                 {!safeUrl || !mirrorInfo || isBroken ? (
-                  <div style={{ color: 'var(--nw-muted)' }}>
+                  <div style={{ color: 'var(--polaris-muted)' }}>
                     {isBroken ? '该渠道最近检测不可用。' : '链接格式受限。'}
                   </div>
                 ) : isPostOnly ? (
@@ -180,9 +187,9 @@ export default function AppDetailModal({
                     onClick={() => handleDownloadChannel(ch, safeUrl)}
                     className="inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-xl border font-medium"
                     style={{
-                      backgroundColor: 'var(--nw-card)',
-                      borderColor: 'var(--nw-border)',
-                      color: 'var(--nw-text)'
+                      backgroundColor: 'var(--polaris-card)',
+                      borderColor: 'var(--polaris-border)',
+                      color: 'var(--polaris-text)'
                     }}
                   >
                     <span>前往原帖 / 发布页</span>
@@ -201,9 +208,9 @@ export default function AppDetailModal({
                         }
                         className="inline-flex items-center justify-center gap-1 py-2 rounded-xl border font-medium"
                         style={{
-                          backgroundColor: 'var(--nw-card)',
-                          borderColor: 'var(--nw-border)',
-                          color: 'var(--nw-text)'
+                          backgroundColor: 'var(--polaris-card)',
+                          borderColor: 'var(--polaris-border)',
+                          color: 'var(--polaris-text)'
                         }}
                       >
                         <Copy size={12} />
@@ -216,9 +223,9 @@ export default function AppDetailModal({
                         onClick={() => handleDownloadChannel(ch, safeUrl)}
                         className="inline-flex items-center justify-center gap-1 py-2 rounded-xl font-semibold"
                         style={{
-                          backgroundColor: idx === 0 ? 'var(--nw-gold)' : 'var(--nw-card)',
-                          color: idx === 0 ? 'var(--nw-gold-fg)' : 'var(--nw-text)',
-                          border: idx === 0 ? 'none' : '1px solid var(--nw-border)'
+                          backgroundColor: idx === 0 ? 'var(--polaris-gold)' : 'var(--polaris-card)',
+                          color: idx === 0 ? 'var(--polaris-gold-fg)' : 'var(--polaris-text)',
+                          border: idx === 0 ? 'none' : '1px solid var(--polaris-border)'
                         }}
                       >
                         <span>{mirrorInfo.mirrored ? '镜像下载' : '下载文件'}</span>
@@ -230,9 +237,9 @@ export default function AppDetailModal({
                       <div
                         className="flex items-center justify-between gap-2 p-2 rounded-lg border"
                         style={{
-                          backgroundColor: 'var(--nw-bg)',
-                          borderColor: 'var(--nw-border)',
-                          color: 'var(--nw-muted)'
+                          backgroundColor: 'var(--polaris-bg)',
+                          borderColor: 'var(--polaris-border)',
+                          color: 'var(--polaris-muted)'
                         }}
                       >
                         <span>直连下载慢或打不开？</span>
@@ -241,9 +248,9 @@ export default function AppDetailModal({
                           onClick={() => handleToggleMirrorQuick(true)}
                           className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-semibold"
                           style={{
-                            backgroundColor: 'var(--nw-gold-soft)',
-                            color: 'var(--nw-gold)',
-                            border: '1px solid var(--nw-gold-border)'
+                            backgroundColor: 'var(--polaris-gold-soft)',
+                            color: 'var(--polaris-gold)',
+                            border: '1px solid var(--polaris-gold-border)'
                           }}
                         >
                           <Zap size={11} />
@@ -256,9 +263,9 @@ export default function AppDetailModal({
                       <div
                         className="flex items-center justify-between gap-2 p-2 rounded-lg border"
                         style={{
-                          backgroundColor: 'var(--nw-bg)',
-                          borderColor: 'var(--nw-border)',
-                          color: 'var(--nw-muted)'
+                          backgroundColor: 'var(--polaris-bg)',
+                          borderColor: 'var(--polaris-border)',
+                          color: 'var(--polaris-muted)'
                         }}
                       >
                         <span>镜像为第三方转发加速，重要包请核对哈希。</span>
@@ -266,7 +273,7 @@ export default function AppDetailModal({
                           type="button"
                           onClick={() => handleToggleMirrorQuick(false)}
                           className="shrink-0 underline underline-offset-4"
-                          style={{ color: 'var(--nw-text)' }}
+                          style={{ color: 'var(--polaris-text)' }}
                         >
                           切回直连
                         </button>
@@ -281,7 +288,7 @@ export default function AppDetailModal({
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 underline underline-offset-4"
-                    style={{ color: 'var(--nw-muted)' }}
+                    style={{ color: 'var(--polaris-muted)' }}
                   >
                     <span>查看发布说明</span>
                     <ExternalLink size={11} />
@@ -295,18 +302,18 @@ export default function AppDetailModal({
         {/* 下载后怎么装三步简述 */}
         <div
           className="rounded-xl border p-3 space-y-2 text-xs"
-          style={{ backgroundColor: 'var(--nw-bg)', borderColor: 'var(--nw-border)' }}
+          style={{ backgroundColor: 'var(--polaris-bg)', borderColor: 'var(--polaris-border)' }}
         >
           <div className="font-semibold">下载后怎么装（三步简述）</div>
           {app.platform === 'android' ? (
-            <ol className="list-decimal pl-4 space-y-1" style={{ color: 'var(--nw-muted)' }}>
+            <ol className="list-decimal pl-4 space-y-1" style={{ color: 'var(--polaris-muted)' }}>
               <li>下载得到的 `.apk` 安装包可在手机通知栏或「下载」目录找到。</li>
               <li>点击安装包如提示风险，按引导开启「允许安装来自此来源的应用」。</li>
               <li>安装后建议核对包名与 GitHub 官方发布版本号是否一致。</li>
             </ol>
           ) : (
             <>
-              <ol className="list-decimal pl-4 space-y-1" style={{ color: 'var(--nw-muted)' }}>
+              <ol className="list-decimal pl-4 space-y-1" style={{ color: 'var(--polaris-muted)' }}>
                 <li>下载得到的 `.ipa` 文件保存在手机「文件」App 中。</li>
                 <li>用你的签名工具导入该 `.ipa`，签好自己的证书后点击安装。</li>
                 <li>首次打开如提示未受信任，前往系统「设置 → 通用 → VPN 与设备管理」信任即可。</li>
@@ -315,14 +322,14 @@ export default function AppDetailModal({
                 <a
                   href="/guides/ios-signing-methods"
                   className="underline underline-offset-4"
-                  style={{ color: 'var(--nw-text)' }}
+                  style={{ color: 'var(--polaris-text)' }}
                 >
                   四种签名怎么选 &rsaquo;
                 </a>
                 <a
                   href="/guides/ios-sideload-first-steps"
                   className="underline underline-offset-4"
-                  style={{ color: 'var(--nw-text)' }}
+                  style={{ color: 'var(--polaris-text)' }}
                 >
                   完整安装入门 &rsaquo;
                 </a>

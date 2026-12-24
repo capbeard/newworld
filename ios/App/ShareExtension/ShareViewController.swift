@@ -2,7 +2,7 @@ import UIKit
 import UniformTypeIdentifiers
 
 /// Polaris iOS 分享扩展（纯 UIKit，兼容 APPLICATION_EXTENSION_API_ONLY = YES）。
-/// 不强依赖 App Group 能力：签名证书改写 Bundle ID 时，通过 URL Scheme (newworld://import-source)
+/// 不强依赖 App Group 能力：签名证书改写 Bundle ID 时，通过 URL Scheme (polaris://import-source)
 /// 将用户主动分享的软件源链接交回主 App 完成实时解析预览与确认。
 final class ShareViewController: UIViewController {
     private let cardView = UIView()
@@ -154,7 +154,7 @@ final class ShareViewController: UIViewController {
         }
 
         var components = URLComponents()
-        components.scheme = "newworld"
+        components.scheme = "polaris"
         components.host = "import-source"
         components.queryItems = [URLQueryItem(name: "url", value: trimmed)]
         guard let deepLink = components.url else {

@@ -1,8 +1,10 @@
-const DB_NAME = 'nw-offline-cache-v1';
+const DB_NAME = 'polaris-offline-cache-v1';
+const LEGACY_DB_NAME = 'nw-offline-cache-v1';
 const STORE_NAME = 'json';
 const DB_VERSION = 1;
 
-export const NETWORK_STATE_EVENT = 'nw:network-state';
+export const NETWORK_STATE_EVENT = 'polaris:network-state';
+let legacyDbDeleted = false;
 
 export type OfflineReason = 'offline' | 'network-error' | 'bundled-snapshot';
 
@@ -30,6 +32,14 @@ let currentState: OfflineBannerState = {
 function openCacheDb(): Promise<IDBDatabase | null> {
   if (typeof window === 'undefined' || typeof window.indexedDB === 'undefined') {
     return Promise.resolve(null);
+  }
+  if (!legacyDbDeleted) {
+    legacyDbDeleted = true;
+    try {
+      window.indexedDB.deleteDatabase(LEGACY_DB_NAME);
+    } catch {
+      // ignore
+    }
   }
   if (dbPromise) return dbPromise;
   dbPromise = new Promise((resolve) => {

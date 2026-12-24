@@ -5,7 +5,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
  * Bundle ID 采用常规值，使用个人/显式 App ID 证书或 LCSign 签名时可自由改写。
  */
 const config: CapacitorConfig = {
-  appId: 'app.newworld.ios',
+  appId: 'app.polaris.ios',
   appName: 'Polaris',
   webDir: 'dist',
   ios: {
