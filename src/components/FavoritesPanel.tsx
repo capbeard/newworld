@@ -510,11 +510,7 @@ export default function FavoritesPanel() {
                             color: 'var(--polaris-muted)'
                           }}
                         >
-                          {fav.type === 'docker'
-                            ? '容器'
-                            : fav.type === 'feed'
-                              ? '动态'
-                              : '收藏'}
+                          {fav.type === 'feed' ? '动态' : '收藏'}
                         </span>
                       </div>
                       {fav.snapshot.summary && (
