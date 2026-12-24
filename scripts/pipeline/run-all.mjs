@@ -1,12 +1,10 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { PIPELINE_DIR, ROOT_DIR, fetchWithTimeout } from './lib.mjs';
+import { PIPELINE_DIR, ROOT_DIR } from './lib.mjs';
 
-// Data steps: one failing must not discard the others' fresh data.
-// Notify is best-effort only and never fails the pipeline.
-const dataSteps = ['sync-ios.mjs', 'sync-android.mjs', 'sync-feed.mjs'];
-const notifyStep = 'notify-telegram.mjs';
+// Data steps: one failing must not discard the other's fresh data.
+const dataSteps = ['sync-ios.mjs', 'sync-android.mjs'];
 
 function runStep(script) {
   console.log(`\n==> Running ${script}`);
@@ -26,32 +24,6 @@ function runStep(script) {
     .join(' | ')
     .slice(0, 600);
   return { script, ok, status: res.status, tail };
-}
-
-async function alertPartialFailure(failures) {
-  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
-  const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
-  if (!token || !chatId || failures.length === 0) return;
-  const runUrl =
-    process.env.GITHUB_SERVER_URL && process.env.GITHUB_REPOSITORY && process.env.GITHUB_RUN_ID
-      ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`
-      : '';
-  const lines = [
-    'Polaris 数据管线部分失败（其余数据已正常同步）',
-    `时间：${new Date().toISOString()}`,
-    ...failures.map((f) => `- ${f.script} exit ${f.status}: ${f.tail}`),
-    ...(runUrl ? [`任务详情：${runUrl}`] : [])
-  ];
-  try {
-    const res = await fetchWithTimeout(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: chatId, text: lines.join('\n').slice(0, 3800), disable_web_page_preview: true })
-    });
-    if (!res.ok) console.error(`[run-all] Telegram alert HTTP ${res.status}`);
-  } catch (err) {
-    console.error('[run-all] Telegram alert failed:', err?.message || err);
-  }
 }
 
 const results = dataSteps.map(runStep);
@@ -79,12 +51,6 @@ if (successes.length === 0) {
 
 if (failures.length > 0) {
   console.log(`[run-all] Partial failure: ${failures.map((f) => f.script).join(', ')}; continuing with ${successes.length} successful step(s).`);
-  await alertPartialFailure(failures);
-}
-
-const notify = runStep(notifyStep);
-if (!notify.ok) {
-  console.log(`::warning title=Pipeline notify failed::${notifyStep} exit ${notify.status}: ${notify.tail}`);
 }
 
 console.log(`[run-all] Done: ${successes.length}/${dataSteps.length} data steps ok.`);

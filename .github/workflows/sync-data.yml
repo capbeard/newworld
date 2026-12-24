@@ -26,10 +26,6 @@ jobs:
       - name: Run open-source data pipeline
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TELEGRAM_SUBSCRIBED_IDS: ${{ secrets.TELEGRAM_SUBSCRIBED_IDS }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: npm run pipeline:sync
 
       - name: Commit and push updated data
@@ -41,13 +37,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data
-          git commit -m "chore(pipeline): sync expanded catalog and hourly feed"
+          git commit -m "chore(pipeline): sync iOS and Android app catalogs"
           git push
-
-      - name: Alert Telegram on pipeline failure
-        if: failure()
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: node scripts/pipeline/alert-failure.mjs

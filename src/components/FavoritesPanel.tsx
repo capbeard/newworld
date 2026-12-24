@@ -2,7 +2,6 @@ import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react
 import { ExternalLink, Search, Trash2 } from 'lucide-react';
 import {
   fetchAndroidApps,
-  fetchFeedLatest,
   fetchIosApps,
   fetchSiteConfig
 } from '@/lib/data';
@@ -23,7 +22,6 @@ import type {
   AppCategory,
   AppEntry,
   FavoriteRecord,
-  FeedItem,
   SiteConfig,
   UserPrefs
 } from '@/types/contract';
@@ -101,7 +99,6 @@ export default function FavoritesPanel() {
   const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
   const [siteConfig, setSiteConfig] = useState<SiteConfig | null>(null);
   const [appCatalog, setAppCatalog] = useState<Record<string, AppEntry>>({});
-  const [feedMap, setFeedMap] = useState<Record<string, FeedItem>>({});
   const [favFilter, setFavFilter] = useState<FavFilter>('all');
   const [favQuery, setFavQuery] = useState('');
   const [popId, setPopId] = useState<string | null>(null);
@@ -179,21 +176,6 @@ export default function FavoritesPanel() {
     window.addEventListener('polaris:tab-refresh', onTabRefresh);
     return () => window.removeEventListener('polaris:tab-refresh', onTabRefresh);
   }, [refreshCatalogs]);
-
-  useEffect(() => {
-    if (!reviewFav || Object.keys(feedMap).length > 0) return;
-    if (reviewFav.type !== 'feed' && !reviewFav.snapshot.feedId) return;
-    void fetchFeedLatest()
-      .then((feedRes) => {
-        const fMap: Record<string, FeedItem> = {};
-        for (const item of feedRes.items || []) {
-          fMap[item.id] = item;
-          if (item.targetId) fMap[item.targetId] = item;
-        }
-        setFeedMap(fMap);
-      })
-      .catch(() => {});
-  }, [reviewFav, feedMap]);
 
   const resolveLatestVersion = useCallback(
     (fav: FavoriteRecord): string | undefined => {
@@ -305,10 +287,6 @@ export default function FavoritesPanel() {
     setTimeout(() => setPopId((prev) => (prev === app.canonicalId ? null : prev)), 260);
     showToast(saved ? '已加入收藏夹' : '已取消收藏');
   };
-
-  const resolvedReviewFeed = reviewFav
-    ? feedMap[reviewFav.snapshot.feedId || reviewFav.id] || feedMap[reviewFav.canonicalId]
-    : undefined;
 
   return (
     <div className="space-y-3.5">
@@ -572,7 +550,6 @@ export default function FavoritesPanel() {
         <Suspense fallback={null}>
           <ReviewFavoriteModal
             fav={reviewFav}
-            resolvedFeed={resolvedReviewFeed}
             latestHref={
               appCatalog[reviewFav.canonicalId]
                 ? `/?app=${encodeURIComponent(reviewFav.canonicalId)}`

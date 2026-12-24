@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Semantic version without v prefix (e.g. 0.3.0)
+        description: Semantic version without v prefix (e.g. 0.3.1)
         type: string
-        default: '0.3.0'
+        default: '0.3.1'
         required: false
   push:
     tags:
@@ -37,14 +37,14 @@ jobs:
             TAG_NAME="${GITHUB_REF_NAME}"
             IPA_VERSION="${TAG_NAME#ipa-v}"
           else
-            RAW="${INPUT_VERSION:-0.3.0}"
+            RAW="${INPUT_VERSION:-0.3.1}"
             RAW="${RAW#ipa-v}"
             RAW="${RAW#v}"
             IPA_VERSION="${RAW}"
             TAG_NAME="ipa-v${IPA_VERSION}"
           fi
           if ! [[ "${IPA_VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
-            echo "::error::Invalid IPA version: ${IPA_VERSION} (expected semver like 0.3.0)"
+            echo "::error::Invalid IPA version: ${IPA_VERSION} (expected semver like 0.3.1)"
             exit 1
           fi
           IPA_NAME="polaris-v${IPA_VERSION}-unsigned.ipa"
@@ -164,12 +164,13 @@ jobs:
 
           ## 本次变更（Polaris v${IPA_VERSION}）
 
-          > **破坏性升级迁移指南**：由于包名已正式收口为 \`app.polaris.ios\`，老版本用户需先在旧 App 的『设置 → 备份与恢复』导出 JSON，卸载旧包后安装新包，再导入 JSON 恢复收藏与配置。
+          > **从 v0.2.x 及更早版本升级的迁移指南**：由于包名已收口为 \`app.polaris.ios\`，老版本用户需先在旧 App 的『设置 → 备份与恢复』导出 JSON，卸载旧包后安装新包，再导入 JSON 恢复收藏与配置。
 
-          - 信息架构收口为 3 底栏（应用 / 收藏 / 设置），彻底移除私服容器（Docker）；根路由直接呈现应用页并配极简北极星图标 + \`Polaris\` 顶栏。
-          - 发现源精简为 6 个（默认：小众软件 / 异次元 / 少数派；可选：Widget / 秀儿科技 / 开源中国），图标全部本地静态化，收编至应用页顶部紧凑可折叠「今日种草」横滑条（已读置灰 / 收藏 / 直达原链 / 一键搜应用）。
-          - 命名全面收口为 Polaris：Bundle ID 变更为 \`app.polaris.ios\` / \`app.polaris.ios.ShareExtension\`，URL Scheme 同时注册 \`polaris://\` 与 \`newworld://\`（过渡一版），存储迁移为 \`polaris:*\`，备份升级 \`version: 4\` 并双读兼容旧版。
-          - 体验与桌面端精修：消除设置页 CLS、镜像加速显示实测延迟并支持重测、收藏页完整保留图标与元数据、转签名升级为分裂按钮（Split Button）并在设置页增加默认签名工具配置、桌面端 \`>=1024px\` 双列网格与键盘快捷键。
+          - 彻底移除「今日种草」及全部 RSS/TG 信息流管线与缓存数据，应用页回归纯净高星应用目录（搜索 + 分类 + 列表直达首屏）。
+          - 清理旧版 Telegram 推送管线残留（\`notify-telegram.mjs\`、\`alert-failure.mjs\` 及相关 Actions secrets/告警步骤）。
+          - 启动时自动清理孤儿 localStorage 键（\`polaris:read-picks:v1\`、\`polaris:daily-picks-collapsed:v1\`），旧版含 \`feed\` 收藏与 \`enabledFeedSources\` 的备份 JSON 仍可无损兼容导入。
+          - Service Worker 缓存升至 \`polaris-cache-v2\`，自动淘汰旧信息流缓存。
+          - 保留不变：三底栏（应用 / 收藏 / 设置）、iOS / 安卓切换、自定义源、镜像默认开启、分裂按钮与长按切换 5 款签名工具、Bundle ID \`app.polaris.ios\` 与双 URL Scheme（\`polaris://\` + \`newworld://\`）。
 
           ## 签名与安装方法
 

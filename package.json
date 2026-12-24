@@ -1,7 +1,7 @@
 {
   "name": "polaris",
   "type": "module",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "scripts": {
     "dev": "astro dev",
@@ -11,8 +11,6 @@
     "cap:sync": "npm run build && cap sync ios",
     "pipeline:ios": "node scripts/pipeline/sync-ios.mjs",
     "pipeline:android": "node scripts/pipeline/sync-android.mjs",
-    "pipeline:feed": "node scripts/pipeline/sync-feed.mjs",
-    "pipeline:notify": "node scripts/pipeline/notify-telegram.mjs",
     "pipeline:check": "node scripts/pipeline/check-links.mjs",
     "pipeline:sync": "node scripts/pipeline/run-all.mjs"
   },

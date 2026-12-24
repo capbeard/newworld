@@ -4,7 +4,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
-const resolvedAppVersion = String(process.env.POLARIS_APP_VERSION || pkg.version || '0.3.0')
+const resolvedAppVersion = String(process.env.POLARIS_APP_VERSION || pkg.version || '0.3.1')
   .trim()
   .replace(/^v/i, '');
 

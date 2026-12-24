@@ -1,4 +1,4 @@
-const CACHE_NAME = 'polaris-cache-v1';
+const CACHE_NAME = 'polaris-cache-v2';
 const IMG_CACHE_NAME = 'polaris-img-v1';
 const MAX_IMG_ENTRIES = 120;
 const APP_SHELL = [
@@ -12,15 +12,7 @@ const APP_SHELL = [
   '/icons/favicon-light-32.png?v=21',
   '/icons/icon-light-192.png?v=21',
   '/icons/icon-light-180.png?v=21',
-  '/icons/sources/appinn.png',
-  '/icons/sources/iplaysoft.svg',
-  '/icons/sources/sspai.png',
-  '/icons/sources/widget.svg',
-  '/icons/sources/jianjiao.svg',
-  '/icons/sources/oschina.png',
   '/data/config/site.json',
-  '/data/feed/sources.json',
-  '/data/feed/latest.json',
   '/data/apps/ios-index.json',
   '/data/apps/android-index.json'
 ];

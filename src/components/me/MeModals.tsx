@@ -1,10 +1,10 @@
 import { ExternalLink, X } from 'lucide-react';
 import { sanitizeHttpsUrl } from '@/lib/url';
-import type { FavoriteRecord, FavoriteType, FeedItem, SiteConfig } from '@/types/contract';
+import type { FavoriteRecord, FavoriteType, SiteConfig } from '@/types/contract';
 
 const FAVORITE_TYPE_LABELS: Record<'all' | FavoriteType, string> = {
   all: '全部',
-  feed: '动态',
+  feed: '历史动态',
   app: '应用',
   docker: '容器',
   guide: '教程',
@@ -20,19 +20,14 @@ function formatShortDate(iso?: string): string {
 
 interface ReviewModalProps {
   fav: FavoriteRecord;
-  resolvedFeed?: FeedItem;
   latestHref?: string;
   onClose: () => void;
 }
 
-export function ReviewFavoriteModal({ fav, resolvedFeed, latestHref, onClose }: ReviewModalProps) {
-  const safeExternalUrl = sanitizeHttpsUrl(fav.snapshot.url || resolvedFeed?.sources[0]?.url);
-  const resolvedKeyPoints =
-    (fav.snapshot.keyPoints && fav.snapshot.keyPoints.length > 0
-      ? fav.snapshot.keyPoints
-      : resolvedFeed?.keyPoints) || [];
-  const resolvedBackground =
-    fav.snapshot.background || resolvedFeed?.background || resolvedFeed?.detail;
+export function ReviewFavoriteModal({ fav, latestHref, onClose }: ReviewModalProps) {
+  const safeExternalUrl = sanitizeHttpsUrl(fav.snapshot.url);
+  const resolvedKeyPoints = fav.snapshot.keyPoints || [];
+  const resolvedBackground = fav.snapshot.background;
 
   return (
     <div
@@ -69,17 +64,17 @@ export function ReviewFavoriteModal({ fav, resolvedFeed, latestHref, onClose }: 
 
         <div className="flex flex-wrap items-center gap-2 text-xs" style={{ color: 'var(--polaris-muted)' }}>
           <span>{FAVORITE_TYPE_LABELS[fav.type] || '收藏'}</span>
-          {(fav.snapshot.sourceName || resolvedFeed?.sources[0]?.name) && (
-            <span>· 来源：{fav.snapshot.sourceName || resolvedFeed?.sources[0]?.name}</span>
+          {(fav.snapshot.sourceName) && (
+            <span>· 来源：{fav.snapshot.sourceName}</span>
           )}
-          {(fav.snapshot.publishedAt || resolvedFeed?.publishedAt) && (
-            <span>· {formatShortDate(fav.snapshot.publishedAt || resolvedFeed?.publishedAt)}</span>
+          {(fav.snapshot.publishedAt) && (
+            <span>· {formatShortDate(fav.snapshot.publishedAt)}</span>
           )}
         </div>
 
-        {(fav.snapshot.summary || resolvedFeed?.summary) && (
+        {(fav.snapshot.summary) && (
           <p className="text-xs leading-relaxed">
-            {fav.snapshot.summary || resolvedFeed?.summary}
+            {fav.snapshot.summary}
           </p>
         )}
 

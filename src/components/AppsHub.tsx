@@ -41,7 +41,6 @@ import {
   type UserPrefs
 } from '@/types/contract';
 import AppCard from './apps/AppCard';
-import DailyPicksStrip from './apps/DailyPicksStrip';
 
 const CustomSourcesPanel = lazy(() => import('./apps/CustomSourcesPanel'));
 
@@ -79,7 +78,6 @@ export default function AppsHub() {
   const [customSources, setCustomSources] = useState<CustomSource[]>([]);
   const [pendingImport, setPendingImport] = useState<ShareImportPayload | null>(null);
   const [focusedAppId, setFocusedAppId] = useState<string | null>(null);
-  const [picksRefreshToken, setPicksRefreshToken] = useState(0);
   const [resolvedTheme, setResolvedTheme] = useState<'dark' | 'light'>('dark');
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
@@ -187,7 +185,6 @@ export default function AppsHub() {
           void ensureAutoMirrorSpeedtest(cfg, false);
         }
         if (bypassCache) {
-          setPicksRefreshToken((n) => n + 1);
           showToast('已刷新应用列表');
         }
       } catch (err) {
@@ -338,19 +335,6 @@ export default function AppsHub() {
     showToast(saved ? '已加入收藏夹' : '已取消收藏');
   };
 
-  const handleSearchAppFromPick = useCallback((keyword: string) => {
-    setActiveTab('trending');
-    setSelectedCategory('all');
-    setSearchInput(keyword);
-    window.setTimeout(() => {
-      const el = searchInputRef.current;
-      if (el) {
-        el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-        el.focus();
-      }
-    }, 60);
-  }, []);
-
   const handleGitHubSearch = async () => {
     const q = searchInput.trim();
     if (!q) return;
@@ -480,15 +464,6 @@ export default function AppsHub() {
           })}
         </div>
       </div>
-
-      {/* 今日种草（收编至应用页顶部，紧凑可折叠，不挤出首屏应用列表） */}
-      {activeTab === 'trending' && (
-        <DailyPicksStrip
-          onSearchApp={handleSearchAppFromPick}
-          onToast={showToast}
-          refreshToken={picksRefreshToken}
-        />
-      )}
 
       {/* 站内搜索 + GitHub 公开搜索栏 */}
       {activeTab === 'trending' && (

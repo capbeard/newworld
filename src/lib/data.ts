@@ -8,14 +8,6 @@ import type {
   EnhancementGroup,
   EnhancementKind,
   EnhancementsResponse,
-  FeedArchiveResponse,
-  FeedCategory,
-  FeedExtraSourceResponse,
-  FeedItem,
-  FeedLatestResponse,
-  FeedSource,
-  FeedSourceCatalogItem,
-  FeedSourcesResponse,
   SelfhostRoadmapResponse,
   SiteConfig,
   UseCaseId
@@ -29,7 +21,7 @@ import {
   reportOfflineCacheHit,
   saveCachedJson
 } from './native';
-import { sanitizeAvatarSrc, sanitizeHttpsUrl } from './url';
+import { sanitizeHttpsUrl } from './url';
 import { APP_VERSION } from './version';
 
 const DEFAULT_SITE_CONFIG: SiteConfig = {
@@ -80,41 +72,6 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
     '本站为纯静态前端架构，你的收藏、软件源与偏好仅保存在当前浏览器的 localStorage 中。',
   analytics: { cfBeaconToken: '' }
 };
-
-function cleanPlainText(input: unknown): string {
-  if (typeof input !== 'string') return '';
-  let text = input;
-  for (let pass = 0; pass < 2; pass += 1) {
-    text = text
-      .replace(/&#(\d+);/g, (_, dec: string) => {
-        const code = Number.parseInt(dec, 10);
-        return Number.isFinite(code) && code > 0 && code <= 0x10ffff
-          ? String.fromCodePoint(code)
-          : ' ';
-      })
-      .replace(/&#x([0-9a-fA-F]+);/g, (_, hex: string) => {
-        const code = Number.parseInt(hex, 16);
-        return Number.isFinite(code) && code > 0 && code <= 0x10ffff
-          ? String.fromCodePoint(code)
-          : ' ';
-      })
-      .replace(/&amp;/gi, '&')
-      .replace(/&lt;/gi, '<')
-      .replace(/&gt;/gi, '>')
-      .replace(/&quot;/gi, '"')
-      .replace(/&apos;/gi, "'")
-      .replace(/&(?:nbsp|thinsp|ensp|emsp);/gi, ' ');
-  }
-  return text
-    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
-    .replace(/<br\s*\/?>/gi, ' ')
-    .replace(/<\/(p|div|li|h[1-6]|blockquote|section|article)>/gi, ' ')
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/<[a-zA-Z!/][^>]*$/g, '')
-    .replace(/&#[xX]?[0-9a-fA-F]*$/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 
 /** Base URL for runtime JSON datasets. */
 export function getDataBaseUrl(): string {
@@ -286,234 +243,11 @@ export async function fetchSiteConfig(): Promise<SiteConfig> {
   }
 }
 
-function mapLegacyFeedCategory(rawCat: unknown): FeedCategory {
-  if (rawCat === 'news' || rawCat === 'app' || rawCat === 'docker') return rawCat;
-  if (rawCat === 'sideload') return 'app';
-  if (rawCat === 'selfhost' || rawCat === 'proxy') return 'docker';
-  return 'news';
-}
-
 function normalizeCanonicalId(rawId: unknown, kind: 'ios' | 'android' | 'docker'): string {
   const s = String(rawId ?? '').trim();
   if (!s) return '';
   if (s.includes(':')) return s;
   return `${kind}:${s}`;
-}
-
-function normalizeFeedItem(raw: Record<string, unknown>): FeedItem {
-  let category = mapLegacyFeedCategory(raw.category);
-
-  let sources: FeedSource[] = [];
-  if (Array.isArray(raw.sources) && raw.sources.length > 0) {
-    sources = raw.sources
-      .filter((s): s is Record<string, unknown> => Boolean(s && typeof s === 'object'))
-      .map((s) => ({
-        id: typeof s.id === 'string' ? s.id : undefined,
-        name: typeof s.name === 'string' && s.name ? s.name : '外部来源',
-        url: typeof s.url === 'string' && s.url.trim() ? s.url.trim() : undefined
-      }))
-      .filter((s) => Boolean(s.name));
-  } else if (typeof raw.sourceName === 'string' || typeof raw.sourceUrl === 'string') {
-    sources = [
-      {
-        name: typeof raw.sourceName === 'string' && raw.sourceName ? raw.sourceName : '外部来源',
-        url:
-          typeof raw.sourceUrl === 'string' && raw.sourceUrl.trim()
-            ? raw.sourceUrl.trim()
-            : undefined
-      }
-    ].filter((s) => Boolean(s.name));
-  }
-
-  const rawAppId = typeof raw.appId === 'string' && raw.appId ? raw.appId : undefined;
-  const rawTargetId = typeof raw.targetId === 'string' && raw.targetId ? raw.targetId : undefined;
-  const targetId =
-    rawTargetId ||
-    (rawAppId ? normalizeCanonicalId(rawAppId, 'ios') : undefined);
-
-  const sourceType =
-    raw.sourceType === 'telegram' ||
-    raw.sourceType === 'rss' ||
-    raw.sourceType === 'hn' ||
-    raw.sourceType === 'ph' ||
-    raw.sourceType === 'release' ||
-    raw.sourceType === 'dockerhub' ||
-    raw.sourceType === 'hotrank'
-      ? raw.sourceType
-      : undefined;
-
-  if (
-    sourceType === 'telegram' ||
-    sourceType === 'rss' ||
-    sourceType === 'hn' ||
-    sourceType === 'ph' ||
-    sourceType === 'hotrank'
-  ) {
-    category = 'news';
-  } else if (targetId?.startsWith('docker:') || sourceType === 'dockerhub') {
-    category = 'docker';
-  } else if (targetId?.startsWith('ios:') || targetId?.startsWith('android:')) {
-    category = 'app';
-  }
-
-  const platform =
-    category === 'app'
-      ? raw.platform === 'android' || targetId?.startsWith('android:')
-        ? 'android'
-        : 'ios'
-      : undefined;
-
-  const resolvedAvatar = sanitizeAvatarSrc(
-    typeof raw.sourceAvatar === 'string' && raw.sourceAvatar
-      ? raw.sourceAvatar
-      : typeof raw.channelAvatar === 'string'
-        ? raw.channelAvatar
-        : undefined
-  );
-
-  return {
-    id: String(raw.id ?? ''),
-    category,
-    platform,
-    title: cleanPlainText(raw.title),
-    updateSummary:
-      typeof raw.updateSummary === 'string' && cleanPlainText(raw.updateSummary)
-        ? cleanPlainText(raw.updateSummary)
-        : undefined,
-    summary: cleanPlainText(raw.summary),
-    detail: typeof raw.detail === 'string' ? cleanPlainText(raw.detail) : undefined,
-    keyPoints: Array.isArray(raw.keyPoints)
-      ? raw.keyPoints
-          .filter((k): k is string => typeof k === 'string')
-          .map((k) => cleanPlainText(k))
-          .filter(Boolean)
-      : undefined,
-    background: typeof raw.background === 'string' ? cleanPlainText(raw.background) : undefined,
-    sources,
-    sourceId:
-      typeof raw.sourceId === 'string' && raw.sourceId.trim()
-        ? raw.sourceId.trim()
-        : sources[0]?.id,
-    rank: typeof raw.rank === 'number' && raw.rank > 0 ? raw.rank : undefined,
-    views: typeof raw.views === 'number' && raw.views > 0 ? raw.views : undefined,
-    sourceAvatar: resolvedAvatar,
-    channelAvatar: resolvedAvatar,
-    sourceType,
-    heatLabel:
-      typeof raw.heatLabel === 'string' && cleanPlainText(raw.heatLabel)
-        ? cleanPlainText(raw.heatLabel)
-        : undefined,
-    stars: typeof raw.stars === 'number' ? raw.stars : undefined,
-    pulls: typeof raw.pulls === 'number' ? raw.pulls : undefined,
-    popularityScore: typeof raw.popularityScore === 'number' ? raw.popularityScore : undefined,
-    publishedAt: typeof raw.publishedAt === 'string' ? raw.publishedAt : new Date().toISOString(),
-    imageUrl: sanitizeHttpsUrl(typeof raw.imageUrl === 'string' ? raw.imageUrl : undefined),
-    tags: Array.isArray(raw.tags)
-      ? raw.tags.filter((t): t is string => typeof t === 'string')
-      : undefined,
-    targetId,
-    guideSlug:
-      typeof raw.guideSlug === 'string' && raw.guideSlug
-        ? raw.guideSlug
-        : typeof raw.guideId === 'string' && raw.guideId
-          ? raw.guideId
-          : undefined,
-    appId: rawAppId ? normalizeCanonicalId(rawAppId, 'ios') : undefined
-  };
-}
-
-export async function fetchFeedLatest(bypassCache = false): Promise<FeedLatestResponse> {
-  const raw = await fetchJsonWithTimeout<unknown>('feed/latest.json', { bypassCache });
-  assertCompatibleList(raw, '信息流');
-  const items = raw.items
-    .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
-    .map(normalizeFeedItem);
-
-  return {
-    version: typeof raw.version === 'number' ? raw.version : 3,
-    schemaVersion: typeof raw.schemaVersion === 'number' ? raw.schemaVersion : undefined,
-    generatedAt: typeof raw.generatedAt === 'string' ? raw.generatedAt : undefined,
-    minAppVersion: typeof raw.minAppVersion === 'string' ? raw.minAppVersion : undefined,
-    updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
-    archives: Array.isArray(raw.archives)
-      ? raw.archives.filter((m): m is string => typeof m === 'string')
-      : [],
-    items
-  };
-}
-
-export async function fetchFeedArchive(month: string): Promise<FeedArchiveResponse> {
-  const safeMonth = month.replace(/[^0-9-]/g, '');
-  const raw = await fetchJsonWithTimeout<unknown>(`feed/archive/${safeMonth}.json`);
-  assertCompatibleList(raw, `归档 ${safeMonth}`);
-  return {
-    version: typeof raw.version === 'number' ? raw.version : 3,
-    schemaVersion: typeof raw.schemaVersion === 'number' ? raw.schemaVersion : undefined,
-    generatedAt: typeof raw.generatedAt === 'string' ? raw.generatedAt : undefined,
-    minAppVersion: typeof raw.minAppVersion === 'string' ? raw.minAppVersion : undefined,
-    updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
-    month: safeMonth,
-    items: raw.items
-      .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
-      .map(normalizeFeedItem)
-  };
-}
-
-export async function fetchFeedSources(bypassCache = false): Promise<FeedSourcesResponse> {
-  const raw = await fetchJsonWithTimeout<unknown>('feed/sources.json', { bypassCache });
-  assertCompatibleList(raw, '信息流来源目录');
-  const items: FeedSourceCatalogItem[] = raw.items
-    .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
-    .map((item, idx): FeedSourceCatalogItem => ({
-      id: String(item.id ?? ''),
-      name: String(item.name ?? ''),
-      shortName: String(item.shortName ?? item.name ?? ''),
-      avatarUrl: sanitizeAvatarSrc(typeof item.avatarUrl === 'string' ? item.avatarUrl : undefined) || '',
-      group: item.group === 'optional' ? 'optional' : 'default',
-      kind:
-        item.kind === 'telegram' || item.kind === 'hotrank' || item.kind === 'rss'
-          ? item.kind
-          : 'rss',
-      summary: String(item.summary ?? ''),
-      order: typeof item.order === 'number' ? item.order : idx + 1,
-      itemCount: typeof item.itemCount === 'number' ? item.itemCount : 0,
-      updatedAt: typeof item.updatedAt === 'string' ? item.updatedAt : new Date().toISOString(),
-      dataUrl: typeof item.dataUrl === 'string' && item.dataUrl ? item.dataUrl : undefined
-    }))
-    .filter((s) => Boolean(s.id && s.name))
-    .sort((a, b) => a.order - b.order);
-
-  return {
-    version: typeof raw.version === 'number' ? raw.version : 3,
-    schemaVersion: typeof raw.schemaVersion === 'number' ? raw.schemaVersion : undefined,
-    generatedAt: typeof raw.generatedAt === 'string' ? raw.generatedAt : undefined,
-    minAppVersion: typeof raw.minAppVersion === 'string' ? raw.minAppVersion : undefined,
-    updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
-    items
-  };
-}
-
-export async function fetchExtraFeedSource(
-  sourceId: string,
-  bypassCache = false
-): Promise<FeedExtraSourceResponse> {
-  const safeId = sourceId.trim();
-  if (!/^[a-z0-9-]+$/i.test(safeId)) {
-    throw new Error('无效的来源标识');
-  }
-  const raw = await fetchJsonWithTimeout<unknown>(`feed/extra/${safeId}.json`, { bypassCache });
-  assertCompatibleList(raw, `来源 ${safeId}`);
-  return {
-    version: typeof raw.version === 'number' ? raw.version : 3,
-    schemaVersion: typeof raw.schemaVersion === 'number' ? raw.schemaVersion : undefined,
-    generatedAt: typeof raw.generatedAt === 'string' ? raw.generatedAt : undefined,
-    minAppVersion: typeof raw.minAppVersion === 'string' ? raw.minAppVersion : undefined,
-    updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString(),
-    sourceId: safeId,
-    items: raw.items
-      .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
-      .map(normalizeFeedItem)
-  };
 }
 
 function inferChannelAction(

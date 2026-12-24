@@ -275,3 +275,14 @@
 - **命名与包名彻底收口**：Bundle ID 正式改名为 `app.polaris.ios` 与 `app.polaris.ios.ShareExtension`；URL Scheme 注册 `polaris://` 并双注册 `newworld://` 过渡一个版本；`localStorage` 由 `nw:*` 自动无损迁移至 `polaris:*`（校验后删旧键），备份导出升为 `version: 4` 并双读兼容旧字段；SW 缓存升级为 `polaris-cache-v1` / `polaris-img-v1`；IndexedDB、事件名、CSS 变量与类名统一改为 `polaris`。
 - **域名与外部入口**：按站长拍板，设置页隐藏 Telegram 群组入口（清理硬编码 `@newworld_app` 回退与「待站长填地址」文案）；Cloudflare Workers 服务名切至 `polaris`（`https://polaris.finn199502.workers.dev`），新增 `worker/index.ts` 通过 `ENABLE_LEGACY_REDIRECT` 开关控制旧域名 301 跳转。
 - **核心体验与桌面端优化**：设置页使用构建时静态 `site.json` 初始渲染消除 CLS；镜像加速先显示 `自动择优 · 测速中…`，完成显示节点与实测毫秒延迟并支持重测；收藏离线快照持久化完整元数据（图标/版本/Star/体积/更新时间/作者/仓库）并在收藏页复用 `AppCard`；转签名主按钮升级为分裂按钮（Split Button）并在设置页新增「默认签名工具」；`>=1024px` 放宽至 `880px` 双列网格，新增 `Esc` / `/` / `Cmd+K` 快捷键、主题同步细滚动条与横向胶囊右侧渐隐遮罩。
+
+
+## 2026-12-24 (feat/ipa-mvp · `ipa-v0.3.1`)：彻底砍掉「今日种草」与 Telegram 推送残留，回归纯净应用目录
+
+- **站长拍板砍掉「今日种草」（取代 v0.3.0 的 6 源收编方案）**：不再重做、不留隐藏开关/折叠入口/占位提示。「应用」页回归纯粹的高星应用目录（搜索 + 分类 + 列表直达首屏），产品结构固定为 **应用 / 收藏 / 设置** 三底栏。
+- **全面清理代码、管线与静态数据**：
+  - UI/数据层：删除 `DailyPicksStrip.tsx`、`src/lib/feedDedupe.ts`、`src/lib/data.ts` 中全部 `fetchFeed*`/`normalizeFeedItem`/`mapLegacyFeedCategory`、`src/types/contract.ts` 中全部 Feed 类型与 `FEED_CATEGORY_META`；`FavoritesPanel` 与 `ReviewFavoriteModal` 不再拉取 `feed/latest.json`。
+  - 存储与向后兼容：`src/lib/storage.ts` 移除 `VALID_DISCOVER_SOURCE_IDS`/`DEFAULT_DISCOVER_SOURCE_IDS`、`readPicks`/`dailyPicksCollapsed`、`enabledFeedSources`/`feedSourcesVersion`，并在启动迁移中一次性清理孤儿键 `polaris:read-picks:v1`、`polaris:daily-picks-collapsed:v1`（含 `nw:` 旧名）；保留 `FavoriteType` 中的 `'feed'` 枚举，确保导入含 `feed` 收藏与 `enabledFeedSources` 的旧备份 JSON 不崩溃、不丢失既有应用/教程收藏。
+  - 管线与 Telegram 残留：删除 `sync-feed.mjs`、`notify-telegram.mjs`、`alert-failure.mjs`、`polishFeedWithGeminiIfConfigured`、`package.json` 的 `pipeline:feed`/`pipeline:notify`；`run-all.mjs` 仅保留 `sync-ios.mjs` + `sync-android.mjs`；`sources.config.json` 移除 `discoverSources`、`adKeywords` 及 feed-only 阈值；`.github/workflows/sync-data.yml` 移除 Telegram/Gemini Secrets 与告警步骤。
+  - 数据与资源：删除 `data/feed/**`、`public/data/feed/**` 及 6 枚 feed 专属源图标（保留 `github.png`）；`public/sw.js` 缓存升至 `polaris-cache-v2` 并移除旧 feed 预缓存路径。
+- **保持不变**：三底栏、iOS/安卓切换、搜索与 GitHub 搜索、自定义源、镜像默认开、分裂按钮与长按 5 款签名工具、`app.polaris.ios` Bundle ID、双 URL Scheme（`polaris://` + `newworld://`）、顶部状态栏防透遮罩及 Cloudflare 生产域名配置。

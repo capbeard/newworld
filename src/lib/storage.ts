@@ -15,30 +15,20 @@ import {
 import { detectCustomSourceKind } from './altsource';
 import { isSafeHttpsUrl, sanitizeHttpsUrl } from './url';
 
-export const VALID_DISCOVER_SOURCE_IDS = [
-  'rss-appinn',
-  'rss-iplaysoft',
-  'src-sspai',
-  'tg-widget',
-  'tg-jianjiao',
-  'rss-oschina'
-] as const;
-
-export const DEFAULT_DISCOVER_SOURCE_IDS = [
-  'rss-appinn',
-  'rss-iplaysoft',
-  'src-sspai'
-] as const;
-
 export const STORAGE_KEYS = {
   favorites: 'polaris:favorites:v3',
   prefs: 'polaris:prefs:v3',
   customSources: 'polaris:custom-sources:v3',
-  readPicks: 'polaris:read-picks:v1',
   updatableCount: 'polaris:updatable-count:v1',
-  notifyState: 'polaris:local-notify-state:v1',
-  dailyPicksCollapsed: 'polaris:daily-picks-collapsed:v1'
+  notifyState: 'polaris:local-notify-state:v1'
 } as const;
+
+const ORPHANED_STORAGE_KEYS = [
+  'polaris:read-picks:v1',
+  'polaris:daily-picks-collapsed:v1',
+  'nw:read-picks:v1',
+  'nw:daily-picks-collapsed:v1'
+] as const;
 
 const LEGACY_MIGRATION_PAIRS: ReadonlyArray<{ target: string; sources: readonly string[] }> = [
   { target: STORAGE_KEYS.favorites, sources: ['nw:favorites:v3', 'nw:favorites:v2'] },
@@ -49,8 +39,6 @@ const LEGACY_MIGRATION_PAIRS: ReadonlyArray<{ target: string; sources: readonly 
 ];
 
 export const STORAGE_CHANGE_EVENT = 'polaris:storage-change';
-
-const VALID_DISCOVER_SOURCE_SET = new Set<string>(VALID_DISCOVER_SOURCE_IDS);
 
 let migrationDone = false;
 
@@ -86,6 +74,11 @@ export function migrateLegacyNwStorage(): void {
           window.localStorage.removeItem(legacyKey);
         }
       }
+    }
+
+    // One-shot cleanup of orphaned keys from removed Daily Picks feature
+    for (const orphanKey of ORPHANED_STORAGE_KEYS) {
+      window.localStorage.removeItem(orphanKey);
     }
 
     if (typeof window.sessionStorage !== 'undefined') {
@@ -574,16 +567,6 @@ export function getPrefs(): UserPrefs {
     typeof raw.defaultSigner === 'string' && VALID_IOS_SIGNERS.has(raw.defaultSigner as IosSignerId)
       ? (raw.defaultSigner as IosSignerId)
       : 'lcsign';
-  const enabledFeedSources = Array.isArray(raw.enabledFeedSources)
-    ? [
-        ...new Set(
-          raw.enabledFeedSources
-            .filter((s): s is string => typeof s === 'string')
-            .map((s) => s.trim())
-            .filter((s) => VALID_DISCOVER_SOURCE_SET.has(s))
-        )
-      ]
-    : undefined;
 
   return {
     theme,
@@ -608,9 +591,6 @@ export function getPrefs(): UserPrefs {
       channelUrl: validHttps(tgRaw.channelUrl),
       feedbackUrl: validHttps(tgRaw.feedbackUrl)
     },
-    ...(enabledFeedSources && enabledFeedSources.length > 0
-      ? { enabledFeedSources, feedSourcesVersion: 5 }
-      : { enabledFeedSources: [...DEFAULT_DISCOVER_SOURCE_IDS], feedSourcesVersion: 5 }),
     botRemindersEnabled:
       typeof raw.botRemindersEnabled === 'boolean' ? raw.botRemindersEnabled : false,
     localUpdateNotifyEnabled:
@@ -649,18 +629,6 @@ export function savePrefs(partial: Partial<UserPrefs>): UserPrefs {
       ...(partial.telegramOverride || {})
     }
   };
-  if ('enabledFeedSources' in partial) {
-    if (Array.isArray(partial.enabledFeedSources) && partial.enabledFeedSources.length > 0) {
-      const cleaned = [
-        ...new Set(partial.enabledFeedSources.filter((s) => VALID_DISCOVER_SOURCE_SET.has(s)))
-      ];
-      next.enabledFeedSources = cleaned.length > 0 ? cleaned : [...DEFAULT_DISCOVER_SOURCE_IDS];
-      next.feedSourcesVersion = 5;
-    } else {
-      next.enabledFeedSources = [...DEFAULT_DISCOVER_SOURCE_IDS];
-      next.feedSourcesVersion = 5;
-    }
-  }
   writeJson(STORAGE_KEYS.prefs, next);
   applyThemeToDocument(next.theme);
   return next;
@@ -782,30 +750,6 @@ export function removeCustomSource(id: string): void {
   writeJson(STORAGE_KEYS.customSources, next);
 }
 
-export function getReadPickIds(): string[] {
-  ensureMigrated();
-  const raw = readJson<unknown>(STORAGE_KEYS.readPicks, []);
-  return Array.isArray(raw) ? raw.filter((id): id is string => typeof id === 'string') : [];
-}
-
-export function toggleReadPickId(id: string): string[] {
-  const curr = new Set(getReadPickIds());
-  if (curr.has(id)) curr.delete(id);
-  else curr.add(id);
-  const next = [...curr].slice(-400);
-  writeJson(STORAGE_KEYS.readPicks, next);
-  return next;
-}
-
-export function getDailyPicksCollapsed(): boolean {
-  ensureMigrated();
-  return readJson<boolean>(STORAGE_KEYS.dailyPicksCollapsed, false) === true;
-}
-
-export function setDailyPicksCollapsed(collapsed: boolean): void {
-  writeJson(STORAGE_KEYS.dailyPicksCollapsed, Boolean(collapsed));
-}
-
 export function exportBackupJson(): ExportPayloadV4 {
   return {
     app: 'polaris',
@@ -915,9 +859,6 @@ export function importBackupJson(rawText: string): ImportResult {
       onboarding: p.onboarding,
       mirror: p.mirror,
       telegramOverride: p.telegramOverride,
-      enabledFeedSources: Array.isArray(p.enabledFeedSources)
-        ? p.enabledFeedSources
-        : undefined,
       botRemindersEnabled: p.botRemindersEnabled,
       localUpdateNotifyEnabled:
         typeof p.localUpdateNotifyEnabled === 'boolean'

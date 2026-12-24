@@ -1,5 +1,4 @@
 export type Platform = 'ios' | 'android' | 'windows' | 'macos';
-export type FeedCategory = 'news' | 'app' | 'docker';
 export type AppCategory = 'media' | 'tool' | 'proxy' | 'game' | 'other';
 export type UseCaseId = 'media' | 'proxy' | 'ai' | 'storage' | 'smarthome' | 'ops';
 export type EnhancementKind = 'checkin' | 'adblock' | 'network';
@@ -73,94 +72,6 @@ export interface SiteConfig {
   aboutText: string;
   termsSummary: string;
   privacySummary: string;
-}
-
-export interface FeedSource {
-  id?: string;
-  name: string;
-  url?: string;
-}
-
-export interface FeedItem {
-  id: string;
-  category: FeedCategory;
-  platform?: Platform;
-  title: string;
-  updateSummary?: string;
-  summary: string;
-  detail?: string;
-  keyPoints?: string[];
-  background?: string;
-  sources: FeedSource[];
-  sourceId?: string;
-  rank?: number;
-  views?: number;
-  sourceAvatar?: string;
-  channelAvatar?: string;
-  sourceType?: 'telegram' | 'rss' | 'hn' | 'ph' | 'release' | 'dockerhub' | 'hotrank';
-  heatLabel?: string;
-  stars?: number;
-  pulls?: number;
-  popularityScore?: number;
-  publishedAt: string;
-  imageUrl?: string;
-  tags?: string[];
-  targetId?: string;
-  guideSlug?: string;
-  appId?: string;
-}
-
-export interface FeedLatestResponse {
-  schemaVersion?: number;
-  generatedAt?: string;
-  minAppVersion?: string;
-  version: number;
-  updatedAt: string;
-  archives: string[];
-  items: FeedItem[];
-}
-
-export interface FeedArchiveResponse {
-  schemaVersion?: number;
-  generatedAt?: string;
-  minAppVersion?: string;
-  version: number;
-  updatedAt: string;
-  month: string;
-  items: FeedItem[];
-}
-
-export interface FeedSourceCatalogItem {
-  id: string;
-  name: string;
-  shortName: string;
-  avatarUrl: string;
-  group: 'default' | 'optional';
-  kind: 'rss' | 'hotrank' | 'telegram';
-  summary: string;
-  order: number;
-  itemCount: number;
-  updatedAt: string;
-  dataUrl?: string;
-}
-
-export interface FeedSourcesResponse {
-  schemaVersion?: number;
-  generatedAt?: string;
-  minAppVersion?: string;
-  version: number;
-  updatedAt: string;
-  items: FeedSourceCatalogItem[];
-}
-
-export interface FeedExtraSourceResponse {
-  schemaVersion?: number;
-  generatedAt?: string;
-  minAppVersion?: string;
-  version: number;
-  updatedAt: string;
-  sourceId: string;
-  items: FeedItem[];
 }
 
 export interface Channel {
@@ -343,8 +254,6 @@ export interface UserPrefs {
     channelUrl: string;
     feedbackUrl: string;
   };
-  enabledFeedSources?: string[];
-  feedSourcesVersion?: number;
   /** 历史兼容字段（Polaris 已移除 Bot 假绑定入口） */
   botRemindersEnabled?: boolean;
   /** 原生壳本地更新通知开关（仅具备 LocalNotifications 能力时展示） */
@@ -389,30 +298,6 @@ export interface GuideSummary {
   tags?: string[];
   featured?: boolean;
 }
-
-export const FEED_CATEGORY_META: Record<
-  FeedCategory,
-  { label: string; bg: string; fg: string; border: string }
-> = {
-  news: {
-    label: '科技新闻',
-    bg: 'rgba(59, 130, 246, 0.16)',
-    fg: '#60a5fa',
-    border: 'rgba(59, 130, 246, 0.34)'
-  },
-  app: {
-    label: '应用动态',
-    bg: 'rgba(249, 115, 22, 0.16)',
-    fg: '#fb923c',
-    border: 'rgba(249, 115, 22, 0.34)'
-  },
-  docker: {
-    label: 'Docker 动态',
-    bg: 'rgba(6, 182, 212, 0.16)',
-    fg: '#22d3ee',
-    border: 'rgba(6, 182, 212, 0.34)'
-  }
-};
 
 export const APP_CATEGORY_META: Record<
   AppCategory,
