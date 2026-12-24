@@ -1,7 +1,7 @@
 {
   "name": "Polaris",
   "short_name": "Polaris",
-  "description": "跟着北极星，找好应用",
+  "description": "Polaris — 开源应用与侧载雷达 · Open-source app & sideload radar.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

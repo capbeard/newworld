@@ -4,9 +4,9 @@
   "version": 3,
   "brandLeft": "Polaris",
   "brandRight": "",
-  "slogan": "跟着北极星，找好应用",
+  "slogan": "开源应用与侧载雷达",
   "curatorName": "capbeard",
-  "appVersion": "0.3.2",
+  "appVersion": "0.3.3",
   "repoUrl": "https://github.com/capbeard/polaris",
   "telegramChannelUrl": "",
   "telegramFeedbackUrl": "",
@@ -139,7 +139,7 @@
   "analytics": {
     "cfBeaconToken": "66bc9099624844e29ae059a4fb81cf53"
   },
-  "aboutText": "Polaris 专注于优质第三方开源应用的发现、收藏与版本追踪。代码开源且品牌可配置，所有外链均保留客观出处。",
+  "aboutText": "Polaris — 开源应用与侧载雷达（Open-source app & sideload radar.）。专注于高星开源应用直链浏览、多签名工具转签、自定义软件源与零后端实时追更。",
   "termsSummary": "本站仅提供公开开源项目索引、资讯摘要与外链跳转，不托管安装包或影视资源本体；所有外部文件及脚本均由第三方源或原作者提供，请在使用前自行判断与核验。",
   "privacySummary": "本站为纯静态前端架构，不设后端数据库。你的收藏、自填软件源与偏好设置仅保存在当前浏览器的 localStorage 中，可随时导出 JSON 备份或清空。",
   "cfBeaconToken": "66bc9099624844e29ae059a4fb81cf53"

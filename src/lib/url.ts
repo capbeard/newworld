@@ -1,21 +1,32 @@
-/** Strict https:-only URL validation for external links and custom sources. */
-export function isSafeHttpsUrl(raw: string): boolean {
-  if (typeof raw !== 'string') return false;
+function parseHttpsUrl(raw: string): string | undefined {
+  if (typeof raw !== 'string') return undefined;
   const trimmed = raw.trim();
-  if (!trimmed) return false;
+  if (!trimmed) return undefined;
+  if (!/^https:\/\//i.test(trimmed)) return undefined;
   try {
     const parsed = new URL(trimmed);
-    return parsed.protocol === 'https:';
+    if (parsed.protocol !== 'https:') return undefined;
+    return /[\s\u0080-\uffff]/.test(trimmed) ? parsed.toString() : trimmed;
   } catch {
-    return false;
+    try {
+      const encoded = encodeURI(trimmed);
+      const parsed = new URL(encoded);
+      return parsed.protocol === 'https:' ? parsed.toString() : undefined;
+    } catch {
+      return undefined;
+    }
   }
 }
 
-/** Return trimmed https URL or undefined when unsafe/invalid. */
+/** Strict https:-only URL validation for external links and custom sources. */
+export function isSafeHttpsUrl(raw: string): boolean {
+  return Boolean(parseHttpsUrl(raw));
+}
+
+/** Return trimmed (or safely percent-encoded) https URL or undefined when unsafe/invalid. */
 export function sanitizeHttpsUrl(raw?: string): string | undefined {
   if (!raw) return undefined;
-  const trimmed = raw.trim();
-  return isSafeHttpsUrl(trimmed) ? trimmed : undefined;
+  return parseHttpsUrl(raw);
 }
 
 /** Allow relative internal paths (single leading slash) or strict https: external URLs. */

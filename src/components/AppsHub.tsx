@@ -1,10 +1,13 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bookmark,
+  ChevronDown,
+  ChevronUp,
   ExternalLink,
   RefreshCw,
   RotateCcw,
   Search,
+  Star,
   X
 } from 'lucide-react';
 import {
@@ -13,6 +16,7 @@ import {
   fetchSiteConfig,
   sortAppsByTrending
 } from '@/lib/data';
+import { formatGitHubStars } from '@/lib/format';
 import { searchGitHubRepos, type GitHubRepoHit } from '@/lib/githubSearch';
 import { applyMirrorUrl, ensureAutoMirrorSpeedtest } from '@/lib/mirror';
 import { SHARE_IMPORT_EVENT, type ShareImportPayload } from '@/lib/native';
@@ -53,6 +57,7 @@ export default function AppsHub() {
   const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
   const [siteConfig, setSiteConfig] = useState<SiteConfig | null>(null);
   const [apps, setApps] = useState<AppEntry[]>([]);
+  const [catalogUpdatedAt, setCatalogUpdatedAt] = useState<string>('');
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -74,6 +79,7 @@ export default function AppsHub() {
     errorMsg?: string;
     fallbackUrl?: string;
   } | null>(null);
+  const [showLowRelGh, setShowLowRelGh] = useState(false);
 
   const [customSources, setCustomSources] = useState<CustomSource[]>([]);
   const [pendingImport, setPendingImport] = useState<ShareImportPayload | null>(null);
@@ -181,6 +187,7 @@ export default function AppsHub() {
         ]);
         setSiteConfig(cfg);
         setApps(appsRes.items);
+        setCatalogUpdatedAt(appsRes.updatedAt || appsRes.generatedAt || '');
         if (getPrefs().mirror.enabled) {
           void ensureAutoMirrorSpeedtest(cfg, false);
         }
@@ -338,6 +345,7 @@ export default function AppsHub() {
   const handleGitHubSearch = async () => {
     const q = searchInput.trim();
     if (!q) return;
+    setShowLowRelGh(false);
     setGhState({ loading: true, query: q, items: [] });
     const res = await searchGitHubRepos(q, platform);
     if (res.ok) {
@@ -485,7 +493,7 @@ export default function AppsHub() {
                   if (!e.target.value.trim()) setGhState(null);
                 }}
                 placeholder={`搜索站内${platform === 'android' ? '安卓' : ' iOS '}应用或 GitHub 开源仓库...`}
-                className="w-full pl-8 pr-3 py-2 rounded-xl border text-xs outline-none"
+                className="w-full pl-8 pr-3 py-2 rounded-xl border text-[16px] lg:text-xs outline-none"
                 style={{
                   backgroundColor: 'var(--polaris-card)',
                   borderColor: 'var(--polaris-border)',
@@ -513,18 +521,19 @@ export default function AppsHub() {
 
           {ghState && (
             <section
-              className="rounded-2xl border p-3.5 space-y-2.5 text-xs"
+              className="rounded-2xl border p-3.5 space-y-2.5 text-xs overflow-x-hidden"
               style={{ backgroundColor: 'var(--polaris-surface)', borderColor: 'var(--polaris-border)' }}
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold">
+              <div className="flex items-center justify-between gap-2 min-w-0">
+                <span className="font-semibold truncate min-w-0">
                   GitHub 公开搜索：{ghState.query}
                   {ghState.fromCache ? '（缓存）' : ''}
                 </span>
                 <button
                   type="button"
+                  aria-label="关闭 GitHub 搜索结果"
                   onClick={() => setGhState(null)}
-                  className="p-1 rounded border"
+                  className="shrink-0 p-1 rounded border"
                   style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
                 >
                   <X size={12} />
@@ -563,35 +572,60 @@ export default function AppsHub() {
                 <p style={{ color: 'var(--polaris-muted)' }}>未检索到相关开源仓库。</p>
               )}
 
-              {!ghState.loading && ghState.items.length > 0 && (
-                <div className="space-y-2">
-                  {ghState.items.map((hit) => {
-                    const cid = `${platform}:gh:${hit.fullName}`;
-                    const isFav = isAppFavorited(favoritesList, {
-                      canonicalId: cid,
-                      name: hit.name,
-                      url: hit.releaseUrl || hit.htmlUrl
-                    });
-                    const assetUrl = hit.releaseAssetUrl
-                      ? applyMirrorUrl(hit.releaseAssetUrl, prefs, siteConfig)
-                      : null;
+              {!ghState.loading && ghState.items.length > 0 && (() => {
+                const primaryHits = ghState.items.filter((i) => !i.isLowRelevance);
+                const lowRelHits = ghState.items.filter((i) => i.isLowRelevance);
+                const renderHitCard = (hit: GitHubRepoHit) => {
+                  const cid = `${platform}:gh:${hit.fullName}`;
+                  const owner = hit.fullName.split('/')[0] || '';
+                  const isFav = isAppFavorited(favoritesList, {
+                    canonicalId: cid,
+                    name: hit.name,
+                    url: hit.releaseUrl || hit.htmlUrl
+                  });
+                  const assetUrl = hit.releaseAssetUrl
+                    ? applyMirrorUrl(hit.releaseAssetUrl, prefs, siteConfig)
+                    : null;
+                  const starsBadge = formatGitHubStars(hit.stars) || hit.stars.toLocaleString();
 
-                    return (
-                      <div
-                        key={hit.id}
-                        className="rounded-xl border p-2.5 space-y-1.5"
-                        style={{
-                          backgroundColor: 'var(--polaris-card)',
-                          borderColor: 'var(--polaris-border)'
-                        }}
-                      >
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0 space-y-0.5">
-                            <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="font-semibold truncate">{hit.fullName}</span>
+                  return (
+                    <article
+                      key={hit.id}
+                      className="polaris-card border p-3.5 space-y-2 overflow-hidden"
+                    >
+                      <div className="flex items-start justify-between gap-2 min-w-0">
+                        <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                          {owner ? (
+                            <img
+                              src={`https://github.com/${owner}.png?size=80`}
+                              alt={owner}
+                              loading="lazy"
+                              referrerPolicy="no-referrer"
+                              className="w-9 h-9 rounded-xl border object-cover shrink-0"
+                              style={{
+                                borderColor: 'var(--polaris-border)',
+                                backgroundColor: 'var(--polaris-surface)'
+                              }}
+                            />
+                          ) : (
+                            <div
+                              className="w-9 h-9 rounded-xl border flex items-center justify-center text-xs font-bold shrink-0"
+                              style={{
+                                backgroundColor: 'var(--polaris-surface)',
+                                borderColor: 'var(--polaris-border)'
+                              }}
+                            >
+                              {hit.name.slice(0, 1).toUpperCase()}
+                            </div>
+                          )}
+                          <div className="min-w-0 flex-1 space-y-0.5">
+                            <div className="flex items-center gap-1.5 flex-wrap min-w-0">
+                              <span className="text-[13px] font-semibold leading-snug break-all min-w-0">
+                                {hit.fullName}
+                              </span>
                               {(hit.assetKind === 'ipa' || hit.assetKind === 'apk') && (
                                 <span
-                                  className="px-1.5 py-0.5 rounded-full border text-[10px]"
+                                  className="shrink-0 px-1.5 py-0.5 rounded-full border text-[10px] font-semibold leading-none"
                                   style={{
                                     backgroundColor: 'var(--polaris-gold-soft)',
                                     color: 'var(--polaris-gold)',
@@ -601,15 +635,52 @@ export default function AppsHub() {
                                   {hit.assetKind.toUpperCase()}
                                 </span>
                               )}
+                              {hit.latestVersion && (
+                                <span
+                                  className="shrink-0 px-1.5 py-0.5 rounded-full border text-[10px] leading-none polaris-num"
+                                  style={{
+                                    backgroundColor: 'var(--polaris-surface)',
+                                    borderColor: 'var(--polaris-border)',
+                                    color: 'var(--polaris-text)'
+                                  }}
+                                >
+                                  v{hit.latestVersion.replace(/^v/i, '')}
+                                </span>
+                              )}
                             </div>
-                            <p style={{ color: 'var(--polaris-muted)' }}>{hit.description}</p>
+                            <p
+                              className="text-xs leading-relaxed line-clamp-2 break-words"
+                              style={{ color: 'var(--polaris-muted)' }}
+                            >
+                              {hit.description}
+                            </p>
                           </div>
+                        </div>
 
+                        <span
+                          className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-medium polaris-num"
+                          style={{
+                            backgroundColor: 'var(--polaris-surface)',
+                            borderColor: 'var(--polaris-border)',
+                            color: 'var(--polaris-muted)'
+                          }}
+                          title={`GitHub 星标 ${hit.stars.toLocaleString()}`}
+                        >
+                          <Star size={11} className="shrink-0" />
+                          <span>{starsBadge}</span>
+                        </span>
+                      </div>
+
+                      <div
+                        className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t"
+                        style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
+                      >
+                        <div className="flex items-center gap-1.5 min-w-0">
                           <button
                             type="button"
                             aria-label="收藏 GitHub 仓库"
                             onClick={() => handleToggleGhFav(hit)}
-                            className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-xs font-medium"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium"
                             style={
                               isFav
                                 ? {
@@ -620,80 +691,110 @@ export default function AppsHub() {
                                 : {
                                     backgroundColor: 'var(--polaris-surface)',
                                     borderColor: 'var(--polaris-border)',
-                                    color: 'var(--polaris-muted)'
+                                    color: 'var(--polaris-text)'
                                   }
                             }
                           >
                             <Bookmark size={11} fill={isFav ? 'currentColor' : 'none'} />
                             <span>{isFav ? '已收藏' : '收藏'}</span>
                           </button>
+                          {hit.updatedAt && (
+                            <span className="text-[11px] truncate polaris-num">
+                              {formatRelativeTime(hit.updatedAt)}
+                            </span>
+                          )}
                         </div>
 
-                        <div
-                          className="flex flex-wrap items-center justify-between gap-2 pt-1"
-                          style={{ color: 'var(--polaris-muted)' }}
-                        >
-                          <span className="polaris-num">
-                            {hit.stars.toLocaleString()}
-                            {hit.updatedAt ? ` · ${formatRelativeTime(hit.updatedAt)}` : ''}
-                          </span>
-                          <div className="flex items-center gap-2">
-                            {assetUrl && (
-                              <a
-                                href={assetUrl.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() =>
-                                  recordDownloadFavorite({
-                                    type: 'app',
-                                    id: cid,
-                                    canonicalId: cid,
-                                    version: hit.latestVersion,
-                                    snapshot: {
-                                      title: hit.name,
-                                      summary: hit.description,
-                                      category: 'other',
-                                      url: hit.releaseAssetUrl || hit.releaseUrl || hit.htmlUrl,
-                                      repoUrl: hit.htmlUrl,
-                                      ...(hit.fullName.split('/')[0]
-                                        ? {
-                                            author: hit.fullName.split('/')[0],
-                                            iconUrl: `https://github.com/${hit.fullName.split('/')[0]}.png?size=80`
-                                          }
-                                        : {}),
-                                      ...(hit.latestVersion ? { version: hit.latestVersion } : {}),
-                                      ...(hit.stars > 0 ? { stars: hit.stars } : {}),
-                                      ...(hit.updatedAt ? { updatedAt: hit.updatedAt } : {})
-                                    }
-                                  })
-                                }
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold"
-                                style={{
-                                  backgroundColor: 'var(--polaris-gold)',
-                                  color: 'var(--polaris-gold-fg)'
-                                }}
-                              >
-                                <span>下载</span>
-                                <ExternalLink size={11} />
-                              </a>
-                            )}
+                        <div className="shrink-0 flex items-center gap-2">
+                          <a
+                            href={hit.releaseUrl || hit.htmlUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[11px] underline underline-offset-4"
+                            style={{ color: 'var(--polaris-text)' }}
+                          >
+                            <span>仓库</span>
+                            <ExternalLink size={11} />
+                          </a>
+                          {assetUrl && (
                             <a
-                              href={hit.releaseUrl || hit.htmlUrl}
+                              href={assetUrl.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 underline underline-offset-4"
-                              style={{ color: 'var(--polaris-text)' }}
+                              onClick={() =>
+                                recordDownloadFavorite({
+                                  type: 'app',
+                                  id: cid,
+                                  canonicalId: cid,
+                                  version: hit.latestVersion,
+                                  snapshot: {
+                                    title: hit.name,
+                                    summary: hit.description,
+                                    category: 'other',
+                                    url: hit.releaseAssetUrl || hit.releaseUrl || hit.htmlUrl,
+                                    repoUrl: hit.htmlUrl,
+                                    ...(owner
+                                      ? {
+                                          author: owner,
+                                          iconUrl: `https://github.com/${owner}.png?size=80`
+                                        }
+                                      : {}),
+                                    ...(hit.latestVersion ? { version: hit.latestVersion } : {}),
+                                    ...(hit.stars > 0 ? { stars: hit.stars } : {}),
+                                    ...(hit.updatedAt ? { updatedAt: hit.updatedAt } : {})
+                                  }
+                                })
+                              }
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold"
+                              style={{
+                                backgroundColor: 'var(--polaris-gold)',
+                                color: 'var(--polaris-gold-fg)'
+                              }}
                             >
-                              <span>仓库</span>
+                              <span>下载</span>
                               <ExternalLink size={11} />
                             </a>
-                          </div>
+                          )}
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
-              )}
+                    </article>
+                  );
+                };
+
+                return (
+                  <div className="space-y-2 min-w-0">
+                    {primaryHits.length === 0 ? (
+                      <p style={{ color: 'var(--polaris-muted)' }}>
+                        未找到直接匹配的移动端应用仓库，已折叠 {lowRelHits.length} 个 CLI / 包管理仓库。
+                      </p>
+                    ) : (
+                      primaryHits.map(renderHitCard)
+                    )}
+                    {lowRelHits.length > 0 && (
+                      <div className="space-y-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setShowLowRelGh((prev) => !prev)}
+                          className="w-full inline-flex items-center justify-center gap-1 py-1.5 rounded-xl border text-[11px] font-medium"
+                          style={{
+                            backgroundColor: 'var(--polaris-card)',
+                            borderColor: 'var(--polaris-border)',
+                            color: 'var(--polaris-muted)'
+                          }}
+                        >
+                          <span>
+                            {showLowRelGh
+                              ? `收起 ${lowRelHits.length} 个非安装包 / 工具类仓库`
+                              : `查看 ${lowRelHits.length} 个非安装包 / 工具类仓库`}
+                          </span>
+                          {showLowRelGh ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+                        </button>
+                        {showLowRelGh && lowRelHits.map(renderHitCard)}
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
             </section>
           )}
         </div>
@@ -779,7 +880,10 @@ export default function AppsHub() {
       {!loading && !error && activeTab === 'trending' && (
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2 text-xs" style={{ color: 'var(--polaris-muted)' }}>
-            <span className="polaris-num">共 {trendingApps.length} 款</span>
+            <span className="polaris-num min-w-0 truncate">
+              共 {trendingApps.length} 款
+              {catalogUpdatedAt ? ` · 目录同步于 ${formatRelativeTime(catalogUpdatedAt)}` : ''}
+            </span>
             <div
               role="group"
               aria-label="快速切换应用平台"

@@ -215,6 +215,7 @@ export interface FavoriteRecord {
   savedAt: string;
   downloadedVersion?: string;
   downloadedAt?: string;
+  ignoredVersion?: string;
   snapshot: FavoriteSnapshot;
 }
 

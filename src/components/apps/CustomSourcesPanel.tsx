@@ -414,7 +414,7 @@ export default function CustomSourcesPanel({
                       ? 'https://example.com/repo/index-v2.json'
                       : 'https://example.com/apps.json'
                   }
-                  className="flex-1 min-w-0 px-3 py-1.5 rounded-xl border text-xs outline-none"
+                  className="flex-1 min-w-0 px-3 py-1.5 rounded-xl border text-[16px] lg:text-xs outline-none"
                   style={{
                     backgroundColor: 'var(--polaris-bg)',
                     borderColor: 'var(--polaris-border)',
@@ -438,6 +438,9 @@ export default function CustomSourcesPanel({
 
               {sourceError && <p className="text-xs text-red-400">{sourceError}</p>}
 
+              <p className="text-[11px] leading-relaxed" style={{ color: 'var(--polaris-muted)' }}>
+                支持标准 AltSource / Polaris JSON，兼容 TeleStore 等外部转换源
+              </p>
               <p className="text-[11px] leading-relaxed" style={{ color: 'var(--polaris-muted)' }}>
                 仅支持浏览器端直连解析（无服务端代理）。如遇源不支持跨域预览，可一键复制地址粘贴到签名工具中使用。
               </p>

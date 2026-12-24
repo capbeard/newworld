@@ -292,3 +292,12 @@
 
 - **Cloudflare Workers 生产域名切换**：正式生产服务切换为 `polaris`（`https://polaris.finn199502.workers.dev/`，`wrangler.jsonc` 中 `name: "polaris"`，由 `Workers Builds: polaris` 唯一承接 `main` 自动构建）。旧服务 `newworld`（`https://newworld.finn199502.workers.dev/`）已断开 Git 自动部署，仅保留为独立 301 跳转桩（`ENABLE_LEGACY_REDIRECT=true` + `assets.run_worker_first=true`），将全部请求（含子路径）301 重定向至新域名。
 - **全屏弹窗 Portal UI 规范**：全仓所有全屏弹窗、抽屉与 Sheet（`fixed inset-0`）强制通过 `src/components/ModalPortal.tsx`（`createPortal(..., document.body)`，层级 `z-[100]`，引用计数锁定 `body`/`html` 滚动，并阻断 `onPointerDown`/`onClick` 冒泡）挂载；严禁将弹窗嵌套在 `.polaris-card-press` 或任何带 `transform` 动画的卡片节点内，避免 iOS WKWebView 中因父级 `:active` 触发 `transform: scale(...)` 破坏 `fixed` 包含块而导致的剧烈闪烁与点击错位。Toast 提示层统一使用 `z-[110]` 确保不被弹窗遮挡。
+
+
+## 2026-12-24 (main · v0.3.3)：防放大与搜索净化、分段指标条、ETag 实时追更、零闪烁水合与对外 Slogan 统一
+
+- **iOS 防放大与 GitHub 公开搜索净化**：全站 `<input>`/`<textarea>` 移动端字号严格使用 `text-[16px] lg:text-xs`，`AppLayout.astro` viewport 增加 `maximum-scale=1, viewport-fit=cover`；GitHub 搜索卡片对齐 `AppCard`（补 Star 图标、头像与版本徽章）并增加 `overflow-x-hidden`、`break-all min-w-0`，在 iOS/安卓模式下优先检查 `.ipa`/`.apk` Release 资产，将 `homebrew-*`/CLI/dotfiles 等噪音仓库折叠收纳（缓存键升至 `polaris:gh-search-cache:v2`）。
+- **收藏页 Segmented Metric Bar 与消红点闭环**：顶部统计与筛选二合一为单条 3 格毛玻璃分段指标条（`全部` / `已下载` / `可更新`），空收藏夹隐藏统计条与搜索框。`FavoriteRecord` 新增可选 `ignoredVersion`，卡片提供「标为已装」「跳过此版」，`可更新` 列表顶部提供「全部标为已装」，应用内下载/转签自动推进 `downloadedVersion` 并清除 `ignoredVersion`，本地通知与底栏红点统一复用该判定。
+- **零后端 ETag 实时追更与本地 GitHub PAT**：新增 `src/lib/githubReleases.ts`，收藏页支持手动「检查更新」与 30 分钟静默自动核对（并发 4，持久化 `ETag` 发送 `If-None-Match` 命中 `304` 不耗限额）；「设置 → 进阶」提供可选本地 `GitHub Personal Access Token`（仅存 `polaris:github-pat:v1`，绝不随备份导出，不经任何服务端，将限额提至 5,000 次/小时）。主目录文案改为诚实的 `目录同步于 X 前`。
+- **零水合闪烁**：`/favorites` 与 `/settings` 改用 `client:only="react"` + 中性骨架 fallback，组件首帧同步读取 `localStorage`，彻底消除 `0 → 1` 与 `LCSign → Feather` 跳变。
+- **TeleStore 兼容、对外 Slogan 与域名规划**：`url.ts`/`altsource.ts` 增强对含空格/中文 `https://` URL、缺失 `bundleIdentifier`、字符串 `size`/数字 `version` 的容错及明确错误提示；对外 Slogan（`<title>`、`description`、OG、Manifest、`设置 → 关于`、`README.md`）统一为 **「Polaris — 开源应用与侧载雷达 / Open-source app & sideload radar.」**，首页 `/` 顶栏严格维持极简 `[北极星图标] Polaris` 不加口号。个人域名 `fnhubx.com` 留待终版定型后绑定，本轮不动生产路由与 `wrangler.jsonc`。

@@ -355,3 +355,20 @@ export function compareVersions(
   }
   return d.replace(/^v/i, '') !== l.replace(/^v/i, '') ? 'update' : 'current';
 }
+
+/**
+ * Return true when latestVersion is strictly newer than downloadedVersion
+ * and not suppressed by ignoredVersion (ignoredVersion >= latestVersion).
+ */
+export function isVersionUpdatePending(
+  downloadedVersion?: string,
+  latestVersion?: string,
+  ignoredVersion?: string
+): boolean {
+  if (!downloadedVersion?.trim() || !latestVersion?.trim()) return false;
+  if (compareVersions(downloadedVersion, latestVersion) !== 'update') return false;
+  if (ignoredVersion?.trim() && compareVersions(ignoredVersion, latestVersion) !== 'update') {
+    return false;
+  }
+  return true;
+}

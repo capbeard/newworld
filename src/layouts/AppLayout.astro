@@ -11,8 +11,8 @@ interface Props {
 }
 
 const {
-  title = 'Polaris',
-  description = '跟着北极星，找好应用。发现优质第三方开源应用，收藏追踪新版。',
+  title = 'Polaris — 开源应用与侧载雷达',
+  description = 'Polaris — 开源应用与侧载雷达（Open-source app & sideload radar.）。收录高星开源应用直链、支持多款签名工具与自定义 JSON 源，零后端实时追更。',
   activeTab,
   ogImage = '/icons/icon-512.png?v=21'
 } = Astro.props;
@@ -41,7 +41,7 @@ const navItems = [
 <html lang="zh-CN" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#090b10" />
@@ -474,13 +474,27 @@ const navItems = [
               needAndroid ? fetchBadgeCatalog('apps/android-index.json', 'android') : Promise.resolve({})
             ]).then(function (maps) {
               var merged = Object.assign({}, maps[0], maps[1]);
-              if (Object.keys(merged).length === 0) return;
+              var liveCache = {};
+              try {
+                var rawLive = localStorage.getItem('polaris:gh-etag-cache:v1');
+                if (rawLive) liveCache = JSON.parse(rawLive) || {};
+              } catch (e) {}
+              if (Object.keys(merged).length === 0 && Object.keys(liveCache).length === 0) return;
               var count = 0;
               for (var i = 0; i < downloadedFavs.length; i++) {
                 var fav = downloadedFavs[i];
                 var tid = fav.snapshot && fav.snapshot.targetId ? fav.snapshot.targetId : '';
                 var latestVer = merged[fav.canonicalId] || (tid ? merged[tid] : '');
-                if (latestVer && hasNewerVer(fav.downloadedVersion, latestVer)) count += 1;
+                var repoUrl = (fav.snapshot && fav.snapshot.repoUrl) || '';
+                var m = String(repoUrl).match(/^https:\/\/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)/i);
+                if (m) {
+                  var rKey = m[1].replace(/\.git$/i, '').toLowerCase();
+                  var liveVer = liveCache[rKey] && liveCache[rKey].latestVersion ? String(liveCache[rKey].latestVersion) : '';
+                  if (liveVer && (!latestVer || hasNewerVer(latestVer, liveVer))) latestVer = liveVer;
+                }
+                if (!latestVer) continue;
+                var skipped = fav.ignoredVersion && !hasNewerVer(fav.ignoredVersion, latestVer);
+                if (!skipped && hasNewerVer(fav.downloadedVersion, latestVer)) count += 1;
               }
               localStorage.setItem('polaris:updatable-count:v1', String(count));
               applyFavBadgeCount(count);

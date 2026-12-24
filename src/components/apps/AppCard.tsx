@@ -13,13 +13,15 @@ import {
   getSignerById,
   openInSignerWithFallback
 } from '@/lib/native';
-import { applyMirrorUrl, compareVersions } from '@/lib/mirror';
+import { applyMirrorUrl, compareVersions, isVersionUpdatePending } from '@/lib/mirror';
 import {
   buildAppFavoriteSnapshot,
   findMatchingFavorite,
   isAppFavorited,
+  markFavoriteInstalled,
   recordDownloadFavorite,
-  savePrefs
+  savePrefs,
+  skipFavoriteVersion
 } from '@/lib/storage';
 import { formatGitHubStars } from '@/lib/format';
 import { formatRelativeTime } from '@/lib/time';
@@ -198,18 +200,26 @@ export default function AppCard({
   const favLookup = { canonicalId: app.canonicalId, name: app.name, url: rawPrimaryUrl };
   const isFav = isAppFavorited(favorites, favLookup);
   const favRecord = findMatchingFavorite(favorites, favLookup);
-  const verStatus = compareVersions(
+  const rawVersion = app.latestVersion || primary?.version || '';
+  const hasUpdate = isVersionUpdatePending(
     favRecord?.downloadedVersion,
-    app.latestVersion || primary?.version
+    rawVersion,
+    favRecord?.ignoredVersion
   );
-  const hasUpdate = verStatus === 'update';
+  const verStatus = compareVersions(favRecord?.downloadedVersion, rawVersion);
+  const isSkippedThisVersion = Boolean(
+    !hasUpdate &&
+      verStatus === 'update' &&
+      favRecord?.ignoredVersion &&
+      rawVersion &&
+      compareVersions(favRecord.ignoredVersion, rawVersion) !== 'update'
+  );
   const downloadedVerText = favRecord?.downloadedVersion
     ? /^v/i.test(favRecord.downloadedVersion)
       ? favRecord.downloadedVersion
       : `v${favRecord.downloadedVersion}`
     : '';
 
-  const rawVersion = primary?.version || app.latestVersion || '';
   const versionText = rawVersion
     ? /^v/i.test(rawVersion)
       ? rawVersion
@@ -360,10 +370,10 @@ export default function AppCard({
         )}
       </div>
 
-      {/* 收藏页版本对比提示行 */}
+      {/* 收藏页版本对比提示行（支持一键标为已装 / 跳过此版消除假红点） */}
       {showDownloadedBanner && favRecord?.downloadedVersion && (
         <div
-          className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border text-[11px] polaris-num"
+          className="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border text-[11px] polaris-num"
           style={
             hasUpdate
               ? {
@@ -378,13 +388,52 @@ export default function AppCard({
                 }
           }
         >
-          <span>
+          <span className="min-w-0 truncate">
             {hasUpdate && versionText
               ? `已下载 ${downloadedVerText} → 最新 ${versionText}`
-              : `已下载 ${downloadedVerText} · ${verStatus === 'current' ? '已是最新' : '已记录'}`}
+              : isSkippedThisVersion && versionText
+                ? `已下载 ${downloadedVerText} · 已跳过 ${versionText}`
+                : `已下载 ${downloadedVerText} · ${verStatus === 'current' ? '已是最新' : '已记录'}`}
           </span>
-          {favRecord.downloadedAt && (
-            <span className="shrink-0 opacity-85">{formatRelativeTime(favRecord.downloadedAt)}</span>
+          {hasUpdate && rawVersion ? (
+            <div className="shrink-0 flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  markFavoriteInstalled(favRecord.canonicalId, rawVersion);
+                  onToast?.(`已标为最新 ${versionText}`);
+                }}
+                className="px-2 py-0.5 rounded-full border text-[10px] font-medium transition-opacity hover:opacity-85"
+                style={{
+                  backgroundColor: 'var(--polaris-card)',
+                  borderColor: 'var(--polaris-gold-border)',
+                  color: 'var(--polaris-gold)'
+                }}
+              >
+                标为已装
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  skipFavoriteVersion(favRecord.canonicalId, rawVersion);
+                  onToast?.(`已跳过 ${versionText}，下个新版将自动提醒`);
+                }}
+                className="px-2 py-0.5 rounded-full border text-[10px] font-medium transition-opacity hover:opacity-85"
+                style={{
+                  backgroundColor: 'var(--polaris-surface)',
+                  borderColor: 'var(--polaris-border)',
+                  color: 'var(--polaris-muted)'
+                }}
+              >
+                跳过此版
+              </button>
+            </div>
+          ) : (
+            favRecord.downloadedAt && (
+              <span className="shrink-0 opacity-85">{formatRelativeTime(favRecord.downloadedAt)}</span>
+            )
           )}
         </div>
       )}

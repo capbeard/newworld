@@ -1,6 +1,9 @@
 # Polaris（原新世界）— 产品与工程方案 v3
 
-口号：跟着北极星，找好应用 (Follow Polaris, find great apps)  
+> [!NOTE]
+> **当前演进备注（Polaris v0.3.3，2026-12-24）**：现行形态为纯净第三方开源应用目录（三底栏 **应用 / 收藏 / 设置**，已下线私服容器、「今日种草」、RSS/TG 信息流与 TG 推送）。当前生产域名为 `https://polaris.finn199502.workers.dev/`；**个人自定义域名 `fnhubx.com` 留待终版定型后再评估绑定**。最新实时状态见 [docs/STATE.md](docs/STATE.md) 与 [docs/DECISIONS.md](docs/DECISIONS.md)。
+
+口号：开源应用与侧载雷达 (Open-source app & sideload radar.)  
 更新日期：2026-12-17（已合并全部审核修订，锁定开发基线）
 
 ## 一、定位与核心漏斗

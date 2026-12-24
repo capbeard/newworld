@@ -1,3 +1,4 @@
+import { getGitHubToken } from './storage';
 import { sanitizeHttpsUrl } from './url';
 
 export type GitHubSearchMode = 'ios' | 'android' | 'docker';
@@ -15,15 +16,37 @@ export interface GitHubRepoHit {
   releaseUrl?: string;
   releaseAssetUrl?: string;
   latestVersion?: string;
+  isLowRelevance?: boolean;
 }
 
 export type GitHubSearchResult =
   | { ok: true; items: GitHubRepoHit[]; fromCache: boolean }
   | { ok: false; rateLimited: boolean; message: string; fallbackUrl: string };
 
-const CACHE_KEY = 'polaris:gh-search-cache:v1';
+const CACHE_KEY = 'polaris:gh-search-cache:v2';
 const LEGACY_CACHE_KEY = 'nw:gh-search-cache:v1';
 const CACHE_TTL_MS = 20 * 60 * 1000;
+
+const NOISE_TOPICS = new Set([
+  'homebrew',
+  'homebrew-cask',
+  'homebrew-tap',
+  'dotfiles',
+  'awesome-list',
+  'cli'
+]);
+
+function isNoiseRepo(
+  fullName: string,
+  name: string,
+  topics: string[],
+  mode: GitHubSearchMode
+): boolean {
+  if (mode !== 'ios' && mode !== 'android') return false;
+  if (/(^|\/)(homebrew-|cask|tap$|.*-cli$|cli-|dotfiles|awesome-)/i.test(fullName)) return true;
+  if (/^(homebrew-|dotfiles|awesome-)/i.test(name)) return true;
+  return topics.some((t) => NOISE_TOPICS.has(t.toLowerCase()));
+}
 
 interface CacheEntry {
   savedAt: number;
@@ -70,10 +93,13 @@ function writeCache(cacheId: string, items: GitHubRepoHit[]): void {
 async function fetchWithTimeout(url: string, timeoutMs = 6500): Promise<Response> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const token = getGitHubToken();
+  const headers: Record<string, string> = { Accept: 'application/vnd.github+json' };
+  if (token) headers.Authorization = `Bearer ${token}`;
   try {
     return await fetch(url, {
       signal: controller.signal,
-      headers: { Accept: 'application/vnd.github+json' }
+      headers
     });
   } finally {
     clearTimeout(timer);
@@ -148,7 +174,7 @@ export async function searchGitHubRepos(
 
   const apiUrl = `https://api.github.com/search/repositories?q=${encodeURIComponent(
     qualifier
-  )}&sort=stars&order=desc&per_page=8`;
+  )}&sort=stars&order=desc&per_page=12`;
 
   try {
     const res = await fetchWithTimeout(apiUrl, 7000);
@@ -182,47 +208,64 @@ export async function searchGitHubRepos(
       }>;
     };
 
-    const rawList = Array.isArray(data.items) ? data.items.slice(0, 6) : [];
-    const baseHits: GitHubRepoHit[] = rawList
+    const rawList = Array.isArray(data.items) ? data.items : [];
+    const mappedHits: GitHubRepoHit[] = rawList
       .map((item): GitHubRepoHit | null => {
         const htmlUrl = sanitizeHttpsUrl(item.html_url);
         if (!htmlUrl || !item.full_name) return null;
         const topics = Array.isArray(item.topics) ? item.topics : [];
+        const name = item.name || item.full_name;
         const desc = typeof item.description === 'string' ? item.description : '';
-        const textBlob = `${item.name || ''} ${desc} ${topics.join(' ')}`.toLowerCase();
+        const textBlob = `${name} ${desc} ${topics.join(' ')}`.toLowerCase();
         const isDocker =
           mode === 'docker' &&
           /(docker|compose|container|self-hosted|homelab|nas)/.test(textBlob);
         return {
           id: item.id,
           fullName: item.full_name,
-          name: item.name || item.full_name,
+          name,
           description: desc || '暂无仓库简介',
           htmlUrl,
           stars: typeof item.stargazers_count === 'number' ? item.stargazers_count : 0,
           updatedAt: typeof item.updated_at === 'string' ? item.updated_at : '',
           topics: topics.slice(0, 4),
-          assetKind: isDocker ? 'docker' : 'none'
+          assetKind: isDocker ? 'docker' : 'none',
+          isLowRelevance: isNoiseRepo(item.full_name, name, topics, mode)
         };
       })
       .filter((x): x is GitHubRepoHit => x !== null);
 
-    if ((mode === 'ios' || mode === 'android') && baseHits.length > 0) {
+    const nonNoise = mappedHits.filter((h) => !h.isLowRelevance);
+    const noise = mappedHits.filter((h) => h.isLowRelevance).slice(0, 4);
+
+    if ((mode === 'ios' || mode === 'android') && nonNoise.length > 0) {
       const ext = mode === 'ios' ? 'ipa' : 'apk';
+      const inspectTargets = nonNoise.slice(0, 6);
       const checks = await Promise.all(
-        baseHits.slice(0, 3).map((hit) => inspectReleaseAsset(hit.fullName, ext))
+        inspectTargets.map((hit) => inspectReleaseAsset(hit.fullName, ext))
       );
       checks.forEach((chk, idx) => {
-        const target = baseHits[idx];
+        const target = inspectTargets[idx];
         if (!target) return;
         target.releaseUrl = chk.releaseUrl;
         target.releaseAssetUrl = chk.releaseAssetUrl;
         target.latestVersion = chk.latestVersion;
         if (chk.matched) {
           target.assetKind = ext;
+          target.isLowRelevance = false;
         }
       });
     }
+
+    const baseHits = [...nonNoise, ...noise].sort((a, b) => {
+      if (mode === 'ios' || mode === 'android') {
+        const ext = mode === 'ios' ? 'ipa' : 'apk';
+        const aTier = a.assetKind === ext ? 0 : a.isLowRelevance ? 2 : 1;
+        const bTier = b.assetKind === ext ? 0 : b.isLowRelevance ? 2 : 1;
+        if (aTier !== bTier) return aTier - bTier;
+      }
+      return b.stars - a.stars;
+    });
 
     writeCache(cacheId, baseHits);
     return { ok: true, items: baseHits, fromCache: false };

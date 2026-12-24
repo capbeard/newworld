@@ -91,10 +91,17 @@ function parseAltStoreApps(raw: Record<string, unknown>, sourceLabel: string): A
 
     const downloadUrl =
       sanitizeHttpsUrl(typeof obj.downloadURL === 'string' ? obj.downloadURL : undefined) ||
+      sanitizeHttpsUrl(typeof obj.downloadUrl === 'string' ? obj.downloadUrl : undefined) ||
+      sanitizeHttpsUrl(typeof obj.ipaURL === 'string' ? obj.ipaURL : undefined) ||
+      sanitizeHttpsUrl(typeof obj.url === 'string' ? obj.url : undefined) ||
       sanitizeHttpsUrl(
         latestVerObj && typeof latestVerObj.downloadURL === 'string'
           ? latestVerObj.downloadURL
-          : undefined
+          : latestVerObj && typeof latestVerObj.downloadUrl === 'string'
+            ? latestVerObj.downloadUrl
+            : latestVerObj && typeof latestVerObj.url === 'string'
+              ? latestVerObj.url
+              : undefined
       );
 
     if (!downloadUrl) continue;
@@ -108,22 +115,30 @@ function parseAltStoreApps(raw: Record<string, unknown>, sourceLabel: string): A
       (typeof obj.subtitle === 'string' && obj.subtitle.trim()) ||
       (typeof obj.localizedDescription === 'string' && obj.localizedDescription.trim()) ||
       (typeof obj.description === 'string' && obj.description.trim()) ||
+      (typeof obj.versionDescription === 'string' && obj.versionDescription.trim()) ||
       '来自社区软件源的应用';
 
-    const version =
-      (typeof obj.version === 'string' && obj.version.trim()) ||
-      (latestVerObj && typeof latestVerObj.version === 'string' ? latestVerObj.version.trim() : undefined);
+    const rawVer =
+      (typeof obj.version === 'string' || typeof obj.version === 'number')
+        ? String(obj.version).trim()
+        : latestVerObj && (typeof latestVerObj.version === 'string' || typeof latestVerObj.version === 'number')
+          ? String(latestVerObj.version).trim()
+          : '';
+    const version = rawVer || undefined;
 
     const releasedAt =
       (typeof obj.versionDate === 'string' && obj.versionDate.trim()) ||
       (latestVerObj && typeof latestVerObj.date === 'string' ? latestVerObj.date.trim() : undefined);
 
-    const sizeBytes =
-      typeof obj.size === 'number'
-        ? obj.size
-        : latestVerObj && typeof latestVerObj.size === 'number'
-          ? latestVerObj.size
-          : undefined;
+    const parseSize = (v: unknown): number | undefined => {
+      if (typeof v === 'number' && Number.isFinite(v) && v > 0) return v;
+      if (typeof v === 'string' && v.trim()) {
+        const n = Number(v.trim());
+        if (Number.isFinite(n) && n > 0) return n;
+      }
+      return undefined;
+    };
+    const sizeBytes = parseSize(obj.size) ?? (latestVerObj ? parseSize(latestVerObj.size) : undefined);
 
     const author =
       typeof obj.developerName === 'string' && obj.developerName.trim()
@@ -151,8 +166,14 @@ function parseAltStoreApps(raw: Record<string, unknown>, sourceLabel: string): A
       status: 'ok'
     };
 
+    const nameSlug = name
+      .toLowerCase()
+      .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 32);
+
     parsed.push({
-      canonicalId: bundleId ? `ios:${bundleId}` : `ios:custom:${sourceLabel}:${i}`,
+      canonicalId: bundleId ? `ios:${bundleId}` : `ios:custom:${sourceLabel}:${nameSlug || i}-${i}`,
       platform: 'ios',
       name,
       author,
@@ -163,9 +184,11 @@ function parseAltStoreApps(raw: Record<string, unknown>, sourceLabel: string): A
           ? obj.iconURL
           : typeof obj.iconUrl === 'string'
             ? obj.iconUrl
-            : undefined
+            : typeof obj.icon === 'string'
+              ? obj.icon
+              : undefined
       ),
-      summary: summary.slice(0, 90),
+      summary: summary.slice(0, 120),
       releaseNotes,
       category: classifyAppCategory(name, summary, obj.category),
       featured: false,
@@ -510,11 +533,25 @@ export async function fetchAndParseAltSource(
     }
 
     return { ok: true, sourceName, apps };
-  } catch {
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      return {
+        ok: false,
+        errorType: 'cors',
+        message: '请求该软件源超时（6 秒），可稍后重试或复制源地址到常用工具中添加。'
+      };
+    }
+    if (err instanceof SyntaxError) {
+      return {
+        ok: false,
+        errorType: 'format',
+        message: '该源返回内容不是有效的 JSON 格式（可能被拦截或指向网页），请复制源地址核对。'
+      };
+    }
     return {
       ok: false,
       errorType: 'cors',
-      message: '该源不支持网页跨域预览（CORS），已为你保留一键复制源地址，可直接粘贴到常用工具中。'
+      message: '无法在浏览器中直接读取该源（目标站点可能未开启 CORS 跨域或网络不可达）。Polaris 无服务端代理，已为你保留一键复制源地址，可直接粘贴到常用工具中。'
     };
   } finally {
     clearTimeout(timer);

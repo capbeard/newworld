@@ -20,7 +20,8 @@ export const STORAGE_KEYS = {
   prefs: 'polaris:prefs:v3',
   customSources: 'polaris:custom-sources:v3',
   updatableCount: 'polaris:updatable-count:v1',
-  notifyState: 'polaris:local-notify-state:v1'
+  notifyState: 'polaris:local-notify-state:v1',
+  githubToken: 'polaris:github-pat:v1'
 } as const;
 
 const ORPHANED_STORAGE_KEYS = [
@@ -259,8 +260,14 @@ function normalizeFavoriteItem(raw: unknown): FavoriteRecord | null {
     starred: typeof rec.starred === 'boolean' ? rec.starred : true,
     savedAt: typeof rec.savedAt === 'string' ? rec.savedAt : new Date().toISOString(),
     downloadedVersion:
-      typeof rec.downloadedVersion === 'string' ? rec.downloadedVersion : undefined,
+      typeof rec.downloadedVersion === 'string' && rec.downloadedVersion.trim()
+        ? rec.downloadedVersion.trim()
+        : undefined,
     downloadedAt: typeof rec.downloadedAt === 'string' ? rec.downloadedAt : undefined,
+    ignoredVersion:
+      typeof rec.ignoredVersion === 'string' && rec.ignoredVersion.trim()
+        ? rec.ignoredVersion.trim()
+        : undefined,
     snapshot: {
       title: typeof snapRaw.title === 'string' && snapRaw.title ? snapRaw.title : id,
       summary: typeof snapRaw.summary === 'string' ? snapRaw.summary : '',
@@ -495,6 +502,7 @@ export function recordDownloadFavorite(record: {
     savedAt: existing?.savedAt || now,
     downloadedVersion: record.version?.trim() || existing?.downloadedVersion,
     downloadedAt: now,
+    ignoredVersion: record.version?.trim() ? undefined : existing?.ignoredVersion,
     snapshot: {
       ...(existing?.snapshot || {}),
       ...record.snapshot,
@@ -516,6 +524,99 @@ export function recordDownloadFavorite(record: {
   }
   writeJson(STORAGE_KEYS.favorites, [updated, ...current]);
   return updated;
+}
+
+/** Mark a favorited app as installed at the given latest version, clearing any skipped flag. */
+export function markFavoriteInstalled(canonicalId: string, latestVersion: string): boolean {
+  const ver = latestVersion.trim();
+  if (!canonicalId || !ver) return false;
+  const current = getFavorites();
+  const idx = current.findIndex((item) => item.canonicalId === canonicalId);
+  if (idx < 0) return false;
+  const now = new Date().toISOString();
+  current[idx] = {
+    ...current[idx],
+    downloadedVersion: ver,
+    downloadedAt: now,
+    ignoredVersion: undefined
+  };
+  writeJson(STORAGE_KEYS.favorites, current);
+  return true;
+}
+
+/** Skip update alerts for a specific version; newer versions will automatically alert again. */
+export function skipFavoriteVersion(canonicalId: string, versionToSkip: string): boolean {
+  const ver = versionToSkip.trim();
+  if (!canonicalId || !ver) return false;
+  const current = getFavorites();
+  const idx = current.findIndex((item) => item.canonicalId === canonicalId);
+  if (idx < 0) return false;
+  current[idx] = {
+    ...current[idx],
+    ignoredVersion: ver
+  };
+  writeJson(STORAGE_KEYS.favorites, current);
+  return true;
+}
+
+/** Batch mark multiple favorited apps as installed at their latest versions. */
+export function markAllFavoritesInstalled(
+  entries: Array<{ canonicalId: string; latestVersion: string }>
+): number {
+  if (entries.length === 0) return 0;
+  const verMap = new Map<string, string>();
+  for (const e of entries) {
+    const v = e.latestVersion.trim();
+    if (e.canonicalId && v) verMap.set(e.canonicalId, v);
+  }
+  if (verMap.size === 0) return 0;
+  const current = getFavorites();
+  const now = new Date().toISOString();
+  let updatedCount = 0;
+  const next = current.map((item) => {
+    const targetVer = verMap.get(item.canonicalId);
+    if (!targetVer) return item;
+    updatedCount += 1;
+    return {
+      ...item,
+      downloadedVersion: targetVer,
+      downloadedAt: now,
+      ignoredVersion: undefined
+    };
+  });
+  if (updatedCount > 0) {
+    writeJson(STORAGE_KEYS.favorites, next);
+  }
+  return updatedCount;
+}
+
+/** Local-only optional GitHub Personal Access Token (never exported in backups). */
+export function getGitHubToken(): string {
+  if (!isBrowser()) return '';
+  try {
+    return (window.localStorage.getItem(STORAGE_KEYS.githubToken) || '').trim();
+  } catch {
+    return '';
+  }
+}
+
+export function setGitHubToken(token: string): void {
+  if (!isBrowser()) return;
+  const clean = token.trim();
+  try {
+    if (!clean) {
+      window.localStorage.removeItem(STORAGE_KEYS.githubToken);
+    } else {
+      window.localStorage.setItem(STORAGE_KEYS.githubToken, clean);
+    }
+    emitStorageChange();
+  } catch {
+    // Ignore quota errors gracefully
+  }
+}
+
+export function clearGitHubToken(): void {
+  setGitHubToken('');
 }
 
 export function getPrefs(): UserPrefs {

@@ -4,9 +4,14 @@ import SettingsPanel from '@/components/SettingsPanel';
 ---
 
 <AppLayout
-  title="Polaris · 设置"
-  description="镜像加速、默认签名工具、外观偏好与备份恢复。"
+  title="设置 · Polaris — 开源应用与侧载雷达"
+  description="镜像加速、默认签名工具、GitHub Token 与本地 JSON 备份恢复。"
   activeTab="settings"
 >
-  <SettingsPanel client:load />
+  <SettingsPanel client:only="react">
+    <div slot="fallback" class="space-y-3 pt-2">
+      <div class="h-20 rounded-2xl border animate-pulse" style="background-color: var(--polaris-card); border-color: var(--polaris-border);"></div>
+      <div class="h-44 rounded-2xl border animate-pulse" style="background-color: var(--polaris-card); border-color: var(--polaris-border);"></div>
+    </div>
+  </SettingsPanel>
 </AppLayout>

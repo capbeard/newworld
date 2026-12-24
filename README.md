@@ -1,15 +1,45 @@
+<div align="center">
+
+<img src="public/icons/icon-512.png" width="88" height="88" alt="Polaris" />
+
 # Polaris
 
-**跟着北极星，找好应用 — Follow Polaris, find great apps.**
+**开源应用与侧载雷达 · Open-source app & sideload radar.**
 
-Polaris 专注于优质第三方开源应用的目录浏览、收藏与版本追踪。采用 Astro + React + TypeScript 单一代码库，同时交付免签 Web PWA 与未签名 iOS IPA（Capacitor 9 / SwiftUI / 纯 SPM）。
+[![Latest Release](https://img.shields.io/github/v/release/capbeard/polaris?filter=ipa-v*&label=Release&color=f5c04f&style=flat-square)](https://github.com/capbeard/polaris/releases/latest)
+[![iOS Unsigned IPA](https://img.shields.io/badge/iOS-Unsigned%20IPA-111827?style=flat-square&logo=apple&logoColor=white)](https://github.com/capbeard/polaris/releases)
+[![Live PWA](https://img.shields.io/badge/PWA-Online-0ea5e9?style=flat-square&logo=cloudflare&logoColor=white)](https://polaris.finn199502.workers.dev/)
+[![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](https://github.com/capbeard/polaris)
 
-- iOS IPA 下载：[GitHub Releases](https://github.com/capbeard/polaris/releases)
-- 开源仓库：https://github.com/capbeard/polaris
+**[立即打开在线 PWA](https://polaris.finn199502.workers.dev/) · [下载最新 iOS IPA](https://github.com/capbeard/polaris/releases/latest) · [快速上手](#快速上手)**
+
+</div>
+
+---
+
+## 核心特性
+
+1. **GitHub 开源直链与净化搜索**：精选高星 iOS / 安卓开源应用直链，公开搜索按当前平台优先匹配 `.ipa` / `.apk` Release 资产，自动折叠 `homebrew-*` / CLI 等噪音仓库。
+2. **5 款签名工具分裂转签**：主按钮一键唤起默认签名工具，点右侧 `▾` 或长按切换 **LCSign / Feather / SideStore / AltStore / TrollStore**，未安装自动回退复制直链。
+3. **GHProxy 镜像自动测速**：默认开启并实测多节点延迟，全部不可达时透明回退官方直连，支持随时手动重测。
+4. **纯浏览器 AltSource / TeleStore 自定义源**：零后端、零 CORS 代理；兼容标准 AltSource、F-Droid、Polaris JSON 及 TeleStore 等外部转换源，支持 iOS 系统分享预览导入。
+5. **免登录本地备份与 ETag 实时追更**：收藏夹直连 GitHub Releases 并持久化 `ETag`（命中 `304` 不耗限额，可选在「设置 → 进阶」配置仅存本地的 GitHub Token 提限至 5,000 次/小时）；支持 `标为已装` / `跳过此版` 消除假红点及 `version: 4` JSON 备份恢复。
+
+---
+
+## 界面预览
+
+> 深浅双色真机截图预留位（上传至 `docs/assets/preview-dark.png` 与 `docs/assets/preview-light.png` 后可直接展示）：
+
+| 深色模式（Dark） | 浅色模式（Light） |
+| :---: | :---: |
+| *待补充 `docs/assets/preview-dark.png`* | *待补充 `docs/assets/preview-light.png`* |
+
+---
 
 ## v0.3.x 升级迁移指南（从 v0.2.x 及更早版本升级必读）
 
-> **重要**：由于包名已正式收口为 **`app.polaris.ios`**，老版本用户（`v0.2.x` 及更早版本，`app.newworld.ios`）需先在旧 App 的「设置 → 备份与恢复」导出 JSON，卸载旧包后安装新包，再导入 JSON 恢复收藏与配置。
+> **重要**：包名已正式收口为 **`app.polaris.ios`**，老版本用户（`v0.2.x` 及更早版本，`app.newworld.ios`）需先在旧 App 的「设置 → 备份与恢复」导出 JSON，卸载旧包后安装新包，再导入 JSON 恢复收藏与配置。
 
 - 备份文件**双读兼容**：可无损导入旧版 `version: 1 / 2 / 3`（含历史 `feed` 收藏与旧字段）及新版 `version: 4` JSON 备份。
 - URL Scheme 已注册 **`polaris://`**，同时保留 **`newworld://`** 双注册作为过渡。
@@ -21,37 +51,35 @@ Polaris 专注于优质第三方开源应用的目录浏览、收藏与版本追
 
 1. 前往 [GitHub Releases](https://github.com/capbeard/polaris/releases) 下载最新版本的 `polaris-v*-unsigned.ipa`（请下载附件中的 `.ipa`，不要下载 Source code）。
 2. 使用 **LCSign**、**Feather**、**SideStore**、**AltStore** 或 **TrollStore** 导入签名安装（纯未签名产物，不含 `embedded.mobileprovision`）。
-3. 默认主包 Bundle ID 为 **`app.polaris.ios`**（分享扩展为 **`app.polaris.ios.ShareExtension`**），显式 App ID 证书或 LCSign 签名时可按需改写。若证书不支持扩展签名，移除 `PlugIns/ShareExtension.appex` 后仅签主包即可，不影响全部核心功能。
-4. 若暂不方便侧载签名，可直接使用在线 PWA 版本并「添加到主屏幕」。
+3. 默认主包 Bundle ID 为 **`app.polaris.ios`**（分享扩展为 **`app.polaris.ios.ShareExtension`**），显式 App ID 证书或 LCSign 签名时可按需改写。若证书不支持扩展签名，移除 `PlugIns/ShareExtension.appex` 后仅签主包即可。
+4. 暂不便侧载签名时，可直接使用 [在线 PWA](https://polaris.finn199502.workers.dev/) 并「添加到主屏幕」。
 
 ### 2. 添加软件源
 
-- **应用内添加**：打开首页「应用」，切换到「自定义源」，勾选预置公开源，或粘贴公开的 **AltSource / F-Droid / Polaris JSON**（`https://`）源链接。
-- **系统分享导入（iOS IPA）**：在 Safari 或其他应用中将软件源链接分享给「导入到 Polaris」，预览确认后加入自定义源；扩展通过 `polaris://import-source` URL Scheme 传回主应用，无需强依赖 App Group。
+- **应用内添加**：打开首页「应用 → 自定义源」，勾选预置公开源，或粘贴公开的 **AltSource / F-Droid / Polaris JSON / TeleStore**（`https://`）源链接。
+- **系统分享导入（iOS IPA）**：在 Safari 或其他应用中将软件源链接分享给「导入到 Polaris」，预览确认后加入自定义源（通过 `polaris://import-source` 传回主应用）。
 - 第三方社区源仅支持用户浏览器端/本机自行添加，不内置、不经过任何服务端代理。
 
-### 3. 收藏与下载追踪
+### 3. 收藏、实时追更与消红点
 
-- **一键收藏**：在应用卡片点击「收藏」（离线快照会完整保存图标、版本号、Star 数、包体大小与更新时间）。
-- **自动记版本**：点击下载或唤起签名工具会自动将应用加入收藏，并记录当前 `downloadedVersion` 与下载时间。
-- **待更新提醒**：前往「收藏」页比对最新版、筛选「待更新」并查看更新说明；iOS 原生壳支持开启每日最多 1 次的本地更新通知（不依赖 APNs）。
-- **备份与迁移**：在「设置 → 备份与恢复」中导出或导入 JSON 备份（导出统一为 `version: 4`，兼容旧版 1/2/3 导入）。
+- **一键收藏 & 自动记版本**：点亮星标、下载或唤起签名工具会自动将应用存入收藏并记录 `downloadedVersion`。
+- **ETag 实时核对**：在「收藏」页点击右上角刷新图标（或距上次超过 30 分钟进入自动静默检查），直连 GitHub Releases 并利用 `If-None-Match` 省流省配额。
+- **告别假红点**：在外部更新过应用时，可点击「标为已装」或「跳过此版」，待更新筛选还提供「全部标为已装」。
+- **备份与迁移**：在「设置 → 备份与恢复」中导出或导入 JSON 备份（本地 GitHub Token 不会写入备份文件）。
 
 ### 4. 分裂按钮切换签名工具
 
 在 iOS 应用卡片上，主签名按钮采用**分裂按钮（Split Button）**设计：
 
 - **点击左侧**（如 `用 LCSign 打开`）：直接唤起当前默认签名工具；继续兼容长按触发选择。
-- **点击右侧 `▾` 箭头**：展开 5 款已核验公开 URL Scheme 的工具（**LCSign** / **Feather** / **SideStore** / **AltStore** / **TrollStore**），支持一键切换或「设为默认」。
+- **点击右侧 `▾` 箭头**：展开 5 款工具（**LCSign** / **Feather** / **SideStore** / **AltStore** / **TrollStore**），支持一键切换或「设为默认」。
 - 也可在「设置 → 默认签名工具」中统一修改。若设备未安装对应签名工具，Polaris 会自动回退复制 `.ipa` 直链。
 
 ## 页面结构（3 底栏）
 
-底部导航保持简洁 3 项：
-
-- **应用**（`/`）：极简北极星图标 + `Polaris` 顶栏、站内/GitHub 搜索、分类筛选、iOS / 安卓平台切换、高星开源应用列表与自定义 JSON 软件源。桌面端（`>=1024px`）自动切换为双列网格，支持 `/` 或 `Cmd/Ctrl+K` 聚焦搜索、`Esc` 关闭弹窗。
-- **收藏**（`/favorites`）：已收藏 / 已下载 / 可更新统计与版本追踪列表，与「应用」页复用同一卡片组件并完整展示真实图标与元数据。
-- **设置**（`/settings`）：镜像下载加速（自动测速展示节点与毫秒延迟，支持重测）、默认签名工具、外观模式（深浅双色自适应与细滚动条）、本地更新通知（仅原生壳）、备份与恢复、关于与新手指南。
+- **应用**（`/`）：极简 `[北极星图标] Polaris` 顶栏、站内/GitHub 净化搜索、分类筛选、iOS / 安卓切换、高星开源应用列表与自定义 JSON 软件源。桌面端（`>=1024px`）双列网格，支持 `/` 或 `Cmd/Ctrl+K` 聚焦搜索、`Esc` 关闭弹窗。
+- **收藏**（`/favorites`）：一体化 3 格分段指标条（`全部` / `已下载` / `可更新`）、ETag 实时检查与批量已装操作，复用 `AppCard` 完整展示图标、版本、Star 与体积。
+- **设置**（`/settings`）：镜像下载加速（自动测速与重测）、默认签名工具、外观模式、本地 GitHub Token（进阶）、本地更新通知（原生壳）、备份与恢复、关于与新手指南。
 
 ## 本地开发与构建
 
@@ -65,7 +93,7 @@ npm run build     # 检查并构建静态产物到 dist/
 npm run preview   # 本地预览构建结果
 ```
 
-数据管线脚本（由 GitHub Actions 自动同步 iOS / 安卓应用目录至 `public/data/apps/`）：
+目录数据同步脚本：
 
 ```bash
 npm run pipeline:ios
@@ -74,18 +102,18 @@ npm run pipeline:check
 npm run pipeline:sync
 ```
 
-iOS 未签名 IPA 通过 `.github/workflows/build-ipa.yml` 在 `macos-latest` 上自动执行 `npx cap sync ios`、`xcodebuild` 无签名构建、封装并发布至 GitHub Releases（推送 `ipa-v*` tag 或手动 `workflow_dispatch` 触发）。
+iOS 未签名 IPA 由 `.github/workflows/build-ipa.yml` 在 `macos-latest` 上自动执行 `npx cap sync ios`、`xcodebuild` 无签名构建并发布至 GitHub Releases（推送 `ipa-v*` tag 或手动 `workflow_dispatch` 触发）。
 
 ## 合规与安全原则
 
 - 仅索引公开开源项目官方直链，不托管安装包或影视资源本体。
-- 不提供服务端 CORS 代理；用户自填软件源仅在客户端直接请求。
+- 不提供服务端 CORS 代理；用户自填软件源与实时追更仅在客户端直接请求。
 - 所有外部链接强制校验 `https:` 协议并附加 `rel="noopener noreferrer"`；外链图片统一 `referrerPolicy="no-referrer"`。
-- 界面仅展示来源类型、版本、更新时间等客观事实，不作任何安全担保承诺。
+- 界面仅展示来源类型、版本、同步时间等客观事实，不作任何安全担保承诺。
 - 不在公开仓库与配置中写入任何私有源地址。
 
 ## 历史说明
 
 - 仓库原名 `capbeard/newworld`，已更名为 `capbeard/polaris`。
-- v0.3.1 已彻底移除历史信息流与 Telegram 推送管线残留，应用页专注纯净应用目录。
+- 线上生产域名：`https://polaris.finn199502.workers.dev/`（旧域名 `newworld.finn199502.workers.dev` 保留为独立 301 跳转桩）。
 - 反馈与问题提交：[GitHub Issues](https://github.com/capbeard/polaris/issues)。

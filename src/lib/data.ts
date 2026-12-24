@@ -28,7 +28,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   version: 3,
   brandLeft: 'Polaris',
   brandRight: '',
-  slogan: '跟着北极星，找好应用',
+  slogan: '开源应用与侧载雷达',
   curatorName: 'capbeard',
   appVersion: APP_VERSION,
   repoUrl: 'https://github.com/capbeard/polaris',
@@ -65,7 +65,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
     }
   ],
   aboutText:
-    'Polaris 专注于优质第三方开源应用的发现、收藏与版本追踪。',
+    'Polaris — 开源应用与侧载雷达（Open-source app & sideload radar.）。专注于高星开源应用直链浏览、多签名工具转签、自定义软件源与零后端实时追更。',
   termsSummary:
     '本站仅提供公开开源项目索引、资讯摘要与外链跳转，不托管安装包或影视资源本体。',
   privacySummary:

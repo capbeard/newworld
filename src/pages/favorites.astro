@@ -4,9 +4,14 @@ import FavoritesPanel from '@/components/FavoritesPanel';
 ---
 
 <AppLayout
-  title="Polaris · 收藏"
-  description="管理个人收藏、已下载版本记录与待更新提醒。"
+  title="收藏 · Polaris — 开源应用与侧载雷达"
+  description="Polaris 收藏夹与 GitHub ETag 实时追更，管理已下载版本记录与待更新提醒。"
   activeTab="favorites"
 >
-  <FavoritesPanel client:load />
+  <FavoritesPanel client:only="react">
+    <div slot="fallback" class="space-y-3 pt-1">
+      <div class="h-[64px] rounded-2xl border animate-pulse" style="background-color: var(--polaris-card); border-color: var(--polaris-border);"></div>
+      <div class="h-28 rounded-2xl border animate-pulse" style="background-color: var(--polaris-card); border-color: var(--polaris-border);"></div>
+    </div>
+  </FavoritesPanel>
 </AppLayout>

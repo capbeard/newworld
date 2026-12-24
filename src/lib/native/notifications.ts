@@ -1,7 +1,7 @@
 import { App } from '@capacitor/app';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { fetchAndroidApps, fetchIosApps } from '@/lib/data';
-import { compareVersions } from '@/lib/mirror';
+import { isVersionUpdatePending } from '@/lib/mirror';
 import { getFavorites, getPrefs } from '@/lib/storage';
 import { toNativeRouteUrl } from './internalLinks';
 import { getNativeCapabilities, isNativeApp } from './platform';
@@ -144,7 +144,7 @@ export async function checkFavoriteUpdatesAndNotify(
         latestMap.get(fav.canonicalId) ||
         (fav.snapshot.targetId ? latestMap.get(fav.snapshot.targetId) : undefined);
       if (!latest) continue;
-      if (compareVersions(fav.downloadedVersion, latest.version) === 'update') {
+      if (isVersionUpdatePending(fav.downloadedVersion, latest.version, fav.ignoredVersion)) {
         updatable.push({
           canonicalId: fav.canonicalId,
           name: latest.name || fav.snapshot.title,

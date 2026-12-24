@@ -2,11 +2,14 @@ import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import ModalPortal from '@/components/ModalPortal';
 import {
   BookOpen,
+  ChevronDown,
   ChevronRight,
+  ChevronUp,
   Download,
   ExternalLink,
   Gauge,
   Info,
+  KeyRound,
   RefreshCw,
   Shield,
   SlidersHorizontal,
@@ -33,11 +36,13 @@ import {
 } from '@/lib/mirror';
 import {
   STORAGE_CHANGE_EVENT,
+  clearGitHubToken,
   exportBackupJson,
-  getDefaultPrefs,
+  getGitHubToken,
   getPrefs,
   importBackupJson,
-  savePrefs
+  savePrefs,
+  setGitHubToken
 } from '@/lib/storage';
 import { sanitizeHttpsUrl } from '@/lib/url';
 import { APP_VERSION } from '@/lib/version';
@@ -67,7 +72,7 @@ const STATIC_SITE_CONFIG = siteConfigJson as SiteConfig;
 
 export default function SettingsPanel() {
   const [siteConfig, setSiteConfig] = useState<SiteConfig>(STATIC_SITE_CONFIG);
-  const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
+  const [prefs, setPrefs] = useState<UserPrefs>(() => getPrefs());
   const [activeSubmenu, setActiveSubmenu] = useState<SubmenuKey>(null);
   const [showSignerPicker, setShowSignerPicker] = useState(false);
 
@@ -82,7 +87,13 @@ export default function SettingsPanel() {
 
   const [infoModal, setInfoModal] = useState<'about' | 'legal' | null>(null);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
-  const [mirrorTesting, setMirrorTesting] = useState<boolean>(true);
+  const [mirrorTesting, setMirrorTesting] = useState<boolean>(() => {
+    const init = getPrefs();
+    return init.mirror.enabled && !getCachedMirrorBenchmark().fresh;
+  });
+  const [advancedOpen, setAdvancedOpen] = useState(false);
+  const [hasGhToken, setHasGhToken] = useState<boolean>(() => Boolean(getGitHubToken()));
+  const [ghTokenInput, setGhTokenInput] = useState<string>(() => getGitHubToken());
   const [hasLocalNotifyCap, setHasLocalNotifyCap] = useState(false);
   const [lastNotifyCheckAt, setLastNotifyCheckAt] = useState<string | null>(null);
   const [checkingLocalNotify, setCheckingLocalNotify] = useState(false);
@@ -100,6 +111,7 @@ export default function SettingsPanel() {
 
   const syncAll = useCallback(() => {
     setPrefs(getPrefs());
+    setHasGhToken(Boolean(getGitHubToken()));
   }, []);
 
   const runMirrorProbe = useCallback(async (cfg: SiteConfig, force: boolean) => {
@@ -474,6 +486,96 @@ export default function SettingsPanel() {
             <ChevronRight size={14} />
           </span>
         </button>
+      </section>
+
+      {/* 2.5 进阶：GitHub Personal Access Token（仅存本地，提限 5,000 次/小时） */}
+      <section
+        className="polaris-card border text-xs overflow-hidden"
+        style={{ borderColor: 'var(--polaris-border)' }}
+      >
+        <button
+          type="button"
+          aria-expanded={advancedOpen}
+          onClick={() => setAdvancedOpen((prev) => !prev)}
+          className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left"
+        >
+          <span className="inline-flex items-center gap-2.5 min-w-0">
+            <KeyRound size={15} style={{ color: 'var(--polaris-muted)' }} className="shrink-0" />
+            <span className="font-medium text-sm">进阶</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 shrink-0 polaris-num" style={{ color: 'var(--polaris-muted)' }}>
+            <span>{hasGhToken ? '5,000 次/时' : '60 次/时'}</span>
+            {advancedOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+          </span>
+        </button>
+
+        {advancedOpen && (
+          <div
+            className="px-4 pb-4 pt-3 border-t space-y-2.5"
+            style={{ borderColor: 'var(--polaris-border)' }}
+          >
+            <div className="space-y-0.5">
+              <div className="font-medium" style={{ color: 'var(--polaris-text)' }}>
+                GitHub Personal Access Token（仅存本地）
+              </div>
+              <p className="text-[11px] leading-relaxed" style={{ color: 'var(--polaris-muted)' }}>
+                {hasGhToken
+                  ? '已配置本地 Token，实时追更与 GitHub 搜索限额提升至 5,000 次/小时。'
+                  : '可选配置，仅存当前设备 localStorage（不随备份导出、不经任何服务器），可将限额从 60 次/时提升至 5,000 次/时。'}
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <input
+                type="password"
+                autoComplete="off"
+                value={ghTokenInput}
+                onChange={(e) => setGhTokenInput(e.target.value)}
+                placeholder="ghp_... 或 github_pat_..."
+                className="flex-1 min-w-0 px-3 py-1.5 rounded-xl border font-mono text-[16px] lg:text-xs outline-none"
+                style={{
+                  backgroundColor: 'var(--polaris-bg)',
+                  borderColor: 'var(--polaris-border)',
+                  color: 'var(--polaris-text)'
+                }}
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  const trimmed = ghTokenInput.trim();
+                  setGitHubToken(trimmed);
+                  setHasGhToken(Boolean(trimmed));
+                  showToast(trimmed ? '已保存本地 GitHub Token' : '已清除本地 GitHub Token');
+                }}
+                className="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold"
+                style={{
+                  backgroundColor: 'var(--polaris-gold)',
+                  color: 'var(--polaris-gold-fg)'
+                }}
+              >
+                保存
+              </button>
+              {hasGhToken && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearGitHubToken();
+                    setGhTokenInput('');
+                    setHasGhToken(false);
+                    showToast('已清除本地 GitHub Token');
+                  }}
+                  className="shrink-0 px-2.5 py-1.5 rounded-xl border text-[11px] font-medium"
+                  style={{
+                    backgroundColor: 'var(--polaris-surface)',
+                    borderColor: 'var(--polaris-border)',
+                    color: 'var(--polaris-muted)'
+                  }}
+                >
+                  清除
+                </button>
+              )}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* 3. 关于与文档（构建期静态配置直渲染，零异步插入跳动） */}

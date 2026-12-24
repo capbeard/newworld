@@ -324,7 +324,7 @@ export function ImportBackupModal({
           value={importText}
           onChange={(e) => onChangeText(e.target.value)}
           placeholder='粘贴备份 JSON，例如 {"version":4,"favorites":[],"customSources":[]}'
-          className="w-full p-2.5 rounded-xl border font-mono text-xs outline-none"
+          className="w-full p-2.5 rounded-xl border font-mono text-[16px] lg:text-xs outline-none"
           style={{
             backgroundColor: 'var(--polaris-bg)',
             borderColor: 'var(--polaris-border)',
@@ -415,9 +415,14 @@ export function InfoLegalModal({ mode, appVersion, siteConfig, onClose }: InfoMo
         </div>
         {mode === 'about' ? (
           <div className="space-y-2 text-xs leading-relaxed" style={{ color: 'var(--polaris-muted)' }}>
-            <p style={{ color: 'var(--polaris-text)' }} className="font-medium">
-              Polaris v{appVersion} · {siteConfig?.slogan || '跟着北极星，找好应用'}
-            </p>
+            <div>
+              <p style={{ color: 'var(--polaris-text)' }} className="font-semibold text-sm">
+                Polaris v{appVersion} — {siteConfig?.slogan || '开源应用与侧载雷达'}
+              </p>
+              <p className="text-[11px] mt-0.5 opacity-80">
+                Open-source app &amp; sideload radar.
+              </p>
+            </div>
             <p>{siteConfig?.aboutText}</p>
           </div>
         ) : (
