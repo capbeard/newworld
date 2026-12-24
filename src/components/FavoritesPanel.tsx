@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ExternalLink, RefreshCw, Search, Trash2 } from 'lucide-react';
+import { ExternalLink, RefreshCw, Search, Trash2, X } from 'lucide-react';
 import {
   fetchAndroidApps,
   fetchIosApps,
@@ -126,6 +126,7 @@ export default function FavoritesPanel() {
 
   const [favFilter, setFavFilter] = useState<FavFilter>(() => getInitialFavFilter());
   const [favQuery, setFavQuery] = useState('');
+  const favSearchInputRef = useRef<HTMLInputElement | null>(null);
   const [popId, setPopId] = useState<string | null>(null);
   const [reviewFav, setReviewFav] = useState<FavoriteRecord | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -583,18 +584,36 @@ export default function FavoritesPanel() {
                   style={{ color: 'var(--polaris-muted)' }}
                 />
                 <input
+                  ref={favSearchInputRef}
                   data-polaris-search="true"
                   type="search"
                   value={favQuery}
                   onChange={(e) => setFavQuery(e.target.value)}
                   placeholder="搜索收藏..."
-                  className="w-full pl-8 pr-3 py-1.5 rounded-xl border text-[16px] lg:text-xs outline-none"
+                  className="w-full pl-8 pr-8 py-1.5 rounded-xl border text-[16px] lg:text-xs outline-none"
                   style={{
                     backgroundColor: 'var(--polaris-card)',
                     borderColor: 'var(--polaris-border)',
                     color: 'var(--polaris-text)'
                   }}
                 />
+                {favQuery && (
+                  <button
+                    type="button"
+                    aria-label="清空搜索"
+                    onClick={() => {
+                      setFavQuery('');
+                      favSearchInputRef.current?.focus();
+                    }}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full inline-flex items-center justify-center transition-opacity hover:opacity-80"
+                    style={{
+                      backgroundColor: 'var(--polaris-pill)',
+                      color: 'var(--polaris-muted)'
+                    }}
+                  >
+                    <X size={11} />
+                  </button>
+                )}
               </div>
 
               {favFilter === 'updatable' && updatableCount > 0 && (

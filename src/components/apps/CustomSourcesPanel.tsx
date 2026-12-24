@@ -698,7 +698,7 @@ export default function CustomSourcesPanel({
                   )}
 
                   {st?.expanded && st.apps && st.apps.length > 0 && (
-                    <div className="space-y-2.5">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 lg:gap-3 items-start">
                       {st.apps.map((parsedApp) => (
                         <AppCard
                           key={parsedApp.canonicalId}

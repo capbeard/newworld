@@ -509,13 +509,33 @@ export default function AppsHub() {
                   if (!e.target.value.trim()) setGhState(null);
                 }}
                 placeholder={`搜索站内${platform === 'android' ? '安卓' : ' iOS '}应用或 GitHub 开源仓库...`}
-                className="w-full pl-8 pr-3 py-2 rounded-xl border text-[16px] lg:text-xs outline-none"
+                className="w-full pl-8 pr-8 py-2 rounded-xl border text-[16px] lg:text-xs outline-none"
                 style={{
                   backgroundColor: 'var(--polaris-card)',
                   borderColor: 'var(--polaris-border)',
                   color: 'var(--polaris-text)'
                 }}
               />
+              {searchInput && (
+                <button
+                  type="button"
+                  aria-label="清空搜索"
+                  onClick={() => {
+                    setSearchInput('');
+                    setDebouncedQuery('');
+                    setGhState(null);
+                    setShowLowRelGh(false);
+                    searchInputRef.current?.focus();
+                  }}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full inline-flex items-center justify-center transition-opacity hover:opacity-80"
+                  style={{
+                    backgroundColor: 'var(--polaris-pill)',
+                    color: 'var(--polaris-muted)'
+                  }}
+                >
+                  <X size={11} />
+                </button>
+              )}
             </div>
 
             {searchInput.trim() && (

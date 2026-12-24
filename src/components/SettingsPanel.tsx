@@ -11,6 +11,7 @@ import {
   Info,
   KeyRound,
   RefreshCw,
+  Send,
   Shield,
   SlidersHorizontal,
   Upload,
@@ -294,66 +295,13 @@ export default function SettingsPanel() {
   const mirrorStatusText = getMirrorRuntimeLabel(prefs, siteConfig, mirrorTesting);
   const activeSigner = getSignerById(prefs.defaultSigner || 'lcsign');
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig.repoUrl || STATIC_SITE_CONFIG.repoUrl);
+  const safeTelegramGroupUrl = sanitizeHttpsUrl(
+    siteConfig.telegramGroupUrl || STATIC_SITE_CONFIG.telegramGroupUrl
+  );
 
   return (
     <div className="space-y-3.5 pt-2">
-      {/* 1. 镜像下载加速（默认开启、显示测速中/节点+毫秒数、支持点击重测） */}
-      <section className="polaris-card border p-4 text-xs space-y-2.5">
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0 space-y-0.5">
-            <div className="flex items-center gap-1.5 text-sm font-semibold">
-              <Gauge size={15} style={{ color: 'var(--polaris-gold)' }} />
-              <span>镜像下载加速</span>
-            </div>
-            <p className="text-[11px] truncate polaris-num" style={{ color: 'var(--polaris-muted)' }}>
-              {mirrorStatusText}
-            </p>
-          </div>
-          <div className="shrink-0 flex items-center gap-1.5">
-            {prefs.mirror.enabled && (
-              <button
-                type="button"
-                disabled={mirrorTesting}
-                onClick={() => void runMirrorProbe(siteConfig, true)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium disabled:opacity-60"
-                style={{
-                  backgroundColor: 'var(--polaris-surface)',
-                  borderColor: 'var(--polaris-border)',
-                  color: 'var(--polaris-text)'
-                }}
-              >
-                <RefreshCw size={11} className={mirrorTesting ? 'animate-spin' : ''} />
-                <span>重测</span>
-              </button>
-            )}
-            <button
-              type="button"
-              role="switch"
-              aria-checked={prefs.mirror.enabled}
-              aria-label="镜像下载加速开关"
-              onClick={handleToggleMirror}
-              className="px-3 py-1 rounded-full border text-[11px] font-semibold transition-colors"
-              style={
-                prefs.mirror.enabled
-                  ? {
-                      backgroundColor: 'var(--polaris-primary-bg)',
-                      color: 'var(--polaris-primary-fg)',
-                      borderColor: 'var(--polaris-primary-bg)'
-                    }
-                  : {
-                      backgroundColor: 'var(--polaris-surface)',
-                      color: 'var(--polaris-muted)',
-                      borderColor: 'var(--polaris-border)'
-                    }
-              }
-            >
-              {prefs.mirror.enabled ? '已开' : '已关'}
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. 核心设置：默认签名工具 / 外观偏好 / 本地通知 / 备份 */}
+      {/* 第 1 组（核心偏好）：默认签名工具 -> 镜像下载加速 -> 外观与偏好（+ 原生本地通知） */}
       <section
         className="polaris-card border divide-y text-xs overflow-hidden"
         style={{ borderColor: 'var(--polaris-border)' }}
@@ -373,6 +321,61 @@ export default function SettingsPanel() {
             <ChevronRight size={14} />
           </span>
         </button>
+
+        <div className="px-4 py-3.5" style={{ borderColor: 'var(--polaris-border)' }}>
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0 space-y-0.5">
+              <div className="flex items-center gap-2 text-sm font-medium">
+                <Gauge size={15} style={{ color: 'var(--polaris-gold)' }} className="shrink-0" />
+                <span>镜像下载加速</span>
+              </div>
+              <p className="text-[11px] truncate polaris-num pl-[23px]" style={{ color: 'var(--polaris-muted)' }}>
+                {mirrorStatusText}
+              </p>
+            </div>
+            <div className="shrink-0 flex items-center gap-1.5">
+              {prefs.mirror.enabled && (
+                <button
+                  type="button"
+                  disabled={mirrorTesting}
+                  onClick={() => void runMirrorProbe(siteConfig, true)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium disabled:opacity-60"
+                  style={{
+                    backgroundColor: 'var(--polaris-surface)',
+                    borderColor: 'var(--polaris-border)',
+                    color: 'var(--polaris-text)'
+                  }}
+                >
+                  <RefreshCw size={11} className={mirrorTesting ? 'animate-spin' : ''} />
+                  <span>重测</span>
+                </button>
+              )}
+              <button
+                type="button"
+                role="switch"
+                aria-checked={prefs.mirror.enabled}
+                aria-label="镜像下载加速开关"
+                onClick={handleToggleMirror}
+                className="px-3 py-1 rounded-full border text-[11px] font-semibold transition-colors"
+                style={
+                  prefs.mirror.enabled
+                    ? {
+                        backgroundColor: 'var(--polaris-primary-bg)',
+                        color: 'var(--polaris-primary-fg)',
+                        borderColor: 'var(--polaris-primary-bg)'
+                      }
+                    : {
+                        backgroundColor: 'var(--polaris-surface)',
+                        color: 'var(--polaris-muted)',
+                        borderColor: 'var(--polaris-border)'
+                      }
+                }
+              >
+                {prefs.mirror.enabled ? '已开' : '已关'}
+              </button>
+            </div>
+          </div>
+        </div>
 
         <button
           type="button"
@@ -470,7 +473,13 @@ export default function SettingsPanel() {
             </div>
           </div>
         )}
+      </section>
 
+      {/* 第 2 组（数据与进阶）：备份与恢复 -> 进阶（GitHub Token） */}
+      <section
+        className="polaris-card border divide-y text-xs overflow-hidden"
+        style={{ borderColor: 'var(--polaris-border)' }}
+      >
         <button
           type="button"
           onClick={() => setActiveSubmenu('backup')}
@@ -486,128 +495,114 @@ export default function SettingsPanel() {
             <ChevronRight size={14} />
           </span>
         </button>
-      </section>
 
-      {/* 2.5 进阶：GitHub Personal Access Token（仅存本地，提限 5,000 次/小时） */}
-      <section
-        className="polaris-card border text-xs overflow-hidden"
-        style={{ borderColor: 'var(--polaris-border)' }}
-      >
-        <button
-          type="button"
-          aria-expanded={advancedOpen}
-          onClick={() => setAdvancedOpen((prev) => !prev)}
-          className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left"
-        >
-          <span className="inline-flex items-center gap-2.5 min-w-0">
-            <KeyRound size={15} style={{ color: 'var(--polaris-muted)' }} className="shrink-0" />
-            <span className="font-medium text-sm">进阶</span>
-          </span>
-          <span className="inline-flex items-center gap-1.5 shrink-0 polaris-num" style={{ color: 'var(--polaris-muted)' }}>
-            <span>{hasGhToken ? '5,000 次/时' : '60 次/时'}</span>
-            {advancedOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-          </span>
-        </button>
-
-        {advancedOpen && (
-          <div
-            className="px-4 pb-4 pt-3 border-t space-y-2.5"
-            style={{ borderColor: 'var(--polaris-border)' }}
+        <div style={{ borderColor: 'var(--polaris-border)' }}>
+          <button
+            type="button"
+            aria-expanded={advancedOpen}
+            onClick={() => setAdvancedOpen((prev) => !prev)}
+            className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left"
           >
-            <div className="space-y-0.5">
-              <div className="font-medium" style={{ color: 'var(--polaris-text)' }}>
-                GitHub Personal Access Token（仅存本地）
+            <span className="inline-flex items-center gap-2.5 min-w-0">
+              <KeyRound size={15} style={{ color: 'var(--polaris-muted)' }} className="shrink-0" />
+              <span className="font-medium text-sm">进阶</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 shrink-0 polaris-num" style={{ color: 'var(--polaris-muted)' }}>
+              <span>{hasGhToken ? '5,000 次/时' : '60 次/时'}</span>
+              {advancedOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+            </span>
+          </button>
+
+          {advancedOpen && (
+            <div
+              className="px-4 pb-4 pt-3 border-t space-y-2.5"
+              style={{ borderColor: 'var(--polaris-border)' }}
+            >
+              <div className="space-y-0.5">
+                <div className="font-medium" style={{ color: 'var(--polaris-text)' }}>
+                  GitHub Personal Access Token（仅存本地）
+                </div>
+                <p className="text-[11px] leading-relaxed" style={{ color: 'var(--polaris-muted)' }}>
+                  {hasGhToken
+                    ? '已配置本地 Token，实时追更与 GitHub 搜索限额提升至 5,000 次/小时。'
+                    : '可选配置，仅存当前设备 localStorage（不随备份导出、不经任何服务器），可将限额从 60 次/时提升至 5,000 次/时。'}
+                </p>
               </div>
-              <p className="text-[11px] leading-relaxed" style={{ color: 'var(--polaris-muted)' }}>
-                {hasGhToken
-                  ? '已配置本地 Token，实时追更与 GitHub 搜索限额提升至 5,000 次/小时。'
-                  : '可选配置，仅存当前设备 localStorage（不随备份导出、不经任何服务器），可将限额从 60 次/时提升至 5,000 次/时。'}
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
-              <input
-                type="password"
-                autoComplete="off"
-                value={ghTokenInput}
-                onChange={(e) => setGhTokenInput(e.target.value)}
-                placeholder="ghp_... 或 github_pat_..."
-                className="flex-1 min-w-0 px-3 py-1.5 rounded-xl border font-mono text-[16px] lg:text-xs outline-none"
-                style={{
-                  backgroundColor: 'var(--polaris-bg)',
-                  borderColor: 'var(--polaris-border)',
-                  color: 'var(--polaris-text)'
-                }}
-              />
-              <button
-                type="button"
-                onClick={() => {
-                  const trimmed = ghTokenInput.trim();
-                  setGitHubToken(trimmed);
-                  setHasGhToken(Boolean(trimmed));
-                  showToast(trimmed ? '已保存本地 GitHub Token' : '已清除本地 GitHub Token');
-                }}
-                className="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold"
-                style={{
-                  backgroundColor: 'var(--polaris-primary-bg)',
-                  color: 'var(--polaris-primary-fg)'
-                }}
-              >
-                保存
-              </button>
-              {hasGhToken && (
+              <div className="flex items-center gap-2">
+                <input
+                  type="password"
+                  autoComplete="off"
+                  value={ghTokenInput}
+                  onChange={(e) => setGhTokenInput(e.target.value)}
+                  placeholder="ghp_... 或 github_pat_..."
+                  className="flex-1 min-w-0 px-3 py-1.5 rounded-xl border font-mono text-[16px] lg:text-xs outline-none"
+                  style={{
+                    backgroundColor: 'var(--polaris-bg)',
+                    borderColor: 'var(--polaris-border)',
+                    color: 'var(--polaris-text)'
+                  }}
+                />
                 <button
                   type="button"
                   onClick={() => {
-                    clearGitHubToken();
-                    setGhTokenInput('');
-                    setHasGhToken(false);
-                    showToast('已清除本地 GitHub Token');
+                    const trimmed = ghTokenInput.trim();
+                    setGitHubToken(trimmed);
+                    setHasGhToken(Boolean(trimmed));
+                    showToast(trimmed ? '已保存本地 GitHub Token' : '已清除本地 GitHub Token');
                   }}
-                  className="shrink-0 px-2.5 py-1.5 rounded-xl border text-[11px] font-medium"
+                  className="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold"
                   style={{
-                    backgroundColor: 'var(--polaris-surface)',
-                    borderColor: 'var(--polaris-border)',
-                    color: 'var(--polaris-muted)'
+                    backgroundColor: 'var(--polaris-primary-bg)',
+                    color: 'var(--polaris-primary-fg)'
                   }}
                 >
-                  清除
+                  保存
                 </button>
-              )}
+                {hasGhToken && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      clearGitHubToken();
+                      setGhTokenInput('');
+                      setHasGhToken(false);
+                      showToast('已清除本地 GitHub Token');
+                    }}
+                    className="shrink-0 px-2.5 py-1.5 rounded-xl border text-[11px] font-medium"
+                    style={{
+                      backgroundColor: 'var(--polaris-surface)',
+                      borderColor: 'var(--polaris-border)',
+                      color: 'var(--polaris-muted)'
+                    }}
+                  >
+                    清除
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </section>
 
-      {/* 3. 关于与文档（构建期静态配置直渲染，零异步插入跳动） */}
+      {/* 第 3 组（社区与关于）：Telegram 群组 -> 新手指南 -> 开源仓库 -> 关于 -> 协议 */}
       <section
         className="polaris-card border divide-y text-xs overflow-hidden"
         style={{ borderColor: 'var(--polaris-border)' }}
       >
-        <button
-          type="button"
-          onClick={() => setInfoModal('about')}
-          className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left"
-          style={{ borderColor: 'var(--polaris-border)' }}
-        >
-          <span className="inline-flex items-center gap-2 font-medium">
-            <Info size={14} style={{ color: 'var(--polaris-muted)' }} />
-            <span>关于 Polaris</span>
-          </span>
-          <ChevronRight size={14} style={{ color: 'var(--polaris-muted)' }} />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setInfoModal('legal')}
-          className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left"
-          style={{ borderColor: 'var(--polaris-border)' }}
-        >
-          <span className="inline-flex items-center gap-2 font-medium">
-            <Shield size={14} style={{ color: 'var(--polaris-muted)' }} />
-            <span>用户协议与隐私说明</span>
-          </span>
-          <ChevronRight size={14} style={{ color: 'var(--polaris-muted)' }} />
-        </button>
+        {safeTelegramGroupUrl && (
+          <a
+            href={safeTelegramGroupUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full px-4 py-3 flex items-center justify-between gap-2"
+            style={{ borderColor: 'var(--polaris-border)' }}
+          >
+            <span className="inline-flex items-center gap-2 font-medium">
+              <Send size={14} style={{ color: 'var(--polaris-muted)' }} />
+              <span>Telegram 群组</span>
+            </span>
+            <ExternalLink size={13} style={{ color: 'var(--polaris-muted)' }} />
+          </a>
+        )}
 
         {safeRepoUrl && (
           <a
@@ -637,6 +632,32 @@ export default function SettingsPanel() {
             <ExternalLink size={13} style={{ color: 'var(--polaris-muted)' }} />
           </a>
         )}
+
+        <button
+          type="button"
+          onClick={() => setInfoModal('about')}
+          className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left"
+          style={{ borderColor: 'var(--polaris-border)' }}
+        >
+          <span className="inline-flex items-center gap-2 font-medium">
+            <Info size={14} style={{ color: 'var(--polaris-muted)' }} />
+            <span>关于 Polaris</span>
+          </span>
+          <ChevronRight size={14} style={{ color: 'var(--polaris-muted)' }} />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setInfoModal('legal')}
+          className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left"
+          style={{ borderColor: 'var(--polaris-border)' }}
+        >
+          <span className="inline-flex items-center gap-2 font-medium">
+            <Shield size={14} style={{ color: 'var(--polaris-muted)' }} />
+            <span>用户协议与隐私说明</span>
+          </span>
+          <ChevronRight size={14} style={{ color: 'var(--polaris-muted)' }} />
+        </button>
       </section>
 
       {/* 底部版本号（构建期注入真实版本，点击检查更新） */}
