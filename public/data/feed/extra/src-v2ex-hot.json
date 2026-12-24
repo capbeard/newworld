@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generatedAt": "2026-12-23T09:56:35.459Z",
   "version": 3,
-  "updatedAt": "2026-12-23T09:56:35.459Z",
+  "updatedAt": "2026-12-23T21:59:17.392Z",
   "sourceId": "src-v2ex-hot",
   "items": [
     {
@@ -22,8 +22,8 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "190 评",
-      "popularityScore": 5150,
+      "heatLabel": "198 评",
+      "popularityScore": 5350,
       "publishedAt": "2026-12-23T00:31:28.000Z"
     },
     {
@@ -43,30 +43,9 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "94 评",
-      "popularityScore": 2750,
+      "heatLabel": "101 评",
+      "popularityScore": 2925,
       "publishedAt": "2026-12-23T02:56:05.000Z"
-    },
-    {
-      "id": "v2ex-hot-1266855",
-      "category": "news",
-      "sourceId": "src-v2ex-hot",
-      "rank": 3,
-      "title": "阔直板，这种手机形态会火吗？",
-      "summary": "iPhone duo, huawei pure x view / osta o1 让阔直板这种手机新形态，成了新机型的热点。 凉透了的酷派，都借助 coolpad x wide 原地卖爆了。 荣耀 honor x10 note 已经上线预售",
-      "detail": "iPhone duo, huawei pure x view / osta o1 让阔直板这种手机新形态，成了新机型的热点。 凉透了的酷派，都借助 coolpad x wide 原地卖爆了。 荣耀 honor x10 note 已经上线预售了，7.5 寸阔直屏，遗憾的是据说处理器太拉了。 iphone duo 太贵太精贵，不经燥，huawei 的阔屏手机屏幕尺寸还是太小了，才 6.39，honor x10 note 这种尺寸又是非折叠，既可以取代小平板，又是一个大手机，合二为一，看视频、电子书太方便了。",
-      "sources": [
-        {
-          "id": "src-v2ex-hot",
-          "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1266855"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/v2ex.png",
-      "sourceType": "hotrank",
-      "heatLabel": "59 评",
-      "popularityScore": 1875,
-      "publishedAt": "2026-12-23T02:16:25.000Z"
     }
   ]
 }
