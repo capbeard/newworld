@@ -17,6 +17,7 @@ html[data-theme="dark"] {
   --polaris-gold-fg: #090b10;
   --polaris-primary-bg: var(--polaris-gold);
   --polaris-primary-fg: var(--polaris-gold-fg);
+  --polaris-primary-divider: rgba(9, 11, 16, 0.2);
   --polaris-nav-active-bg: var(--polaris-gold-soft);
   --polaris-nav-active-fg: var(--polaris-gold);
   --polaris-segment-active-bg: var(--polaris-card);
@@ -59,6 +60,7 @@ html[data-theme="light"] {
   --polaris-gold-fg: #ffffff;
   --polaris-primary-bg: #111318;
   --polaris-primary-fg: #ffffff;
+  --polaris-primary-divider: rgba(255, 255, 255, 0.24);
   --polaris-nav-active-bg: rgba(17, 19, 24, 0.06);
   --polaris-nav-active-fg: #111318;
   --polaris-segment-active-bg: #111318;

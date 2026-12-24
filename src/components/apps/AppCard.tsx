@@ -494,14 +494,14 @@ export default function AppCard({
         style={{ borderColor: 'var(--polaris-border)' }}
       >
         <div className="flex items-center justify-between gap-1.5 flex-nowrap">
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1 shrink-0 flex-nowrap">
             <button
               type="button"
               aria-label={isFav ? `取消收藏 ${app.name}` : `收藏 ${app.name}`}
               title={isFav ? '取消收藏' : '收藏'}
               onClick={(e) => onToggleFavorite(e, app)}
               className={`inline-flex items-center justify-center gap-1 rounded-full border text-[11px] font-medium whitespace-nowrap transition-colors ${
-                nested ? 'w-7 h-7' : 'px-2.5 py-1'
+                nested ? 'px-2 py-1' : 'px-2.5 py-1'
               } ${isPopping ? 'polaris-pop' : ''}`}
               style={
                 isFav
@@ -517,8 +517,8 @@ export default function AppCard({
                     }
               }
             >
-              <Bookmark size={nested ? 12 : 11} fill={isFav ? 'currentColor' : 'none'} />
-              {!nested && <span>{isFav ? '已收藏' : '收藏'}</span>}
+              <Bookmark size={11} fill={isFav ? 'currentColor' : 'none'} />
+              <span>{isFav ? '已收藏' : '收藏'}</span>
             </button>
 
             {copyTargetUrl && (
@@ -536,7 +536,7 @@ export default function AppCard({
                   );
                 }}
                 className={`inline-flex items-center justify-center gap-1 rounded-full border text-[11px] font-medium whitespace-nowrap transition-colors ${
-                  nested ? 'w-7 h-7' : 'px-2.5 py-1'
+                  nested ? 'px-2 py-1' : 'px-2.5 py-1'
                 }`}
                 style={{
                   backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
@@ -544,104 +544,119 @@ export default function AppCard({
                   color: 'var(--polaris-text)'
                 }}
               >
-                <Copy size={nested ? 12 : 11} />
-                {!nested && <span>复制</span>}
+                <Copy size={11} />
+                <span>复制</span>
               </button>
             )}
           </div>
 
           <div className="shrink-0 flex items-center gap-1.5 flex-nowrap">
-            {signerHref && mirroredAction && (
-              <div
-                className="inline-flex items-stretch rounded-full border overflow-hidden select-none shrink-0"
-                style={{
-                  backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
-                  borderColor: 'var(--polaris-gold-border)',
-                  color: 'var(--polaris-gold)'
-                }}
-              >
-                <a
-                  href={signerHref}
-                  title={`用 ${activeSigner.name} 打开（短按直接唤起，长按或点右侧箭头切换）`}
-                  onPointerDown={(e) => {
-                    if (e.button !== 0 && e.pointerType === 'mouse') return;
-                    cancelLongPress();
-                    longPressTriggeredRef.current = false;
-                    pressStartRef.current = { x: e.clientX, y: e.clientY };
-                    longPressTimerRef.current = window.setTimeout(() => {
-                      longPressTimerRef.current = null;
-                      longPressTriggeredRef.current = true;
-                      setShowSignerPicker(true);
-                    }, 450);
-                  }}
-                  onPointerMove={(e) => {
-                    if (!pressStartRef.current) return;
-                    const dx = Math.abs(e.clientX - pressStartRef.current.x);
-                    const dy = Math.abs(e.clientY - pressStartRef.current.y);
-                    if (dx > 10 || dy > 10) cancelLongPress();
-                  }}
-                  onPointerUp={cancelLongPress}
-                  onPointerCancel={cancelLongPress}
-                  onPointerLeave={cancelLongPress}
-                  onContextMenu={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    cancelLongPress();
-                    longPressTriggeredRef.current = true;
-                    setShowSignerPicker(true);
-                  }}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    if (longPressTriggeredRef.current) {
-                      longPressTriggeredRef.current = false;
-                      return;
+            {mirroredAction && (() => {
+              const hasSplitSigner = Boolean(signerHref && mirroredAction);
+              return (
+                <>
+                  <a
+                    href={mirroredAction.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (isDirectPackage) handleRecordDownload();
+                    }}
+                    className={`inline-flex items-center gap-1 py-1 rounded-full whitespace-nowrap shrink-0 transition-transform active:scale-95 ${
+                      hasSplitSigner
+                        ? `border text-[11px] font-medium ${nested ? 'px-2' : 'px-2.5'}`
+                        : `text-xs font-semibold shadow-sm ${nested ? 'px-2.5' : 'px-3'}`
+                    }`}
+                    style={
+                      hasSplitSigner
+                        ? {
+                            backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
+                            borderColor: 'var(--polaris-border)',
+                            color: 'var(--polaris-text)'
+                          }
+                        : {
+                            backgroundColor: 'var(--polaris-primary-bg)',
+                            color: 'var(--polaris-primary-fg)'
+                          }
                     }
-                    launchSigner(activeSigner.id);
-                  }}
-                  className={`inline-flex items-center py-1 text-[11px] font-medium whitespace-nowrap touch-manipulation transition-opacity hover:opacity-85 ${
-                    nested ? 'pl-2 pr-1.5' : 'pl-2.5 pr-1.5'
-                  }`}
-                >
-                  <span>{nested ? activeSigner.shortLabel : `用 ${activeSigner.shortLabel} 打开`}</span>
-                </a>
-                <button
-                  type="button"
-                  aria-label="切换签名工具"
-                  title="切换默认签名工具"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setShowSignerPicker(true);
-                  }}
-                  className="inline-flex items-center justify-center px-1.5 py-1 border-l transition-colors hover:opacity-85"
-                  style={{ borderColor: 'var(--polaris-gold-border)' }}
-                >
-                  <ChevronDown size={12} />
-                </button>
-              </div>
-            )}
+                  >
+                    {isDirectPackage ? <Download size={11} /> : <ExternalLink size={11} />}
+                    <span>{primaryButtonLabel}</span>
+                  </a>
 
-            {mirroredAction && (
-              <a
-                href={mirroredAction.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (isDirectPackage) handleRecordDownload();
-                }}
-                className={`inline-flex items-center gap-1 py-1 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 shadow-sm transition-transform active:scale-95 ${
-                  nested ? 'px-2.5' : 'px-3'
-                }`}
-                style={{
-                  backgroundColor: 'var(--polaris-primary-bg)',
-                  color: 'var(--polaris-primary-fg)'
-                }}
-              >
-                {isDirectPackage ? <Download size={12} /> : <ExternalLink size={12} />}
-                <span>{primaryButtonLabel}</span>
-              </a>
-            )}
+                  {hasSplitSigner && signerHref && (
+                    <div
+                      className="inline-flex items-stretch rounded-full border overflow-hidden select-none shrink-0 shadow-sm"
+                      style={{
+                        backgroundColor: 'var(--polaris-primary-bg)',
+                        borderColor: 'var(--polaris-primary-bg)',
+                        color: 'var(--polaris-primary-fg)'
+                      }}
+                    >
+                      <a
+                        href={signerHref}
+                        title={`用 ${activeSigner.name} 打开（短按直接唤起，长按或点右侧箭头切换）`}
+                        onPointerDown={(e) => {
+                          if (e.button !== 0 && e.pointerType === 'mouse') return;
+                          cancelLongPress();
+                          longPressTriggeredRef.current = false;
+                          pressStartRef.current = { x: e.clientX, y: e.clientY };
+                          longPressTimerRef.current = window.setTimeout(() => {
+                            longPressTimerRef.current = null;
+                            longPressTriggeredRef.current = true;
+                            setShowSignerPicker(true);
+                          }, 450);
+                        }}
+                        onPointerMove={(e) => {
+                          if (!pressStartRef.current) return;
+                          const dx = Math.abs(e.clientX - pressStartRef.current.x);
+                          const dy = Math.abs(e.clientY - pressStartRef.current.y);
+                          if (dx > 10 || dy > 10) cancelLongPress();
+                        }}
+                        onPointerUp={cancelLongPress}
+                        onPointerCancel={cancelLongPress}
+                        onPointerLeave={cancelLongPress}
+                        onContextMenu={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          cancelLongPress();
+                          longPressTriggeredRef.current = true;
+                          setShowSignerPicker(true);
+                        }}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          if (longPressTriggeredRef.current) {
+                            longPressTriggeredRef.current = false;
+                            return;
+                          }
+                          launchSigner(activeSigner.id);
+                        }}
+                        className={`inline-flex items-center py-1 text-[11px] font-semibold whitespace-nowrap touch-manipulation transition-opacity hover:opacity-90 ${
+                          nested ? 'pl-2 pr-1.5' : 'pl-2.5 pr-1.5'
+                        }`}
+                      >
+                        <span>{activeSigner.shortLabel}</span>
+                      </a>
+                      <button
+                        type="button"
+                        aria-label="切换签名工具"
+                        title="切换默认签名工具"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setShowSignerPicker(true);
+                        }}
+                        className="inline-flex items-center justify-center px-1.5 py-1 border-l whitespace-nowrap transition-opacity hover:opacity-85"
+                        style={{ borderColor: 'var(--polaris-primary-divider)' }}
+                      >
+                        <ChevronDown size={12} />
+                      </button>
+                    </div>
+                  )}
+                </>
+              );
+            })()}
           </div>
         </div>
       </div>
