@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Copy, ExternalLink, X, Zap } from 'lucide-react';
+import ModalPortal from '@/components/ModalPortal';
 import { applyMirrorUrl } from '@/lib/mirror';
 import { recordDownloadFavorite, savePrefs } from '@/lib/storage';
 import { formatRelativeTime } from '@/lib/time';
@@ -73,16 +74,22 @@ export default function AppDetailModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-40 bg-black/60 flex items-end justify-center"
-      onClick={onClose}
-    >
+    <ModalPortal>
       <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={`获取 ${app.name}`}
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[480px] max-h-[84dvh] polaris-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
+        className="fixed inset-0 z-[100] bg-black/60 flex items-end justify-center"
+        onPointerDown={(e) => e.stopPropagation()}
+        onClick={(e) => {
+          e.stopPropagation();
+          onClose();
+        }}
+      >
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`获取 ${app.name}`}
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => e.stopPropagation()}
+          className="w-full max-w-[480px] max-h-[84dvh] polaris-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
         style={{
           color: 'var(--polaris-text)',
           paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
@@ -104,7 +111,11 @@ export default function AppDetailModal({
           <button
             type="button"
             aria-label="关闭获取窗口"
-            onClick={onClose}
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+              onClose();
+            }}
             className="shrink-0 p-1 rounded-lg border"
             style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
           >
@@ -339,5 +350,6 @@ export default function AppDetailModal({
         </div>
       </div>
     </div>
+    </ModalPortal>
   );
 }

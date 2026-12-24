@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import ModalPortal from '@/components/ModalPortal';
 import {
   AlertTriangle,
   Check,
@@ -597,14 +598,20 @@ export default function CustomSourcesPanel({
       )}
 
       {importPreview && (
+        <ModalPortal>
         <div
-          className="fixed inset-0 z-50 bg-black/70 flex items-end sm:items-center justify-center p-0 sm:p-4"
-          onClick={closeImportPreview}
+          className="fixed inset-0 z-[100] bg-black/70 flex items-end sm:items-center justify-center p-0 sm:p-4"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation();
+            closeImportPreview();
+          }}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-label="导入软件源预览"
+            onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-[480px] max-h-[84dvh] polaris-sheet sm:rounded-[24px] border p-4 pt-3 flex flex-col gap-3 overflow-hidden"
             style={{
@@ -628,7 +635,11 @@ export default function CustomSourcesPanel({
               <button
                 type="button"
                 aria-label="关闭预览"
-                onClick={closeImportPreview}
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  closeImportPreview();
+                }}
                 className="shrink-0 p-1.5 rounded-full"
                 style={{ backgroundColor: 'var(--polaris-pill)', color: 'var(--polaris-muted)' }}
               >
@@ -769,6 +780,7 @@ export default function CustomSourcesPanel({
             </div>
           </div>
         </div>
+        </ModalPortal>
       )}
     </div>
   );

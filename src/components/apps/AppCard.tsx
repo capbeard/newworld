@@ -260,6 +260,7 @@ export default function AppCard({
   );
 
   return (
+    <>
     <article
       data-nested-app-card={nested ? 'true' : undefined}
       aria-expanded={expanded}
@@ -507,9 +508,9 @@ export default function AppCard({
                   title={`用 ${activeSigner.name} 打开（短按直接唤起，长按或点右侧箭头切换）`}
                   onPointerDown={(e) => {
                     if (e.button !== 0 && e.pointerType === 'mouse') return;
+                    cancelLongPress();
                     longPressTriggeredRef.current = false;
                     pressStartRef.current = { x: e.clientX, y: e.clientY };
-                    cancelLongPress();
                     longPressTimerRef.current = window.setTimeout(() => {
                       longPressTimerRef.current = null;
                       longPressTriggeredRef.current = true;
@@ -622,26 +623,28 @@ export default function AppCard({
         </div>
       )}
 
-      {showSignerPicker && isIosIpa && (
-        <SignerPickerModal
-          mode="launch"
-          activeSignerId={activeSigner.id}
-          appName={app.name}
-          onClose={() => setShowSignerPicker(false)}
-          onSetDefault={(chosenId) => {
-            savePrefs({ defaultSigner: chosenId });
-            const chosen = getSignerById(chosenId);
-            onToast?.(`已设为默认签名工具：${chosen.name}`);
-          }}
-          onSelect={(chosenId) => {
-            savePrefs({ defaultSigner: chosenId });
-            setShowSignerPicker(false);
-            const chosen = getSignerById(chosenId);
-            onToast?.(`已设为默认签名工具：${chosen.name}`);
-            launchSigner(chosenId);
-          }}
-        />
-      )}
     </article>
+
+    {showSignerPicker && isIosIpa && (
+      <SignerPickerModal
+        mode="launch"
+        activeSignerId={activeSigner.id}
+        appName={app.name}
+        onClose={() => setShowSignerPicker(false)}
+        onSetDefault={(chosenId) => {
+          savePrefs({ defaultSigner: chosenId });
+          const chosen = getSignerById(chosenId);
+          onToast?.(`已设为默认签名工具：${chosen.name}`);
+        }}
+        onSelect={(chosenId) => {
+          savePrefs({ defaultSigner: chosenId });
+          setShowSignerPicker(false);
+          const chosen = getSignerById(chosenId);
+          onToast?.(`已设为默认签名工具：${chosen.name}`);
+          launchSigner(chosenId);
+        }}
+      />
+    )}
+    </>
   );
 }

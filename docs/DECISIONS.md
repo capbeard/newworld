@@ -286,3 +286,9 @@
   - 管线与 Telegram 残留：删除 `sync-feed.mjs`、`notify-telegram.mjs`、`alert-failure.mjs`、`polishFeedWithGeminiIfConfigured`、`package.json` 的 `pipeline:feed`/`pipeline:notify`；`run-all.mjs` 仅保留 `sync-ios.mjs` + `sync-android.mjs`；`sources.config.json` 移除 `discoverSources`、`adKeywords` 及 feed-only 阈值；`.github/workflows/sync-data.yml` 移除 Telegram/Gemini Secrets 与告警步骤。
   - 数据与资源：删除 `data/feed/**`、`public/data/feed/**` 及 6 枚 feed 专属源图标（保留 `github.png`）；`public/sw.js` 缓存升至 `polaris-cache-v2` 并移除旧 feed 预缓存路径。
 - **保持不变**：三底栏、iOS/安卓切换、搜索与 GitHub 搜索、自定义源、镜像默认开、分裂按钮与长按 5 款签名工具、`app.polaris.ios` Bundle ID、双 URL Scheme（`polaris://` + `newworld://`）、顶部状态栏防透遮罩及 Cloudflare 生产域名配置。
+
+
+## 2026-12-24 (main · v0.3.2)：生产域名迁至 polaris、旧域 301 跳转桩与全屏弹窗 Portal 规范
+
+- **Cloudflare Workers 生产域名切换**：正式生产服务切换为 `polaris`（`https://polaris.finn199502.workers.dev/`，`wrangler.jsonc` 中 `name: "polaris"`，由 `Workers Builds: polaris` 唯一承接 `main` 自动构建）。旧服务 `newworld`（`https://newworld.finn199502.workers.dev/`）已断开 Git 自动部署，仅保留为独立 301 跳转桩（`ENABLE_LEGACY_REDIRECT=true` + `assets.run_worker_first=true`），将全部请求（含子路径）301 重定向至新域名。
+- **全屏弹窗 Portal UI 规范**：全仓所有全屏弹窗、抽屉与 Sheet（`fixed inset-0`）强制通过 `src/components/ModalPortal.tsx`（`createPortal(..., document.body)`，层级 `z-[100]`，引用计数锁定 `body`/`html` 滚动，并阻断 `onPointerDown`/`onClick` 冒泡）挂载；严禁将弹窗嵌套在 `.polaris-card-press` 或任何带 `transform` 动画的卡片节点内，避免 iOS WKWebView 中因父级 `:active` 触发 `transform: scale(...)` 破坏 `fixed` 包含块而导致的剧烈闪烁与点击错位。Toast 提示层统一使用 `z-[110]` 确保不被弹窗遮挡。

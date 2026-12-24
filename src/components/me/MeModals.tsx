@@ -1,4 +1,5 @@
 import { ExternalLink, X } from 'lucide-react';
+import ModalPortal from '@/components/ModalPortal';
 import { sanitizeHttpsUrl } from '@/lib/url';
 import type { FavoriteRecord, FavoriteType, SiteConfig } from '@/types/contract';
 
@@ -30,14 +31,20 @@ export function ReviewFavoriteModal({ fav, latestHref, onClose }: ReviewModalPro
   const resolvedBackground = fav.snapshot.background;
 
   return (
+    <ModalPortal>
     <div
-      className="fixed inset-0 z-40 bg-black/60 flex items-end justify-center"
-      onClick={onClose}
+      className="fixed inset-0 z-[100] bg-black/60 flex items-end justify-center"
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClose();
+      }}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label={fav.snapshot.title}
+        onPointerDown={(e) => e.stopPropagation()}
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-[480px] max-h-[82dvh] polaris-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
         style={{
@@ -54,7 +61,11 @@ export function ReviewFavoriteModal({ fav, latestHref, onClose }: ReviewModalPro
           <button
             type="button"
             aria-label="关闭详情回顾"
-            onClick={onClose}
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+              onClose();
+            }}
             className="shrink-0 p-1 rounded-lg border"
             style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
           >
@@ -142,6 +153,7 @@ export function ReviewFavoriteModal({ fav, latestHref, onClose }: ReviewModalPro
         </div>
       </div>
     </div>
+    </ModalPortal>
   );
 }
 
@@ -154,14 +166,20 @@ interface ExportModalProps {
 
 export function ExportBackupModal({ exportJson, onClose, onCopy, onDownload }: ExportModalProps) {
   return (
+    <ModalPortal>
     <div
-      className="fixed inset-0 z-40 bg-black/60 flex items-end justify-center"
-      onClick={onClose}
+      className="fixed inset-0 z-[100] bg-black/60 flex items-end justify-center"
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClose();
+      }}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label="导出备份"
+        onPointerDown={(e) => e.stopPropagation()}
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-[480px] max-h-[82dvh] polaris-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
         style={{
@@ -176,7 +194,11 @@ export function ExportBackupModal({ exportJson, onClose, onCopy, onDownload }: E
           <h3 className="text-sm font-semibold">导出备份（version: 4）</h3>
           <button
             type="button"
-            onClick={onClose}
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+              onClose();
+            }}
             className="p-1 rounded-lg border"
             style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
           >
@@ -217,6 +239,7 @@ export function ExportBackupModal({ exportJson, onClose, onCopy, onDownload }: E
         </div>
       </div>
     </div>
+    </ModalPortal>
   );
 }
 
@@ -238,14 +261,20 @@ export function ImportBackupModal({
   onClose
 }: ImportModalProps) {
   return (
+    <ModalPortal>
     <div
-      className="fixed inset-0 z-40 bg-black/60 flex items-end justify-center"
-      onClick={onClose}
+      className="fixed inset-0 z-[100] bg-black/60 flex items-end justify-center"
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClose();
+      }}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label="导入恢复"
+        onPointerDown={(e) => e.stopPropagation()}
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-[480px] max-h-[82dvh] polaris-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
         style={{
@@ -260,7 +289,11 @@ export function ImportBackupModal({
           <h3 className="text-sm font-semibold">导入恢复（JSON）</h3>
           <button
             type="button"
-            onClick={onClose}
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+              onClose();
+            }}
             className="p-1 rounded-lg border"
             style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
           >
@@ -326,6 +359,7 @@ export function ImportBackupModal({
         </button>
       </div>
     </div>
+    </ModalPortal>
   );
 }
 
@@ -338,14 +372,20 @@ interface InfoModalProps {
 
 export function InfoLegalModal({ mode, appVersion, siteConfig, onClose }: InfoModalProps) {
   return (
+    <ModalPortal>
     <div
-      className="fixed inset-0 z-40 bg-black/60 flex items-end justify-center"
-      onClick={onClose}
+      className="fixed inset-0 z-[100] bg-black/60 flex items-end justify-center"
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClose();
+      }}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label={mode === 'about' ? '关于 Polaris' : '用户协议与隐私说明'}
+        onPointerDown={(e) => e.stopPropagation()}
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-[480px] max-h-[80dvh] polaris-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
         style={{
@@ -362,7 +402,11 @@ export function InfoLegalModal({ mode, appVersion, siteConfig, onClose }: InfoMo
           </h3>
           <button
             type="button"
-            onClick={onClose}
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+              onClose();
+            }}
             className="p-1 rounded-lg border"
             style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
           >
@@ -394,5 +438,6 @@ export function InfoLegalModal({ mode, appVersion, siteConfig, onClose }: InfoMo
         )}
       </div>
     </div>
+    </ModalPortal>
   );
 }

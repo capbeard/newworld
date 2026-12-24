@@ -563,7 +563,7 @@ export default function FavoritesPanel() {
       {toastMsg && (
         <div
           role="status"
-          className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-50 polaris-glass px-4 py-2 rounded-full text-xs font-medium border whitespace-nowrap"
+          className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-[110] polaris-glass px-4 py-2 rounded-full text-xs font-medium border whitespace-nowrap"
           style={{ borderColor: 'var(--polaris-gold-border)', color: 'var(--polaris-text)' }}
         >
           {toastMsg}

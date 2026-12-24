@@ -1,4 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
+import ModalPortal from '@/components/ModalPortal';
 import {
   BookOpen,
   ChevronRight,
@@ -554,14 +555,20 @@ export default function SettingsPanel() {
 
       {/* 二级设置抽屉 */}
       {activeSubmenu && (
+        <ModalPortal>
         <div
-          className="fixed inset-0 z-40 bg-black/60 flex items-end justify-center lg:items-center"
-          onClick={() => setActiveSubmenu(null)}
+          className="fixed inset-0 z-[100] bg-black/60 flex items-end justify-center lg:items-center"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation();
+            setActiveSubmenu(null);
+          }}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-label="设置详情"
+            onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-[480px] max-h-[84dvh] polaris-sheet lg:rounded-3xl border-t lg:border p-4 pt-3 overflow-y-auto space-y-4"
             style={{
@@ -580,7 +587,11 @@ export default function SettingsPanel() {
               <button
                 type="button"
                 aria-label="关闭"
-                onClick={() => setActiveSubmenu(null)}
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setActiveSubmenu(null);
+                }}
                 className="p-1 rounded-lg border"
                 style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
               >
@@ -673,6 +684,7 @@ export default function SettingsPanel() {
             )}
           </div>
         </div>
+        </ModalPortal>
       )}
 
       {showSignerPicker && (
@@ -726,7 +738,7 @@ export default function SettingsPanel() {
       {toastMsg && (
         <div
           role="status"
-          className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-50 polaris-glass px-4 py-2 rounded-full text-xs font-medium border whitespace-nowrap"
+          className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-[110] polaris-glass px-4 py-2 rounded-full text-xs font-medium border whitespace-nowrap"
           style={{ borderColor: 'var(--polaris-gold-border)', color: 'var(--polaris-text)' }}
         >
           {toastMsg}

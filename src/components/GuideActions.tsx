@@ -123,7 +123,7 @@ export default function GuideActions({ guide }: Props) {
       {toastMsg && (
         <div
           role="status"
-          className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 polaris-glass px-4 py-2 rounded-full text-xs font-medium border whitespace-nowrap"
+          className="fixed bottom-24 left-1/2 -translate-x-1/2 z-[110] polaris-glass px-4 py-2 rounded-full text-xs font-medium border whitespace-nowrap"
           style={{
             backgroundColor: 'var(--polaris-surface)',
             borderColor: 'var(--polaris-gold-border)',
