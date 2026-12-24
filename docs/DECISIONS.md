@@ -212,3 +212,57 @@
 - UI 美化：浅色模式 `--nw-muted` 加深至 `#525c6e`、`--nw-gold` 加深至 `#a6741b` 提升强光可读性；新增原生 CSS Grid `.nw-collapse` 平滑展开过渡（兼容 `prefers-reduced-motion`）；收藏页待更新卡片增加 `.nw-card-updatable` 3px 暖金左侧强调条。
 - 数据拆离与按需加载：管线 `writeCatalogWithSplitNotes` 保留全量 `ios/android/docker.json` 兼容，同步产出紧凑 `*-index.json`（总首屏 `628.2KB → 278.1KB`，减重 **56%**）与规范化 `*-notes.json` 字典；前端与 `AppLayout.astro` 全局徽章检查全部改拉 `*-index.json`，点击展开卡片时通过 `fetchReleaseNotesForItem` 按需懒加载并内存缓存（并发去重）。
 - SW 缓存升级：`sw.js` 升级 `nw-cache-v34` 预缓存 `*-index.json`，新增 `nw-img-v1` 有限容量（`120` 条 FIFO）跨源图标/头像缓存（纯前端 Cache API，不触碰服务端代理红线）。
+
+## 2026-12-23 (feat/ipa-mvp · 第 1 段)：Capacitor 9 SwiftUI + SPM 脚手架拍板落地
+
+- 路线锁定：按 `docs/IPA-MVP.md` 采用 Capacitor 9（`@capacitor/core` / `ios` / `cli` `^9.2.1`，`app` / `browser` / `status-bar` `^9.0.3`），SwiftUI `@main` 入口 + 纯 SPM 依赖，最低系统版本 **iOS 16.0**，复用现有 Astro `dist/` 双形态运行，禁止分叉前端。
+- 分支与标识：在 `feat/ipa-mvp` 推进，保持 `main` 与线上 PWA 发布完全隔离。Bundle ID 采用 `app.newworld.ios`（签名/LCSign 阶段可自由改写）；`Info.plist` 预留 `LSApplicationQueriesSchemes: [loadcontroller]` 与 `CFBundleURLTypes: [newworld]` 供第 2/3 段接入。
+- 原生桥与零假状态：新增 `src/lib/native/`，`pushNotifications` / `icloudSync` / `appGroup` 均以能力探测结果严格置 `false`、无假入口；原生壳通过 `CapacitorHttp` 拉取线上同源数据并兜底随包 `/data/*` 快照，外链经 `@capacitor/browser`（`SFSafariViewController`）打开，自动同步状态栏前景色，并在 WKWebView 中跳过 Service Worker 注册与 Web 刷新横幅。
+- 互通与图标：备份导入补全恢复 `enabledFeedSources` 与 `appIcon` 确保 PWA/IPA JSON 无损互通；由 `public/icons/icon-1024.png` 生成 18 个不透明 RGB iOS AppIcon PNG；Windows 无 symlink 权限时忽略 `App/CapApp-SPM/symlinks`，由 macOS runner `cap sync ios` 管理。
+
+## 2026-12-23 (feat/ipa-mvp · 第 2 段)：离线缓存 + 本地通知 + LCSign 回退 + 最小 macOS 编译验证
+
+- 条件修复：`Info.plist` 的 `CFBundleDisplayName` 规范为 Tab 缩进字面量 `新世界`（无 BOM），`CFBundleDevelopmentRegion` 设为 `zh_CN`。
+- 离线缓存与恢复刷新：新增 `IndexedDB`（`nw-offline-cache-v1`）承载 Network-First 缓存兜底与 timestamps（原生壳末级兜底随包快照），`#nw-offline-banner` 在线零占位、离线标明缓存时间，恢复联网/前台自动触发当前页（含收藏页）`nw:tab-refresh`。
+- 本地更新通知：新增纯 SPM 插件 `@capacitor/local-notifications@^9.0.1`（无 APNs），仅原生端具备能力时在设置页展示开关与手动检查按钮（Web PWA 隐藏零假入口）；启动检查 + 切回前台每日最多 1 次，按 `canonicalId -> latestVersion` 持久化去重，点击直达 `/favorites?filter=updatable`。
+- LCSign 回退：新增纯 SPM 插件 `@capacitor/app-launcher@^9.0.3`，原生 iOS 用 `canOpenUrl('loadcontroller://')` 探测、Web/Safari 用 1.1s 可见性检测回退复制 `.ipa` 直链，且均自动入藏记录 `downloadedVersion`。
+- 提前暴露编译风险：新增仅 `workflow_dispatch` 的 `.github/workflows/build-ipa.yml`（`macos-15`），验证 `cap sync ios` + `plutil` + `xcodebuild` 无签名编译并上传 `newworld-unsigned-check.ipa` artifact（第 4 段再补 tag Release 与 LCSign 源同步）。`tsconfig.json` `exclude` 加入 `"ios"`。
+
+
+## 2026-12-23 (feat/ipa-mvp · 第 3 段)：分享扩展导入源 + 数据契约 `schemaVersion: 1` + CI Node 24 修复
+
+- 分享扩展降级方案：新增 `ios/App/ShareExtension`（纯 UIKit + `UniformTypeIdentifiers`，`APPLICATION_EXTENSION_API_ONLY = YES`），不强依赖 App Group 能力（便于自签改 Bundle ID），经 `newworld://import-source?url=...` 交回主 App 实时解析；原生端使用 `CapacitorHttp.get` 避开 WKWebView CORS，Web PWA 保持纯浏览器 `fetch()`（严禁服务端代理）。坏链接/非法协议（非 `https://`、Telegram 域名等）只弹人话错误、不写入坏数据。
+- 数据契约版本化：`scripts/pipeline/lib.mjs` 与 `sync-feed.mjs` 及全部 31 个 `public/data/**/*.json` 统一增加 `schemaVersion: 1`、`generatedAt` 及可选 `minAppVersion`，同时保留既有 `version` 与 `updatedAt`；客户端采用容错解析（缺省视为 `1`、忽略未知字段），高版本或 `minAppVersion` 不满足时仅展示可关闭非阻塞横幅 `#nw-schema-banner`，绝不白屏。规范同步写入 `DATA_CONTRACT.md`。
+- CI Node 24 与共享 Scheme：定位 run `51314025526` 失败根因为 `@capacitor/cli@9.2.1` 要求 Node `>=24.0.0` 而 workflow 使用 Node 22；升级 `.github/workflows/build-ipa.yml` 为 `node-version: 24`，补充 `xcodebuild` 失败注解汇总与 `ShareExtension.appex` 产物校验，并补齐共享 `ios/App/App.xcodeproj/xcshareddata/xcschemes/App.xcscheme`。
+
+
+## 2026-12-23 (feat/ipa-mvp · 第 4 段)：Tag 驱动无签名 IPA Release 与 `ipa-source` 同步契约
+
+- 触发隔离：`.github/workflows/build-ipa.yml` 改为 `workflow_dispatch`（可选 `version`）+ `push: tags: ['ipa-v*']`，移除分支 push 触发，确保常规提交与每小时 `sync-data.yml` 不触发 macOS 构建，三套 workflow 互不阻塞。
+- 版本与双留：由 tag 自动推导 `MARKETING_VERSION` 并通过 `PlistBuddy` 双重校验主包与 `ShareExtension.appex` 版本一致、断言无 `embedded.mobileprovision`；产物同时留存 Actions artifact（30 天）与 GitHub Release（`.ipa` + `.sha256` + 完整签名与移除扩展说明，支持幂等覆盖）。工程基准 `MARKETING_VERSION` 对齐 `0.1.0`。
+- `ipa-source` 同步契约：本地 Deploy Key 仅限 `capbeard/newworld` 写入，无法直推 `capbeard/ipa-source`。由 Muse/站长将 `capbeard/newworld` 的真实 Release 条目写入 `capbeard/ipa-source/apps.json`，并同步处理 star 保活与 `clean_version()` 对 `ipa-v` 前缀的剥离，确保每小时 `update-source.yml` 自动刷新 `lcsign.json` 不误删不误显。
+
+
+## 2026-12-23 (feat/ipa-mvp · `ipa-v0.1.1`)：修复 iOS 原生壳无扩展名路由跳转（方案 A）
+
+- 根因：iOS 27.3 / iPhone 17 真机实测 `ipa-v0.1.0` 时，Capacitor 本地静态服务器（`capacitor://localhost`）无 Cloudflare 307 层，对无扩展名路径一律回退根 `index.html`，导致底栏 `/apps`、`/selfhost`、`/favorites`、`/settings` 全部落回发现页。
+- 决定：采用方案 A，不改动 Astro `build.format`。新增 `src/lib/native/internalLinks.ts`（仅 `isNativeApp()` 生效），同源判定基于 `protocol + host`，在冒泡阶段将同源无扩展名非根路径改写为 `<path>/index.html` 并保留 query/hash（保留激活态底栏回顶与 `nw:tab-refresh`）；`notifications.ts`、`shareImport.ts`、`offlineBanner.ts` 统一复用；`AppLayout.astro` 与旧路径重定向页兼容 `/index.html`。
+- 发版：保留 `ipa-v0.1.0` 不覆盖，新建 annotated tag `ipa-v0.1.1` 出新包验证真机底栏与深链跳转。
+
+
+## 2026-12-23 (feat/ipa-mvp · `ipa-v0.2.0`)：Polaris 品牌升级、四底栏、设置清理与多签名工具切换
+
+- 品牌与标识：产品更名为 **Polaris**（口号「跟着北极星，找好应用」），启用浅色/深色双版北极星图标（iOS Xcode 16 Universal 1024×1024 `luminosity: dark`；PWA 随主题与系统自动切换）。仓库名、频道、Bundle ID（`app.newworld.ios`）、`newworld://` Scheme 与 `nw:*` 存储键保持不变，确保旧链接与备份兼容。
+- 定位聚焦与导航：底栏精简为四页（发现 / 应用 / 收藏 / 设置），私服容器完整保留并收进「设置 -> 进阶 -> 私服容器」，原生壳经 `internalLinks.ts` 自动适配 `/selfhost/index.html`。
+- 设置页清理与版本注入：版本号改由构建期 `__APP_VERSION__` 注入（CI 同步 tag），彻底移除 Bot 假绑定入口，引导改名「使用说明」且不自动弹出；镜像加速默认开启并自动测速（全不通透明回退直连），设置页只留单一开关。
+- 多签名工具长按切换：经源码/官方文档核验后接入 LCSign、Feather（`feather://install/<raw https://>` 明文未编码）、SideStore、AltStore、TrollStore（`apple-magnifier://`）；短按直达默认工具，长按切换并记住为默认，未装保留复制直链回退。未核验闭源工具不纳入。
+- 发现页缩短路径：卡片提供一键收藏，命中站内目录的应用支持「直达应用」跳至 `/apps?app=<canonicalId>` 并自动展开详情。
+
+
+## 2026-12-24 (feat/ipa-mvp · `ipa-v0.2.1`)：仓库更名 Polaris、引导迁 README、去顶栏与状态栏防透
+
+- **仓库更名与 URL 清理**：站长已将 GitHub 仓库由 `capbeard/newworld` 更名为 `capbeard/polaris`（描述同步为「Polaris — 跟着北极星，找好应用。第三方应用发现、收藏与下载。」）。本地 `origin` 已切换至 `git@github.com:capbeard/polaris.git`，仓内硬编码旧仓库 URL（`site.json`、`src/lib/data.ts`、`src/lib/mirror.ts`、`scripts/pipeline/check-links.mjs`、`scripts/pipeline/lib.mjs` 等）与剩余用户可见旧名（「新世界 JSON」等）全部更新为 `Polaris` / `capbeard/polaris`，不依赖 GitHub 重定向。
+- **分支合并策略**：`origin/main`（`d6fa975`）仅含每小时管线数据提交（22 个 `public/data/apps/**` 与 `public/data/feed/**` JSON），已合入 `feat/ipa-mvp`（合并提交 `611480d`），冲突的 6 个 `index`/`notes` 文件采用 `main` 最新数据并统一补齐 `schemaVersion: 1` 与 `generatedAt`，`public/data/config/site.json` 保留 Polaris 配置；`main` 保持不动以保障现有 PWA。
+- **新手引导迁出应用至 README**：删除 `src/components/OnboardingModal.tsx` 及无引用旧组件 `MePanel.tsx`、`RoadmapGuideSheet.tsx`；移除设置页「使用说明」三按钮卡片，改为唯一外链「新手指南（README）」直达仓库主页 `#快速上手`；`README.md` 完整重写为 Polaris 首页与四步快速上手指南（安装 IPA / 添加软件源 / 收藏与下载追踪 / 长按切换签名工具）。保留 `UserPrefs.onboarding` 可选字段以兼容旧 JSON 备份导入。
+- **去顶栏与顶部防透遮罩**：移除 `AppLayout.astro` 顶部品牌 `<header>`（图标 + Polaris + 口号），所有页面直达内容（品牌保留在设置页关于弹窗与 README）；新增固定 `.nw-status-backdrop`（`fixed top-0 inset-x-0 z-30 h-[env(safe-area-inset-top)]`）适配深浅双色毛玻璃/近不透明底，同步更新 `meta[name="theme-color"]`（深色 `#090b10` / 浅色 `#f2f2f7`）；`DiscoverFeed` / `AppsHub` / `SelfhostHub` 吸顶筛选栏改为 `sticky top-[env(safe-area-inset-top)]` 紧贴安全区下沿。
+- **保留与外部待办**：Bundle ID（`app.newworld.ios` / `.ShareExtension`）、`newworld://` Scheme、`nw:*` 存储键、四底栏、进阶私服、深浅双版图标、镜像加速默认开启与长按 5 款签名工具全部保持不变。仓外引用（`capbeard/ipa-source` 下载链接、Cloudflare Workers Git 连接与 `newworld.finn199502.workers.dev`、Telegram `@newworld_app*`、Deploy Key 标题）不在本仓修改范围，已列清单交站长/Muse 处理。

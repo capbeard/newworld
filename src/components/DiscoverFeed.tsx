@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Bookmark,
   ExternalLink,
   Flame,
   RefreshCw,
@@ -8,22 +9,29 @@ import {
   X
 } from 'lucide-react';
 import {
+  fetchAndroidApps,
   fetchExtraFeedSource,
   fetchFeedLatest,
-  fetchFeedSources
+  fetchFeedSources,
+  fetchIosApps
 } from '@/lib/data';
 import { dedupeCrossSourceItems } from '@/lib/feedDedupe';
 import {
   STORAGE_CHANGE_EVENT,
   getDefaultPrefs,
+  getFavorites,
   getPrefs,
-  savePrefs
+  isAppFavorited,
+  savePrefs,
+  toggleFavorite
 } from '@/lib/storage';
 import { formatRelativeTime } from '@/lib/time';
 import { usePullToRefresh } from '@/lib/usePullToRefresh';
 import { useSwipeTabs } from '@/lib/useSwipeTabs';
 import { sanitizeAvatarSrc, sanitizeSafeHref } from '@/lib/url';
 import type {
+  AppEntry,
+  FavoriteRecord,
   FeedItem,
   FeedSourceCatalogItem,
   UserPrefs
@@ -152,6 +160,97 @@ function formatShortTime(iso: string): string {
   return rel || '';
 }
 
+const APP_NAME_NOISE = new Set([
+  'app',
+  'apps',
+  'ios',
+  'android',
+  'mac',
+  'macos',
+  'windows',
+  'linux',
+  'open',
+  'free',
+  'plus',
+  'lite',
+  'pro',
+  'mini',
+  'home',
+  'tool',
+  'tools',
+  'client',
+  'player',
+  'reader',
+  'music',
+  'video',
+  'live',
+  'news',
+  'chat',
+  'code',
+  'mail',
+  'file',
+  'files',
+  'sync',
+  'cloud',
+  'proxy',
+  'vpn',
+  'browser',
+  'notes',
+  'test'
+]);
+
+function extractGitHubOwnerRepo(rawUrl?: string): string | null {
+  if (!rawUrl) return null;
+  try {
+    const u = new URL(rawUrl);
+    if (u.hostname.toLowerCase() !== 'github.com') return null;
+    const parts = u.pathname.split('/').filter(Boolean);
+    if (parts.length < 2) return null;
+    return `${parts[0]}/${parts[1]}`.toLowerCase();
+  } catch {
+    return null;
+  }
+}
+
+function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function matchCatalogApp(
+  item: FeedItem,
+  catalogApps: AppEntry[],
+  repoIndex: Map<string, AppEntry>,
+  idIndex: Map<string, AppEntry>
+): AppEntry | null {
+  const target = (item.targetId || item.appId || '').trim();
+  if (target) {
+    const byId = idIndex.get(target) || idIndex.get(`ios:${target}`) || idIndex.get(`android:${target}`);
+    if (byId) return byId;
+  }
+
+  const linkRepo = extractGitHubOwnerRepo(item.sources?.[0]?.url);
+  if (linkRepo) {
+    const byRepo = repoIndex.get(linkRepo);
+    if (byRepo) return byRepo;
+  }
+
+  const hay = `${item.title || ''} ${item.summary || ''}`.toLowerCase();
+  if (!hay.trim()) return null;
+
+  for (const app of catalogApps) {
+    const name = (app.name || '').trim();
+    const lower = name.toLowerCase();
+    if (lower.length < 4 || APP_NAME_NOISE.has(lower)) continue;
+    if (/^[a-z0-9._-]+$/i.test(lower)) {
+      const re = new RegExp(`(?<![a-z0-9])${escapeRegExp(lower)}(?![a-z0-9])`, 'i');
+      if (re.test(hay)) return app;
+    } else if (hay.includes(lower)) {
+      return app;
+    }
+  }
+  return null;
+}
+
 export default function DiscoverFeed() {
   const [hydrated, setHydrated] = useState(false);
   const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
@@ -168,6 +267,8 @@ export default function DiscoverFeed() {
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [showSourceSheet, setShowSourceSheet] = useState(false);
+  const [catalogApps, setCatalogApps] = useState<AppEntry[]>([]);
+  const [favorites, setFavorites] = useState<FavoriteRecord[]>([]);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const tabBarRef = useRef<HTMLDivElement | null>(null);
@@ -188,6 +289,7 @@ export default function DiscoverFeed() {
 
   const syncPrefs = useCallback(() => {
     setPrefs(getPrefs());
+    setFavorites(getFavorites());
     setHydrated(true);
   }, []);
 
@@ -195,6 +297,7 @@ export default function DiscoverFeed() {
     syncPrefs();
     const onChange = () => {
       setPrefs(getPrefs());
+      setFavorites(getFavorites());
     };
     window.addEventListener(STORAGE_CHANGE_EVENT, onChange);
     window.addEventListener('storage', onChange);
@@ -203,6 +306,73 @@ export default function DiscoverFeed() {
       window.removeEventListener('storage', onChange);
     };
   }, [syncPrefs]);
+
+  // Background non-blocking load of app catalog for direct jump & one-tap favorite
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      fetchIosApps(false).catch(() => null),
+      fetchAndroidApps(false).catch(() => null)
+    ]).then(([iosRes, androidRes]) => {
+      if (!active) return;
+      const merged = [...(iosRes?.items || []), ...(androidRes?.items || [])];
+      if (merged.length > 0) setCatalogApps(merged);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const { appIdIndex, appRepoIndex } = useMemo(() => {
+    const idMap = new Map<string, AppEntry>();
+    const repoMap = new Map<string, AppEntry>();
+    for (const app of catalogApps) {
+      idMap.set(app.canonicalId, app);
+      const r1 = extractGitHubOwnerRepo(app.repoUrl);
+      if (r1 && !repoMap.has(r1)) repoMap.set(r1, app);
+      const r2 = extractGitHubOwnerRepo(app.channels?.[0]?.releaseUrl || app.channels?.[0]?.url);
+      if (r2 && !repoMap.has(r2)) repoMap.set(r2, app);
+    }
+    return { appIdIndex: idMap, appRepoIndex: repoMap };
+  }, [catalogApps]);
+
+  const handleToggleItemFav = useCallback(
+    (e: React.MouseEvent, item: FeedItem, matchedApp: AppEntry | null, srcName: string) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (matchedApp) {
+        const added = toggleFavorite({
+          type: 'app',
+          id: matchedApp.canonicalId,
+          canonicalId: matchedApp.canonicalId,
+          snapshot: {
+            title: matchedApp.name,
+            summary: matchedApp.summary,
+            category: matchedApp.category,
+            url: matchedApp.channels?.[0]?.url || matchedApp.repoUrl
+          }
+        });
+        showToast(added ? `已收藏应用：${matchedApp.name}` : `已取消收藏：${matchedApp.name}`);
+        return;
+      }
+      const added = toggleFavorite({
+        type: 'feed',
+        id: item.id,
+        canonicalId: `feed:${item.id}`,
+        snapshot: {
+          title: item.title,
+          summary: (item.summary || item.detail || '').slice(0, 140),
+          category: item.category,
+          url: item.sources?.[0]?.url,
+          sourceName: srcName,
+          publishedAt: item.publishedAt,
+          feedId: item.id
+        }
+      });
+      showToast(added ? '已收藏这条动态' : '已取消收藏');
+    },
+    [showToast]
+  );
 
   const loadExtraSource = useCallback(
     async (sourceId: string, bypassCache = false) => {
@@ -449,7 +619,7 @@ export default function DiscoverFeed() {
 
       {/* 顶部吸顶来源胶囊栏（带图标）+ 单源排序 + 管理来源 */}
       <div
-        className="nw-glass sticky top-0 z-20 -mx-4 px-4 py-2 border-b flex items-center gap-2"
+        className="nw-glass sticky top-[env(safe-area-inset-top)] z-20 -mx-4 px-4 py-2 border-b flex items-center gap-2"
         style={{ borderColor: 'var(--nw-border)' }}
       >
         <div
@@ -621,6 +791,58 @@ export default function DiscoverFeed() {
             const heatText = formatHeatMetric(item);
             const relTime = formatShortTime(item.publishedAt);
             const fullBody = (item.detail || item.summary || '').trim();
+            const matchedApp =
+              catalogApps.length > 0
+                ? matchCatalogApp(item, catalogApps, appRepoIndex, appIdIndex)
+                : null;
+            const isItemFav = matchedApp
+              ? isAppFavorited(favorites, {
+                  canonicalId: matchedApp.canonicalId,
+                  name: matchedApp.name,
+                  url: matchedApp.channels?.[0]?.url
+                })
+              : favorites.some((f) => f.canonicalId === `feed:${item.id}` || (f.type === 'feed' && f.id === item.id));
+
+            const actionChips = (
+              <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
+                {matchedApp && (
+                  <a
+                    href={`/apps?app=${encodeURIComponent(matchedApp.canonicalId)}`}
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10.5px] font-medium"
+                    style={{
+                      backgroundColor: 'var(--nw-gold-soft)',
+                      borderColor: 'var(--nw-gold-border)',
+                      color: 'var(--nw-gold)'
+                    }}
+                  >
+                    <span className="truncate max-w-[140px]">直达 {matchedApp.name}</span>
+                  </a>
+                )}
+                <button
+                  type="button"
+                  aria-label={isItemFav ? '取消收藏' : '一键收藏'}
+                  onClick={(e) => handleToggleItemFav(e, item, matchedApp, srcName)}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10.5px] font-medium transition-colors"
+                  style={
+                    isItemFav
+                      ? {
+                          backgroundColor: 'var(--nw-gold-soft)',
+                          borderColor: 'var(--nw-gold-border)',
+                          color: 'var(--nw-gold)'
+                        }
+                      : {
+                          backgroundColor: 'var(--nw-surface)',
+                          borderColor: 'var(--nw-border)',
+                          color: 'var(--nw-muted)'
+                        }
+                  }
+                >
+                  <Bookmark size={10} fill={isItemFav ? 'currentColor' : 'none'} />
+                  <span>{isItemFav ? '已收藏' : '收藏'}</span>
+                </button>
+              </div>
+            );
 
             if (isTelegram) {
               return (
@@ -720,6 +942,7 @@ export default function DiscoverFeed() {
                         </>
                       )}
                     </div>
+                    {actionChips}
                   </div>
 
                   <span
@@ -791,7 +1014,7 @@ export default function DiscoverFeed() {
             return (
               <div
                 key={item.id}
-                className="px-3.5 py-2.5 flex items-start gap-2 transition-colors hover:bg-[var(--nw-surface)]"
+                className="px-3.5 py-2.5 space-y-1.5 transition-colors hover:bg-[var(--nw-surface)]"
                 style={{ borderColor: 'var(--nw-border)' }}
               >
                 {safeLink?.external ? (
@@ -806,6 +1029,7 @@ export default function DiscoverFeed() {
                 ) : (
                   <div className="flex-1 min-w-0 flex items-start gap-2.5">{rowContent}</div>
                 )}
+                <div className="pl-[30px]">{actionChips}</div>
               </div>
             );
           })}

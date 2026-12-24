@@ -1,0 +1,211 @@
+name: Build Unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Semantic version without v prefix (e.g. 0.2.1)
+        type: string
+        default: '0.2.1'
+        required: false
+  push:
+    tags:
+      - 'ipa-v*'
+
+concurrency:
+  group: build-ipa-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  build-unsigned-ipa:
+    name: Unsigned iOS Build & Release (Capacitor 9 / SPM)
+    runs-on: macos-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve version and tag
+        id: meta
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/ipa-v* ]]; then
+            TAG_NAME="${GITHUB_REF_NAME}"
+            IPA_VERSION="${TAG_NAME#ipa-v}"
+          else
+            RAW="${INPUT_VERSION:-0.2.1}"
+            RAW="${RAW#ipa-v}"
+            RAW="${RAW#v}"
+            IPA_VERSION="${RAW}"
+            TAG_NAME="ipa-v${IPA_VERSION}"
+          fi
+          if ! [[ "${IPA_VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Invalid IPA version: ${IPA_VERSION} (expected semver like 0.2.1)"
+            exit 1
+          fi
+          IPA_NAME="polaris-v${IPA_VERSION}-unsigned.ipa"
+          echo "version=${IPA_VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "tag=${TAG_NAME}" >> "${GITHUB_OUTPUT}"
+          echo "ipa_name=${IPA_NAME}" >> "${GITHUB_OUTPUT}"
+          echo "Resolved tag=${TAG_NAME}, version=${IPA_VERSION}, ipa_name=${IPA_NAME}"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build web assets (Astro)
+        env:
+          POLARIS_APP_VERSION: ${{ steps.meta.outputs.version }}
+        run: npm run build
+
+      - name: Sync Capacitor iOS (SPM)
+        run: npx cap sync ios
+
+      - name: Validate Info.plist and display name
+        run: |
+          plutil -lint ios/App/App/Info.plist
+          plutil -lint ios/App/ShareExtension/Info.plist
+          DISPLAY_NAME=$(/usr/libexec/PlistBuddy -c "Print :CFBundleDisplayName" ios/App/App/Info.plist)
+          echo "CFBundleDisplayName=${DISPLAY_NAME}"
+          test "${DISPLAY_NAME}" = "Polaris"
+
+      - name: Build unsigned Release app (iphoneos)
+        env:
+          IPA_VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -o pipefail
+          if ! xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath ios/build \
+            MARKETING_VERSION="${IPA_VERSION}" \
+            CURRENT_PROJECT_VERSION="${GITHUB_RUN_NUMBER}" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee ios/xcodebuild.log; then
+            echo "=== xcodebuild failure summary ==="
+            (grep -E "error:|fatal|xcodebuild:" ios/xcodebuild.log || tail -n 20 ios/xcodebuild.log) | tail -n 20 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+            exit 1
+          fi
+
+      - name: Package unsigned IPA
+        id: pkg
+        env:
+          IPA_VERSION: ${{ steps.meta.outputs.version }}
+          IPA_NAME: ${{ steps.meta.outputs.ipa_name }}
+        run: |
+          APP_PATH="ios/build/Build/Products/Release-iphoneos/App.app"
+          EXT_PATH="${APP_PATH}/PlugIns/ShareExtension.appex"
+          test -d "${APP_PATH}"
+          test -d "${EXT_PATH}"
+
+          APP_VER=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "${APP_PATH}/Info.plist")
+          EXT_VER=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "${EXT_PATH}/Info.plist")
+          echo "App version=${APP_VER}, ShareExtension version=${EXT_VER}, expected=${IPA_VERSION}"
+          test "${APP_VER}" = "${IPA_VERSION}"
+          test "${EXT_VER}" = "${IPA_VERSION}"
+
+          test ! -f "${APP_PATH}/embedded.mobileprovision"
+
+          rm -rf build-ipa-out Payload
+          mkdir -p build-ipa-out Payload
+          cp -R "${APP_PATH}" Payload/App.app
+          zip -qry "build-ipa-out/${IPA_NAME}" Payload
+          (cd build-ipa-out && shasum -a 256 "${IPA_NAME}" > "${IPA_NAME}.sha256")
+          SHA256=$(awk '{print $1}' "build-ipa-out/${IPA_NAME}.sha256")
+          SIZE_BYTES=$(wc -c < "build-ipa-out/${IPA_NAME}" | tr -d ' ')
+          echo "sha256=${SHA256}" >> "${GITHUB_OUTPUT}"
+          echo "size_bytes=${SIZE_BYTES}" >> "${GITHUB_OUTPUT}"
+          echo "Packaged ${IPA_NAME}: size=${SIZE_BYTES} bytes, sha256=${SHA256}"
+          ls -lh build-ipa-out/
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: polaris-v${{ steps.meta.outputs.version }}-unsigned-ipa
+          path: build-ipa-out/
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/ipa-v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ steps.meta.outputs.tag }}
+          IPA_VERSION: ${{ steps.meta.outputs.version }}
+          IPA_NAME: ${{ steps.meta.outputs.ipa_name }}
+          SHA256: ${{ steps.pkg.outputs.sha256 }}
+          SIZE_BYTES: ${{ steps.pkg.outputs.size_bytes }}
+        run: |
+          SIZE_MB=$(awk "BEGIN {printf \"%.2f\", ${SIZE_BYTES}/1048576}")
+          cat > build-ipa-out/release-notes.md <<EOF
+          ## 版本信息
+
+          - 应用名称：Polaris（跟着北极星，找好应用）
+          - 版本号：\`v${IPA_VERSION}\`（Tag：\`${TAG_NAME}\`）
+          - 附件：\`${IPA_NAME}\`（未签名 IPA）
+          - 文件大小：${SIZE_MB} MB（${SIZE_BYTES} 字节）
+          - SHA-256：\`${SHA256}\`
+          - 最低系统：iOS 16.0
+          - 技术基线：Capacitor 9 / SwiftUI 入口 / 纯 SPM（与 PWA 共用同一套 Astro 前端）
+
+          ## 本次变更（Polaris v${IPA_VERSION}）
+
+          - 仓库已更名为 \`capbeard/polaris\`，仓内硬编码旧仓库 URL 已全部更新，不再依赖重定向。
+          - 站内新手引导弹窗（OnboardingModal）与重复说明入口已移除；完整新手上手指南迁移至仓库主页 README「快速上手」，设置页仅保留一条 README 指南链接。
+          - 移除顶部品牌栏（图标 + Polaris + 口号），所有页面直达内容；品牌保留在设置页「关于 Polaris」与 README。
+          - 新增顶部安全区/状态栏防透毛玻璃遮罩（\`nw-status-backdrop\`），深浅双色模式下滚动内容不再透到时间/电量下方，吸顶筛选栏同步贴合安全区下沿。
+          - 同步合入 \`main\` 分支最新每小时数据管线产物（保留 \`schemaVersion: 1\` 与 \`generatedAt\`）。
+          - 保持不变：Bundle ID（\`app.newworld.ios\`）、URL Scheme（\`newworld://\`）、四底栏（发现 / 应用 / 收藏 / 设置）、设置页进阶私服入口、浅色/深色双版图标、镜像加速默认开启与长按切换 5 款签名工具。
+
+          ## 签名与安装方法
+
+          ### 1. 支持的签名与安装工具
+          - 下载本页 Assets 中的 \`${IPA_NAME}\`（切勿下载 Source code），或通过站长公开 \`ipa-source\` 源导入。
+          - 可使用 **LCSign**、**Feather**、**SideStore**、**AltStore** 或 **TrollStore**（支持版本）直接导入安装；本包为纯未签名产物，已校验不含 \`embedded.mobileprovision\`。
+
+          ### 2. Bundle ID 可自由改写
+          - 默认主包 Bundle ID：\`app.newworld.ios\`（为保证已有源与链接连续性，本轮保留不改）
+          - 默认分享扩展 Bundle ID：\`app.newworld.ios.ShareExtension\`
+          - 显式 App ID 证书或 LCSign 签名时可自由改写主包 Bundle ID（保留扩展时需保持 \`<主包ID>.ShareExtension\` 同前缀）。
+          - 分享扩展采用 \`newworld://import-source\` URL Scheme 传参，不强依赖 App Group 能力。
+
+          ### 3. 移除 Embedded 与扩展说明
+          - 若你的证书或免费自签工具不支持签名 App Extension，请在签名工具中移除 \`PlugIns/ShareExtension.appex\` 后仅签主包。
+          - 移除扩展不影响四页浏览、离线缓存、本地通知、转签名长按切换与手动添加自定义源等全部核心功能。
+          - 如提示存在旧的 Embedded 配置或扩展签名冲突，勾选「移除扩展 / 仅签主应用」或删除 \`embedded.mobileprovision\` 后重新签名即可。
+
+          ## 合规与定位说明
+
+          - 线上 PWA（https://newworld.finn199502.workers.dev）继续作为免费免签入口长期维护，不停服、不降级。
+          - 本项目仅聚合官方直链与开源自建信息，不提供签名服务或证书销售；第三方社区源仅支持用户自行粘贴或分享导入。
+          EOF
+
+          if gh release view "${TAG_NAME}" >/dev/null 2>&1; then
+            gh release edit "${TAG_NAME}" \
+              --title "Polaris iOS IPA v${IPA_VERSION}" \
+              --notes-file build-ipa-out/release-notes.md
+            gh release upload "${TAG_NAME}" \
+              "build-ipa-out/${IPA_NAME}" \
+              "build-ipa-out/${IPA_NAME}.sha256" \
+              --clobber
+          else
+            gh release create "${TAG_NAME}" \
+              "build-ipa-out/${IPA_NAME}" \
+              "build-ipa-out/${IPA_NAME}.sha256" \
+              --title "Polaris iOS IPA v${IPA_VERSION}" \
+              --notes-file build-ipa-out/release-notes.md
+          fi

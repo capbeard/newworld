@@ -350,7 +350,7 @@ export function InfoLegalModal({ mode, appVersion, siteConfig, onClose }: InfoMo
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={mode === 'about' ? '关于新世界' : '用户协议与隐私说明'}
+        aria-label={mode === 'about' ? '关于 Polaris' : '用户协议与隐私说明'}
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-[480px] max-h-[80dvh] nw-sheet border-t p-4 pt-3 overflow-y-auto space-y-3"
         style={{
@@ -363,7 +363,7 @@ export function InfoLegalModal({ mode, appVersion, siteConfig, onClose }: InfoMo
           style={{ borderColor: 'var(--nw-border)' }}
         >
           <h3 className="text-sm font-semibold">
-            {mode === 'about' ? '关于新世界' : '用户协议与隐私说明'}
+            {mode === 'about' ? '关于 Polaris' : '用户协议与隐私说明'}
           </h3>
           <button
             type="button"
@@ -377,7 +377,7 @@ export function InfoLegalModal({ mode, appVersion, siteConfig, onClose }: InfoMo
         {mode === 'about' ? (
           <div className="space-y-2 text-xs leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
             <p style={{ color: 'var(--nw-text)' }} className="font-medium">
-              新世界 v{appVersion} · {siteConfig?.slogan || '推开门，就是新世界'}
+              Polaris v{appVersion} · {siteConfig?.slogan || '跟着北极星，找好应用'}
             </p>
             <p>{siteConfig?.aboutText}</p>
           </div>

@@ -3,10 +3,10 @@ import AppLayout from '@/layouts/AppLayout.astro';
 ---
 
 <AppLayout
-  title="新世界 · 正在跳转"
+  title="Polaris · 正在跳转"
   description="旧入口已拆分为「收藏」与「设置」。"
   activeTab="settings"
-  subtitle="推开门，就是新世界"
+  subtitle="跟着北极星，找好应用"
 >
   <div class="nw-card border p-6 text-center space-y-2 text-xs" style="color: var(--nw-muted);">
     <p>「我的」已拆分为「收藏」与「设置」，正在为你跳转...</p>
@@ -17,14 +17,21 @@ import AppLayout from '@/layouts/AppLayout.astro';
   </div>
   <script is:inline>
     (function () {
+      var isNative = Boolean(
+        window.Capacitor &&
+          typeof window.Capacitor.isNativePlatform === 'function' &&
+          window.Capacitor.isNativePlatform()
+      );
+      var favBase = isNative ? '/favorites/index.html' : '/favorites';
+      var settingsBase = isNative ? '/settings/index.html' : '/settings';
       var p = new URLSearchParams(window.location.search);
       var f = p.get('filter');
       if (f === 'updatable' || f === 'downloaded') {
-        window.location.replace('/favorites?filter=' + encodeURIComponent(f));
+        window.location.replace(favBase + '?filter=' + encodeURIComponent(f));
       } else if (p.get('submenu')) {
-        window.location.replace('/settings' + window.location.search);
+        window.location.replace(settingsBase + window.location.search);
       } else {
-        window.location.replace('/settings');
+        window.location.replace(settingsBase);
       }
     })();
   </script>

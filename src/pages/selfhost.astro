@@ -26,10 +26,24 @@ for (const entry of rawGuides) {
 ---
 
 <AppLayout
-  title="新世界 · 私服"
+  title="Polaris · 进阶私服"
   description="热门开源容器与六大用途分类，附更新说明与一键部署。"
   activeTab="selfhost"
-  subtitle="推开门，就是新世界"
+  subtitle="进阶 · 私服容器索引"
 >
+  <div class="mb-2.5 flex items-center justify-between gap-2 text-xs">
+    <a
+      href="/settings"
+      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border font-medium"
+      style={{
+        backgroundColor: 'var(--nw-surface)',
+        borderColor: 'var(--nw-border)',
+        color: 'var(--nw-text)'
+      }}
+    >
+      &lsaquo; 返回设置
+    </a>
+    <span style="color: var(--nw-muted);">进阶 · 私服容器</span>
+  </div>
   <SelfhostHub client:load guidesMap={guidesMap} />
 </AppLayout>

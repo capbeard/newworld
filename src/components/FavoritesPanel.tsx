@@ -140,25 +140,42 @@ export default function FavoritesPanel() {
     void fetchSiteConfig().then(setSiteConfig).catch(() => {});
   }, []);
 
+  const refreshCatalogs = useCallback(
+    (bypassCache = false) => {
+      void Promise.all([
+        fetchIosApps(bypassCache).catch(() => null),
+        fetchAndroidApps(bypassCache).catch(() => null),
+        fetchDockerProjects(bypassCache).catch(() => null)
+      ]).then(([iosRes, androidRes, dockerRes]) => {
+        const appsMap: Record<string, AppEntry> = {};
+        for (const app of [...(iosRes?.items || []), ...(androidRes?.items || [])]) {
+          appsMap[app.canonicalId] = app;
+        }
+        const dockersMap: Record<string, DockerProject> = {};
+        for (const proj of dockerRes?.items || []) {
+          dockersMap[proj.canonicalId] = proj;
+        }
+        if (Object.keys(appsMap).length > 0) setAppCatalog(appsMap);
+        if (Object.keys(dockersMap).length > 0) setDockerCatalog(dockersMap);
+      });
+    },
+    []
+  );
+
   useEffect(() => {
     if (favorites.length === 0) return;
-    void Promise.all([
-      fetchIosApps().catch(() => null),
-      fetchAndroidApps().catch(() => null),
-      fetchDockerProjects().catch(() => null)
-    ]).then(([iosRes, androidRes, dockerRes]) => {
-      const appsMap: Record<string, AppEntry> = {};
-      for (const app of [...(iosRes?.items || []), ...(androidRes?.items || [])]) {
-        appsMap[app.canonicalId] = app;
-      }
-      const dockersMap: Record<string, DockerProject> = {};
-      for (const proj of dockerRes?.items || []) {
-        dockersMap[proj.canonicalId] = proj;
-      }
-      if (Object.keys(appsMap).length > 0) setAppCatalog(appsMap);
-      if (Object.keys(dockersMap).length > 0) setDockerCatalog(dockersMap);
-    });
-  }, [favorites.length]);
+    refreshCatalogs(false);
+  }, [favorites.length, refreshCatalogs]);
+
+  useEffect(() => {
+    const onTabRefresh = (e: Event) => {
+      const detail = (e as CustomEvent<{ tab?: string }>).detail;
+      if (!detail || detail.tab !== 'favorites') return;
+      refreshCatalogs(true);
+    };
+    window.addEventListener('nw:tab-refresh', onTabRefresh);
+    return () => window.removeEventListener('nw:tab-refresh', onTabRefresh);
+  }, [refreshCatalogs]);
 
   useEffect(() => {
     if (!reviewFav || Object.keys(feedMap).length > 0) return;

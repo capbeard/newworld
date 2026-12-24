@@ -1,13 +1,14 @@
 {
-  "name": "newworld",
+  "name": "polaris",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.2.1",
   "private": true,
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro check && astro build",
     "preview": "astro preview",
+    "cap:sync": "npm run build && cap sync ios",
     "pipeline:ios": "node scripts/pipeline/sync-ios.mjs",
     "pipeline:docker": "node scripts/pipeline/sync-docker.mjs",
     "pipeline:android": "node scripts/pipeline/sync-android.mjs",
@@ -18,6 +19,13 @@
   },
   "dependencies": {
     "@astrojs/react": "^4.2.0",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/app-launcher": "^9.0.3",
+    "@capacitor/browser": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@capacitor/status-bar": "^9.0.3",
     "@tailwindcss/vite": "^4.1.0",
     "astro": "^5.7.0",
     "lucide-react": "^0.511.0",
@@ -27,6 +35,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
+    "@capacitor/cli": "^9.2.1",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "typescript": "^5.8.0",

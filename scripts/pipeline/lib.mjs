@@ -16,16 +16,38 @@ export async function readJsonSafe(filePath, fallback = null) {
   }
 }
 
+export const DATA_SCHEMA_VERSION = 1;
+
+export function withContractEnvelope(payload, nowIso = new Date().toISOString()) {
+  const base = payload && typeof payload === 'object' ? payload : {};
+  const generatedAt =
+    typeof base.generatedAt === 'string' && base.generatedAt.trim()
+      ? base.generatedAt.trim()
+      : typeof base.updatedAt === 'string' && base.updatedAt.trim()
+        ? base.updatedAt.trim()
+        : nowIso;
+  const envelope = {
+    schemaVersion: DATA_SCHEMA_VERSION,
+    generatedAt,
+    ...(typeof base.minAppVersion === 'string' && base.minAppVersion.trim()
+      ? { minAppVersion: base.minAppVersion.trim() }
+      : {})
+  };
+  return { ...envelope, ...base, schemaVersion: DATA_SCHEMA_VERSION, generatedAt };
+}
+
 export async function writeJsonPretty(filePath, data) {
   await fs.mkdir(path.dirname(filePath), { recursive: true });
   await fs.writeFile(filePath, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
 }
 
 export async function writeCatalogWithSplitNotes(fullJsonPath, payload) {
-  await writeJsonPretty(fullJsonPath, payload);
+  const nowIso = new Date().toISOString();
+  const wrappedFull = withContractEnvelope(payload, nowIso);
+  await writeJsonPretty(fullJsonPath, wrappedFull);
   const dir = path.dirname(fullJsonPath);
   const base = path.basename(fullJsonPath, '.json');
-  const items = Array.isArray(payload?.items) ? payload.items : [];
+  const items = Array.isArray(wrappedFull?.items) ? wrappedFull.items : [];
   const notes = {};
   const slimItems = items.map((item) => {
     if (!item || typeof item !== 'object') return item;
@@ -42,20 +64,32 @@ export async function writeCatalogWithSplitNotes(fullJsonPath, payload) {
   const notesPath = path.join(dir, `${base}-notes.json`);
   await fs.writeFile(
     indexPath,
-    JSON.stringify({
-      version: payload?.version || 3,
-      updatedAt: payload?.updatedAt || new Date().toISOString(),
-      items: slimItems
-    }),
+    JSON.stringify(
+      withContractEnvelope(
+        {
+          version: wrappedFull?.version || 3,
+          updatedAt: wrappedFull?.updatedAt || nowIso,
+          ...(wrappedFull?.minAppVersion ? { minAppVersion: wrappedFull.minAppVersion } : {}),
+          items: slimItems
+        },
+        wrappedFull.generatedAt
+      )
+    ),
     'utf8'
   );
   await fs.writeFile(
     notesPath,
-    JSON.stringify({
-      version: payload?.version || 3,
-      updatedAt: payload?.updatedAt || new Date().toISOString(),
-      notes
-    }),
+    JSON.stringify(
+      withContractEnvelope(
+        {
+          version: wrappedFull?.version || 3,
+          updatedAt: wrappedFull?.updatedAt || nowIso,
+          ...(wrappedFull?.minAppVersion ? { minAppVersion: wrappedFull.minAppVersion } : {}),
+          notes
+        },
+        wrappedFull.generatedAt
+      )
+    ),
     'utf8'
   );
 }
@@ -86,7 +120,7 @@ export async function fetchWithTimeout(url, options = {}, timeoutMs = 8500) {
 
 export async function fetchJsonSafe(url, headers = {}, timeoutMs = 8500) {
   try {
-    const mergedHeaders = { Accept: 'application/json', 'User-Agent': 'newworld-pipeline/1.2', ...headers };
+    const mergedHeaders = { Accept: 'application/json', 'User-Agent': 'polaris-pipeline/1.2', ...headers };
     if (url.startsWith('https://api.github.com/') && process.env.GITHUB_TOKEN) {
       mergedHeaders.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
     }
@@ -104,7 +138,7 @@ export async function fetchTextSafe(url, timeoutMs = 9500) {
       url,
       {
         headers: {
-          'User-Agent': 'Mozilla/5.0 (compatible; NewWorldPipeline/1.2)',
+          'User-Agent': 'Mozilla/5.0 (compatible; PolarisPipeline/1.2)',
           'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8'
         }
       },

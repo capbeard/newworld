@@ -43,6 +43,9 @@ export interface PresetSourceItem {
 }
 
 export interface SiteConfig {
+  schemaVersion?: number;
+  generatedAt?: string;
+  minAppVersion?: string;
   version: number;
   brandLeft: string;
   brandRight: string;
@@ -108,6 +111,9 @@ export interface FeedItem {
 }
 
 export interface FeedLatestResponse {
+  schemaVersion?: number;
+  generatedAt?: string;
+  minAppVersion?: string;
   version: number;
   updatedAt: string;
   archives: string[];
@@ -115,6 +121,9 @@ export interface FeedLatestResponse {
 }
 
 export interface FeedArchiveResponse {
+  schemaVersion?: number;
+  generatedAt?: string;
+  minAppVersion?: string;
   version: number;
   updatedAt: string;
   month: string;
@@ -136,12 +145,18 @@ export interface FeedSourceCatalogItem {
 }
 
 export interface FeedSourcesResponse {
+  schemaVersion?: number;
+  generatedAt?: string;
+  minAppVersion?: string;
   version: number;
   updatedAt: string;
   items: FeedSourceCatalogItem[];
 }
 
 export interface FeedExtraSourceResponse {
+  schemaVersion?: number;
+  generatedAt?: string;
+  minAppVersion?: string;
   version: number;
   updatedAt: string;
   sourceId: string;
@@ -187,6 +202,9 @@ export interface AppEntry {
 }
 
 export interface AppsResponse {
+  schemaVersion?: number;
+  generatedAt?: string;
+  minAppVersion?: string;
   version: number;
   updatedAt: string;
   items: AppEntry[];
@@ -208,6 +226,9 @@ export interface EnhancementEntry {
 }
 
 export interface EnhancementsResponse {
+  schemaVersion?: number;
+  generatedAt?: string;
+  minAppVersion?: string;
   version: number;
   updatedAt: string;
   items: EnhancementEntry[];
@@ -243,6 +264,9 @@ export interface DockerProject {
 }
 
 export interface DockerProjectsResponse {
+  schemaVersion?: number;
+  generatedAt?: string;
+  minAppVersion?: string;
   version: number;
   updatedAt: string;
   items: DockerProject[];
@@ -289,10 +313,12 @@ export interface CustomSource {
 export type ThemeMode = 'dark' | 'light' | 'system';
 export type OnboardingStatus = 'pending' | 'done' | 'skipped';
 export type AppIconTheme = 'pro' | 'piggy';
+export type IosSignerId = 'lcsign' | 'feather' | 'sidestore' | 'altstore' | 'trollstore';
 
 export interface UserPrefs {
   theme: ThemeMode;
   appIcon?: AppIconTheme;
+  defaultSigner?: IosSignerId;
   platform: Platform;
   onboarding: {
     appsIos: OnboardingStatus;
@@ -311,7 +337,10 @@ export interface UserPrefs {
   };
   enabledFeedSources?: string[];
   feedSourcesVersion?: number;
-  botRemindersEnabled: boolean;
+  /** 历史兼容字段（Polaris 已移除 Bot 假绑定入口） */
+  botRemindersEnabled?: boolean;
+  /** 原生壳本地更新通知开关（仅具备 LocalNotifications 能力时展示） */
+  localUpdateNotifyEnabled?: boolean;
 }
 
 export interface ExportPayloadV3 {
@@ -487,6 +516,9 @@ export interface RoadmapStep {
 }
 
 export interface SelfhostRoadmapResponse {
+  schemaVersion?: number;
+  generatedAt?: string;
+  minAppVersion?: string;
   version: number;
   updatedAt: string;
   title: string;

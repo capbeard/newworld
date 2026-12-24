@@ -82,6 +82,12 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.nw-status-backdrop {
+  background-color: var(--nw-nav-bg);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+}
+
 .nw-glass {
   background-color: var(--nw-glass-bg);
   backdrop-filter: saturate(180%) blur(22px);

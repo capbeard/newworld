@@ -14,7 +14,8 @@ import {
   sortAppsByTrending
 } from '@/lib/data';
 import { searchGitHubRepos, type GitHubRepoHit } from '@/lib/githubSearch';
-import { applyMirrorUrl } from '@/lib/mirror';
+import { applyMirrorUrl, ensureAutoMirrorSpeedtest } from '@/lib/mirror';
+import { SHARE_IMPORT_EVENT, type ShareImportPayload } from '@/lib/native';
 import {
   STORAGE_CHANGE_EVENT,
   getCustomSources,
@@ -75,6 +76,8 @@ export default function AppsHub() {
   } | null>(null);
 
   const [customSources, setCustomSources] = useState<CustomSource[]>([]);
+  const [pendingImport, setPendingImport] = useState<ShareImportPayload | null>(null);
+  const [focusedAppId, setFocusedAppId] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const platform: 'ios' | 'android' = prefs.platform === 'android' ? 'android' : 'ios';
@@ -109,10 +112,51 @@ export default function AppsHub() {
 
   useEffect(() => {
     syncLocalState();
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const tabParam = params.get('tab');
+      const appParam = params.get('app')?.trim() || '';
+      const importSource = params.get('importSource');
+      const importError = params.get('importError');
+      if (appParam) {
+        setFocusedAppId(appParam);
+        setActiveTab('trending');
+        setSelectedCategory('all');
+        if (appParam.startsWith('android:')) {
+          savePrefs({ platform: 'android' });
+        } else if (appParam.startsWith('ios:')) {
+          savePrefs({ platform: 'ios' });
+        }
+      }
+      if (tabParam === 'sources' || importSource || importError) {
+        setActiveTab('sources');
+      }
+      if (importSource || importError) {
+        setPendingImport({
+          ...(importSource ? { url: importSource } : {}),
+          ...(importError ? { error: importError } : {})
+        });
+        params.delete('importSource');
+        params.delete('importError');
+        const nextQuery = params.toString();
+        const nextUrl = `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ''}${window.location.hash}`;
+        window.history.replaceState(null, '', nextUrl);
+      }
+    } catch {
+      // ignore
+    }
+    const onShareImport = (e: Event) => {
+      const detail = (e as CustomEvent<ShareImportPayload>).detail;
+      if (!detail) return;
+      setActiveTab('sources');
+      setPendingImport(detail);
+    };
     const onChange = () => syncLocalState();
+    window.addEventListener(SHARE_IMPORT_EVENT, onShareImport);
     window.addEventListener(STORAGE_CHANGE_EVENT, onChange);
     window.addEventListener('storage', onChange);
     return () => {
+      window.removeEventListener(SHARE_IMPORT_EVENT, onShareImport);
       window.removeEventListener(STORAGE_CHANGE_EVENT, onChange);
       window.removeEventListener('storage', onChange);
     };
@@ -132,6 +176,9 @@ export default function AppsHub() {
         ]);
         setSiteConfig(cfg);
         setApps(appsRes.items);
+        if (getPrefs().mirror.enabled) {
+          void ensureAutoMirrorSpeedtest(cfg, false);
+        }
         if (bypassCache) showToast('已刷新应用列表');
       } catch (err) {
         setError(err instanceof Error ? err.message : '加载应用数据失败');
@@ -210,9 +257,16 @@ export default function AppsHub() {
     [categoryCounts]
   );
 
+  const focusedApp = useMemo(() => {
+    if (!focusedAppId) return null;
+    return apps.find((a) => a.canonicalId === focusedAppId) || null;
+  }, [apps, focusedAppId]);
+
   const trendingApps = useMemo(() => {
-    return sortAppsByTrending(apps).filter(matchesCategoryAndSearch);
-  }, [apps, matchesCategoryAndSearch]);
+    const sorted = sortAppsByTrending(apps).filter(matchesCategoryAndSearch);
+    if (!focusedApp) return sorted;
+    return [focusedApp, ...sorted.filter((a) => a.canonicalId !== focusedApp.canonicalId)];
+  }, [apps, matchesCategoryAndSearch, focusedApp]);
 
   useEffect(() => {
     setVisibleCount(APPS_PAGE_SIZE);
@@ -356,7 +410,7 @@ export default function AppsHub() {
 
       {/* 吸顶横向标签栏（高星热门 / 我的软件源） */}
       <div
-        className="nw-glass sticky top-0 z-20 -mx-4 px-4 py-2.5 border-b flex items-center gap-2"
+        className="nw-glass sticky top-[env(safe-area-inset-top)] z-20 -mx-4 px-4 py-2.5 border-b flex items-center gap-2"
         style={{ borderColor: 'var(--nw-border)' }}
       >
         <div ref={primaryTabBarRef} className="flex-1 flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
@@ -762,6 +816,35 @@ export default function AppsHub() {
             </div>
           ) : (
             <>
+              {focusedApp && (
+                <div
+                  className="px-3 py-2 rounded-xl border flex items-center justify-between gap-2 text-xs"
+                  style={{
+                    backgroundColor: 'var(--nw-gold-soft)',
+                    borderColor: 'var(--nw-gold-border)',
+                    color: 'var(--nw-gold)'
+                  }}
+                >
+                  <span className="truncate font-medium">已定位：{focusedApp.name}</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFocusedAppId(null);
+                      try {
+                        const params = new URLSearchParams(window.location.search);
+                        params.delete('app');
+                        const q = params.toString();
+                        window.history.replaceState(null, '', `${window.location.pathname}${q ? `?${q}` : ''}${window.location.hash}`);
+                      } catch {
+                        // ignore
+                      }
+                    }}
+                    className="shrink-0 underline underline-offset-2 font-semibold"
+                  >
+                    显示全部
+                  </button>
+                </div>
+              )}
               {displayedTrendingApps.map((app) => (
                 <AppCard
                   key={app.canonicalId}
@@ -771,6 +854,7 @@ export default function AppsHub() {
                   favorites={favoritesList}
                   showCategoryBadge={selectedCategory === 'all'}
                   isPopping={popId === app.canonicalId}
+                  initialExpanded={focusedApp?.canonicalId === app.canonicalId}
                   onToggleFavorite={handleToggleFav}
                   onCopy={(text, msg) => void copyText(text, msg)}
                   onToast={showToast}
@@ -810,6 +894,8 @@ export default function AppsHub() {
             siteConfig={siteConfig}
             customSources={customSources}
             favorites={favoritesList}
+            pendingImport={pendingImport}
+            onClearPendingImport={() => setPendingImport(null)}
             onToggleFavorite={handleToggleFav}
             onCopy={(text, msg) => void copyText(text, msg)}
             onToast={showToast}

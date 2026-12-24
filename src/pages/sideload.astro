@@ -3,7 +3,7 @@ import AppLayout from '@/layouts/AppLayout.astro';
 ---
 
 <AppLayout
-  title="正在前往应用 · 新世界"
+  title="正在前往应用 · Polaris"
   description="页面已升级为「应用」，正在自动跳转。"
   activeTab="apps"
   subtitle="高星热门 · 精选直链 · 我的软件源"
@@ -24,6 +24,13 @@ import AppLayout from '@/layouts/AppLayout.astro';
   </div>
   <meta http-equiv="refresh" content="0;url=/apps" />
   <script is:inline>
-    window.location.replace('/apps' + window.location.search);
+    (function () {
+      var isNative = Boolean(
+        window.Capacitor &&
+          typeof window.Capacitor.isNativePlatform === 'function' &&
+          window.Capacitor.isNativePlatform()
+      );
+      window.location.replace((isNative ? '/apps/index.html' : '/apps') + window.location.search);
+    })();
   </script>
 </AppLayout>

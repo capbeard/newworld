@@ -1,44 +1,44 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import {
-  Bell,
+  BookOpen,
   ChevronRight,
-  Compass,
-  Copy,
   Download,
   ExternalLink,
   Gauge,
   Info,
   MessageSquare,
   RefreshCw,
+  Server,
   Shield,
   SlidersHorizontal,
   Upload,
   X
 } from 'lucide-react';
-import type { OnboardingFlow } from './OnboardingModal';
 import { fetchJsonWithTimeout, fetchSiteConfig } from '@/lib/data';
 import {
-  benchmarkMirrors,
+  checkFavoriteUpdatesAndNotify,
+  formatCacheTimestamp,
+  getLocalNotifySummary,
+  getNativeCapabilities,
+  isNativeApp,
+  requestLocalNotifyPermission
+} from '@/lib/native';
+import {
   compareVersions,
-  type MirrorBenchmarkReport
+  ensureAutoMirrorSpeedtest,
+  getMirrorRuntimeLabel
 } from '@/lib/mirror';
 import {
   STORAGE_CHANGE_EVENT,
   exportBackupJson,
   getDefaultPrefs,
-  getFavorites,
   getPrefs,
   importBackupJson,
   savePrefs
 } from '@/lib/storage';
-import { isSafeHttpsUrl, sanitizeHttpsUrl } from '@/lib/url';
-import type {
-  AppIconTheme,
-  FavoriteRecord,
-  SiteConfig,
-  ThemeMode,
-  UserPrefs
-} from '@/types/contract';
+import { sanitizeHttpsUrl } from '@/lib/url';
+import { APP_VERSION } from '@/lib/version';
+import type { SiteConfig, ThemeMode, UserPrefs } from '@/types/contract';
 
 const ExportBackupModal = lazy(() =>
   import('./me/MeModals').then((m) => ({ default: m.ExportBackupModal }))
@@ -49,9 +49,8 @@ const ImportBackupModal = lazy(() =>
 const InfoLegalModal = lazy(() =>
   import('./me/MeModals').then((m) => ({ default: m.InfoLegalModal }))
 );
-const OnboardingModal = lazy(() => import('./OnboardingModal'));
 
-type SubmenuKey = 'prefs' | 'telegram' | 'backup' | null;
+type SubmenuKey = 'prefs' | 'backup' | null;
 
 const THEME_LABELS: Record<ThemeMode, string> = {
   dark: '深色',
@@ -59,18 +58,10 @@ const THEME_LABELS: Record<ThemeMode, string> = {
   system: '跟随系统'
 };
 
-const ONBOARDING_BUTTONS: Array<{ flow: OnboardingFlow; label: string }> = [
-  { flow: 'appsIos', label: 'iOS 怎么装' },
-  { flow: 'appsAndroid', label: '安卓怎么装' },
-  { flow: 'selfhost', label: '私服入门' }
-];
-
 export default function SettingsPanel() {
   const [siteConfig, setSiteConfig] = useState<SiteConfig | null>(null);
-  const [favorites, setFavorites] = useState<FavoriteRecord[]>([]);
   const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
   const [activeSubmenu, setActiveSubmenu] = useState<SubmenuKey>(null);
-  const [onboardingFlow, setOnboardingFlow] = useState<OnboardingFlow | null>(null);
 
   const [exportModalJson, setExportModalJson] = useState<string | null>(null);
   const [importModalOpen, setImportModalOpen] = useState(false);
@@ -83,11 +74,10 @@ export default function SettingsPanel() {
 
   const [infoModal, setInfoModal] = useState<'about' | 'legal' | null>(null);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
-  const [customMirrorInput, setCustomMirrorInput] = useState('');
-  const [mirrorError, setMirrorError] = useState<string | null>(null);
   const [mirrorTesting, setMirrorTesting] = useState(false);
-  const [mirrorReport, setMirrorReport] = useState<MirrorBenchmarkReport | null>(null);
-  const autoBenchmarkedRef = useRef(false);
+  const [hasLocalNotifyCap, setHasLocalNotifyCap] = useState(false);
+  const [lastNotifyCheckAt, setLastNotifyCheckAt] = useState<string | null>(null);
+  const [checkingLocalNotify, setCheckingLocalNotify] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const showToast = useCallback((msg: string) => {
@@ -101,23 +91,33 @@ export default function SettingsPanel() {
   }, [toastMsg]);
 
   const syncAll = useCallback(() => {
-    setFavorites(getFavorites());
-    const nextPrefs = getPrefs();
-    setPrefs(nextPrefs);
-    setCustomMirrorInput(nextPrefs.mirror.customPrefix || '');
+    setPrefs(getPrefs());
   }, []);
 
   useEffect(() => {
     syncAll();
+    const caps = getNativeCapabilities();
+    setHasLocalNotifyCap(caps.isNative && caps.localNotifications);
+    if (caps.isNative && caps.localNotifications) {
+      setLastNotifyCheckAt(getLocalNotifySummary().lastCheckAt);
+    }
     try {
       const sub = new URLSearchParams(window.location.search).get('submenu');
-      if (sub === 'prefs' || sub === 'telegram' || sub === 'backup') {
+      if (sub === 'prefs' || sub === 'backup') {
         setActiveSubmenu(sub);
       }
     } catch {
       // ignore
     }
-    void fetchSiteConfig().then(setSiteConfig);
+    void fetchSiteConfig().then((cfg) => {
+      setSiteConfig(cfg);
+      if (getPrefs().mirror.enabled) {
+        setMirrorTesting(true);
+        void ensureAutoMirrorSpeedtest(cfg, false)
+          .then(() => setPrefs(getPrefs()))
+          .finally(() => setMirrorTesting(false));
+      }
+    });
     const onChange = () => syncAll();
     window.addEventListener(STORAGE_CHANGE_EVENT, onChange);
     window.addEventListener('storage', onChange);
@@ -138,158 +138,32 @@ export default function SettingsPanel() {
     }
   };
 
-  /**
-   * Benchmark all built-in mirrors and ALWAYS apply the fastest working mirror
-   * so switch state, active pill, and resolved download URL stay 100% consistent.
-   */
-  const runMirrorSpeedtest = useCallback(
-    async (silent = false, forceApplyFastest = true) => {
-      const mirrors = siteConfig?.mirrors || [];
-      if (mirrors.length === 0) return;
-      setMirrorTesting(true);
-      const report = await benchmarkMirrors(mirrors, 4500);
-      setMirrorReport(report);
-      setMirrorTesting(false);
-
-      const curr = getPrefs();
-      if (report.fastestId) {
-        const winner = report.results.find((r) => r.id === report.fastestId);
-        if (forceApplyFastest || curr.mirror.mode !== 'manual') {
-          const nextPrefs = savePrefs({
-            mirror: {
-              ...curr.mirror,
-              enabled: true,
-              mode: 'auto',
-              activeMirrorId: report.fastestId,
-              customPrefix: ''
-            }
-          });
-          setPrefs(nextPrefs);
-          setCustomMirrorInput('');
-        }
-        if (!silent && winner) {
-          showToast(`已测速并启用最快镜像：${winner.name}（${winner.latencyMs}ms）`);
-        }
-      } else {
-        const nextPrefs = savePrefs({
-          mirror: {
-            ...curr.mirror,
-            enabled: false,
-            mode: 'auto',
-            customPrefix: ''
-          }
-        });
-        setPrefs(nextPrefs);
-        if (!silent) {
-          showToast('全部镜像不可用，已自动回退官方直连');
-        }
-      }
-    },
-    [siteConfig, showToast]
-  );
-
-  useEffect(() => {
-    if (!siteConfig?.mirrors?.length || autoBenchmarkedRef.current) return;
-    if (
-      prefs.mirror.enabled &&
-      prefs.mirror.mode !== 'manual' &&
-      !prefs.mirror.customPrefix.trim()
-    ) {
-      autoBenchmarkedRef.current = true;
-      void runMirrorSpeedtest(true, false);
-    }
-  }, [
-    siteConfig,
-    prefs.mirror.enabled,
-    prefs.mirror.mode,
-    prefs.mirror.customPrefix,
-    runMirrorSpeedtest
-  ]);
-
   const handleToggleMirror = () => {
     const nextEnabled = !prefs.mirror.enabled;
-    setMirrorError(null);
+    const next = savePrefs({
+      mirror: {
+        ...prefs.mirror,
+        enabled: nextEnabled,
+        mode: 'auto'
+      }
+    });
+    setPrefs(next);
     if (nextEnabled) {
-      if (prefs.mirror.mode !== 'manual' && !prefs.mirror.customPrefix.trim()) {
-        const next = savePrefs({ mirror: { ...prefs.mirror, enabled: true, mode: 'auto' } });
-        setPrefs(next);
-        void runMirrorSpeedtest(false, true);
-      } else {
-        const next = savePrefs({ mirror: { ...prefs.mirror, enabled: true } });
-        setPrefs(next);
-        showToast('已开启镜像下载加速');
+      showToast('已开启镜像下载加速，正在自动测速');
+      if (siteConfig) {
+        setMirrorTesting(true);
+        void ensureAutoMirrorSpeedtest(siteConfig, true)
+          .then((report) => {
+            setPrefs(getPrefs());
+            if (report && !report.fastestId) {
+              showToast('全部镜像暂不可用，已自动回退直连');
+            }
+          })
+          .finally(() => setMirrorTesting(false));
       }
     } else {
-      const next = savePrefs({ mirror: { ...prefs.mirror, enabled: false } });
-      setPrefs(next);
       showToast('已关闭加速，切换为官方直连');
     }
-  };
-
-  const handleSelectMirrorAuto = () => {
-    setMirrorError(null);
-    setCustomMirrorInput('');
-    const next = savePrefs({
-      mirror: {
-        ...prefs.mirror,
-        enabled: true,
-        mode: 'auto',
-        customPrefix: ''
-      }
-    });
-    setPrefs(next);
-    void runMirrorSpeedtest(false, true);
-  };
-
-  const handleSelectMirror = (mirrorId: string) => {
-    setMirrorError(null);
-    setCustomMirrorInput('');
-    const matched = siteConfig?.mirrors.find((m) => m.id === mirrorId);
-    const next = savePrefs({
-      mirror: {
-        ...prefs.mirror,
-        enabled: true,
-        mode: 'manual',
-        activeMirrorId: mirrorId,
-        customPrefix: ''
-      }
-    });
-    setPrefs(next);
-    showToast(`已手动启用：${matched?.name || '所选镜像'}`);
-  };
-
-  const handleSaveCustomMirror = () => {
-    const raw = customMirrorInput.trim();
-    if (!raw) {
-      setMirrorError(null);
-      const next = savePrefs({
-        mirror: {
-          ...prefs.mirror,
-          mode: 'auto',
-          customPrefix: ''
-        }
-      });
-      setPrefs(next);
-      showToast('已清空自定义镜像前缀');
-      return;
-    }
-    if (!isSafeHttpsUrl(raw)) {
-      setMirrorError('只允许 https:// 开头的镜像前缀');
-      return;
-    }
-    const normalized = raw.endsWith('/') ? raw : `${raw}/`;
-    setMirrorError(null);
-    setCustomMirrorInput(normalized);
-    const next = savePrefs({
-      mirror: {
-        ...prefs.mirror,
-        enabled: true,
-        mode: 'manual',
-        customPrefix: normalized
-      }
-    });
-    setPrefs(next);
-    showToast('已启用自定义镜像前缀');
   };
 
   const handleThemeChange = (mode: ThemeMode) => {
@@ -308,7 +182,7 @@ export default function SettingsPanel() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `newworld-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `polaris-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     showToast('已下载 JSON 备份文件');
@@ -333,21 +207,23 @@ export default function SettingsPanel() {
   const handleCheckUpdate = async () => {
     setCheckingUpdate(true);
     try {
-      const currentVer =
-        document.body?.getAttribute('data-app-version') || siteConfig?.appVersion || '4.3.0';
       const latest = await fetchJsonWithTimeout<SiteConfig>('config/site.json', {
         bypassCache: true
       });
       setSiteConfig(latest);
-      if (compareVersions(currentVer, latest.appVersion) === 'update') {
-        showToast(`发现新版本 v${latest.appVersion}，正在刷新...`);
-        if ('serviceWorker' in navigator) {
-          const regs = await navigator.serviceWorker.getRegistrations().catch(() => []);
-          await Promise.all(regs.map((r) => r.update().catch(() => {})));
+      if (compareVersions(APP_VERSION, latest.appVersion) === 'update') {
+        if (isNativeApp()) {
+          showToast(`发现新版本 v${latest.appVersion}，请前往 Release 或签名源更新`);
+        } else {
+          showToast(`发现新版本 v${latest.appVersion}，正在刷新...`);
+          if ('serviceWorker' in navigator) {
+            const regs = await navigator.serviceWorker.getRegistrations().catch(() => []);
+            await Promise.all(regs.map((r) => r.update().catch(() => {})));
+          }
+          setTimeout(() => window.location.reload(), 900);
         }
-        setTimeout(() => window.location.reload(), 900);
       } else {
-        showToast(`当前已是最新版本 v${latest.appVersion}`);
+        showToast(`当前已是最新版本 v${APP_VERSION}`);
       }
     } catch {
       showToast('检查更新失败，请稍后重试');
@@ -356,45 +232,20 @@ export default function SettingsPanel() {
     }
   };
 
-  const activeMirrorObj = useMemo(
-    () => (siteConfig?.mirrors || []).find((m) => m.id === prefs.mirror.activeMirrorId),
-    [siteConfig, prefs.mirror.activeMirrorId]
-  );
+  const mirrorStatusText = mirrorTesting
+    ? '正在自动测速择优...'
+    : getMirrorRuntimeLabel(prefs, siteConfig);
 
-  const mirrorStatusText = useMemo(() => {
-    if (mirrorTesting) return '正在测速 3 个镜像源...';
-    if (!prefs.mirror.enabled) return '当前：官方直连';
-    if (prefs.mirror.customPrefix.trim()) return `当前：自定义镜像`;
-    if (prefs.mirror.mode === 'manual') {
-      return `当前：${activeMirrorObj?.name || '手动镜像'}（手动指定）`;
-    }
-    return `当前：${activeMirrorObj?.name || '自动镜像'}（自动择优）`;
-  }, [mirrorTesting, prefs.mirror, activeMirrorObj]);
-
-  const appVersion = siteConfig?.appVersion || '4.3.0';
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig?.repoUrl);
   const safeGroupUrl = sanitizeHttpsUrl(
     siteConfig?.telegramGroupUrl || siteConfig?.telegramFeedbackUrl
   );
-  const botHandle = (siteConfig?.telegramBotUsername || '')
-    .replace(/^@/, '')
-    .replace(/[^a-zA-Z0-9_]/g, '');
-  const safeBotUrl = botHandle ? sanitizeHttpsUrl(`https://t.me/${botHandle}`) : undefined;
-  const boundTargets = useMemo(
-    () =>
-      favorites
-        .filter((f) => f.type === 'app' || f.type === 'docker')
-        .slice(0, 12)
-        .map((f) => f.canonicalId),
-    [favorites]
-  );
-  const bindCommand = boundTargets.length > 0 ? `/bind ${boundTargets.join(',')}` : '/bind';
 
   return (
     <div className="space-y-3.5">
-      {/* 1. 镜像下载加速（开关状态与当前源 100% 一致） */}
-      <section className="nw-card border p-4 space-y-3 text-xs">
-        <div className="flex items-center justify-between gap-2">
+      {/* 1. 镜像下载加速（默认开启、自动测速、只留单一开关） */}
+      <section className="nw-card border p-4 text-xs">
+        <div className="flex items-center justify-between gap-3">
           <div className="min-w-0 space-y-0.5">
             <div className="flex items-center gap-1.5 text-sm font-semibold">
               <Gauge size={15} style={{ color: 'var(--nw-gold)' }} />
@@ -404,59 +255,19 @@ export default function SettingsPanel() {
               {mirrorStatusText}
             </p>
           </div>
-          <div className="shrink-0 flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => void runMirrorSpeedtest(false, true)}
-              disabled={mirrorTesting}
-              className="px-2.5 py-1 rounded-full border text-[11px] font-medium disabled:opacity-60"
-              style={{
-                backgroundColor: 'var(--nw-surface)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-text)'
-              }}
-            >
-              {mirrorTesting ? '测速中' : '测速'}
-            </button>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={prefs.mirror.enabled}
-              onClick={handleToggleMirror}
-              className="px-2.5 py-1 rounded-full border text-[11px] font-semibold transition-colors"
-              style={
-                prefs.mirror.enabled
-                  ? {
-                      backgroundColor: 'var(--nw-gold)',
-                      color: 'var(--nw-gold-fg)',
-                      borderColor: 'var(--nw-gold)'
-                    }
-                  : {
-                      backgroundColor: 'var(--nw-surface)',
-                      color: 'var(--nw-muted)',
-                      borderColor: 'var(--nw-border)'
-                    }
-              }
-            >
-              {prefs.mirror.enabled ? '已开' : '已关'}
-            </button>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
           <button
             type="button"
-            onClick={handleSelectMirrorAuto}
-            className="shrink-0 px-2.5 py-1 rounded-full border transition-colors"
+            role="switch"
+            aria-checked={prefs.mirror.enabled}
+            aria-label="镜像下载加速开关"
+            onClick={handleToggleMirror}
+            className="shrink-0 px-3 py-1 rounded-full border text-[11px] font-semibold transition-colors"
             style={
-              prefs.mirror.enabled &&
-              prefs.mirror.mode !== 'manual' &&
-              !prefs.mirror.customPrefix.trim()
+              prefs.mirror.enabled
                 ? {
-                    backgroundColor: 'var(--nw-gold-soft)',
-                    color: 'var(--nw-gold)',
-                    borderColor: 'var(--nw-gold-border)',
-                    fontWeight: 600
+                    backgroundColor: 'var(--nw-gold)',
+                    color: 'var(--nw-gold-fg)',
+                    borderColor: 'var(--nw-gold)'
                   }
                 : {
                     backgroundColor: 'var(--nw-surface)',
@@ -465,113 +276,12 @@ export default function SettingsPanel() {
                   }
             }
           >
-            自动择优
+            {prefs.mirror.enabled ? '已开' : '已关'}
           </button>
-          {(siteConfig?.mirrors || []).map((mirror) => {
-            const probe = mirrorReport?.results.find((r) => r.id === mirror.id);
-            const active =
-              prefs.mirror.enabled &&
-              !prefs.mirror.customPrefix.trim() &&
-              prefs.mirror.activeMirrorId === mirror.id;
-            return (
-              <button
-                key={mirror.id}
-                type="button"
-                onClick={() => handleSelectMirror(mirror.id)}
-                className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border transition-colors"
-                style={
-                  active
-                    ? {
-                        backgroundColor: 'var(--nw-gold-soft)',
-                        color: 'var(--nw-gold)',
-                        borderColor: 'var(--nw-gold-border)',
-                        fontWeight: 600
-                      }
-                    : {
-                        backgroundColor: 'var(--nw-surface)',
-                        color: 'var(--nw-muted)',
-                        borderColor: 'var(--nw-border)'
-                      }
-                }
-              >
-                <span>{mirror.name}</span>
-                {probe && (
-                  <span
-                    className="nw-num text-[10px]"
-                    style={{ color: probe.ok ? '#4ade80' : '#f87171' }}
-                  >
-                    {probe.ok ? `${probe.latencyMs}ms` : probe.error || '失败'}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="flex items-center gap-2">
-          <input
-            type="url"
-            value={customMirrorInput}
-            onChange={(e) => {
-              setCustomMirrorInput(e.target.value);
-              if (mirrorError) setMirrorError(null);
-            }}
-            placeholder="可选：自定义 https:// 镜像前缀"
-            className="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl border outline-none"
-            style={{
-              backgroundColor: 'var(--nw-bg)',
-              borderColor: 'var(--nw-border)',
-              color: 'var(--nw-text)'
-            }}
-          />
-          <button
-            type="button"
-            onClick={handleSaveCustomMirror}
-            className="shrink-0 px-3 py-1.5 rounded-xl border font-medium"
-            style={{
-              backgroundColor: 'var(--nw-surface)',
-              borderColor: 'var(--nw-border)',
-              color: 'var(--nw-text)'
-            }}
-          >
-            保存
-          </button>
-        </div>
-        {mirrorError && <p style={{ color: '#f87171' }}>{mirrorError}</p>}
-      </section>
-
-      {/* 2. 新手引导（站内弹窗，不跳转外部页面） */}
-      <section className="nw-card border p-4 space-y-2.5 text-xs">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-sm font-semibold">
-            <Compass size={15} style={{ color: 'var(--nw-gold)' }} />
-            <span>新手引导（含怎么装）</span>
-          </div>
-          <span className="text-[11px]" style={{ color: 'var(--nw-muted)' }}>
-            站内弹窗
-          </span>
-        </div>
-
-        <div className="grid grid-cols-3 gap-2">
-          {ONBOARDING_BUTTONS.map((btn) => (
-            <button
-              key={btn.flow}
-              type="button"
-              onClick={() => setOnboardingFlow(btn.flow)}
-              className="px-2 py-2.5 rounded-xl border flex items-center justify-center font-semibold transition-colors hover:opacity-90"
-              style={{
-                backgroundColor: 'var(--nw-surface)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-text)'
-              }}
-            >
-              <span className="truncate">{btn.label}</span>
-            </button>
-          ))}
         </div>
       </section>
 
-      {/* 3. 纯设置菜单：偏好 / 提醒 / 备份 */}
+      {/* 2. 核心设置：偏好 / 原生本地通知 / 备份 */}
       <section
         className="nw-card border divide-y text-xs overflow-hidden"
         style={{ borderColor: 'var(--nw-border)' }}
@@ -584,29 +294,94 @@ export default function SettingsPanel() {
         >
           <span className="inline-flex items-center gap-2.5 min-w-0">
             <SlidersHorizontal size={15} style={{ color: 'var(--nw-muted)' }} className="shrink-0" />
-            <span className="font-medium text-sm">偏好设置</span>
+            <span className="font-medium text-sm">外观与偏好</span>
           </span>
           <span className="inline-flex items-center gap-1.5 shrink-0 truncate" style={{ color: 'var(--nw-muted)' }}>
-            <span>{THEME_LABELS[prefs.theme]} · 图标风格</span>
+            <span>{THEME_LABELS[prefs.theme]}</span>
             <ChevronRight size={14} />
           </span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => setActiveSubmenu('telegram')}
-          className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left"
-          style={{ borderColor: 'var(--nw-border)' }}
-        >
-          <span className="inline-flex items-center gap-2.5 min-w-0">
-            <Bell size={15} style={{ color: 'var(--nw-muted)' }} className="shrink-0" />
-            <span className="font-medium text-sm">提醒更新</span>
-          </span>
-          <span className="inline-flex items-center gap-1.5 shrink-0" style={{ color: 'var(--nw-muted)' }}>
-            <span>{prefs.botRemindersEnabled ? '已绑定' : '未绑定'}</span>
-            <ChevronRight size={14} />
-          </span>
-        </button>
+        {hasLocalNotifyCap && (
+          <div className="px-4 py-3 space-y-2" style={{ borderColor: 'var(--nw-border)' }}>
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0 space-y-0.5">
+                <div className="font-medium text-sm">本地更新通知</div>
+                <div className="text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
+                  {lastNotifyCheckAt
+                    ? `启动 + 每日最多 1 次（上次 ${formatCacheTimestamp(lastNotifyCheckAt)}）`
+                    : '启动 + 每日最多 1 次检查收藏更新，同版本不重复'}
+                </div>
+              </div>
+              <div className="shrink-0 flex items-center gap-1.5">
+                <button
+                  type="button"
+                  disabled={checkingLocalNotify || prefs.localUpdateNotifyEnabled === false}
+                  onClick={() => {
+                    void (async () => {
+                      setCheckingLocalNotify(true);
+                      const res = await checkFavoriteUpdatesAndNotify('manual');
+                      setLastNotifyCheckAt(getLocalNotifySummary().lastCheckAt);
+                      setCheckingLocalNotify(false);
+                      if (res.newlyNotified > 0) {
+                        showToast(`已发送 ${res.newlyNotified} 项新版通知`);
+                      } else if (res.permission === 'denied') {
+                        showToast('未获得系统通知权限，请在系统设置开启');
+                      } else if (res.updatableTotal > 0) {
+                        showToast('当前版本已提醒过，不重复通知');
+                      } else {
+                        showToast('收藏应用均已是最新');
+                      }
+                    })();
+                  }}
+                  className="px-2.5 py-1 rounded-full border text-[11px] font-medium disabled:opacity-50"
+                  style={{
+                    backgroundColor: 'var(--nw-surface)',
+                    borderColor: 'var(--nw-border)',
+                    color: 'var(--nw-text)'
+                  }}
+                >
+                  {checkingLocalNotify ? '检查中' : '立即检查'}
+                </button>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={prefs.localUpdateNotifyEnabled !== false}
+                  onClick={() => {
+                    void (async () => {
+                      const nextEnabled = prefs.localUpdateNotifyEnabled === false;
+                      if (nextEnabled) {
+                        const perm = await requestLocalNotifyPermission();
+                        if (perm === 'denied') {
+                          showToast('未获得系统通知权限，可在 iOS 设置中开启');
+                        }
+                      }
+                      const next = savePrefs({ localUpdateNotifyEnabled: nextEnabled });
+                      setPrefs(next);
+                      showToast(nextEnabled ? '已开启本地更新通知' : '已关闭本地更新通知');
+                    })();
+                  }}
+                  className="px-2.5 py-1 rounded-full border text-[11px] font-semibold transition-colors"
+                  style={
+                    prefs.localUpdateNotifyEnabled !== false
+                      ? {
+                          backgroundColor: 'var(--nw-gold)',
+                          color: 'var(--nw-gold-fg)',
+                          borderColor: 'var(--nw-gold)'
+                        }
+                      : {
+                          backgroundColor: 'var(--nw-surface)',
+                          color: 'var(--nw-muted)',
+                          borderColor: 'var(--nw-border)'
+                        }
+                  }
+                >
+                  {prefs.localUpdateNotifyEnabled !== false ? '已开' : '已关'}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         <button
           type="button"
@@ -625,7 +400,34 @@ export default function SettingsPanel() {
         </button>
       </section>
 
-      {/* 4. 标准入口 */}
+      {/* 4. 进阶（私服容器保留完整数据与卡片，收进此入口） */}
+      <section className="nw-card border overflow-hidden text-xs">
+        <div
+          className="px-4 pt-3 pb-1 text-[11px] font-medium"
+          style={{ color: 'var(--nw-muted)' }}
+        >
+          进阶
+        </div>
+        <a
+          href="/selfhost"
+          className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left transition-colors hover:bg-[var(--nw-surface)]"
+        >
+          <span className="inline-flex items-center gap-2.5 min-w-0">
+            <Server size={15} style={{ color: 'var(--nw-gold)' }} className="shrink-0" />
+            <span className="min-w-0">
+              <span className="block font-medium text-sm" style={{ color: 'var(--nw-text)' }}>
+                私服容器
+              </span>
+              <span className="block text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
+                Docker 影音 / 代理 / AI / 存储自建方案
+              </span>
+            </span>
+          </span>
+          <ChevronRight size={14} className="shrink-0" style={{ color: 'var(--nw-muted)' }} />
+        </a>
+      </section>
+
+      {/* 5. 标准入口 */}
       <section
         className="nw-card border divide-y text-xs overflow-hidden"
         style={{ borderColor: 'var(--nw-border)' }}
@@ -665,7 +467,7 @@ export default function SettingsPanel() {
         >
           <span className="inline-flex items-center gap-2 font-medium">
             <Info size={14} style={{ color: 'var(--nw-muted)' }} />
-            <span>关于新世界</span>
+            <span>关于 Polaris</span>
           </span>
           <ChevronRight size={14} style={{ color: 'var(--nw-muted)' }} />
         </button>
@@ -685,6 +487,22 @@ export default function SettingsPanel() {
 
         {safeRepoUrl && (
           <a
+            href={`${safeRepoUrl.replace(/\/+$/, '')}#快速上手`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full px-4 py-3 flex items-center justify-between gap-2"
+            style={{ borderColor: 'var(--nw-border)' }}
+          >
+            <span className="inline-flex items-center gap-2 font-medium">
+              <BookOpen size={14} style={{ color: 'var(--nw-muted)' }} />
+              <span>新手指南（README）</span>
+            </span>
+            <ExternalLink size={13} style={{ color: 'var(--nw-muted)' }} />
+          </a>
+        )}
+
+        {safeRepoUrl && (
+          <a
             href={safeRepoUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -697,7 +515,7 @@ export default function SettingsPanel() {
         )}
       </section>
 
-      {/* 底部版本号（点击检查更新） */}
+      {/* 底部版本号（构建期注入真实版本，点击检查更新） */}
       <div className="pt-2 pb-1 text-center">
         <button
           type="button"
@@ -707,7 +525,7 @@ export default function SettingsPanel() {
           style={{ color: 'var(--nw-muted)' }}
         >
           {checkingUpdate && <RefreshCw size={11} className="animate-spin" />}
-          <span>新世界 v{appVersion}</span>
+          <span>Polaris v{APP_VERSION}</span>
           <span>·</span>
           <span>{checkingUpdate ? '检查中...' : '点击检查更新'}</span>
         </button>
@@ -736,11 +554,7 @@ export default function SettingsPanel() {
               style={{ borderColor: 'var(--nw-border)' }}
             >
               <h3 className="text-sm font-semibold">
-                {activeSubmenu === 'prefs'
-                  ? '偏好设置'
-                  : activeSubmenu === 'telegram'
-                    ? '提醒更新'
-                    : '备份与恢复'}
+                {activeSubmenu === 'prefs' ? '外观与偏好' : '备份与恢复'}
               </h3>
               <button
                 type="button"
@@ -758,7 +572,7 @@ export default function SettingsPanel() {
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <div className="text-sm font-semibold">外观模式</div>
-                    <div style={{ color: 'var(--nw-muted)' }}>支持深色、浅色或跟随系统</div>
+                    <div style={{ color: 'var(--nw-muted)' }}>深浅切换时自动适配北极星图标</div>
                   </div>
                   <div
                     className="inline-flex rounded-full p-0.5 border"
@@ -793,147 +607,6 @@ export default function SettingsPanel() {
                       );
                     })}
                   </div>
-                </div>
-
-                <div
-                  className="pt-3 border-t space-y-2.5"
-                  style={{ borderColor: 'var(--nw-border)' }}
-                >
-                  <div>
-                    <div className="text-sm font-semibold">修改图标</div>
-                    <div style={{ color: 'var(--nw-muted)' }}>切换顶部品牌标识与桌面快捷图标风格</div>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    {(
-                      [
-                        {
-                          id: 'pro',
-                          label: '专业门光',
-                          desc: '苹果极简立方体',
-                          src: '/icons/icon-192.png?v=20'
-                        },
-                        {
-                          id: 'piggy',
-                          label: '一家三口小猪',
-                          desc: '治愈萌系风格',
-                          src: '/icons/themes/piggy-192.png?v=20'
-                        }
-                      ] as const
-                    ).map((opt) => {
-                      const active = (prefs.appIcon || 'pro') === opt.id;
-                      return (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => {
-                            savePrefs({ appIcon: opt.id as AppIconTheme });
-                            showToast(`已切换为「${opt.label}」图标`);
-                          }}
-                          className="flex items-center gap-2.5 p-2.5 rounded-2xl border text-left transition-colors"
-                          style={{
-                            backgroundColor: active ? 'var(--nw-gold-soft)' : 'var(--nw-surface)',
-                            borderColor: active ? 'var(--nw-gold-border)' : 'var(--nw-border)'
-                          }}
-                        >
-                          <img
-                            src={opt.src}
-                            alt={opt.label}
-                            className="w-10 h-10 rounded-xl border object-cover shrink-0"
-                            style={{ borderColor: 'var(--nw-border)' }}
-                          />
-                          <div className="min-w-0">
-                            <div
-                              className="font-semibold truncate"
-                              style={{ color: active ? 'var(--nw-gold)' : 'var(--nw-text)' }}
-                            >
-                              {opt.label}
-                            </div>
-                            <div className="text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
-                              {opt.desc}
-                            </div>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {activeSubmenu === 'telegram' && (
-              <div className="space-y-3 text-xs">
-                <div className="flex items-center justify-between gap-2">
-                  <div>
-                    <div className="text-sm font-semibold">Bot 更新提醒</div>
-                    <div style={{ color: 'var(--nw-muted)' }}>仅推送收藏项目的新版本动态</div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const next = !prefs.botRemindersEnabled;
-                      savePrefs({ botRemindersEnabled: next });
-                      showToast(next ? '已标记为已绑定（需配合 Bot Token 推送）' : '已切换为未绑定');
-                    }}
-                    className="shrink-0 px-2.5 py-1 rounded-full border transition-colors"
-                    style={
-                      prefs.botRemindersEnabled
-                        ? {
-                            backgroundColor: 'var(--nw-gold-soft)',
-                            borderColor: 'var(--nw-gold-border)',
-                            color: 'var(--nw-gold)',
-                            fontWeight: 600
-                          }
-                        : {
-                            backgroundColor: 'var(--nw-surface)',
-                            borderColor: 'var(--nw-border)',
-                            color: 'var(--nw-muted)'
-                          }
-                    }
-                  >
-                    {prefs.botRemindersEnabled ? '已绑定' : '未绑定'}
-                  </button>
-                </div>
-
-                <div className="flex items-center justify-between gap-2">
-                  <code
-                    className="flex-1 min-w-0 truncate px-2.5 py-1.5 rounded-xl border font-mono"
-                    style={{
-                      backgroundColor: 'var(--nw-bg)',
-                      borderColor: 'var(--nw-border)',
-                      color: 'var(--nw-muted)'
-                    }}
-                  >
-                    {bindCommand}
-                  </code>
-                  <button
-                    type="button"
-                    onClick={() => void copyText(bindCommand, '已复制绑定指令')}
-                    className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border font-medium"
-                    style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-text)' }}
-                  >
-                    <Copy size={12} />
-                    <span>复制指令</span>
-                  </button>
-                </div>
-
-                <div className="flex items-center justify-between gap-2" style={{ color: 'var(--nw-muted)' }}>
-                  <span>
-                    {safeBotUrl
-                      ? `已配置订阅 Bot：@${botHandle}`
-                      : siteConfig?.telegramBotNote || '待站长接入 Bot Token 后启用'}
-                  </span>
-                  {safeBotUrl && (
-                    <a
-                      href={safeBotUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="shrink-0 inline-flex items-center gap-1 underline underline-offset-4"
-                      style={{ color: 'var(--nw-text)' }}
-                    >
-                      <span>打开 Bot</span>
-                      <ExternalLink size={11} />
-                    </a>
-                  )}
                 </div>
               </div>
             )}
@@ -1009,20 +682,9 @@ export default function SettingsPanel() {
         <Suspense fallback={null}>
           <InfoLegalModal
             mode={infoModal}
-            appVersion={appVersion}
+            appVersion={APP_VERSION}
             siteConfig={siteConfig}
             onClose={() => setInfoModal(null)}
-          />
-        </Suspense>
-      )}
-
-      {onboardingFlow && (
-        <Suspense fallback={null}>
-          <OnboardingModal
-            flow={onboardingFlow}
-            siteConfig={siteConfig}
-            onFinish={() => setOnboardingFlow(null)}
-            onSkip={() => setOnboardingFlow(null)}
           />
         </Suspense>
       )}

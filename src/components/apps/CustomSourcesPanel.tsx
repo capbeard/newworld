@@ -1,15 +1,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertTriangle,
   Check,
   ChevronDown,
   ChevronUp,
   Copy,
   Package,
   Plus,
-  Trash2
+  Trash2,
+  X
 } from 'lucide-react';
 import { fetchAndParseAltSource } from '@/lib/altsource';
+import type { ShareImportPayload } from '@/lib/native';
 import { addCustomSource, removeCustomSource } from '@/lib/storage';
+import { isSafeHttpsUrl, sanitizeHttpsUrl } from '@/lib/url';
 import type {
   AppEntry,
   CustomSource,
@@ -33,6 +37,8 @@ interface Props {
   siteConfig: SiteConfig | null;
   customSources: CustomSource[];
   favorites: FavoriteRecord[];
+  pendingImport?: ShareImportPayload | null;
+  onClearPendingImport?: () => void;
   onToggleFavorite: (e: React.MouseEvent, app: AppEntry) => void;
   onCopy: (text: string, msg: string) => void;
   onToast: (msg: string) => void;
@@ -44,6 +50,8 @@ export default function CustomSourcesPanel({
   siteConfig,
   customSources,
   favorites,
+  pendingImport,
+  onClearPendingImport,
   onToggleFavorite,
   onCopy,
   onToast
@@ -55,6 +63,14 @@ export default function CustomSourcesPanel({
   const [sourceInput, setSourceInput] = useState('');
   const [sourceError, setSourceError] = useState<string | null>(null);
   const [addingSource, setAddingSource] = useState(false);
+  const [importPreview, setImportPreview] = useState<{
+    loading: boolean;
+    url?: string;
+    sourceName?: string;
+    apps?: AppEntry[];
+    errorMsg?: string;
+    duplicate?: boolean;
+  } | null>(null);
   const autoLoadedIdsRef = useRef<Set<string>>(new Set());
 
   const presetList = useMemo(() => {
@@ -104,6 +120,103 @@ export default function CustomSourcesPanel({
       void loadCustomJsonSource(src);
     }
   }, [customSources, loadCustomJsonSource]);
+
+  useEffect(() => {
+    if (!pendingImport) return;
+    if (pendingImport.error) {
+      setImportPreview({ loading: false, errorMsg: pendingImport.error });
+      return;
+    }
+    const rawUrl = (pendingImport.url || '').trim();
+    if (!rawUrl) {
+      setImportPreview({ loading: false, errorMsg: '未检测到有效的软件源链接。' });
+      return;
+    }
+    if (!isSafeHttpsUrl(rawUrl)) {
+      setImportPreview({
+        loading: false,
+        url: rawUrl,
+        errorMsg: '仅支持导入 https:// 开头的安全软件源链接。'
+      });
+      return;
+    }
+    try {
+      const host = new URL(rawUrl).hostname.toLowerCase();
+      if (host === 't.me' || host === 'telegram.me' || host === 'telegram.dog') {
+        setImportPreview({
+          loading: false,
+          url: rawUrl,
+          errorMsg: '不支持导入 Telegram 频道链接，请分享 JSON 软件源地址。'
+        });
+        return;
+      }
+    } catch {
+      setImportPreview({ loading: false, url: rawUrl, errorMsg: '链接格式无效，请检查后重试。' });
+      return;
+    }
+
+    let cancelled = false;
+    const isDup = existingSourceUrls.has(rawUrl);
+    setImportPreview({ loading: true, url: rawUrl, duplicate: isDup });
+    void fetchAndParseAltSource(rawUrl, platform).then((parsed) => {
+      if (cancelled) return;
+      if (parsed.ok) {
+        setImportPreview({
+          loading: false,
+          url: rawUrl,
+          sourceName: parsed.sourceName,
+          apps: parsed.apps,
+          duplicate: isDup
+        });
+      } else {
+        setImportPreview({
+          loading: false,
+          url: rawUrl,
+          errorMsg: parsed.message,
+          duplicate: isDup
+        });
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [pendingImport, platform, existingSourceUrls]);
+
+  const closeImportPreview = () => {
+    setImportPreview(null);
+    onClearPendingImport?.();
+  };
+
+  const handleConfirmImportSource = () => {
+    if (!importPreview || !importPreview.url || !importPreview.apps || importPreview.apps.length === 0) {
+      return;
+    }
+    if (importPreview.duplicate) {
+      onToast('该软件源已在自定义源列表中');
+      closeImportPreview();
+      return;
+    }
+    const res = addCustomSource(importPreview.url, {
+      name: importPreview.sourceName,
+      platform
+    });
+    if (!res.ok) {
+      setImportPreview((prev) => (prev ? { ...prev, errorMsg: res.error } : prev));
+      return;
+    }
+    autoLoadedIdsRef.current.add(res.source.id);
+    setSourceStates((prev) => ({
+      ...prev,
+      [res.source.id]: {
+        loading: false,
+        expanded: true,
+        sourceName: importPreview.sourceName,
+        apps: importPreview.apps
+      }
+    }));
+    onToast(`已加入「${importPreview.sourceName || res.source.name}」（${importPreview.apps.length} 款应用）`);
+    closeImportPreview();
+  };
 
   const handleAddCheckedPresets = async () => {
     const checked = presetList.filter(
@@ -276,7 +389,7 @@ export default function CustomSourcesPanel({
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold">添加社区源（JSON）</span>
                 <span className="text-[11px]" style={{ color: 'var(--nw-muted)' }}>
-                  {platform === 'android' ? 'F-Droid / 新世界 JSON' : 'AltSource / 新世界 JSON'}
+                  {platform === 'android' ? 'F-Droid / Polaris JSON' : 'AltSource / Polaris JSON'}
                 </span>
               </div>
 
@@ -477,6 +590,180 @@ export default function CustomSourcesPanel({
         </div>
       )}
 
+      {importPreview && (
+        <div
+          className="fixed inset-0 z-50 bg-black/70 flex items-end sm:items-center justify-center p-0 sm:p-4"
+          onClick={closeImportPreview}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="导入软件源预览"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[480px] max-h-[84dvh] nw-sheet sm:rounded-[24px] border p-4 pt-3 flex flex-col gap-3 overflow-hidden"
+            style={{
+              color: 'var(--nw-text)',
+              paddingBottom: 'calc(1.1rem + env(safe-area-inset-bottom))'
+            }}
+          >
+            <div className="nw-sheet-handle sm:hidden" />
+            <div
+              className="flex items-center justify-between gap-2 pb-2 border-b"
+              style={{ borderColor: 'var(--nw-border)' }}
+            >
+              <div className="min-w-0">
+                <h3 className="text-sm font-semibold truncate">导入软件源预览</h3>
+                {importPreview.url && (
+                  <p className="text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
+                    {importPreview.url}
+                  </p>
+                )}
+              </div>
+              <button
+                type="button"
+                aria-label="关闭预览"
+                onClick={closeImportPreview}
+                className="shrink-0 p-1.5 rounded-full"
+                style={{ backgroundColor: 'var(--nw-pill)', color: 'var(--nw-muted)' }}
+              >
+                <X size={14} />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto space-y-2.5 text-xs">
+              {importPreview.loading && (
+                <div className="py-6 text-center space-y-2" style={{ color: 'var(--nw-muted)' }}>
+                  <p>正在解析软件源并读取应用预览...</p>
+                </div>
+              )}
+
+              {!importPreview.loading && importPreview.errorMsg && (
+                <div
+                  className="p-3 rounded-xl border flex items-start gap-2"
+                  style={{
+                    backgroundColor: 'var(--nw-surface)',
+                    borderColor: 'var(--nw-border)',
+                    color: 'var(--nw-muted)'
+                  }}
+                >
+                  <AlertTriangle size={14} className="shrink-0 mt-0.5" style={{ color: '#f87171' }} />
+                  <div className="space-y-1.5 min-w-0">
+                    <div className="font-semibold" style={{ color: 'var(--nw-text)' }}>
+                      未能导入此软件源
+                    </div>
+                    <p className="leading-relaxed break-words">{importPreview.errorMsg}</p>
+                    <p className="text-[11px]">未修改当前自定义源列表，不会写入坏数据。</p>
+                  </div>
+                </div>
+              )}
+
+              {!importPreview.loading && !importPreview.errorMsg && importPreview.apps && (
+                <>
+                  <div
+                    className="px-3 py-2 rounded-xl border flex items-center justify-between gap-2"
+                    style={{
+                      backgroundColor: 'var(--nw-surface)',
+                      borderColor: 'var(--nw-border)'
+                    }}
+                  >
+                    <span className="font-semibold truncate">
+                      {importPreview.sourceName || '未命名软件源'}
+                    </span>
+                    <span className="shrink-0 nw-num" style={{ color: 'var(--nw-gold)' }}>
+                      共 {importPreview.apps.length} 款
+                    </span>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    {importPreview.apps.slice(0, 6).map((previewApp) => {
+                      const icon = sanitizeHttpsUrl(previewApp.iconUrl);
+                      const ver = previewApp.latestVersion || previewApp.channels[0]?.version;
+                      return (
+                        <div
+                          key={previewApp.canonicalId}
+                          className="p-2.5 rounded-xl border flex items-center gap-2.5"
+                          style={{
+                            backgroundColor: 'var(--nw-surface)',
+                            borderColor: 'var(--nw-border)'
+                          }}
+                        >
+                          {icon ? (
+                            <img
+                              src={icon}
+                              alt={previewApp.name}
+                              loading="lazy"
+                              referrerPolicy="no-referrer"
+                              className="w-8 h-8 rounded-lg object-cover shrink-0 border"
+                              style={{ borderColor: 'var(--nw-border)' }}
+                            />
+                          ) : (
+                            <div
+                              className="w-8 h-8 rounded-lg border flex items-center justify-center font-bold shrink-0"
+                              style={{ borderColor: 'var(--nw-border)' }}
+                            >
+                              {previewApp.name.slice(0, 1).toUpperCase()}
+                            </div>
+                          )}
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5">
+                              <span className="font-medium truncate">{previewApp.name}</span>
+                              {ver && (
+                                <span className="shrink-0 text-[10px] nw-num" style={{ color: 'var(--nw-muted)' }}>
+                                  {/^v/i.test(ver) ? ver : `v${ver}`}
+                                </span>
+                              )}
+                            </div>
+                            <p className="text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
+                              {previewApp.summary}
+                            </p>
+                          </div>
+                        </div>
+                      );
+                    })}
+                    {importPreview.apps.length > 6 && (
+                      <p className="text-center text-[11px]" style={{ color: 'var(--nw-muted)' }}>
+                        仅预览前 6 款，确认加入后可查看全部 {importPreview.apps.length} 款
+                      </p>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
+
+            <div
+              className="pt-2 border-t flex items-center justify-end gap-2 text-xs"
+              style={{ borderColor: 'var(--nw-border)' }}
+            >
+              <button
+                type="button"
+                onClick={closeImportPreview}
+                className="px-3.5 py-2 rounded-xl border font-medium"
+                style={{
+                  backgroundColor: 'var(--nw-surface)',
+                  borderColor: 'var(--nw-border)',
+                  color: 'var(--nw-text)'
+                }}
+              >
+                {importPreview.errorMsg ? '知道了' : '取消'}
+              </button>
+              {!importPreview.loading && !importPreview.errorMsg && importPreview.apps && (
+                <button
+                  type="button"
+                  disabled={importPreview.duplicate}
+                  onClick={handleConfirmImportSource}
+                  className="px-4 py-2 rounded-xl font-semibold disabled:opacity-50"
+                  style={{
+                    backgroundColor: 'var(--nw-gold)',
+                    color: 'var(--nw-gold-fg)'
+                  }}
+                >
+                  {importPreview.duplicate ? '已添加' : '确认加入自定义源'}
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
