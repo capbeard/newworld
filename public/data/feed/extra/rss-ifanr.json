@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T09:56:35.459Z",
+  "generatedAt": "2026-12-24T02:36:57.394Z",
   "version": 3,
-  "updatedAt": "2026-12-23T21:59:17.392Z",
+  "updatedAt": "2026-12-24T02:36:57.394Z",
   "sourceId": "rss-ifanr",
   "items": [
     {
@@ -327,25 +327,6 @@
       "sourceType": "rss",
       "popularityScore": 780,
       "publishedAt": "2026-12-22T00:20:46.000Z"
-    },
-    {
-      "id": "rss-rss-ifanr-33b37323896c",
-      "category": "news",
-      "sourceId": "rss-ifanr",
-      "rank": 18,
-      "title": "Claude 5.6 深夜登场：能力越来越强，禁区越来越多",
-      "summary": "卓绝智慧，禁止使用 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-      "sources": [
-        {
-          "id": "rss-ifanr",
-          "name": "爱范儿",
-          "url": "https://www.ifanr.com/1703387?utm_source=rss&utm_medium=rss&utm_campaign"
-        }
-      ],
-      "sourceAvatar": "/icons/sources/ifanr.png",
-      "sourceType": "rss",
-      "popularityScore": 720,
-      "publishedAt": "2026-12-21T23:01:10.000Z"
     }
   ]
 }

@@ -1,30 +1,30 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T09:56:35.459Z",
+  "generatedAt": "2026-12-24T02:36:57.394Z",
   "version": 3,
-  "updatedAt": "2026-12-23T21:59:17.392Z",
+  "updatedAt": "2026-12-24T02:36:57.394Z",
   "sourceId": "src-v2ex-hot",
   "items": [
     {
-      "id": "v2ex-hot-1266813",
+      "id": "v2ex-hot-1266945",
       "category": "news",
       "sourceId": "src-v2ex-hot",
       "rank": 1,
-      "title": "你们真的分得清 ai 的强弱吗?",
-      "summary": "每天都有\"发现 xxxx 降智了\",\"xxxx 不如 xxx\"之类的对比言论.内容说得有理有据有模有样,一副看透底层,尽在掌握的样子. 我想起一句话:\"以绝大多数人的努力程度还不到拼天赋的地步\". 对应现在这种场景就是:\"以绝大多数人干的活",
-      "detail": "每天都有\"发现 xxxx 降智了\",\"xxxx 不如 xxx\"之类的对比言论.内容说得有理有据有模有样,一副看透底层,尽在掌握的样子. 我想起一句话:\"以绝大多数人的努力程度还不到拼天赋的地步\". 对应现在这种场景就是:\"以绝大多数人干的活,还不到拼 ai 的地步\" 我自己买的 cursor,主要用 Grok 4.7. 公司发的是 codebuddy 和 qoder,主要用 ds4.1 flash. 其他的什么杂七杂八的 GLM,Qwen 之类,用下来真感受不到差距. 我是觉得网上的评分比个人主观评价有说服力得多. 难道 80 分能写的代码,60 分就写不了吗?",
+      "title": "两个月前还在劝大家别换车，昨天老婆给我换了辆 SU7",
+      "summary": "前情提要：[考虑再三，我发现，不换车最省钱](https://www.v2ex.com/t/1248672) 本来我是计划 all in QQQ，骑电动车上下班，能省就省，早日实现财富自由。 由于油价太高，我的老宝马基本上不开。结果就是老婆",
+      "detail": "前情提要：[考虑再三，我发现，不换车最省钱](https://www.v2ex.com/t/1248672) 本来我是计划 all in QQQ，骑电动车上下班，能省就省，早日实现财富自由。 由于油价太高，我的老宝马基本上不开。结果就是老婆整天坐着我的电动车，风里来，雨里去。 最近这边下了场雪，一早上摔了两跤，晚上跟老婆说了这件事。 第二天她就约好了上门试驾，说我每次经过小米都要跟她念叨 SU7，干脆直接帮我做主买了。 当时敷衍着说了 OK，晚上回家又默默算了下经济账，感觉怎么都不划算。结果引起老婆暴怒，为了平息怒火，我只好妥协。 最终方案是老宝马尽快出掉，剩下的钱她来 cover，车写我的名字。 昨天试驾完，当场下定。 夜里我难过得睡不着，感觉自己离财富自由又远了一步。 老婆开导我到凌晨 3 点： 1. 钱可以买来很多东西，但买不回青春。 2. 她也想做个好看的发型，穿着美美的裙子跟我出去玩，而不是戴着头盔、穿着骑行服，陪我风吹日晒。 3. 有次在地库，我给她看别人的自动泊车。她当时就在想，我们也应该拥有。 好像有点道理，财富自由的目的，就是为了更好的生活质量。 不能为了将来的幸福，把现在的幸福也省掉了。 现在已经释然了，坐等下周提车，度日如年。 ![图片](https://i.ibb.co/W4GdQMcq/4d62c14dfe64a5c77126d5855eb76d2b.jpg)",
       "sources": [
         {
           "id": "src-v2ex-hot",
           "name": "V2EX 技术社区",
-          "url": "https://www.v2ex.com/t/1266813"
+          "url": "https://www.v2ex.com/t/1266945"
         }
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "198 评",
-      "popularityScore": 5350,
-      "publishedAt": "2026-12-23T00:31:28.000Z"
+      "heatLabel": "187 评",
+      "popularityScore": 5075,
+      "publishedAt": "2026-12-23T06:06:33.000Z"
     },
     {
       "id": "v2ex-hot-1266877",
@@ -43,9 +43,29 @@
       ],
       "sourceAvatar": "/icons/sources/v2ex.png",
       "sourceType": "hotrank",
-      "heatLabel": "101 评",
-      "popularityScore": 2925,
+      "heatLabel": "104 评",
+      "popularityScore": 3000,
       "publishedAt": "2026-12-23T02:56:05.000Z"
+    },
+    {
+      "id": "v2ex-hot-1266922",
+      "category": "news",
+      "sourceId": "src-v2ex-hot",
+      "rank": 3,
+      "title": "感觉软件快到头了，有开始搞硬件的吗？",
+      "summary": "想问问已经在搞的各位： - 软件转硬件大概有个什么 Roadmap？ - 画图、打板、调试平时都用什么工具？",
+      "sources": [
+        {
+          "id": "src-v2ex-hot",
+          "name": "V2EX 技术社区",
+          "url": "https://www.v2ex.com/t/1266922"
+        }
+      ],
+      "sourceAvatar": "/icons/sources/v2ex.png",
+      "sourceType": "hotrank",
+      "heatLabel": "57 评",
+      "popularityScore": 1825,
+      "publishedAt": "2026-12-23T04:34:02.000Z"
     }
   ]
 }

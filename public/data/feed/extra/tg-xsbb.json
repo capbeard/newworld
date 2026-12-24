@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T09:56:35.459Z",
+  "generatedAt": "2026-12-24T02:36:57.394Z",
   "version": 3,
-  "updatedAt": "2026-12-23T21:59:17.392Z",
+  "updatedAt": "2026-12-24T02:36:57.394Z",
   "sourceId": "tg-xsbb",
   "items": [
     {
@@ -106,11 +106,33 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/cvU1HoH0UEFWJYLg0WObUBlA2_DHmTv09iqyzpV0ceBWJRuFZOK8o6WBy3-bd4O9txbKOWtuO44_I1OqSn6evUGTRqWm8caKuIinsxVTZ16tE9dA1yH4zxGZBjzX5TUBNYpVykIBURC1eddB90kz-DrZMmDaeQczQnyu93ZXnf_DgTF9_Fm2A1vNwHsFHBJEV-aefbdct1n0ZzN9XpuAgTq4vBUiG1_ZQ_gowyFqvBMqJ2tzrCgreT9jS4xnQXvmkT7WTN1g3UdRwoRsAkMmjXoed95-6AKlFwGkopAqWUifQEJDehPM6NVv4WctMbzv9MeGWmEJuzkNFiCmD0PyzQ.jpg",
       "sourceType": "telegram",
-      "views": 6870,
+      "views": 6900,
       "heatLabel": "6.9K",
-      "popularityScore": 6870,
+      "popularityScore": 6900,
       "publishedAt": "2026-12-21T02:29:43+00:00",
       "rank": 5
+    },
+    {
+      "id": "tg-me888888888888-10541",
+      "category": "news",
+      "sourceId": "tg-xsbb",
+      "title": "AI 真是妙 最近试着用顶级模型（重点）给代理 App 写配置文件，效果出乎意料地好",
+      "summary": "比如 Claude Opus 5.5，配合 Antigravity 里的 Carbon 或 Neon，让它们先读一遍APP最近的报错日志，再把几个软件的配置文件尽量统一、趋同。 我的做法是：先让 Antigravity 改一遍，但不要动现在正在用的配置，在同目录下新建一份，结合日",
+      "detail": "比如 Claude Opus 5.5，配合 Antigravity 里的 Carbon 或 Neon，让它们先读一遍APP最近的报错日志，再把几个软件的配置文件尽量统一、趋同。 我的做法是：先让 Antigravity 改一遍，但不要动现在正在用的配置，在同目录下新建一份，结合日志里的问题给出优化建议。改完再让 Opus 5.5 审阅一遍，基本上就不会有什么大问题了。 记得让 AI 附一份修改对照：改了哪里、…",
+      "sources": [
+        {
+          "id": "tg-xsbb",
+          "name": "小声逼逼",
+          "url": "https://t.me/me888888888888/10541"
+        }
+      ],
+      "sourceAvatar": "https://cdn5.telesco.pe/file/cvU1HoH0UEFWJYLg0WObUBlA2_DHmTv09iqyzpV0ceBWJRuFZOK8o6WBy3-bd4O9txbKOWtuO44_I1OqSn6evUGTRqWm8caKuIinsxVTZ16tE9dA1yH4zxGZBjzX5TUBNYpVykIBURC1eddB90kz-DrZMmDaeQczQnyu93ZXnf_DgTF9_Fm2A1vNwHsFHBJEV-aefbdct1n0ZzN9XpuAgTq4vBUiG1_ZQ_gowyFqvBMqJ2tzrCgreT9jS4xnQXvmkT7WTN1g3UdRwoRsAkMmjXoed95-6AKlFwGkopAqWUifQEJDehPM6NVv4WctMbzv9MeGWmEJuzkNFiCmD0PyzQ.jpg",
+      "sourceType": "telegram",
+      "views": 6500,
+      "heatLabel": "6.5K",
+      "popularityScore": 6500,
+      "publishedAt": "2026-12-21T13:37:09+00:00",
+      "rank": 6
     },
     {
       "id": "tg-me888888888888-10516",
@@ -132,28 +154,6 @@
       "heatLabel": "6.5K",
       "popularityScore": 6480,
       "publishedAt": "2026-12-19T08:04:33+00:00",
-      "rank": 6
-    },
-    {
-      "id": "tg-me888888888888-10541",
-      "category": "news",
-      "sourceId": "tg-xsbb",
-      "title": "AI 真是妙 最近试着用顶级模型（重点）给代理 App 写配置文件，效果出乎意料地好",
-      "summary": "比如 Claude Opus 5.5，配合 Antigravity 里的 Carbon 或 Neon，让它们先读一遍APP最近的报错日志，再把几个软件的配置文件尽量统一、趋同。 我的做法是：先让 Antigravity 改一遍，但不要动现在正在用的配置，在同目录下新建一份，结合日",
-      "detail": "比如 Claude Opus 5.5，配合 Antigravity 里的 Carbon 或 Neon，让它们先读一遍APP最近的报错日志，再把几个软件的配置文件尽量统一、趋同。 我的做法是：先让 Antigravity 改一遍，但不要动现在正在用的配置，在同目录下新建一份，结合日志里的问题给出优化建议。改完再让 Opus 5.5 审阅一遍，基本上就不会有什么大问题了。 记得让 AI 附一份修改对照：改了哪里、…",
-      "sources": [
-        {
-          "id": "tg-xsbb",
-          "name": "小声逼逼",
-          "url": "https://t.me/me888888888888/10541"
-        }
-      ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cvU1HoH0UEFWJYLg0WObUBlA2_DHmTv09iqyzpV0ceBWJRuFZOK8o6WBy3-bd4O9txbKOWtuO44_I1OqSn6evUGTRqWm8caKuIinsxVTZ16tE9dA1yH4zxGZBjzX5TUBNYpVykIBURC1eddB90kz-DrZMmDaeQczQnyu93ZXnf_DgTF9_Fm2A1vNwHsFHBJEV-aefbdct1n0ZzN9XpuAgTq4vBUiG1_ZQ_gowyFqvBMqJ2tzrCgreT9jS4xnQXvmkT7WTN1g3UdRwoRsAkMmjXoed95-6AKlFwGkopAqWUifQEJDehPM6NVv4WctMbzv9MeGWmEJuzkNFiCmD0PyzQ.jpg",
-      "sourceType": "telegram",
-      "views": 6450,
-      "heatLabel": "6.5K",
-      "popularityScore": 6450,
-      "publishedAt": "2026-12-21T13:37:09+00:00",
       "rank": 7
     },
     {
@@ -171,9 +171,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/cvU1HoH0UEFWJYLg0WObUBlA2_DHmTv09iqyzpV0ceBWJRuFZOK8o6WBy3-bd4O9txbKOWtuO44_I1OqSn6evUGTRqWm8caKuIinsxVTZ16tE9dA1yH4zxGZBjzX5TUBNYpVykIBURC1eddB90kz-DrZMmDaeQczQnyu93ZXnf_DgTF9_Fm2A1vNwHsFHBJEV-aefbdct1n0ZzN9XpuAgTq4vBUiG1_ZQ_gowyFqvBMqJ2tzrCgreT9jS4xnQXvmkT7WTN1g3UdRwoRsAkMmjXoed95-6AKlFwGkopAqWUifQEJDehPM6NVv4WctMbzv9MeGWmEJuzkNFiCmD0PyzQ.jpg",
       "sourceType": "telegram",
-      "views": 5840,
-      "heatLabel": "5.8K",
-      "popularityScore": 5840,
+      "views": 5920,
+      "heatLabel": "5.9K",
+      "popularityScore": 5920,
       "publishedAt": "2026-12-22T09:10:10+00:00",
       "rank": 8
     },
@@ -193,9 +193,9 @@
       ],
       "sourceAvatar": "https://cdn5.telesco.pe/file/cvU1HoH0UEFWJYLg0WObUBlA2_DHmTv09iqyzpV0ceBWJRuFZOK8o6WBy3-bd4O9txbKOWtuO44_I1OqSn6evUGTRqWm8caKuIinsxVTZ16tE9dA1yH4zxGZBjzX5TUBNYpVykIBURC1eddB90kz-DrZMmDaeQczQnyu93ZXnf_DgTF9_Fm2A1vNwHsFHBJEV-aefbdct1n0ZzN9XpuAgTq4vBUiG1_ZQ_gowyFqvBMqJ2tzrCgreT9jS4xnQXvmkT7WTN1g3UdRwoRsAkMmjXoed95-6AKlFwGkopAqWUifQEJDehPM6NVv4WctMbzv9MeGWmEJuzkNFiCmD0PyzQ.jpg",
       "sourceType": "telegram",
-      "views": 5750,
+      "views": 5840,
       "heatLabel": "5.8K",
-      "popularityScore": 5750,
+      "popularityScore": 5840,
       "publishedAt": "2026-12-22T11:00:08+00:00",
       "rank": 9
     }
