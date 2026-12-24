@@ -325,7 +325,7 @@ export default function SelfhostHub(_props: Props) {
 
       {/* 吸顶横向分类标签栏（热门容器 + 6 分类单行平铺） */}
       <div
-        className="nw-glass sticky top-0 z-20 -mx-4 px-4 py-2.5 border-b"
+        className="nw-glass sticky top-[env(safe-area-inset-top)] z-20 -mx-4 px-4 py-2.5 border-b"
         style={{ borderColor: 'var(--nw-border)' }}
       >
         <div ref={tabBarRef} className="flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">

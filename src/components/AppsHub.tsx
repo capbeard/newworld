@@ -410,7 +410,7 @@ export default function AppsHub() {
 
       {/* 吸顶横向标签栏（高星热门 / 我的软件源） */}
       <div
-        className="nw-glass sticky top-0 z-20 -mx-4 px-4 py-2.5 border-b flex items-center gap-2"
+        className="nw-glass sticky top-[env(safe-area-inset-top)] z-20 -mx-4 px-4 py-2.5 border-b flex items-center gap-2"
         style={{ borderColor: 'var(--nw-border)' }}
       >
         <div ref={primaryTabBarRef} className="flex-1 flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">

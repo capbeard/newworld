@@ -7,7 +7,7 @@ import {
 } from './lib.mjs';
 
 const REQUEST_HEADERS = {
-  'User-Agent': 'NewWorldLinkChecker/1.3 (+https://github.com/capbeard/newworld)',
+  'User-Agent': 'PolarisLinkChecker/1.3 (+https://github.com/capbeard/polaris)',
   Accept: '*/*'
 };
 

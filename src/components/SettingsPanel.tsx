@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import {
+  BookOpen,
   ChevronRight,
-  Compass,
   Download,
   ExternalLink,
   Gauge,
@@ -14,7 +14,6 @@ import {
   Upload,
   X
 } from 'lucide-react';
-import type { OnboardingFlow } from './OnboardingModal';
 import { fetchJsonWithTimeout, fetchSiteConfig } from '@/lib/data';
 import {
   checkFavoriteUpdatesAndNotify,
@@ -50,7 +49,6 @@ const ImportBackupModal = lazy(() =>
 const InfoLegalModal = lazy(() =>
   import('./me/MeModals').then((m) => ({ default: m.InfoLegalModal }))
 );
-const OnboardingModal = lazy(() => import('./OnboardingModal'));
 
 type SubmenuKey = 'prefs' | 'backup' | null;
 
@@ -60,17 +58,10 @@ const THEME_LABELS: Record<ThemeMode, string> = {
   system: '跟随系统'
 };
 
-const ONBOARDING_BUTTONS: Array<{ flow: OnboardingFlow; label: string }> = [
-  { flow: 'appsIos', label: 'iOS 怎么装' },
-  { flow: 'appsAndroid', label: '安卓怎么装' },
-  { flow: 'selfhost', label: '私服入门' }
-];
-
 export default function SettingsPanel() {
   const [siteConfig, setSiteConfig] = useState<SiteConfig | null>(null);
   const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
   const [activeSubmenu, setActiveSubmenu] = useState<SubmenuKey>(null);
-  const [onboardingFlow, setOnboardingFlow] = useState<OnboardingFlow | null>(null);
 
   const [exportModalJson, setExportModalJson] = useState<string | null>(null);
   const [importModalOpen, setImportModalOpen] = useState(false);
@@ -290,38 +281,7 @@ export default function SettingsPanel() {
         </div>
       </section>
 
-      {/* 2. 使用说明（站内弹窗，绝不自动强弹） */}
-      <section className="nw-card border p-4 space-y-2.5 text-xs">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-sm font-semibold">
-            <Compass size={15} style={{ color: 'var(--nw-gold)' }} />
-            <span>使用说明</span>
-          </div>
-          <span className="text-[11px]" style={{ color: 'var(--nw-muted)' }}>
-            按需查看
-          </span>
-        </div>
-
-        <div className="grid grid-cols-3 gap-2">
-          {ONBOARDING_BUTTONS.map((btn) => (
-            <button
-              key={btn.flow}
-              type="button"
-              onClick={() => setOnboardingFlow(btn.flow)}
-              className="px-2 py-2.5 rounded-xl border flex items-center justify-center font-semibold transition-colors hover:opacity-90"
-              style={{
-                backgroundColor: 'var(--nw-surface)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-text)'
-              }}
-            >
-              <span className="truncate">{btn.label}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      {/* 3. 核心设置：偏好 / 原生本地通知 / 备份 */}
+      {/* 2. 核心设置：偏好 / 原生本地通知 / 备份 */}
       <section
         className="nw-card border divide-y text-xs overflow-hidden"
         style={{ borderColor: 'var(--nw-border)' }}
@@ -527,6 +487,22 @@ export default function SettingsPanel() {
 
         {safeRepoUrl && (
           <a
+            href={`${safeRepoUrl.replace(/\/+$/, '')}#快速上手`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full px-4 py-3 flex items-center justify-between gap-2"
+            style={{ borderColor: 'var(--nw-border)' }}
+          >
+            <span className="inline-flex items-center gap-2 font-medium">
+              <BookOpen size={14} style={{ color: 'var(--nw-muted)' }} />
+              <span>新手指南（README）</span>
+            </span>
+            <ExternalLink size={13} style={{ color: 'var(--nw-muted)' }} />
+          </a>
+        )}
+
+        {safeRepoUrl && (
+          <a
             href={safeRepoUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -709,17 +685,6 @@ export default function SettingsPanel() {
             appVersion={APP_VERSION}
             siteConfig={siteConfig}
             onClose={() => setInfoModal(null)}
-          />
-        </Suspense>
-      )}
-
-      {onboardingFlow && (
-        <Suspense fallback={null}>
-          <OnboardingModal
-            flow={onboardingFlow}
-            siteConfig={siteConfig}
-            onFinish={() => setOnboardingFlow(null)}
-            onSkip={() => setOnboardingFlow(null)}
           />
         </Suspense>
       )}

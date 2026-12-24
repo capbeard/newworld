@@ -1,32 +1,24 @@
 # STATE — Polaris（原新世界）当前状态
 
-更新：2026-12-23 22:20 +07（Antigravity · **Polaris v0.2.0 改版**：品牌/双版图标/四底栏/设置精简/转签名长按切换/发现直达，分支 `feat/ipa-mvp`）
+更新：2026-12-24 08:40 +07（Antigravity · **Polaris v0.2.1**：仓库更名 `capbeard/polaris`、新手指南迁 README、移除顶部品牌栏、新增顶部状态栏防透遮罩，分支 `feat/ipa-mvp`）
 
-- 线上 PWA（不受影响）：https://newworld.finn199502.workers.dev（`main` 分支 `v4.3.0`；`ENABLE_PIPELINE=true` 定时管线已开启）
-- 开发分支：`feat/ipa-mvp`（基于 `main` `28085ea`）
+- 仓库地址：https://github.com/capbeard/polaris（原 `capbeard/newworld`，已改名）
+- 线上 PWA（不受影响）：https://newworld.finn199502.workers.dev（`main` 分支；`ENABLE_PIPELINE=true` 定时管线已开启）
+- 开发分支：`feat/ipa-mvp`（已合入 `origin/main` `d6fa975` 管线数据，合并提交 `611480d`）
 - **历史 Release**：
-  - `ipa-v0.1.0`（保留不覆盖）：https://github.com/capbeard/newworld/releases/tag/ipa-v0.1.0（`3,241,074` 字节，SHA-256 `b3689b1c3e6543133066dfa6ed6c3cefe90f7715f215da328978d81dbbe7205d`）
-  - `ipa-v0.1.1`（路由修复提交 `9f5a1f0`，此前 run `51342301989` 因托管池无机器取消；本轮修复已完整合入 `ipa-v0.2.0`）
-- **Polaris v0.2.0 改版清单（6 项全部落地）**：
-  1. **品牌升级 Polaris**：显示名、PWA manifest、全站页面标题、分享扩展与关于弹窗全部改为 `Polaris`，口号「跟着北极星，找好应用」；仓库名、频道、Bundle ID（`app.newworld.ios`）、URL Scheme（`newworld://`）与本地存储键（`nw:*`）保留不动，确保已有链接与备份完全兼容。
-  2. **北极星浅色/深色双版图标**：由站长定稿 `polaris-light.jpg` / `polaris-dark.jpg` 生成不透明 24 位 RGB PNG（白底版星形色阶适度加深不改星形）：
-     - iOS：`ios/App/App/Assets.xcassets/AppIcon.appiconset/` 升级为 Xcode 16 Universal 1024×1024（`AppIcon-Light.png` + `AppIcon-Dark.png` `luminosity: dark`，UTF-8 无 BOM）。
-     - PWA / Web：同步覆盖深色主图（`icon-1024`/`512`/`maskable-512`/`192`/`apple-touch-icon`/`favicon-32`）并新增浅色版（`icon-light-192`/`180`/`favicon-light-32`），`AppLayout.astro` 随 `data-theme` 与系统 `prefers-color-scheme` 自动切换；`sw.js` 升至 `nw-cache-v35`。
-  3. **四底栏 + 私服收进设置「进阶」**：底栏精简为四页（发现 `/` → 应用 `/apps` → 收藏 `/favorites` → 设置 `/settings`），私服数据/卡片/管线完整保留，入口移至设置页「进阶 -> 私服容器」，`/selfhost` 顶部增加 `返回设置`；原生壳内部导航自动改写 `/selfhost` -> `/selfhost/index.html`。
-  4. **设置页清理**：
-     - 版本号通过 `astro.config.mjs` `define.__APP_VERSION__` 构建期注入（CI 由 tag 传入 `POLARIS_APP_VERSION`），IPA 与 PWA 同源展示真实 `v0.2.0`；
-     - 彻底移除 Bot 更新提醒入口、`telegram` 抽屉、`/bind`、`已绑定`/`未绑定` 假绑定残留；
-     - 新手引导改名「使用说明」，仅按需弹窗、绝不自动强弹；
-     - 镜像下载加速默认开启并 30 分钟会话节流自动测速择优（全不可达时运行时自动回退直连），设置页只留单一开关。
-  5. **转签名长按切换**（`src/lib/native/signers.ts`、`SignerPickerModal.tsx`、`AppCard.tsx`）：
-     - 仅收录已核验公开仓库源码/官方文档 URL Scheme 的 5 款工具：`LCSign`（`loadcontroller://`）、`Feather`（`feather://install/<raw https://>`）、`SideStore`（`sidestore://`）、`AltStore`（`altstore://`）、`TrollStore`（`apple-magnifier://`）；`Info.plist` `LSApplicationQueriesSchemes` 同步注册 5 个 scheme。
-     - 短按用默认工具（默认 LCSign），长按 450ms / 右键弹出选择并记住为默认；未安装回退复制 `.ipa` 直链完整保留。
-  6. **发现页缩短路径**（`DiscoverFeed.tsx`、`AppsHub.tsx`）：
-     - 每条卡片提供一键收藏按钮（命中站内目录则直接收藏应用，否则收藏动态）；
-     - 命中站内应用目录的卡片提供「直达 <应用名>」胶囊，点击直跳 `/apps?app=<canonicalId>`（原生壳自动改写为 `/apps/index.html?app=...`）并自动切平台、置顶且展开该应用详情。
-- **Capacitor 9 工程基线（纯 SwiftUI `@main` + 纯 SPM，最低 iOS `16.0`）**：
-  - `@capacitor/core` / `@capacitor/ios` / `@capacitor/cli`：`^9.2.1`（Node `>=24.0.0`）
-  - 工程版本：`package.json` = `0.2.0`，`project.pbxproj` `MARKETING_VERSION` = `0.2.0`，`site.json` `appVersion` = `0.2.0`
-  - CI 产物名：`polaris-v<version>-unsigned.ipa`、artifact `polaris-v<version>-unsigned-ipa`
-- 下一步：本地单测 + build + 390×844 QA 通过后推送 `feat/ipa-mvp` 并打 annotated tag `ipa-v0.2.0`，等待 Actions 出包核实 Release 后暂停报验收。
-- 分工：Antigravity 负责前端与开源管线/IPA 工程；Muse 负责验收与运维（含 `capbeard/ipa-source` 写入）；站长拍板（含真机深浅图标与四底栏复验）
+  - `ipa-v0.1.0`（保留不覆盖）：https://github.com/capbeard/polaris/releases/tag/ipa-v0.1.0（`3,241,074` 字节，SHA-256 `b3689b1c3e6543133066dfa6ed6c3cefe90f7715f215da328978d81dbbe7205d`）
+  - `ipa-v0.2.0`（保留不覆盖）：https://github.com/capbeard/polaris/releases/tag/ipa-v0.2.0（`7,675,231` 字节）
+- **Polaris v0.2.1 本轮变更**：
+  1. **分支合并**：`git remote origin` 切换为 `git@github.com:capbeard/polaris.git`，合入 `origin/main`（`d6fa975`）全部 22 个管线数据文件（6 个冲突 `index`/`notes` 文件取 `main` 最新数据并补齐 `schemaVersion: 1` / `generatedAt`；31/31 JSON 均通过契约校验），`site.json` 保留 Polaris 配置，`main` 分支未改动。
+  2. **仓内旧 URL 与旧名清理**：更新 `site.json`、`src/lib/data.ts`、`src/lib/mirror.ts`（`MIRROR_PROBE_TARGET`）、`scripts/pipeline/check-links.mjs`、`scripts/pipeline/lib.mjs`、`astro.config.mjs`、`package.json`（`name: "polaris"`）、`capacitor.config.ts`、`CustomSourcesPanel.tsx`、`src/lib/altsource.ts`、`src/pages/guides/[slug].astro`、`src/pages/settings.astro`、`DATA_CONTRACT.md`、`PLAN.md`、`ios/App/ShareExtension/ShareViewController.swift`。
+  3. **新手引导迁至 README**：删除 `src/components/OnboardingModal.tsx`、`src/components/MePanel.tsx`、`src/components/selfhost/RoadmapGuideSheet.tsx`；移除设置页「使用说明」三按钮卡，仅保留一条外链「新手指南（README）」指向 `https://github.com/capbeard/polaris#快速上手`；`README.md` 重写为 Polaris 首页与四步快速上手指南。
+  4. **移除顶栏 + 顶部状态栏防透**：删除 `AppLayout.astro` 顶部 `<header>`（图标 + Polaris + 口号）与 `#nw-brand-icon` 引用；新增 `.nw-status-backdrop` 固定覆盖 `env(safe-area-inset-top)` 区域（深浅双色自适应毛玻璃近不透明底，同步 `meta[name="theme-color"]`）；`DiscoverFeed` / `AppsHub` / `SelfhostHub` 吸顶筛选栏改为 `sticky top-[env(safe-area-inset-top)]`。
+  5. **版本升级至 `0.2.1`**：`package.json`、`site.json`、`project.pbxproj`（4 处 `MARKETING_VERSION`）、`build-ipa.yml` 默认值与 Release 说明、`public/sw.js`（`nw-cache-v36`）。
+- **保持不变**：Bundle ID（`app.newworld.ios` / `.ShareExtension`）、URL Scheme（`newworld://`）、存储键（`nw:*`）、四底栏（发现 / 应用 / 收藏 / 设置）、设置页进阶私服入口、深浅双版北极星图标、镜像加速默认开启与长按切换 5 款签名工具。
+- **仓外旧引用（待站长 / Muse 独立处理，本轮未改动其他仓库）**：
+  - `capbeard/ipa-source` 中 Polaris 应用条目与下载链接
+  - Cloudflare Workers Git 仓库连接与 PWA 域名 `https://newworld.finn199502.workers.dev`
+  - Telegram 频道与交流群句柄 `@newworld_app` / `t.me/newworld_app` / `t.me/newworld_app_chat`（按需保持）
+  - GitHub Deploy Key 标题 `Antigravity Windows`（仅显示名，推送不受影响）
+- **下一步**：提交推送 `feat/ipa-mvp` 并打 annotated tag `ipa-v0.2.1`，确认 Actions workflow 触发后交由 Muse/Mils AI 监控队列与真机复验。
+- 分工：Antigravity 负责前端与开源管线/IPA 工程；Muse 负责验收与运维（含 `capbeard/ipa-source` 写入与 Actions 队列监控）；站长拍板

@@ -1,4 +1,4 @@
-# 新世界（New World）— 数据契约 v3（schemaVersion: 1）
+# Polaris（原新世界）— 数据契约 v3（schemaVersion: 1）
 
 本文档是前端与内容管线的唯一耦合面，严格对齐 `docs/DECISIONS.md` 与 `docs/IPA-MVP.md`。字段变更必须先更新本契约并同步版本号。
 

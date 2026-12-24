@@ -497,7 +497,7 @@ export async function fetchAndParseAltSource(
       return {
         ok: false,
         errorType: 'format',
-        message: '未识别到 AltSource、F-Droid 或新世界标准 JSON 字段，请复制地址到客户端中添加。'
+        message: '未识别到 AltSource、F-Droid 或 Polaris 标准 JSON 字段，请复制地址到客户端中添加。'
       };
     }
 

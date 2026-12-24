@@ -15,11 +15,10 @@ const {
   title = 'Polaris',
   description = '跟着北极星，找好应用。发现优质第三方开源应用，收藏追踪新版。',
   activeTab,
-  subtitle = '跟着北极星，找好应用',
   ogImage = '/icons/icon-512.png?v=21'
 } = Astro.props;
 
-const siteBase = Astro.site || new URL('https://newworld.example.com');
+const siteBase = Astro.site || new URL('https://polaris.example.com');
 const absoluteOgImage = new URL(ogImage, siteBase).toString();
 const canonicalUrl = new URL(Astro.url.pathname, siteBase).toString();
 
@@ -78,6 +77,10 @@ const navItems = [
             resolved = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
           }
           document.documentElement.setAttribute('data-theme', resolved);
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) {
+            themeMeta.setAttribute('content', resolved === 'light' ? '#f2f2f7' : '#090b10');
+          }
           document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="apple-touch-icon-precomposed"]').forEach(function (el) {
             var sizes = el.getAttribute('sizes');
             var rel = el.getAttribute('rel') || '';
@@ -95,33 +98,20 @@ const navItems = [
   </head>
   <body class="min-h-dvh antialiased" data-data-base={dataBaseUrl} data-app-version={APP_VERSION}>
     <div class="relative mx-auto w-full max-w-[480px] min-h-dvh flex flex-col">
+      <!-- 顶部安全区/状态栏防透遮罩（适配深浅双色，防止滚动内容透到时间/电量下方） -->
+      <div
+        aria-hidden="true"
+        class="nw-status-backdrop pointer-events-none fixed top-0 inset-x-0 z-30 h-[env(safe-area-inset-top)]"
+      ></div>
+
       <!-- 顶部微弱门光光晕 -->
       <div
-        class="pointer-events-none absolute top-0 inset-x-0 h-32 opacity-80"
+        class="pointer-events-none absolute top-0 inset-x-0 h-28 opacity-70"
         style="background: radial-gradient(ellipse 68% 72% at 50% -18%, var(--nw-gold-soft), transparent 72%);"
       ></div>
 
-      <!-- 顶部简洁品牌栏：北极星双版图标 + Polaris + 口号（含安全区适配） -->
-      <header class="relative z-10 px-4 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-3">
-        <a href="/" class="min-w-0 flex items-center gap-3 focus:outline-none">
-          <img
-            id="nw-brand-icon"
-            src="/icons/icon-192.png?v=21"
-            alt="Polaris 图标"
-            class="w-10 h-10 rounded-[11px] border object-cover shrink-0 shadow-sm"
-            style="border-color: var(--nw-border); background-color: var(--nw-card);"
-          />
-          <div class="min-w-0">
-            <div class="text-[24px] font-extrabold tracking-tight leading-none" style="color: var(--nw-text);">
-              Polaris
-            </div>
-            <p class="text-xs mt-1 truncate" style="color: var(--nw-muted);">{subtitle}</p>
-          </div>
-        </a>
-      </header>
-
-      <!-- 主内容区域（留足底栏间距，不遮挡底部卡片） -->
-      <main class="flex-1 px-4 pt-1 pb-28">
+      <!-- 主内容区域（直达内容，保留顶部安全区与底部导航间距） -->
+      <main class="flex-1 px-4 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-28">
         <!-- 离线/缓存兜底轻提示条（在线态完全隐藏、零占位偏移） -->
         <div
           id="nw-offline-banner"
@@ -308,16 +298,16 @@ const navItems = [
               resolved = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
             }
             document.documentElement.setAttribute('data-theme', resolved);
+            var themeMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeMeta) {
+              themeMeta.setAttribute('content', resolved === 'light' ? '#f2f2f7' : '#090b10');
+            }
           } catch (e) {}
         }
 
         function syncAppIconFromStorage() {
           try {
             var resolved = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-            var brandImg = document.getElementById('nw-brand-icon');
-            if (brandImg) {
-              brandImg.setAttribute('src', resolved === 'light' ? '/icons/icon-light-192.png?v=21' : '/icons/icon-192.png?v=21');
-            }
             document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="apple-touch-icon-precomposed"]').forEach(function (el) {
               var sizes = el.getAttribute('sizes');
               var rel = el.getAttribute('rel') || '';

@@ -39,7 +39,7 @@ export interface MirrorBenchmarkReport {
 }
 
 const MIRROR_PROBE_TARGET =
-  'https://raw.githubusercontent.com/capbeard/newworld/main/public/data/config/site.json';
+  'https://raw.githubusercontent.com/capbeard/polaris/main/public/data/config/site.json';
 
 const GITHUB_DOWNLOAD_HOSTS = new Set([
   'github.com',

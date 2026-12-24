@@ -389,7 +389,7 @@ export default function CustomSourcesPanel({
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold">添加社区源（JSON）</span>
                 <span className="text-[11px]" style={{ color: 'var(--nw-muted)' }}>
-                  {platform === 'android' ? 'F-Droid / 新世界 JSON' : 'AltSource / 新世界 JSON'}
+                  {platform === 'android' ? 'F-Droid / Polaris JSON' : 'AltSource / Polaris JSON'}
                 </span>
               </div>
 

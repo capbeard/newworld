@@ -619,7 +619,7 @@ export default function DiscoverFeed() {
 
       {/* 顶部吸顶来源胶囊栏（带图标）+ 单源排序 + 管理来源 */}
       <div
-        className="nw-glass sticky top-0 z-20 -mx-4 px-4 py-2 border-b flex items-center gap-2"
+        className="nw-glass sticky top-[env(safe-area-inset-top)] z-20 -mx-4 px-4 py-2 border-b flex items-center gap-2"
         style={{ borderColor: 'var(--nw-border)' }}
       >
         <div

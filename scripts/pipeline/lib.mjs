@@ -120,7 +120,7 @@ export async function fetchWithTimeout(url, options = {}, timeoutMs = 8500) {
 
 export async function fetchJsonSafe(url, headers = {}, timeoutMs = 8500) {
   try {
-    const mergedHeaders = { Accept: 'application/json', 'User-Agent': 'newworld-pipeline/1.2', ...headers };
+    const mergedHeaders = { Accept: 'application/json', 'User-Agent': 'polaris-pipeline/1.2', ...headers };
     if (url.startsWith('https://api.github.com/') && process.env.GITHUB_TOKEN) {
       mergedHeaders.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
     }
@@ -138,7 +138,7 @@ export async function fetchTextSafe(url, timeoutMs = 9500) {
       url,
       {
         headers: {
-          'User-Agent': 'Mozilla/5.0 (compatible; NewWorldPipeline/1.2)',
+          'User-Agent': 'Mozilla/5.0 (compatible; PolarisPipeline/1.2)',
           'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8'
         }
       },

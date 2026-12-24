@@ -39,7 +39,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   slogan: '跟着北极星，找好应用',
   curatorName: 'capbeard',
   appVersion: APP_VERSION,
-  repoUrl: 'https://github.com/capbeard/newworld',
+  repoUrl: 'https://github.com/capbeard/polaris',
   telegramChannelUrl: '',
   telegramFeedbackUrl: '',
   telegramGroupUrl: '',

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nw-cache-v35';
+const CACHE_NAME = 'nw-cache-v36';
 const IMG_CACHE_NAME = 'nw-img-v1';
 const MAX_IMG_ENTRIES = 120;
 const APP_SHELL = [

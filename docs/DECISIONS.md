@@ -257,3 +257,12 @@
 - 设置页清理与版本注入：版本号改由构建期 `__APP_VERSION__` 注入（CI 同步 tag），彻底移除 Bot 假绑定入口，引导改名「使用说明」且不自动弹出；镜像加速默认开启并自动测速（全不通透明回退直连），设置页只留单一开关。
 - 多签名工具长按切换：经源码/官方文档核验后接入 LCSign、Feather（`feather://install/<raw https://>` 明文未编码）、SideStore、AltStore、TrollStore（`apple-magnifier://`）；短按直达默认工具，长按切换并记住为默认，未装保留复制直链回退。未核验闭源工具不纳入。
 - 发现页缩短路径：卡片提供一键收藏，命中站内目录的应用支持「直达应用」跳至 `/apps?app=<canonicalId>` 并自动展开详情。
+
+
+## 2026-12-24 (feat/ipa-mvp · `ipa-v0.2.1`)：仓库更名 Polaris、引导迁 README、去顶栏与状态栏防透
+
+- **仓库更名与 URL 清理**：站长已将 GitHub 仓库由 `capbeard/newworld` 更名为 `capbeard/polaris`（描述同步为「Polaris — 跟着北极星，找好应用。第三方应用发现、收藏与下载。」）。本地 `origin` 已切换至 `git@github.com:capbeard/polaris.git`，仓内硬编码旧仓库 URL（`site.json`、`src/lib/data.ts`、`src/lib/mirror.ts`、`scripts/pipeline/check-links.mjs`、`scripts/pipeline/lib.mjs` 等）与剩余用户可见旧名（「新世界 JSON」等）全部更新为 `Polaris` / `capbeard/polaris`，不依赖 GitHub 重定向。
+- **分支合并策略**：`origin/main`（`d6fa975`）仅含每小时管线数据提交（22 个 `public/data/apps/**` 与 `public/data/feed/**` JSON），已合入 `feat/ipa-mvp`（合并提交 `611480d`），冲突的 6 个 `index`/`notes` 文件采用 `main` 最新数据并统一补齐 `schemaVersion: 1` 与 `generatedAt`，`public/data/config/site.json` 保留 Polaris 配置；`main` 保持不动以保障现有 PWA。
+- **新手引导迁出应用至 README**：删除 `src/components/OnboardingModal.tsx` 及无引用旧组件 `MePanel.tsx`、`RoadmapGuideSheet.tsx`；移除设置页「使用说明」三按钮卡片，改为唯一外链「新手指南（README）」直达仓库主页 `#快速上手`；`README.md` 完整重写为 Polaris 首页与四步快速上手指南（安装 IPA / 添加软件源 / 收藏与下载追踪 / 长按切换签名工具）。保留 `UserPrefs.onboarding` 可选字段以兼容旧 JSON 备份导入。
+- **去顶栏与顶部防透遮罩**：移除 `AppLayout.astro` 顶部品牌 `<header>`（图标 + Polaris + 口号），所有页面直达内容（品牌保留在设置页关于弹窗与 README）；新增固定 `.nw-status-backdrop`（`fixed top-0 inset-x-0 z-30 h-[env(safe-area-inset-top)]`）适配深浅双色毛玻璃/近不透明底，同步更新 `meta[name="theme-color"]`（深色 `#090b10` / 浅色 `#f2f2f7`）；`DiscoverFeed` / `AppsHub` / `SelfhostHub` 吸顶筛选栏改为 `sticky top-[env(safe-area-inset-top)]` 紧贴安全区下沿。
+- **保留与外部待办**：Bundle ID（`app.newworld.ios` / `.ShareExtension`）、`newworld://` Scheme、`nw:*` 存储键、四底栏、进阶私服、深浅双版图标、镜像加速默认开启与长按 5 款签名工具全部保持不变。仓外引用（`capbeard/ipa-source` 下载链接、Cloudflare Workers Git 连接与 `newworld.finn199502.workers.dev`、Telegram `@newworld_app*`、Deploy Key 标题）不在本仓修改范围，已列清单交站长/Muse 处理。
