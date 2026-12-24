@@ -40,7 +40,7 @@ export function syncNativeStatusBar(): void {
     attributeFilter: ['data-theme']
   });
 
-  window.addEventListener('nw:storage-change', () => {
+  window.addEventListener('polaris:storage-change', () => {
     void applyStatusBarStyle();
   });
 }

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T09:56:35.459Z",
+  "generatedAt": "2026-12-24T06:46:25.488Z",
   "version": 3,
-  "updatedAt": "2026-12-23T21:59:17.392Z",
+  "updatedAt": "2026-12-24T06:46:25.488Z",
   "sourceId": "tg-widget",
   "items": [
     {
@@ -15,15 +15,15 @@
       "sources": [
         {
           "id": "tg-widget",
-          "name": "Widget 软件分享",
+          "name": "Widget",
           "url": "https://t.me/WidgetChannel/6339"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cGVgLnsw94vKgSp0PQoZOKZLnqPu2FYbztaX7aZmfNnTliI39KBZbcnL8-LAslTuIh1qJdC4fTO14xLQzdk2fSFwnaZn-6AgVlY3p48vZShMfbVOFF27yPUmbRj5gFn2broNM1HMq26tAaDmodNnVO25mqD2sMU5rDi1B1up-_yFcrX6qINTBjqcZLdCzPgxtfRcgq2gYhYyJo_H-V_1C9ci0n1H9p8CpuyIwfb4BMRIaN7YnIypltnX44kdbqgGu-nCrH2WA-wNMG5mdeVFo62RQPLroMGb6F2111LI-PPrxnRHmCjgIgbNvvGxDGxSzDQWnUIDFD6cmvHnCuBSTA.jpg",
+      "sourceAvatar": "/icons/sources/widget.svg",
       "sourceType": "telegram",
-      "views": 5270,
+      "views": 5310,
       "heatLabel": "5.3K",
-      "popularityScore": 5270,
+      "popularityScore": 5310,
       "publishedAt": "2026-12-15T12:31:28+00:00",
       "rank": 1
     },
@@ -37,15 +37,15 @@
       "sources": [
         {
           "id": "tg-widget",
-          "name": "Widget 软件分享",
+          "name": "Widget",
           "url": "https://t.me/WidgetChannel/6350"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cGVgLnsw94vKgSp0PQoZOKZLnqPu2FYbztaX7aZmfNnTliI39KBZbcnL8-LAslTuIh1qJdC4fTO14xLQzdk2fSFwnaZn-6AgVlY3p48vZShMfbVOFF27yPUmbRj5gFn2broNM1HMq26tAaDmodNnVO25mqD2sMU5rDi1B1up-_yFcrX6qINTBjqcZLdCzPgxtfRcgq2gYhYyJo_H-V_1C9ci0n1H9p8CpuyIwfb4BMRIaN7YnIypltnX44kdbqgGu-nCrH2WA-wNMG5mdeVFo62RQPLroMGb6F2111LI-PPrxnRHmCjgIgbNvvGxDGxSzDQWnUIDFD6cmvHnCuBSTA.jpg",
+      "sourceAvatar": "/icons/sources/widget.svg",
       "sourceType": "telegram",
-      "views": 5190,
+      "views": 5240,
       "heatLabel": "5.2K",
-      "popularityScore": 5190,
+      "popularityScore": 5240,
       "publishedAt": "2026-12-16T12:25:44+00:00",
       "rank": 2
     },
@@ -58,15 +58,15 @@
       "sources": [
         {
           "id": "tg-widget",
-          "name": "Widget 软件分享",
+          "name": "Widget",
           "url": "https://t.me/WidgetChannel/6352"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cGVgLnsw94vKgSp0PQoZOKZLnqPu2FYbztaX7aZmfNnTliI39KBZbcnL8-LAslTuIh1qJdC4fTO14xLQzdk2fSFwnaZn-6AgVlY3p48vZShMfbVOFF27yPUmbRj5gFn2broNM1HMq26tAaDmodNnVO25mqD2sMU5rDi1B1up-_yFcrX6qINTBjqcZLdCzPgxtfRcgq2gYhYyJo_H-V_1C9ci0n1H9p8CpuyIwfb4BMRIaN7YnIypltnX44kdbqgGu-nCrH2WA-wNMG5mdeVFo62RQPLroMGb6F2111LI-PPrxnRHmCjgIgbNvvGxDGxSzDQWnUIDFD6cmvHnCuBSTA.jpg",
+      "sourceAvatar": "/icons/sources/widget.svg",
       "sourceType": "telegram",
-      "views": 5090,
+      "views": 5140,
       "heatLabel": "5.1K",
-      "popularityScore": 5090,
+      "popularityScore": 5140,
       "publishedAt": "2026-12-16T12:26:49+00:00",
       "rank": 3
     },
@@ -84,7 +84,7 @@
           "url": "https://t.me/WidgetChannel/6338"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cGVgLnsw94vKgSp0PQoZOKZLnqPu2FYbztaX7aZmfNnTliI39KBZbcnL8-LAslTuIh1qJdC4fTO14xLQzdk2fSFwnaZn-6AgVlY3p48vZShMfbVOFF27yPUmbRj5gFn2broNM1HMq26tAaDmodNnVO25mqD2sMU5rDi1B1up-_yFcrX6qINTBjqcZLdCzPgxtfRcgq2gYhYyJo_H-V_1C9ci0n1H9p8CpuyIwfb4BMRIaN7YnIypltnX44kdbqgGu-nCrH2WA-wNMG5mdeVFo62RQPLroMGb6F2111LI-PPrxnRHmCjgIgbNvvGxDGxSzDQWnUIDFD6cmvHnCuBSTA.jpg",
+      "sourceAvatar": "/icons/sources/widget.svg",
       "sourceType": "telegram",
       "views": 4920,
       "heatLabel": "4.9K",
@@ -102,15 +102,15 @@
       "sources": [
         {
           "id": "tg-widget",
-          "name": "Widget 软件分享",
+          "name": "Widget",
           "url": "https://t.me/WidgetChannel/6363"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cGVgLnsw94vKgSp0PQoZOKZLnqPu2FYbztaX7aZmfNnTliI39KBZbcnL8-LAslTuIh1qJdC4fTO14xLQzdk2fSFwnaZn-6AgVlY3p48vZShMfbVOFF27yPUmbRj5gFn2broNM1HMq26tAaDmodNnVO25mqD2sMU5rDi1B1up-_yFcrX6qINTBjqcZLdCzPgxtfRcgq2gYhYyJo_H-V_1C9ci0n1H9p8CpuyIwfb4BMRIaN7YnIypltnX44kdbqgGu-nCrH2WA-wNMG5mdeVFo62RQPLroMGb6F2111LI-PPrxnRHmCjgIgbNvvGxDGxSzDQWnUIDFD6cmvHnCuBSTA.jpg",
+      "sourceAvatar": "/icons/sources/widget.svg",
       "sourceType": "telegram",
-      "views": 4760,
+      "views": 4810,
       "heatLabel": "4.8K",
-      "popularityScore": 4760,
+      "popularityScore": 4810,
       "publishedAt": "2026-12-17T12:10:32+00:00",
       "rank": 5
     },
@@ -124,15 +124,15 @@
       "sources": [
         {
           "id": "tg-widget",
-          "name": "Widget 软件分享",
+          "name": "Widget",
           "url": "https://t.me/WidgetChannel/6349"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cGVgLnsw94vKgSp0PQoZOKZLnqPu2FYbztaX7aZmfNnTliI39KBZbcnL8-LAslTuIh1qJdC4fTO14xLQzdk2fSFwnaZn-6AgVlY3p48vZShMfbVOFF27yPUmbRj5gFn2broNM1HMq26tAaDmodNnVO25mqD2sMU5rDi1B1up-_yFcrX6qINTBjqcZLdCzPgxtfRcgq2gYhYyJo_H-V_1C9ci0n1H9p8CpuyIwfb4BMRIaN7YnIypltnX44kdbqgGu-nCrH2WA-wNMG5mdeVFo62RQPLroMGb6F2111LI-PPrxnRHmCjgIgbNvvGxDGxSzDQWnUIDFD6cmvHnCuBSTA.jpg",
+      "sourceAvatar": "/icons/sources/widget.svg",
       "sourceType": "telegram",
-      "views": 4700,
-      "heatLabel": "4.7K",
-      "popularityScore": 4700,
+      "views": 4760,
+      "heatLabel": "4.8K",
+      "popularityScore": 4760,
       "publishedAt": "2026-12-16T12:25:41+00:00",
       "rank": 6
     },
@@ -145,15 +145,15 @@
       "sources": [
         {
           "id": "tg-widget",
-          "name": "Widget 软件分享",
+          "name": "Widget",
           "url": "https://t.me/WidgetChannel/6362"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cGVgLnsw94vKgSp0PQoZOKZLnqPu2FYbztaX7aZmfNnTliI39KBZbcnL8-LAslTuIh1qJdC4fTO14xLQzdk2fSFwnaZn-6AgVlY3p48vZShMfbVOFF27yPUmbRj5gFn2broNM1HMq26tAaDmodNnVO25mqD2sMU5rDi1B1up-_yFcrX6qINTBjqcZLdCzPgxtfRcgq2gYhYyJo_H-V_1C9ci0n1H9p8CpuyIwfb4BMRIaN7YnIypltnX44kdbqgGu-nCrH2WA-wNMG5mdeVFo62RQPLroMGb6F2111LI-PPrxnRHmCjgIgbNvvGxDGxSzDQWnUIDFD6cmvHnCuBSTA.jpg",
+      "sourceAvatar": "/icons/sources/widget.svg",
       "sourceType": "telegram",
-      "views": 4630,
-      "heatLabel": "4.6K",
-      "popularityScore": 4630,
+      "views": 4680,
+      "heatLabel": "4.7K",
+      "popularityScore": 4680,
       "publishedAt": "2026-12-17T12:10:23+00:00",
       "rank": 7
     },
@@ -167,15 +167,15 @@
       "sources": [
         {
           "id": "tg-widget",
-          "name": "Widget 软件分享",
+          "name": "Widget",
           "url": "https://t.me/WidgetChannel/6375"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cGVgLnsw94vKgSp0PQoZOKZLnqPu2FYbztaX7aZmfNnTliI39KBZbcnL8-LAslTuIh1qJdC4fTO14xLQzdk2fSFwnaZn-6AgVlY3p48vZShMfbVOFF27yPUmbRj5gFn2broNM1HMq26tAaDmodNnVO25mqD2sMU5rDi1B1up-_yFcrX6qINTBjqcZLdCzPgxtfRcgq2gYhYyJo_H-V_1C9ci0n1H9p8CpuyIwfb4BMRIaN7YnIypltnX44kdbqgGu-nCrH2WA-wNMG5mdeVFo62RQPLroMGb6F2111LI-PPrxnRHmCjgIgbNvvGxDGxSzDQWnUIDFD6cmvHnCuBSTA.jpg",
+      "sourceAvatar": "/icons/sources/widget.svg",
       "sourceType": "telegram",
-      "views": 4440,
-      "heatLabel": "4.4K",
-      "popularityScore": 4440,
+      "views": 4510,
+      "heatLabel": "4.5K",
+      "popularityScore": 4510,
       "publishedAt": "2026-12-18T12:21:36+00:00",
       "rank": 8
     },
@@ -189,15 +189,15 @@
       "sources": [
         {
           "id": "tg-widget",
-          "name": "Widget 软件分享",
+          "name": "Widget",
           "url": "https://t.me/WidgetChannel/6361"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cGVgLnsw94vKgSp0PQoZOKZLnqPu2FYbztaX7aZmfNnTliI39KBZbcnL8-LAslTuIh1qJdC4fTO14xLQzdk2fSFwnaZn-6AgVlY3p48vZShMfbVOFF27yPUmbRj5gFn2broNM1HMq26tAaDmodNnVO25mqD2sMU5rDi1B1up-_yFcrX6qINTBjqcZLdCzPgxtfRcgq2gYhYyJo_H-V_1C9ci0n1H9p8CpuyIwfb4BMRIaN7YnIypltnX44kdbqgGu-nCrH2WA-wNMG5mdeVFo62RQPLroMGb6F2111LI-PPrxnRHmCjgIgbNvvGxDGxSzDQWnUIDFD6cmvHnCuBSTA.jpg",
+      "sourceAvatar": "/icons/sources/widget.svg",
       "sourceType": "telegram",
-      "views": 4420,
-      "heatLabel": "4.4K",
-      "popularityScore": 4420,
+      "views": 4480,
+      "heatLabel": "4.5K",
+      "popularityScore": 4480,
       "publishedAt": "2026-12-17T12:10:21+00:00",
       "rank": 9
     },
@@ -210,15 +210,15 @@
       "sources": [
         {
           "id": "tg-widget",
-          "name": "Widget 软件分享",
+          "name": "Widget",
           "url": "https://t.me/WidgetChannel/6372"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cGVgLnsw94vKgSp0PQoZOKZLnqPu2FYbztaX7aZmfNnTliI39KBZbcnL8-LAslTuIh1qJdC4fTO14xLQzdk2fSFwnaZn-6AgVlY3p48vZShMfbVOFF27yPUmbRj5gFn2broNM1HMq26tAaDmodNnVO25mqD2sMU5rDi1B1up-_yFcrX6qINTBjqcZLdCzPgxtfRcgq2gYhYyJo_H-V_1C9ci0n1H9p8CpuyIwfb4BMRIaN7YnIypltnX44kdbqgGu-nCrH2WA-wNMG5mdeVFo62RQPLroMGb6F2111LI-PPrxnRHmCjgIgbNvvGxDGxSzDQWnUIDFD6cmvHnCuBSTA.jpg",
+      "sourceAvatar": "/icons/sources/widget.svg",
       "sourceType": "telegram",
-      "views": 3850,
-      "heatLabel": "3.9K",
-      "popularityScore": 3850,
+      "views": 3950,
+      "heatLabel": "4K",
+      "popularityScore": 3950,
       "publishedAt": "2026-12-18T12:21:15+00:00",
       "rank": 10
     },
@@ -232,15 +232,15 @@
       "sources": [
         {
           "id": "tg-widget",
-          "name": "Widget 软件分享",
+          "name": "Widget",
           "url": "https://t.me/WidgetChannel/6398"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cGVgLnsw94vKgSp0PQoZOKZLnqPu2FYbztaX7aZmfNnTliI39KBZbcnL8-LAslTuIh1qJdC4fTO14xLQzdk2fSFwnaZn-6AgVlY3p48vZShMfbVOFF27yPUmbRj5gFn2broNM1HMq26tAaDmodNnVO25mqD2sMU5rDi1B1up-_yFcrX6qINTBjqcZLdCzPgxtfRcgq2gYhYyJo_H-V_1C9ci0n1H9p8CpuyIwfb4BMRIaN7YnIypltnX44kdbqgGu-nCrH2WA-wNMG5mdeVFo62RQPLroMGb6F2111LI-PPrxnRHmCjgIgbNvvGxDGxSzDQWnUIDFD6cmvHnCuBSTA.jpg",
+      "sourceAvatar": "/icons/sources/widget.svg",
       "sourceType": "telegram",
-      "views": 3290,
-      "heatLabel": "3.3K",
-      "popularityScore": 3290,
+      "views": 3370,
+      "heatLabel": "3.4K",
+      "popularityScore": 3370,
       "publishedAt": "2026-12-20T12:22:34+00:00",
       "rank": 11
     },
@@ -254,15 +254,15 @@
       "sources": [
         {
           "id": "tg-widget",
-          "name": "Widget 软件分享",
+          "name": "Widget",
           "url": "https://t.me/WidgetChannel/6383"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cGVgLnsw94vKgSp0PQoZOKZLnqPu2FYbztaX7aZmfNnTliI39KBZbcnL8-LAslTuIh1qJdC4fTO14xLQzdk2fSFwnaZn-6AgVlY3p48vZShMfbVOFF27yPUmbRj5gFn2broNM1HMq26tAaDmodNnVO25mqD2sMU5rDi1B1up-_yFcrX6qINTBjqcZLdCzPgxtfRcgq2gYhYyJo_H-V_1C9ci0n1H9p8CpuyIwfb4BMRIaN7YnIypltnX44kdbqgGu-nCrH2WA-wNMG5mdeVFo62RQPLroMGb6F2111LI-PPrxnRHmCjgIgbNvvGxDGxSzDQWnUIDFD6cmvHnCuBSTA.jpg",
+      "sourceAvatar": "/icons/sources/widget.svg",
       "sourceType": "telegram",
-      "views": 3290,
-      "heatLabel": "3.3K",
-      "popularityScore": 3290,
+      "views": 3370,
+      "heatLabel": "3.4K",
+      "popularityScore": 3370,
       "publishedAt": "2026-12-19T12:21:42+00:00",
       "rank": 12
     },
@@ -275,15 +275,15 @@
       "sources": [
         {
           "id": "tg-widget",
-          "name": "Widget 软件分享",
+          "name": "Widget",
           "url": "https://t.me/WidgetChannel/6396"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cGVgLnsw94vKgSp0PQoZOKZLnqPu2FYbztaX7aZmfNnTliI39KBZbcnL8-LAslTuIh1qJdC4fTO14xLQzdk2fSFwnaZn-6AgVlY3p48vZShMfbVOFF27yPUmbRj5gFn2broNM1HMq26tAaDmodNnVO25mqD2sMU5rDi1B1up-_yFcrX6qINTBjqcZLdCzPgxtfRcgq2gYhYyJo_H-V_1C9ci0n1H9p8CpuyIwfb4BMRIaN7YnIypltnX44kdbqgGu-nCrH2WA-wNMG5mdeVFo62RQPLroMGb6F2111LI-PPrxnRHmCjgIgbNvvGxDGxSzDQWnUIDFD6cmvHnCuBSTA.jpg",
+      "sourceAvatar": "/icons/sources/widget.svg",
       "sourceType": "telegram",
-      "views": 2930,
-      "heatLabel": "2.9K",
-      "popularityScore": 2930,
+      "views": 3020,
+      "heatLabel": "3K",
+      "popularityScore": 3020,
       "publishedAt": "2026-12-20T12:21:20+00:00",
       "rank": 13
     },
@@ -296,15 +296,15 @@
       "sources": [
         {
           "id": "tg-widget",
-          "name": "Widget 软件分享",
+          "name": "Widget",
           "url": "https://t.me/WidgetChannel/6399"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cGVgLnsw94vKgSp0PQoZOKZLnqPu2FYbztaX7aZmfNnTliI39KBZbcnL8-LAslTuIh1qJdC4fTO14xLQzdk2fSFwnaZn-6AgVlY3p48vZShMfbVOFF27yPUmbRj5gFn2broNM1HMq26tAaDmodNnVO25mqD2sMU5rDi1B1up-_yFcrX6qINTBjqcZLdCzPgxtfRcgq2gYhYyJo_H-V_1C9ci0n1H9p8CpuyIwfb4BMRIaN7YnIypltnX44kdbqgGu-nCrH2WA-wNMG5mdeVFo62RQPLroMGb6F2111LI-PPrxnRHmCjgIgbNvvGxDGxSzDQWnUIDFD6cmvHnCuBSTA.jpg",
+      "sourceAvatar": "/icons/sources/widget.svg",
       "sourceType": "telegram",
-      "views": 2700,
-      "heatLabel": "2.7K",
-      "popularityScore": 2700,
+      "views": 2790,
+      "heatLabel": "2.8K",
+      "popularityScore": 2790,
       "publishedAt": "2026-12-21T04:36:41+00:00",
       "rank": 14
     },
@@ -318,15 +318,15 @@
       "sources": [
         {
           "id": "tg-widget",
-          "name": "Widget 软件分享",
+          "name": "Widget",
           "url": "https://t.me/WidgetChannel/6407"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cGVgLnsw94vKgSp0PQoZOKZLnqPu2FYbztaX7aZmfNnTliI39KBZbcnL8-LAslTuIh1qJdC4fTO14xLQzdk2fSFwnaZn-6AgVlY3p48vZShMfbVOFF27yPUmbRj5gFn2broNM1HMq26tAaDmodNnVO25mqD2sMU5rDi1B1up-_yFcrX6qINTBjqcZLdCzPgxtfRcgq2gYhYyJo_H-V_1C9ci0n1H9p8CpuyIwfb4BMRIaN7YnIypltnX44kdbqgGu-nCrH2WA-wNMG5mdeVFo62RQPLroMGb6F2111LI-PPrxnRHmCjgIgbNvvGxDGxSzDQWnUIDFD6cmvHnCuBSTA.jpg",
+      "sourceAvatar": "/icons/sources/widget.svg",
       "sourceType": "telegram",
-      "views": 2410,
-      "heatLabel": "2.4K",
-      "popularityScore": 2410,
+      "views": 2520,
+      "heatLabel": "2.5K",
+      "popularityScore": 2520,
       "publishedAt": "2026-12-21T12:09:49+00:00",
       "rank": 15
     },
@@ -340,15 +340,15 @@
       "sources": [
         {
           "id": "tg-widget",
-          "name": "Widget 软件分享",
+          "name": "Widget",
           "url": "https://t.me/WidgetChannel/6420"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cGVgLnsw94vKgSp0PQoZOKZLnqPu2FYbztaX7aZmfNnTliI39KBZbcnL8-LAslTuIh1qJdC4fTO14xLQzdk2fSFwnaZn-6AgVlY3p48vZShMfbVOFF27yPUmbRj5gFn2broNM1HMq26tAaDmodNnVO25mqD2sMU5rDi1B1up-_yFcrX6qINTBjqcZLdCzPgxtfRcgq2gYhYyJo_H-V_1C9ci0n1H9p8CpuyIwfb4BMRIaN7YnIypltnX44kdbqgGu-nCrH2WA-wNMG5mdeVFo62RQPLroMGb6F2111LI-PPrxnRHmCjgIgbNvvGxDGxSzDQWnUIDFD6cmvHnCuBSTA.jpg",
+      "sourceAvatar": "/icons/sources/widget.svg",
       "sourceType": "telegram",
-      "views": 2250,
-      "heatLabel": "2.3K",
-      "popularityScore": 2250,
+      "views": 2440,
+      "heatLabel": "2.4K",
+      "popularityScore": 2440,
       "publishedAt": "2026-12-22T13:10:02+00:00",
       "rank": 16
     },
@@ -362,15 +362,15 @@
       "sources": [
         {
           "id": "tg-widget",
-          "name": "Widget 软件分享",
+          "name": "Widget",
           "url": "https://t.me/WidgetChannel/6417"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cGVgLnsw94vKgSp0PQoZOKZLnqPu2FYbztaX7aZmfNnTliI39KBZbcnL8-LAslTuIh1qJdC4fTO14xLQzdk2fSFwnaZn-6AgVlY3p48vZShMfbVOFF27yPUmbRj5gFn2broNM1HMq26tAaDmodNnVO25mqD2sMU5rDi1B1up-_yFcrX6qINTBjqcZLdCzPgxtfRcgq2gYhYyJo_H-V_1C9ci0n1H9p8CpuyIwfb4BMRIaN7YnIypltnX44kdbqgGu-nCrH2WA-wNMG5mdeVFo62RQPLroMGb6F2111LI-PPrxnRHmCjgIgbNvvGxDGxSzDQWnUIDFD6cmvHnCuBSTA.jpg",
+      "sourceAvatar": "/icons/sources/widget.svg",
       "sourceType": "telegram",
-      "views": 1800,
-      "heatLabel": "1.8K",
-      "popularityScore": 1800,
+      "views": 1980,
+      "heatLabel": "2K",
+      "popularityScore": 1980,
       "publishedAt": "2026-12-22T13:09:29+00:00",
       "rank": 17
     },
@@ -384,15 +384,15 @@
       "sources": [
         {
           "id": "tg-widget",
-          "name": "Widget 软件分享",
+          "name": "Widget",
           "url": "https://t.me/WidgetChannel/6430"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cGVgLnsw94vKgSp0PQoZOKZLnqPu2FYbztaX7aZmfNnTliI39KBZbcnL8-LAslTuIh1qJdC4fTO14xLQzdk2fSFwnaZn-6AgVlY3p48vZShMfbVOFF27yPUmbRj5gFn2broNM1HMq26tAaDmodNnVO25mqD2sMU5rDi1B1up-_yFcrX6qINTBjqcZLdCzPgxtfRcgq2gYhYyJo_H-V_1C9ci0n1H9p8CpuyIwfb4BMRIaN7YnIypltnX44kdbqgGu-nCrH2WA-wNMG5mdeVFo62RQPLroMGb6F2111LI-PPrxnRHmCjgIgbNvvGxDGxSzDQWnUIDFD6cmvHnCuBSTA.jpg",
+      "sourceAvatar": "/icons/sources/widget.svg",
       "sourceType": "telegram",
-      "views": 1090,
-      "heatLabel": "1.1K",
-      "popularityScore": 1090,
+      "views": 1650,
+      "heatLabel": "1.6K",
+      "popularityScore": 1650,
       "publishedAt": "2026-12-23T12:20:49+00:00",
       "rank": 18
     },
@@ -405,15 +405,15 @@
       "sources": [
         {
           "id": "tg-widget",
-          "name": "Widget 软件分享",
+          "name": "Widget",
           "url": "https://t.me/WidgetChannel/6429"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cGVgLnsw94vKgSp0PQoZOKZLnqPu2FYbztaX7aZmfNnTliI39KBZbcnL8-LAslTuIh1qJdC4fTO14xLQzdk2fSFwnaZn-6AgVlY3p48vZShMfbVOFF27yPUmbRj5gFn2broNM1HMq26tAaDmodNnVO25mqD2sMU5rDi1B1up-_yFcrX6qINTBjqcZLdCzPgxtfRcgq2gYhYyJo_H-V_1C9ci0n1H9p8CpuyIwfb4BMRIaN7YnIypltnX44kdbqgGu-nCrH2WA-wNMG5mdeVFo62RQPLroMGb6F2111LI-PPrxnRHmCjgIgbNvvGxDGxSzDQWnUIDFD6cmvHnCuBSTA.jpg",
+      "sourceAvatar": "/icons/sources/widget.svg",
       "sourceType": "telegram",
-      "views": 1050,
-      "heatLabel": "1.1K",
-      "popularityScore": 1050,
+      "views": 1580,
+      "heatLabel": "1.6K",
+      "popularityScore": 1580,
       "publishedAt": "2026-12-23T12:20:16+00:00",
       "rank": 19
     },
@@ -426,15 +426,15 @@
       "sources": [
         {
           "id": "tg-widget",
-          "name": "Widget 软件分享",
+          "name": "Widget",
           "url": "https://t.me/WidgetChannel/6428"
         }
       ],
-      "sourceAvatar": "https://cdn5.telesco.pe/file/cGVgLnsw94vKgSp0PQoZOKZLnqPu2FYbztaX7aZmfNnTliI39KBZbcnL8-LAslTuIh1qJdC4fTO14xLQzdk2fSFwnaZn-6AgVlY3p48vZShMfbVOFF27yPUmbRj5gFn2broNM1HMq26tAaDmodNnVO25mqD2sMU5rDi1B1up-_yFcrX6qINTBjqcZLdCzPgxtfRcgq2gYhYyJo_H-V_1C9ci0n1H9p8CpuyIwfb4BMRIaN7YnIypltnX44kdbqgGu-nCrH2WA-wNMG5mdeVFo62RQPLroMGb6F2111LI-PPrxnRHmCjgIgbNvvGxDGxSzDQWnUIDFD6cmvHnCuBSTA.jpg",
+      "sourceAvatar": "/icons/sources/widget.svg",
       "sourceType": "telegram",
-      "views": 875,
-      "heatLabel": "875",
-      "popularityScore": 875,
+      "views": 1300,
+      "heatLabel": "1.3K",
+      "popularityScore": 1300,
       "publishedAt": "2026-12-23T12:20:13+00:00",
       "rank": 20
     }

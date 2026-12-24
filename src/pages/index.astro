@@ -1,13 +1,12 @@
 ---
 import AppLayout from '@/layouts/AppLayout.astro';
-import DiscoverFeed from '@/components/DiscoverFeed';
+import AppsHub from '@/components/AppsHub';
 ---
 
 <AppLayout
-  title="Polaris · 发现"
-  description="跟着北极星，找好应用。精选中文软件与科技快讯，降噪直达。"
-  activeTab="discover"
-  subtitle="跟着北极星，找好应用"
+  title="Polaris · 应用"
+  description="跟着北极星，找好应用。高星开源应用直链、今日种草与自定义 JSON 软件源。"
+  activeTab="apps"
 >
-  <DiscoverFeed client:load />
+  <AppsHub client:load />
 </AppLayout>

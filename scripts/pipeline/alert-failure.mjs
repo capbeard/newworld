@@ -2,16 +2,16 @@ import { fetchWithTimeout } from './lib.mjs';
 
 async function main() {
   const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
-  const chatId = process.env.TELEGRAM_CHAT_ID?.trim() || '@newworld_app';
-  if (!token) {
-    console.log('[alert-failure] Skip Telegram failure alert: TELEGRAM_BOT_TOKEN not configured');
+  const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
+  if (!token || !chatId) {
+    console.log('[alert-failure] Skip Telegram failure alert: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not configured');
     return;
   }
 
   const runUrl = process.env.RUN_URL?.trim();
   const nowStr = new Date().toISOString();
   const lines = [
-    '新世界数据管线执行告警',
+    'Polaris 数据管线执行告警',
     `时间：${nowStr}`,
     '状态：定时同步任务异常失败，请排查 GitHub Actions 日志。',
     ...(runUrl ? [`任务详情：${runUrl}`] : [])

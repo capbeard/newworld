@@ -4,12 +4,12 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
-const resolvedAppVersion = String(process.env.POLARIS_APP_VERSION || pkg.version || '0.2.0')
+const resolvedAppVersion = String(process.env.POLARIS_APP_VERSION || pkg.version || '0.3.0')
   .trim()
   .replace(/^v/i, '');
 
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL || 'https://polaris.example.com',
+  site: process.env.PUBLIC_SITE_URL || 'https://polaris.finn199502.workers.dev',
   output: 'static',
   integrations: [react()],
   vite: {

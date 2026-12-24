@@ -699,7 +699,7 @@ async function main() {
     } catch (err) {
       console.log(`::warning title=Feed source failed::${srcCfg.id}: ${String(err?.message || err).slice(0, 300)} (reusing ${cachedItems.length} cached items)`);
     }
-    const safeAvatar = isValidAvatar(avatar) ? avatar : srcCfg.avatarUrl;
+    const safeAvatar = isValidAvatar(srcCfg.avatarUrl) ? srcCfg.avatarUrl : (isValidAvatar(avatar) ? avatar : srcCfg.avatarUrl);
     const cleanItems = items
       .filter((it) => !hasBlockedKeyword(`${it?.title || ''} ${it?.summary || ''}`, mergedExclude))
       .map((it, idx) => ({

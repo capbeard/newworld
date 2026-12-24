@@ -182,10 +182,16 @@ export default function CustomSourcesPanel({
     };
   }, [pendingImport, platform, existingSourceUrls]);
 
-  const closeImportPreview = () => {
+  const closeImportPreview = useCallback(() => {
     setImportPreview(null);
     onClearPendingImport?.();
-  };
+  }, [onClearPendingImport]);
+
+  useEffect(() => {
+    const onEsc = () => closeImportPreview();
+    window.addEventListener('polaris:escape', onEsc);
+    return () => window.removeEventListener('polaris:escape', onEsc);
+  }, [closeImportPreview]);
 
   const handleConfirmImportSource = () => {
     if (!importPreview || !importPreview.url || !importPreview.apps || importPreview.apps.length === 0) {
@@ -275,7 +281,7 @@ export default function CustomSourcesPanel({
   return (
     <div className="space-y-3">
       {/* 软件源订阅卡片（默认折叠，点击展开） */}
-      <section className="nw-card border p-4 space-y-3">
+      <section className="polaris-card border p-4 space-y-3">
         <button
           type="button"
           aria-expanded={subCardOpen}
@@ -284,7 +290,7 @@ export default function CustomSourcesPanel({
         >
           <div className="min-w-0 space-y-0.5">
             <h3 className="text-sm font-semibold">软件源订阅</h3>
-            <p className="text-xs" style={{ color: 'var(--nw-muted)' }}>
+            <p className="text-xs" style={{ color: 'var(--polaris-muted)' }}>
               {customSources.length > 0
                 ? `已添加 ${customSources.length} 个源 · 点击${subCardOpen ? '收起' : '展开'}添加更多`
                 : `点击${subCardOpen ? '收起' : '展开'}勾选推荐公开源或粘贴自定义 JSON 源`}
@@ -292,14 +298,14 @@ export default function CustomSourcesPanel({
           </div>
           <span
             className="shrink-0 p-1.5 rounded-full"
-            style={{ backgroundColor: 'var(--nw-pill)', color: 'var(--nw-muted)' }}
+            style={{ backgroundColor: 'var(--polaris-pill)', color: 'var(--polaris-muted)' }}
           >
             {subCardOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
           </span>
         </button>
 
         {subCardOpen && (
-          <div className="pt-3 border-t space-y-3.5" style={{ borderColor: 'var(--nw-border)' }}>
+          <div className="pt-3 border-t space-y-3.5" style={{ borderColor: 'var(--polaris-border)' }}>
             {presetList.length > 0 && (
               <div className="space-y-2">
                 <div className="text-xs font-semibold">推荐公开源</div>
@@ -313,8 +319,8 @@ export default function CustomSourcesPanel({
                         alreadyAdded ? 'opacity-60' : 'cursor-pointer'
                       }`}
                       style={{
-                        backgroundColor: 'var(--nw-surface)',
-                        borderColor: checked ? 'var(--nw-gold-border)' : 'var(--nw-border)'
+                        backgroundColor: 'var(--polaris-surface)',
+                        borderColor: checked ? 'var(--polaris-gold-border)' : 'var(--polaris-border)'
                       }}
                     >
                       <button
@@ -332,13 +338,13 @@ export default function CustomSourcesPanel({
                         style={
                           alreadyAdded || checked
                             ? {
-                                backgroundColor: 'var(--nw-gold)',
-                                borderColor: 'var(--nw-gold)',
-                                color: 'var(--nw-gold-fg)'
+                                backgroundColor: 'var(--polaris-gold)',
+                                borderColor: 'var(--polaris-gold)',
+                                color: 'var(--polaris-gold-fg)'
                               }
                             : {
-                                backgroundColor: 'var(--nw-bg)',
-                                borderColor: 'var(--nw-border)'
+                                backgroundColor: 'var(--polaris-bg)',
+                                borderColor: 'var(--polaris-border)'
                               }
                         }
                       >
@@ -348,10 +354,10 @@ export default function CustomSourcesPanel({
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-semibold">{preset.name}</span>
                           {alreadyAdded && (
-                            <span style={{ color: 'var(--nw-muted)' }}>已添加</span>
+                            <span style={{ color: 'var(--polaris-muted)' }}>已添加</span>
                           )}
                         </div>
-                        <p style={{ color: 'var(--nw-muted)' }}>{preset.summary}</p>
+                        <p style={{ color: 'var(--polaris-muted)' }}>{preset.summary}</p>
                       </div>
                     </label>
                   );
@@ -366,8 +372,8 @@ export default function CustomSourcesPanel({
                     onClick={() => void handleAddCheckedPresets()}
                     className="w-full py-2 rounded-xl text-xs font-semibold disabled:opacity-50"
                     style={{
-                      backgroundColor: 'var(--nw-gold)',
-                      color: 'var(--nw-gold-fg)'
+                      backgroundColor: 'var(--polaris-gold)',
+                      color: 'var(--polaris-gold-fg)'
                     }}
                   >
                     {addingPresets
@@ -384,11 +390,11 @@ export default function CustomSourcesPanel({
 
             <div
               className={presetList.length > 0 ? 'pt-3 border-t space-y-2' : 'space-y-2'}
-              style={{ borderColor: 'var(--nw-border)' }}
+              style={{ borderColor: 'var(--polaris-border)' }}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold">添加社区源（JSON）</span>
-                <span className="text-[11px]" style={{ color: 'var(--nw-muted)' }}>
+                <span className="text-[11px]" style={{ color: 'var(--polaris-muted)' }}>
                   {platform === 'android' ? 'F-Droid / Polaris JSON' : 'AltSource / Polaris JSON'}
                 </span>
               </div>
@@ -409,9 +415,9 @@ export default function CustomSourcesPanel({
                   }
                   className="flex-1 min-w-0 px-3 py-1.5 rounded-xl border text-xs outline-none"
                   style={{
-                    backgroundColor: 'var(--nw-bg)',
-                    borderColor: 'var(--nw-border)',
-                    color: 'var(--nw-text)'
+                    backgroundColor: 'var(--polaris-bg)',
+                    borderColor: 'var(--polaris-border)',
+                    color: 'var(--polaris-text)'
                   }}
                 />
                 <button
@@ -419,9 +425,9 @@ export default function CustomSourcesPanel({
                   disabled={addingSource}
                   className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-medium disabled:opacity-60"
                   style={{
-                    backgroundColor: 'var(--nw-surface)',
-                    borderColor: 'var(--nw-border)',
-                    color: 'var(--nw-text)'
+                    backgroundColor: 'var(--polaris-surface)',
+                    borderColor: 'var(--polaris-border)',
+                    color: 'var(--polaris-text)'
                   }}
                 >
                   <Plus size={13} />
@@ -431,7 +437,7 @@ export default function CustomSourcesPanel({
 
               {sourceError && <p className="text-xs text-red-400">{sourceError}</p>}
 
-              <p className="text-[11px] leading-relaxed" style={{ color: 'var(--nw-muted)' }}>
+              <p className="text-[11px] leading-relaxed" style={{ color: 'var(--polaris-muted)' }}>
                 仅支持浏览器端直连解析（无服务端代理）。如遇源不支持跨域预览，可一键复制地址粘贴到签名工具中使用。
               </p>
             </div>
@@ -468,16 +474,16 @@ export default function CustomSourcesPanel({
                     void loadCustomJsonSource(src);
                   }
                 }}
-                className="nw-card border p-3.5 space-y-2.5 cursor-pointer"
+                className="polaris-card border p-3.5 space-y-2.5 cursor-pointer"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-start gap-2.5 min-w-0">
                     <div
                       className="w-8 h-8 rounded-xl border flex items-center justify-center shrink-0"
                       style={{
-                        backgroundColor: 'var(--nw-surface)',
-                        borderColor: 'var(--nw-border)',
-                        color: 'var(--nw-muted)'
+                        backgroundColor: 'var(--polaris-surface)',
+                        borderColor: 'var(--polaris-border)',
+                        color: 'var(--polaris-muted)'
                       }}
                     >
                       <Package size={15} />
@@ -490,15 +496,15 @@ export default function CustomSourcesPanel({
                         <span
                           className="px-2 py-0.5 rounded-full text-[10px] border"
                           style={{
-                            backgroundColor: 'var(--nw-surface)',
-                            borderColor: 'var(--nw-border)',
-                            color: 'var(--nw-muted)'
+                            backgroundColor: 'var(--polaris-surface)',
+                            borderColor: 'var(--polaris-border)',
+                            color: 'var(--polaris-muted)'
                           }}
                         >
                           {src.kind === 'fdroid' ? 'F-Droid' : 'AltSource'}
                         </span>
                       </div>
-                      <p className="text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
+                      <p className="text-[11px] truncate" style={{ color: 'var(--polaris-muted)' }}>
                         {src.url}
                       </p>
                     </div>
@@ -510,7 +516,7 @@ export default function CustomSourcesPanel({
                       aria-label="复制源地址"
                       onClick={() => onCopy(src.url, '已复制源地址')}
                       className="p-1.5 rounded-lg border"
-                      style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+                      style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
                     >
                       <Copy size={12} />
                     </button>
@@ -522,15 +528,15 @@ export default function CustomSourcesPanel({
                         onToast('已删除该软件源');
                       }}
                       className="p-1.5 rounded-lg border"
-                      style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+                      style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
                     >
                       <Trash2 size={12} />
                     </button>
                   </div>
                 </div>
 
-                <div className="pt-2 border-t space-y-2" style={{ borderColor: 'var(--nw-border)' }}>
-                  <div className="text-xs" style={{ color: 'var(--nw-muted)' }}>
+                <div className="pt-2 border-t space-y-2" style={{ borderColor: 'var(--polaris-border)' }}>
+                  <div className="text-xs" style={{ color: 'var(--polaris-muted)' }}>
                     {st?.loading
                       ? '正在浏览器直连解析...'
                       : st?.apps
@@ -544,19 +550,19 @@ export default function CustomSourcesPanel({
                     <div
                       className="p-2.5 rounded-xl border text-xs space-y-2"
                       style={{
-                        backgroundColor: 'var(--nw-surface)',
-                        borderColor: 'var(--nw-border)'
+                        backgroundColor: 'var(--polaris-surface)',
+                        borderColor: 'var(--polaris-border)'
                       }}
                     >
-                      <p style={{ color: 'var(--nw-muted)' }}>{st.errorMsg}</p>
+                      <p style={{ color: 'var(--polaris-muted)' }}>{st.errorMsg}</p>
                       <button
                         type="button"
                         onClick={() => onCopy(src.url, '已复制源地址')}
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs"
                         style={{
-                          backgroundColor: 'var(--nw-card)',
-                          borderColor: 'var(--nw-border)',
-                          color: 'var(--nw-text)'
+                          backgroundColor: 'var(--polaris-card)',
+                          borderColor: 'var(--polaris-border)',
+                          color: 'var(--polaris-text)'
                         }}
                       >
                         <Copy size={11} />
@@ -600,21 +606,21 @@ export default function CustomSourcesPanel({
             aria-modal="true"
             aria-label="导入软件源预览"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[480px] max-h-[84dvh] nw-sheet sm:rounded-[24px] border p-4 pt-3 flex flex-col gap-3 overflow-hidden"
+            className="w-full max-w-[480px] max-h-[84dvh] polaris-sheet sm:rounded-[24px] border p-4 pt-3 flex flex-col gap-3 overflow-hidden"
             style={{
-              color: 'var(--nw-text)',
+              color: 'var(--polaris-text)',
               paddingBottom: 'calc(1.1rem + env(safe-area-inset-bottom))'
             }}
           >
-            <div className="nw-sheet-handle sm:hidden" />
+            <div className="polaris-sheet-handle sm:hidden" />
             <div
               className="flex items-center justify-between gap-2 pb-2 border-b"
-              style={{ borderColor: 'var(--nw-border)' }}
+              style={{ borderColor: 'var(--polaris-border)' }}
             >
               <div className="min-w-0">
                 <h3 className="text-sm font-semibold truncate">导入软件源预览</h3>
                 {importPreview.url && (
-                  <p className="text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
+                  <p className="text-[11px] truncate" style={{ color: 'var(--polaris-muted)' }}>
                     {importPreview.url}
                   </p>
                 )}
@@ -624,7 +630,7 @@ export default function CustomSourcesPanel({
                 aria-label="关闭预览"
                 onClick={closeImportPreview}
                 className="shrink-0 p-1.5 rounded-full"
-                style={{ backgroundColor: 'var(--nw-pill)', color: 'var(--nw-muted)' }}
+                style={{ backgroundColor: 'var(--polaris-pill)', color: 'var(--polaris-muted)' }}
               >
                 <X size={14} />
               </button>
@@ -632,7 +638,7 @@ export default function CustomSourcesPanel({
 
             <div className="flex-1 overflow-y-auto space-y-2.5 text-xs">
               {importPreview.loading && (
-                <div className="py-6 text-center space-y-2" style={{ color: 'var(--nw-muted)' }}>
+                <div className="py-6 text-center space-y-2" style={{ color: 'var(--polaris-muted)' }}>
                   <p>正在解析软件源并读取应用预览...</p>
                 </div>
               )}
@@ -641,14 +647,14 @@ export default function CustomSourcesPanel({
                 <div
                   className="p-3 rounded-xl border flex items-start gap-2"
                   style={{
-                    backgroundColor: 'var(--nw-surface)',
-                    borderColor: 'var(--nw-border)',
-                    color: 'var(--nw-muted)'
+                    backgroundColor: 'var(--polaris-surface)',
+                    borderColor: 'var(--polaris-border)',
+                    color: 'var(--polaris-muted)'
                   }}
                 >
                   <AlertTriangle size={14} className="shrink-0 mt-0.5" style={{ color: '#f87171' }} />
                   <div className="space-y-1.5 min-w-0">
-                    <div className="font-semibold" style={{ color: 'var(--nw-text)' }}>
+                    <div className="font-semibold" style={{ color: 'var(--polaris-text)' }}>
                       未能导入此软件源
                     </div>
                     <p className="leading-relaxed break-words">{importPreview.errorMsg}</p>
@@ -662,14 +668,14 @@ export default function CustomSourcesPanel({
                   <div
                     className="px-3 py-2 rounded-xl border flex items-center justify-between gap-2"
                     style={{
-                      backgroundColor: 'var(--nw-surface)',
-                      borderColor: 'var(--nw-border)'
+                      backgroundColor: 'var(--polaris-surface)',
+                      borderColor: 'var(--polaris-border)'
                     }}
                   >
                     <span className="font-semibold truncate">
                       {importPreview.sourceName || '未命名软件源'}
                     </span>
-                    <span className="shrink-0 nw-num" style={{ color: 'var(--nw-gold)' }}>
+                    <span className="shrink-0 polaris-num" style={{ color: 'var(--polaris-gold)' }}>
                       共 {importPreview.apps.length} 款
                     </span>
                   </div>
@@ -683,8 +689,8 @@ export default function CustomSourcesPanel({
                           key={previewApp.canonicalId}
                           className="p-2.5 rounded-xl border flex items-center gap-2.5"
                           style={{
-                            backgroundColor: 'var(--nw-surface)',
-                            borderColor: 'var(--nw-border)'
+                            backgroundColor: 'var(--polaris-surface)',
+                            borderColor: 'var(--polaris-border)'
                           }}
                         >
                           {icon ? (
@@ -694,12 +700,12 @@ export default function CustomSourcesPanel({
                               loading="lazy"
                               referrerPolicy="no-referrer"
                               className="w-8 h-8 rounded-lg object-cover shrink-0 border"
-                              style={{ borderColor: 'var(--nw-border)' }}
+                              style={{ borderColor: 'var(--polaris-border)' }}
                             />
                           ) : (
                             <div
                               className="w-8 h-8 rounded-lg border flex items-center justify-center font-bold shrink-0"
-                              style={{ borderColor: 'var(--nw-border)' }}
+                              style={{ borderColor: 'var(--polaris-border)' }}
                             >
                               {previewApp.name.slice(0, 1).toUpperCase()}
                             </div>
@@ -708,12 +714,12 @@ export default function CustomSourcesPanel({
                             <div className="flex items-center gap-1.5">
                               <span className="font-medium truncate">{previewApp.name}</span>
                               {ver && (
-                                <span className="shrink-0 text-[10px] nw-num" style={{ color: 'var(--nw-muted)' }}>
+                                <span className="shrink-0 text-[10px] polaris-num" style={{ color: 'var(--polaris-muted)' }}>
                                   {/^v/i.test(ver) ? ver : `v${ver}`}
                                 </span>
                               )}
                             </div>
-                            <p className="text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
+                            <p className="text-[11px] truncate" style={{ color: 'var(--polaris-muted)' }}>
                               {previewApp.summary}
                             </p>
                           </div>
@@ -721,7 +727,7 @@ export default function CustomSourcesPanel({
                       );
                     })}
                     {importPreview.apps.length > 6 && (
-                      <p className="text-center text-[11px]" style={{ color: 'var(--nw-muted)' }}>
+                      <p className="text-center text-[11px]" style={{ color: 'var(--polaris-muted)' }}>
                         仅预览前 6 款，确认加入后可查看全部 {importPreview.apps.length} 款
                       </p>
                     )}
@@ -732,16 +738,16 @@ export default function CustomSourcesPanel({
 
             <div
               className="pt-2 border-t flex items-center justify-end gap-2 text-xs"
-              style={{ borderColor: 'var(--nw-border)' }}
+              style={{ borderColor: 'var(--polaris-border)' }}
             >
               <button
                 type="button"
                 onClick={closeImportPreview}
                 className="px-3.5 py-2 rounded-xl border font-medium"
                 style={{
-                  backgroundColor: 'var(--nw-surface)',
-                  borderColor: 'var(--nw-border)',
-                  color: 'var(--nw-text)'
+                  backgroundColor: 'var(--polaris-surface)',
+                  borderColor: 'var(--polaris-border)',
+                  color: 'var(--polaris-text)'
                 }}
               >
                 {importPreview.errorMsg ? '知道了' : '取消'}
@@ -753,8 +759,8 @@ export default function CustomSourcesPanel({
                   onClick={handleConfirmImportSource}
                   className="px-4 py-2 rounded-xl font-semibold disabled:opacity-50"
                   style={{
-                    backgroundColor: 'var(--nw-gold)',
-                    color: 'var(--nw-gold-fg)'
+                    backgroundColor: 'var(--polaris-gold)',
+                    color: 'var(--polaris-gold-fg)'
                   }}
                 >
                   {importPreview.duplicate ? '已添加' : '确认加入自定义源'}

@@ -2,10 +2,49 @@ import type { MirrorSource, SiteConfig, UserPrefs } from '@/types/contract';
 import { getPrefs, savePrefs } from './storage';
 import { isSafeHttpsUrl } from './url';
 
-const MIRROR_BENCH_SESSION_KEY = 'nw:mirror-bench:v1';
+const MIRROR_BENCH_SESSION_KEY = 'polaris:mirror-bench:v1';
+const LEGACY_MIRROR_BENCH_SESSION_KEY = 'nw:mirror-bench:v1';
 const MIRROR_BENCH_TTL_MS = 30 * 60 * 1000;
 let runtimeFallbackDirect = false;
+let lastFastestLatencyMs: number | null = null;
 let benchInFlight: Promise<MirrorBenchmarkReport | null> | null = null;
+
+function readCachedBench(): { testedAt?: number; fastestId?: string | null; fastestLatencyMs?: number | null } | null {
+  if (typeof window === 'undefined' || typeof window.sessionStorage === 'undefined') return null;
+  try {
+    let raw = window.sessionStorage.getItem(MIRROR_BENCH_SESSION_KEY);
+    if (!raw) {
+      const legacy = window.sessionStorage.getItem(LEGACY_MIRROR_BENCH_SESSION_KEY);
+      if (legacy) {
+        window.sessionStorage.setItem(MIRROR_BENCH_SESSION_KEY, legacy);
+        window.sessionStorage.removeItem(LEGACY_MIRROR_BENCH_SESSION_KEY);
+        raw = legacy;
+      }
+    }
+    if (!raw) return null;
+    return JSON.parse(raw) as { testedAt?: number; fastestId?: string | null; fastestLatencyMs?: number | null };
+  } catch {
+    return null;
+  }
+}
+
+export function getCachedMirrorBenchmark(): {
+  fresh: boolean;
+  fastestId: string | null;
+  latencyMs: number | null;
+} {
+  const cached = readCachedBench();
+  if (cached && typeof cached.testedAt === 'number' && Date.now() - cached.testedAt < MIRROR_BENCH_TTL_MS) {
+    runtimeFallbackDirect = cached.fastestId === null;
+    lastFastestLatencyMs = typeof cached.fastestLatencyMs === 'number' ? cached.fastestLatencyMs : null;
+    return {
+      fresh: true,
+      fastestId: cached.fastestId ?? null,
+      latencyMs: lastFastestLatencyMs
+    };
+  }
+  return { fresh: false, fastestId: null, latencyMs: null };
+}
 
 export function isMirrorRuntimeFallbackDirect(): boolean {
   return runtimeFallbackDirect;
@@ -13,14 +52,23 @@ export function isMirrorRuntimeFallbackDirect(): boolean {
 
 export function getMirrorRuntimeLabel(
   prefs: UserPrefs,
-  config: SiteConfig | null
+  config: SiteConfig | null,
+  isTesting = false
 ): string {
   if (!prefs.mirror.enabled) return '已关闭 · 官方直连';
+  if (isTesting) return '自动择优 · 测速中…';
   if (runtimeFallbackDirect) return '全部镜像暂不可用 · 已自动回退直连';
   const resolved = resolveMirrorConfig(prefs, config);
-  return resolved.enabled && resolved.prefix
-    ? `自动择优 · ${resolved.label}`
-    : '自动择优 · 官方直连';
+  if (resolved.enabled && resolved.prefix) {
+    const latency =
+      typeof lastFastestLatencyMs === 'number'
+        ? lastFastestLatencyMs
+        : getCachedMirrorBenchmark().latencyMs;
+    return latency !== null
+      ? `自动择优 · ${resolved.label} · ${latency}ms`
+      : `自动择优 · ${resolved.label}`;
+  }
+  return '自动择优 · 官方直连';
 }
 
 export interface MirrorProbeResult {
@@ -187,27 +235,22 @@ export async function ensureAutoMirrorSpeedtest(
   const curr = getPrefs();
   if (!curr.mirror.enabled) return null;
 
-  if (!force && typeof window !== 'undefined' && typeof window.sessionStorage !== 'undefined') {
-    try {
-      const raw = window.sessionStorage.getItem(MIRROR_BENCH_SESSION_KEY);
-      if (raw) {
-        const cached = JSON.parse(raw) as { testedAt?: number; fastestId?: string | null };
-        if (
-          typeof cached.testedAt === 'number' &&
-          Date.now() - cached.testedAt < MIRROR_BENCH_TTL_MS
-        ) {
-          runtimeFallbackDirect = cached.fastestId === null;
-          return null;
-        }
-      }
-    } catch {
-      // ignore
-    }
+  if (!force) {
+    const cached = getCachedMirrorBenchmark();
+    if (cached.fresh) return null;
   }
 
   if (benchInFlight) return benchInFlight;
   benchInFlight = benchmarkMirrors(mirrors, 4000)
     .then((report) => {
+      const fastestEntry = report.fastestId
+        ? report.results.find((r) => r.id === report.fastestId)
+        : null;
+      const fastestLatencyMs =
+        fastestEntry && typeof fastestEntry.latencyMs === 'number'
+          ? fastestEntry.latencyMs
+          : null;
+      lastFastestLatencyMs = fastestLatencyMs;
       if (report.fastestId) {
         runtimeFallbackDirect = false;
         const latest = getPrefs();
@@ -228,7 +271,11 @@ export async function ensureAutoMirrorSpeedtest(
         try {
           window.sessionStorage.setItem(
             MIRROR_BENCH_SESSION_KEY,
-            JSON.stringify({ testedAt: report.testedAt, fastestId: report.fastestId })
+            JSON.stringify({
+              testedAt: report.testedAt,
+              fastestId: report.fastestId,
+              fastestLatencyMs
+            })
           );
         } catch {
           // ignore

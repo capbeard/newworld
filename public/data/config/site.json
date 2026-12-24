@@ -6,12 +6,12 @@
   "brandRight": "",
   "slogan": "跟着北极星，找好应用",
   "curatorName": "capbeard",
-  "appVersion": "0.2.1",
+  "appVersion": "0.3.0",
   "repoUrl": "https://github.com/capbeard/polaris",
-  "telegramChannelUrl": "https://t.me/newworld_app",
-  "telegramFeedbackUrl": "https://t.me/newworld_app_chat",
-  "telegramGroupUrl": "https://t.me/newworld_app_chat",
-  "telegramNote": "官方频道与交流群",
+  "telegramChannelUrl": "",
+  "telegramFeedbackUrl": "",
+  "telegramGroupUrl": "",
+  "telegramNote": "",
   "telegramBotUsername": "",
   "telegramBotNote": "",
   "mirrors": [
@@ -139,7 +139,7 @@
   "analytics": {
     "cfBeaconToken": "66bc9099624844e29ae059a4fb81cf53"
   },
-  "aboutText": "Polaris 专注于优质第三方开源应用的发现、收藏与版本追踪，同时在「设置 -> 进阶」中保留自建私服容器索引。代码开源且品牌可配置，所有外链均保留客观出处。",
+  "aboutText": "Polaris 专注于优质第三方开源应用的发现、收藏与版本追踪。代码开源且品牌可配置，所有外链均保留客观出处。",
   "termsSummary": "本站仅提供公开开源项目索引、资讯摘要与外链跳转，不托管安装包或影视资源本体；所有外部文件及脚本均由第三方源或原作者提供，请在使用前自行判断与核验。",
   "privacySummary": "本站为纯静态前端架构，不设后端数据库。你的收藏、自填软件源与偏好设置仅保存在当前浏览器的 localStorage 中，可随时导出 JSON 备份或清空。",
   "cfBeaconToken": "66bc9099624844e29ae059a4fb81cf53"

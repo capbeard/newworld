@@ -266,3 +266,12 @@
 - **新手引导迁出应用至 README**：删除 `src/components/OnboardingModal.tsx` 及无引用旧组件 `MePanel.tsx`、`RoadmapGuideSheet.tsx`；移除设置页「使用说明」三按钮卡片，改为唯一外链「新手指南（README）」直达仓库主页 `#快速上手`；`README.md` 完整重写为 Polaris 首页与四步快速上手指南（安装 IPA / 添加软件源 / 收藏与下载追踪 / 长按切换签名工具）。保留 `UserPrefs.onboarding` 可选字段以兼容旧 JSON 备份导入。
 - **去顶栏与顶部防透遮罩**：移除 `AppLayout.astro` 顶部品牌 `<header>`（图标 + Polaris + 口号），所有页面直达内容（品牌保留在设置页关于弹窗与 README）；新增固定 `.nw-status-backdrop`（`fixed top-0 inset-x-0 z-30 h-[env(safe-area-inset-top)]`）适配深浅双色毛玻璃/近不透明底，同步更新 `meta[name="theme-color"]`（深色 `#090b10` / 浅色 `#f2f2f7`）；`DiscoverFeed` / `AppsHub` / `SelfhostHub` 吸顶筛选栏改为 `sticky top-[env(safe-area-inset-top)]` 紧贴安全区下沿。
 - **保留与外部待办**：Bundle ID（`app.newworld.ios` / `.ShareExtension`）、`newworld://` Scheme、`nw:*` 存储键、四底栏、进阶私服、深浅双版图标、镜像加速默认开启与长按 5 款签名工具全部保持不变。仓外引用（`capbeard/ipa-source` 下载链接、Cloudflare Workers Git 连接与 `newworld.finn199502.workers.dev`、Telegram `@newworld_app*`、Deploy Key 标题）不在本仓修改范围，已列清单交站长/Muse 处理。
+
+
+## 2026-12-24 (feat/ipa-mvp · `v0.3.0`)：架构收口、Bundle ID 改名 `app.polaris.ios`、体验精修与桌面端适配
+
+- **砍掉私服容器与 3 底栏收口**：彻底移除 `设置 → 进阶 → 私服容器`、`/selfhost`、`/build`、`DockerCard`、`SelfhostHub`、`pipeline:docker`、Docker JSON 数据与相关指南。根路由 `/` 直接展示「应用」主页面，底栏精简为 3 项（应用 / 收藏 / 设置）；旧路径 `/apps`、`/sideload` 自动重定向至 `/`。
+- **极简品牌头与「今日种草」收编**：仅在 `/` 吸顶顶栏左侧放置北极星图标 + `<h1>Polaris</h1>`（无口号，不增加顶栏高度）。信息流源严格精简为 6 个（默认开启：小众软件 / 异次元 / 少数派；可选开启：Widget / 秀儿科技 / 开源中国），裁撤其余 9 个源并本地化全部 6 枚源图标，收编为「应用」页顶部紧凑可折叠「今日种草」横滑条，仅保留已读置灰、收藏、直达原链、一键搜应用 4 个动作。
+- **命名与包名彻底收口**：Bundle ID 正式改名为 `app.polaris.ios` 与 `app.polaris.ios.ShareExtension`；URL Scheme 注册 `polaris://` 并双注册 `newworld://` 过渡一个版本；`localStorage` 由 `nw:*` 自动无损迁移至 `polaris:*`（校验后删旧键），备份导出升为 `version: 4` 并双读兼容旧字段；SW 缓存升级为 `polaris-cache-v1` / `polaris-img-v1`；IndexedDB、事件名、CSS 变量与类名统一改为 `polaris`。
+- **域名与外部入口**：按站长拍板，设置页隐藏 Telegram 群组入口（清理硬编码 `@newworld_app` 回退与「待站长填地址」文案）；Cloudflare Workers 服务名切至 `polaris`（`https://polaris.finn199502.workers.dev`），新增 `worker/index.ts` 通过 `ENABLE_LEGACY_REDIRECT` 开关控制旧域名 301 跳转。
+- **核心体验与桌面端优化**：设置页使用构建时静态 `site.json` 初始渲染消除 CLS；镜像加速先显示 `自动择优 · 测速中…`，完成显示节点与实测毫秒延迟并支持重测；收藏离线快照持久化完整元数据（图标/版本/Star/体积/更新时间/作者/仓库）并在收藏页复用 `AppCard`；转签名主按钮升级为分裂按钮（Split Button）并在设置页新增「默认签名工具」；`>=1024px` 放宽至 `880px` 双列网格，新增 `Esc` / `/` / `Cmd+K` 快捷键、主题同步细滚动条与横向胶囊右侧渐隐遮罩。

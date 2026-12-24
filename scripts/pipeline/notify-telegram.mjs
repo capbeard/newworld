@@ -3,7 +3,7 @@ import path from 'node:path';
 import { DATA_DIR, ROOT_DIR, fetchWithTimeout, readJsonSafe } from './lib.mjs';
 
 const SITE_BASE_URL = (
-  process.env.SITE_BASE_URL || 'https://newworld.finn199502.workers.dev'
+  process.env.SITE_BASE_URL || 'https://polaris.finn199502.workers.dev'
 ).replace(/\/+$/, '');
 
 function loadPreviousSnapshot(relPath) {
@@ -30,10 +30,7 @@ function parseSubscribedIds(raw) {
 }
 
 function buildDeepLink(cid) {
-  if (cid.startsWith('docker:')) {
-    return `${SITE_BASE_URL}/selfhost?project=${encodeURIComponent(cid)}`;
-  }
-  return `${SITE_BASE_URL}/apps?app=${encodeURIComponent(cid)}`;
+  return `${SITE_BASE_URL}/?app=${encodeURIComponent(cid)}`;
 }
 
 function collectVersionMap(dataset) {
@@ -59,8 +56,7 @@ async function main() {
   const subscribedIds = parseSubscribedIds(process.env.TELEGRAM_SUBSCRIBED_IDS);
   const datasets = [
     'public/data/apps/ios.json',
-    'public/data/apps/android.json',
-    'public/data/apps/docker.json'
+    'public/data/apps/android.json'
   ];
   const updates = [];
 
@@ -85,14 +81,14 @@ async function main() {
   if (updates.length === 0) {
     console.log(
       subscribedIds.size > 0
-        ? '[notify-telegram] No subscribed app/docker updates detected.'
+        ? '[notify-telegram] No subscribed app updates detected.'
         : '[notify-telegram] No version changes detected.'
     );
     return;
   }
 
   const header =
-    subscribedIds.size > 0 ? '新世界 · 收藏应用新版提醒' : '新世界 · 版本动态更新';
+    subscribedIds.size > 0 ? 'Polaris · 收藏应用新版提醒' : 'Polaris · 版本动态更新';
   const text = [header, ...updates.slice(0, 15)].join('\n');
   const res = await fetchWithTimeout(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: 'POST',

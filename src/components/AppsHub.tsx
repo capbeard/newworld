@@ -18,6 +18,7 @@ import { applyMirrorUrl, ensureAutoMirrorSpeedtest } from '@/lib/mirror';
 import { SHARE_IMPORT_EVENT, type ShareImportPayload } from '@/lib/native';
 import {
   STORAGE_CHANGE_EVENT,
+  buildAppFavoriteSnapshot,
   getCustomSources,
   getDefaultPrefs,
   getFavorites,
@@ -30,7 +31,6 @@ import {
 import { formatRelativeTime } from '@/lib/time';
 import { usePullToRefresh } from '@/lib/usePullToRefresh';
 import { useSwipeNavigation } from '@/lib/useSwipeTabs';
-import { sanitizeHttpsUrl } from '@/lib/url';
 import {
   APP_CATEGORY_META,
   type AppCategory,
@@ -41,6 +41,7 @@ import {
   type UserPrefs
 } from '@/types/contract';
 import AppCard from './apps/AppCard';
+import DailyPicksStrip from './apps/DailyPicksStrip';
 
 const CustomSourcesPanel = lazy(() => import('./apps/CustomSourcesPanel'));
 
@@ -78,7 +79,10 @@ export default function AppsHub() {
   const [customSources, setCustomSources] = useState<CustomSource[]>([]);
   const [pendingImport, setPendingImport] = useState<ShareImportPayload | null>(null);
   const [focusedAppId, setFocusedAppId] = useState<string | null>(null);
+  const [picksRefreshToken, setPicksRefreshToken] = useState(0);
+  const [resolvedTheme, setResolvedTheme] = useState<'dark' | 'light'>('dark');
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   const platform: 'ios' | 'android' = prefs.platform === 'android' ? 'android' : 'ios';
 
@@ -107,6 +111,9 @@ export default function AppsHub() {
     setCustomSources(
       getCustomSources().filter((s) => (s.platform || 'ios') === nextPlatform)
     );
+    if (typeof document !== 'undefined') {
+      setResolvedTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+    }
     setHydrated(true);
   }, []);
 
@@ -179,7 +186,10 @@ export default function AppsHub() {
         if (getPrefs().mirror.enabled) {
           void ensureAutoMirrorSpeedtest(cfg, false);
         }
-        if (bypassCache) showToast('已刷新应用列表');
+        if (bypassCache) {
+          setPicksRefreshToken((n) => n + 1);
+          showToast('已刷新应用列表');
+        }
       } catch (err) {
         setError(err instanceof Error ? err.message : '加载应用数据失败');
       } finally {
@@ -295,17 +305,11 @@ export default function AppsHub() {
 
   const handleToggleFav = (e: React.MouseEvent, app: AppEntry) => {
     e.stopPropagation();
-    const primaryUrl = sanitizeHttpsUrl(app.channels[0]?.url);
     const saved = toggleFavorite({
       type: 'app',
       id: app.canonicalId,
       canonicalId: app.canonicalId,
-      snapshot: {
-        title: app.name,
-        summary: app.summary,
-        category: app.category,
-        url: primaryUrl
-      }
+      snapshot: buildAppFavoriteSnapshot(app)
     });
     setPopId(app.canonicalId);
     setTimeout(() => setPopId((prev) => (prev === app.canonicalId ? null : prev)), 260);
@@ -314,6 +318,7 @@ export default function AppsHub() {
 
   const handleToggleGhFav = (hit: GitHubRepoHit) => {
     const cid = `${platform}:gh:${hit.fullName}`;
+    const owner = hit.fullName.split('/')[0];
     const saved = toggleFavorite({
       type: 'app',
       id: cid,
@@ -322,11 +327,29 @@ export default function AppsHub() {
         title: hit.name,
         summary: hit.description,
         category: 'other',
-        url: hit.releaseUrl || hit.htmlUrl
+        url: hit.releaseAssetUrl || hit.releaseUrl || hit.htmlUrl,
+        repoUrl: hit.htmlUrl,
+        ...(owner ? { author: owner, iconUrl: `https://github.com/${owner}.png?size=80` } : {}),
+        ...(hit.latestVersion ? { version: hit.latestVersion } : {}),
+        ...(hit.stars > 0 ? { stars: hit.stars } : {}),
+        ...(hit.updatedAt ? { updatedAt: hit.updatedAt } : {})
       }
     });
     showToast(saved ? '已加入收藏夹' : '已取消收藏');
   };
+
+  const handleSearchAppFromPick = useCallback((keyword: string) => {
+    setActiveTab('trending');
+    setSelectedCategory('all');
+    setSearchInput(keyword);
+    window.setTimeout(() => {
+      const el = searchInputRef.current;
+      if (el) {
+        el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        el.focus();
+      }
+    }, 60);
+  }, []);
 
   const handleGitHubSearch = async () => {
     const q = searchInput.trim();
@@ -398,7 +421,7 @@ export default function AppsHub() {
           className="flex items-center justify-center gap-1.5 text-[11px] overflow-hidden transition-[height] duration-150"
           style={{
             height: `${refreshing ? 34 : pullDistance}px`,
-            color: readyToRefresh || refreshing ? 'var(--nw-gold)' : 'var(--nw-muted)'
+            color: readyToRefresh || refreshing ? 'var(--polaris-gold)' : 'var(--polaris-muted)'
           }}
         >
           <RefreshCw size={13} className={refreshing ? 'animate-spin' : ''} />
@@ -408,12 +431,26 @@ export default function AppsHub() {
         </div>
       )}
 
-      {/* 吸顶横向标签栏（高星热门 / 我的软件源） */}
+      {/* 吸顶顶栏（2A 极简品牌头 + 高星热门/自定义源） */}
       <div
-        className="nw-glass sticky top-[env(safe-area-inset-top)] z-20 -mx-4 px-4 py-2.5 border-b flex items-center gap-2"
-        style={{ borderColor: 'var(--nw-border)' }}
+        className="polaris-glass sticky top-[env(safe-area-inset-top)] z-20 -mx-4 px-4 py-2 border-b flex items-center justify-between gap-2"
+        style={{ borderColor: 'var(--polaris-border)' }}
       >
-        <div ref={primaryTabBarRef} className="flex-1 flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
+        <div className="shrink-0 flex items-center gap-2 min-w-0">
+          <img
+            src={resolvedTheme === 'light' ? '/icons/icon-light-192.png?v=21' : '/icons/icon-192.png?v=21'}
+            alt="Polaris"
+            width={24}
+            height={24}
+            className="w-6 h-6 rounded-[7px] border object-cover shrink-0"
+            style={{ borderColor: 'var(--polaris-border)', backgroundColor: 'var(--polaris-card)' }}
+          />
+          <h1 className="text-[15px] font-extrabold tracking-tight leading-none" style={{ color: 'var(--polaris-text)' }}>
+            Polaris
+          </h1>
+        </div>
+
+        <div ref={primaryTabBarRef} className="flex items-center gap-1.5 overflow-x-auto polaris-scroll-hide">
           {tabOptions.map((tab) => {
             const selected = tab.id === activeTab;
             return (
@@ -426,13 +463,13 @@ export default function AppsHub() {
                 style={
                   selected
                     ? {
-                        backgroundColor: 'var(--nw-gold)',
-                        color: 'var(--nw-gold-fg)',
+                        backgroundColor: 'var(--polaris-gold)',
+                        color: 'var(--polaris-gold-fg)',
                         fontWeight: 600
                       }
                     : {
-                        backgroundColor: 'var(--nw-pill)',
-                        color: 'var(--nw-muted)',
+                        backgroundColor: 'var(--polaris-pill)',
+                        color: 'var(--polaris-muted)',
                         fontWeight: 500
                       }
                 }
@@ -444,6 +481,15 @@ export default function AppsHub() {
         </div>
       </div>
 
+      {/* 今日种草（收编至应用页顶部，紧凑可折叠，不挤出首屏应用列表） */}
+      {activeTab === 'trending' && (
+        <DailyPicksStrip
+          onSearchApp={handleSearchAppFromPick}
+          onToast={showToast}
+          refreshToken={picksRefreshToken}
+        />
+      )}
+
       {/* 站内搜索 + GitHub 公开搜索栏 */}
       {activeTab === 'trending' && (
         <div className="space-y-2">
@@ -452,9 +498,11 @@ export default function AppsHub() {
               <Search
                 size={13}
                 className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                style={{ color: 'var(--nw-muted)' }}
+                style={{ color: 'var(--polaris-muted)' }}
               />
               <input
+                ref={searchInputRef}
+                data-polaris-search="true"
                 type="search"
                 value={searchInput}
                 onChange={(e) => {
@@ -464,9 +512,9 @@ export default function AppsHub() {
                 placeholder={`搜索站内${platform === 'android' ? '安卓' : ' iOS '}应用或 GitHub 开源仓库...`}
                 className="w-full pl-8 pr-3 py-2 rounded-xl border text-xs outline-none"
                 style={{
-                  backgroundColor: 'var(--nw-card)',
-                  borderColor: 'var(--nw-border)',
-                  color: 'var(--nw-text)'
+                  backgroundColor: 'var(--polaris-card)',
+                  borderColor: 'var(--polaris-border)',
+                  color: 'var(--polaris-text)'
                 }}
               />
             </div>
@@ -478,9 +526,9 @@ export default function AppsHub() {
                 disabled={ghState?.loading}
                 className="shrink-0 px-3 py-2 rounded-xl border text-xs font-medium disabled:opacity-60"
                 style={{
-                  backgroundColor: 'var(--nw-surface)',
-                  borderColor: 'var(--nw-border)',
-                  color: 'var(--nw-text)'
+                  backgroundColor: 'var(--polaris-surface)',
+                  borderColor: 'var(--polaris-border)',
+                  color: 'var(--polaris-text)'
                 }}
               >
                 {ghState?.loading ? '搜索中' : '搜 GitHub'}
@@ -491,7 +539,7 @@ export default function AppsHub() {
           {ghState && (
             <section
               className="rounded-2xl border p-3.5 space-y-2.5 text-xs"
-              style={{ backgroundColor: 'var(--nw-surface)', borderColor: 'var(--nw-border)' }}
+              style={{ backgroundColor: 'var(--polaris-surface)', borderColor: 'var(--polaris-border)' }}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold">
@@ -502,21 +550,21 @@ export default function AppsHub() {
                   type="button"
                   onClick={() => setGhState(null)}
                   className="p-1 rounded border"
-                  style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+                  style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
                 >
                   <X size={12} />
                 </button>
               </div>
 
               {ghState.loading && (
-                <p style={{ color: 'var(--nw-muted)' }}>
+                <p style={{ color: 'var(--polaris-muted)' }}>
                   正在直连 GitHub 检索仓库并检查最新 Release 资产...
                 </p>
               )}
 
               {!ghState.loading && ghState.errorMsg && (
                 <div className="space-y-2">
-                  <p style={{ color: 'var(--nw-muted)' }}>{ghState.errorMsg}</p>
+                  <p style={{ color: 'var(--polaris-muted)' }}>{ghState.errorMsg}</p>
                   {ghState.fallbackUrl && (
                     <a
                       href={ghState.fallbackUrl}
@@ -524,9 +572,9 @@ export default function AppsHub() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border font-medium"
                       style={{
-                        backgroundColor: 'var(--nw-card)',
-                        borderColor: 'var(--nw-border)',
-                        color: 'var(--nw-text)'
+                        backgroundColor: 'var(--polaris-card)',
+                        borderColor: 'var(--polaris-border)',
+                        color: 'var(--polaris-text)'
                       }}
                     >
                       <span>前往 GitHub 网页搜索</span>
@@ -537,7 +585,7 @@ export default function AppsHub() {
               )}
 
               {!ghState.loading && !ghState.errorMsg && ghState.items.length === 0 && (
-                <p style={{ color: 'var(--nw-muted)' }}>未检索到相关开源仓库。</p>
+                <p style={{ color: 'var(--polaris-muted)' }}>未检索到相关开源仓库。</p>
               )}
 
               {!ghState.loading && ghState.items.length > 0 && (
@@ -558,8 +606,8 @@ export default function AppsHub() {
                         key={hit.id}
                         className="rounded-xl border p-2.5 space-y-1.5"
                         style={{
-                          backgroundColor: 'var(--nw-card)',
-                          borderColor: 'var(--nw-border)'
+                          backgroundColor: 'var(--polaris-card)',
+                          borderColor: 'var(--polaris-border)'
                         }}
                       >
                         <div className="flex items-start justify-between gap-2">
@@ -570,16 +618,16 @@ export default function AppsHub() {
                                 <span
                                   className="px-1.5 py-0.5 rounded-full border text-[10px]"
                                   style={{
-                                    backgroundColor: 'var(--nw-gold-soft)',
-                                    color: 'var(--nw-gold)',
-                                    borderColor: 'var(--nw-gold-border)'
+                                    backgroundColor: 'var(--polaris-gold-soft)',
+                                    color: 'var(--polaris-gold)',
+                                    borderColor: 'var(--polaris-gold-border)'
                                   }}
                                 >
                                   {hit.assetKind.toUpperCase()}
                                 </span>
                               )}
                             </div>
-                            <p style={{ color: 'var(--nw-muted)' }}>{hit.description}</p>
+                            <p style={{ color: 'var(--polaris-muted)' }}>{hit.description}</p>
                           </div>
 
                           <button
@@ -590,14 +638,14 @@ export default function AppsHub() {
                             style={
                               isFav
                                 ? {
-                                    backgroundColor: 'var(--nw-gold-soft)',
-                                    borderColor: 'var(--nw-gold-border)',
-                                    color: 'var(--nw-gold)'
+                                    backgroundColor: 'var(--polaris-gold-soft)',
+                                    borderColor: 'var(--polaris-gold-border)',
+                                    color: 'var(--polaris-gold)'
                                   }
                                 : {
-                                    backgroundColor: 'var(--nw-surface)',
-                                    borderColor: 'var(--nw-border)',
-                                    color: 'var(--nw-muted)'
+                                    backgroundColor: 'var(--polaris-surface)',
+                                    borderColor: 'var(--polaris-border)',
+                                    color: 'var(--polaris-muted)'
                                   }
                             }
                           >
@@ -608,9 +656,9 @@ export default function AppsHub() {
 
                         <div
                           className="flex flex-wrap items-center justify-between gap-2 pt-1"
-                          style={{ color: 'var(--nw-muted)' }}
+                          style={{ color: 'var(--polaris-muted)' }}
                         >
-                          <span className="nw-num">
+                          <span className="polaris-num">
                             {hit.stars.toLocaleString()}
                             {hit.updatedAt ? ` · ${formatRelativeTime(hit.updatedAt)}` : ''}
                           </span>
@@ -630,14 +678,24 @@ export default function AppsHub() {
                                       title: hit.name,
                                       summary: hit.description,
                                       category: 'other',
-                                      url: hit.releaseAssetUrl
+                                      url: hit.releaseAssetUrl || hit.releaseUrl || hit.htmlUrl,
+                                      repoUrl: hit.htmlUrl,
+                                      ...(hit.fullName.split('/')[0]
+                                        ? {
+                                            author: hit.fullName.split('/')[0],
+                                            iconUrl: `https://github.com/${hit.fullName.split('/')[0]}.png?size=80`
+                                          }
+                                        : {}),
+                                      ...(hit.latestVersion ? { version: hit.latestVersion } : {}),
+                                      ...(hit.stars > 0 ? { stars: hit.stars } : {}),
+                                      ...(hit.updatedAt ? { updatedAt: hit.updatedAt } : {})
                                     }
                                   })
                                 }
                                 className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold"
                                 style={{
-                                  backgroundColor: 'var(--nw-gold)',
-                                  color: 'var(--nw-gold-fg)'
+                                  backgroundColor: 'var(--polaris-gold)',
+                                  color: 'var(--polaris-gold-fg)'
                                 }}
                               >
                                 <span>下载</span>
@@ -649,7 +707,7 @@ export default function AppsHub() {
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 underline underline-offset-4"
-                              style={{ color: 'var(--nw-text)' }}
+                              style={{ color: 'var(--polaris-text)' }}
                             >
                               <span>仓库</span>
                               <ExternalLink size={11} />
@@ -666,9 +724,9 @@ export default function AppsHub() {
         </div>
       )}
 
-      {/* 二级分类快速筛选 */}
+      {/* 二级分类快速筛选（右侧渐隐遮罩） */}
       {activeTab === 'trending' && (
-        <div ref={categoryBarRef} className="flex items-center gap-1.5 overflow-x-auto nw-scroll-hide">
+        <div ref={categoryBarRef} className="flex items-center gap-1.5 overflow-x-auto polaris-scroll-hide polaris-mask-fade-r pr-6">
           {availableCategories.map((cat) => {
             const active = selectedCategory === cat;
             const label = cat === 'all' ? '全部分类' : APP_CATEGORY_META[cat].label;
@@ -682,15 +740,15 @@ export default function AppsHub() {
                 style={
                   active
                     ? {
-                        backgroundColor: 'var(--nw-gold-soft)',
-                        borderColor: 'var(--nw-gold-border)',
-                        color: 'var(--nw-gold)',
+                        backgroundColor: 'var(--polaris-gold-soft)',
+                        borderColor: 'var(--polaris-gold-border)',
+                        color: 'var(--polaris-gold)',
                         fontWeight: 600
                       }
                     : {
-                        backgroundColor: 'var(--nw-card)',
-                        borderColor: 'var(--nw-border)',
-                        color: 'var(--nw-muted)'
+                        backgroundColor: 'var(--polaris-card)',
+                        borderColor: 'var(--polaris-border)',
+                        color: 'var(--polaris-muted)'
                       }
                 }
               >
@@ -708,10 +766,10 @@ export default function AppsHub() {
             <div
               key={i}
               className="rounded-2xl border p-3.5 space-y-2 animate-pulse"
-              style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+              style={{ backgroundColor: 'var(--polaris-card)', borderColor: 'var(--polaris-border)' }}
             >
-              <div className="h-4 w-1/2 rounded" style={{ backgroundColor: 'var(--nw-surface)' }} />
-              <div className="h-3 w-full rounded" style={{ backgroundColor: 'var(--nw-surface)' }} />
+              <div className="h-4 w-1/2 rounded" style={{ backgroundColor: 'var(--polaris-surface)' }} />
+              <div className="h-3 w-full rounded" style={{ backgroundColor: 'var(--polaris-surface)' }} />
             </div>
           ))}
         </div>
@@ -720,10 +778,10 @@ export default function AppsHub() {
       {!loading && error && (
         <div
           className="rounded-2xl border p-5 text-center space-y-2.5"
-          style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+          style={{ backgroundColor: 'var(--polaris-card)', borderColor: 'var(--polaris-border)' }}
         >
           <p className="text-sm font-medium">应用列表加载失败</p>
-          <p className="text-xs" style={{ color: 'var(--nw-muted)' }}>
+          <p className="text-xs" style={{ color: 'var(--polaris-muted)' }}>
             {error}
           </p>
           <button
@@ -731,9 +789,9 @@ export default function AppsHub() {
             onClick={() => void loadData(false, platform)}
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border text-xs"
             style={{
-              backgroundColor: 'var(--nw-surface)',
-              borderColor: 'var(--nw-border)',
-              color: 'var(--nw-text)'
+              backgroundColor: 'var(--polaris-surface)',
+              borderColor: 'var(--polaris-border)',
+              color: 'var(--polaris-text)'
             }}
           >
             <RotateCcw size={13} />
@@ -745,13 +803,13 @@ export default function AppsHub() {
       {/* Tab 1: 高星热门 */}
       {!loading && !error && activeTab === 'trending' && (
         <div className="space-y-2.5">
-          <div className="flex items-center justify-between gap-2 text-xs" style={{ color: 'var(--nw-muted)' }}>
-            <span className="nw-num">共 {trendingApps.length} 款</span>
+          <div className="flex items-center justify-between gap-2 text-xs" style={{ color: 'var(--polaris-muted)' }}>
+            <span className="polaris-num">共 {trendingApps.length} 款</span>
             <div
               role="group"
               aria-label="快速切换应用平台"
               className="inline-flex rounded-full p-0.5 border shrink-0"
-              style={{ backgroundColor: 'var(--nw-card)', borderColor: 'var(--nw-border)' }}
+              style={{ backgroundColor: 'var(--polaris-card)', borderColor: 'var(--polaris-border)' }}
             >
               {(
                 [
@@ -773,11 +831,11 @@ export default function AppsHub() {
                     style={
                       active
                         ? {
-                            backgroundColor: 'var(--nw-gold)',
-                            color: 'var(--nw-gold-fg)',
+                            backgroundColor: 'var(--polaris-gold)',
+                            color: 'var(--polaris-gold-fg)',
                             fontWeight: 600
                           }
-                        : { color: 'var(--nw-muted)' }
+                        : { color: 'var(--polaris-muted)' }
                     }
                   >
                     {opt.label}
@@ -791,12 +849,12 @@ export default function AppsHub() {
             <div
               className="rounded-2xl border p-5 text-center space-y-2.5 text-xs"
               style={{
-                backgroundColor: 'var(--nw-card)',
-                borderColor: 'var(--nw-border)',
-                color: 'var(--nw-muted)'
+                backgroundColor: 'var(--polaris-card)',
+                borderColor: 'var(--polaris-border)',
+                color: 'var(--polaris-muted)'
               }}
             >
-              <p className="font-medium" style={{ color: 'var(--nw-text)' }}>
+              <p className="font-medium" style={{ color: 'var(--polaris-text)' }}>
                 站内未找到匹配「{searchInput.trim()}」的应用
               </p>
               {searchInput.trim() && (
@@ -805,8 +863,8 @@ export default function AppsHub() {
                   onClick={() => void handleGitHubSearch()}
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold"
                   style={{
-                    backgroundColor: 'var(--nw-gold)',
-                    color: 'var(--nw-gold-fg)'
+                    backgroundColor: 'var(--polaris-gold)',
+                    color: 'var(--polaris-gold-fg)'
                   }}
                 >
                   <Search size={12} />
@@ -820,9 +878,9 @@ export default function AppsHub() {
                 <div
                   className="px-3 py-2 rounded-xl border flex items-center justify-between gap-2 text-xs"
                   style={{
-                    backgroundColor: 'var(--nw-gold-soft)',
-                    borderColor: 'var(--nw-gold-border)',
-                    color: 'var(--nw-gold)'
+                    backgroundColor: 'var(--polaris-gold-soft)',
+                    borderColor: 'var(--polaris-gold-border)',
+                    color: 'var(--polaris-gold)'
                   }}
                 >
                   <span className="truncate font-medium">已定位：{focusedApp.name}</span>
@@ -845,21 +903,23 @@ export default function AppsHub() {
                   </button>
                 </div>
               )}
-              {displayedTrendingApps.map((app) => (
-                <AppCard
-                  key={app.canonicalId}
-                  app={app}
-                  prefs={prefs}
-                  siteConfig={siteConfig}
-                  favorites={favoritesList}
-                  showCategoryBadge={selectedCategory === 'all'}
-                  isPopping={popId === app.canonicalId}
-                  initialExpanded={focusedApp?.canonicalId === app.canonicalId}
-                  onToggleFavorite={handleToggleFav}
-                  onCopy={(text, msg) => void copyText(text, msg)}
-                  onToast={showToast}
-                />
-              ))}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 lg:gap-3 items-start">
+                {displayedTrendingApps.map((app) => (
+                  <AppCard
+                    key={app.canonicalId}
+                    app={app}
+                    prefs={prefs}
+                    siteConfig={siteConfig}
+                    favorites={favoritesList}
+                    showCategoryBadge={selectedCategory === 'all'}
+                    isPopping={popId === app.canonicalId}
+                    initialExpanded={focusedApp?.canonicalId === app.canonicalId}
+                    onToggleFavorite={handleToggleFav}
+                    onCopy={(text, msg) => void copyText(text, msg)}
+                    onToast={showToast}
+                  />
+                ))}
+              </div>
               <div ref={loadMoreRef} className="pt-1">
                 {visibleCount < trendingApps.length ? (
                   <button
@@ -867,15 +927,15 @@ export default function AppsHub() {
                     onClick={() => setVisibleCount((prev) => prev + APPS_PAGE_SIZE)}
                     className="w-full py-2.5 rounded-2xl border text-xs font-medium"
                     style={{
-                      backgroundColor: 'var(--nw-card)',
-                      borderColor: 'var(--nw-border)',
-                      color: 'var(--nw-muted)'
+                      backgroundColor: 'var(--polaris-card)',
+                      borderColor: 'var(--polaris-border)',
+                      color: 'var(--polaris-muted)'
                     }}
                   >
                     加载更多应用（已展示 {displayedTrendingApps.length} / {trendingApps.length} 款）
                   </button>
                 ) : (
-                  <p className="text-center py-2 text-xs" style={{ color: 'var(--nw-muted)' }}>
+                  <p className="text-center py-2 text-xs" style={{ color: 'var(--polaris-muted)' }}>
                     已展示全部 {trendingApps.length} 款应用
                   </p>
                 )}
@@ -906,10 +966,10 @@ export default function AppsHub() {
       {toastMsg && (
         <div
           role="status"
-          className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-50 nw-glass px-4 py-2 rounded-full text-xs font-medium border whitespace-nowrap"
+          className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-50 polaris-glass px-4 py-2 rounded-full text-xs font-medium border whitespace-nowrap"
           style={{
-            borderColor: 'var(--nw-gold-border)',
-            color: 'var(--nw-text)'
+            borderColor: 'var(--polaris-gold-border)',
+            color: 'var(--polaris-text)'
           }}
         >
           {toastMsg}

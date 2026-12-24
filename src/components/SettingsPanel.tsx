@@ -6,26 +6,28 @@ import {
   ExternalLink,
   Gauge,
   Info,
-  MessageSquare,
   RefreshCw,
-  Server,
   Shield,
   SlidersHorizontal,
   Upload,
+  Wrench,
   X
 } from 'lucide-react';
+import siteConfigJson from '../../public/data/config/site.json';
 import { fetchJsonWithTimeout, fetchSiteConfig } from '@/lib/data';
 import {
   checkFavoriteUpdatesAndNotify,
   formatCacheTimestamp,
   getLocalNotifySummary,
   getNativeCapabilities,
+  getSignerById,
   isNativeApp,
   requestLocalNotifyPermission
 } from '@/lib/native';
 import {
   compareVersions,
   ensureAutoMirrorSpeedtest,
+  getCachedMirrorBenchmark,
   getMirrorRuntimeLabel
 } from '@/lib/mirror';
 import {
@@ -39,6 +41,7 @@ import {
 import { sanitizeHttpsUrl } from '@/lib/url';
 import { APP_VERSION } from '@/lib/version';
 import type { SiteConfig, ThemeMode, UserPrefs } from '@/types/contract';
+import SignerPickerModal from './apps/SignerPickerModal';
 
 const ExportBackupModal = lazy(() =>
   import('./me/MeModals').then((m) => ({ default: m.ExportBackupModal }))
@@ -58,10 +61,14 @@ const THEME_LABELS: Record<ThemeMode, string> = {
   system: '跟随系统'
 };
 
+// Build-time static defaults guarantee zero CLS on first paint (no async row popping)
+const STATIC_SITE_CONFIG = siteConfigJson as SiteConfig;
+
 export default function SettingsPanel() {
-  const [siteConfig, setSiteConfig] = useState<SiteConfig | null>(null);
+  const [siteConfig, setSiteConfig] = useState<SiteConfig>(STATIC_SITE_CONFIG);
   const [prefs, setPrefs] = useState<UserPrefs>(() => getDefaultPrefs());
   const [activeSubmenu, setActiveSubmenu] = useState<SubmenuKey>(null);
+  const [showSignerPicker, setShowSignerPicker] = useState(false);
 
   const [exportModalJson, setExportModalJson] = useState<string | null>(null);
   const [importModalOpen, setImportModalOpen] = useState(false);
@@ -74,7 +81,7 @@ export default function SettingsPanel() {
 
   const [infoModal, setInfoModal] = useState<'about' | 'legal' | null>(null);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
-  const [mirrorTesting, setMirrorTesting] = useState(false);
+  const [mirrorTesting, setMirrorTesting] = useState<boolean>(true);
   const [hasLocalNotifyCap, setHasLocalNotifyCap] = useState(false);
   const [lastNotifyCheckAt, setLastNotifyCheckAt] = useState<string | null>(null);
   const [checkingLocalNotify, setCheckingLocalNotify] = useState(false);
@@ -94,8 +101,47 @@ export default function SettingsPanel() {
     setPrefs(getPrefs());
   }, []);
 
+  const runMirrorProbe = useCallback(async (cfg: SiteConfig, force: boolean) => {
+    const currPrefs = getPrefs();
+    if (!currPrefs.mirror.enabled) {
+      setMirrorTesting(false);
+      return;
+    }
+    const cached = getCachedMirrorBenchmark();
+    if (!force && cached.fresh) {
+      setMirrorTesting(false);
+      setPrefs(getPrefs());
+      return;
+    }
+    setMirrorTesting(true);
+    try {
+      const report = await ensureAutoMirrorSpeedtest(cfg, force);
+      setPrefs(getPrefs());
+      if (force && report) {
+        if (!report.fastestId) {
+          showToast('全部镜像暂不可用，已自动回退直连');
+        } else {
+          const hit = report.results.find((r) => r.id === report.fastestId);
+          showToast(
+            hit && typeof hit.latencyMs === 'number'
+              ? `已选最快镜像：${hit.name}（${hit.latencyMs}ms）`
+              : '已完成镜像测速'
+          );
+        }
+      }
+    } finally {
+      setMirrorTesting(false);
+    }
+  }, [showToast]);
+
   useEffect(() => {
-    syncAll();
+    const currPrefs = getPrefs();
+    setPrefs(currPrefs);
+    const cached = getCachedMirrorBenchmark();
+    if (!currPrefs.mirror.enabled || cached.fresh) {
+      setMirrorTesting(false);
+    }
+
     const caps = getNativeCapabilities();
     setHasLocalNotifyCap(caps.isNative && caps.localNotifications);
     if (caps.isNative && caps.localNotifications) {
@@ -109,23 +155,33 @@ export default function SettingsPanel() {
     } catch {
       // ignore
     }
-    void fetchSiteConfig().then((cfg) => {
-      setSiteConfig(cfg);
-      if (getPrefs().mirror.enabled) {
-        setMirrorTesting(true);
-        void ensureAutoMirrorSpeedtest(cfg, false)
-          .then(() => setPrefs(getPrefs()))
-          .finally(() => setMirrorTesting(false));
-      }
-    });
+
+    void fetchSiteConfig()
+      .then((cfg) => {
+        setSiteConfig(cfg);
+        return runMirrorProbe(cfg, false);
+      })
+      .catch(() => {
+        setMirrorTesting(false);
+      });
+
     const onChange = () => syncAll();
+    const onEsc = () => {
+      setActiveSubmenu(null);
+      setShowSignerPicker(false);
+      setExportModalJson(null);
+      setImportModalOpen(false);
+      setInfoModal(null);
+    };
     window.addEventListener(STORAGE_CHANGE_EVENT, onChange);
     window.addEventListener('storage', onChange);
+    window.addEventListener('polaris:escape', onEsc);
     return () => {
       window.removeEventListener(STORAGE_CHANGE_EVENT, onChange);
       window.removeEventListener('storage', onChange);
+      window.removeEventListener('polaris:escape', onEsc);
     };
-  }, [syncAll]);
+  }, [syncAll, runMirrorProbe]);
 
   const copyText = async (text: string, msg: string) => {
     try {
@@ -149,19 +205,9 @@ export default function SettingsPanel() {
     });
     setPrefs(next);
     if (nextEnabled) {
-      showToast('已开启镜像下载加速，正在自动测速');
-      if (siteConfig) {
-        setMirrorTesting(true);
-        void ensureAutoMirrorSpeedtest(siteConfig, true)
-          .then((report) => {
-            setPrefs(getPrefs());
-            if (report && !report.fastestId) {
-              showToast('全部镜像暂不可用，已自动回退直连');
-            }
-          })
-          .finally(() => setMirrorTesting(false));
-      }
+      void runMirrorProbe(siteConfig, true);
     } else {
+      setMirrorTesting(false);
       showToast('已关闭加速，切换为官方直连');
     }
   };
@@ -232,82 +278,111 @@ export default function SettingsPanel() {
     }
   };
 
-  const mirrorStatusText = mirrorTesting
-    ? '正在自动测速择优...'
-    : getMirrorRuntimeLabel(prefs, siteConfig);
-
-  const safeRepoUrl = sanitizeHttpsUrl(siteConfig?.repoUrl);
-  const safeGroupUrl = sanitizeHttpsUrl(
-    siteConfig?.telegramGroupUrl || siteConfig?.telegramFeedbackUrl
-  );
+  const mirrorStatusText = getMirrorRuntimeLabel(prefs, siteConfig, mirrorTesting);
+  const activeSigner = getSignerById(prefs.defaultSigner || 'lcsign');
+  const safeRepoUrl = sanitizeHttpsUrl(siteConfig.repoUrl || STATIC_SITE_CONFIG.repoUrl);
 
   return (
-    <div className="space-y-3.5">
-      {/* 1. 镜像下载加速（默认开启、自动测速、只留单一开关） */}
-      <section className="nw-card border p-4 text-xs">
+    <div className="space-y-3.5 pt-2">
+      {/* 1. 镜像下载加速（默认开启、显示测速中/节点+毫秒数、支持点击重测） */}
+      <section className="polaris-card border p-4 text-xs space-y-2.5">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0 space-y-0.5">
             <div className="flex items-center gap-1.5 text-sm font-semibold">
-              <Gauge size={15} style={{ color: 'var(--nw-gold)' }} />
+              <Gauge size={15} style={{ color: 'var(--polaris-gold)' }} />
               <span>镜像下载加速</span>
             </div>
-            <p className="text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
+            <p className="text-[11px] truncate polaris-num" style={{ color: 'var(--polaris-muted)' }}>
               {mirrorStatusText}
             </p>
           </div>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={prefs.mirror.enabled}
-            aria-label="镜像下载加速开关"
-            onClick={handleToggleMirror}
-            className="shrink-0 px-3 py-1 rounded-full border text-[11px] font-semibold transition-colors"
-            style={
-              prefs.mirror.enabled
-                ? {
-                    backgroundColor: 'var(--nw-gold)',
-                    color: 'var(--nw-gold-fg)',
-                    borderColor: 'var(--nw-gold)'
-                  }
-                : {
-                    backgroundColor: 'var(--nw-surface)',
-                    color: 'var(--nw-muted)',
-                    borderColor: 'var(--nw-border)'
-                  }
-            }
-          >
-            {prefs.mirror.enabled ? '已开' : '已关'}
-          </button>
+          <div className="shrink-0 flex items-center gap-1.5">
+            {prefs.mirror.enabled && (
+              <button
+                type="button"
+                disabled={mirrorTesting}
+                onClick={() => void runMirrorProbe(siteConfig, true)}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium disabled:opacity-60"
+                style={{
+                  backgroundColor: 'var(--polaris-surface)',
+                  borderColor: 'var(--polaris-border)',
+                  color: 'var(--polaris-text)'
+                }}
+              >
+                <RefreshCw size={11} className={mirrorTesting ? 'animate-spin' : ''} />
+                <span>重测</span>
+              </button>
+            )}
+            <button
+              type="button"
+              role="switch"
+              aria-checked={prefs.mirror.enabled}
+              aria-label="镜像下载加速开关"
+              onClick={handleToggleMirror}
+              className="px-3 py-1 rounded-full border text-[11px] font-semibold transition-colors"
+              style={
+                prefs.mirror.enabled
+                  ? {
+                      backgroundColor: 'var(--polaris-gold)',
+                      color: 'var(--polaris-gold-fg)',
+                      borderColor: 'var(--polaris-gold)'
+                    }
+                  : {
+                      backgroundColor: 'var(--polaris-surface)',
+                      color: 'var(--polaris-muted)',
+                      borderColor: 'var(--polaris-border)'
+                    }
+              }
+            >
+              {prefs.mirror.enabled ? '已开' : '已关'}
+            </button>
+          </div>
         </div>
       </section>
 
-      {/* 2. 核心设置：偏好 / 原生本地通知 / 备份 */}
+      {/* 2. 核心设置：默认签名工具 / 外观偏好 / 本地通知 / 备份 */}
       <section
-        className="nw-card border divide-y text-xs overflow-hidden"
-        style={{ borderColor: 'var(--nw-border)' }}
+        className="polaris-card border divide-y text-xs overflow-hidden"
+        style={{ borderColor: 'var(--polaris-border)' }}
       >
+        <button
+          type="button"
+          onClick={() => setShowSignerPicker(true)}
+          className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left"
+          style={{ borderColor: 'var(--polaris-border)' }}
+        >
+          <span className="inline-flex items-center gap-2.5 min-w-0">
+            <Wrench size={15} style={{ color: 'var(--polaris-muted)' }} className="shrink-0" />
+            <span className="font-medium text-sm">默认签名工具</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 shrink-0" style={{ color: 'var(--polaris-muted)' }}>
+            <span>{activeSigner.name}</span>
+            <ChevronRight size={14} />
+          </span>
+        </button>
+
         <button
           type="button"
           onClick={() => setActiveSubmenu('prefs')}
           className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left"
-          style={{ borderColor: 'var(--nw-border)' }}
+          style={{ borderColor: 'var(--polaris-border)' }}
         >
           <span className="inline-flex items-center gap-2.5 min-w-0">
-            <SlidersHorizontal size={15} style={{ color: 'var(--nw-muted)' }} className="shrink-0" />
+            <SlidersHorizontal size={15} style={{ color: 'var(--polaris-muted)' }} className="shrink-0" />
             <span className="font-medium text-sm">外观与偏好</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 shrink-0 truncate" style={{ color: 'var(--nw-muted)' }}>
+          <span className="inline-flex items-center gap-1.5 shrink-0 truncate" style={{ color: 'var(--polaris-muted)' }}>
             <span>{THEME_LABELS[prefs.theme]}</span>
             <ChevronRight size={14} />
           </span>
         </button>
 
         {hasLocalNotifyCap && (
-          <div className="px-4 py-3 space-y-2" style={{ borderColor: 'var(--nw-border)' }}>
+          <div className="px-4 py-3 space-y-2" style={{ borderColor: 'var(--polaris-border)' }}>
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0 space-y-0.5">
                 <div className="font-medium text-sm">本地更新通知</div>
-                <div className="text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
+                <div className="text-[11px] truncate" style={{ color: 'var(--polaris-muted)' }}>
                   {lastNotifyCheckAt
                     ? `启动 + 每日最多 1 次（上次 ${formatCacheTimestamp(lastNotifyCheckAt)}）`
                     : '启动 + 每日最多 1 次检查收藏更新，同版本不重复'}
@@ -336,9 +411,9 @@ export default function SettingsPanel() {
                   }}
                   className="px-2.5 py-1 rounded-full border text-[11px] font-medium disabled:opacity-50"
                   style={{
-                    backgroundColor: 'var(--nw-surface)',
-                    borderColor: 'var(--nw-border)',
-                    color: 'var(--nw-text)'
+                    backgroundColor: 'var(--polaris-surface)',
+                    borderColor: 'var(--polaris-border)',
+                    color: 'var(--polaris-text)'
                   }}
                 >
                   {checkingLocalNotify ? '检查中' : '立即检查'}
@@ -365,14 +440,14 @@ export default function SettingsPanel() {
                   style={
                     prefs.localUpdateNotifyEnabled !== false
                       ? {
-                          backgroundColor: 'var(--nw-gold)',
-                          color: 'var(--nw-gold-fg)',
-                          borderColor: 'var(--nw-gold)'
+                          backgroundColor: 'var(--polaris-gold)',
+                          color: 'var(--polaris-gold-fg)',
+                          borderColor: 'var(--polaris-gold)'
                         }
                       : {
-                          backgroundColor: 'var(--nw-surface)',
-                          color: 'var(--nw-muted)',
-                          borderColor: 'var(--nw-border)'
+                          backgroundColor: 'var(--polaris-surface)',
+                          color: 'var(--polaris-muted)',
+                          borderColor: 'var(--polaris-border)'
                         }
                   }
                 >
@@ -387,102 +462,48 @@ export default function SettingsPanel() {
           type="button"
           onClick={() => setActiveSubmenu('backup')}
           className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left"
-          style={{ borderColor: 'var(--nw-border)' }}
+          style={{ borderColor: 'var(--polaris-border)' }}
         >
           <span className="inline-flex items-center gap-2.5 min-w-0">
-            <Download size={15} style={{ color: 'var(--nw-muted)' }} className="shrink-0" />
+            <Download size={15} style={{ color: 'var(--polaris-muted)' }} className="shrink-0" />
             <span className="font-medium text-sm">备份与恢复</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 shrink-0" style={{ color: 'var(--nw-muted)' }}>
+          <span className="inline-flex items-center gap-1.5 shrink-0" style={{ color: 'var(--polaris-muted)' }}>
             <span>JSON 导入 / 导出</span>
             <ChevronRight size={14} />
           </span>
         </button>
       </section>
 
-      {/* 4. 进阶（私服容器保留完整数据与卡片，收进此入口） */}
-      <section className="nw-card border overflow-hidden text-xs">
-        <div
-          className="px-4 pt-3 pb-1 text-[11px] font-medium"
-          style={{ color: 'var(--nw-muted)' }}
-        >
-          进阶
-        </div>
-        <a
-          href="/selfhost"
-          className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left transition-colors hover:bg-[var(--nw-surface)]"
-        >
-          <span className="inline-flex items-center gap-2.5 min-w-0">
-            <Server size={15} style={{ color: 'var(--nw-gold)' }} className="shrink-0" />
-            <span className="min-w-0">
-              <span className="block font-medium text-sm" style={{ color: 'var(--nw-text)' }}>
-                私服容器
-              </span>
-              <span className="block text-[11px] truncate" style={{ color: 'var(--nw-muted)' }}>
-                Docker 影音 / 代理 / AI / 存储自建方案
-              </span>
-            </span>
-          </span>
-          <ChevronRight size={14} className="shrink-0" style={{ color: 'var(--nw-muted)' }} />
-        </a>
-      </section>
-
-      {/* 5. 标准入口 */}
+      {/* 3. 关于与文档（构建期静态配置直渲染，零异步插入跳动） */}
       <section
-        className="nw-card border divide-y text-xs overflow-hidden"
-        style={{ borderColor: 'var(--nw-border)' }}
+        className="polaris-card border divide-y text-xs overflow-hidden"
+        style={{ borderColor: 'var(--polaris-border)' }}
       >
-        {safeGroupUrl ? (
-          <a
-            href={safeGroupUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full px-4 py-3 flex items-center justify-between gap-2"
-            style={{ borderColor: 'var(--nw-border)' }}
-          >
-            <span className="inline-flex items-center gap-2 font-medium">
-              <MessageSquare size={14} style={{ color: 'var(--nw-gold)' }} />
-              <span>加入 Telegram 群组</span>
-            </span>
-            <ExternalLink size={13} style={{ color: 'var(--nw-muted)' }} />
-          </a>
-        ) : (
-          <div
-            className="w-full px-4 py-3 flex items-center justify-between gap-2"
-            style={{ borderColor: 'var(--nw-border)' }}
-          >
-            <span className="inline-flex items-center gap-2 font-medium">
-              <MessageSquare size={14} style={{ color: 'var(--nw-muted)' }} />
-              <span>加入 Telegram 群组</span>
-            </span>
-            <span style={{ color: 'var(--nw-muted)' }}>待站长填地址</span>
-          </div>
-        )}
-
         <button
           type="button"
           onClick={() => setInfoModal('about')}
           className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left"
-          style={{ borderColor: 'var(--nw-border)' }}
+          style={{ borderColor: 'var(--polaris-border)' }}
         >
           <span className="inline-flex items-center gap-2 font-medium">
-            <Info size={14} style={{ color: 'var(--nw-muted)' }} />
+            <Info size={14} style={{ color: 'var(--polaris-muted)' }} />
             <span>关于 Polaris</span>
           </span>
-          <ChevronRight size={14} style={{ color: 'var(--nw-muted)' }} />
+          <ChevronRight size={14} style={{ color: 'var(--polaris-muted)' }} />
         </button>
 
         <button
           type="button"
           onClick={() => setInfoModal('legal')}
           className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left"
-          style={{ borderColor: 'var(--nw-border)' }}
+          style={{ borderColor: 'var(--polaris-border)' }}
         >
           <span className="inline-flex items-center gap-2 font-medium">
-            <Shield size={14} style={{ color: 'var(--nw-muted)' }} />
+            <Shield size={14} style={{ color: 'var(--polaris-muted)' }} />
             <span>用户协议与隐私说明</span>
           </span>
-          <ChevronRight size={14} style={{ color: 'var(--nw-muted)' }} />
+          <ChevronRight size={14} style={{ color: 'var(--polaris-muted)' }} />
         </button>
 
         {safeRepoUrl && (
@@ -491,13 +512,13 @@ export default function SettingsPanel() {
             target="_blank"
             rel="noopener noreferrer"
             className="w-full px-4 py-3 flex items-center justify-between gap-2"
-            style={{ borderColor: 'var(--nw-border)' }}
+            style={{ borderColor: 'var(--polaris-border)' }}
           >
             <span className="inline-flex items-center gap-2 font-medium">
-              <BookOpen size={14} style={{ color: 'var(--nw-muted)' }} />
+              <BookOpen size={14} style={{ color: 'var(--polaris-muted)' }} />
               <span>新手指南（README）</span>
             </span>
-            <ExternalLink size={13} style={{ color: 'var(--nw-muted)' }} />
+            <ExternalLink size={13} style={{ color: 'var(--polaris-muted)' }} />
           </a>
         )}
 
@@ -507,10 +528,10 @@ export default function SettingsPanel() {
             target="_blank"
             rel="noopener noreferrer"
             className="w-full px-4 py-3 flex items-center justify-between gap-2"
-            style={{ borderColor: 'var(--nw-border)' }}
+            style={{ borderColor: 'var(--polaris-border)' }}
           >
             <span className="font-medium">开源仓库（GitHub）</span>
-            <ExternalLink size={13} style={{ color: 'var(--nw-muted)' }} />
+            <ExternalLink size={13} style={{ color: 'var(--polaris-muted)' }} />
           </a>
         )}
       </section>
@@ -521,8 +542,8 @@ export default function SettingsPanel() {
           type="button"
           onClick={() => void handleCheckUpdate()}
           disabled={checkingUpdate}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] nw-num transition-opacity hover:opacity-90 disabled:opacity-50"
-          style={{ color: 'var(--nw-muted)' }}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] polaris-num transition-opacity hover:opacity-90 disabled:opacity-50"
+          style={{ color: 'var(--polaris-muted)' }}
         >
           {checkingUpdate && <RefreshCw size={11} className="animate-spin" />}
           <span>Polaris v{APP_VERSION}</span>
@@ -534,7 +555,7 @@ export default function SettingsPanel() {
       {/* 二级设置抽屉 */}
       {activeSubmenu && (
         <div
-          className="fixed inset-0 z-40 bg-black/60 flex items-end justify-center"
+          className="fixed inset-0 z-40 bg-black/60 flex items-end justify-center lg:items-center"
           onClick={() => setActiveSubmenu(null)}
         >
           <div
@@ -542,16 +563,16 @@ export default function SettingsPanel() {
             aria-modal="true"
             aria-label="设置详情"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[480px] max-h-[84dvh] nw-sheet border-t p-4 pt-3 overflow-y-auto space-y-4"
+            className="w-full max-w-[480px] max-h-[84dvh] polaris-sheet lg:rounded-3xl border-t lg:border p-4 pt-3 overflow-y-auto space-y-4"
             style={{
-              color: 'var(--nw-text)',
+              color: 'var(--polaris-text)',
               paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))'
             }}
           >
-            <div className="nw-sheet-handle" />
+            <div className="polaris-sheet-handle lg:hidden" />
             <div
               className="flex items-center justify-between gap-2 pb-2.5 border-b"
-              style={{ borderColor: 'var(--nw-border)' }}
+              style={{ borderColor: 'var(--polaris-border)' }}
             >
               <h3 className="text-sm font-semibold">
                 {activeSubmenu === 'prefs' ? '外观与偏好' : '备份与恢复'}
@@ -561,7 +582,7 @@ export default function SettingsPanel() {
                 aria-label="关闭"
                 onClick={() => setActiveSubmenu(null)}
                 className="p-1 rounded-lg border"
-                style={{ borderColor: 'var(--nw-border)', color: 'var(--nw-muted)' }}
+                style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
               >
                 <X size={15} />
               </button>
@@ -572,11 +593,11 @@ export default function SettingsPanel() {
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <div className="text-sm font-semibold">外观模式</div>
-                    <div style={{ color: 'var(--nw-muted)' }}>深浅切换时自动适配北极星图标</div>
+                    <div style={{ color: 'var(--polaris-muted)' }}>深浅切换时自动适配北极星图标</div>
                   </div>
                   <div
                     className="inline-flex rounded-full p-0.5 border"
-                    style={{ backgroundColor: 'var(--nw-bg)', borderColor: 'var(--nw-border)' }}
+                    style={{ backgroundColor: 'var(--polaris-bg)', borderColor: 'var(--polaris-border)' }}
                   >
                     {(
                       [
@@ -595,11 +616,11 @@ export default function SettingsPanel() {
                           style={
                             active
                               ? {
-                                  backgroundColor: 'var(--nw-gold)',
-                                  color: 'var(--nw-gold-fg)',
+                                  backgroundColor: 'var(--polaris-gold)',
+                                  color: 'var(--polaris-gold-fg)',
                                   fontWeight: 600
                                 }
-                              : { color: 'var(--nw-muted)' }
+                              : { color: 'var(--polaris-muted)' }
                           }
                         >
                           {opt.label}
@@ -613,8 +634,8 @@ export default function SettingsPanel() {
 
             {activeSubmenu === 'backup' && (
               <div className="space-y-3 text-xs">
-                <p style={{ color: 'var(--nw-muted)' }}>
-                  导出完整 JSON 备份你的收藏夹、软件源与外观设置，防止换机或清理浏览器数据时丢失。
+                <p style={{ color: 'var(--polaris-muted)' }}>
+                  导出完整 JSON 备份你的收藏夹、软件源与外观设置（升级至 v0.3.0 新包名 app.polaris.ios 前请务必先导出备份）。
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   <button
@@ -622,9 +643,9 @@ export default function SettingsPanel() {
                     onClick={handleOpenExport}
                     className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl border font-medium"
                     style={{
-                      backgroundColor: 'var(--nw-surface)',
-                      borderColor: 'var(--nw-border)',
-                      color: 'var(--nw-text)'
+                      backgroundColor: 'var(--polaris-surface)',
+                      borderColor: 'var(--polaris-border)',
+                      color: 'var(--polaris-text)'
                     }}
                   >
                     <Download size={13} />
@@ -639,9 +660,9 @@ export default function SettingsPanel() {
                     }}
                     className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl border font-medium"
                     style={{
-                      backgroundColor: 'var(--nw-surface)',
-                      borderColor: 'var(--nw-border)',
-                      color: 'var(--nw-text)'
+                      backgroundColor: 'var(--polaris-surface)',
+                      borderColor: 'var(--polaris-border)',
+                      color: 'var(--polaris-text)'
                     }}
                   >
                     <Upload size={13} />
@@ -652,6 +673,19 @@ export default function SettingsPanel() {
             )}
           </div>
         </div>
+      )}
+
+      {showSignerPicker && (
+        <SignerPickerModal
+          mode="settings"
+          activeSignerId={activeSigner.id}
+          onClose={() => setShowSignerPicker(false)}
+          onSelect={(chosenId) => {
+            savePrefs({ defaultSigner: chosenId });
+            setShowSignerPicker(false);
+            showToast(`默认签名工具已设为 ${getSignerById(chosenId).name}`);
+          }}
+        />
       )}
 
       {exportModalJson && (
@@ -692,8 +726,8 @@ export default function SettingsPanel() {
       {toastMsg && (
         <div
           role="status"
-          className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-50 nw-glass px-4 py-2 rounded-full text-xs font-medium border whitespace-nowrap"
-          style={{ borderColor: 'var(--nw-gold-border)', color: 'var(--nw-text)' }}
+          className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-50 polaris-glass px-4 py-2 rounded-full text-xs font-medium border whitespace-nowrap"
+          style={{ borderColor: 'var(--polaris-gold-border)', color: 'var(--polaris-text)' }}
         >
           {toastMsg}
         </div>

@@ -279,6 +279,14 @@ export interface FavoriteSnapshot {
   summary: string;
   category: string;
   url?: string;
+  iconUrl?: string;
+  version?: string;
+  stars?: number;
+  sizeBytes?: number;
+  updatedAt?: string;
+  author?: string;
+  repoUrl?: string;
+  isOfficial?: boolean;
   archiveMonth?: string;
   keyPoints?: string[];
   background?: string;
@@ -299,7 +307,7 @@ export interface FavoriteRecord {
   snapshot: FavoriteSnapshot;
 }
 
-export type CustomSourceKind = 'altsource' | 'fdroid' | 'newworld';
+export type CustomSourceKind = 'altsource' | 'fdroid' | 'polaris' | 'newworld';
 
 export interface CustomSource {
   id: string;
@@ -345,6 +353,19 @@ export interface UserPrefs {
 
 export interface ExportPayloadV3 {
   version: 3;
+  exportedAt: string;
+  prefs: UserPrefs;
+  syncMeta: {
+    provider: 'none' | 'gist' | 'webdav';
+    lastSyncedAt: string | null;
+  };
+  favorites: FavoriteRecord[];
+  customSources: CustomSource[];
+}
+
+export interface ExportPayloadV4 {
+  app: 'polaris';
+  version: 4;
   exportedAt: string;
   prefs: UserPrefs;
   syncMeta: {

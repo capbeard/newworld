@@ -21,7 +21,8 @@ export type GitHubSearchResult =
   | { ok: true; items: GitHubRepoHit[]; fromCache: boolean }
   | { ok: false; rateLimited: boolean; message: string; fallbackUrl: string };
 
-const CACHE_KEY = 'nw:gh-search-cache:v1';
+const CACHE_KEY = 'polaris:gh-search-cache:v1';
+const LEGACY_CACHE_KEY = 'nw:gh-search-cache:v1';
 const CACHE_TTL_MS = 20 * 60 * 1000;
 
 interface CacheEntry {
@@ -32,7 +33,14 @@ interface CacheEntry {
 function readCache(cacheId: string): GitHubRepoHit[] | null {
   if (typeof window === 'undefined' || !window.localStorage) return null;
   try {
-    const raw = window.localStorage.getItem(CACHE_KEY);
+    let raw = window.localStorage.getItem(CACHE_KEY);
+    if (!raw) {
+      raw = window.localStorage.getItem(LEGACY_CACHE_KEY);
+      if (raw) {
+        window.localStorage.setItem(CACHE_KEY, raw);
+        window.localStorage.removeItem(LEGACY_CACHE_KEY);
+      }
+    }
     if (!raw) return null;
     const map = JSON.parse(raw) as Record<string, CacheEntry>;
     const entry = map[cacheId];

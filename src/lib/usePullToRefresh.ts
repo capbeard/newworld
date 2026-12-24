@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
-export const TAB_REFRESH_EVENT = 'nw:tab-refresh';
+export const TAB_REFRESH_EVENT = 'polaris:tab-refresh';
 
-export type NavTabId = 'discover' | 'apps' | 'selfhost' | 'favorites' | 'settings';
+export type NavTabId = 'apps' | 'favorites' | 'settings';
 
 interface Options {
   tab: NavTabId;

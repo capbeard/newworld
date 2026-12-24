@@ -53,7 +53,7 @@ export function toNativeRouteUrl(rawHref: string): string {
 
 /**
  * 原生壳内部链接拦截（仅 isNativeApp，冒泡阶段）：
- * - 保留 AppLayout 激活态底栏点击平滑回顶与 nw:tab-refresh 逻辑；
+ * - 保留 AppLayout 激活态底栏点击平滑回顶与 polaris:tab-refresh 逻辑；
  * - 将同源无扩展名非根链接改跳 <path>/index.html，保留 query 与 hash。
  */
 export function installInternalLinkInterceptor(): void {

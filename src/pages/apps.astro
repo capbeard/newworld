@@ -1,13 +1,31 @@
 ---
 import AppLayout from '@/layouts/AppLayout.astro';
-import AppsHub from '@/components/AppsHub';
 ---
 
 <AppLayout
-  title="Polaris · 应用"
-  description="高星开源应用直链与自定义 JSON 软件源。"
+  title="正在前往首页 · Polaris"
+  description="应用主页面已迁至首页。"
   activeTab="apps"
-  subtitle="跟着北极星，找好应用"
 >
-  <AppsHub client:load />
+  <div class="polaris-card border p-5 text-center space-y-3 text-xs" style="color: var(--polaris-muted);">
+    <p>「应用」已设为 Polaris 首页，正在跳转...</p>
+    <a
+      href="/"
+      class="inline-flex items-center justify-center px-4 py-2 rounded-xl font-semibold"
+      style="background-color: var(--polaris-gold); color: var(--polaris-gold-fg);"
+    >
+      立即前往
+    </a>
+  </div>
+  <meta http-equiv="refresh" content="0;url=/" />
+  <script is:inline>
+    (function () {
+      var isNative = Boolean(
+        window.Capacitor &&
+          typeof window.Capacitor.isNativePlatform === 'function' &&
+          window.Capacitor.isNativePlatform()
+      );
+      window.location.replace((isNative ? '/index.html' : '/') + window.location.search + window.location.hash);
+    })();
+  </script>
 </AppLayout>
