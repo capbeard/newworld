@@ -307,3 +307,11 @@
 
 - **浅色模式色彩规范（深色黑金保持不变）**：建立语义 Token `--polaris-primary-bg/fg`、`--polaris-nav-active-bg/fg`、`--polaris-segment-active-bg/fg/sub` 与 `--polaris-amber(-on-primary)`。深色模式维持黑底 + `#f5c04f` 暖金不变；浅色模式主按钮与大块选中态（「高星热门 / 自定义源」「iOS / 安卓」「下载」、分段指标条激活态、设置开关/保存、确认操作）统一改为 **深炭黑 `#111318` + 纯白字 `#FFFFFF`**；底部毛玻璃导航激活态改为 `rgba(17, 19, 24, 0.06)` + `#111318` 图标文字；暖琥珀 `#D97706` 退居极小面积语义点缀（如「可更新」圆点与微描边/淡底标签），在炭黑激活底上使用 `#f5c04f` 保证对比可读。
 - **体验收口与管线修正**：新增 `polaris:apps-tab:v1` 记住上次「高星热门 / 自定义源」视图（仅当前平台有源时恢复）；自定义源已有订阅时默认折叠表单，顶部保留紧凑 `管理源 (N)` / `+ 添加源` 栏；源及源内应用完整解析 `iconURL` / `icon` / `icon_url` 与 `tintColor`（`referrerPolicy="no-referrer"` + 优雅首字母回退并持久化离线快照）；`isGitHubDownloadUrl` 严格限定仅对 `/releases/download/` 及 GitHub 二进制资产 CDN 套镜像前缀，禁止代理 `/releases/tag/` HTML 发布页；安卓 APK 架构匹配优先级调整为 `arm64-v8a` > `universal`/无架构 > `armeabi-v7a`/`arm32v7`。
+
+
+## 2026-12-24 (main · v0.3.3 最终补丁与出包规范)
+
+- **全站操作栏与桌面端收口**：`AppCard` 统一为 `390px` 严格单行操作栏（iOS 左侧次操作组 `[收藏][复制][下载]` 恢复中文标签，右侧独放实心分裂按钮 `[LCSign | ▾]` 且仅显示英文简称；安卓保持左侧 `[收藏][复制]`、右侧实心 `[下载]`）。自定义源列表补齐 PC 端双列网格；搜索框补齐一键清空按钮；设置页按使用频率重排为 3 组并补齐 `Bell` / GitHub 左侧图标对齐基线。
+- **私网/局域网 HTTP 源与 SWR 刷新机制**：放宽自定义源 URL 校验支持 `http://`（兼容 Tailscale `100.x`、局域网、`localhost`、`*.local` 与端口）；iOS 端走原生 `CapacitorHttp` 并在 `Info.plist` 启用 `NSAllowsArbitraryLoads=true`，HTTPS 网页版直连受阻时给出精确 Mixed Content 引导提示。新增 `customSourceCache.ts`（`polaris:custom-source-cache:v1`）：切至自定义源优先 0ms 渲染缓存，单源与顶部「全部刷新」强制绕缓存并 Toast 反馈结果，超过 30 分钟后台静默刷新（静默失败不弹报错 Toast）。
+- **默认跟随系统与自身图标回退**：新用户默认主题由 `dark` 改为 `system`（`AppLayout.astro` 防闪烁脚本与 `storage.ts` 同步更新，老用户已选偏好不变）。当自定义源内的 Polaris 自身条目返回 GitHub 默认头像时，前端自动回退为本地自适应北极星图标，并发布静态 `/apple-touch-icon.png` 供上游 `ipa-source` 直接引用。
+- **重打 Tag 自动公开发版**：`build-ipa.yml` 的 `gh release edit` 强制追加 `--draft=false --tag "${TAG_NAME}"` 并同步 v0.3.3 更新日志，避免重打 tag 后 GitHub 将旧 Release 转为草稿导致新产物停留在 Draft 状态。
