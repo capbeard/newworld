@@ -15,6 +15,7 @@ import {
 } from '@/lib/native';
 import { applyMirrorUrl, compareVersions, isVersionUpdatePending } from '@/lib/mirror';
 import {
+  STORAGE_CHANGE_EVENT,
   buildAppFavoriteSnapshot,
   findMatchingFavorite,
   isAppFavorited,
@@ -25,7 +26,13 @@ import {
 } from '@/lib/storage';
 import { formatGitHubStars } from '@/lib/format';
 import { formatRelativeTime } from '@/lib/time';
-import { sanitizeHttpsUrl } from '@/lib/url';
+import {
+  isGitHubAvatarUrl,
+  isPolarisSelfApp,
+  sanitizeAvatarSrc,
+  sanitizeHttpsUrl,
+  sanitizeSourceUrl
+} from '@/lib/url';
 import {
   APP_CATEGORY_META,
   type AppEntry,
@@ -100,10 +107,31 @@ export default function AppCard({
   const [loadingNotes, setLoadingNotes] = useState(false);
   const [iconFailed, setIconFailed] = useState(false);
   const [showSignerPicker, setShowSignerPicker] = useState(false);
+  const isPolarisSelf = isPolarisSelfApp(app);
+  const [isLightTheme, setIsLightTheme] = useState<boolean>(() =>
+    typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'light'
+  );
 
   useEffect(() => {
     setIconFailed(false);
   }, [app.iconUrl]);
+
+  useEffect(() => {
+    if (!isPolarisSelf || typeof window === 'undefined') return;
+    const sync = () => {
+      setIsLightTheme(document.documentElement.getAttribute('data-theme') === 'light');
+    };
+    sync();
+    const mq = window.matchMedia?.('(prefers-color-scheme: light)');
+    window.addEventListener(STORAGE_CHANGE_EVENT, sync);
+    window.addEventListener('storage', sync);
+    mq?.addEventListener?.('change', sync);
+    return () => {
+      window.removeEventListener(STORAGE_CHANGE_EVENT, sync);
+      window.removeEventListener('storage', sync);
+      mq?.removeEventListener?.('change', sync);
+    };
+  }, [isPolarisSelf]);
   const longPressTimerRef = useRef<number | null>(null);
   const longPressTriggeredRef = useRef(false);
   const pressStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -144,11 +172,16 @@ export default function AppCard({
 
   const primary = app.channels[0];
   const catMeta = APP_CATEGORY_META[app.category] || APP_CATEGORY_META.other;
-  const safeIcon = sanitizeHttpsUrl(app.iconUrl);
+  const safeIcon =
+    isPolarisSelf && isGitHubAvatarUrl(app.iconUrl)
+      ? isLightTheme
+        ? '/icons/icon-light-192.png?v=21'
+        : '/icons/icon-192.png?v=21'
+      : sanitizeAvatarSrc(app.iconUrl);
   const showIcon = Boolean(safeIcon && !iconFailed);
 
-  const rawPrimaryUrl = sanitizeHttpsUrl(primary?.url);
-  const rawReleaseUrl = sanitizeHttpsUrl(primary?.releaseUrl);
+  const rawPrimaryUrl = sanitizeSourceUrl(primary?.url);
+  const rawReleaseUrl = sanitizeSourceUrl(primary?.releaseUrl);
   const resolvedRepoUrl =
     sanitizeHttpsUrl(app.repoUrl) ||
     deriveGitHubRepoUrl(rawReleaseUrl || rawPrimaryUrl);

@@ -24,7 +24,7 @@ import {
 } from '@/lib/storage';
 import { formatRelativeTime } from '@/lib/time';
 import { useSwipeTabs } from '@/lib/useSwipeTabs';
-import { sanitizeHttpsUrl } from '@/lib/url';
+import { sanitizeAvatarSrc, sanitizeHttpsUrl, sanitizeSourceUrl } from '@/lib/url';
 import type {
   AppCategory,
   AppEntry,
@@ -54,14 +54,14 @@ function buildFallbackAppEntry(fav: FavoriteRecord): AppEntry {
   const platform: 'ios' | 'android' = fav.canonicalId.startsWith('android:')
     ? 'android'
     : 'ios';
-  const safeUrl = sanitizeHttpsUrl(fav.snapshot.url) || '';
+  const safeUrl = sanitizeSourceUrl(fav.snapshot.url) || '';
   const isIpa = /\.ipa($|\?)/i.test(safeUrl);
   const isApk = /\.apk($|\?)/i.test(safeUrl);
   const ghRepoMatch = safeUrl.match(/^https:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/i);
   const repoUrl = sanitizeHttpsUrl(fav.snapshot.repoUrl) || (ghRepoMatch ? `https://github.com/${ghRepoMatch[1]}/${ghRepoMatch[2]}` : undefined);
   const owner = fav.snapshot.author || ghRepoMatch?.[1];
   const iconUrl =
-    sanitizeHttpsUrl(fav.snapshot.iconUrl) ||
+    sanitizeAvatarSrc(fav.snapshot.iconUrl) ||
     (owner && repoUrl?.includes('github.com') ? `https://github.com/${owner}.png?size=80` : undefined);
   const resolvedVer = fav.snapshot.version || fav.downloadedVersion;
   const resolvedUpdatedAt = fav.snapshot.updatedAt || fav.downloadedAt || fav.savedAt;

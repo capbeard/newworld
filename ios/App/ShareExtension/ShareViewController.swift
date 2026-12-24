@@ -117,20 +117,20 @@ final class ShareViewController: UIViewController {
 
         if let textProvider = providers.first(where: { $0.hasItemConformingToTypeIdentifier(UTType.plainText.identifier) }) {
             textProvider.loadItem(forTypeIdentifier: UTType.plainText.identifier, options: nil) { [weak self] item, _ in
-                if let text = item as? String, let matched = self?.firstHttpsURL(in: text) {
+                if let text = item as? String, let matched = self?.firstSourceURL(in: text) {
                     self?.validateAndForward(matched)
                 } else {
-                    self?.showError("分享文本中未找到 https:// 开头的软件源链接。")
+                    self?.showError("分享文本中未找到 http:// 或 https:// 开头的软件源链接。")
                 }
             }
             return
         }
 
-        showError("请分享 AltSource / F-Droid / Polaris JSON 软件源的 https:// 链接。")
+        showError("请分享 AltSource / F-Droid / Polaris JSON 软件源的 http:// 或 https:// 链接。")
     }
 
-    private func firstHttpsURL(in text: String) -> String? {
-        let pattern = #"https://[^\s<>"')\]，。；]+"#
+    private func firstSourceURL(in text: String) -> String? {
+        let pattern = #"https?://[^\s<>"')\]，。；]+"#
         guard let regex = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) else {
             return nil
         }
@@ -144,8 +144,12 @@ final class ShareViewController: UIViewController {
 
     private func validateAndForward(_ rawString: String) {
         let trimmed = rawString.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let url = URL(string: trimmed), url.scheme?.lowercased() == "https", let host = url.host?.lowercased(), !host.isEmpty else {
-            showError("仅支持导入 https:// 开头的安全软件源链接。")
+        guard let url = URL(string: trimmed),
+              let scheme = url.scheme?.lowercased(),
+              (scheme == "https" || scheme == "http"),
+              let host = url.host?.lowercased(),
+              !host.isEmpty else {
+            showError("仅支持导入 https:// 或 http:// 开头的软件源链接。")
             return
         }
         if host == "t.me" || host == "telegram.me" || host == "telegram.dog" {

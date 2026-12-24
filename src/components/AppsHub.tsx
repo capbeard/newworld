@@ -179,13 +179,26 @@ export default function AppsHub() {
       setPendingImport(detail);
     };
     const onChange = () => syncLocalState();
+    const mqLight =
+      typeof window !== 'undefined' && window.matchMedia
+        ? window.matchMedia('(prefers-color-scheme: light)')
+        : null;
+    const onSchemeChange = () => {
+      if (typeof document !== 'undefined') {
+        setResolvedTheme(
+          document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'
+        );
+      }
+    };
     window.addEventListener(SHARE_IMPORT_EVENT, onShareImport);
     window.addEventListener(STORAGE_CHANGE_EVENT, onChange);
     window.addEventListener('storage', onChange);
+    mqLight?.addEventListener?.('change', onSchemeChange);
     return () => {
       window.removeEventListener(SHARE_IMPORT_EVENT, onShareImport);
       window.removeEventListener(STORAGE_CHANGE_EVENT, onChange);
       window.removeEventListener('storage', onChange);
+      mqLight?.removeEventListener?.('change', onSchemeChange);
     };
   }, [syncLocalState]);
 

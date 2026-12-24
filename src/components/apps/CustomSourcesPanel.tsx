@@ -13,7 +13,12 @@ import {
 import { fetchAndParseAltSource } from '@/lib/altsource';
 import type { ShareImportPayload } from '@/lib/native';
 import { addCustomSource, removeCustomSource, updateCustomSourceMeta } from '@/lib/storage';
-import { isSafeHttpsUrl, sanitizeHttpsUrl } from '@/lib/url';
+import {
+  isGitHubAvatarUrl,
+  isPolarisSelfApp,
+  isSafeSourceUrl,
+  sanitizeAvatarSrc
+} from '@/lib/url';
 import type {
   AppEntry,
   CustomSource,
@@ -62,7 +67,7 @@ function SourceIconBadge({
   sizeClass?: string;
 }) {
   const [failed, setFailed] = useState(false);
-  const safeIcon = sanitizeHttpsUrl(iconUrl);
+  const safeIcon = sanitizeAvatarSrc(iconUrl);
 
   useEffect(() => {
     setFailed(false);
@@ -217,11 +222,11 @@ export default function CustomSourcesPanel({
       setImportPreview({ loading: false, errorMsg: '未检测到有效的软件源链接。' });
       return;
     }
-    if (!isSafeHttpsUrl(rawUrl)) {
+    if (!isSafeSourceUrl(rawUrl)) {
       setImportPreview({
         loading: false,
         url: rawUrl,
-        errorMsg: '仅支持导入 https:// 开头的安全软件源链接。'
+        errorMsg: '仅支持导入 https:// 或 http:// 开头的软件源链接。'
       });
       return;
     }
@@ -819,6 +824,13 @@ export default function CustomSourcesPanel({
                   <div className="space-y-1.5">
                     {importPreview.apps.slice(0, 6).map((previewApp) => {
                       const ver = previewApp.latestVersion || previewApp.channels[0]?.version;
+                      const previewIcon =
+                        isPolarisSelfApp(previewApp) && isGitHubAvatarUrl(previewApp.iconUrl)
+                          ? typeof document !== 'undefined' &&
+                            document.documentElement.getAttribute('data-theme') === 'light'
+                            ? '/icons/icon-light-192.png?v=21'
+                            : '/icons/icon-192.png?v=21'
+                          : previewApp.iconUrl;
                       return (
                         <div
                           key={previewApp.canonicalId}
@@ -830,7 +842,7 @@ export default function CustomSourcesPanel({
                         >
                           <SourceIconBadge
                             name={previewApp.name}
-                            iconUrl={previewApp.iconUrl}
+                            iconUrl={previewIcon}
                             sizeClass="w-8 h-8 rounded-lg text-xs"
                           />
                           <div className="min-w-0 flex-1">

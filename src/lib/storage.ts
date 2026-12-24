@@ -13,7 +13,13 @@ import {
   type UserPrefs
 } from '@/types/contract';
 import { detectCustomSourceKind } from './altsource';
-import { isSafeHttpsUrl, sanitizeHttpsUrl } from './url';
+import {
+  isSafeHttpsUrl,
+  isSafeSourceUrl,
+  sanitizeAvatarSrc,
+  sanitizeHttpsUrl,
+  sanitizeSourceUrl
+} from './url';
 
 export const STORAGE_KEYS = {
   favorites: 'polaris:favorites:v3',
@@ -172,7 +178,7 @@ const VALID_IOS_SIGNERS = new Set<IosSignerId>([
 
 export function getDefaultPrefs(): UserPrefs {
   return {
-    theme: 'dark',
+    theme: 'system',
     appIcon: 'pro',
     defaultSigner: 'lcsign',
     platform: 'ios',
@@ -205,8 +211,8 @@ function normalizeCanonical(type: FavoriteType, id: string): string {
 
 export function buildAppFavoriteSnapshot(app: AppEntry): FavoriteSnapshot {
   const primary = app.channels[0];
-  const safeUrl = sanitizeHttpsUrl(primary?.url);
-  const safeIcon = sanitizeHttpsUrl(app.iconUrl);
+  const safeUrl = sanitizeSourceUrl(primary?.url);
+  const safeIcon = sanitizeAvatarSrc(app.iconUrl);
   const safeRepo = sanitizeHttpsUrl(app.repoUrl);
   const version = primary?.version || app.latestVersion;
   const sizeBytes =
@@ -273,8 +279,8 @@ function normalizeFavoriteItem(raw: unknown): FavoriteRecord | null {
       title: typeof snapRaw.title === 'string' && snapRaw.title ? snapRaw.title : id,
       summary: typeof snapRaw.summary === 'string' ? snapRaw.summary : '',
       category: typeof snapRaw.category === 'string' ? snapRaw.category : 'other',
-      url: rawUrl && isSafeHttpsUrl(rawUrl) ? rawUrl : undefined,
-      iconUrl: rawIconUrl && isSafeHttpsUrl(rawIconUrl) ? rawIconUrl : undefined,
+      url: rawUrl && isSafeSourceUrl(rawUrl) ? rawUrl : undefined,
+      iconUrl: rawIconUrl ? sanitizeAvatarSrc(rawIconUrl) : undefined,
       version: typeof snapRaw.version === 'string' && snapRaw.version ? snapRaw.version : undefined,
       stars:
         typeof snapRaw.stars === 'number' && Number.isFinite(snapRaw.stars) && snapRaw.stars > 0
@@ -452,7 +458,7 @@ export function toggleFavorite(record: {
     snapshot: {
       ...record.snapshot,
       url:
-        record.snapshot.url && isSafeHttpsUrl(record.snapshot.url)
+        record.snapshot.url && isSafeSourceUrl(record.snapshot.url)
           ? record.snapshot.url
           : undefined
     }
@@ -491,7 +497,7 @@ export function recordDownloadFavorite(record: {
   );
   const existing = idx >= 0 ? current[idx] : undefined;
   const safeUrl =
-    record.snapshot.url && isSafeHttpsUrl(record.snapshot.url)
+    record.snapshot.url && isSafeSourceUrl(record.snapshot.url)
       ? record.snapshot.url
       : existing?.snapshot.url;
 
@@ -740,7 +746,7 @@ function normalizeCustomSource(raw: unknown): CustomSource | null {
   if (!raw || typeof raw !== 'object') return null;
   const s = raw as Record<string, unknown>;
   const url = typeof s.url === 'string' ? s.url.trim() : '';
-  if (!isSafeHttpsUrl(url)) return null;
+  if (!isSafeSourceUrl(url)) return null;
 
   const detected = detectCustomSourceKind(url);
   const kind: CustomSourceKind =
@@ -753,7 +759,7 @@ function normalizeCustomSource(raw: unknown): CustomSource | null {
   const platform: Platform =
     s.platform === 'ios' || s.platform === 'android' ? s.platform : 'ios';
   const rawIcon = typeof s.iconUrl === 'string' ? s.iconUrl.trim() : '';
-  const safeIcon = rawIcon ? sanitizeHttpsUrl(rawIcon) : undefined;
+  const safeIcon = rawIcon ? sanitizeAvatarSrc(rawIcon) : undefined;
   const rawTint = typeof s.tintColor === 'string' ? s.tintColor.trim() : '';
   const safeTint = /^#[0-9a-f]{6}$/i.test(rawTint) ? rawTint.toLowerCase() : undefined;
 
@@ -814,13 +820,13 @@ export function addCustomSource(
   if (!trimmed) {
     return { ok: false, error: '请先粘贴源地址' };
   }
-  if (!isSafeHttpsUrl(trimmed)) {
-    return { ok: false, error: '只允许添加 https:// 开头的安全源地址' };
+  if (!isSafeSourceUrl(trimmed)) {
+    return { ok: false, error: '只允许添加 https:// 或 http:// 开头的源地址' };
   }
   if (isTelegramUrl(trimmed)) {
     return {
       ok: false,
-      error: '不支持添加 Telegram 频道链接，请粘贴 https:// JSON 软件源地址'
+      error: '不支持添加 Telegram 频道链接，请粘贴 JSON 软件源地址'
     };
   }
 
@@ -862,7 +868,7 @@ export function updateCustomSourceMeta(
   const next = current.map((s) => {
     if (s.id !== id) return s;
     const cleanName = meta.name?.trim();
-    const safeIcon = meta.iconUrl ? sanitizeHttpsUrl(meta.iconUrl) : undefined;
+    const safeIcon = meta.iconUrl ? sanitizeAvatarSrc(meta.iconUrl) : undefined;
     const safeTint =
       meta.tintColor && /^#[0-9a-f]{6}$/i.test(meta.tintColor.trim())
         ? meta.tintColor.trim().toLowerCase()

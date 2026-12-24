@@ -1,5 +1,5 @@
 import { App } from '@capacitor/app';
-import { isSafeHttpsUrl } from '@/lib/url';
+import { isSafeSourceUrl } from '@/lib/url';
 import { normalizeRoutePathname, toNativeRouteUrl } from './internalLinks';
 import { getNativeCapabilities, isNativeApp } from './platform';
 
@@ -42,8 +42,8 @@ export function extractImportSourceUrl(rawUrl: string): ShareImportPayload | nul
     if (!target) {
       return { error: '分享链接中未包含有效的软件源地址。' };
     }
-    if (!isSafeHttpsUrl(target)) {
-      return { error: '仅支持导入 https:// 开头的安全软件源链接。' };
+    if (!isSafeSourceUrl(target)) {
+      return { error: '仅支持导入 https:// 或 http:// 开头的软件源链接。' };
     }
     if (isTelegramHost(target)) {
       return { error: '不支持导入 Telegram 频道链接，请分享 JSON 软件源地址。' };

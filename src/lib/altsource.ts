@@ -2,7 +2,13 @@ import { CapacitorHttp } from '@capacitor/core';
 import type { AppEntry, Channel, CustomSourceKind } from '@/types/contract';
 import { classifyAppCategory } from './classify';
 import { isNativeApp } from './native';
-import { isSafeHttpsUrl, sanitizeHttpsUrl } from './url';
+import {
+  isGitHubAvatarUrl,
+  isPolarisSelfApp,
+  isSafeSourceUrl,
+  sanitizeHttpsUrl,
+  sanitizeSourceUrl
+} from './url';
 
 export interface DetectedSourceInfo {
   kind: CustomSourceKind;
@@ -33,7 +39,7 @@ function deriveRepoFromUrl(raw?: string): string | undefined {
 /** Identify whether a custom source URL is a JSON repository (rejects Telegram channels). */
 export function detectCustomSourceKind(rawUrl: string): DetectedSourceInfo | null {
   const trimmed = rawUrl.trim();
-  if (!isSafeHttpsUrl(trimmed)) return null;
+  if (!isSafeSourceUrl(trimmed)) return null;
 
   try {
     const parsed = new URL(trimmed);
@@ -99,11 +105,11 @@ function parseAltStoreApps(raw: Record<string, unknown>, sourceLabel: string): A
     const latestVerObj = versions[0];
 
     const downloadUrl =
-      sanitizeHttpsUrl(typeof obj.downloadURL === 'string' ? obj.downloadURL : undefined) ||
-      sanitizeHttpsUrl(typeof obj.downloadUrl === 'string' ? obj.downloadUrl : undefined) ||
-      sanitizeHttpsUrl(typeof obj.ipaURL === 'string' ? obj.ipaURL : undefined) ||
-      sanitizeHttpsUrl(typeof obj.url === 'string' ? obj.url : undefined) ||
-      sanitizeHttpsUrl(
+      sanitizeSourceUrl(typeof obj.downloadURL === 'string' ? obj.downloadURL : undefined) ||
+      sanitizeSourceUrl(typeof obj.downloadUrl === 'string' ? obj.downloadUrl : undefined) ||
+      sanitizeSourceUrl(typeof obj.ipaURL === 'string' ? obj.ipaURL : undefined) ||
+      sanitizeSourceUrl(typeof obj.url === 'string' ? obj.url : undefined) ||
+      sanitizeSourceUrl(
         latestVerObj && typeof latestVerObj.downloadURL === 'string'
           ? latestVerObj.downloadURL
           : latestVerObj && typeof latestVerObj.downloadUrl === 'string'
@@ -181,28 +187,35 @@ function parseAltStoreApps(raw: Record<string, unknown>, sourceLabel: string): A
       .replace(/^-+|-+$/g, '')
       .slice(0, 32);
 
+    const rawIconUrl = sanitizeSourceUrl(
+      typeof obj.iconURL === 'string'
+        ? obj.iconURL
+        : typeof obj.iconUrl === 'string'
+          ? obj.iconUrl
+          : typeof obj.icon === 'string'
+            ? obj.icon
+            : typeof obj.icon_url === 'string'
+              ? obj.icon_url
+              : latestVerObj && typeof latestVerObj.iconURL === 'string'
+                ? latestVerObj.iconURL
+                : latestVerObj && typeof latestVerObj.icon === 'string'
+                  ? latestVerObj.icon
+                  : undefined
+    );
+    const canonicalId = bundleId ? `ios:${bundleId}` : `ios:custom:${sourceLabel}:${nameSlug || i}-${i}`;
+    const resolvedIconUrl =
+      isPolarisSelfApp({ bundleId, canonicalId, name, author }) && isGitHubAvatarUrl(rawIconUrl)
+        ? '/icons/icon-192.png?v=21'
+        : rawIconUrl;
+
     parsed.push({
-      canonicalId: bundleId ? `ios:${bundleId}` : `ios:custom:${sourceLabel}:${nameSlug || i}-${i}`,
+      canonicalId,
       platform: 'ios',
       name,
       author,
       repoUrl,
       bundleId,
-      iconUrl: sanitizeHttpsUrl(
-        typeof obj.iconURL === 'string'
-          ? obj.iconURL
-          : typeof obj.iconUrl === 'string'
-            ? obj.iconUrl
-            : typeof obj.icon === 'string'
-              ? obj.icon
-              : typeof obj.icon_url === 'string'
-                ? obj.icon_url
-                : latestVerObj && typeof latestVerObj.iconURL === 'string'
-                  ? latestVerObj.iconURL
-                  : latestVerObj && typeof latestVerObj.icon === 'string'
-                    ? latestVerObj.icon
-                    : undefined
-      ),
+      iconUrl: resolvedIconUrl,
       summary: summary.slice(0, 120),
       releaseNotes,
       category: classifyAppCategory(name, summary, obj.category),
@@ -240,7 +253,7 @@ function parseNewWorldApps(
     for (const rc of rawChannels) {
       if (!rc || typeof rc !== 'object') continue;
       const c = rc as Record<string, unknown>;
-      const url = sanitizeHttpsUrl(typeof c.url === 'string' ? c.url : undefined);
+      const url = sanitizeSourceUrl(typeof c.url === 'string' ? c.url : undefined);
       if (!url) continue;
       channels.push({
         kind: 'altsource',
@@ -262,29 +275,38 @@ function parseNewWorldApps(
         ? obj.summary.trim()
         : '来自自定义订阅源的应用';
 
+    const rawIconUrl = sanitizeSourceUrl(
+      typeof obj.iconUrl === 'string'
+        ? obj.iconUrl
+        : typeof obj.iconURL === 'string'
+          ? obj.iconURL
+          : typeof obj.icon === 'string'
+            ? obj.icon
+            : typeof obj.icon_url === 'string'
+              ? obj.icon_url
+              : undefined
+    );
+    const canonicalId =
+      typeof obj.canonicalId === 'string' && obj.canonicalId
+        ? obj.canonicalId
+        : `${platform}:custom:${sourceLabel}:${i}`;
+    const author = typeof obj.author === 'string' && obj.author.trim() ? obj.author.trim() : undefined;
+    const bundleId = typeof obj.bundleId === 'string' ? obj.bundleId : undefined;
+    const resolvedIconUrl =
+      isPolarisSelfApp({ bundleId, canonicalId, name, author }) && isGitHubAvatarUrl(rawIconUrl)
+        ? '/icons/icon-192.png?v=21'
+        : rawIconUrl;
+
     parsed.push({
-      canonicalId:
-        typeof obj.canonicalId === 'string' && obj.canonicalId
-          ? obj.canonicalId
-          : `${platform}:custom:${sourceLabel}:${i}`,
+      canonicalId,
       platform,
       name,
-      author: typeof obj.author === 'string' && obj.author.trim() ? obj.author.trim() : undefined,
+      author,
       repoUrl:
         (typeof obj.repoUrl === 'string' ? sanitizeHttpsUrl(obj.repoUrl) : undefined) ||
         deriveRepoFromUrl(channels[0]?.url),
-      bundleId: typeof obj.bundleId === 'string' ? obj.bundleId : undefined,
-      iconUrl: sanitizeHttpsUrl(
-        typeof obj.iconUrl === 'string'
-          ? obj.iconUrl
-          : typeof obj.iconURL === 'string'
-            ? obj.iconURL
-            : typeof obj.icon === 'string'
-              ? obj.icon
-              : typeof obj.icon_url === 'string'
-                ? obj.icon_url
-                : undefined
-      ),
+      bundleId,
+      iconUrl: resolvedIconUrl,
       summary,
       releaseNotes: cleanSourceNotes(obj.releaseNotes ?? obj.versionDescription),
       category: classifyAppCategory(name, summary, obj.category),
@@ -301,7 +323,7 @@ function parseNewWorldApps(
 
 function resolveFDroidRepoBase(raw: Record<string, unknown>, sourceUrl: string): string {
   const repoObj = raw.repo && typeof raw.repo === 'object' ? (raw.repo as Record<string, unknown>) : null;
-  const addr = repoObj && typeof repoObj.address === 'string' ? sanitizeHttpsUrl(repoObj.address) : undefined;
+  const addr = repoObj && typeof repoObj.address === 'string' ? sanitizeSourceUrl(repoObj.address) : undefined;
   if (addr) return addr.replace(/\/+$/, '');
   return sourceUrl.replace(/\/[^/]*\.json(\?.*)?$/i, '').replace(/\/+$/, '');
 }
@@ -433,7 +455,7 @@ function parseFDroidApps(
       rawCategory = metadata?.categories;
     }
 
-    const downloadUrl = sanitizeHttpsUrl(`${repoBase}/${apkFileName.replace(/^\/+/, '')}`);
+    const downloadUrl = sanitizeSourceUrl(`${repoBase}/${apkFileName.replace(/^\/+/, '')}`);
     if (!downloadUrl) continue;
     const releasedAt = addedMs ? new Date(addedMs).toISOString() : undefined;
 
@@ -475,11 +497,11 @@ export async function fetchAndParseAltSource(
   url: string,
   platform: 'ios' | 'android' = 'ios'
 ): Promise<ParsedSourceResult | ParsedSourceError> {
-  if (!isSafeHttpsUrl(url)) {
+  if (!isSafeSourceUrl(url)) {
     return {
       ok: false,
       errorType: 'format',
-      message: '仅支持 https:// 开头的源地址。'
+      message: '仅支持 https:// 或 http:// 开头的源地址。'
     };
   }
 
@@ -540,7 +562,7 @@ export async function fetchAndParseAltSource(
       (typeof json.icon_url === 'string' && json.icon_url) ||
       (repoObj && typeof repoObj.icon === 'string' && repoObj.icon) ||
       undefined;
-    const sourceIconUrl = sanitizeHttpsUrl(rawSourceIcon);
+    const sourceIconUrl = sanitizeSourceUrl(rawSourceIcon);
     const tintColor = normalizeTintColor(json.tintColor);
 
     let apps: AppEntry[] = [];
@@ -562,7 +584,7 @@ export async function fetchAndParseAltSource(
       return {
         ok: false,
         errorType: 'empty',
-        message: '该源已连接成功，但其中暂无包含有效 https:// 下载链接的应用条目。'
+        message: '该源已连接成功，但其中暂无包含有效下载链接的应用条目。'
       };
     }
 
@@ -586,6 +608,19 @@ export async function fetchAndParseAltSource(
         ok: false,
         errorType: 'format',
         message: '该源返回内容不是有效的 JSON 格式（可能被拦截或指向网页），请复制源地址核对。'
+      };
+    }
+    if (
+      !isNativeApp() &&
+      /^http:\/\//i.test(url) &&
+      typeof window !== 'undefined' &&
+      window.location?.protocol === 'https:'
+    ) {
+      return {
+        ok: false,
+        errorType: 'cors',
+        message:
+          'HTTPS 网页版受浏览器安全策略限制无法直连 HTTP 源。请使用 Polaris iOS 客户端（IPA）订阅，或为你的源开启 HTTPS（如 Tailscale Serve / Cloudflare Tunnel）并配置 CORS。'
       };
     }
     return {
