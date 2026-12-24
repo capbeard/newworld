@@ -1,10 +1,12 @@
 # Polaris
 
+<p align="center"><img src="public/icons/icon-512.png" width="128" alt="Polaris 北极星图标"></p>
+
 **跟着北极星，找好应用 — Follow Polaris, find great apps.**
 
 Polaris 专注于优质第三方开源应用的发现、收藏与版本追踪，同时在「设置 -> 进阶」中保留自建私服容器索引。采用 Astro + React + TypeScript 单一代码库，同时交付免签 Web PWA 与未签名 iOS IPA（Capacitor 9 / SwiftUI / 纯 SPM）。
 
-- 在线 PWA（免费免签入口）：https://newworld.finn199502.workers.dev
+- 在线 PWA（免费免签入口）：https://newworld.finn199502.workers.dev（子域名为历史名称，暂未改名，不影响使用）
 - iOS IPA 下载：[GitHub Releases](https://github.com/capbeard/polaris/releases)
 - 开源仓库：https://github.com/capbeard/polaris
 
@@ -64,7 +66,7 @@ npm run build     # 检查并构建静态产物到 dist/
 npm run preview   # 本地预览构建结果
 ```
 
-数据管线脚本（每小时由 GitHub Actions 自动同步至 `public/data/`）：
+数据管线脚本（由 GitHub Actions 定时同步（实际调度间隔可能延迟）至 `public/data/`）：
 
 ```bash
 npm run pipeline:ios
@@ -81,7 +83,7 @@ iOS 未签名 IPA 通过 `.github/workflows/build-ipa.yml` 在 `macos-latest` �
 - `src/pages/`：四底栏主页面、进阶私服页（`/selfhost`）、教程详情页与旧路由跳转兼容
 - `src/components/`：按功能拆分的 React / Astro UI 组件
 - `src/lib/`：数据拉取（含 `schemaVersion` 兼容与缓存兜底）、存储、镜像测速、URL 校验与原生能力封装（`src/lib/native/`）
-- `src/content/guides/`：静态生成的实战教程 Markdown
+- `src/content/guides/`：实战教程 Markdown（新手引导以本 README 为准，软件内不再内置引导）
 - `public/data/`：运行时 JSON 数据目录（均带 `schemaVersion: 1` 与 `generatedAt`）
 - `ios/`：Capacitor 9 iOS 工程（SwiftUI `@main` + 纯 SPM + ShareExtension）
 - `scripts/pipeline/`：公开来源自动抓取与校验脚本
@@ -97,5 +99,5 @@ iOS 未签名 IPA 通过 `.github/workflows/build-ipa.yml` 在 `macos-latest` �
 
 ## 许可与反馈
 
-- 反馈与交流：见应用内「设置 -> 加入 Telegram 群组」或提交 [GitHub Issues](https://github.com/capbeard/polaris/issues)。
+- 反馈与交流：[Telegram 频道](https://t.me/newworld_app) · [交流群](https://t.me/newworld_app_chat)（频道/群组为历史名称，待改名）或提交 [GitHub Issues](https://github.com/capbeard/polaris/issues)。
 - 历史说明：仓库原名 `capbeard/newworld`，已更名为 `capbeard/polaris`；为保证已有安装、源订阅与备份兼容，保留 `app.newworld.ios` Bundle ID、`newworld://` URL Scheme 与 `nw:*` 本地存储键名。
