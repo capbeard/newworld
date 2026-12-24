@@ -605,9 +605,9 @@ export default function CustomSourcesPanel({
                     void loadCustomJsonSource(src);
                   }
                 }}
-                className="polaris-card border p-3.5 space-y-2.5 cursor-pointer"
+                className="polaris-card border px-2.5 py-3.5 sm:px-3.5 space-y-2.5 cursor-pointer"
               >
-                <div className="flex items-start justify-between gap-2">
+                <div className="flex items-start justify-between gap-2 px-1 sm:px-0">
                   <div className="flex items-start gap-2.5 min-w-0">
                     <SourceIconBadge
                       name={st?.sourceName || src.name}
@@ -662,7 +662,7 @@ export default function CustomSourcesPanel({
                 </div>
 
                 <div className="pt-2 border-t space-y-2" style={{ borderColor: 'var(--polaris-border)' }}>
-                  <div className="text-xs" style={{ color: 'var(--polaris-muted)' }}>
+                  <div className="text-xs px-1 sm:px-0" style={{ color: 'var(--polaris-muted)' }}>
                     {st?.loading
                       ? '正在浏览器直连解析...'
                       : st?.apps

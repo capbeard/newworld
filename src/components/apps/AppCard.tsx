@@ -288,7 +288,7 @@ export default function AppCard({
         });
       }}
       className={`border cursor-pointer space-y-2.5 ${
-        nested ? 'rounded-xl p-3' : 'polaris-card polaris-card-press p-4'
+        nested ? 'rounded-xl px-2.5 py-3' : 'polaris-card polaris-card-press p-4'
       } ${showDownloadedBanner && hasUpdate ? 'polaris-card-updatable' : ''}`}
       style={
         nested
@@ -493,15 +493,16 @@ export default function AppCard({
         className="pt-2 border-t space-y-1.5"
         style={{ borderColor: 'var(--polaris-border)' }}
       >
-        <div className="flex items-center justify-between gap-1.5 flex-wrap">
-          <div className="flex items-center gap-1.5 min-w-0">
+        <div className="flex items-center justify-between gap-1.5 flex-nowrap">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               aria-label={isFav ? `取消收藏 ${app.name}` : `收藏 ${app.name}`}
+              title={isFav ? '取消收藏' : '收藏'}
               onClick={(e) => onToggleFavorite(e, app)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium transition-colors ${
-                isPopping ? 'polaris-pop' : ''
-              }`}
+              className={`inline-flex items-center justify-center gap-1 rounded-full border text-[11px] font-medium whitespace-nowrap transition-colors ${
+                nested ? 'w-7 h-7' : 'px-2.5 py-1'
+              } ${isPopping ? 'polaris-pop' : ''}`}
               style={
                 isFav
                   ? {
@@ -516,14 +517,15 @@ export default function AppCard({
                     }
               }
             >
-              <Bookmark size={11} fill={isFav ? 'currentColor' : 'none'} />
-              <span>{isFav ? '已收藏' : '收藏'}</span>
+              <Bookmark size={nested ? 12 : 11} fill={isFav ? 'currentColor' : 'none'} />
+              {!nested && <span>{isFav ? '已收藏' : '收藏'}</span>}
             </button>
 
             {copyTargetUrl && (
               <button
                 type="button"
                 aria-label={`复制 ${app.name} 直链`}
+                title="复制下载直链"
                 onClick={(e) => {
                   e.stopPropagation();
                   onCopy(
@@ -533,23 +535,25 @@ export default function AppCard({
                       : '已复制下载直链'
                   );
                 }}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium transition-colors"
+                className={`inline-flex items-center justify-center gap-1 rounded-full border text-[11px] font-medium whitespace-nowrap transition-colors ${
+                  nested ? 'w-7 h-7' : 'px-2.5 py-1'
+                }`}
                 style={{
                   backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
                   borderColor: 'var(--polaris-border)',
                   color: 'var(--polaris-text)'
                 }}
               >
-                <Copy size={11} />
-                <span>复制</span>
+                <Copy size={nested ? 12 : 11} />
+                {!nested && <span>复制</span>}
               </button>
             )}
           </div>
 
-          <div className="shrink-0 flex items-center gap-1.5">
+          <div className="shrink-0 flex items-center gap-1.5 flex-nowrap">
             {signerHref && mirroredAction && (
               <div
-                className="inline-flex items-stretch rounded-full border overflow-hidden select-none"
+                className="inline-flex items-stretch rounded-full border overflow-hidden select-none shrink-0"
                 style={{
                   backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
                   borderColor: 'var(--polaris-gold-border)',
@@ -595,9 +599,11 @@ export default function AppCard({
                     }
                     launchSigner(activeSigner.id);
                   }}
-                  className="inline-flex items-center pl-2.5 pr-1.5 py-1 text-[11px] font-medium whitespace-nowrap touch-manipulation transition-opacity hover:opacity-85"
+                  className={`inline-flex items-center py-1 text-[11px] font-medium whitespace-nowrap touch-manipulation transition-opacity hover:opacity-85 ${
+                    nested ? 'pl-2 pr-1.5' : 'pl-2.5 pr-1.5'
+                  }`}
                 >
-                  <span>用 {activeSigner.shortLabel} 打开</span>
+                  <span>{nested ? activeSigner.shortLabel : `用 ${activeSigner.shortLabel} 打开`}</span>
                 </a>
                 <button
                   type="button"
@@ -624,7 +630,9 @@ export default function AppCard({
                   e.stopPropagation();
                   if (isDirectPackage) handleRecordDownload();
                 }}
-                className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold shadow-sm transition-transform active:scale-95"
+                className={`inline-flex items-center gap-1 py-1 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 shadow-sm transition-transform active:scale-95 ${
+                  nested ? 'px-2.5' : 'px-3'
+                }`}
                 style={{
                   backgroundColor: 'var(--polaris-primary-bg)',
                   color: 'var(--polaris-primary-fg)'
