@@ -3,7 +3,7 @@
 更新：2026-12-24 14:00 +07（Antigravity · **Polaris v0.3.0**：3 底栏收口、彻底移除私服、发现瘦身 15→6 收编「今日种草」、Bundle ID 改名 `app.polaris.ios`、存储 `nw:*`→`polaris:*` 迁移、分裂按钮与桌面端双列适配，分支 `feat/ipa-mvp`）
 
 - 仓库地址：https://github.com/capbeard/polaris
-- 线上域名（当前生产服务暂保留 `newworld`）：https://newworld.finn199502.workers.dev；新目标域名 https://polaris.finn199502.workers.dev（`wrangler.jsonc` 暂保留 `"name": "newworld"` 以对齐现有 Cloudflare Worker 构建触发器，`worker/index.ts` 已预留 `ENABLE_LEGACY_REDIRECT: "false"` 开关，待切换生产域名时开启 301）
+- 线上域名（当前生产服务暂保留 `newworld`）：https://newworld.finn199502.workers.dev；新目标域名 https://polaris.finn199502.workers.dev（`wrangler.jsonc` 暂保留 `"name": "newworld"` 并补齐 `previews.vars` 以兼容 Cloudflare Workers Builds `npx wrangler preview`，`worker/index.ts` 已预留 `ENABLE_LEGACY_REDIRECT: "false"` 开关，待切换生产域名时开启 301）
 - 开发分支：`feat/ipa-mvp`
 - **历史 Release**：
   - `ipa-v0.1.0`：https://github.com/capbeard/polaris/releases/tag/ipa-v0.1.0

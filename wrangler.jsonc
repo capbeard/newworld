@@ -12,6 +12,13 @@
     "LEGACY_REDIRECT_HOST": "newworld.finn199502.workers.dev",
     "REDIRECT_TO_URL": "https://polaris.finn199502.workers.dev"
   },
+  "previews": {
+    "vars": {
+      "ENABLE_LEGACY_REDIRECT": "false",
+      "LEGACY_REDIRECT_HOST": "newworld.finn199502.workers.dev",
+      "REDIRECT_TO_URL": "https://polaris.finn199502.workers.dev"
+    }
+  },
   "observability": {
     "enabled": true,
     "traces": {
