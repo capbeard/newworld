@@ -154,7 +154,7 @@ jobs:
           cat > build-ipa-out/release-notes.md <<EOF
           ## 版本信息
 
-          - 应用名称：Polaris（跟着北极星，找好应用）
+          - 应用名称：Polaris（开源应用与侧载雷达）
           - 版本号：\`v${IPA_VERSION}\`（Tag：\`${TAG_NAME}\`）
           - 附件：\`${IPA_NAME}\`（未签名 IPA）
           - 文件大小：${SIZE_MB} MB（${SIZE_BYTES} 字节）
@@ -192,7 +192,7 @@ jobs:
 
           ## 合规与定位说明
 
-          - 线上 PWA（https://polaris.finn199502.workers.dev）继续作为免费免签入口长期维护，不停服、不降级。
+          - 线上 PWA（[polaris.finn199502.workers.dev](https://polaris.finn199502.workers.dev/)）继续作为免费免签入口长期维护，不停服、不降级。
           - 本项目仅聚合官方直链与开源应用动态，不提供签名服务或证书销售；第三方社区源仅支持用户自行粘贴或分享导入。
           EOF
 

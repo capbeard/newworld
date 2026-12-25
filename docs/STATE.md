@@ -31,4 +31,4 @@
   4. **自定义源升维**：常驻跨源搜索框（检索全部已订阅源含折叠源并标注 `来自 XXX 源`）、多源筛选胶囊、主动点击「粘贴并添加」（绝不自动读剪贴板）、推荐公开源扩展至 4 个官方/开源标杆源并标「第三方公开源」，非 URL 关键词支持一键检索 GitHub 开源源（`topic:altsource`）。
   5. **设置页精简与 iOS 18 原生微质感**：外观改为内联 `浅色 | 深色 | 系统` 三格分段控件，新增内联「默认首页：`应用 | 收藏`」；移除「本地更新通知」冗余「立即检查」按钮、新增可选「6 天重签提醒」开关；补齐公开 Telegram 交流反馈群与 GitHub Issues 入口；移除站内更新提示弹窗（`#polaris-update-popup`）；配齐 `Any / Dark / Tinted` 三版北极星图标、接入 `@capacitor/haptics` 轻触觉反馈，`ShareExtension` 同时支持导入 JSON 源与 GitHub 仓库。
 - **出包前瘦身与 Bug 修复**：GitHub 仓库收藏严格按小写 `owner/repo` 精确匹配，修复同名仓库（如 `TwinDesk`）收藏状态碰撞问题；首页去除独立排序行释放 ~40px 首屏空间。
-- **下一步**：推送 `main` 确认 `Workers Builds: polaris` 绿灯后，打 annotated tag `ipa-v0.4.0` 触发 macOS 正式出包。
+- **下一步**：`ipa-v0.4.0` annotated tag 已推送，Actions run `51706763596` 出包中（attempt 1 排队未拿到 macOS runner 被取消，attempt 2 重跑中）；出包后验收 IPA 并同步 `capbeard/ipa-source`。自定义域名 `fnhubx.com` 留待定版后绑定。

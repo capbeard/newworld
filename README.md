@@ -9,6 +9,7 @@
 [![Latest Release](https://img.shields.io/github/v/release/capbeard/polaris?filter=ipa-v*&label=Release&color=f5c04f&style=flat-square)](https://github.com/capbeard/polaris/releases/latest)
 [![iOS Unsigned IPA](https://img.shields.io/badge/iOS-Unsigned%20IPA-111827?style=flat-square&logo=apple&logoColor=white)](https://github.com/capbeard/polaris/releases)
 [![Live PWA](https://img.shields.io/badge/PWA-Online-0ea5e9?style=flat-square&logo=cloudflare&logoColor=white)](https://polaris.finn199502.workers.dev/)
+[![Downloads](https://img.shields.io/github/downloads/capbeard/polaris/total?style=flat-square&color=8b5cf6&label=Downloads)](https://github.com/capbeard/polaris/releases)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](https://github.com/capbeard/polaris)
 
 **[立即打开在线 PWA](https://polaris.finn199502.workers.dev/) · [下载最新 iOS IPA](https://github.com/capbeard/polaris/releases/latest) · [快速上手](#快速上手)**
@@ -33,14 +34,6 @@
 <p align="center"><img src="docs/assets/preview.webp" alt="Polaris iOS Preview" width="820" /></p>
 
 ---
-
-## v0.3.x 升级迁移指南（从 v0.2.x 及更早版本升级必读）
-
-> **重要**：包名已正式收口为 **`app.polaris.ios`**，老版本用户（`v0.2.x` 及更早版本，`app.newworld.ios`）需先在旧 App 的「设置 → 备份与恢复」导出 JSON，卸载旧包后安装新包，再导入 JSON 恢复收藏与配置。
-
-- 备份文件**双读兼容**：可无损导入旧版 `version: 1 / 2 / 3`（含历史 `feed` 收藏与旧字段）及新版 `version: 4` JSON 备份。
-- URL Scheme 已注册 **`polaris://`**，同时保留 **`newworld://`** 双注册作为过渡。
-- 网页端 PWA 会自动将本地 `nw:*` 存储无损迁移至 `polaris:*` 并清理旧缓存与已退役键。
 
 ## 快速上手
 
@@ -101,6 +94,17 @@ npm run pipeline:sync
 
 iOS 未签名 IPA 由 `.github/workflows/build-ipa.yml` 在 `macos-latest` 上自动执行 `npx cap sync ios`、`xcodebuild` 无签名构建并发布至 GitHub Releases（推送 `ipa-v*` tag 或手动 `workflow_dispatch` 触发）。
 
+<details>
+<summary>从 v0.2.x 旧版升级迁移说明</summary>
+
+> **重要**：包名已正式收口为 **`app.polaris.ios`**，老版本用户（`v0.2.x` 及更早版本，`app.newworld.ios`）需先在旧 App 的「设置 → 备份与恢复」导出 JSON，卸载旧包后安装新包，再导入 JSON 恢复收藏与配置。
+
+- 备份文件**双读兼容**：可无损导入旧版 `version: 1 / 2 / 3`（含历史 `feed` 收藏与旧字段）及新版 `version: 4` JSON 备份。
+- URL Scheme 已注册 **`polaris://`**，同时保留 **`newworld://`** 双注册作为过渡。
+- 网页端 PWA 会自动将本地 `nw:*` 存储无损迁移至 `polaris:*` 并清理旧缓存与已退役键。
+
+</details>
+
 ## 合规与安全原则
 
 - 仅索引公开开源项目官方直链，不托管安装包或影视资源本体。
@@ -113,4 +117,5 @@ iOS 未签名 IPA 由 `.github/workflows/build-ipa.yml` 在 `macos-latest` 上�
 
 - 仓库原名 `capbeard/newworld`，已更名为 `capbeard/polaris`。
 - 线上生产域名：`https://polaris.finn199502.workers.dev/`（旧域名 `newworld.finn199502.workers.dev` 保留为独立 301 跳转桩）。
-- 反馈与问题提交：[GitHub Issues](https://github.com/capbeard/polaris/issues) · 由 `capbeard` 开源维护。
+- 反馈与交流：[Telegram 交流反馈群](https://t.me/newworld_app) · [GitHub Issues](https://github.com/capbeard/polaris/issues)
+- 由开发者 `capbeard` 开源维护（MIT License）。本项目仅聚合公开开源项目官方直链，不托管安装包、不提供签名服务或证书销售，不对第三方应用作安全担保。
