@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  Bell,
+  BellOff,
   Bookmark,
   ChevronDown,
   ChevronUp,
@@ -34,7 +36,8 @@ import {
   recordDownloadFavorite,
   savePrefs,
   skipFavoriteVersion,
-  toggleFavoritePin
+  toggleFavoritePin,
+  toggleFavoriteTrackingPaused
 } from '@/lib/storage';
 import { formatGitHubStars } from '@/lib/format';
 import { formatRelativeTime } from '@/lib/time';
@@ -370,14 +373,14 @@ export default function AppCard({
   const favRecord = findMatchingFavorite(favorites, favLookup);
   const rawVersion = app.latestVersion || primary?.version || '';
   const trackedVer = favRecord ? getFavoriteTrackedVersion(favRecord) : undefined;
-  const hasUpdate = isVersionUpdatePending(
-    trackedVer,
-    rawVersion,
-    favRecord?.ignoredVersion
-  );
+  const isTrackingPaused = Boolean(favRecord?.trackingPaused);
+  const hasUpdate =
+    !isTrackingPaused &&
+    isVersionUpdatePending(trackedVer, rawVersion, favRecord?.ignoredVersion);
   const verStatus = compareVersions(trackedVer, rawVersion);
   const isSkippedThisVersion = Boolean(
-    !hasUpdate &&
+    !isTrackingPaused &&
+      !hasUpdate &&
       verStatus === 'update' &&
       favRecord?.ignoredVersion &&
       rawVersion &&
@@ -543,33 +546,25 @@ export default function AppCard({
         </div>
 
         <div className="shrink-0 flex items-center gap-1.5">
-          {showPinButton && favRecord && (
+          {showPinButton && favRecord?.pinned && (
             <button
               type="button"
-              aria-label={favRecord.pinned ? `取消置顶 ${app.name}` : `置顶 ${app.name}`}
-              title={favRecord.pinned ? '取消置顶' : '置顶常用'}
+              aria-label={`取消置顶 ${app.name}`}
+              title="取消置顶"
               onClick={(e) => {
                 e.stopPropagation();
-                const pinned = toggleFavoritePin(favRecord.canonicalId);
+                toggleFavoritePin(favRecord.canonicalId);
                 triggerHaptic('light');
-                onToast?.(pinned ? `已置顶 ${app.name}` : `已取消置顶 ${app.name}`);
+                onToast?.(`已取消置顶 ${app.name}`);
               }}
               className="w-6 h-6 rounded-full border inline-flex items-center justify-center transition-colors"
-              style={
-                favRecord.pinned
-                  ? {
-                      backgroundColor: 'var(--polaris-gold-soft)',
-                      borderColor: 'var(--polaris-gold-border)',
-                      color: 'var(--polaris-gold)'
-                    }
-                  : {
-                      backgroundColor: 'var(--polaris-surface)',
-                      borderColor: 'var(--polaris-border)',
-                      color: 'var(--polaris-muted)'
-                    }
-              }
+              style={{
+                backgroundColor: 'var(--polaris-gold-soft)',
+                borderColor: 'var(--polaris-gold-border)',
+                color: 'var(--polaris-gold)'
+              }}
             >
-              <Pin size={11} fill={favRecord.pinned ? 'currentColor' : 'none'} />
+              <Pin size={11} fill="currentColor" />
             </button>
           )}
           {starsText && (
@@ -591,45 +586,29 @@ export default function AppCard({
         </div>
       </div>
 
-      {/* 收藏页版本追踪行（点击对比条直看更新日志，支持一键标为已装 / 跳过此版） */}
-      {showDownloadedBanner && favRecord && trackedVerText && (
+      {/* 收藏页异常高亮条：仅「有新版本且未暂停追踪」时在主卡显示，常态收进展开区 */}
+      {showDownloadedBanner && favRecord && hasUpdate && trackedVerText && versionText && (
         <div
           className="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border text-[11px] polaris-num"
-          style={
-            hasUpdate
-              ? {
-                  backgroundColor: 'var(--polaris-gold-soft)',
-                  borderColor: 'var(--polaris-gold-border)',
-                  color: 'var(--polaris-gold)'
-                }
-              : {
-                  backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
-                  borderColor: 'var(--polaris-border)',
-                  color: 'var(--polaris-muted)'
-                }
-          }
+          style={{
+            backgroundColor: 'var(--polaris-gold-soft)',
+            borderColor: 'var(--polaris-gold-border)',
+            color: 'var(--polaris-gold)'
+          }}
         >
-          {hasUpdate && versionText ? (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setExpanded(true);
-                setHasOpened(true);
-              }}
-              className="min-w-0 truncate text-left underline decoration-dotted underline-offset-2 font-medium"
-              title="点击查看更新日志"
-            >
-              {trackedVerText} → {versionText} · 更新日志
-            </button>
-          ) : (
-            <span className="min-w-0 truncate">
-              {isSkippedThisVersion && versionText
-                ? `已追踪 ${trackedVerText} · 已跳过 ${versionText}`
-                : `已追踪 ${trackedVerText} · ${verStatus === 'current' ? '已是最新' : '监听中'}`}
-            </span>
-          )}
-          {hasUpdate && rawVersion ? (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setExpanded(true);
+              setHasOpened(true);
+            }}
+            className="min-w-0 truncate text-left underline decoration-dotted underline-offset-2 font-medium"
+            title="点击查看更新日志"
+          >
+            有新版本 {trackedVerText} → {versionText}
+          </button>
+          {rawVersion && (
             <div className="shrink-0 flex items-center gap-1.5">
               <button
                 type="button"
@@ -639,14 +618,14 @@ export default function AppCard({
                   triggerHaptic('light');
                   onToast?.(`已标为最新 ${versionText}`);
                 }}
-                className="px-2 py-0.5 rounded-full border text-[10px] font-medium transition-opacity hover:opacity-85"
+                className="px-2 py-0.5 rounded-full border text-[10px] font-medium whitespace-nowrap transition-opacity hover:opacity-85"
                 style={{
                   backgroundColor: 'var(--polaris-card)',
                   borderColor: 'var(--polaris-gold-border)',
                   color: 'var(--polaris-gold)'
                 }}
               >
-                标为已装
+                标记已更
               </button>
               <button
                 type="button"
@@ -656,20 +635,16 @@ export default function AppCard({
                   triggerHaptic('light');
                   onToast?.(`已跳过 ${versionText}，下个新版将自动提醒`);
                 }}
-                className="px-2 py-0.5 rounded-full border text-[10px] font-medium transition-opacity hover:opacity-85"
+                className="px-2 py-0.5 rounded-full border text-[10px] font-medium whitespace-nowrap transition-opacity hover:opacity-85"
                 style={{
                   backgroundColor: 'var(--polaris-surface)',
                   borderColor: 'var(--polaris-border)',
                   color: 'var(--polaris-muted)'
                 }}
               >
-                跳过此版
+                跳过
               </button>
             </div>
-          ) : (
-            favRecord.downloadedAt && (
-              <span className="shrink-0 opacity-85">{formatRelativeTime(favRecord.downloadedAt)}</span>
-            )
           )}
         </div>
       )}
@@ -950,6 +925,81 @@ export default function AppCard({
               className="pt-2.5 border-t space-y-2 text-xs polaris-fade-in"
               style={{ borderColor: 'var(--polaris-border)' }}
             >
+              {favRecord && (
+                <div
+                  className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b text-[11px] polaris-num"
+                  style={{ borderColor: 'var(--polaris-border)' }}
+                >
+                  <span
+                    className="min-w-0 truncate"
+                    style={{ color: hasUpdate ? 'var(--polaris-gold)' : 'var(--polaris-muted)' }}
+                  >
+                    {isTrackingPaused
+                      ? '已暂停追踪'
+                      : hasUpdate && versionText
+                        ? `有新版本 ${trackedVerText} → ${versionText}`
+                        : isSkippedThisVersion && versionText
+                          ? `已跳过 ${versionText}`
+                          : trackedVerText
+                            ? `已追踪 ${trackedVerText} · ${verStatus === 'current' ? '已是最新' : '监听中'}`
+                            : '已收藏 · 监听中'}
+                  </span>
+                  <div className="shrink-0 flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        const pinned = toggleFavoritePin(favRecord.canonicalId);
+                        triggerHaptic('light');
+                        onToast?.(pinned ? `已置顶 ${app.name}` : `已取消置顶 ${app.name}`);
+                      }}
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-medium whitespace-nowrap transition-colors"
+                      style={
+                        favRecord.pinned
+                          ? {
+                              backgroundColor: 'var(--polaris-gold-soft)',
+                              borderColor: 'var(--polaris-gold-border)',
+                              color: 'var(--polaris-gold)'
+                            }
+                          : {
+                              backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
+                              borderColor: 'var(--polaris-border)',
+                              color: 'var(--polaris-muted)'
+                            }
+                      }
+                    >
+                      <Pin size={10} fill={favRecord.pinned ? 'currentColor' : 'none'} />
+                      <span>{favRecord.pinned ? '取消置顶' : '置顶'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        const paused = toggleFavoriteTrackingPaused(favRecord.canonicalId);
+                        triggerHaptic('light');
+                        onToast?.(paused ? '已暂停更新提醒' : '已恢复更新追踪');
+                      }}
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-medium whitespace-nowrap transition-colors"
+                      style={
+                        isTrackingPaused
+                          ? {
+                              backgroundColor: 'var(--polaris-gold-soft)',
+                              borderColor: 'var(--polaris-gold-border)',
+                              color: 'var(--polaris-gold)'
+                            }
+                          : {
+                              backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
+                              borderColor: 'var(--polaris-border)',
+                              color: 'var(--polaris-muted)'
+                            }
+                      }
+                    >
+                      {isTrackingPaused ? <Bell size={10} /> : <BellOff size={10} />}
+                      <span>{isTrackingPaused ? '恢复追踪' : '暂停追踪'}</span>
+                    </button>
+                  </div>
+                </div>
+              )}
               <div className="font-semibold" style={{ color: 'var(--polaris-text)' }}>
                 更新说明
               </div>

@@ -197,7 +197,7 @@ export default function FavoritesPanel() {
     (favList: FavoriteRecord[], catalogMap: Record<string, AppEntry>) => {
       const targets: Array<{ canonicalId: string; repoKey: string }> = [];
       for (const fav of favList) {
-        if (fav.type !== 'app') continue;
+        if (fav.type !== 'app' || fav.trackingPaused) continue;
         const catalogApp =
           catalogMap[fav.canonicalId] ||
           (fav.snapshot.targetId ? catalogMap[fav.snapshot.targetId] : undefined);
@@ -352,6 +352,7 @@ export default function FavoritesPanel() {
 
   const isFavUpdatable = useCallback(
     (fav: FavoriteRecord): boolean => {
+      if (fav.trackingPaused) return false;
       const tracked = getFavoriteTrackedVersion(fav);
       if (!tracked) return false;
       const latestVer = resolveLatestVersion(fav);
@@ -379,7 +380,9 @@ export default function FavoritesPanel() {
   }, [favorites]);
 
   useEffect(() => {
-    const hasTracked = favorites.some((f) => f.type === 'app' && Boolean(getFavoriteTrackedVersion(f)));
+    const hasTracked = favorites.some(
+      (f) => f.type === 'app' && !f.trackingPaused && Boolean(getFavoriteTrackedVersion(f))
+    );
     const catalogLoaded = Object.keys(appCatalog).length > 0 || Object.keys(customCatalog).length > 0;
     if (hasTracked && !catalogLoaded && Object.keys(liveReleases).length === 0) return;
     try {
@@ -396,9 +399,9 @@ export default function FavoritesPanel() {
     } catch {
       // ignore
     }
-  }, [favorites, appCatalog, liveReleases, updatableCount]);
+  }, [favorites, appCatalog, customCatalog, liveReleases, updatableCount]);
 
-  // 排序口径：可更新自动置顶 → 常用置顶（Pin）→ 更新时间倒序
+  // 排序口径：可更新（按更新时间倒序）→ 已置顶（按置顶时间倒序）→ 普通收藏（按收藏时间倒序）
   const orderedFavorites = useMemo(() => {
     const q = favQuery.trim().toLowerCase();
     const matched = favorites.filter((item) => {
@@ -423,6 +426,14 @@ export default function FavoritesPanel() {
       const aUp = isFavUpdatable(a) ? 1 : 0;
       const bUp = isFavUpdatable(b) ? 1 : 0;
       if (aUp !== bUp) return bUp - aUp;
+      if (aUp && bUp) {
+        const appA = a.type === 'app' ? resolveAppEntryWithLive(a) : null;
+        const appB = b.type === 'app' ? resolveAppEntryWithLive(b) : null;
+        const tA = appA?.versionDate || appA?.updatedAt || a.snapshot.updatedAt || a.savedAt || '';
+        const tB = appB?.versionDate || appB?.updatedAt || b.snapshot.updatedAt || b.savedAt || '';
+        const uDiff = String(tB).localeCompare(String(tA));
+        if (uDiff !== 0) return uDiff;
+      }
 
       const aPin = a.pinned ? 1 : 0;
       const bPin = b.pinned ? 1 : 0;
@@ -432,11 +443,7 @@ export default function FavoritesPanel() {
         if (pDiff !== 0) return pDiff;
       }
 
-      const appA = a.type === 'app' ? resolveAppEntryWithLive(a) : null;
-      const appB = b.type === 'app' ? resolveAppEntryWithLive(b) : null;
-      const tA = appA?.versionDate || appA?.updatedAt || a.snapshot.updatedAt || a.savedAt || '';
-      const tB = appB?.versionDate || appB?.updatedAt || b.snapshot.updatedAt || b.savedAt || '';
-      return String(tB).localeCompare(String(tA));
+      return String(b.savedAt || '').localeCompare(String(a.savedAt || ''));
     });
   }, [favorites, favQuery, favFilter, isFavUpdatable, appCatalog, resolveAppEntryWithLive]);
 

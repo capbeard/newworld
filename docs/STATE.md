@@ -1,6 +1,6 @@
 # STATE — Polaris 当前状态
 
-更新：2026-12-25（Antigravity · **Polaris v0.4.0**：无限 GitHub 应用库闭环、隐藏热度排序与宝藏精选、收藏即追踪、自定义源跨源搜索、设置内联化与 iOS 18 原生质感，分支 `main`）
+更新：2026-12-25（Antigravity · **Polaris v0.4.1**：收藏卡片降噪、暂停追踪全链路静默、Pin 三层排序与自定义源默认折叠/会话记忆，分支 `main`）
 
 - 仓库地址：https://github.com/capbeard/polaris
 - 生产域名：https://polaris.finn199502.workers.dev/（`wrangler.jsonc` 服务名 `polaris`，GitHub 唯一自动构建检查为 `Workers Builds: polaris`）
@@ -16,6 +16,7 @@
   - `ipa-v0.3.1`：https://github.com/capbeard/polaris/releases/tag/ipa-v0.3.1（Actions run `51548135064`）
   - `ipa-v0.3.2`：https://github.com/capbeard/polaris/releases/tag/ipa-v0.3.2（Actions run `51559621967`）
   - `ipa-v0.3.3`：https://github.com/capbeard/polaris/releases/tag/ipa-v0.3.3
+  - `ipa-v0.4.0`：https://github.com/capbeard/polaris/releases/tag/ipa-v0.4.0（`57cf3f1`，Actions run `51736851261`）
 - **现行下线项（v0.3.1 起）**：已彻底下线私服容器（Docker）、「今日种草」、全部 RSS/TG 信息流管线与 Telegram 推送残留；`run-all.mjs` 仅保留 `sync-ios.mjs` + `sync-android.mjs`。
 - **Polaris v0.3.3 变更摘要**：
   1. **iOS 搜索防放大 & GitHub 搜索净化**：全站 `<input>`/`<textarea>` 移动端字号设为 `text-[16px] lg:text-xs`，`AppLayout.astro` viewport 补 `maximum-scale=1, viewport-fit=cover`；GitHub 公开搜索容器加 `overflow-x-hidden`、标题 `break-all min-w-0`、卡片对齐 `AppCard`（补 Star 图标、作者头像、版本与 IPA/APK 徽章），缓存升至 `v2`，自动识别并折叠 `homebrew-*` / CLI / dotfiles 等非安装包噪音仓库。
@@ -36,4 +37,13 @@
   2. **更新说明 5 秒超时与 4 态闭环**：`fetchLatestGitHubReleaseBody` 与 `fetchReleaseNotesWithStatus` 统一增加 5s `AbortController` 超时保护；`AppCard` 移除不稳定依赖数组，严格区分 `loading / success / empty / error`（空正文显示「该版本暂无更新说明」，超时/限流/失败立即收起骨架屏并附「重试」按钮，不阻塞下方仓库与历史版本）。
   3. **自定义源支持 Android `.apk`**：复用 AltSource / Polaris JSON 链路识别 `.apk` URL 或显式 `platform: "android"` / `type: "apk"`（不引入 F-Droid 巨型 `index-v2.json`）；`.apk` 卡片自动隐藏 `[LCSign | ▾]`，主按钮切换为实心 `[下载]`；`customSourceCache`、`FavoritesPanel`、底栏红点与本地通知同步支持 `.apk` 自定义源版本追踪。
   4. **GitHub Token 真实 `/rate_limit` 校验**：保存时真实直连 `GET /rate_limit`（5s 超时，不耗配额，绝不输出日志或写入备份）；200 动态展示真实 `剩余 / 总量`，401/403 拒绝保存并红字报错，断网/超时允许本地暂存并提示稍后点击「测试」。
-- **下一步**：推送 `main` 确认 `Workers Builds: polaris` 绿灯后，待站长确认即可重打 annotated tag `ipa-v0.4.0` 正式出包（注：上一轮 run `51706763596` 已在队列中）。自定义域名 `fnhubx.com` 留待定版后绑定。
+- **Polaris v0.4.1 变更摘要（纯体验精修）**：
+  1. **收藏卡片降噪（正常静默、异常显性）**：主卡片移除「已是最新」「已跳过此版」「已暂停追踪」常态灰色横条（释放 ~44px 高度），仅在 `hasUpdate === true` 且未暂停追踪时渲染醒目的版本更新对比条（`有新版本 vX → vY` + `标记已更` / `跳过`）；常态追踪信息收进展开区顶部一行轻量状态栏。
+  2. **收藏「暂停追踪」全链路静默**：`FavoriteRecord` 新增可选 `trackingPaused?: boolean`（默认 `false`，兼容旧数据与备份导入导出）；`storage.ts` 新增 `toggleFavoriteTrackingPaused`，`recordDownloadFavorite` 保留该标志；展开区顶部状态行提供「暂停追踪 / 恢复追踪」切换按钮；暂停后 `hasUpdate` 强制为 `false`，不计入可更新数量、不进可更新筛选、不点亮底栏红点、`runLiveCheck` 跳过请求以省 GitHub 配额、`notifications.ts` 不发送本地更新通知。
+  3. **「钉（Pin）」三层排序与右上角降噪**：收藏页严格按 `可更新（按最新更新时间倒序）> 已置顶（按 pinnedAt 倒序）> 普通收藏（按 savedAt 倒序）` 排序；未置顶卡片右上角不再显示空心 `Pin` 按钮（置顶/取消置顶操作收进展开区顶部状态行），仅已置顶卡片右上角常驻克制的实心小钉子（点击可直接取消置顶）。
+  4. **自定义源默认折叠自适应 + 会话级记忆选中源**：「全部源」视图下仅 1 个源默认展开、2 个及以上源默认折叠为紧凑概览卡（含图标、源名、应用数、更新时间与单源刷新按钮），选中具体源胶囊直接展开，跨源搜索不受折叠影响；使用 `sessionStorage` 按平台（`polaris:active-custom-source:v1:ios|android`）记忆选中源，MPA 切页返回自动恢复，源被删除则回退「全部」。
+  5. **版本号同步**：全仓版本号升至 `0.4.1`（`package.json`、`src/lib/version.ts`、`public/data/config/site.json`、`project.pbxproj`）。
+- **下一步**：推送 `main` 确认 `Workers Builds: polaris` 绿灯后，按需打 tag `ipa-v0.4.1` 出包。自定义域名 `fnhubx.com` 留待定版后绑定。
+- **低优备忘与明确不做**：
+  1. **可选极客扩展（低优）**：视需要评估将 GitHub 搜索收藏项纳入本地通知检查；在「备份与恢复」中提供次级「导出为 AltSource JSON」。
+  2. **明确不做**：不做自定义源横滑胶囊长按拖拽排序（iOS 手势冲突高、频次低）；不做面向普通用户的“收藏夹一键生成订阅源”主功能（零后端无公网托管 URL）。

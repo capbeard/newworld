@@ -403,7 +403,7 @@ const navItems = [
             var parsedFav = rawFav ? JSON.parse(rawFav) : null;
             var favList = Array.isArray(parsedFav) ? parsedFav : (parsedFav && Array.isArray(parsedFav.items) ? parsedFav.items : []);
             var trackedFavs = favList.filter(function (f) {
-              if (!f || f.type !== 'app') return false;
+              if (!f || f.type !== 'app' || f.trackingPaused) return false;
               var baseVer = f.trackedVersion || f.downloadedVersion || (f.snapshot && f.snapshot.version);
               return typeof baseVer === 'string' && baseVer.trim().length > 0;
             });

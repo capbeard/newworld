@@ -220,6 +220,7 @@ export interface FavoriteRecord {
   ignoredVersion?: string;
   pinned?: boolean;
   pinnedAt?: string;
+  trackingPaused?: boolean;
   snapshot: FavoriteSnapshot;
 }
 

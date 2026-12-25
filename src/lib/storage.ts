@@ -311,6 +311,7 @@ function normalizeFavoriteItem(raw: unknown): FavoriteRecord | null {
         : undefined,
     pinned: Boolean(rec.pinned),
     pinnedAt: typeof rec.pinnedAt === 'string' && rec.pinnedAt.trim() ? rec.pinnedAt.trim() : undefined,
+    ...(rec.trackingPaused === true ? { trackingPaused: true } : {}),
     snapshot: {
       title: typeof snapRaw.title === 'string' && snapRaw.title ? snapRaw.title : id,
       summary: typeof snapRaw.summary === 'string' ? snapRaw.summary : '',
@@ -621,6 +622,7 @@ export function recordDownloadFavorite(record: {
     ignoredVersion: record.version?.trim() ? undefined : existing?.ignoredVersion,
     pinned: existing?.pinned,
     pinnedAt: existing?.pinnedAt,
+    trackingPaused: existing?.trackingPaused,
     snapshot: {
       ...(existing?.snapshot || {}),
       ...record.snapshot,
@@ -677,6 +679,21 @@ export function toggleFavoritePin(canonicalId: string): boolean {
   };
   writeJson(STORAGE_KEYS.favorites, current);
   return nextPinned;
+}
+
+/** Toggle tracking-paused state for a favorited app; paused items stay silent across badges & notifications. */
+export function toggleFavoriteTrackingPaused(canonicalId: string): boolean {
+  if (!canonicalId) return false;
+  const current = getFavorites();
+  const idx = current.findIndex((item) => item.canonicalId === canonicalId);
+  if (idx < 0) return false;
+  const nextPaused = !Boolean(current[idx].trackingPaused);
+  current[idx] = {
+    ...current[idx],
+    trackingPaused: nextPaused ? true : undefined
+  };
+  writeJson(STORAGE_KEYS.favorites, current);
+  return nextPaused;
 }
 
 /** Skip update alerts for a specific version; newer versions will automatically alert again. */

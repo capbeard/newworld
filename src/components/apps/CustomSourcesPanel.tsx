@@ -59,8 +59,49 @@ interface SourceLoadState {
   errorMsg?: string;
 }
 
+const ACTIVE_SOURCE_SESSION_PREFIX = 'polaris:active-custom-source:v1:';
+
+function readSessionActiveSource(
+  platform: 'ios' | 'android',
+  sources: CustomSource[]
+): string {
+  if (typeof window === 'undefined' || typeof window.sessionStorage === 'undefined') {
+    return 'all';
+  }
+  try {
+    const saved = window.sessionStorage.getItem(`${ACTIVE_SOURCE_SESSION_PREFIX}${platform}`);
+    if (saved && saved !== 'all' && sources.some((s) => s.id === saved)) {
+      return saved;
+    }
+  } catch {
+    // ignore sessionStorage errors
+  }
+  return 'all';
+}
+
+function writeSessionActiveSource(platform: 'ios' | 'android', sourceId: string): void {
+  if (typeof window === 'undefined' || typeof window.sessionStorage === 'undefined') {
+    return;
+  }
+  try {
+    const key = `${ACTIVE_SOURCE_SESSION_PREFIX}${platform}`;
+    if (!sourceId || sourceId === 'all') {
+      window.sessionStorage.removeItem(key);
+    } else {
+      window.sessionStorage.setItem(key, sourceId);
+    }
+  } catch {
+    // ignore sessionStorage errors
+  }
+}
+
+function getDefaultExpanded(srcId: string, filter: string, totalCount: number): boolean {
+  return filter !== 'all' ? srcId === filter : totalCount <= 1;
+}
+
 function buildInitialSourceStates(
-  customSources: CustomSource[]
+  customSources: CustomSource[],
+  initialFilter: string
 ): Record<string, SourceLoadState> {
   const cache = readCustomSourceCache();
   const initial: Record<string, SourceLoadState> = {};
@@ -70,7 +111,7 @@ function buildInitialSourceStates(
       initial[src.id] = {
         loading: false,
         refreshing: false,
-        expanded: true,
+        expanded: getDefaultExpanded(src.id, initialFilter, customSources.length),
         sourceName: entry.sourceName || src.name,
         sourceIconUrl: entry.sourceIconUrl || src.iconUrl,
         tintColor: entry.tintColor || src.tintColor,
@@ -177,12 +218,40 @@ export default function CustomSourcesPanel({
   onCopy,
   onToast
 }: Props) {
-  const [sourceStates, setSourceStates] = useState<Record<string, SourceLoadState>>(() =>
-    buildInitialSourceStates(customSources)
+  const [activeSourceFilter, setActiveSourceFilter] = useState<string>(() =>
+    readSessionActiveSource(platform, customSources)
   );
+  const [sourceStates, setSourceStates] = useState<Record<string, SourceLoadState>>(() =>
+    buildInitialSourceStates(customSources, readSessionActiveSource(platform, customSources))
+  );
+  const activeSourceFilterRef = useRef(activeSourceFilter);
+  activeSourceFilterRef.current = activeSourceFilter;
+  const customSourcesCountRef = useRef(customSources.length);
+  customSourcesCountRef.current = customSources.length;
   const [refreshingAll, setRefreshingAll] = useState(false);
   const [crossQuery, setCrossQuery] = useState('');
-  const [activeSourceFilter, setActiveSourceFilter] = useState<string>('all');
+  const selectActiveSourceFilter = useCallback(
+    (nextId: string) => {
+      setActiveSourceFilter(nextId);
+      activeSourceFilterRef.current = nextId;
+      writeSessionActiveSource(platform, nextId);
+      if (nextId !== 'all') {
+        setSourceStates((prev) => ({
+          ...prev,
+          [nextId]: { ...prev[nextId], expanded: true }
+        }));
+      } else if (customSources.length >= 2) {
+        setSourceStates((prev) => {
+          const next: Record<string, SourceLoadState> = {};
+          for (const [k, v] of Object.entries(prev)) {
+            next[k] = { ...v, expanded: false };
+          }
+          return next;
+        });
+      }
+    },
+    [platform, customSources.length]
+  );
   const crossSearchInputRef = useRef<HTMLInputElement | null>(null);
   const [altSourceSearch, setAltSourceSearch] = useState<{
     loading: boolean;
@@ -225,11 +294,15 @@ export default function CustomSourcesPanel({
   const refreshCustomSource = useCallback(
     async (
       src: CustomSource,
-      opts?: { silent?: boolean; bypassCache?: boolean; suppressToast?: boolean }
+      opts?: { silent?: boolean; bypassCache?: boolean; suppressToast?: boolean; expandAfterLoad?: boolean }
     ): Promise<{ ok: boolean; count: number; error?: string }> => {
       const silent = Boolean(opts?.silent);
       const bypassCache = Boolean(opts?.bypassCache);
       const suppressToast = Boolean(opts?.suppressToast);
+      const expandAfterLoad = opts?.expandAfterLoad;
+      const defaultExp = () =>
+        expandAfterLoad ??
+        getDefaultExpanded(src.id, activeSourceFilterRef.current, customSourcesCountRef.current);
       const cached = readCustomSourceCache()[src.id];
       const hasCachedApps = Boolean(cached && Array.isArray(cached.apps) && cached.apps.length > 0);
 
@@ -242,7 +315,7 @@ export default function CustomSourcesPanel({
             ...existing,
             loading: !hasApps && !silent,
             refreshing: hasApps || silent,
-            expanded: existing?.expanded ?? true,
+            expanded: existing ? existing.expanded : defaultExp(),
             ...(hasApps ? {} : { errorMsg: undefined })
           }
         };
@@ -272,7 +345,7 @@ export default function CustomSourcesPanel({
           [src.id]: {
             loading: false,
             refreshing: false,
-            expanded: prev[src.id]?.expanded ?? true,
+            expanded: expandAfterLoad !== undefined ? expandAfterLoad : (prev[src.id]?.expanded ?? defaultExp()),
             sourceName: parsed.sourceName,
             sourceIconUrl: parsed.sourceIconUrl,
             tintColor: parsed.tintColor,
@@ -297,7 +370,7 @@ export default function CustomSourcesPanel({
             ...existing,
             loading: false,
             refreshing: false,
-            expanded: existing?.expanded ?? true,
+            expanded: existing ? existing.expanded : defaultExp(),
             // Preserve last cached data silently when refresh fails
             ...(hasApps ? {} : { errorMsg: parsed.message })
           }
@@ -352,7 +425,11 @@ export default function CustomSourcesPanel({
                 [src.id]: {
                   loading: false,
                   refreshing: false,
-                  expanded: true,
+                  expanded: getDefaultExpanded(
+                    src.id,
+                    activeSourceFilterRef.current,
+                    customSources.length
+                  ),
                   sourceName: cached.sourceName || src.name,
                   sourceIconUrl: cached.sourceIconUrl || src.iconUrl,
                   tintColor: cached.tintColor || src.tintColor,
@@ -664,13 +741,42 @@ export default function CustomSourcesPanel({
   }, [customSources, activeSourceFilter]);
 
   useEffect(() => {
+    const restored = readSessionActiveSource(platform, customSources);
+    setActiveSourceFilter(restored);
+    activeSourceFilterRef.current = restored;
+    setSourceStates((prev) => {
+      const next: Record<string, SourceLoadState> = { ...prev };
+      let changed = false;
+      for (const src of customSources) {
+        const targetExp = getDefaultExpanded(src.id, restored, customSources.length);
+        const existing = next[src.id];
+        if (existing && (restored !== 'all' ? src.id === restored && !existing.expanded : customSources.length <= 1 ? !existing.expanded : existing.expanded)) {
+          next[src.id] = { ...existing, expanded: targetExp };
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+  }, [platform]);
+
+  useEffect(() => {
     if (
       activeSourceFilter !== 'all' &&
       !customSources.some((s) => s.id === activeSourceFilter)
     ) {
       setActiveSourceFilter('all');
+      activeSourceFilterRef.current = 'all';
+      writeSessionActiveSource(platform, 'all');
     }
-  }, [customSources, activeSourceFilter]);
+    if (activeSourceFilterRef.current === 'all' && customSources.length === 1) {
+      const onlyId = customSources[0].id;
+      setSourceStates((prev) =>
+        prev[onlyId] && !prev[onlyId].expanded
+          ? { ...prev, [onlyId]: { ...prev[onlyId], expanded: true } }
+          : prev
+      );
+    }
+  }, [customSources, activeSourceFilter, platform]);
 
   const isSourceInputKeyword = Boolean(
     sourceInput.trim() && !/^https?:\/\//i.test(sourceInput.trim())
@@ -724,7 +830,7 @@ export default function CustomSourcesPanel({
             <div className="flex items-center gap-1.5 overflow-x-auto polaris-scroll-hide polaris-mask-fade-r pr-6">
               <button
                 type="button"
-                onClick={() => setActiveSourceFilter('all')}
+                onClick={() => selectActiveSourceFilter('all')}
                 className="shrink-0 px-2.5 py-1 rounded-full border text-[11px] transition-colors"
                 style={
                   activeSourceFilter === 'all'
@@ -750,13 +856,7 @@ export default function CustomSourcesPanel({
                   <button
                     key={src.id}
                     type="button"
-                    onClick={() => {
-                      setActiveSourceFilter(src.id);
-                      setSourceStates((prev) => ({
-                        ...prev,
-                        [src.id]: { ...prev[src.id], expanded: true }
-                      }));
-                    }}
+                    onClick={() => selectActiveSourceFilter(src.id)}
                     className="shrink-0 px-2.5 py-1 rounded-full border text-[11px] max-w-[140px] truncate transition-colors"
                     style={
                       active
@@ -1186,7 +1286,11 @@ export default function CustomSourcesPanel({
                       [src.id]: { ...prev[src.id], expanded: !prev[src.id]?.expanded }
                     }));
                   } else if (!st?.loading && !st?.refreshing) {
-                    void refreshCustomSource(src, { silent: false, bypassCache: true });
+                    void refreshCustomSource(src, {
+                      silent: false,
+                      bypassCache: true,
+                      expandAfterLoad: true
+                    });
                   }
                 }}
                 className="polaris-card border px-2.5 py-3.5 sm:px-3.5 space-y-2.5 cursor-pointer"
@@ -1270,21 +1374,33 @@ export default function CustomSourcesPanel({
                   </div>
                 </div>
 
-                <div className="pt-2 border-t space-y-2" style={{ borderColor: 'var(--polaris-border)' }}>
-                  <div className="text-xs px-1 sm:px-0 polaris-num" style={{ color: 'var(--polaris-muted)' }}>
-                    {st?.loading
-                      ? '正在直连解析...'
-                      : st?.apps
-                        ? `已解析 ${st.apps.length} 款${
-                            st.refreshing
-                              ? ' · 刷新中…'
-                              : st.lastRefreshedAt
-                                ? ` · ${formatRelativeTime(new Date(st.lastRefreshedAt).toISOString())}`
-                                : ''
-                          } · 点击头部${st.expanded ? '收起' : '展开'}`
-                        : st?.errorMsg
-                          ? `解析异常 · 点击${st.expanded ? '收起' : '查看详情'}`
-                          : '点击加载并展开应用列表'}
+                <div
+                  className={st?.expanded ? 'pt-2 border-t space-y-2' : 'pt-1.5 border-t'}
+                  style={{ borderColor: 'var(--polaris-border)' }}
+                >
+                  <div
+                    className="flex items-center justify-between gap-2 text-xs px-1 sm:px-0 polaris-num"
+                    style={{ color: 'var(--polaris-muted)' }}
+                  >
+                    <span className="min-w-0 truncate">
+                      {st?.loading
+                        ? '正在直连解析...'
+                        : st?.apps
+                          ? `${st.apps.length} 款应用${
+                              st.refreshing
+                                ? ' · 刷新中…'
+                                : st.lastRefreshedAt
+                                  ? ` · ${formatRelativeTime(new Date(st.lastRefreshedAt).toISOString())}`
+                                  : ''
+                            }`
+                          : st?.errorMsg
+                            ? '解析异常 · 点击查看详情'
+                            : '点击加载并展开应用列表'}
+                    </span>
+                    <span className="shrink-0 inline-flex items-center gap-0.5 text-[11px] opacity-80">
+                      <span>{st?.expanded ? '收起' : '展开'}</span>
+                      {st?.expanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                    </span>
                   </div>
 
                   {st?.expanded && st.errorMsg && (

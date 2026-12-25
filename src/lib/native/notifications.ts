@@ -126,7 +126,7 @@ export async function checkFavoriteUpdatesAndNotify(
   }
 
   const trackedFavs = getFavorites().filter(
-    (f) => f.type === 'app' && Boolean(getFavoriteTrackedVersion(f))
+    (f) => f.type === 'app' && !f.trackingPaused && Boolean(getFavoriteTrackedVersion(f))
   );
   if (trackedFavs.length === 0) {
     writeState({ ...state, lastCheckAt: new Date().toISOString() });
