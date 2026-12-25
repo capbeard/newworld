@@ -45,6 +45,21 @@ async function main() {
     throw new Error('Invalid local public/data/apps/ios.json');
   }
 
+  // Build fallback map of existing positive stars so transient batch failures never wipe them
+  const existingStarsByKey = new Map();
+  for (const prevItem of localIos.items) {
+    if (!prevItem || typeof prevItem.stars !== 'number' || prevItem.stars <= 0) continue;
+    if (typeof prevItem.canonicalId === 'string' && prevItem.canonicalId.trim()) {
+      existingStarsByKey.set(prevItem.canonicalId.trim().toLowerCase(), prevItem.stars);
+    }
+    const prevRepo = extractGitHubOwnerRepo(
+      prevItem.repoUrl || prevItem.channels?.[0]?.url || prevItem.channels?.[0]?.releaseUrl || ''
+    );
+    if (prevRepo) {
+      existingStarsByKey.set(prevRepo.toLowerCase(), prevItem.stars);
+    }
+  }
+
   const nowIso = new Date().toISOString();
   const [upstream, altGallery] = await Promise.all([
     upstreamUrl ? fetchJsonSafe(upstreamUrl) : null,
@@ -213,20 +228,25 @@ async function main() {
     });
   }
 
-  // Batch-enrich GitHub stars for items with GitHub URLs (max ~88 repos = 11 batched search queries)
-  const repoTargets = [];
+  // Deduplicate repoTargets (case-insensitive) and enrich all repos when GITHUB_TOKEN is available
+  const seenRepoKeys = new Set();
+  const uniqueRepoTargets = [];
   for (const it of mergedItems) {
     const chUrl = it.channels?.[0]?.url || it.channels?.[0]?.releaseUrl || '';
     const repo = it.githubOwnerRepo || extractGitHubOwnerRepo(chUrl);
     if (repo) {
       it._resolvedRepo = repo;
-      repoTargets.push(repo);
+      const lower = repo.toLowerCase();
+      if (!seenRepoKeys.has(lower)) {
+        seenRepoKeys.add(lower);
+        uniqueRepoTargets.push(repo);
+      }
     }
   }
 
   const hasToken = Boolean(process.env.GITHUB_TOKEN);
-  const batchCap = hasToken ? 160 : 64;
-  const ghMap = await fetchGitHubBatchRepos(repoTargets.slice(0, batchCap), 8);
+  const batchCap = hasToken ? uniqueRepoTargets.length : 64;
+  const ghMap = await fetchGitHubBatchRepos(uniqueRepoTargets.slice(0, batchCap), 8);
 
   // Enrich releaseNotes from GitHub Releases (all with GITHUB_TOKEN; up to 24 locally prioritizing bilingual/missing)
   let relCalls = 0;
@@ -267,8 +287,16 @@ async function main() {
     const repo = it._resolvedRepo;
     const { _resolvedRepo, githubOwnerRepo, ...rest } = it;
     const gh = repo ? ghMap.get(repo.toLowerCase()) : null;
-    if (gh && typeof gh.stars === 'number') {
+    if (gh && typeof gh.stars === 'number' && gh.stars > 0) {
       rest.stars = gh.stars;
+    } else if (typeof rest.stars !== 'number' || rest.stars <= 0) {
+      const cidKey = typeof rest.canonicalId === 'string' ? rest.canonicalId.toLowerCase() : '';
+      const fallbackStars =
+        (cidKey && existingStarsByKey.get(cidKey)) ??
+        (repo ? existingStarsByKey.get(repo.toLowerCase()) : undefined);
+      if (typeof fallbackStars === 'number' && fallbackStars > 0) {
+        rest.stars = fallbackStars;
+      }
     }
     if (repo) {
       const owner = repo.split('/')[0];

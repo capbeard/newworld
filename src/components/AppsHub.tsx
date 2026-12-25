@@ -6,7 +6,6 @@ import {
   ExternalLink,
   RefreshCw,
   RotateCcw,
-  Search,
   X
 } from 'lucide-react';
 import {
@@ -21,7 +20,6 @@ import {
   fetchGitHubRepoByFullName,
   fetchGitHubRepoRelease,
   githubHitToAppEntry,
-  searchGitHubRepos,
   type GitHubRepoHit
 } from '@/lib/githubSearch';
 import { ensureAutoMirrorSpeedtest } from '@/lib/mirror';
@@ -95,8 +93,6 @@ export default function AppsHub() {
   const [favoritesList, setFavoritesList] = useState<FavoriteRecord[]>([]);
   const [popId, setPopId] = useState<string | null>(null);
 
-  const [searchInput, setSearchInput] = useState('');
-  const [debouncedQuery, setDebouncedQuery] = useState('');
   const [ghState, setGhState] = useState<{
     loading: boolean;
     query: string;
@@ -112,7 +108,6 @@ export default function AppsHub() {
   const [focusedAppId, setFocusedAppId] = useState<string | null>(null);
   const [resolvedTheme, setResolvedTheme] = useState<'dark' | 'light'>('dark');
   const [toastMsg, setToastMsg] = useState<string | null>(null);
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
   const loadReqIdRef = useRef(0);
   const ghReqIdRef = useRef(0);
 
@@ -127,13 +122,6 @@ export default function AppsHub() {
     const timer = setTimeout(() => setToastMsg(null), 2400);
     return () => clearTimeout(timer);
   }, [toastMsg]);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedQuery(searchInput.trim().toLowerCase());
-    }, 300);
-    return () => clearTimeout(timer);
-  }, [searchInput]);
 
   const syncLocalState = useCallback(() => {
     const nextPrefs = getPrefs();
@@ -181,7 +169,6 @@ export default function AppsHub() {
       if (importRepo) {
         setActiveTab('trending');
         setSavedAppsTab('trending');
-        setSearchInput(importRepo);
         const reqId = ++ghReqIdRef.current;
         setGhState({ loading: true, query: importRepo, items: [] });
         void fetchGitHubRepoByFullName(importRepo, effectivePlatform).then((hit) => {
@@ -221,7 +208,6 @@ export default function AppsHub() {
         const repoName = detail.repoFullName;
         setActiveTab('trending');
         setSavedAppsTab('trending');
-        setSearchInput(repoName);
         const reqId = ++ghReqIdRef.current;
         setGhState({ loading: true, query: repoName, items: [] });
         const currPlat: 'ios' | 'android' = getPrefs().platform === 'android' ? 'android' : 'ios';
@@ -338,27 +324,6 @@ export default function AppsHub() {
     }
   };
 
-  const matchesSearch = useCallback(
-    (app: AppEntry) => {
-      if (!debouncedQuery) return true;
-      return (
-        app.name.toLowerCase().includes(debouncedQuery) ||
-        (app.author || '').toLowerCase().includes(debouncedQuery) ||
-        app.summary.toLowerCase().includes(debouncedQuery) ||
-        (app.bundleId || '').toLowerCase().includes(debouncedQuery)
-      );
-    },
-    [debouncedQuery]
-  );
-
-  const matchesCategoryAndSearch = useCallback(
-    (app: AppEntry) => {
-      if (selectedCategory !== 'all' && app.category !== selectedCategory) return false;
-      return matchesSearch(app);
-    },
-    [selectedCategory, matchesSearch]
-  );
-
   const categoryCounts = useMemo(() => {
     const counts: Record<'all' | AppCategory, number> = {
       all: apps.length,
@@ -394,10 +359,11 @@ export default function AppsHub() {
         : catalogSort === 'updated'
           ? sortAppsByUpdatedAt(apps)
           : sortAppsByHeat(apps);
-    const sorted = base.filter(matchesCategoryAndSearch);
+    const sorted =
+      selectedCategory === 'all' ? base : base.filter((app) => app.category === selectedCategory);
     if (!focusedApp) return sorted;
     return [focusedApp, ...sorted.filter((a) => a.canonicalId !== focusedApp.canonicalId)];
-  }, [apps, catalogSort, matchesCategoryAndSearch, focusedApp]);
+  }, [apps, catalogSort, selectedCategory, focusedApp]);
 
   useEffect(() => {
     if (!sortMenuOpen) return;
@@ -417,7 +383,7 @@ export default function AppsHub() {
 
   useEffect(() => {
     setVisibleCount(APPS_PAGE_SIZE);
-  }, [activeTab, platform, selectedCategory, catalogSort, debouncedQuery]);
+  }, [activeTab, platform, selectedCategory, catalogSort]);
 
   const displayedTrendingApps = useMemo(
     () => trendingApps.slice(0, visibleCount),
@@ -456,32 +422,6 @@ export default function AppsHub() {
     setPopId(app.canonicalId);
     setTimeout(() => setPopId((prev) => (prev === app.canonicalId ? null : prev)), 260);
     showToast(saved ? '已加入收藏夹（自动追踪新版）' : '已取消收藏');
-  };
-
-  const handleGitHubSearch = async (overrideQuery?: string) => {
-    const q = (overrideQuery ?? searchInput).trim();
-    if (!q) return;
-    const reqId = ++ghReqIdRef.current;
-    setShowLowRelGh(false);
-    setGhState({ loading: true, query: q, items: [] });
-    const res = await searchGitHubRepos(q, platform);
-    if (reqId !== ghReqIdRef.current) return;
-    if (res.ok) {
-      setGhState({
-        loading: false,
-        query: q,
-        items: res.items,
-        fromCache: res.fromCache
-      });
-      return;
-    }
-    setGhState({
-      loading: false,
-      query: q,
-      items: [],
-      errorMsg: res.message,
-      fallbackUrl: res.fallbackUrl
-    });
   };
 
   const handleInspectGhHit = useCallback(
@@ -622,78 +562,10 @@ export default function AppsHub() {
         </div>
       </div>
 
-      {/* 站内搜索 + GitHub 公开搜索栏 */}
-      {activeTab === 'trending' && (
+      {/* 外部导入（ShareExtension / ?importRepo=）的 GitHub 仓库结果卡 */}
+      {activeTab === 'trending' && ghState && (
         <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <div className="relative flex-1 min-w-0">
-              <Search
-                size={13}
-                className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                style={{ color: 'var(--polaris-muted)' }}
-              />
-              <input
-                ref={searchInputRef}
-                data-polaris-search="true"
-                type="search"
-                value={searchInput}
-                onChange={(e) => {
-                  setSearchInput(e.target.value);
-                  if (!e.target.value.trim()) {
-                    ghReqIdRef.current += 1;
-                    setGhState(null);
-                  }
-                }}
-                placeholder={`搜索站内${platform === 'android' ? '安卓' : ' iOS '}应用或 GitHub 开源仓库...`}
-                className="w-full pl-8 pr-8 py-2 rounded-xl border text-[16px] lg:text-xs outline-none"
-                style={{
-                  backgroundColor: 'var(--polaris-card)',
-                  borderColor: 'var(--polaris-border)',
-                  color: 'var(--polaris-text)'
-                }}
-              />
-              {searchInput && (
-                <button
-                  type="button"
-                  aria-label="清空搜索"
-                  onClick={() => {
-                    setSearchInput('');
-                    setDebouncedQuery('');
-                    ghReqIdRef.current += 1;
-                    setGhState(null);
-                    setShowLowRelGh(false);
-                    searchInputRef.current?.focus();
-                  }}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full inline-flex items-center justify-center transition-opacity hover:opacity-80"
-                  style={{
-                    backgroundColor: 'var(--polaris-pill)',
-                    color: 'var(--polaris-muted)'
-                  }}
-                >
-                  <X size={11} />
-                </button>
-              )}
-            </div>
-
-            {searchInput.trim() && (
-              <button
-                type="button"
-                onClick={() => void handleGitHubSearch()}
-                disabled={ghState?.loading}
-                className="shrink-0 px-3 py-2 rounded-xl border text-xs font-medium disabled:opacity-60 polaris-btn-press"
-                style={{
-                  backgroundColor: 'var(--polaris-surface)',
-                  borderColor: 'var(--polaris-border)',
-                  color: 'var(--polaris-text)'
-                }}
-              >
-                {ghState?.loading ? '搜索中' : '搜 GitHub'}
-              </button>
-            )}
-          </div>
-
-          {ghState && (
-            <section
+          <section
               className="rounded-2xl border p-3.5 space-y-2.5 text-xs overflow-x-hidden"
               style={{ backgroundColor: 'var(--polaris-surface)', borderColor: 'var(--polaris-border)' }}
             >
@@ -815,7 +687,6 @@ export default function AppsHub() {
                 );
               })()}
             </section>
-          )}
         </div>
       )}
 
@@ -1012,7 +883,7 @@ export default function AppsHub() {
 
           {trendingApps.length === 0 ? (
             <div
-              className="rounded-2xl border p-5 text-center space-y-2.5 text-xs"
+              className="rounded-2xl border p-5 text-center space-y-1.5 text-xs"
               style={{
                 backgroundColor: 'var(--polaris-card)',
                 borderColor: 'var(--polaris-border)',
@@ -1020,22 +891,9 @@ export default function AppsHub() {
               }}
             >
               <p className="font-medium" style={{ color: 'var(--polaris-text)' }}>
-                站内未找到匹配「{searchInput.trim()}」的应用
+                当前分类暂无应用
               </p>
-              {searchInput.trim() && (
-                <button
-                  type="button"
-                  onClick={() => void handleGitHubSearch()}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold polaris-btn-press"
-                  style={{
-                    backgroundColor: 'var(--polaris-primary-bg)',
-                    color: 'var(--polaris-primary-fg)'
-                  }}
-                >
-                  <Search size={12} />
-                  <span>在 GitHub 搜索「{searchInput.trim()}」</span>
-                </button>
-              )}
+              <p>可点击右下角搜索按钮查找全站或 GitHub 开源应用。</p>
             </div>
           ) : (
             <>
@@ -1121,11 +979,6 @@ export default function AppsHub() {
             favorites={favoritesList}
             pendingImport={pendingImport}
             onClearPendingImport={() => setPendingImport(null)}
-            onSearchGitHub={(q) => {
-              selectAppsTab('trending');
-              setSearchInput(q);
-              void handleGitHubSearch(q);
-            }}
             onToggleFavorite={handleToggleFav}
             onCopy={(text, msg) => void copyText(text, msg)}
             onToast={showToast}

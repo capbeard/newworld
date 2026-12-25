@@ -199,7 +199,6 @@ interface Props {
   favorites: FavoriteRecord[];
   pendingImport?: ShareImportPayload | null;
   onClearPendingImport?: () => void;
-  onSearchGitHub?: (query: string) => void;
   onToggleFavorite: (e: React.MouseEvent, app: AppEntry) => void;
   onCopy: (text: string, msg: string) => void;
   onToast: (msg: string) => void;
@@ -213,7 +212,6 @@ export default function CustomSourcesPanel({
   favorites,
   pendingImport,
   onClearPendingImport,
-  onSearchGitHub,
   onToggleFavorite,
   onCopy,
   onToast
@@ -229,7 +227,6 @@ export default function CustomSourcesPanel({
   const customSourcesCountRef = useRef(customSources.length);
   customSourcesCountRef.current = customSources.length;
   const [refreshingAll, setRefreshingAll] = useState(false);
-  const [crossQuery, setCrossQuery] = useState('');
   const selectActiveSourceFilter = useCallback(
     (nextId: string) => {
       setActiveSourceFilter(nextId);
@@ -252,7 +249,6 @@ export default function CustomSourcesPanel({
     },
     [platform, customSources.length]
   );
-  const crossSearchInputRef = useRef<HTMLInputElement | null>(null);
   const [altSourceSearch, setAltSourceSearch] = useState<{
     loading: boolean;
     query: string;
@@ -707,34 +703,6 @@ export default function CustomSourcesPanel({
     }
   };
 
-  const trimmedCrossQuery = crossQuery.trim().toLowerCase();
-  const crossMatchedApps = useMemo(() => {
-    if (!trimmedCrossQuery) return [];
-    const results: Array<{ key: string; app: AppEntry; sourceName: string }> = [];
-    for (const src of customSources) {
-      if (activeSourceFilter !== 'all' && src.id !== activeSourceFilter) continue;
-      const st = sourceStates[src.id];
-      const srcName = st?.sourceName || src.name;
-      const srcNameMatch = srcName.toLowerCase().includes(trimmedCrossQuery);
-      for (const app of st?.apps || []) {
-        const hit =
-          srcNameMatch ||
-          app.name.toLowerCase().includes(trimmedCrossQuery) ||
-          (app.author || '').toLowerCase().includes(trimmedCrossQuery) ||
-          (app.bundleId || '').toLowerCase().includes(trimmedCrossQuery) ||
-          app.summary.toLowerCase().includes(trimmedCrossQuery);
-        if (hit) {
-          results.push({
-            key: `${src.id}:${app.canonicalId}`,
-            app,
-            sourceName: srcName
-          });
-        }
-      }
-    }
-    return results;
-  }, [trimmedCrossQuery, customSources, activeSourceFilter, sourceStates]);
-
   const visibleCustomSources = useMemo(() => {
     if (activeSourceFilter === 'all') return customSources;
     return customSources.filter((s) => s.id === activeSourceFilter);
@@ -784,48 +752,9 @@ export default function CustomSourcesPanel({
 
   return (
     <div className="space-y-3">
-      {/* 有订阅源时顶部常驻跨源搜索框 + 紧凑管理栏 */}
+      {/* 有订阅源时顶部多源筛选胶囊 + 紧凑管理栏（跨源搜索已收口至右下角全局搜索浮层） */}
       {customSources.length > 0 && (
         <div className="space-y-2">
-          <div className="relative">
-            <Search
-              size={13}
-              className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-              style={{ color: 'var(--polaris-muted)' }}
-            />
-            <input
-              ref={crossSearchInputRef}
-              data-polaris-search="true"
-              type="search"
-              value={crossQuery}
-              onChange={(e) => setCrossQuery(e.target.value)}
-              placeholder="搜索已订阅源的应用或源名称…"
-              className="w-full pl-8 pr-8 py-2 rounded-xl border text-[16px] lg:text-xs outline-none"
-              style={{
-                backgroundColor: 'var(--polaris-card)',
-                borderColor: 'var(--polaris-border)',
-                color: 'var(--polaris-text)'
-              }}
-            />
-            {crossQuery && (
-              <button
-                type="button"
-                aria-label="清空搜索"
-                onClick={() => {
-                  setCrossQuery('');
-                  crossSearchInputRef.current?.focus();
-                }}
-                className="absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full inline-flex items-center justify-center transition-opacity hover:opacity-80"
-                style={{
-                  backgroundColor: 'var(--polaris-pill)',
-                  color: 'var(--polaris-muted)'
-                }}
-              >
-                <X size={11} />
-              </button>
-            )}
-          </div>
-
           {customSources.length >= 2 && (
             <div className="flex items-center gap-1.5 overflow-x-auto polaris-scroll-hide polaris-mask-fade-r pr-6">
               <button
@@ -1219,55 +1148,8 @@ export default function CustomSourcesPanel({
       </section>
       )}
 
-      {/* 跨源搜索结果（命中所有已订阅源，含折叠源） */}
-      {customSources.length > 0 && trimmedCrossQuery && (
-        <div className="space-y-2.5">
-          {crossMatchedApps.length === 0 ? (
-            <div
-              className="polaris-card border p-5 text-center space-y-2.5 text-xs"
-              style={{ color: 'var(--polaris-muted)' }}
-            >
-              <p className="font-medium" style={{ color: 'var(--polaris-text)' }}>
-                已订阅源中未找到「{crossQuery.trim()}」
-              </p>
-              {onSearchGitHub && (
-                <button
-                  type="button"
-                  onClick={() => onSearchGitHub(crossQuery.trim())}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold"
-                  style={{
-                    backgroundColor: 'var(--polaris-primary-bg)',
-                    color: 'var(--polaris-primary-fg)'
-                  }}
-                >
-                  <Search size={12} />
-                  <span>搜 GitHub「{crossQuery.trim()}」</span>
-                </button>
-              )}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 lg:gap-3 items-start">
-              {crossMatchedApps.map((entry) => (
-                <AppCard
-                  key={entry.key}
-                  app={entry.app}
-                  prefs={prefs}
-                  siteConfig={siteConfig}
-                  favorites={favorites}
-                  showPlatformBadge={entry.app.platform === 'android'}
-                  sourceBadgeLabel={entry.sourceName}
-                  onToggleFavorite={onToggleFavorite}
-                  onCopy={onCopy}
-                  onToast={onToast}
-                />
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
       {/* 已添加软件源列表（统一 AppCard 格式） */}
-      {customSources.length > 0 && !trimmedCrossQuery && (
+      {customSources.length > 0 && (
         <div className="space-y-3">
           {visibleCustomSources.map((src) => {
             const st = sourceStates[src.id];

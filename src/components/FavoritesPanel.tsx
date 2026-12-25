@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ExternalLink, RefreshCw, Search, Trash2, X } from 'lucide-react';
+import { ExternalLink, RefreshCw, Trash2 } from 'lucide-react';
 import { fetchAndParseAltSource } from '@/lib/altsource';
 import {
   buildCustomSourceAppMap,
@@ -136,8 +136,6 @@ export default function FavoritesPanel() {
   const autoCheckedRef = useRef(false);
 
   const [favFilter, setFavFilter] = useState<FavFilter>(() => getInitialFavFilter());
-  const [favQuery, setFavQuery] = useState('');
-  const favSearchInputRef = useRef<HTMLInputElement | null>(null);
   const [popId, setPopId] = useState<string | null>(null);
   const [reviewFav, setReviewFav] = useState<FavoriteRecord | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -403,23 +401,10 @@ export default function FavoritesPanel() {
 
   // 排序口径：可更新（按更新时间倒序）→ 已置顶（按置顶时间倒序）→ 普通收藏（按收藏时间倒序）
   const orderedFavorites = useMemo(() => {
-    const q = favQuery.trim().toLowerCase();
     const matched = favorites.filter((item) => {
       if (item.type === 'docker') return false;
       if (favFilter === 'updatable' && !isFavUpdatable(item)) return false;
-      if (!q) return true;
-      const resolvedApp = appCatalog[item.canonicalId];
-      const haystack = [
-        item.snapshot.title,
-        item.snapshot.summary,
-        resolvedApp?.name,
-        resolvedApp?.author,
-        resolvedApp?.summary
-      ]
-        .filter(Boolean)
-        .join(' ')
-        .toLowerCase();
-      return haystack.includes(q);
+      return true;
     });
 
     return [...matched].sort((a, b) => {
@@ -445,7 +430,7 @@ export default function FavoritesPanel() {
 
       return String(b.savedAt || '').localeCompare(String(a.savedAt || ''));
     });
-  }, [favorites, favQuery, favFilter, isFavUpdatable, appCatalog, resolveAppEntryWithLive]);
+  }, [favorites, favFilter, isFavUpdatable, resolveAppEntryWithLive]);
 
   const favSwipeHandlers = useSwipeTabs(
     ['all', 'updatable'] as const,
@@ -634,59 +619,20 @@ export default function FavoritesPanel() {
             </button>
           </div>
 
-          {/* 搜索栏 + 待更新批量操作 */}
+          {/* 待更新批量操作 + 收藏卡片列表（全站检索已收口至右下角全局搜索按钮） */}
           <section {...favSwipeHandlers} className="space-y-2.5">
-            <div className="flex items-center gap-2">
-              <div className="relative flex-1 min-w-0">
-                <Search
-                  size={13}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                  style={{ color: 'var(--polaris-muted)' }}
-                />
-                <input
-                  ref={favSearchInputRef}
-                  data-polaris-search="true"
-                  type="search"
-                  value={favQuery}
-                  onChange={(e) => setFavQuery(e.target.value)}
-                  placeholder="搜索收藏..."
-                  className="w-full pl-8 pr-8 py-1.5 rounded-xl border text-[16px] lg:text-xs outline-none"
-                  style={{
-                    backgroundColor: 'var(--polaris-card)',
-                    borderColor: 'var(--polaris-border)',
-                    color: 'var(--polaris-text)'
-                  }}
-                />
-                {favQuery && (
-                  <button
-                    type="button"
-                    aria-label="清空搜索"
-                    onClick={() => {
-                      setFavQuery('');
-                      favSearchInputRef.current?.focus();
-                    }}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full inline-flex items-center justify-center transition-opacity hover:opacity-80"
-                    style={{
-                      backgroundColor: 'var(--polaris-pill)',
-                      color: 'var(--polaris-muted)'
-                    }}
-                  >
-                    <X size={11} />
-                  </button>
-                )}
-              </div>
-
-              {favFilter === 'updatable' && updatableCount > 0 && (
+            {favFilter === 'updatable' && updatableCount > 0 && (
+              <div className="flex justify-end">
                 <button
                   type="button"
                   onClick={handleMarkAllInstalled}
-                  className="shrink-0 px-2.5 py-1.5 text-[11px] font-medium hover:opacity-80 polaris-btn-press"
+                  className="shrink-0 px-2.5 py-1 text-[11px] font-medium hover:opacity-80 polaris-btn-press"
                   style={{ color: 'var(--polaris-muted)' }}
                 >
                   全部标为已装
                 </button>
-              )}
-            </div>
+              </div>
+            )}
 
             {/* 收藏卡片列表 */}
             {orderedFavorites.length === 0 ? (
@@ -697,12 +643,12 @@ export default function FavoritesPanel() {
                 <p className="text-sm font-medium" style={{ color: 'var(--polaris-text)' }}>
                   {favFilter === 'updatable'
                     ? '当前没有检测到待更新应用'
-                    : '未找到匹配的收藏'}
+                    : '暂无收藏内容'}
                 </p>
                 <p>
                   {favFilter === 'updatable'
-                    ? '已追踪版本的收藏应用均已是最新（或已跳过当前版本）。'
-                    : '试试清空搜索关键词或切换上方分段查看。'}
+                    ? '已追踪版本的收藏应用均已是最新（或已暂停/跳过当前版本）。'
+                    : '去应用页或右下角搜索发现喜欢的应用并收藏吧。'}
                 </p>
               </div>
             ) : (

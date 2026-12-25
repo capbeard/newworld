@@ -49,6 +49,10 @@
   3. **SF Symbols 双态 Dock**：底部三栏保留 `10px` 文字，图标升级为未选中 `1.75px` 描边 / 选中实心填充（圆角四宫格、书签、齿轮），叠加柔和选中高光胶囊。
   4. **物理微动效与分级触觉反馈**：新增 `.polaris-btn-press` 阻尼按压缩放（`scale(0.96)`，150ms `cubic-bezier(0.22,1,0.36,1)`），展开区维持 `grid-template-rows` 200ms 平滑过渡且遵守 `prefers-reduced-motion`；补齐并校准分级触觉（轻触感 `selection`/`light` 用于 Tab、筛选、收藏、复制、置顶、暂停追踪与设置切换；中触感 `medium` 用于转签、下载、标记已更、全部标为已装与 Token 保存；列表滚动/展开收起/搜索聚焦严禁震动）。
   5. **版本号同步**：全仓版本号升至 `0.4.2`（`package.json`、`src/lib/version.ts`、`public/data/config/site.json`、`project.pbxproj`）。
+  6. **出包前收口升级（星标管线 + 分体底栏 + 全局 Spotlight 搜索）**：
+     - `scripts/pipeline/sync-ios.mjs`：`repoTargets` 按小写去重，有 `GITHUB_TOKEN` 时取消 160 上限全量补星标，单批偶发失败兜底保留旧 `ios.json` 已有星标，防止 `SideStore/SideStore` 等应用星标缺失或被清空。
+     - 分体液态玻璃底栏 & 21–22px Apple Hierarchical 双层透叠定制图标：左侧 3 栏胶囊 Dock（叠层应用栈、圆润饱满 SF 书签、精密三滑块）+ 右侧等高 `54px` 独立正圆形液态玻璃搜索按钮（SF 黄金比例放大镜），点击带 `selection` 触觉；`/` 与 `Cmd+K`/`Ctrl+K` 直开浮层。
+     - 同页 `GlobalSearchModal` 全站四维聚合搜索浮层：经 `ModalPortal` + `flushSync` 同步唤起并自动聚焦输入框（防 iOS 自动放大且弹出系统键盘）；按「收藏 / 已订自定义源 / 精选库 / GitHub 公开仓库」分组复用 `AppCard` 渲染；移除「精选库 / 自定义源 / 收藏」顶部各自冗余搜索框（保留 `+ 添加源` 表单内「粘贴源地址 / 搜 GitHub 开源源」及外部 `importRepo` 展示）。
 - **下一步**：推送 `main` 确认 `Workers Builds: polaris` 绿灯后，按需打 tag `ipa-v0.4.2` 出包。自定义域名 `fnhubx.com` 留待定版后绑定。
 - **低优备忘与明确不做**：
   1. **可选极客扩展（低优）**：视需要评估将 GitHub 搜索收藏项纳入本地通知检查；在「备份与恢复」中提供次级「导出为 AltSource JSON」。
