@@ -6,6 +6,7 @@ const LAST_CHECK_KEY = 'polaris:gh-fav-last-check:v1';
 export const AUTO_LIVE_CHECK_INTERVAL_MS = 30 * 60 * 1000;
 const CONCURRENCY_LIMIT = 4;
 const REQUEST_TIMEOUT_MS = 6500;
+const GITHUB_TOKEN_INVALID_MSG = '本地 GitHub Token 已失效，请前往设置→进阶重新配置或清除';
 
 export interface LiveReleaseInfo {
   etag?: string;
@@ -114,6 +115,9 @@ export async function fetchGitHubHistoryReleases(
       signal: controller.signal,
       headers
     });
+    if (res.status === 401) {
+      return { ok: false, rateLimited: false, message: GITHUB_TOKEN_INVALID_MSG };
+    }
     if (res.status === 403 || res.status === 429) {
       return { ok: false, rateLimited: true, message: '已达 GitHub 限额（60 次/时），可在设置→进阶配置本地 Token' };
     }
@@ -188,6 +192,9 @@ export async function fetchLatestGitHubReleaseBody(
       signal: controller.signal,
       headers
     });
+    if (res.status === 401) {
+      return { status: 'error', message: GITHUB_TOKEN_INVALID_MSG };
+    }
     if (res.status === 403 || res.status === 429) {
       return { status: 'error', message: 'GitHub 接口限流，请稍后重试' };
     }
@@ -273,8 +280,9 @@ export interface LiveCheckSummary {
   notModifiedCount: number;
   updatedCount: number;
   rateLimited: boolean;
+  tokenInvalid?: boolean;
   fromCache: boolean;
-  checkedAt: number;
+  checkedAt: number | null;
 }
 
 function isBrowser(): boolean {
@@ -340,6 +348,7 @@ async function fetchLatestWithEtag(
 ): Promise<
   | { kind: '304' }
   | { kind: '200'; info: LiveReleaseInfo }
+  | { kind: 'unauthorized' }
   | { kind: 'ratelimit' }
   | { kind: 'skip' }
 > {
@@ -364,6 +373,9 @@ async function fetchLatestWithEtag(
     if (res.status === 304) {
       return { kind: '304' };
     }
+    if (res.status === 401) {
+      return { kind: 'unauthorized' };
+    }
     if (res.status === 403 || res.status === 429) {
       return { kind: 'ratelimit' };
     }
@@ -376,17 +388,22 @@ async function fetchLatestWithEtag(
       tag_name?: string;
       published_at?: string;
       html_url?: string;
-      body?: string;
+      body?: string | null;
     };
     const rawTag = typeof data.tag_name === 'string' ? data.tag_name.trim() : '';
     const latestVersion = rawTag ? rawTag.replace(/^v/i, '') : cached?.latestVersion;
     const publishedAt =
       typeof data.published_at === 'string' ? data.published_at : cached?.publishedAt;
     const releaseUrl = sanitizeHttpsUrl(data.html_url) || cached?.releaseUrl;
+    const versionChanged = Boolean(
+      latestVersion && cached?.latestVersion && latestVersion !== cached.latestVersion
+    );
     const releaseBody =
       typeof data.body === 'string' && data.body.trim()
         ? data.body.trim().slice(0, 1200)
-        : cached?.releaseBody;
+        : versionChanged
+          ? undefined
+          : cached?.releaseBody;
 
     return {
       kind: '200',
@@ -445,7 +462,7 @@ export async function checkFavoritesLiveUpdates(
       updatedCount: 0,
       rateLimited: false,
       fromCache: false,
-      checkedAt: lastCheckAt || now
+      checkedAt: lastCheckAt
     };
   }
 
@@ -457,15 +474,20 @@ export async function checkFavoritesLiveUpdates(
   let updatedCount = 0;
   let successCount = 0;
   let rateLimited = false;
+  let tokenInvalid = false;
 
   const worker = async () => {
-    while (!rateLimited) {
+    while (!rateLimited && !tokenInvalid) {
       const idx = cursor;
       cursor += 1;
       if (idx >= uniqueRepos.length) break;
       const repoKey = uniqueRepos[idx];
       checkedCount += 1;
       const result = await fetchLatestWithEtag(repoKey, nextCache[repoKey], token);
+      if (result.kind === 'unauthorized') {
+        tokenInvalid = true;
+        break;
+      }
       if (result.kind === 'ratelimit') {
         rateLimited = true;
         break;
@@ -494,8 +516,8 @@ export async function checkFavoritesLiveUpdates(
   );
   await Promise.all(workers);
 
-  const finalCheckedAt = successCount > 0 ? Date.now() : lastCheckAt || now;
-  if (successCount > 0 || !rateLimited) {
+  const finalCheckedAt = successCount > 0 ? Date.now() : lastCheckAt;
+  if (successCount > 0 && finalCheckedAt !== null) {
     saveLiveCache(nextCache, finalCheckedAt);
   }
 
@@ -505,6 +527,7 @@ export async function checkFavoritesLiveUpdates(
     notModifiedCount,
     updatedCount,
     rateLimited,
+    tokenInvalid,
     fromCache: false,
     checkedAt: finalCheckedAt
   };

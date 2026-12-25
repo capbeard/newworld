@@ -238,6 +238,7 @@ export async function ensureAutoMirrorSpeedtest(
   if (mirrors.length === 0) return null;
   const curr = getPrefs();
   if (!curr.mirror.enabled) return null;
+  if (curr.mirror.customPrefix.trim()) return null;
 
   if (!force) {
     const cached = getCachedMirrorBenchmark();
@@ -258,13 +259,16 @@ export async function ensureAutoMirrorSpeedtest(
       if (report.fastestId) {
         runtimeFallbackDirect = false;
         const latest = getPrefs();
-        if (latest.mirror.enabled && latest.mirror.activeMirrorId !== report.fastestId) {
+        if (
+          latest.mirror.enabled &&
+          !latest.mirror.customPrefix.trim() &&
+          latest.mirror.activeMirrorId !== report.fastestId
+        ) {
           savePrefs({
             mirror: {
               ...latest.mirror,
               mode: 'auto',
-              activeMirrorId: report.fastestId,
-              customPrefix: ''
+              activeMirrorId: report.fastestId
             }
           });
         }
@@ -334,6 +338,12 @@ function parseSemverParts(version: string): number[] | null {
   return cleaned.split('.').map((n) => Number.parseInt(n, 10));
 }
 
+const PRERELEASE_MARKER_RE = /-(?:alpha|beta|rc|pre|dev|nightly|canary|snapshot)/i;
+
+function hasPrereleaseMarker(version: string): boolean {
+  return PRERELEASE_MARKER_RE.test(version);
+}
+
 /** Compare downloaded version against latest version for update badges. */
 export function compareVersions(
   downloaded?: string,
@@ -357,7 +367,7 @@ export function compareVersions(
     if (lv > dv) return 'update';
     if (lv < dv) return 'current';
   }
-  return d.replace(/^v/i, '') !== l.replace(/^v/i, '') ? 'update' : 'current';
+  return hasPrereleaseMarker(d) && !hasPrereleaseMarker(l) ? 'update' : 'current';
 }
 
 /**

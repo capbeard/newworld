@@ -8,6 +8,7 @@ import { toNativeRouteUrl } from './internalLinks';
 import { getNativeCapabilities, isNativeApp } from './platform';
 
 const NOTIFY_STATE_KEY = 'polaris:local-notify-state:v1';
+const STARTUP_CHECK_SESSION_KEY = 'polaris:startup-notify-checked:v1';
 const CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000;
 const RESIGN_REMINDER_MS = 6 * 24 * 60 * 60 * 1000;
 const SUMMARY_NOTIFICATION_ID = 9001;
@@ -103,6 +104,17 @@ export async function checkFavoriteUpdatesAndNotify(
   }
   if (isChecking) {
     return { checked: false, reason: 'busy', updatableTotal: 0, newlyNotified: 0 };
+  }
+
+  if (trigger === 'startup' && typeof window !== 'undefined' && typeof window.sessionStorage !== 'undefined') {
+    try {
+      if (window.sessionStorage.getItem(STARTUP_CHECK_SESSION_KEY) === '1') {
+        return { checked: false, reason: 'throttled', updatableTotal: 0, newlyNotified: 0 };
+      }
+      window.sessionStorage.setItem(STARTUP_CHECK_SESSION_KEY, '1');
+    } catch {
+      // Ignore sessionStorage errors
+    }
   }
 
   const state = readState();

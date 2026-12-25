@@ -151,14 +151,28 @@ function readJson<T>(key: string, fallback: T): T {
   }
 }
 
-function writeJson<T>(key: string, value: T): void {
-  if (!isBrowser()) return;
+function writeJson<T>(key: string, value: T): boolean {
+  if (!isBrowser()) return false;
   try {
     window.localStorage.setItem(key, JSON.stringify(value));
     emitStorageChange();
+    return true;
   } catch {
-    // Ignore quota errors gracefully
+    return false;
   }
+}
+
+function stripUndefined<T extends Record<string, unknown>>(obj?: Partial<T>): Partial<T> {
+  if (!obj || typeof obj !== 'object') return {};
+  const result: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(obj)) {
+    if (v !== undefined) result[k] = v;
+  }
+  return result as Partial<T>;
+}
+
+function generateCustomSourceId(): string {
+  return `src-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 }
 
 function detectInitialPlatform(): Platform {
@@ -418,6 +432,20 @@ function matchesFavoriteItem(item: FavoriteRecord, candidate: FavoriteMatchCandi
     const scopeB = getPlatformScope(candidate.canonicalId);
     const idA = isNonCustomPlatformId(item.canonicalId);
     const idB = isNonCustomPlatformId(candidate.canonicalId);
+
+    // Distinct explicit non-gh app IDs / bundleIds must never collide even if they share a GitHub repo.
+    if (idA && idB && idA.toLowerCase() !== idB.toLowerCase()) {
+      return false;
+    }
+    // Distinct :custom: placeholder IDs must not collapse into each other when sharing a repo URL.
+    if (
+      item.canonicalId.includes(':custom:') &&
+      candidate.canonicalId.includes(':custom:') &&
+      item.canonicalId !== candidate.canonicalId
+    ) {
+      return false;
+    }
+
     const repoA = extractNormalizedRepoKey(item.canonicalId, item.snapshot.repoUrl, item.snapshot.url);
     const repoB = extractNormalizedRepoKey(candidate.canonicalId, candidate.repoUrl, candidate.url);
 
@@ -483,18 +511,15 @@ export function getFavorites(): FavoriteRecord[] {
   const normalized = list
     .map(normalizeFavoriteItem)
     .filter((item): item is FavoriteRecord => item !== null);
+  const seenIds = new Set<string>();
   const deduped: FavoriteRecord[] = [];
   for (const item of normalized) {
-    const dup = deduped.some((existing) =>
-      matchesFavoriteItem(existing, {
-        type: item.type,
-        id: item.id,
-        canonicalId: item.canonicalId,
-        title: item.snapshot.title,
-        url: item.snapshot.url
-      })
-    );
-    if (!dup) deduped.push(item);
+    const key = /^(?:ios|android|docker):gh:/i.test(item.canonicalId)
+      ? item.canonicalId.toLowerCase()
+      : item.canonicalId;
+    if (seenIds.has(key)) continue;
+    seenIds.add(key);
+    deduped.push(item);
   }
   return deduped;
 }
@@ -511,7 +536,7 @@ export function toggleFavorite(record: {
   id: string;
   canonicalId?: string;
   snapshot: FavoriteRecord['snapshot'];
-}): boolean {
+}): boolean | null {
   const current = getFavorites();
   const canonical = record.canonicalId || normalizeCanonical(record.type, record.id);
   const idx = current.findIndex((item) =>
@@ -526,8 +551,8 @@ export function toggleFavorite(record: {
   );
   if (idx >= 0) {
     current.splice(idx, 1);
-    writeJson(STORAGE_KEYS.favorites, current);
-    return false;
+    const ok = writeJson(STORAGE_KEYS.favorites, current);
+    return ok ? false : null;
   }
   const next: FavoriteRecord = {
     canonicalId: canonical,
@@ -544,8 +569,8 @@ export function toggleFavorite(record: {
           : undefined
     }
   };
-  writeJson(STORAGE_KEYS.favorites, [next, ...current]);
-  return true;
+  const ok = writeJson(STORAGE_KEYS.favorites, [next, ...current]);
+  return ok ? true : null;
 }
 
 export function removeFavorite(type: FavoriteType, id: string): void {
@@ -842,15 +867,27 @@ export function applyThemeToDocument(mode: ThemeMode): void {
 
 export function savePrefs(partial: Partial<UserPrefs>): UserPrefs {
   const curr = getPrefs();
+  const {
+    onboarding: partialOnboarding,
+    mirror: partialMirror,
+    telegramOverride: partialTelegram,
+    ...partialTop
+  } = partial;
   const next: UserPrefs = {
     ...curr,
-    ...partial,
-    onboarding: { ...curr.onboarding, ...(partial.onboarding || {}) },
-    mirror: { ...curr.mirror, ...(partial.mirror || {}) },
+    ...stripUndefined(partialTop as Record<string, unknown>),
+    onboarding: {
+      ...curr.onboarding,
+      ...stripUndefined(partialOnboarding as Record<string, unknown> | undefined)
+    },
+    mirror: {
+      ...curr.mirror,
+      ...stripUndefined(partialMirror as Record<string, unknown> | undefined)
+    },
     telegramOverride: {
       channelUrl: curr.telegramOverride?.channelUrl || '',
       feedbackUrl: curr.telegramOverride?.feedbackUrl || '',
-      ...(partial.telegramOverride || {})
+      ...stripUndefined(partialTelegram as Record<string, unknown> | undefined)
     }
   };
   writeJson(STORAGE_KEYS.prefs, next);
@@ -880,7 +917,7 @@ function normalizeCustomSource(raw: unknown): CustomSource | null {
   const safeTint = /^#[0-9a-f]{6}$/i.test(rawTint) ? rawTint.toLowerCase() : undefined;
 
   return {
-    id: typeof s.id === 'string' && s.id ? s.id : `src-${Date.now()}`,
+    id: typeof s.id === 'string' && s.id ? s.id : generateCustomSourceId(),
     name:
       typeof s.name === 'string' && s.name.trim()
         ? s.name.trim()
@@ -957,7 +994,7 @@ export function addCustomSource(
   }
 
   const source: CustomSource = {
-    id: `src-${Date.now()}`,
+    id: generateCustomSourceId(),
     name: opts?.name?.trim() || detected.name,
     url: trimmed,
     kind: opts?.kind || detected.kind,
@@ -1098,31 +1135,37 @@ export function importBackupJson(rawText: string): ImportResult {
   }
 
   // Dual-read compatibility: accept both new Polaris keys and legacy nw-prefixed keys
+  const hasFavoritesField = Array.isArray(obj.favorites) || Array.isArray(obj.nwFavorites);
   const rawFavorites = Array.isArray(obj.favorites)
     ? obj.favorites
     : Array.isArray(obj.nwFavorites)
       ? obj.nwFavorites
       : [];
   const nextFavorites: FavoriteRecord[] = [];
-  for (const rawItem of rawFavorites) {
-    const normalized = normalizeFavoriteItem(rawItem);
-    if (normalized) {
-      nextFavorites.push(normalized);
+  if (hasFavoritesField) {
+    for (const rawItem of rawFavorites) {
+      const normalized = normalizeFavoriteItem(rawItem);
+      if (normalized) {
+        nextFavorites.push(normalized);
+      }
     }
   }
 
+  const hasSourcesField = Array.isArray(obj.customSources) || Array.isArray(obj.nwCustomSources);
   const rawSources = Array.isArray(obj.customSources)
     ? obj.customSources
     : Array.isArray(obj.nwCustomSources)
       ? obj.nwCustomSources
       : [];
   const nextSources: CustomSource[] = [];
-  for (const rawSrc of rawSources) {
-    const normalized = normalizeCustomSource(rawSrc);
-    if (normalized) {
-      nextSources.push(normalized);
-    } else {
-      warnings.push('已自动过滤格式无效或非 https:// 的自填源');
+  if (hasSourcesField) {
+    for (const rawSrc of rawSources) {
+      const normalized = normalizeCustomSource(rawSrc);
+      if (normalized) {
+        nextSources.push(normalized);
+      } else {
+        warnings.push('已自动过滤格式无效或非 https:// 的自填源');
+      }
     }
   }
 
@@ -1165,14 +1208,30 @@ export function importBackupJson(rawText: string): ImportResult {
     });
   }
 
-  writeJson(STORAGE_KEYS.favorites, nextFavorites);
-  writeJson(STORAGE_KEYS.customSources, nextSources);
+  if (hasFavoritesField) {
+    writeJson(STORAGE_KEYS.favorites, nextFavorites);
+  }
+  if (hasSourcesField) {
+    writeJson(STORAGE_KEYS.customSources, nextSources);
+  }
+
+  const restoredParts: string[] = [];
+  if (hasFavoritesField) restoredParts.push(`${nextFavorites.length} 条收藏`);
+  if (hasSourcesField) restoredParts.push(`${nextSources.length} 个软件源`);
+  const keptParts: string[] = [];
+  if (!hasFavoritesField) keptParts.push('收藏');
+  if (!hasSourcesField) keptParts.push('软件源');
+
+  const message =
+    restoredParts.length > 0
+      ? `已恢复 ${restoredParts.join('与 ')}${keptParts.length > 0 ? `（保留现有${keptParts.join('、')}）` : ''}`
+      : '备份未包含收藏或软件源列表，已保留现有数据';
 
   return {
     ok: true,
-    message: `已恢复 ${nextFavorites.length} 条收藏与 ${nextSources.length} 个软件源`,
+    message,
     warnings,
-    favoritesCount: nextFavorites.length,
-    sourcesCount: nextSources.length
+    favoritesCount: hasFavoritesField ? nextFavorites.length : 0,
+    sourcesCount: hasSourcesField ? nextSources.length : 0
   };
 }

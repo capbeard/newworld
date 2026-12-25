@@ -42,6 +42,7 @@ export { getNativeCapabilities, isNativeApp, isNativeIos } from './platform';
 export type { NativeCapabilities } from './platform';
 export {
   SHARE_IMPORT_EVENT,
+  consumePendingShareImport,
   extractGitHubRepoFromUrl,
   extractImportSourceUrl,
   initShareImportListener

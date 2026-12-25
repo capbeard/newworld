@@ -44,6 +44,10 @@ export default function GuideActions({ guide }: Props) {
         category: guide.category
       }
     });
+    if (saved === null) {
+      setToastMsg('本地存储空间不足，可清理部分自定义源后重试');
+      return;
+    }
     setPopping(true);
     setTimeout(() => setPopping(false), 260);
     setToastMsg(saved ? '已收藏教程（含离线快照）' : '已取消收藏');

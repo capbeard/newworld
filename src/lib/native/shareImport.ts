@@ -42,8 +42,13 @@ export function extractGitHubRepoFromUrl(rawUrl: string): string | null {
     const owner = parts[0];
     const repo = parts[1].replace(/\.git$/i, '');
     if (!owner || !repo || RESERVED_GH_OWNERS.has(owner.toLowerCase())) return null;
-    // Ignore direct raw/blob JSON source files
-    if (parts.length >= 3 && (parts[2] === 'raw' || parts[2] === 'blob') && /\.json$/i.test(parsed.pathname)) {
+    // Ignore direct raw/blob/releases JSON source files
+    const third = parts[2]?.toLowerCase();
+    if (
+      parts.length >= 3 &&
+      (third === 'raw' || third === 'blob' || third === 'releases') &&
+      /\.json$/i.test(parsed.pathname)
+    ) {
       return null;
     }
     if (/\.json$/i.test(repo)) return null;
@@ -122,9 +127,23 @@ export function extractImportSourceUrl(rawUrl: string): ShareImportPayload | nul
   }
 }
 
+const HANDLED_LAUNCH_URL_KEY = 'polaris:handled-launch-url:v1';
+type ShareWindow = Window & { __polarisPendingShare?: ShareImportPayload };
+
+export function consumePendingShareImport(): ShareImportPayload | null {
+  if (typeof window === 'undefined') return null;
+  const win = window as ShareWindow;
+  const payload = win.__polarisPendingShare || null;
+  if (payload) {
+    delete win.__polarisPendingShare;
+  }
+  return payload;
+}
+
 function routeShareImport(payload: ShareImportPayload): void {
   const onAppsPage = normalizeRoutePathname(window.location.pathname) === '/';
   if (onAppsPage) {
+    (window as ShareWindow).__polarisPendingShare = payload;
     window.dispatchEvent(new CustomEvent<ShareImportPayload>(SHARE_IMPORT_EVENT, { detail: payload }));
     return;
   }
@@ -148,8 +167,15 @@ export function initShareImportListener(): void {
 
   void App.getLaunchUrl()
     .then((res) => {
-      if (!res?.url) return;
-      const payload = extractImportSourceUrl(res.url);
+      const rawUrl = res?.url?.trim();
+      if (!rawUrl) return;
+      try {
+        if (window.sessionStorage.getItem(HANDLED_LAUNCH_URL_KEY) === rawUrl) return;
+        window.sessionStorage.setItem(HANDLED_LAUNCH_URL_KEY, rawUrl);
+      } catch {
+        // Ignore sessionStorage errors
+      }
+      const payload = extractImportSourceUrl(rawUrl);
       if (payload) routeShareImport(payload);
     })
     .catch(() => {});

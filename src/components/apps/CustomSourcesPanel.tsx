@@ -25,7 +25,12 @@ import {
 import { formatGitHubStars } from '@/lib/format';
 import { searchGitHubAltSources } from '@/lib/githubSearch';
 import { triggerHaptic, type ShareImportPayload } from '@/lib/native';
-import { addCustomSource, removeCustomSource, updateCustomSourceMeta } from '@/lib/storage';
+import {
+  addCustomSource,
+  getCustomSources,
+  removeCustomSource,
+  updateCustomSourceMeta
+} from '@/lib/storage';
 import { formatRelativeTime } from '@/lib/time';
 import {
   isGitHubAvatarUrl,
@@ -243,7 +248,11 @@ export default function CustomSourcesPanel({
         };
       });
 
-      const parsed = await fetchAndParseAltSource(src.url, platform, { bypassCache });
+      const srcPlatform: 'ios' | 'android' = src.platform === 'android' ? 'android' : 'ios';
+      const parsed = await fetchAndParseAltSource(src.url, srcPlatform, { bypassCache });
+      if (!getCustomSources().some((s) => s.id === src.id)) {
+        return { ok: false, count: 0, error: '该源已删除' };
+      }
       if (parsed.ok) {
         const nowMs = Date.now();
         saveCustomSourceCacheEntry(src.id, {
@@ -299,7 +308,7 @@ export default function CustomSourcesPanel({
       }
       return { ok: false, count: 0, error: parsed.message };
     },
-    [platform, onToast]
+    [onToast]
   );
 
   const handleRefreshAllSources = useCallback(async () => {

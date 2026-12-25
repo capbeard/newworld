@@ -188,7 +188,8 @@ final class ShareViewController: UIViewController {
         guard parts.count >= 2 else { return false }
         let reserved: Set<String> = ["search", "topics", "explore", "settings", "notifications", "orgs", "marketplace", "sponsors", "features", "about", "pricing", "login", "join", "collections", "trending"]
         if reserved.contains(parts[0].lowercased()) { return false }
-        if parts.count >= 3 && (parts[2] == "raw" || parts[2] == "blob") && url.path.lowercased().hasSuffix(".json") {
+        let third = parts.count >= 3 ? parts[2].lowercased() : ""
+        if (third == "raw" || third == "blob" || third == "releases") && url.path.lowercased().hasSuffix(".json") {
             return false
         }
         if parts[1].lowercased().hasSuffix(".json") { return false }

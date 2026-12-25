@@ -256,7 +256,9 @@ export default function FavoritesPanel() {
         setLiveReleases(res.liveByRepo);
         setLiveCheckedAt(res.checkedAt);
         if (force) {
-          if (res.rateLimited) {
+          if (res.tokenInvalid) {
+            showToast('本地 GitHub Token 已失效，请前往设置→进阶重新配置或清除');
+          } else if (res.rateLimited) {
             showToast('已达 GitHub 限额（60 次/时），可在设置→进阶配置本地 Token');
           } else {
             triggerHaptic('success');
@@ -463,6 +465,10 @@ export default function FavoritesPanel() {
       canonicalId: app.canonicalId,
       snapshot: buildAppFavoriteSnapshot(app)
     });
+    if (saved === null) {
+      showToast('本地存储空间不足，可清理部分自定义源后重试');
+      return;
+    }
     setPopId(app.canonicalId);
     triggerHaptic('light');
     setTimeout(() => setPopId((prev) => (prev === app.canonicalId ? null : prev)), 260);

@@ -77,22 +77,6 @@ export function isGitHubAvatarUrl(rawUrl?: string): boolean {
   );
 }
 
-/** Allow relative internal paths (single leading slash) or strict https: external URLs. */
-export function sanitizeSafeHref(
-  raw?: string
-): { href: string; external: boolean } | undefined {
-  if (typeof raw !== 'string') return undefined;
-  const trimmed = raw.trim();
-  if (!trimmed) return undefined;
-  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
-    return { href: trimmed, external: false };
-  }
-  if (isSafeHttpsUrl(trimmed)) {
-    return { href: trimmed, external: true };
-  }
-  return undefined;
-}
-
 /** Allow local static source icon paths under /icons/ or strict https: external URLs. */
 export function sanitizeAvatarSrc(raw?: string): string | undefined {
   if (typeof raw !== 'string') return undefined;

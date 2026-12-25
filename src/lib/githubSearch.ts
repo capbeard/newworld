@@ -35,6 +35,7 @@ export type GitHubSearchResult =
 const CACHE_KEY = 'polaris:gh-search-cache:v2';
 const LEGACY_CACHE_KEY = 'nw:gh-search-cache:v1';
 const CACHE_TTL_MS = 20 * 60 * 1000;
+const GITHUB_TOKEN_INVALID_MSG = '本地 GitHub Token 已失效，请前往设置→进阶重新配置或清除';
 
 const NOISE_TOPICS = new Set([
   'homebrew',
@@ -300,6 +301,9 @@ export async function searchGitHubAltSources(
       `https://api.github.com/search/repositories?q=${encodeURIComponent(query)}&sort=stars&order=desc&per_page=8`,
       7000
     );
+    if (res.status === 401) {
+      return { ok: false, message: GITHUB_TOKEN_INVALID_MSG };
+    }
     if (res.status === 403 || res.status === 429) {
       return { ok: false, message: 'GitHub 公开搜索频率达临时上限，请稍后再试' };
     }
@@ -369,6 +373,14 @@ export async function searchGitHubRepos(
 
   try {
     const res = await fetchWithTimeout(apiUrl, 7000);
+    if (res.status === 401) {
+      return {
+        ok: false,
+        rateLimited: false,
+        message: GITHUB_TOKEN_INVALID_MSG,
+        fallbackUrl
+      };
+    }
     if (res.status === 403 || res.status === 429) {
       return {
         ok: false,

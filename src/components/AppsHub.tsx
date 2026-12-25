@@ -25,7 +25,12 @@ import {
   type GitHubRepoHit
 } from '@/lib/githubSearch';
 import { ensureAutoMirrorSpeedtest } from '@/lib/mirror';
-import { SHARE_IMPORT_EVENT, triggerHaptic, type ShareImportPayload } from '@/lib/native';
+import {
+  SHARE_IMPORT_EVENT,
+  consumePendingShareImport,
+  triggerHaptic,
+  type ShareImportPayload
+} from '@/lib/native';
 import {
   STORAGE_CHANGE_EVENT,
   buildAppFavoriteSnapshot,
@@ -108,6 +113,8 @@ export default function AppsHub() {
   const [resolvedTheme, setResolvedTheme] = useState<'dark' | 'light'>('dark');
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const loadReqIdRef = useRef(0);
+  const ghReqIdRef = useRef(0);
 
   const platform: 'ios' | 'android' = prefs.platform === 'android' ? 'android' : 'ios';
 
@@ -175,8 +182,10 @@ export default function AppsHub() {
         setActiveTab('trending');
         setSavedAppsTab('trending');
         setSearchInput(importRepo);
+        const reqId = ++ghReqIdRef.current;
         setGhState({ loading: true, query: importRepo, items: [] });
         void fetchGitHubRepoByFullName(importRepo, effectivePlatform).then((hit) => {
+          if (reqId !== ghReqIdRef.current) return;
           if (hit) {
             setGhState({ loading: false, query: importRepo, items: [hit] });
           } else {
@@ -207,17 +216,17 @@ export default function AppsHub() {
     } catch {
       // ignore
     }
-    const onShareImport = (e: Event) => {
-      const detail = (e as CustomEvent<ShareImportPayload>).detail;
-      if (!detail) return;
+    const handleSharePayload = (detail: ShareImportPayload) => {
       if (detail.kind === 'github-repo' && detail.repoFullName) {
         const repoName = detail.repoFullName;
         setActiveTab('trending');
         setSavedAppsTab('trending');
         setSearchInput(repoName);
+        const reqId = ++ghReqIdRef.current;
         setGhState({ loading: true, query: repoName, items: [] });
         const currPlat: 'ios' | 'android' = getPrefs().platform === 'android' ? 'android' : 'ios';
         void fetchGitHubRepoByFullName(repoName, currPlat).then((hit) => {
+          if (reqId !== ghReqIdRef.current) return;
           if (hit) {
             setGhState({ loading: false, query: repoName, items: [hit] });
           } else {
@@ -235,6 +244,12 @@ export default function AppsHub() {
       setActiveTab('sources');
       setPendingImport(detail);
     };
+    const onShareImport = (e: Event) => {
+      const detail = (e as CustomEvent<ShareImportPayload>).detail;
+      consumePendingShareImport();
+      if (!detail) return;
+      handleSharePayload(detail);
+    };
     const onChange = () => syncLocalState();
     const mqLight =
       typeof window !== 'undefined' && window.matchMedia
@@ -248,6 +263,8 @@ export default function AppsHub() {
       }
     };
     window.addEventListener(SHARE_IMPORT_EVENT, onShareImport);
+    const pendingShare = consumePendingShareImport();
+    if (pendingShare) handleSharePayload(pendingShare);
     window.addEventListener(STORAGE_CHANGE_EVENT, onChange);
     window.addEventListener('storage', onChange);
     mqLight?.addEventListener?.('change', onSchemeChange);
@@ -261,6 +278,7 @@ export default function AppsHub() {
 
   const loadData = useCallback(
     async (bypassCache = false, targetPlatform: 'ios' | 'android' = platform) => {
+      const reqId = ++loadReqIdRef.current;
       if (bypassCache) setRefreshing(true);
       else setLoading(true);
       setError(null);
@@ -271,6 +289,7 @@ export default function AppsHub() {
             ? fetchAndroidApps(bypassCache)
             : fetchIosApps(bypassCache)
         ]);
+        if (reqId !== loadReqIdRef.current) return;
         setSiteConfig(cfg);
         setApps(appsRes.items);
         setCatalogUpdatedAt(appsRes.updatedAt || appsRes.generatedAt || '');
@@ -282,10 +301,13 @@ export default function AppsHub() {
           showToast('已刷新应用列表');
         }
       } catch (err) {
+        if (reqId !== loadReqIdRef.current) return;
         setError(err instanceof Error ? err.message : '加载应用数据失败');
       } finally {
-        setLoading(false);
-        setRefreshing(false);
+        if (reqId === loadReqIdRef.current) {
+          setLoading(false);
+          setRefreshing(false);
+        }
       }
     },
     [platform, showToast]
@@ -293,6 +315,7 @@ export default function AppsHub() {
 
   useEffect(() => {
     if (!hydrated) return;
+    ghReqIdRef.current += 1;
     setGhState(null);
     void loadData(false, platform);
   }, [hydrated, platform, loadData]);
@@ -424,6 +447,10 @@ export default function AppsHub() {
       canonicalId: app.canonicalId,
       snapshot: buildAppFavoriteSnapshot(app)
     });
+    if (saved === null) {
+      showToast('本地存储空间不足，可清理部分自定义源后重试');
+      return;
+    }
     triggerHaptic('light');
     setPopId(app.canonicalId);
     setTimeout(() => setPopId((prev) => (prev === app.canonicalId ? null : prev)), 260);
@@ -433,9 +460,11 @@ export default function AppsHub() {
   const handleGitHubSearch = async (overrideQuery?: string) => {
     const q = (overrideQuery ?? searchInput).trim();
     if (!q) return;
+    const reqId = ++ghReqIdRef.current;
     setShowLowRelGh(false);
     setGhState({ loading: true, query: q, items: [] });
     const res = await searchGitHubRepos(q, platform);
+    if (reqId !== ghReqIdRef.current) return;
     if (res.ok) {
       setGhState({
         loading: false,
@@ -609,7 +638,10 @@ export default function AppsHub() {
                 value={searchInput}
                 onChange={(e) => {
                   setSearchInput(e.target.value);
-                  if (!e.target.value.trim()) setGhState(null);
+                  if (!e.target.value.trim()) {
+                    ghReqIdRef.current += 1;
+                    setGhState(null);
+                  }
                 }}
                 placeholder={`搜索站内${platform === 'android' ? '安卓' : ' iOS '}应用或 GitHub 开源仓库...`}
                 className="w-full pl-8 pr-8 py-2 rounded-xl border text-[16px] lg:text-xs outline-none"
@@ -626,6 +658,7 @@ export default function AppsHub() {
                   onClick={() => {
                     setSearchInput('');
                     setDebouncedQuery('');
+                    ghReqIdRef.current += 1;
                     setGhState(null);
                     setShowLowRelGh(false);
                     searchInputRef.current?.focus();
@@ -671,7 +704,10 @@ export default function AppsHub() {
                 <button
                   type="button"
                   aria-label="关闭 GitHub 搜索结果"
-                  onClick={() => setGhState(null)}
+                  onClick={() => {
+                    ghReqIdRef.current += 1;
+                    setGhState(null);
+                  }}
                   className="shrink-0 p-1 rounded border"
                   style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
                 >

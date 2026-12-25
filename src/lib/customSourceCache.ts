@@ -75,8 +75,25 @@ export function saveCustomSourceCacheEntry(
       };
     }
     window.localStorage.setItem(CUSTOM_SOURCE_CACHE_KEY, JSON.stringify(leanCache));
+    return;
   } catch {
-    // Ignore unrecoverable quota errors
+    // Quota fallback 3: evict other sources and keep only the current lean entry
+  }
+  try {
+    const singleLean: Record<string, CachedCustomSourceData> = {
+      [sourceId]: {
+        ...cache[sourceId],
+        apps: cache[sourceId].apps.map(({ releaseNotes: _rn, ...rest }) => rest)
+      }
+    };
+    window.localStorage.setItem(CUSTOM_SOURCE_CACHE_KEY, JSON.stringify(singleLean));
+  } catch {
+    // Final fallback: clear custom source cache so favorites/prefs are never starved
+    try {
+      window.localStorage.removeItem(CUSTOM_SOURCE_CACHE_KEY);
+    } catch {
+      // Ignore storage access errors
+    }
   }
 }
 
