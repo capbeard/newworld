@@ -330,3 +330,11 @@
 - **三维纯数学排序与首屏减行**：移除 `宝藏精选` 排序选项与卡片 `精选` 微标，仅保留 `热度`（默认 `heatScore`）、`最近更新`、`高星` 三个正交纯数学维度；将排序收进 `共 N 款` 同行右侧轻量下拉按钮 `按热度 ⌄`（点击外部与 `Esc` 关闭，不被父级裁剪），首页第一张卡片上方严格控制在 4 层以内。
 - **管线稳定版过滤**：`fetchGitHubLatestReleaseOnly` 拉取 `per_page=10`，优先选取 `prerelease === false` 且 tag/name 不含 `nightly / dev / canary / snapshot / continuous / daily / master-build / ci-build / alpha / beta / rc` 的正式版；仅在仓库从未发布正式版时回退至最新预发布版，避免日构包刷屏「最近更新」。
 - **GitHub 收藏唯一键匹配**：`githubHitToAppEntry` 将 `canonicalId` 规范为 lowercase `owner/repo`；`storage.ts` 中对任意含 GitHub 仓标识的应用禁用 `normalizeAppTitleKey` 模糊标题匹配，严格按 `owner/repo`（或精确非自定义 bundleId）判定是否已收藏，根治 `TwinDesk` 等同名异主仓库收藏状态碰撞。
+
+
+## 2026-12-25 (main · v0.4.0 发布前 4 项真机体验修复)
+
+- **GitHub 镜像加速默认关闭**：`getDefaultPrefs().mirror.enabled` 改为 `false`，默认严格直连 GitHub 官方源，仅在设置页提示直连困难时按需开启，避免海外网络或已开启代理的用户在下载/转签时被镜像节点卡住。
+- **更新说明 5s 超时与 4 态机**：`fetchLatestGitHubReleaseBody` 与 `fetchReleaseNotesWithStatus` 统一加 5s `AbortController` 超时保护（仅缓存 `success`/`empty`，不缓存 `error` 以便重试）；`AppCard` 清理 `useEffect` 不稳定引用依赖，严格渲染 `loading` / `success` / `empty`（「该版本暂无更新说明」）/ `error`（错误原因 + 「重试」按钮），绝不阻塞下方「前往官方仓库」与「历史版本」。
+- **自定义源支持 Android `.apk`**：扩展现有 AltSource / Polaris JSON 解析器识别 `.apk` 链接、`apkURL`、`platform: "android"` 与 `type: "apk"`（不接入 F-Droid 巨型 `index-v2.json`）；`.apk` 条目自动隐藏 `[LCSign | ▾]` 转签按钮并切换右侧为实心 `[下载]`，展示平台徽标，且 `FavoritesPanel`、`AppLayout` 底栏红点与本地通知均合并 `customSourceCache` 实时追踪版本。
+- **GitHub Token 真实 `/rate_limit` 校验**：取消「非空即静态显示 `5,000 次/时`」逻辑；点击「保存」先携带 Bearer Token 请求 `GET /rate_limit`（5s 超时，不消耗配额，绝不打印日志或随备份导出）；`200` 展示真实剩余额度、`401/403` 拒绝保存并红字报错、`network-error` 允许先存本地并诚实提示待验证，同时提供「测试」按钮与展开静默刷新。

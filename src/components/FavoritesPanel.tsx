@@ -1,5 +1,10 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ExternalLink, RefreshCw, Search, Trash2, X } from 'lucide-react';
+import { fetchAndParseAltSource } from '@/lib/altsource';
+import {
+  buildCustomSourceAppMap,
+  saveCustomSourceCacheEntry
+} from '@/lib/customSourceCache';
 import {
   fetchAndroidApps,
   fetchIosApps,
@@ -17,6 +22,7 @@ import { triggerHaptic } from '@/lib/native';
 import {
   STORAGE_CHANGE_EVENT,
   buildAppFavoriteSnapshot,
+  getCustomSources,
   getFavoriteTrackedVersion,
   getFavorites,
   getPrefs,
@@ -119,6 +125,9 @@ export default function FavoritesPanel() {
   const [prefs, setPrefs] = useState<UserPrefs>(() => getPrefs());
   const [siteConfig, setSiteConfig] = useState<SiteConfig | null>(null);
   const [appCatalog, setAppCatalog] = useState<Record<string, AppEntry>>({});
+  const [customCatalog, setCustomCatalog] = useState<Record<string, AppEntry>>(() =>
+    buildCustomSourceAppMap()
+  );
   const [liveReleases, setLiveReleases] = useState<Record<string, LiveReleaseInfo>>(() =>
     getCachedLiveReleases()
   );
@@ -146,6 +155,7 @@ export default function FavoritesPanel() {
   const syncLocal = useCallback(() => {
     setFavorites(getFavorites());
     setPrefs(getPrefs());
+    setCustomCatalog(buildCustomSourceAppMap());
   }, []);
 
   useEffect(() => {
@@ -212,6 +222,29 @@ export default function FavoritesPanel() {
       const targets = buildLiveTargets(favList, appCatalog);
       if (force) {
         refreshCatalogs(true);
+        const sources = getCustomSources();
+        if (sources.length > 0) {
+          void Promise.all(
+            sources.map(async (src) => {
+              const parsed = await fetchAndParseAltSource(
+                src.url,
+                src.platform === 'android' ? 'android' : 'ios',
+                { bypassCache: true }
+              );
+              if (parsed.ok) {
+                saveCustomSourceCacheEntry(src.id, {
+                  sourceName: parsed.sourceName,
+                  sourceIconUrl: parsed.sourceIconUrl,
+                  tintColor: parsed.tintColor,
+                  apps: parsed.apps,
+                  lastRefreshedAt: Date.now()
+                });
+              }
+            })
+          ).then(() => {
+            setCustomCatalog(buildCustomSourceAppMap());
+          });
+        }
       }
       if (targets.length === 0) {
         if (force) showToast('收藏列表中暂无可核对的 GitHub 仓库');
@@ -268,7 +301,10 @@ export default function FavoritesPanel() {
     (fav: FavoriteRecord): AppEntry => {
       const base =
         appCatalog[fav.canonicalId] ||
-        (fav.snapshot.targetId ? appCatalog[fav.snapshot.targetId] : undefined) ||
+        customCatalog[fav.canonicalId] ||
+        (fav.snapshot.targetId
+          ? appCatalog[fav.snapshot.targetId] || customCatalog[fav.snapshot.targetId]
+          : undefined) ||
         buildFallbackAppEntry(fav);
       const repoKey =
         extractGitHubRepoKey(base.repoUrl) ||
@@ -300,7 +336,7 @@ export default function FavoritesPanel() {
         channels: nextChannels
       };
     },
-    [appCatalog, liveReleases]
+    [appCatalog, customCatalog, liveReleases]
   );
 
   const resolveLatestVersion = useCallback(
@@ -342,7 +378,7 @@ export default function FavoritesPanel() {
 
   useEffect(() => {
     const hasTracked = favorites.some((f) => f.type === 'app' && Boolean(getFavoriteTrackedVersion(f)));
-    const catalogLoaded = Object.keys(appCatalog).length > 0;
+    const catalogLoaded = Object.keys(appCatalog).length > 0 || Object.keys(customCatalog).length > 0;
     if (hasTracked && !catalogLoaded && Object.keys(liveReleases).length === 0) return;
     try {
       localStorage.setItem('polaris:updatable-count:v1', String(updatableCount));

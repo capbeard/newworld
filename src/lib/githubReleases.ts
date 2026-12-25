@@ -80,7 +80,20 @@ export function pickBestReleaseAssetClient(
 }
 
 const historyCache = new Map<string, HistoryReleaseItem[]>();
-const bodyCache = new Map<string, string>();
+const RELEASE_BODY_TIMEOUT_MS = 5000;
+const RELEASE_BODY_CACHE_TTL_MS = 10 * 60 * 1000;
+
+export type ReleaseBodyFetchResult =
+  | { status: 'success'; text: string }
+  | { status: 'empty' }
+  | { status: 'error'; message: string };
+
+const bodyCache = new Map<string, { result: { status: 'success'; text: string } | { status: 'empty' }; cachedAt: number }>();
+
+export type GitHubRateLimitResult =
+  | { status: 'ok'; remaining: number; limit: number; resetAt?: number }
+  | { status: 'invalid'; httpStatus: number }
+  | { status: 'network-error' };
 
 export async function fetchGitHubHistoryReleases(
   repoKey: string,
@@ -145,18 +158,28 @@ export async function fetchGitHubHistoryReleases(
   }
 }
 
-export async function fetchLatestGitHubReleaseBody(repoKey: string): Promise<string | undefined> {
+export async function fetchLatestGitHubReleaseBody(
+  repoKey: string,
+  opts?: { bypassCache?: boolean }
+): Promise<ReleaseBodyFetchResult> {
   const normKey = repoKey.trim().toLowerCase();
-  const cachedMem = bodyCache.get(normKey);
-  if (cachedMem) return cachedMem;
-  const cachedEtag = getCachedLiveReleases()[normKey]?.releaseBody;
-  if (cachedEtag) {
-    bodyCache.set(normKey, cachedEtag);
-    return cachedEtag;
+  if (!normKey) return { status: 'empty' };
+
+  if (!opts?.bypassCache) {
+    const cachedMem = bodyCache.get(normKey);
+    if (cachedMem && Date.now() - cachedMem.cachedAt < RELEASE_BODY_CACHE_TTL_MS) {
+      return cachedMem.result;
+    }
+    const cachedEtag = getCachedLiveReleases()[normKey]?.releaseBody;
+    if (cachedEtag && cachedEtag.trim()) {
+      const okRes: { status: 'success'; text: string } = { status: 'success', text: cachedEtag.trim() };
+      bodyCache.set(normKey, { result: okRes, cachedAt: Date.now() });
+      return okRes;
+    }
   }
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), RELEASE_BODY_TIMEOUT_MS);
   try {
     const headers: Record<string, string> = { Accept: 'application/vnd.github+json' };
     const token = getGitHubToken();
@@ -165,14 +188,75 @@ export async function fetchLatestGitHubReleaseBody(repoKey: string): Promise<str
       signal: controller.signal,
       headers
     });
-    if (!res.ok) return undefined;
-    const data = (await res.json()) as { body?: string };
+    if (res.status === 403 || res.status === 429) {
+      return { status: 'error', message: 'GitHub 接口限流，请稍后重试' };
+    }
+    if (res.status === 404) {
+      const emptyRes: { status: 'empty' } = { status: 'empty' };
+      bodyCache.set(normKey, { result: emptyRes, cachedAt: Date.now() });
+      return emptyRes;
+    }
+    if (!res.ok) {
+      return { status: 'error', message: '更新说明加载失败' };
+    }
+    const data = (await res.json()) as { body?: string | null };
     const trimmed = typeof data.body === 'string' ? data.body.trim().slice(0, 1200) : '';
-    if (!trimmed) return undefined;
-    bodyCache.set(normKey, trimmed);
-    return trimmed;
+    if (!trimmed) {
+      const emptyRes: { status: 'empty' } = { status: 'empty' };
+      bodyCache.set(normKey, { result: emptyRes, cachedAt: Date.now() });
+      return emptyRes;
+    }
+    const okRes: { status: 'success'; text: string } = { status: 'success', text: trimmed };
+    bodyCache.set(normKey, { result: okRes, cachedAt: Date.now() });
+    return okRes;
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      return { status: 'error', message: '更新说明加载超时，请重试' };
+    }
+    return { status: 'error', message: '更新说明加载失败' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Real connectivity & quota check against GET /rate_limit (5s timeout, does not consume quota).
+ * Never logs the token.
+ */
+export async function verifyGitHubTokenRateLimit(
+  rawToken: string
+): Promise<GitHubRateLimitResult> {
+  const token = rawToken.trim();
+  if (!token) return { status: 'invalid', httpStatus: 401 };
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  try {
+    const res = await fetch('https://api.github.com/rate_limit', {
+      signal: controller.signal,
+      headers: {
+        Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${token}`
+      }
+    });
+    if (res.status === 401 || res.status === 403) {
+      return { status: 'invalid', httpStatus: res.status };
+    }
+    if (!res.ok) {
+      return { status: 'network-error' };
+    }
+    const data = (await res.json()) as {
+      resources?: { core?: { remaining?: number; limit?: number; reset?: number } };
+      rate?: { remaining?: number; limit?: number; reset?: number };
+    };
+    const core = data.resources?.core || data.rate;
+    const remaining = typeof core?.remaining === 'number' ? core.remaining : 0;
+    const limit = typeof core?.limit === 'number' ? core.limit : 0;
+    const resetAt = typeof core?.reset === 'number' ? core.reset * 1000 : undefined;
+    if (limit <= 0) return { status: 'network-error' };
+    return { status: 'ok', remaining, limit, resetAt };
   } catch {
-    return undefined;
+    return { status: 'network-error' };
   } finally {
     clearTimeout(timer);
   }

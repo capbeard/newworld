@@ -1,5 +1,6 @@
 import { App } from '@capacitor/app';
 import { LocalNotifications } from '@capacitor/local-notifications';
+import { buildCustomSourceAppMap } from '@/lib/customSourceCache';
 import { fetchAndroidApps, fetchIosApps } from '@/lib/data';
 import { isVersionUpdatePending } from '@/lib/mirror';
 import { getFavoriteTrackedVersion, getFavorites, getPrefs, savePrefs } from '@/lib/storage';
@@ -135,7 +136,8 @@ export async function checkFavoriteUpdatesAndNotify(
     ]);
 
     const latestMap = new Map<string, { name: string; version: string }>();
-    for (const app of [...(iosRes?.items || []), ...(androidRes?.items || [])]) {
+    const customApps = Object.values(buildCustomSourceAppMap());
+    for (const app of [...(iosRes?.items || []), ...(androidRes?.items || []), ...customApps]) {
       const ver = app.latestVersion || app.channels[0]?.version;
       if (ver) latestMap.set(app.canonicalId, { name: app.name, version: ver });
     }

@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import siteConfigJson from '../../public/data/config/site.json';
 import { fetchJsonWithTimeout, fetchSiteConfig } from '@/lib/data';
+import { verifyGitHubTokenRateLimit } from '@/lib/githubReleases';
 import {
   formatCacheTimestamp,
   getLocalNotifySummary,
@@ -94,6 +95,14 @@ export default function SettingsPanel() {
   const [advancedOpen, setAdvancedOpen] = useState(false);
   const [hasGhToken, setHasGhToken] = useState<boolean>(() => Boolean(getGitHubToken()));
   const [ghTokenInput, setGhTokenInput] = useState<string>(() => getGitHubToken());
+  const [tokenCheckState, setTokenCheckState] = useState<
+    'idle' | 'checking' | 'verified' | 'invalid' | 'unverified'
+  >('idle');
+  const [tokenQuota, setTokenQuota] = useState<{ remaining: number; limit: number } | null>(null);
+  const [tokenFeedback, setTokenFeedback] = useState<{
+    kind: 'ok' | 'error' | 'warn';
+    text: string;
+  } | null>(null);
   const [hasLocalNotifyCap, setHasLocalNotifyCap] = useState(false);
   const [lastNotifyCheckAt, setLastNotifyCheckAt] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -297,6 +306,83 @@ export default function SettingsPanel() {
     }
   };
 
+  const checkTokenQuota = useCallback(
+    async (
+      rawToken: string,
+      mode: 'save' | 'test' | 'silent'
+    ): Promise<void> => {
+      const trimmed = rawToken.trim();
+      if (!trimmed) {
+        if (mode === 'save') {
+          clearGitHubToken();
+          setHasGhToken(false);
+          setTokenCheckState('idle');
+          setTokenQuota(null);
+          setTokenFeedback(null);
+          showToast('已清除本地 GitHub Token');
+        }
+        return;
+      }
+
+      setTokenCheckState('checking');
+      if (mode !== 'silent') setTokenFeedback(null);
+      const res = await verifyGitHubTokenRateLimit(trimmed);
+
+      if (res.status === 'ok') {
+        if (mode === 'save') {
+          setGitHubToken(trimmed);
+          setHasGhToken(true);
+        }
+        setTokenCheckState('verified');
+        setTokenQuota({ remaining: res.remaining, limit: res.limit });
+        const summaryText = `验证通过 · 剩余 ${res.remaining.toLocaleString()} / ${res.limit.toLocaleString()}`;
+        setTokenFeedback({ kind: 'ok', text: summaryText });
+        if (mode !== 'silent') {
+          showToast(summaryText);
+        }
+        return;
+      }
+
+      if (res.status === 'invalid') {
+        // Strictly reject invalid/expired tokens when saving so future API requests won't all 401
+        if (mode === 'save') {
+          setTokenCheckState(hasGhToken ? 'idle' : 'invalid');
+        } else {
+          setTokenCheckState('invalid');
+          setTokenQuota(null);
+        }
+        setTokenFeedback({
+          kind: 'error',
+          text: 'Token 无效或已过期，请检查后重试'
+        });
+        if (mode !== 'silent') {
+          showToast('Token 无效或已过期');
+        }
+        return;
+      }
+
+      // Network timeout / offline: allow saving locally with honest unverified hint
+      if (mode === 'save') {
+        setGitHubToken(trimmed);
+        setHasGhToken(true);
+      }
+      setTokenCheckState('unverified');
+      setTokenQuota(null);
+      const warnText = '已存本地，当前网络暂未连通验证，可稍后点击测试';
+      setTokenFeedback({ kind: 'warn', text: warnText });
+      if (mode !== 'silent') {
+        showToast(warnText);
+      }
+    },
+    [hasGhToken, showToast]
+  );
+
+  useEffect(() => {
+    if (advancedOpen && hasGhToken && tokenCheckState === 'idle') {
+      void checkTokenQuota(getGitHubToken(), 'silent');
+    }
+  }, [advancedOpen, hasGhToken, tokenCheckState, checkTokenQuota]);
+
   const mirrorStatusText = getMirrorRuntimeLabel(prefs, siteConfig, mirrorTesting);
   const activeSigner = getSignerById(prefs.defaultSigner || 'lcsign');
   const safeRepoUrl = sanitizeHttpsUrl(siteConfig.repoUrl || STATIC_SITE_CONFIG.repoUrl);
@@ -334,8 +420,11 @@ export default function SettingsPanel() {
                 <Gauge size={15} style={{ color: 'var(--polaris-gold)' }} className="shrink-0" />
                 <span>镜像下载加速</span>
               </div>
-              <p className="text-[11px] truncate polaris-num pl-[25px]" style={{ color: 'var(--polaris-muted)' }}>
+              <p className="text-[11px] polaris-num pl-[25px] leading-relaxed" style={{ color: 'var(--polaris-muted)' }}>
                 {mirrorStatusText}
+              </p>
+              <p className="text-[11px] pl-[25px] leading-relaxed opacity-85" style={{ color: 'var(--polaris-muted)' }}>
+                仅建议直连 GitHub 困难时开启，海外网络或已开启代理建议保持关闭
               </p>
             </div>
             <div className="shrink-0 flex items-center gap-1.5">
@@ -616,7 +705,19 @@ export default function SettingsPanel() {
               <span className="font-medium text-sm">进阶</span>
             </span>
             <span className="inline-flex items-center gap-1.5 shrink-0 polaris-num" style={{ color: 'var(--polaris-muted)' }}>
-              <span>{hasGhToken ? '5,000 次/时' : '60 次/时'}</span>
+              <span>
+                {!hasGhToken
+                  ? '60 次/时'
+                  : tokenCheckState === 'checking'
+                    ? '验证中…'
+                    : tokenCheckState === 'verified' && tokenQuota
+                      ? `剩余 ${tokenQuota.remaining.toLocaleString()} / ${tokenQuota.limit.toLocaleString()}`
+                      : tokenCheckState === 'invalid'
+                        ? '已失效'
+                        : tokenCheckState === 'unverified'
+                          ? '已存（待验证）'
+                          : '已配置'}
+              </span>
               {advancedOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
             </span>
           </button>
@@ -631,9 +732,9 @@ export default function SettingsPanel() {
                   GitHub Personal Access Token（仅存本地）
                 </div>
                 <p className="text-[11px] leading-relaxed" style={{ color: 'var(--polaris-muted)' }}>
-                  {hasGhToken
-                    ? '已配置本地 Token，实时追更与 GitHub 搜索限额提升至 5,000 次/小时。'
-                    : '可选配置，仅存当前设备 localStorage（不随备份导出、不经任何服务器），可将限额从 60 次/时提升至 5,000 次/时。'}
+                  {hasGhToken && tokenCheckState === 'verified' && tokenQuota
+                    ? `当前真实剩余额度：${tokenQuota.remaining.toLocaleString()} / ${tokenQuota.limit.toLocaleString()} 次/小时（仅存当前设备 localStorage，不随备份导出）。`
+                    : '可选配置，仅存当前设备 localStorage（不随备份导出、不经任何服务器）。保存时将真实请求 GitHub 接口校验额度。'}
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -641,51 +742,84 @@ export default function SettingsPanel() {
                   type="password"
                   autoComplete="off"
                   value={ghTokenInput}
-                  onChange={(e) => setGhTokenInput(e.target.value)}
+                  onChange={(e) => {
+                    setGhTokenInput(e.target.value);
+                    if (tokenFeedback?.kind === 'error') setTokenFeedback(null);
+                  }}
                   placeholder="ghp_... 或 github_pat_..."
                   className="flex-1 min-w-0 px-3 py-1.5 rounded-xl border font-mono text-[16px] lg:text-xs outline-none"
                   style={{
                     backgroundColor: 'var(--polaris-bg)',
-                    borderColor: 'var(--polaris-border)',
+                    borderColor: tokenFeedback?.kind === 'error' ? '#f87171' : 'var(--polaris-border)',
                     color: 'var(--polaris-text)'
                   }}
                 />
                 <button
                   type="button"
-                  onClick={() => {
-                    const trimmed = ghTokenInput.trim();
-                    setGitHubToken(trimmed);
-                    setHasGhToken(Boolean(trimmed));
-                    showToast(trimmed ? '已保存本地 GitHub Token' : '已清除本地 GitHub Token');
-                  }}
-                  className="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold"
+                  disabled={tokenCheckState === 'checking'}
+                  onClick={() => void checkTokenQuota(ghTokenInput, 'save')}
+                  className="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold disabled:opacity-60"
                   style={{
                     backgroundColor: 'var(--polaris-primary-bg)',
                     color: 'var(--polaris-primary-fg)'
                   }}
                 >
-                  保存
+                  {tokenCheckState === 'checking' ? '验证中' : '保存'}
                 </button>
                 {hasGhToken && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      clearGitHubToken();
-                      setGhTokenInput('');
-                      setHasGhToken(false);
-                      showToast('已清除本地 GitHub Token');
-                    }}
-                    className="shrink-0 px-2.5 py-1.5 rounded-xl border text-[11px] font-medium"
-                    style={{
-                      backgroundColor: 'var(--polaris-surface)',
-                      borderColor: 'var(--polaris-border)',
-                      color: 'var(--polaris-muted)'
-                    }}
-                  >
-                    清除
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      disabled={tokenCheckState === 'checking'}
+                      onClick={() => void checkTokenQuota(getGitHubToken(), 'test')}
+                      className="shrink-0 px-2.5 py-1.5 rounded-xl border text-[11px] font-medium disabled:opacity-60"
+                      style={{
+                        backgroundColor: 'var(--polaris-surface)',
+                        borderColor: 'var(--polaris-border)',
+                        color: 'var(--polaris-text)'
+                      }}
+                    >
+                      测试
+                    </button>
+                    <button
+                      type="button"
+                      disabled={tokenCheckState === 'checking'}
+                      onClick={() => {
+                        clearGitHubToken();
+                        setGhTokenInput('');
+                        setHasGhToken(false);
+                        setTokenCheckState('idle');
+                        setTokenQuota(null);
+                        setTokenFeedback(null);
+                        showToast('已清除本地 GitHub Token');
+                      }}
+                      className="shrink-0 px-2.5 py-1.5 rounded-xl border text-[11px] font-medium disabled:opacity-60"
+                      style={{
+                        backgroundColor: 'var(--polaris-surface)',
+                        borderColor: 'var(--polaris-border)',
+                        color: 'var(--polaris-muted)'
+                      }}
+                    >
+                      清除
+                    </button>
+                  </>
                 )}
               </div>
+              {tokenFeedback && (
+                <p
+                  className="text-[11px] leading-relaxed polaris-num"
+                  style={{
+                    color:
+                      tokenFeedback.kind === 'error'
+                        ? '#f87171'
+                        : tokenFeedback.kind === 'warn'
+                          ? 'var(--polaris-amber)'
+                          : 'var(--polaris-muted)'
+                  }}
+                >
+                  {tokenFeedback.text}
+                </p>
+              )}
             </div>
           )}
         </div>

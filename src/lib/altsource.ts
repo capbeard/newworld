@@ -87,8 +87,13 @@ export interface ParsedSourceError {
   message: string;
 }
 
-function parseAltStoreApps(raw: Record<string, unknown>, sourceLabel: string): AppEntry[] {
+function parseAltStoreApps(
+  raw: Record<string, unknown>,
+  sourceLabel: string,
+  defaultPlatform: 'ios' | 'android' = 'ios'
+): AppEntry[] {
   const list = Array.isArray(raw.apps) ? raw.apps : [];
+  const rootPlatformRaw = typeof raw.platform === 'string' ? raw.platform.trim().toLowerCase() : '';
   const nowIso = new Date().toISOString();
   const parsed: AppEntry[] = [];
 
@@ -108,23 +113,47 @@ function parseAltStoreApps(raw: Record<string, unknown>, sourceLabel: string): A
       sanitizeSourceUrl(typeof obj.downloadURL === 'string' ? obj.downloadURL : undefined) ||
       sanitizeSourceUrl(typeof obj.downloadUrl === 'string' ? obj.downloadUrl : undefined) ||
       sanitizeSourceUrl(typeof obj.ipaURL === 'string' ? obj.ipaURL : undefined) ||
+      sanitizeSourceUrl(typeof obj.apkURL === 'string' ? obj.apkURL : undefined) ||
+      sanitizeSourceUrl(typeof obj.apkUrl === 'string' ? obj.apkUrl : undefined) ||
       sanitizeSourceUrl(typeof obj.url === 'string' ? obj.url : undefined) ||
       sanitizeSourceUrl(
         latestVerObj && typeof latestVerObj.downloadURL === 'string'
           ? latestVerObj.downloadURL
           : latestVerObj && typeof latestVerObj.downloadUrl === 'string'
             ? latestVerObj.downloadUrl
-            : latestVerObj && typeof latestVerObj.url === 'string'
-              ? latestVerObj.url
-              : undefined
+            : latestVerObj && typeof latestVerObj.apkURL === 'string'
+              ? latestVerObj.apkURL
+              : latestVerObj && typeof latestVerObj.apkUrl === 'string'
+                ? latestVerObj.apkUrl
+                : latestVerObj && typeof latestVerObj.url === 'string'
+                  ? latestVerObj.url
+                  : undefined
       );
 
     if (!downloadUrl) continue;
 
+    const itemPlatformRaw = typeof obj.platform === 'string' ? obj.platform.trim().toLowerCase() : '';
+    const itemTypeRaw = typeof obj.type === 'string' ? obj.type.trim().toLowerCase() : '';
+    const isApkUrl = /\.apk(?:$|\?|#)/i.test(downloadUrl);
+    const isIpaUrl = /\.ipa(?:$|\?|#)/i.test(downloadUrl);
+
+    const detectedPlatform: 'ios' | 'android' =
+      itemPlatformRaw === 'android' || itemTypeRaw === 'apk' || isApkUrl
+        ? 'android'
+        : itemPlatformRaw === 'ios' || itemTypeRaw === 'ipa' || isIpaUrl
+          ? 'ios'
+          : rootPlatformRaw === 'android'
+            ? 'android'
+            : rootPlatformRaw === 'ios'
+              ? 'ios'
+              : defaultPlatform;
+
     const bundleId =
       typeof obj.bundleIdentifier === 'string' && obj.bundleIdentifier.trim()
         ? obj.bundleIdentifier.trim()
-        : undefined;
+        : typeof obj.packageName === 'string' && obj.packageName.trim()
+          ? obj.packageName.trim()
+          : undefined;
 
     const summary =
       (typeof obj.subtitle === 'string' && obj.subtitle.trim()) ||
@@ -171,7 +200,11 @@ function parseAltStoreApps(raw: Record<string, unknown>, sourceLabel: string): A
 
     const channel: Channel = {
       kind: 'altsource',
-      action: /\.ipa($|\?)/i.test(downloadUrl) ? 'ipa' : 'page',
+      action: isIpaUrl
+        ? 'ipa'
+        : isApkUrl || (detectedPlatform === 'android' && itemTypeRaw === 'apk')
+          ? 'apk'
+          : 'page',
       label: sourceLabel,
       url: downloadUrl,
       version,
@@ -202,15 +235,19 @@ function parseAltStoreApps(raw: Record<string, unknown>, sourceLabel: string): A
                   ? latestVerObj.icon
                   : undefined
     );
-    const canonicalId = bundleId ? `ios:${bundleId}` : `ios:custom:${sourceLabel}:${nameSlug || i}-${i}`;
+    const canonicalId = bundleId
+      ? `${detectedPlatform}:${bundleId}`
+      : `${detectedPlatform}:custom:${sourceLabel}:${nameSlug || i}-${i}`;
     const resolvedIconUrl =
-      isPolarisSelfApp({ bundleId, canonicalId, name, author }) && isGitHubAvatarUrl(rawIconUrl)
+      detectedPlatform === 'ios' &&
+      isPolarisSelfApp({ bundleId, canonicalId, name, author }) &&
+      isGitHubAvatarUrl(rawIconUrl)
         ? '/icons/icon-192.png?v=21'
         : rawIconUrl;
 
     parsed.push({
       canonicalId,
-      platform: 'ios',
+      platform: detectedPlatform,
       name,
       author,
       repoUrl,
@@ -245,9 +282,6 @@ function parseNewWorldApps(
     const obj = item as Record<string, unknown>;
     const name = typeof obj.name === 'string' ? obj.name.trim() : '';
     if (!name) continue;
-    const platform =
-      obj.platform === 'android' || obj.platform === 'ios' ? obj.platform : defaultPlatform;
-
     const rawChannels = Array.isArray(obj.channels) ? obj.channels : [];
     const channels: Channel[] = [];
     for (const rc of rawChannels) {
@@ -257,10 +291,13 @@ function parseNewWorldApps(
       if (!url) continue;
       channels.push({
         kind: 'altsource',
-        action: /\.ipa($|\?)/i.test(url) ? 'ipa' : /\.apk($|\?)/i.test(url) ? 'apk' : 'page',
+        action: /\.ipa(?:$|\?|#)/i.test(url) ? 'ipa' : /\.apk(?:$|\?|#)/i.test(url) ? 'apk' : 'page',
         label: typeof c.label === 'string' && c.label ? c.label : sourceLabel,
         url,
-        version: typeof c.version === 'string' ? c.version : undefined,
+        version:
+          typeof c.version === 'string' || typeof c.version === 'number'
+            ? String(c.version).trim()
+            : undefined,
         releasedAt: typeof c.releasedAt === 'string' ? c.releasedAt : undefined,
         sizeBytes: typeof c.sizeBytes === 'number' ? c.sizeBytes : undefined,
         lastCheckedAt: typeof c.lastCheckedAt === 'string' ? c.lastCheckedAt : nowIso,
@@ -269,6 +306,21 @@ function parseNewWorldApps(
     }
 
     if (channels.length === 0) continue;
+
+    const itemPlatformRaw = typeof obj.platform === 'string' ? obj.platform.trim().toLowerCase() : '';
+    const itemTypeRaw = typeof obj.type === 'string' ? obj.type.trim().toLowerCase() : '';
+    const platform: 'ios' | 'android' =
+      itemPlatformRaw === 'android' ||
+      itemTypeRaw === 'apk' ||
+      channels[0]?.action === 'apk' ||
+      /\.apk(?:$|\?|#)/i.test(channels[0]?.url || '')
+        ? 'android'
+        : itemPlatformRaw === 'ios' ||
+            itemTypeRaw === 'ipa' ||
+            channels[0]?.action === 'ipa' ||
+            /\.ipa(?:$|\?|#)/i.test(channels[0]?.url || '')
+          ? 'ios'
+          : defaultPlatform;
 
     const summary =
       typeof obj.summary === 'string' && obj.summary.trim()
@@ -590,7 +642,7 @@ export async function fetchAndParseAltSource(
     if (json.packages && typeof json.packages === 'object' && !Array.isArray(json.packages)) {
       apps = parseFDroidApps(json, sourceName, url);
     } else if (Array.isArray(json.apps)) {
-      apps = parseAltStoreApps(json, sourceName);
+      apps = parseAltStoreApps(json, sourceName, platform);
     } else if (Array.isArray(json.items)) {
       apps = parseNewWorldApps(json, sourceName, platform);
     } else {

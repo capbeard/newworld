@@ -329,20 +329,33 @@ function clearReleaseNotesCache(scope: NotesScope): void {
   delete releaseNotesInflight[scope];
 }
 
-export async function fetchReleaseNotesForItem(
+export type ReleaseNotesFetchResult =
+  | { status: 'success'; text: string }
+  | { status: 'empty' }
+  | { status: 'error'; message: string };
+
+const NOTES_FETCH_TIMEOUT_MS = 5000;
+
+export async function fetchReleaseNotesWithStatus(
   scope: NotesScope,
   canonicalId: string
-): Promise<string | undefined> {
-  if (!canonicalId) return undefined;
+): Promise<ReleaseNotesFetchResult> {
+  if (!canonicalId) return { status: 'empty' };
   const lookupNote = (dict: Record<string, string>): string | undefined =>
     dict[canonicalId] || dict[canonicalId.replace(/^(ios|android|docker):/, '')];
 
   const cached = releaseNotesCache[scope];
-  if (cached) return lookupNote(cached);
+  if (cached) {
+    const hit = lookupNote(cached);
+    return hit ? { status: 'success', text: hit } : { status: 'empty' };
+  }
 
   let pending = releaseNotesInflight[scope];
   if (!pending) {
-    pending = fetchJsonWithTimeout<{ notes?: Record<string, unknown> }>(`apps/${scope}-notes.json`)
+    pending = fetchJsonWithTimeout<{ notes?: Record<string, unknown> }>(
+      `apps/${scope}-notes.json`,
+      { timeoutMs: NOTES_FETCH_TIMEOUT_MS }
+    )
       .then((res) => {
         const dict: Record<string, string> = {};
         if (res?.notes && typeof res.notes === 'object') {
@@ -353,14 +366,31 @@ export async function fetchReleaseNotesForItem(
         releaseNotesCache[scope] = dict;
         return dict;
       })
-      .catch(() => ({}))
       .finally(() => {
         delete releaseNotesInflight[scope];
       });
     releaseNotesInflight[scope] = pending;
   }
-  const resolved = await pending;
-  return lookupNote(resolved);
+
+  try {
+    const resolved = await pending;
+    const hit = lookupNote(resolved);
+    return hit ? { status: 'success', text: hit } : { status: 'empty' };
+  } catch (err) {
+    const msg =
+      err instanceof Error && /超时/.test(err.message)
+        ? '更新说明加载超时，请重试'
+        : '更新说明加载失败';
+    return { status: 'error', message: msg };
+  }
+}
+
+export async function fetchReleaseNotesForItem(
+  scope: NotesScope,
+  canonicalId: string
+): Promise<string | undefined> {
+  const res = await fetchReleaseNotesWithStatus(scope, canonicalId);
+  return res.status === 'success' ? res.text : undefined;
 }
 
 async function fetchPlatformApps(

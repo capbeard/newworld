@@ -189,7 +189,7 @@ export function getDefaultPrefs(): UserPrefs {
       selfhost: 'pending'
     },
     mirror: {
-      enabled: true,
+      enabled: false,
       mode: 'auto',
       activeMirrorId: 'ghfast',
       customPrefix: ''

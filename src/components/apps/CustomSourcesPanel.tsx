@@ -944,7 +944,7 @@ export default function CustomSourcesPanel({
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold">添加社区源（JSON）</span>
                 <span className="text-[11px]" style={{ color: 'var(--polaris-muted)' }}>
-                  {platform === 'android' ? 'F-Droid / Polaris JSON' : 'AltSource / Polaris JSON'}
+                  AltSource / Polaris JSON（支持 .ipa / .apk）
                 </span>
               </div>
 
@@ -959,11 +959,7 @@ export default function CustomSourcesPanel({
                       if (sourceError) setSourceError(null);
                       if (!e.target.value.trim()) setAltSourceSearch(null);
                     }}
-                    placeholder={
-                      platform === 'android'
-                        ? 'https://example.com/repo/index-v2.json 或搜索关键词'
-                        : 'https://example.com/apps.json 或搜索关键词'
-                    }
+                    placeholder="https://example.com/apps.json 或搜索关键词"
                     className="flex-1 min-w-0 px-3 py-1.5 rounded-xl border text-[16px] lg:text-xs outline-none"
                     style={{
                       backgroundColor: 'var(--polaris-bg)',
@@ -1143,6 +1139,7 @@ export default function CustomSourcesPanel({
                   prefs={prefs}
                   siteConfig={siteConfig}
                   favorites={favorites}
+                  showPlatformBadge={entry.app.platform === 'android'}
                   sourceBadgeLabel={entry.sourceName}
                   onToggleFavorite={onToggleFavorite}
                   onCopy={onCopy}
@@ -1205,7 +1202,13 @@ export default function CustomSourcesPanel({
                             color: 'var(--polaris-muted)'
                           }}
                         >
-                          {src.kind === 'fdroid' ? 'F-Droid' : 'AltSource'}
+                          {(() => {
+                            const hasIos = (st?.apps || []).some((a) => a.platform !== 'android');
+                            const hasAndroid = (st?.apps || []).some((a) => a.platform === 'android');
+                            if (hasIos && hasAndroid) return '双端';
+                            if (hasAndroid) return 'Android';
+                            return src.kind === 'fdroid' ? 'F-Droid' : 'AltSource';
+                          })()}
                         </span>
                       </div>
                       <p className="text-[11px] truncate" style={{ color: 'var(--polaris-muted)' }}>
@@ -1300,7 +1303,11 @@ export default function CustomSourcesPanel({
                     </div>
                   )}
 
-                  {st?.expanded && st.apps && st.apps.length > 0 && (
+                  {st?.expanded && st.apps && st.apps.length > 0 && (() => {
+                    const sourceHasIos = st.apps.some((a) => a.platform !== 'android');
+                    const sourceHasAndroid = st.apps.some((a) => a.platform === 'android');
+                    const sourceMixed = sourceHasIos && sourceHasAndroid;
+                    return (
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 lg:gap-3 items-start">
                       {st.apps.map((parsedApp) => (
                         <AppCard
@@ -1310,6 +1317,7 @@ export default function CustomSourcesPanel({
                           siteConfig={siteConfig}
                           favorites={favorites}
                           showCategoryBadge
+                          showPlatformBadge={parsedApp.platform === 'android' || sourceMixed}
                           nested
                           onToggleFavorite={onToggleFavorite}
                           onCopy={onCopy}
@@ -1317,7 +1325,8 @@ export default function CustomSourcesPanel({
                         />
                       ))}
                     </div>
-                  )}
+                    );
+                  })()}
                 </div>
               </div>
             );

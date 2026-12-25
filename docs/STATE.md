@@ -31,4 +31,9 @@
   4. **自定义源升维**：常驻跨源搜索框（检索全部已订阅源含折叠源并标注 `来自 XXX 源`）、多源筛选胶囊、主动点击「粘贴并添加」（绝不自动读剪贴板）、推荐公开源扩展至 4 个官方/开源标杆源并标「第三方公开源」，非 URL 关键词支持一键检索 GitHub 开源源（`topic:altsource`）。
   5. **设置页精简与 iOS 18 原生微质感**：外观改为内联 `浅色 | 深色 | 系统` 三格分段控件，新增内联「默认首页：`应用 | 收藏`」；移除「本地更新通知」冗余「立即检查」按钮、新增可选「6 天重签提醒」开关；补齐公开 Telegram 交流反馈群与 GitHub Issues 入口；移除站内更新提示弹窗（`#polaris-update-popup`）；配齐 `Any / Dark / Tinted` 三版北极星图标、接入 `@capacitor/haptics` 轻触觉反馈，`ShareExtension` 同时支持导入 JSON 源与 GitHub 仓库。
 - **出包前瘦身与 Bug 修复**：GitHub 仓库收藏严格按小写 `owner/repo` 精确匹配，修复同名仓库（如 `TwinDesk`）收藏状态碰撞问题；首页去除独立排序行释放 ~40px 首屏空间。
-- **下一步**：`ipa-v0.4.0` annotated tag 已推送，Actions run `51706763596` 出包中（attempt 1 排队未拿到 macOS runner 被取消，attempt 2 重跑中）；出包后验收 IPA 并同步 `capbeard/ipa-source`。自定义域名 `fnhubx.com` 留待定版后绑定。
+- **v0.4.0 发布前 4 项真机修复与增强**：
+  1. **镜像加速默认关闭**：`getDefaultPrefs().mirror.enabled` 改为 `false`（默认直连 GitHub 官方源，避免海外/代理环境被镜像卡住）；设置页补充 wrap 提示说明。
+  2. **更新说明 5 秒超时与 4 态闭环**：`fetchLatestGitHubReleaseBody` 与 `fetchReleaseNotesWithStatus` 统一增加 5s `AbortController` 超时保护；`AppCard` 移除不稳定依赖数组，严格区分 `loading / success / empty / error`（空正文显示「该版本暂无更新说明」，超时/限流/失败立即收起骨架屏并附「重试」按钮，不阻塞下方仓库与历史版本）。
+  3. **自定义源支持 Android `.apk`**：复用 AltSource / Polaris JSON 链路识别 `.apk` URL 或显式 `platform: "android"` / `type: "apk"`（不引入 F-Droid 巨型 `index-v2.json`）；`.apk` 卡片自动隐藏 `[LCSign | ▾]`，主按钮切换为实心 `[下载]`；`customSourceCache`、`FavoritesPanel`、底栏红点与本地通知同步支持 `.apk` 自定义源版本追踪。
+  4. **GitHub Token 真实 `/rate_limit` 校验**：保存时真实直连 `GET /rate_limit`（5s 超时，不耗配额，绝不输出日志或写入备份）；200 动态展示真实 `剩余 / 总量`，401/403 拒绝保存并红字报错，断网/超时允许本地暂存并提示稍后点击「测试」。
+- **下一步**：推送 `main` 确认 `Workers Builds: polaris` 绿灯后，待站长确认即可重打 annotated tag `ipa-v0.4.0` 正式出包（注：上一轮 run `51706763596` 已在队列中）。自定义域名 `fnhubx.com` 留待定版后绑定。

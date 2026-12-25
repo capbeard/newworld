@@ -132,10 +132,7 @@ export default function AppsHub() {
     const nextPrefs = getPrefs();
     setPrefs(nextPrefs);
     setFavoritesList(getFavorites());
-    const nextPlatform = nextPrefs.platform === 'android' ? 'android' : 'ios';
-    setCustomSources(
-      getCustomSources().filter((s) => (s.platform || 'ios') === nextPlatform)
-    );
+    setCustomSources(getCustomSources());
     if (typeof document !== 'undefined') {
       setResolvedTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
     }

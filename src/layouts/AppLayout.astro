@@ -431,6 +431,23 @@ const navItems = [
               needAndroid ? fetchBadgeCatalog('apps/android-index.json', 'android') : Promise.resolve({})
             ]).then(function (maps) {
               var merged = Object.assign({}, maps[0], maps[1]);
+              try {
+                var rawCs = localStorage.getItem('polaris:custom-source-cache:v1');
+                if (rawCs) {
+                  var csCache = JSON.parse(rawCs) || {};
+                  Object.keys(csCache).forEach(function (srcId) {
+                    var csApps = csCache[srcId] && Array.isArray(csCache[srcId].apps) ? csCache[srcId].apps : [];
+                    for (var k = 0; k < csApps.length; k++) {
+                      var ca = csApps[k];
+                      if (!ca || !ca.canonicalId) continue;
+                      var cVer = ca.latestVersion || (ca.channels && ca.channels[0] && ca.channels[0].version) || '';
+                      if (cVer && (!merged[ca.canonicalId] || hasNewerVer(merged[ca.canonicalId], String(cVer)))) {
+                        merged[ca.canonicalId] = String(cVer);
+                      }
+                    }
+                  });
+                }
+              } catch (e) {}
               var liveCache = {};
               try {
                 var rawLive = localStorage.getItem('polaris:gh-etag-cache:v1');

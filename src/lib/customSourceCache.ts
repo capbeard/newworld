@@ -100,3 +100,26 @@ export function isCustomSourceStale(
   if (typeof entry.lastRefreshedAt !== 'number' || entry.lastRefreshedAt <= 0) return true;
   return now - entry.lastRefreshedAt >= CUSTOM_SOURCE_STALE_MS;
 }
+
+/** Build a lookup map of all cached custom source apps (both iOS and Android) keyed by canonicalId. */
+export function buildCustomSourceAppMap(): Record<string, AppEntry> {
+  const cache = readCustomSourceCache();
+  const map: Record<string, AppEntry> = {};
+  for (const entry of Object.values(cache)) {
+    if (!entry || !Array.isArray(entry.apps)) continue;
+    for (const app of entry.apps) {
+      if (!app?.canonicalId) continue;
+      const existing = map[app.canonicalId];
+      if (!existing) {
+        map[app.canonicalId] = app;
+        continue;
+      }
+      const prevTime = Date.parse(existing.versionDate || existing.updatedAt || '');
+      const nextTime = Date.parse(app.versionDate || app.updatedAt || '');
+      if (Number.isFinite(nextTime) && (!Number.isFinite(prevTime) || nextTime > prevTime)) {
+        map[app.canonicalId] = app;
+      }
+    }
+  }
+  return map;
+}

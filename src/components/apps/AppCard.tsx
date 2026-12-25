@@ -9,7 +9,7 @@ import {
   Pin,
   ShieldCheck
 } from 'lucide-react';
-import { deriveGitHubRepoUrl, fetchReleaseNotesForItem } from '@/lib/data';
+import { deriveGitHubRepoUrl, fetchReleaseNotesWithStatus } from '@/lib/data';
 import {
   extractGitHubRepoKey,
   fetchGitHubHistoryReleases,
@@ -136,7 +136,11 @@ export default function AppCard({
   const [expanded, setExpanded] = useState(initialExpanded);
   const [hasOpened, setHasOpened] = useState(initialExpanded);
   const [lazyNotes, setLazyNotes] = useState<string | undefined>(undefined);
-  const [loadingNotes, setLoadingNotes] = useState(false);
+  const [notesStatus, setNotesStatus] = useState<'idle' | 'loading' | 'success' | 'empty' | 'error'>(() =>
+    liveReleaseNotes || app.releaseNotes ? 'success' : 'idle'
+  );
+  const [notesErrorMsg, setNotesErrorMsg] = useState<string>('更新说明加载失败');
+  const [notesRetryCount, setNotesRetryCount] = useState(0);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [historyLoading, setHistoryLoading] = useState(false);
   const [historyError, setHistoryError] = useState<string | null>(null);
@@ -188,45 +192,110 @@ export default function AppCard({
     };
   }, []);
 
-  const resolvedNotes = liveReleaseNotes || app.releaseNotes || lazyNotes;
+  const expandInspectRef = useRef(onExpandInspect);
+  useEffect(() => {
+    expandInspectRef.current = onExpandInspect;
+  }, [onExpandInspect]);
+
+  const primary = app.channels[0];
+  const rawPrimaryUrl = sanitizeSourceUrl(primary?.url);
+  const rawReleaseUrl = sanitizeSourceUrl(primary?.releaseUrl);
+  const resolvedRepoUrl =
+    sanitizeHttpsUrl(app.repoUrl) ||
+    deriveGitHubRepoUrl(rawReleaseUrl || rawPrimaryUrl);
+  const stableRepoKey =
+    app.platform === 'ios' || app.platform === 'android'
+      ? extractGitHubRepoKey(resolvedRepoUrl)
+      : null;
+
+  const inlineNotes = liveReleaseNotes || app.releaseNotes;
+  const resolvedNotes = inlineNotes || lazyNotes;
+  const hasInlineNotes = Boolean(inlineNotes && inlineNotes.trim());
 
   useEffect(() => {
     if (!expanded) return;
-    if (onExpandInspect && !expandInspectCalledRef.current) {
+    if (expandInspectRef.current && !expandInspectCalledRef.current) {
       expandInspectCalledRef.current = true;
-      onExpandInspect();
+      expandInspectRef.current();
     }
-    if (resolvedNotes) return;
-    if (app.platform !== 'ios' && app.platform !== 'android') return;
+    if (hasInlineNotes) {
+      setNotesStatus('success');
+      return;
+    }
+    if (lazyNotes) {
+      setNotesStatus('success');
+      return;
+    }
+
     let active = true;
-    if (app.hasReleaseNotes) {
-      setLoadingNotes(true);
-      void fetchReleaseNotesForItem(app.platform, app.canonicalId)
-        .then((text) => {
-          if (active && text) setLazyNotes(text);
-        })
-        .finally(() => {
-          if (active) setLoadingNotes(false);
-        });
-    } else if (showDownloadedBanner) {
-      const repoKey = extractGitHubRepoKey(app.repoUrl || app.channels[0]?.releaseUrl || app.channels[0]?.url);
-      if (repoKey) {
-        setLoadingNotes(true);
-        void fetchLatestGitHubReleaseBody(repoKey)
-          .then((text) => {
-            if (active && text) setLazyNotes(text);
-          })
-          .finally(() => {
-            if (active) setLoadingNotes(false);
-          });
+    const bypass = notesRetryCount > 0;
+    const runFetch = async () => {
+      if (app.platform !== 'ios' && app.platform !== 'android') {
+        if (active) setNotesStatus('empty');
+        return;
       }
-    }
+
+      if (app.hasReleaseNotes) {
+        setNotesStatus('loading');
+        setNotesErrorMsg('更新说明加载失败');
+        const idxRes = await fetchReleaseNotesWithStatus(app.platform, app.canonicalId);
+        if (!active) return;
+        if (idxRes.status === 'success') {
+          setLazyNotes(idxRes.text);
+          setNotesStatus('success');
+          return;
+        }
+        if (stableRepoKey) {
+          const ghRes = await fetchLatestGitHubReleaseBody(stableRepoKey, { bypassCache: bypass });
+          if (!active) return;
+          if (ghRes.status === 'success') {
+            setLazyNotes(ghRes.text);
+            setNotesStatus('success');
+            return;
+          }
+          if (ghRes.status === 'empty') {
+            setNotesStatus('empty');
+            return;
+          }
+          setNotesErrorMsg(ghRes.message);
+          setNotesStatus('error');
+          return;
+        }
+        if (idxRes.status === 'empty') {
+          setNotesStatus('empty');
+        } else {
+          setNotesErrorMsg(idxRes.message);
+          setNotesStatus('error');
+        }
+        return;
+      }
+
+      if (stableRepoKey) {
+        setNotesStatus('loading');
+        setNotesErrorMsg('更新说明加载失败');
+        const ghRes = await fetchLatestGitHubReleaseBody(stableRepoKey, { bypassCache: bypass });
+        if (!active) return;
+        if (ghRes.status === 'success') {
+          setLazyNotes(ghRes.text);
+          setNotesStatus('success');
+        } else if (ghRes.status === 'empty') {
+          setNotesStatus('empty');
+        } else {
+          setNotesErrorMsg(ghRes.message);
+          setNotesStatus('error');
+        }
+        return;
+      }
+
+      setNotesStatus('empty');
+    };
+
+    void runFetch();
     return () => {
       active = false;
     };
-  }, [expanded, resolvedNotes, app.hasReleaseNotes, app.platform, app.canonicalId, app.repoUrl, app.channels, onExpandInspect, showDownloadedBanner]);
+  }, [expanded, hasInlineNotes, lazyNotes, app.hasReleaseNotes, app.platform, app.canonicalId, stableRepoKey, notesRetryCount]);
 
-  const primary = app.channels[0];
   const catMeta = APP_CATEGORY_META[app.category] || APP_CATEGORY_META.other;
   const safeIcon =
     isPolarisSelf && isGitHubAvatarUrl(app.iconUrl)
@@ -235,12 +304,6 @@ export default function AppCard({
         : '/icons/icon-192.png?v=21'
       : sanitizeAvatarSrc(app.iconUrl);
   const showIcon = Boolean(safeIcon && !iconFailed);
-
-  const rawPrimaryUrl = sanitizeSourceUrl(primary?.url);
-  const rawReleaseUrl = sanitizeSourceUrl(primary?.releaseUrl);
-  const resolvedRepoUrl =
-    sanitizeHttpsUrl(app.repoUrl) ||
-    deriveGitHubRepoUrl(rawReleaseUrl || rawPrimaryUrl);
 
   const actionBaseUrl = rawPrimaryUrl || rawReleaseUrl;
   const mirroredAction = actionBaseUrl
@@ -253,7 +316,10 @@ export default function AppCard({
     Boolean(rawPrimaryUrl && /\.ipa($|\?)/i.test(rawPrimaryUrl));
   const isAndroidApk =
     app.platform === 'android' &&
-    Boolean(rawPrimaryUrl && /\.apk($|\?)/i.test(rawPrimaryUrl));
+    Boolean(
+      rawPrimaryUrl &&
+        (/\.apk(?:$|\?|#)/i.test(rawPrimaryUrl) || primary?.action === 'apk')
+    );
   const isDirectPackage = isIosIpa || isAndroidApk;
 
   // Android without .apk direct link must show 「发布页」, never 「下载」
@@ -887,11 +953,34 @@ export default function AppCard({
               <div className="font-semibold" style={{ color: 'var(--polaris-text)' }}>
                 更新说明
               </div>
-              {loadingNotes ? (
+              {notesStatus === 'loading' ? (
                 <div className="space-y-1.5 py-1 animate-pulse">
                   <div className="h-3 w-4/5 rounded" style={{ backgroundColor: 'var(--polaris-surface)' }} />
                   <div className="h-3 w-3/5 rounded" style={{ backgroundColor: 'var(--polaris-surface)' }} />
                 </div>
+              ) : notesStatus === 'error' ? (
+                <div className="flex items-center justify-between gap-2 py-0.5 text-[11px]">
+                  <span style={{ color: 'var(--polaris-muted)' }}>{notesErrorMsg}</span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setNotesRetryCount((c) => c + 1);
+                    }}
+                    className="shrink-0 px-2.5 py-0.5 rounded-full border font-medium transition-opacity hover:opacity-85"
+                    style={{
+                      backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
+                      borderColor: 'var(--polaris-border)',
+                      color: 'var(--polaris-text)'
+                    }}
+                  >
+                    重试
+                  </button>
+                </div>
+              ) : notesStatus === 'empty' || !resolvedNotes?.trim() ? (
+                <p className="text-[11px]" style={{ color: 'var(--polaris-muted)' }}>
+                  该版本暂无更新说明
+                </p>
               ) : (
                 <ReleaseNotesView text={resolvedNotes} />
               )}
