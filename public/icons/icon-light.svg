@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bgGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1024">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#F7F8FA" />
+      <stop offset="100%" stop-color="#EFEFF4" />
+    </linearGradient>
+    <linearGradient id="arcGrad" gradientUnits="userSpaceOnUse" x1="188" y1="188" x2="836" y2="836">
+      <stop offset="0%" stop-color="#171B26" />
+      <stop offset="100%" stop-color="#0D1017" />
+    </linearGradient>
+    <linearGradient id="starLight" gradientUnits="userSpaceOnUse" x1="276" y1="276" x2="748" y2="748">
+      <stop offset="0%" stop-color="#3A4357" />
+      <stop offset="100%" stop-color="#232938" />
+    </linearGradient>
+    <linearGradient id="starDark" gradientUnits="userSpaceOnUse" x1="276" y1="276" x2="748" y2="748">
+      <stop offset="0%" stop-color="#121620" />
+      <stop offset="100%" stop-color="#090B10" />
+    </linearGradient>
+    <radialGradient id="dotGrad" cx="35%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFD873" />
+      <stop offset="58%" stop-color="#F0B437" />
+      <stop offset="100%" stop-color="#D6941B" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bgGrad)" />
+
+  <g>
+    <path
+      d="M 823.45 422.69 A 324 324 0 1 1 601.31 200.55"
+      fill="none"
+      stroke="url(#arcGrad)"
+      stroke-width="46"
+      stroke-linecap="round"
+    />
+
+    <circle cx="698.68" cy="325.32" r="38" fill="url(#dotGrad)" />
+
+    <polygon
+      points="512,276 558.67,465.33 748,512 558.67,558.67 512,748 465.33,558.67 276,512 465.33,465.33"
+      fill="#1D2230"
+    />
+    <polygon points="512,512 465.33,465.33 512,276" fill="url(#starLight)" />
+    <polygon points="512,512 558.67,465.33 748,512" fill="url(#starLight)" />
+    <polygon points="512,512 465.33,558.67 512,748" fill="url(#starLight)" />
+    <polygon points="512,512 276,512 465.33,465.33" fill="url(#starLight)" />
+
+    <polygon points="512,512 512,276 558.67,465.33" fill="url(#starDark)" />
+    <polygon points="512,512 748,512 558.67,558.67" fill="url(#starDark)" />
+    <polygon points="512,512 512,748 558.67,558.67" fill="url(#starDark)" />
+    <polygon points="512,512 465.33,558.67 276,512" fill="url(#starDark)" />
+  </g>
+</svg>

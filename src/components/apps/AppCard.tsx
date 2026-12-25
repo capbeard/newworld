@@ -304,8 +304,8 @@ export default function AppCard({
   const safeIcon =
     isPolarisSelf && isGitHubAvatarUrl(app.iconUrl)
       ? isLightTheme
-        ? '/icons/icon-light-192.png?v=21'
-        : '/icons/icon-192.png?v=21'
+        ? '/icons/icon-light-192.png?v=22'
+        : '/icons/icon-192.png?v=22'
       : sanitizeAvatarSrc(app.iconUrl);
   const showIcon = Boolean(safeIcon && !iconFailed);
 

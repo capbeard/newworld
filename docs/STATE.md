@@ -53,6 +53,7 @@
      - `scripts/pipeline/sync-ios.mjs`：`repoTargets` 按小写去重，有 `GITHUB_TOKEN` 时取消 160 上限全量补星标，单批偶发失败兜底保留旧 `ios.json` 已有星标，防止 `SideStore/SideStore` 等应用星标缺失或被清空。
      - 分体液态玻璃底栏 & 21–22px Apple Hierarchical 双层透叠定制图标：左侧 3 栏胶囊 Dock（叠层应用栈、圆润饱满 SF 书签、精密三滑块）+ 右侧等高 `54px` 独立正圆形液态玻璃搜索按钮（SF 黄金比例放大镜），点击带 `selection` 触觉；`/` 与 `Cmd+K`/`Ctrl+K` 直开浮层。
      - 同页 `GlobalSearchModal` 全站四维聚合搜索浮层：经 `ModalPortal` + `flushSync` 同步唤起并自动聚焦输入框（防 iOS 自动放大且弹出系统键盘）；按「收藏 / 已订自定义源 / 精选库 / GitHub 公开仓库」分组复用 `AppCard` 渲染；移除「精选库 / 自定义源 / 收藏」顶部各自冗余搜索框（保留 `+ 添加源` 表单内「粘贴源地址 / 搜 GitHub 开源源」及外部 `importRepo` 展示）。
+  7. **A+ 极简光学切面图标全量升级**：`public/icons/` 写入 4 份满铺无圆角权威 SVG（`icon.svg` / `icon-maskable.svg` / `icon-light.svg` / `icon-tinted.svg`），含单道雷达缺口弧线（58° 扫描缺口）、暖金锁相光点与 8 切面光学立体北极星（托底层防亚像素接缝）；新增 `scripts/generate-icons.mjs`（复用内置 `sharp`）全量导出 13 张无 Alpha 纯 RGB PNG（Web/PWA 9 张 + 根 `public/apple-touch-icon.png` + iOS 18 `AppIcon-Light/Dark/Tinted.png`）；图标缓存版本统一由 `?v=21` 升至 `?v=22`（`sw.js` `CACHE_NAME` 升至 `polaris-cache-v3`）。
 - **下一步**：推送 `main` 确认 `Workers Builds: polaris` 绿灯后，按需打 tag `ipa-v0.4.2` 出包。自定义域名 `fnhubx.com` 留待定版后绑定。
 - **低优备忘与明确不做**：
   1. **可选极客扩展（低优）**：视需要评估将 GitHub 搜索收藏项纳入本地通知检查；在「备份与恢复」中提供次级「导出为 AltSource JSON」。

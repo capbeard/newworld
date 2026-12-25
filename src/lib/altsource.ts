@@ -242,7 +242,7 @@ function parseAltStoreApps(
       detectedPlatform === 'ios' &&
       isPolarisSelfApp({ bundleId, canonicalId, name, author }) &&
       isGitHubAvatarUrl(rawIconUrl)
-        ? '/icons/icon-192.png?v=21'
+        ? '/icons/icon-192.png?v=22'
         : rawIconUrl;
 
     parsed.push({
@@ -346,7 +346,7 @@ function parseNewWorldApps(
     const bundleId = typeof obj.bundleId === 'string' ? obj.bundleId : undefined;
     const resolvedIconUrl =
       isPolarisSelfApp({ bundleId, canonicalId, name, author }) && isGitHubAvatarUrl(rawIconUrl)
-        ? '/icons/icon-192.png?v=21'
+        ? '/icons/icon-192.png?v=22'
         : rawIconUrl;
 
     parsed.push({

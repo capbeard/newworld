@@ -519,7 +519,7 @@ export default function AppsHub() {
       >
         <div className="shrink-0 flex items-center gap-2 min-w-0">
           <img
-            src={resolvedTheme === 'light' ? '/icons/icon-light-192.png?v=21' : '/icons/icon-192.png?v=21'}
+            src={resolvedTheme === 'light' ? '/icons/icon-light-192.png?v=22' : '/icons/icon-192.png?v=22'}
             alt="Polaris"
             width={24}
             height={24}

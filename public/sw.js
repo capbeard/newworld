@@ -1,17 +1,17 @@
-const CACHE_NAME = 'polaris-cache-v2';
+const CACHE_NAME = 'polaris-cache-v3';
 const IMG_CACHE_NAME = 'polaris-img-v1';
 const MAX_IMG_ENTRIES = 120;
 const APP_SHELL = [
   '/',
   '/favorites',
   '/settings',
-  '/manifest.webmanifest?v=21',
-  '/icons/favicon-32.png?v=21',
-  '/icons/icon-192.png?v=21',
-  '/icons/apple-touch-icon.png?v=21',
-  '/icons/favicon-light-32.png?v=21',
-  '/icons/icon-light-192.png?v=21',
-  '/icons/icon-light-180.png?v=21',
+  '/manifest.webmanifest?v=22',
+  '/icons/favicon-32.png?v=22',
+  '/icons/icon-192.png?v=22',
+  '/icons/apple-touch-icon.png?v=22',
+  '/icons/favicon-light-32.png?v=22',
+  '/icons/icon-light-192.png?v=22',
+  '/icons/icon-light-180.png?v=22',
   '/data/config/site.json',
   '/data/apps/ios-index.json',
   '/data/apps/android-index.json'

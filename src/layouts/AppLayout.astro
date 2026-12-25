@@ -15,7 +15,7 @@ const {
   title = 'Polaris — 开源应用与侧载雷达',
   description = 'Polaris — 开源应用与侧载雷达（Open-source app & sideload radar.）。收录高星开源应用直链、支持多款签名工具与自定义 JSON 源，零后端实时追更。',
   activeTab,
-  ogImage = '/icons/icon-512.png?v=21'
+  ogImage = '/icons/icon-512.png?v=22'
 } = Astro.props;
 
 const siteBase = Astro.site || new URL('https://polaris.finn199502.workers.dev');
@@ -46,11 +46,11 @@ const navItems = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#090b10" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=21" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=21" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=21" />
-    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/icons/apple-touch-icon.png?v=21" />
-    <link rel="manifest" href="/manifest.webmanifest?v=21" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=22" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=22" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=22" />
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/icons/apple-touch-icon.png?v=22" />
+    <link rel="manifest" href="/manifest.webmanifest?v=22" />
     <link rel="canonical" href={canonicalUrl} />
 
     <meta property="og:type" content="website" />
@@ -132,9 +132,9 @@ const navItems = [
             var sizes = el.getAttribute('sizes');
             var rel = el.getAttribute('rel') || '';
             if (resolved === 'light') {
-              el.setAttribute('href', sizes === '32x32' ? '/icons/favicon-light-32.png?v=21' : rel.indexOf('apple-touch-icon') === 0 ? '/icons/icon-light-180.png?v=21' : '/icons/icon-light-192.png?v=21');
+              el.setAttribute('href', sizes === '32x32' ? '/icons/favicon-light-32.png?v=22' : rel.indexOf('apple-touch-icon') === 0 ? '/icons/icon-light-180.png?v=22' : '/icons/icon-light-192.png?v=22');
             } else {
-              el.setAttribute('href', sizes === '32x32' ? '/icons/favicon-32.png?v=21' : rel.indexOf('apple-touch-icon') === 0 ? '/icons/apple-touch-icon.png?v=21' : '/icons/icon-192.png?v=21');
+              el.setAttribute('href', sizes === '32x32' ? '/icons/favicon-32.png?v=22' : rel.indexOf('apple-touch-icon') === 0 ? '/icons/apple-touch-icon.png?v=22' : '/icons/icon-192.png?v=22');
             }
           });
         } catch (e) {
@@ -408,15 +408,15 @@ const navItems = [
               var sizes = el.getAttribute('sizes');
               var rel = el.getAttribute('rel') || '';
               if (resolved === 'light') {
-                el.setAttribute('href', sizes === '32x32' ? '/icons/favicon-light-32.png?v=21' : rel.indexOf('apple-touch-icon') === 0 ? '/icons/icon-light-180.png?v=21' : '/icons/icon-light-192.png?v=21');
+                el.setAttribute('href', sizes === '32x32' ? '/icons/favicon-light-32.png?v=22' : rel.indexOf('apple-touch-icon') === 0 ? '/icons/icon-light-180.png?v=22' : '/icons/icon-light-192.png?v=22');
               } else {
                 el.setAttribute(
                   'href',
                   sizes === '32x32'
-                    ? '/icons/favicon-32.png?v=21'
+                    ? '/icons/favicon-32.png?v=22'
                     : rel.indexOf('apple-touch-icon') === 0
-                      ? '/icons/apple-touch-icon.png?v=21'
-                      : '/icons/icon-192.png?v=21'
+                      ? '/icons/apple-touch-icon.png?v=22'
+                      : '/icons/icon-192.png?v=22'
                 );
               }
             });

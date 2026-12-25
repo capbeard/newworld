@@ -1448,8 +1448,8 @@ export default function CustomSourcesPanel({
                         isPolarisSelfApp(previewApp) && isGitHubAvatarUrl(previewApp.iconUrl)
                           ? typeof document !== 'undefined' &&
                             document.documentElement.getAttribute('data-theme') === 'light'
-                            ? '/icons/icon-light-192.png?v=21'
-                            : '/icons/icon-192.png?v=21'
+                            ? '/icons/icon-light-192.png?v=22'
+                            : '/icons/icon-192.png?v=22'
                           : previewApp.iconUrl;
                       return (
                         <div
