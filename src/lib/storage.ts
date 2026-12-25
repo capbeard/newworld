@@ -356,27 +356,82 @@ function isNonCustomPlatformId(canonicalId: string): string | null {
   return stripped;
 }
 
+export function extractNormalizedRepoKey(
+  canonicalId?: string,
+  repoUrl?: string,
+  url?: string
+): string | null {
+  if (canonicalId) {
+    const ghIdMatch = canonicalId.match(
+      /^(?:ios|android|docker):gh:([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)$/i
+    );
+    if (ghIdMatch) return ghIdMatch[1].replace(/\.git$/i, '').toLowerCase();
+  }
+  for (const raw of [repoUrl, url]) {
+    if (!raw || typeof raw !== 'string') continue;
+    const m = raw
+      .trim()
+      .match(/^https:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)(?:\/|$|\?|#)/i);
+    if (m && m[1] && m[2]) {
+      const owner = m[1].toLowerCase();
+      const repo = m[2].replace(/\.git$/i, '').toLowerCase();
+      if (repo !== 'search' && owner !== 'topics') {
+        return `${owner}/${repo}`;
+      }
+    }
+  }
+  return null;
+}
+
 export interface FavoriteMatchCandidate {
   type: FavoriteType;
   id?: string;
   canonicalId: string;
   title?: string;
   url?: string;
+  repoUrl?: string;
 }
 
 function matchesFavoriteItem(item: FavoriteRecord, candidate: FavoriteMatchCandidate): boolean {
-  if (item.canonicalId === candidate.canonicalId) return true;
-  if (candidate.id && item.type === candidate.type && item.id === candidate.id) return true;
+  const isGhIdA = /^(?:ios|android|docker):gh:/i.test(item.canonicalId);
+  const isGhIdB = /^(?:ios|android|docker):gh:/i.test(candidate.canonicalId);
+
+  if (
+    item.canonicalId === candidate.canonicalId ||
+    ((isGhIdA || isGhIdB) &&
+      item.canonicalId.toLowerCase() === candidate.canonicalId.toLowerCase())
+  ) {
+    return true;
+  }
+  if (
+    candidate.id &&
+    item.type === candidate.type &&
+    (item.id === candidate.id ||
+      ((isGhIdA || isGhIdB) && item.id.toLowerCase() === candidate.id.toLowerCase()))
+  ) {
+    return true;
+  }
   if (item.type !== candidate.type) return false;
 
   if (candidate.type === 'app') {
     const scopeA = getPlatformScope(item.canonicalId);
     const scopeB = getPlatformScope(candidate.canonicalId);
-    if (scopeA === scopeB) {
-      const idA = isNonCustomPlatformId(item.canonicalId);
-      const idB = isNonCustomPlatformId(candidate.canonicalId);
-      if (idA && idB && idA === idB) return true;
+    const idA = isNonCustomPlatformId(item.canonicalId);
+    const idB = isNonCustomPlatformId(candidate.canonicalId);
+    const repoA = extractNormalizedRepoKey(item.canonicalId, item.snapshot.repoUrl, item.snapshot.url);
+    const repoB = extractNormalizedRepoKey(candidate.canonicalId, candidate.repoUrl, candidate.url);
 
+    // Strict owner/repo matching for GitHub apps: NEVER fall back to fuzzy title matching!
+    if (repoA || repoB || isGhIdA || isGhIdB) {
+      if (scopeA === scopeB) {
+        if (repoA && repoB && repoA === repoB) return true;
+        if (idA && idB && idA === idB) return true;
+      }
+      return false;
+    }
+
+    if (scopeA === scopeB) {
+      if (idA && idB && idA === idB) return true;
       const titleA = normalizeAppTitleKey(item.snapshot.title);
       const titleB = normalizeAppTitleKey(candidate.title);
       if (titleA && titleB && titleA.length >= 2 && titleA === titleB) return true;
@@ -391,7 +446,7 @@ function matchesFavoriteItem(item: FavoriteRecord, candidate: FavoriteMatchCandi
 
 export function isAppFavorited(
   favorites: FavoriteRecord[],
-  app: { canonicalId: string; name: string; url?: string }
+  app: { canonicalId: string; name: string; url?: string; repoUrl?: string }
 ): boolean {
   return favorites.some((item) =>
     matchesFavoriteItem(item, {
@@ -399,14 +454,15 @@ export function isAppFavorited(
       id: app.canonicalId,
       canonicalId: app.canonicalId,
       title: app.name,
-      url: app.url
+      url: app.url,
+      repoUrl: app.repoUrl
     })
   );
 }
 
 export function findMatchingFavorite(
   favorites: FavoriteRecord[],
-  app: { canonicalId: string; name: string; url?: string }
+  app: { canonicalId: string; name: string; url?: string; repoUrl?: string }
 ): FavoriteRecord | undefined {
   return favorites.find((item) =>
     matchesFavoriteItem(item, {
@@ -414,7 +470,8 @@ export function findMatchingFavorite(
       id: app.canonicalId,
       canonicalId: app.canonicalId,
       title: app.name,
-      url: app.url
+      url: app.url,
+      repoUrl: app.repoUrl
     })
   );
 }
@@ -463,7 +520,8 @@ export function toggleFavorite(record: {
       id: record.id,
       canonicalId: canonical,
       title: record.snapshot.title,
-      url: record.snapshot.url
+      url: record.snapshot.url,
+      repoUrl: record.snapshot.repoUrl
     })
   );
   if (idx >= 0) {
@@ -515,7 +573,8 @@ export function recordDownloadFavorite(record: {
       id: record.id,
       canonicalId: canonical,
       title: record.snapshot.title,
-      url: record.snapshot.url
+      url: record.snapshot.url,
+      repoUrl: record.snapshot.repoUrl
     })
   );
   const existing = idx >= 0 ? current[idx] : undefined;

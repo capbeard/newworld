@@ -323,3 +323,10 @@
 - **收藏即追踪与高频主场重构**：砍掉「已下载」分组，收藏任意应用即记录 `trackedVersion` 纳入更新雷达，转签/下载/`标为已装` 自动推进并消红点；移除站内更新提示弹窗 `#polaris-update-popup`；顶部改为单行 `44px` 两格分段条（`全部 N` | `可更新 M`）+ 并排刷新按钮，支持可更新置顶、常用置顶（Pin）与点击版本对比条直看更新日志。
 - **自定义源跨源搜索与克制源生态**：常驻跨源搜索框（命中含折叠源并标注 `来自 XXX 源`）、多源筛选胶囊、主动点击「粘贴并添加」（严禁启动自动读剪贴板）；推荐公开源扩为 4 个官方/开源标杆源并标注「第三方公开源」，非 URL 关键词支持一键检索 `topic:altsource` GitHub 开源源。
 - **设置内联化与 iOS 18 原生微质感**：外观改为内联 `浅色 | 深色 | 系统`、新增内联默认首页 `应用 | 收藏`；移除通知行冗余「立即检查」按钮、新增可选「6 天重签提醒」；补齐公开 Telegram 交流反馈群与 GitHub Issues 入口，`capbeard` 仅克制展示于「关于 Polaris」与 `README.md`；补齐 `AppIcon-Tinted.png`（Any/Dark/Tinted 三版）、接入 `@capacitor/haptics` 轻触觉反馈，`ShareExtension` 同时支持导入 JSON 源与 GitHub 仓库。
+
+
+## 2026-12-25 (main · v0.4.0 出包前瘦身与 Bug 修复)
+
+- **三维纯数学排序与首屏减行**：移除 `宝藏精选` 排序选项与卡片 `精选` 微标，仅保留 `热度`（默认 `heatScore`）、`最近更新`、`高星` 三个正交纯数学维度；将排序收进 `共 N 款` 同行右侧轻量下拉按钮 `按热度 ⌄`（点击外部与 `Esc` 关闭，不被父级裁剪），首页第一张卡片上方严格控制在 4 层以内。
+- **管线稳定版过滤**：`fetchGitHubLatestReleaseOnly` 拉取 `per_page=10`，优先选取 `prerelease === false` 且 tag/name 不含 `nightly / dev / canary / snapshot / continuous / daily / master-build / ci-build / alpha / beta / rc` 的正式版；仅在仓库从未发布正式版时回退至最新预发布版，避免日构包刷屏「最近更新」。
+- **GitHub 收藏唯一键匹配**：`githubHitToAppEntry` 将 `canonicalId` 规范为 lowercase `owner/repo`；`storage.ts` 中对任意含 GitHub 仓标识的应用禁用 `normalizeAppTitleKey` 模糊标题匹配，严格按 `owner/repo`（或精确非自定义 bundleId）判定是否已收藏，根治 `TwinDesk` 等同名异主仓库收藏状态碰撞。

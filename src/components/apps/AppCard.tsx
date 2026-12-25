@@ -63,7 +63,6 @@ interface Props {
   favorites: FavoriteRecord[];
   showCategoryBadge?: boolean;
   showPlatformBadge?: boolean;
-  showFeaturedBadge?: boolean;
   showPinButton?: boolean;
   sourceBadgeLabel?: string;
   liveReleaseNotes?: string;
@@ -122,7 +121,6 @@ export default function AppCard({
   favorites,
   showCategoryBadge = false,
   showPlatformBadge = false,
-  showFeaturedBadge = true,
   showPinButton = false,
   sourceBadgeLabel,
   liveReleaseNotes,
@@ -296,7 +294,12 @@ export default function AppCard({
     });
   };
 
-  const favLookup = { canonicalId: app.canonicalId, name: app.name, url: rawPrimaryUrl };
+  const favLookup = {
+    canonicalId: app.canonicalId,
+    name: app.name,
+    url: rawPrimaryUrl,
+    repoUrl: resolvedRepoUrl
+  };
   const isFav = isAppFavorited(favorites, favLookup);
   const favRecord = findMatchingFavorite(favorites, favLookup);
   const rawVersion = app.latestVersion || primary?.version || '';
@@ -445,18 +448,6 @@ export default function AppCard({
                 >
                   <ShieldCheck size={10} />
                   <span>官方</span>
-                </span>
-              )}
-              {showFeaturedBadge && app.featured && (
-                <span
-                  className="px-1.5 py-0.5 rounded-full text-[10px] border font-medium"
-                  style={{
-                    backgroundColor: 'var(--polaris-gold-soft)',
-                    borderColor: 'var(--polaris-gold-border)',
-                    color: 'var(--polaris-amber)'
-                  }}
-                >
-                  精选
                 </span>
               )}
               {hasUpdate && (

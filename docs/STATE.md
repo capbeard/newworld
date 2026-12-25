@@ -26,8 +26,9 @@
   6. **最终补丁与出包规范（`f9c0e15` → `ea55fe7` + Release 修复）**：自定义源列表 PC 端补齐双列网格、搜索框一键清空按钮、设置页按使用频率重排为 3 组并补齐左侧图标对齐；全站 `AppCard` 操作栏统一单行布局（iOS 左侧 `[收藏][复制][下载]`、右侧实心分裂按钮 `[LCSign | ▾]`；安卓保留右侧 `[下载]`）；支持 Tailscale / 局域网 `http://` 自定义源（iOS 原生 `CapacitorHttp` + `NSAllowsArbitraryLoads=true` 直连，HTTPS 网页端给出明确 Mixed Content 引导）；补齐 Polaris 自身在自定义源中的图标回退与 `/apple-touch-icon.png` 静态资源；新用户默认主题改为 `system`（跟随系统）；新增 `src/lib/customSourceCache.ts`（30 分钟 SWR 缓存、单源与一键全部强刷、后台静默刷新失败不弹报错 Toast）；修复 `build-ipa.yml` 中 `gh release edit` 补充 `--draft=false --tag "${TAG_NAME}"` 并更新 v0.3.3 发版说明，避免重打 tag 后 Release 卡在草稿态。
 - **Polaris v0.4.0 变更摘要**：
   1. **搜 GitHub → 无限应用库闭环**：GitHub 公开搜索结果全部升级为一等 `AppCard`，支持一键收藏纳入 ETag 实时追更、展开按需解析 Latest Release 资产（`.ipa` / `.apk`，`arm64-v8a` 优先）、直接唤起 `[LCSign | ▾]` 分裂转签与 GHProxy 镜像直链；混排场景展示克制 `IPA` / `APK` 微标。
-  2. **排序引擎、宝藏精选、历史版本与停更预警**：管线新增隐藏 `heatScore`（累加最近 5 个 Release 对应平台安装包 `download_count`，卡片不显数字）；「高星热门」更名「精选库」，提供 `热度` / `高星` / `最近更新` / `宝藏精选` 切换；详情抽屉按需懒加载最近 5 个含安装包的「历史版本」；超过 180 天 / 1 年未发新版的项目在右侧时间位提示停更预警。
+  2. **排序引擎、历史版本与停更预警**：管线新增隐藏 `heatScore`（累加最近 5 个 Release 对应平台安装包 `download_count`，卡片不显数字）并优先选取正式稳定版（过滤 `nightly / beta / dev / canary` 日构）；「高星热门」更名「精选库」，移除「宝藏精选」与「精选」徽章，仅保留 `热度` / `最近更新` / `高星` 三维并收进 `共 N 款` 同行轻量下拉 `按热度 ⌄`；详情抽屉按需懒加载最近 5 个含安装包的「历史版本」；超过 180 天 / 1 年未发新版的项目在右侧时间位提示停更预警。
   3. **收藏页高频主场进化**：砍掉「已下载」分组，升级为「收藏即追踪」（收藏即记录 `trackedVersion`）；顶部重构为单行 2 格 `44px` 紧凑分段条（`全部 N` | `可更新 M`）+ 并排「检查更新」按钮；支持可更新自动置顶、常用置顶（Pin）、点击版本对比条直看更新日志。
   4. **自定义源升维**：常驻跨源搜索框（检索全部已订阅源含折叠源并标注 `来自 XXX 源`）、多源筛选胶囊、主动点击「粘贴并添加」（绝不自动读剪贴板）、推荐公开源扩展至 4 个官方/开源标杆源并标「第三方公开源」，非 URL 关键词支持一键检索 GitHub 开源源（`topic:altsource`）。
   5. **设置页精简与 iOS 18 原生微质感**：外观改为内联 `浅色 | 深色 | 系统` 三格分段控件，新增内联「默认首页：`应用 | 收藏`」；移除「本地更新通知」冗余「立即检查」按钮、新增可选「6 天重签提醒」开关；补齐公开 Telegram 交流反馈群与 GitHub Issues 入口；移除站内更新提示弹窗（`#polaris-update-popup`）；配齐 `Any / Dark / Tinted` 三版北极星图标、接入 `@capacitor/haptics` 轻触觉反馈，`ShareExtension` 同时支持导入 JSON 源与 GitHub 仓库。
-- **下一步**：确认 `Workers Builds: polaris` 绿灯与线上 `v0.4.0` 响应，待站长线上验收通过后再打 `ipa-v0.4.0` tag 出包。
+- **出包前瘦身与 Bug 修复**：GitHub 仓库收藏严格按小写 `owner/repo` 精确匹配，修复同名仓库（如 `TwinDesk`）收藏状态碰撞问题；首页去除独立排序行释放 ~40px 首屏空间。
+- **下一步**：推送 `main` 确认 `Workers Builds: polaris` 绿灯后，打 annotated tag `ipa-v0.4.0` 触发 macOS 正式出包。

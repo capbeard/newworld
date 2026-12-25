@@ -251,7 +251,7 @@ export function githubHitToAppEntry(
   const updatedAt = hit.releasePublishedAt || hit.updatedAt;
 
   return {
-    canonicalId: `${effectivePlatform}:gh:${hit.fullName}`,
+    canonicalId: `${effectivePlatform}:gh:${hit.fullName.toLowerCase()}`,
     platform: effectivePlatform,
     name: hit.name,
     ...(owner ? { author: owner, iconUrl: `https://github.com/${owner}.png?size=80` } : {}),

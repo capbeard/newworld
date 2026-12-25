@@ -1,5 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Check,
   ChevronDown,
   ChevronUp,
   ExternalLink,
@@ -54,7 +55,13 @@ import AppCard from './apps/AppCard';
 const CustomSourcesPanel = lazy(() => import('./apps/CustomSourcesPanel'));
 
 type AppsTab = 'trending' | 'sources';
-type CatalogSort = 'heat' | 'stars' | 'updated' | 'featured';
+type CatalogSort = 'heat' | 'updated' | 'stars';
+
+const SORT_OPTIONS: Array<{ id: CatalogSort; label: string; triggerLabel: string }> = [
+  { id: 'heat', label: '热度', triggerLabel: '按热度' },
+  { id: 'updated', label: '最近更新', triggerLabel: '按更新' },
+  { id: 'stars', label: '高星', triggerLabel: '按高星' }
+];
 
 const APPS_PAGE_SIZE = 20;
 
@@ -76,6 +83,8 @@ export default function AppsHub() {
   }, []);
   const [selectedCategory, setSelectedCategory] = useState<'all' | AppCategory>('all');
   const [catalogSort, setCatalogSort] = useState<CatalogSort>('heat');
+  const [sortMenuOpen, setSortMenuOpen] = useState(false);
+  const sortMenuRef = useRef<HTMLDivElement | null>(null);
   const [visibleCount, setVisibleCount] = useState<number>(APPS_PAGE_SIZE);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const [favoritesList, setFavoritesList] = useState<FavoriteRecord[]>([]);
@@ -358,20 +367,32 @@ export default function AppsHub() {
   }, [apps, focusedAppId]);
 
   const trendingApps = useMemo(() => {
-    let base = apps;
-    if (catalogSort === 'featured') {
-      base = sortAppsByHeat(apps.filter((a) => a.featured));
-    } else if (catalogSort === 'stars') {
-      base = sortAppsByTrending(apps);
-    } else if (catalogSort === 'updated') {
-      base = sortAppsByUpdatedAt(apps);
-    } else {
-      base = sortAppsByHeat(apps);
-    }
+    const base =
+      catalogSort === 'stars'
+        ? sortAppsByTrending(apps)
+        : catalogSort === 'updated'
+          ? sortAppsByUpdatedAt(apps)
+          : sortAppsByHeat(apps);
     const sorted = base.filter(matchesCategoryAndSearch);
     if (!focusedApp) return sorted;
     return [focusedApp, ...sorted.filter((a) => a.canonicalId !== focusedApp.canonicalId)];
   }, [apps, catalogSort, matchesCategoryAndSearch, focusedApp]);
+
+  useEffect(() => {
+    if (!sortMenuOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (sortMenuRef.current && !sortMenuRef.current.contains(e.target as Node)) {
+        setSortMenuOpen(false);
+      }
+    };
+    const onEsc = () => setSortMenuOpen(false);
+    document.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('polaris:escape', onEsc);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('polaris:escape', onEsc);
+    };
+  }, [sortMenuOpen]);
 
   useEffect(() => {
     setVisibleCount(APPS_PAGE_SIZE);
@@ -709,7 +730,6 @@ export default function AppsHub() {
                       siteConfig={siteConfig}
                       favorites={favoritesList}
                       showCategoryBadge={false}
-                      showFeaturedBadge={false}
                       showPlatformBadge={hasMixedGhPlatforms || Boolean(hit.hasIpa && hit.hasApk)}
                       isPopping={popId === hitApp.canonicalId}
                       onExpandInspect={hit.inspected ? undefined : () => handleInspectGhHit(hit)}
@@ -841,15 +861,79 @@ export default function AppsHub() {
         </div>
       )}
 
-      {/* Tab 1: 精选库 */}
+      {/* Tab 1: 精选库（单行统计 + 内联排序下拉 + 平台切换，首屏卡片上方严格 <= 4 层） */}
       {!loading && !error && activeTab === 'trending' && (
         <div className="space-y-2.5">
-          <div className="space-y-1.5 text-xs" style={{ color: 'var(--polaris-muted)' }}>
-            <div className="flex items-center justify-between gap-2">
-              <span className="polaris-num min-w-0 truncate">
-                共 {trendingApps.length} 款
-                {catalogUpdatedAt ? ` · ${formatRelativeTime(catalogUpdatedAt)}同步` : ''}
-              </span>
+          <div className="flex items-center justify-between gap-2 text-xs" style={{ color: 'var(--polaris-muted)' }}>
+            <span className="polaris-num min-w-0 truncate">
+              共 {trendingApps.length} 款
+              {catalogUpdatedAt ? ` · ${formatRelativeTime(catalogUpdatedAt)}同步` : ''}
+            </span>
+
+            <div className="shrink-0 flex items-center gap-1.5">
+              <div ref={sortMenuRef} className="relative">
+                <button
+                  type="button"
+                  aria-haspopup="menu"
+                  aria-expanded={sortMenuOpen}
+                  aria-label="切换排序方式"
+                  onClick={() => setSortMenuOpen((prev) => !prev)}
+                  className="inline-flex items-center gap-0.5 px-2 py-1 rounded-full border text-[11px] font-medium whitespace-nowrap transition-colors"
+                  style={{
+                    backgroundColor: sortMenuOpen ? 'var(--polaris-surface)' : 'var(--polaris-card)',
+                    borderColor: sortMenuOpen ? 'var(--polaris-gold-border)' : 'var(--polaris-border)',
+                    color: 'var(--polaris-text)'
+                  }}
+                >
+                  <span>{SORT_OPTIONS.find((o) => o.id === catalogSort)?.triggerLabel || '按热度'}</span>
+                  <ChevronDown
+                    size={11}
+                    className={`transition-transform duration-150 ${sortMenuOpen ? 'rotate-180' : ''}`}
+                    style={{ color: 'var(--polaris-muted)' }}
+                  />
+                </button>
+
+                {sortMenuOpen && (
+                  <div
+                    role="menu"
+                    aria-label="排序方式"
+                    className="absolute right-0 top-full mt-1.5 z-40 min-w-[116px] rounded-xl border p-1 shadow-lg polaris-glass"
+                    style={{ borderColor: 'var(--polaris-border)' }}
+                  >
+                    {SORT_OPTIONS.map((opt) => {
+                      const active = catalogSort === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          role="menuitemradio"
+                          aria-checked={active}
+                          onClick={() => {
+                            setSortMenuOpen(false);
+                            if (catalogSort === opt.id) return;
+                            triggerHaptic('selection');
+                            setCatalogSort(opt.id);
+                          }}
+                          className="w-full px-2.5 py-1.5 rounded-lg text-[11px] flex items-center justify-between gap-2 text-left transition-colors"
+                          style={
+                            active
+                              ? {
+                                  backgroundColor: 'var(--polaris-nav-active-bg)',
+                                  color: 'var(--polaris-text)',
+                                  fontWeight: 600
+                                }
+                              : { color: 'var(--polaris-muted)' }
+                          }
+                        >
+                          <span>{opt.label}</span>
+                          {active && <Check size={12} style={{ color: 'var(--polaris-gold)' }} />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
               <div
                 role="group"
                 aria-label="快速切换应用平台"
@@ -889,47 +973,6 @@ export default function AppsHub() {
                   );
                 })}
               </div>
-            </div>
-
-            <div className="flex items-center gap-1.5 overflow-x-auto polaris-scroll-hide">
-              {(
-                [
-                  { id: 'heat', label: '热度' },
-                  { id: 'stars', label: '高星' },
-                  { id: 'updated', label: '最近更新' },
-                  { id: 'featured', label: '宝藏精选' }
-                ] as const
-              ).map((opt) => {
-                const active = catalogSort === opt.id;
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => {
-                      if (catalogSort === opt.id) return;
-                      triggerHaptic('selection');
-                      setCatalogSort(opt.id);
-                    }}
-                    className="shrink-0 px-2.5 py-1 rounded-full border text-[11px] transition-colors"
-                    style={
-                      active
-                        ? {
-                            backgroundColor: 'var(--polaris-primary-bg)',
-                            borderColor: 'var(--polaris-primary-bg)',
-                            color: 'var(--polaris-primary-fg)',
-                            fontWeight: 600
-                          }
-                        : {
-                            backgroundColor: 'var(--polaris-card)',
-                            borderColor: 'var(--polaris-border)',
-                            color: 'var(--polaris-muted)'
-                          }
-                    }
-                  >
-                    {opt.label}
-                  </button>
-                );
-              })}
             </div>
           </div>
 

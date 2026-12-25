@@ -464,15 +464,35 @@ export function computeReleasesHeatScore(releases, wantedExt = '') {
   return total;
 }
 
+const AUTO_PRERELEASE_RE =
+  /(?:^|[-_.+/\s])(nightly|dev|canary|snapshot|continuous|daily|master-build|ci-build|alpha|beta|rc\d*)(?:$|[-_.+/\s\d])/i;
+
+export function isStableRelease(rel) {
+  if (!rel || typeof rel !== 'object' || rel.draft || rel.prerelease) return false;
+  const tag = String(rel.tag_name || '').trim();
+  const name = String(rel.name || '').trim();
+  if (tag && AUTO_PRERELEASE_RE.test(tag)) return false;
+  if (name && AUTO_PRERELEASE_RE.test(name)) return false;
+  return true;
+}
+
 export async function fetchGitHubLatestReleaseOnly(ownerRepo, wantedExt = '') {
   if (!ownerRepo) return null;
-  const listRaw = await fetchJsonSafe(`https://api.github.com/repos/${ownerRepo}/releases?per_page=5`);
+  const listRaw = await fetchJsonSafe(`https://api.github.com/repos/${ownerRepo}/releases?per_page=10`);
   let release = null;
   let heatScore;
   if (Array.isArray(listRaw) && listRaw.length > 0) {
     const valid = listRaw.filter((r) => r && typeof r === 'object' && !r.draft);
-    release = valid.find((r) => !r.prerelease) || valid[0] || null;
-    heatScore = computeReleasesHeatScore(valid, wantedExt);
+    heatScore = computeReleasesHeatScore(valid.slice(0, 5), wantedExt);
+    release = valid.find(isStableRelease) || null;
+    if (!release) {
+      const latestCandidate = await fetchJsonSafe(`https://api.github.com/repos/${ownerRepo}/releases/latest`);
+      if (isStableRelease(latestCandidate)) {
+        release = latestCandidate;
+      } else {
+        release = valid[0] || null;
+      }
+    }
   } else {
     release = await fetchJsonSafe(`https://api.github.com/repos/${ownerRepo}/releases/latest`);
   }
