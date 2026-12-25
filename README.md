@@ -18,8 +18,6 @@
 
 ---
 
----
-
 ## 界面预览
 
 <p align="center"><img src="docs/assets/preview.webp" alt="Polaris iOS Preview" width="820" /></p>
