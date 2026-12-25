@@ -8,6 +8,42 @@ const CONCURRENCY_LIMIT = 4;
 const REQUEST_TIMEOUT_MS = 6500;
 const GITHUB_TOKEN_INVALID_MSG = '本地 GitHub Token 已失效，请前往设置→进阶重新配置或清除';
 
+/**
+ * Strip HTML comments/tags (e.g. <details>, <summary>, <p>, <br>),
+ * decode common HTML entities, and collapse excessive blank lines.
+ */
+export function cleanReleaseNotesText(raw?: string): string {
+  if (typeof raw !== 'string') return '';
+  let text = raw.replace(/\r\n?/g, '\n');
+  text = text.replace(/<!--[\s\S]*?-->/g, '');
+  text = text.replace(/<br\s*\/?>/gi, '\n');
+  text = text.replace(/<\/(?:p|div|li|tr|h[1-6]|summary|details|ul|ol|blockquote|section|article)\s*>/gi, '\n');
+  text = text.replace(/<(?:p|div|li|tr|h[1-6]|summary|details|ul|ol|blockquote|section|article)\b[^>]*>/gi, '\n');
+  text = text.replace(/<\/?[a-zA-Z][a-zA-Z0-9-]*\b(?:\s+[^<>]*?)?\/?>/g, '');
+  text = text
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&#(\d+);/g, (_m, dec: string) => {
+      const code = Number.parseInt(dec, 10);
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : '';
+    })
+    .replace(/&#x([0-9a-fA-F]+);/g, (_m, hex: string) => {
+      const code = Number.parseInt(hex, 16);
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : '';
+    })
+    .replace(/&amp;/gi, '&');
+  text = text
+    .split('\n')
+    .map((line) => line.replace(/[ \t]+$/g, ''))
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  return text;
+}
+
 export interface LiveReleaseInfo {
   etag?: string;
   latestVersion?: string;
@@ -207,7 +243,7 @@ export async function fetchLatestGitHubReleaseBody(
       return { status: 'error', message: '更新说明加载失败' };
     }
     const data = (await res.json()) as { body?: string | null };
-    const trimmed = typeof data.body === 'string' ? data.body.trim().slice(0, 1200) : '';
+    const trimmed = typeof data.body === 'string' ? cleanReleaseNotesText(data.body).slice(0, 1200) : '';
     if (!trimmed) {
       const emptyRes: { status: 'empty' } = { status: 'empty' };
       bodyCache.set(normKey, { result: emptyRes, cachedAt: Date.now() });
@@ -398,9 +434,10 @@ async function fetchLatestWithEtag(
     const versionChanged = Boolean(
       latestVersion && cached?.latestVersion && latestVersion !== cached.latestVersion
     );
+    const cleanedBody = typeof data.body === 'string' ? cleanReleaseNotesText(data.body).slice(0, 1200) : '';
     const releaseBody =
-      typeof data.body === 'string' && data.body.trim()
-        ? data.body.trim().slice(0, 1200)
+      cleanedBody
+        ? cleanedBody
         : versionChanged
           ? undefined
           : cached?.releaseBody;

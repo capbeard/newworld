@@ -338,10 +338,13 @@ function parseSemverParts(version: string): number[] | null {
   return cleaned.split('.').map((n) => Number.parseInt(n, 10));
 }
 
-const PRERELEASE_MARKER_RE = /-(?:alpha|beta|rc|pre|dev|nightly|canary|snapshot)/i;
+const PRERELEASE_MARKER_RE =
+  /(?:^|[-_.\s+])(?:nightly|alpha|beta|rc|canary|dev|pre|snapshot)(?:[-_.\s]?\d*)?(?:$|[-_.\s+])|\d+(?:alpha|beta|rc)\d*/i;
 
-function hasPrereleaseMarker(version: string): boolean {
-  return PRERELEASE_MARKER_RE.test(version);
+/** Detect pre-release tags/versions such as nightly, alpha, beta, rc, canary, dev, pre, snapshot. */
+export function isPrereleaseVersion(version?: string): boolean {
+  if (!version || typeof version !== 'string') return false;
+  return PRERELEASE_MARKER_RE.test(version.trim());
 }
 
 /** Compare downloaded version against latest version for update badges. */
@@ -353,6 +356,11 @@ export function compareVersions(
   const l = latest?.trim();
   if (!d || !l) return 'unknown';
   if (d.replace(/^v/i, '') === l.replace(/^v/i, '')) return 'current';
+
+  const dPre = isPrereleaseVersion(d);
+  const lPre = isPrereleaseVersion(l);
+  // Do not prompt stable users to update to a pre-release build
+  if (!dPre && lPre) return 'current';
 
   const dParts = parseSemverParts(d);
   const lParts = parseSemverParts(l);
@@ -367,7 +375,7 @@ export function compareVersions(
     if (lv > dv) return 'update';
     if (lv < dv) return 'current';
   }
-  return hasPrereleaseMarker(d) && !hasPrereleaseMarker(l) ? 'update' : 'current';
+  return dPre && !lPre ? 'update' : 'current';
 }
 
 /**

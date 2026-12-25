@@ -873,7 +873,9 @@ export default function CustomSourcesPanel({
             <h3 className="text-sm font-semibold">软件源订阅</h3>
             <p className="text-xs" style={{ color: 'var(--polaris-muted)' }}>
               {customSources.length > 0
-                ? `已添加 ${customSources.length} 个源 · 点击${subCardOpen ? '收起' : '展开'}添加更多`
+                ? subCardOpen
+                  ? `已添加 ${customSources.length} 个源 · 收起添加面板`
+                  : `已添加 ${customSources.length} 个源 · 展开添加源`
                 : `勾选推荐公开源或粘贴自定义 JSON 源`}
             </p>
           </div>

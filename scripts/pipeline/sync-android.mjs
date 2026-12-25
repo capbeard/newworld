@@ -159,6 +159,15 @@ async function main() {
     });
   }
 
+  const prevCount = Array.isArray(existing?.items) ? existing.items.length : 0;
+  const nextCount = nextItems.length;
+  if (nextCount === 0 || (prevCount > 0 && nextCount < prevCount * 0.7)) {
+    console.error(
+      `[sync-android] safety gate aborted write: prev=${prevCount}, next=${nextCount} (empty or >30% drop)`
+    );
+    process.exit(1);
+  }
+
   await writeCatalogWithSplitNotes(targetPath, {
     version: 3,
     updatedAt: nowIso,

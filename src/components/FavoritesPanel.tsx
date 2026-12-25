@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ExternalLink, RefreshCw, Trash2 } from 'lucide-react';
+import { ExternalLink, Loader2, RefreshCw, Trash2 } from 'lucide-react';
 import { fetchAndParseAltSource } from '@/lib/altsource';
 import {
   buildCustomSourceAppMap,
@@ -575,14 +575,22 @@ export default function FavoritesPanel() {
                     }
                   >
                     <span>{seg.label}</span>
-                    <span
-                      className={`tabular-nums polaris-num font-semibold ${
-                        seg.count === 0 && !seg.highlightGold && !active ? 'opacity-50' : ''
-                      }`}
-                      style={{ color: countColor }}
-                    >
-                      {seg.count}
-                    </span>
+                    {seg.id === 'updatable' && checkingLive && seg.count === 0 ? (
+                      <Loader2
+                        size={11}
+                        className="animate-spin opacity-70"
+                        aria-label="正在检查更新"
+                      />
+                    ) : (
+                      <span
+                        className={`tabular-nums polaris-num font-semibold ${
+                          seg.count === 0 && !seg.highlightGold && !active ? 'opacity-50' : ''
+                        }`}
+                        style={{ color: countColor }}
+                      >
+                        {seg.count}
+                      </span>
+                    )}
                     {seg.highlightGold && (
                       <span
                         aria-hidden="true"
@@ -602,10 +610,13 @@ export default function FavoritesPanel() {
             <button
               type="button"
               aria-label="检查更新"
+              aria-busy={checkingLive}
               title={
-                liveCheckedAt
-                  ? `上次核对：${formatRelativeTime(new Date(liveCheckedAt).toISOString())}（点击立即检查）`
-                  : '检查更新（ETag 实时核对 GitHub）'
+                checkingLive
+                  ? '正在检查更新…'
+                  : liveCheckedAt
+                    ? `上次核对：${formatRelativeTime(new Date(liveCheckedAt).toISOString())}（点击立即检查）`
+                    : '检查更新（ETag 实时核对 GitHub）'
               }
               disabled={checkingLive}
               onClick={() => void runLiveCheck(true)}

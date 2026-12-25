@@ -31,6 +31,15 @@ function isSafeHttpsGitHubUrl(url) {
  */
 async function main() {
   const cfg = await readJsonSafe(path.join(PIPELINE_DIR, 'sources.config.json'));
+  const summariesZh = (await readJsonSafe(path.join(PIPELINE_DIR, 'ios-summaries-zh.json'), {})) || {};
+  const pickSummaryZh = (item, fallbackRaw) => {
+    const cid = typeof item?.canonicalId === 'string' ? item.canonicalId.trim() : '';
+    const bid = typeof item?.bundleId === 'string' ? item.bundleId.trim() : '';
+    const hit =
+      (cid && typeof summariesZh[cid] === 'string' ? summariesZh[cid].trim() : '') ||
+      (bid && typeof summariesZh[`ios:${bid}`] === 'string' ? summariesZh[`ios:${bid}`].trim() : '');
+    return hit || stripEmoji(fallbackRaw || '');
+  };
   const upstreamUrl = cfg?.iosUpstreamUrl;
   const altGalleryUrl = cfg?.iosExtraSources?.altGalleryUrl;
   const featuredRepoSet = new Set(
@@ -119,7 +128,7 @@ async function main() {
 
     const hit = byBundle.get(bid) || byBundle.get(cid) || byName.get(nameKey);
     const cleanName = stripEmoji(item.name || '');
-    const cleanSummary = stripEmoji(item.summary || '');
+    const cleanSummary = pickSummaryZh(item, item.summary || '');
     const normalizedCat = classifyAppCategoryNode(cleanName, cleanSummary, item.category);
 
     // Explicitly protect LCSign from ever being marked official automatically
@@ -186,7 +195,10 @@ async function main() {
         ? firstVer.size
         : undefined;
     const rawDesc = stripEmoji(String(app.subtitle || app.localizedDescription || '')).slice(0, 110);
-    const summary = rawDesc || `${rawName} 开源 iOS 应用（来自 GitHub Releases 公开直链）。`;
+    const canonicalId = `ios:${bid}`;
+    const summary =
+      pickSummaryZh({ canonicalId, bundleId: bid }, rawDesc) ||
+      `${rawName} 开源 iOS 应用（来自 GitHub Releases 公开直链）。`;
     const releaseNotes = cleanReleaseBody(firstVer.localizedDescription || app.versionDescription || '');
     const iconUrl = typeof app.iconURL === 'string' && app.iconURL.startsWith('https://')
       ? app.iconURL.trim()
@@ -197,7 +209,7 @@ async function main() {
     extraAdded += 1;
 
     mergedItems.push({
-      canonicalId: `ios:${bid}`,
+      canonicalId,
       platform: 'ios',
       name: rawName,
       bundleId: bid,
@@ -359,8 +371,20 @@ async function main() {
     alignVersionWithDownloadUrl(rest);
     if (rest.latestVersion !== beforeVer) alignedCount += 1;
 
+    const nextSummary = pickSummaryZh(rest, rest.summary || '');
+    if (nextSummary) rest.summary = nextSummary;
+
     if (rest.releaseNotes) notesEnriched += 1;
     finalItems.push(rest);
+  }
+
+  const prevCount = localIos.items.length;
+  const nextCount = finalItems.length;
+  if (nextCount === 0 || (prevCount > 0 && nextCount < prevCount * 0.7)) {
+    console.error(
+      `[sync-ios] safety gate aborted write: prev=${prevCount}, next=${nextCount} (empty or >30% drop)`
+    );
+    process.exit(1);
   }
 
   await writeCatalogWithSplitNotes(iosPath, {

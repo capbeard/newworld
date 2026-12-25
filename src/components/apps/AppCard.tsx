@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { deriveGitHubRepoUrl, fetchReleaseNotesWithStatus } from '@/lib/data';
 import {
+  cleanReleaseNotesText,
   extractGitHubRepoKey,
   fetchGitHubHistoryReleases,
   fetchLatestGitHubReleaseBody,
@@ -26,7 +27,7 @@ import {
   recordSignerLaunchAndScheduleResignReminder,
   triggerHaptic
 } from '@/lib/native';
-import { applyMirrorUrl, compareVersions, isVersionUpdatePending } from '@/lib/mirror';
+import { applyMirrorUrl, compareVersions, isPrereleaseVersion, isVersionUpdatePending } from '@/lib/mirror';
 import {
   STORAGE_CHANGE_EVENT,
   buildAppFavoriteSnapshot,
@@ -553,7 +554,7 @@ export default function AppCard({
               </div>
             )}
 
-            <p className="text-xs leading-relaxed pt-0.5" style={{ color: 'var(--polaris-muted)' }}>
+            <p className="text-xs leading-relaxed pt-0.5 line-clamp-2" style={{ color: 'var(--polaris-muted)' }}>
               {app.summary}
             </p>
           </div>
@@ -659,26 +660,48 @@ export default function AppCard({
 
       {/* 极简纯文字元数据行（左对齐图标左边缘，消灭胶囊汤） */}
       {(() => {
-        const metaParts = [
+        const isPrerelease = isPrereleaseVersion(rawVersion);
+        const beforeVerParts = [
           showPlatformBadge && (app.platform === 'ios' || app.platform === 'android')
             ? app.platform === 'android'
               ? 'APK'
               : 'IPA'
             : '',
           sourceBadgeLabel ? `来自 ${sourceBadgeLabel}` : '',
-          showCategoryBadge ? catMeta.label : '',
-          versionText,
-          sizeText,
-          !staleWarning ? dateRight : ''
+          showCategoryBadge ? catMeta.label : ''
         ].filter(Boolean);
+        const afterVerParts = [sizeText, !staleWarning ? dateRight : ''].filter(Boolean);
+        const metaParts = [...beforeVerParts, versionText, ...afterVerParts].filter(Boolean);
         if (metaParts.length === 0 && !staleWarning) return null;
         return (
           <div
             className="flex items-center gap-1 min-w-0 text-[12px] leading-snug polaris-num"
             style={{ color: 'var(--polaris-muted)' }}
           >
-            {metaParts.length > 0 && (
-              <span className="min-w-0 truncate">{metaParts.join(' · ')}</span>
+            {isPrerelease && versionText ? (
+              <span className="min-w-0 flex items-center gap-1 truncate">
+                {beforeVerParts.length > 0 && (
+                  <span className="truncate">{`${beforeVerParts.join(' · ')} · `}</span>
+                )}
+                <span className="shrink-0 whitespace-nowrap">{versionText}</span>
+                <span
+                  className="shrink-0 px-1 py-[0.5px] rounded text-[10px] font-medium leading-tight border"
+                  style={{
+                    backgroundColor: 'var(--polaris-surface)',
+                    borderColor: 'var(--polaris-border)',
+                    color: 'var(--polaris-amber)'
+                  }}
+                >
+                  测试版
+                </span>
+                {afterVerParts.length > 0 && (
+                  <span className="truncate">{`· ${afterVerParts.join(' · ')}`}</span>
+                )}
+              </span>
+            ) : (
+              metaParts.length > 0 && (
+                <span className="min-w-0 truncate">{metaParts.join(' · ')}</span>
+              )
             )}
             {staleWarning && (
               <span className="shrink-0 whitespace-nowrap">
@@ -956,6 +979,14 @@ export default function AppCard({
                   </div>
                 </div>
               )}
+              {app.summary?.trim() && (
+                <p
+                  className="text-xs leading-relaxed whitespace-pre-line"
+                  style={{ color: 'var(--polaris-muted)' }}
+                >
+                  {app.summary}
+                </p>
+              )}
               <div className="font-semibold" style={{ color: 'var(--polaris-text)' }}>
                 更新说明
               </div>
@@ -983,13 +1014,17 @@ export default function AppCard({
                     重试
                   </button>
                 </div>
-              ) : notesStatus === 'empty' || !resolvedNotes?.trim() ? (
-                <p className="text-[11px]" style={{ color: 'var(--polaris-muted)' }}>
-                  该版本暂无更新说明
-                </p>
-              ) : (
-                <ReleaseNotesView text={resolvedNotes} />
-              )}
+              ) : (() => {
+                const cleanedNotes = cleanReleaseNotesText(resolvedNotes);
+                if (notesStatus === 'empty' || !cleanedNotes) {
+                  return (
+                    <p className="text-[11px]" style={{ color: 'var(--polaris-muted)' }}>
+                      该版本暂无更新说明
+                    </p>
+                  );
+                }
+                return <ReleaseNotesView text={cleanedNotes} />;
+              })()}
 
               {resolvedRepoUrl && (
                 <a

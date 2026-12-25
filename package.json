@@ -1,7 +1,7 @@
 {
   "name": "polaris",
   "type": "module",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "license": "AGPL-3.0-only",
   "private": true,
   "scripts": {
@@ -9,6 +9,7 @@
     "check": "astro check",
     "build": "astro check && astro build",
     "preview": "astro preview",
+    "test": "node --test tests/*.test.mjs",
     "cap:sync": "npm run build && cap sync ios",
     "pipeline:ios": "node scripts/pipeline/sync-ios.mjs",
     "pipeline:android": "node scripts/pipeline/sync-android.mjs",

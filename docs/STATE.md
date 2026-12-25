@@ -1,6 +1,6 @@
 # STATE — Polaris 当前状态
 
-更新：2026-12-25（Antigravity · **Polaris v0.4.2**：液态玻璃悬浮层、无胶囊汤极简卡片排版、SF Symbols 双态 Dock 与分级触觉反馈，分支 `main`）
+更新：2026-12-25（Antigravity · **Polaris v0.4.3**：数据可信度修复、iOS 中文简介与管线防呆闸门、卡片 2 行截断与零依赖单测，分支 `main`）
 
 - 仓库地址：https://github.com/capbeard/polaris
 - 生产域名：https://polaris.finn199502.workers.dev/（`wrangler.jsonc` 服务名 `polaris`，GitHub 唯一自动构建检查为 `Workers Builds: polaris`）
@@ -54,7 +54,14 @@
      - 分体液态玻璃底栏 & 21–22px Apple Hierarchical 双层透叠定制图标：左侧 3 栏胶囊 Dock（叠层应用栈、圆润饱满 SF 书签、精密三滑块）+ 右侧等高 `54px` 独立正圆形液态玻璃搜索按钮（SF 黄金比例放大镜），点击带 `selection` 触觉；`/` 与 `Cmd+K`/`Ctrl+K` 直开浮层。
      - 同页 `GlobalSearchModal` 全站四维聚合搜索浮层：经 `ModalPortal` + `flushSync` 同步唤起并自动聚焦输入框（防 iOS 自动放大且弹出系统键盘）；按「收藏 / 已订自定义源 / 精选库 / GitHub 公开仓库」分组复用 `AppCard` 渲染；移除「精选库 / 自定义源 / 收藏」顶部各自冗余搜索框（保留 `+ 添加源` 表单内「粘贴源地址 / 搜 GitHub 开源源」及外部 `importRepo` 展示）。
   7. **A+ 极简光学切面图标全量升级**：`public/icons/` 写入 4 份满铺无圆角权威 SVG（`icon.svg` / `icon-maskable.svg` / `icon-light.svg` / `icon-tinted.svg`），含单道雷达缺口弧线（58° 扫描缺口）、暖金锁相光点与 8 切面光学立体北极星（托底层防亚像素接缝）；新增 `scripts/generate-icons.mjs`（复用内置 `sharp`）全量导出 13 张无 Alpha 纯 RGB PNG（Web/PWA 9 张 + 根 `public/apple-touch-icon.png` + iOS 18 `AppIcon-Light/Dark/Tinted.png`）；图标缓存版本统一由 `?v=21` 升至 `?v=22`（`sw.js` `CACHE_NAME` 升至 `polaris-cache-v3`）。
-- **下一步**：推送 `main` 确认 `Workers Builds: polaris` 绿灯后，按需打 tag `ipa-v0.4.2` 出包。自定义域名 `fnhubx.com` 留待定版后绑定。
+- **Polaris v0.4.3 变更摘要（数据可信度 + 卡片视觉纪律 + 工程防呆收口）**：
+  1. **iOS 精选库中文简介 + 管线防呆闸门**：接入 `scripts/pipeline/ios-summaries-zh.json`（88 款精炼中文一句话映射），`sync-ios.mjs` 按 `canonicalId`（回退 `ios:${bundleId}`）优先写入并无损同步 `ios.json` / `ios-index.json`（168 条、152 星标、164 heatScore、168 更新说明零丢失）；`sync-ios.mjs` 与 `sync-android.mjs` 写入前新增校验闸门（新条目为 0 或骤降 >30% 直接 `process.exit(1)`）。
+  2. **卡片简介 2 行截断与展开看全文**：`AppCard` 主卡简介加 `line-clamp-2`，展开区顶部完整展示全文 `app.summary`。
+  3. **数据可信度 3 项硬修复**：`githubSearch.ts` 取消第三方搜索结果误标 `isOfficial: true`；`githubReleases.ts` 新增并导出 `cleanReleaseNotesText` 清洗注释/HTML 标签/常见实体并折叠空行（复用到 `AppCard`）；`mirror.ts` 新增 `isPrereleaseVersion`，元数据行预发布版旁显示克制微标 `测试版`，且正式版追踪用户不因上游预发布版误报「可更新」。
+  4. **交互与排版细节收口**：`CustomSourcesPanel` 修正折叠文案（`展开添加源` / `收起添加面板`）；`FavoritesPanel` 检查更新期间以旋转微图标替代突兀的 `0` 并补 `aria-busy`；`AppLayout` `<main>` 底部留白升为 `pb-[calc(7rem+env(safe-area-inset-bottom))]`。
+  5. **零依赖自动化单测**：新增 `tests/core.test.mjs` 与 `npm test`（`node:test` + `node:assert/strict`），覆盖版本比对与预发布防误催更、更新日志清洗、自定义源解析（AltSource / Polaris JSON / `.apk` / 容错）及备份导入导出（保留既有数据、`trackingPaused` 兼容、不含 GitHub Token）。
+  6. **版本号同步**：全仓升至 `0.4.3`（`package.json`、`src/lib/version.ts`、`public/data/config/site.json`、`project.pbxproj`），新增 `docs/releases/v0.4.3.md`。
+- **下一步**：推送 `main` 确认 `Workers Builds: polaris` 绿灯后，交由总控大脑验收 / Muse AI 同步状态与打标 `ipa-v0.4.3`。自定义域名 `fnhubx.com` 留待定版后绑定。
 - **低优备忘与明确不做**：
   1. **可选极客扩展（低优）**：视需要评估将 GitHub 搜索收藏项纳入本地通知检查；在「备份与恢复」中提供次级「导出为 AltSource JSON」。
   2. **明确不做**：不做自定义源横滑胶囊长按拖拽排序（iOS 手势冲突高、频次低）；不做面向普通用户的“收藏夹一键生成订阅源”主功能（零后端无公网托管 URL）。

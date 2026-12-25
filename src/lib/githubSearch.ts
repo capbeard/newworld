@@ -262,7 +262,7 @@ export function githubHitToAppEntry(
     hasReleaseNotes: Boolean(hit.releaseNotes),
     category: classifyAppCategory(hit.name, hit.description),
     featured: false,
-    isOfficial: true,
+    isOfficial: false,
     stars: hit.stars > 0 ? hit.stars : undefined,
     latestVersion: hit.latestVersion,
     versionDate: updatedAt || undefined,

@@ -554,6 +554,94 @@ function withCacheBuster(rawUrl: string): string {
   }
 }
 
+/**
+ * Pure parser for custom source payloads (AltSource, Polaris `items`, or F-Droid JSON).
+ * Safe against invalid JSON strings and malformed structures.
+ */
+export function parseCustomSourcePayload(
+  rawInput: string | Record<string, unknown>,
+  url: string,
+  platform: 'ios' | 'android' = 'ios'
+): ParsedSourceResult | ParsedSourceError {
+  let json: Record<string, unknown> | null = null;
+  if (typeof rawInput === 'string') {
+    try {
+      const parsed = JSON.parse(rawInput) as unknown;
+      json = parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+        ? (parsed as Record<string, unknown>)
+        : null;
+    } catch {
+      return {
+        ok: false,
+        errorType: 'format',
+        message: '该源返回内容不是有效的 JSON 格式（可能被拦截或指向网页），请复制源地址核对。'
+      };
+    }
+  } else if (rawInput && typeof rawInput === 'object' && !Array.isArray(rawInput)) {
+    json = rawInput;
+  }
+
+  if (!json) {
+    return {
+      ok: false,
+      errorType: 'format',
+      message: '该源返回内容不是有效的 JSON 结构，请一键复制源地址到常用工具中添加。'
+    };
+  }
+
+  let fallbackHost = 'custom-source';
+  try {
+    fallbackHost = new URL(url).hostname;
+  } catch {
+    // keep fallbackHost
+  }
+  const repoObj = json.repo && typeof json.repo === 'object' ? (json.repo as Record<string, unknown>) : null;
+  const sourceName =
+    (typeof json.name === 'string' && json.name.trim()) ||
+    (repoObj && pickLocalizedText(repoObj.name)) ||
+    fallbackHost;
+  const rawSourceIcon =
+    (typeof json.iconURL === 'string' && json.iconURL) ||
+    (typeof json.iconUrl === 'string' && json.iconUrl) ||
+    (typeof json.icon === 'string' && json.icon) ||
+    (typeof json.icon_url === 'string' && json.icon_url) ||
+    (repoObj && typeof repoObj.icon === 'string' && repoObj.icon) ||
+    undefined;
+  const sourceIconUrl = sanitizeSourceUrl(rawSourceIcon);
+  const tintColor = normalizeTintColor(json.tintColor);
+
+  let apps: AppEntry[] = [];
+  if (json.packages && typeof json.packages === 'object' && !Array.isArray(json.packages)) {
+    apps = parseFDroidApps(json, sourceName, url);
+  } else if (Array.isArray(json.apps)) {
+    apps = parseAltStoreApps(json, sourceName, platform);
+  } else if (Array.isArray(json.items)) {
+    apps = parseNewWorldApps(json, sourceName, platform);
+  } else {
+    return {
+      ok: false,
+      errorType: 'format',
+      message: '未识别到 AltSource、F-Droid 或 Polaris 标准 JSON 字段，请复制地址到客户端中添加。'
+    };
+  }
+
+  if (apps.length === 0) {
+    return {
+      ok: false,
+      errorType: 'empty',
+      message: '该源已连接成功，但其中暂无包含有效下载链接的应用条目。'
+    };
+  }
+
+  return {
+    ok: true,
+    sourceName,
+    ...(sourceIconUrl ? { sourceIconUrl } : {}),
+    ...(tintColor ? { tintColor } : {}),
+    apps
+  };
+}
+
 /** Directly fetch and parse a custom JSON repository in the browser without any server proxy. */
 export async function fetchAndParseAltSource(
   url: string,
@@ -622,52 +710,7 @@ export async function fetchAndParseAltSource(
       };
     }
 
-    const fallbackHost = new URL(url).hostname;
-    const repoObj = json.repo && typeof json.repo === 'object' ? (json.repo as Record<string, unknown>) : null;
-    const sourceName =
-      (typeof json.name === 'string' && json.name.trim()) ||
-      (repoObj && pickLocalizedText(repoObj.name)) ||
-      fallbackHost;
-    const rawSourceIcon =
-      (typeof json.iconURL === 'string' && json.iconURL) ||
-      (typeof json.iconUrl === 'string' && json.iconUrl) ||
-      (typeof json.icon === 'string' && json.icon) ||
-      (typeof json.icon_url === 'string' && json.icon_url) ||
-      (repoObj && typeof repoObj.icon === 'string' && repoObj.icon) ||
-      undefined;
-    const sourceIconUrl = sanitizeSourceUrl(rawSourceIcon);
-    const tintColor = normalizeTintColor(json.tintColor);
-
-    let apps: AppEntry[] = [];
-    if (json.packages && typeof json.packages === 'object' && !Array.isArray(json.packages)) {
-      apps = parseFDroidApps(json, sourceName, url);
-    } else if (Array.isArray(json.apps)) {
-      apps = parseAltStoreApps(json, sourceName, platform);
-    } else if (Array.isArray(json.items)) {
-      apps = parseNewWorldApps(json, sourceName, platform);
-    } else {
-      return {
-        ok: false,
-        errorType: 'format',
-        message: '未识别到 AltSource、F-Droid 或 Polaris 标准 JSON 字段，请复制地址到客户端中添加。'
-      };
-    }
-
-    if (apps.length === 0) {
-      return {
-        ok: false,
-        errorType: 'empty',
-        message: '该源已连接成功，但其中暂无包含有效下载链接的应用条目。'
-      };
-    }
-
-    return {
-      ok: true,
-      sourceName,
-      ...(sourceIconUrl ? { sourceIconUrl } : {}),
-      ...(tintColor ? { tintColor } : {}),
-      apps
-    };
+    return parseCustomSourcePayload(json, url, platform);
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') {
       return {
