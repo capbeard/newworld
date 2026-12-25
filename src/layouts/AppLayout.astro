@@ -293,20 +293,26 @@ const navItems = [
                   {item.id === 'favorites' && (
                     <>
                       {isActive ? (
-                        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
                           <path
-                            d="M7.6 3.5h8.8A2.85 2.85 0 0 1 19.25 6.35v12.88c0 1.4-1.56 2.23-2.72 1.46l-3.68-2.45a1.55 1.55 0 0 0-1.7 0l-3.68 2.45c-1.16.77-2.72-.06-2.72-1.46V6.35A2.85 2.85 0 0 1 7.6 3.5Z"
+                            d="M11.1 2.2h6.2a2.3 2.3 0 0 1 2.3 2.3v13.2a.9.9 0 0 1-1.42.73l-3.98-2.85-3.98 2.85a.9.9 0 0 1-1.42-.73V4.5a2.3 2.3 0 0 1 2.3-2.3Z"
                             fill="currentColor"
+                            opacity="0.32"
                           />
                           <path
-                            d="M7.6 3.5h8.8A2.85 2.85 0 0 1 19.25 6.35v1.95H4.75V6.35A2.85 2.85 0 0 1 7.6 3.5Z"
-                            fill="#ffffff"
-                            opacity="0.35"
+                            d="M7.2 4.6h7.2a2.4 2.4 0 0 1 2.4 2.4v13.35c0 1.08-1.2 1.72-2.1 1.12l-3.28-2.2a1.15 1.15 0 0 0-1.24 0l-3.28 2.2c-.9.6-2.1-.04-2.1-1.12V7a2.4 2.4 0 0 1 2.4-2.4Z M10.8 8.2Q11.3 10.9 14 11.4Q11.3 11.9 10.8 14.6Q10.3 11.9 7.6 11.4Q10.3 10.9 10.8 8.2Z"
+                            fill="currentColor"
+                            fill-rule="evenodd"
+                            clip-rule="evenodd"
                           />
                         </svg>
                       ) : (
-                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <path d="M7.8 3.9h8.4A2.6 2.6 0 0 1 18.8 6.5v12.4c0 1.25-1.4 2-2.44 1.3l-3.5-2.33a1.55 1.55 0 0 0-1.72 0l-3.5 2.33c-1.04.7-2.44-.05-2.44-1.3V6.5a2.6 2.6 0 0 1 2.6-2.6Z" />
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path
+                            d="M9.6 3.1h7.1a2.3 2.3 0 0 1 2.3 2.3v11.6"
+                            opacity="0.38"
+                          />
+                          <path d="M7.4 5.2h6.8a2.3 2.3 0 0 1 2.3 2.3v12.5c0 1.02-1.14 1.62-1.98 1.06l-3.1-2.08a1.15 1.15 0 0 0-1.24 0l-3.1 2.08c-.84.56-1.98-.04-1.98-1.06V7.5a2.3 2.3 0 0 1 2.3-2.3Z" />
                         </svg>
                       )}
                       <span
@@ -359,9 +365,11 @@ const navItems = [
           class="shrink-0 w-[54px] h-[54px] rounded-full border polaris-tabbar inline-flex items-center justify-center polaris-btn-press"
           style="border-color: var(--polaris-glass-border); color: var(--polaris-text);"
         >
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="10.8" cy="10.8" r="6.4" />
-            <path d="M15.6 15.6 20 20" />
+          <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.4" fill="currentColor" opacity="0.14" />
+            <path d="M7.3 9.4a3.9 3.9 0 0 1 2.6-2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.45" />
+            <circle cx="10.8" cy="10.8" r="6.4" fill="none" stroke="currentColor" stroke-width="2.1" />
+            <path d="M15.6 15.6 20 20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" opacity="0.78" />
           </svg>
         </button>
       </div>
