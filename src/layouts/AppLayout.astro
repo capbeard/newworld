@@ -231,11 +231,11 @@ const navItems = [
         style="background: linear-gradient(to top, var(--polaris-bg) 52%, transparent 100%);"
       ></div>
 
-      <!-- 底部三 Tab 悬浮毛玻璃导航（应用 / 收藏 / 设置） -->
+      <!-- 底部三 Tab 悬浮液态玻璃 Dock（应用 / 收藏 / 设置，SF Symbols 双态图标） -->
       <nav
         aria-label="主导航"
-        class="fixed bottom-[calc(0.5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-[380px] rounded-[22px] border px-1.5 py-1.5 polaris-tabbar grid grid-cols-3 gap-1"
-        style="border-color: var(--polaris-border);"
+        class="fixed bottom-[calc(0.5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-[380px] rounded-[24px] border px-1.5 py-1.5 polaris-tabbar grid grid-cols-3 gap-1"
+        style="border-color: var(--polaris-glass-border);"
       >
         {
           navItems.map((item) => {
@@ -247,25 +247,41 @@ const navItems = [
                 data-active={isActive ? 'true' : 'false'}
                 href={item.href}
                 aria-current={isActive ? 'page' : undefined}
-                class="relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl text-[10.5px] font-medium whitespace-nowrap transition-all active:scale-95"
+                class="relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-[18px] text-[10px] font-medium whitespace-nowrap polaris-btn-press"
                 style={{
                   color: isActive ? 'var(--polaris-nav-active-fg)' : 'var(--polaris-muted)',
-                  backgroundColor: isActive ? 'var(--polaris-nav-active-bg)' : 'transparent'
+                  backgroundColor: isActive ? 'var(--polaris-nav-active-bg)' : 'transparent',
+                  boxShadow: isActive ? 'var(--polaris-nav-active-shadow)' : undefined
                 }}
               >
                 {item.id === 'apps' && (
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={isActive ? '2.1' : '1.8'} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
-                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
-                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
-                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
-                  </svg>
+                  isActive ? (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <rect x="3" y="3" width="8" height="8" rx="2.2" />
+                      <rect x="13" y="3" width="8" height="8" rx="2.2" />
+                      <rect x="3" y="13" width="8" height="8" rx="2.2" />
+                      <rect x="13" y="13" width="8" height="8" rx="2.2" />
+                    </svg>
+                  ) : (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3.5" y="3.5" width="7" height="7" rx="2" />
+                      <rect x="13.5" y="3.5" width="7" height="7" rx="2" />
+                      <rect x="3.5" y="13.5" width="7" height="7" rx="2" />
+                      <rect x="13.5" y="13.5" width="7" height="7" rx="2" />
+                    </svg>
+                  )
                 )}
                 {item.id === 'favorites' && (
                   <>
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={isActive ? '2.1' : '1.8'} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-                    </svg>
+                    {isActive ? (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M6.5 3h11A2.5 2.5 0 0 1 20 5.5v15.15a.85.85 0 0 1-1.36.68L12 16.35l-6.64 4.98A.85.85 0 0 1 4 20.65V5.5A2.5 2.5 0 0 1 6.5 3Z" />
+                      </svg>
+                    ) : (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                      </svg>
+                    )}
                     <span
                       id="polaris-fav-badge"
                       class="hidden absolute top-1.5 right-6 w-2 h-2 rounded-full bg-red-500 ring-2 ring-[var(--polaris-bg)]"
@@ -274,10 +290,16 @@ const navItems = [
                   </>
                 )}
                 {item.id === 'settings' && (
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={isActive ? '2.1' : '1.8'} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="3" />
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
-                  </svg>
+                  isActive ? (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" aria-hidden="true">
+                      <path d="M10.42 2.45a1.65 1.65 0 0 1 3.16 0l.2.72c.2.74.99 1.15 1.71.88l.7-.27a1.65 1.65 0 0 1 2.23 2.23l-.27.7c-.27.72.14 1.51.88 1.71l.72.2a1.65 1.65 0 0 1 0 3.16l-.72.2a1.38 1.38 0 0 0-.88 1.71l.27.7a1.65 1.65 0 0 1-2.23 2.23l-.7-.27a1.38 1.38 0 0 0-1.71.88l-.2.72a1.65 1.65 0 0 1-3.16 0l-.2-.72a1.38 1.38 0 0 0-1.71-.88l-.7.27a1.65 1.65 0 0 1-2.23-2.23l.27-.7a1.38 1.38 0 0 0-.88-1.71l-.72-.2a1.65 1.65 0 0 1 0-3.16l.72-.2a1.38 1.38 0 0 0 .88-1.71l-.27-.7a1.65 1.65 0 0 1 2.23-2.23l.7.27c.72.27 1.51-.14 1.71-.88l.2-.72ZM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z" />
+                    </svg>
+                  ) : (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="3" />
+                      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+                    </svg>
+                  )
                 )}
                 <span>{item.label}</span>
               </a>

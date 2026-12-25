@@ -209,6 +209,7 @@ export default function SettingsPanel() {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(text);
       }
+      triggerHaptic('light');
       showToast(msg);
     } catch {
       showToast('已生成内容，请手动复制');
@@ -332,6 +333,7 @@ export default function SettingsPanel() {
         if (mode === 'save') {
           setGitHubToken(trimmed);
           setHasGhToken(true);
+          triggerHaptic('medium');
         }
         setTokenCheckState('verified');
         setTokenQuota({ remaining: res.remaining, limit: res.limit });
@@ -499,7 +501,7 @@ export default function SettingsPanel() {
                   key={opt.id}
                   type="button"
                   onClick={() => handleThemeChange(opt.id)}
-                  className="px-2.5 py-1 rounded-full text-[11px] transition-colors"
+                  className="px-2.5 py-1 rounded-full text-[11px] polaris-btn-press"
                   style={
                     active
                       ? {
@@ -544,7 +546,7 @@ export default function SettingsPanel() {
                   key={opt.id}
                   type="button"
                   onClick={() => handleDefaultHomeChange(opt.id)}
-                  className="px-3 py-1 rounded-full text-[11px] transition-colors"
+                  className="px-3 py-1 rounded-full text-[11px] polaris-btn-press"
                   style={
                     active
                       ? {
@@ -758,7 +760,7 @@ export default function SettingsPanel() {
                   type="button"
                   disabled={tokenCheckState === 'checking'}
                   onClick={() => void checkTokenQuota(ghTokenInput, 'save')}
-                  className="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold disabled:opacity-60"
+                  className="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold disabled:opacity-60 polaris-btn-press"
                   style={{
                     backgroundColor: 'var(--polaris-primary-bg)',
                     color: 'var(--polaris-primary-fg)'
@@ -772,7 +774,7 @@ export default function SettingsPanel() {
                       type="button"
                       disabled={tokenCheckState === 'checking'}
                       onClick={() => void checkTokenQuota(getGitHubToken(), 'test')}
-                      className="shrink-0 px-2.5 py-1.5 rounded-xl border text-[11px] font-medium disabled:opacity-60"
+                      className="shrink-0 px-2.5 py-1.5 rounded-xl border text-[11px] font-medium disabled:opacity-60 polaris-btn-press"
                       style={{
                         backgroundColor: 'var(--polaris-surface)',
                         borderColor: 'var(--polaris-border)',

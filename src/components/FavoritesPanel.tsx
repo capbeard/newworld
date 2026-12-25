@@ -458,6 +458,7 @@ export default function FavoritesPanel() {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(text);
       }
+      triggerHaptic('light');
       showToast(msg);
     } catch {
       showToast('已生成内容，请手动复制');
@@ -491,6 +492,7 @@ export default function FavoritesPanel() {
       .filter((x): x is { canonicalId: string; latestVersion: string } => x !== null);
     const updated = markAllFavoritesInstalled(entries);
     if (updated > 0) {
+      triggerHaptic('medium');
       showToast(`已将 ${updated} 款应用标为已装`);
     }
   };
@@ -571,7 +573,7 @@ export default function FavoritesPanel() {
                       triggerHaptic('selection');
                       setFavFilter(seg.id);
                     }}
-                    className="relative flex items-center justify-center gap-1.5 rounded-xl text-xs transition-all active:scale-[0.98]"
+                    className="relative flex items-center justify-center gap-1.5 rounded-xl text-xs polaris-btn-press"
                     style={
                       active
                         ? {
@@ -622,9 +624,9 @@ export default function FavoritesPanel() {
               }
               disabled={checkingLive}
               onClick={() => void runLiveCheck(true)}
-              className="shrink-0 w-[44px] h-[44px] rounded-2xl border polaris-glass inline-flex items-center justify-center transition-colors disabled:opacity-60"
+              className="shrink-0 w-[44px] h-[44px] rounded-2xl border polaris-glass inline-flex items-center justify-center polaris-btn-press disabled:opacity-60"
               style={{
-                borderColor: 'var(--polaris-border)',
+                borderColor: 'var(--polaris-glass-border)',
                 color: 'var(--polaris-text)'
               }}
             >
@@ -678,7 +680,7 @@ export default function FavoritesPanel() {
                 <button
                   type="button"
                   onClick={handleMarkAllInstalled}
-                  className="shrink-0 px-2.5 py-1.5 text-[11px] font-medium transition-opacity hover:opacity-80"
+                  className="shrink-0 px-2.5 py-1.5 text-[11px] font-medium hover:opacity-80 polaris-btn-press"
                   style={{ color: 'var(--polaris-muted)' }}
                 >
                   全部标为已装

@@ -1,6 +1,6 @@
 # STATE — Polaris 当前状态
 
-更新：2026-12-25（Antigravity · **Polaris v0.4.1**：收藏卡片降噪、暂停追踪全链路静默、Pin 三层排序与自定义源默认折叠/会话记忆，分支 `main`）
+更新：2026-12-25（Antigravity · **Polaris v0.4.2**：液态玻璃悬浮层、无胶囊汤极简卡片排版、SF Symbols 双态 Dock 与分级触觉反馈，分支 `main`）
 
 - 仓库地址：https://github.com/capbeard/polaris
 - 生产域名：https://polaris.finn199502.workers.dev/（`wrangler.jsonc` 服务名 `polaris`，GitHub 唯一自动构建检查为 `Workers Builds: polaris`）
@@ -43,7 +43,13 @@
   3. **「钉（Pin）」三层排序与右上角降噪**：收藏页严格按 `可更新（按最新更新时间倒序）> 已置顶（按 pinnedAt 倒序）> 普通收藏（按 savedAt 倒序）` 排序；未置顶卡片右上角不再显示空心 `Pin` 按钮（置顶/取消置顶操作收进展开区顶部状态行），仅已置顶卡片右上角常驻克制的实心小钉子（点击可直接取消置顶）。
   4. **自定义源默认折叠自适应 + 会话级记忆选中源**：「全部源」视图下仅 1 个源默认展开、2 个及以上源默认折叠为紧凑概览卡（含图标、源名、应用数、更新时间与单源刷新按钮），选中具体源胶囊直接展开，跨源搜索不受折叠影响；使用 `sessionStorage` 按平台（`polaris:active-custom-source:v1:ios|android`）记忆选中源，MPA 切页返回自动恢复，源被删除则回退「全部」。
   5. **版本号同步**：全仓版本号升至 `0.4.1`（`package.json`、`src/lib/version.ts`、`public/data/config/site.json`、`project.pbxproj`）。
-- **下一步**：推送 `main` 确认 `Workers Builds: polaris` 绿灯后，按需打 tag `ipa-v0.4.1` 出包。自定义域名 `fnhubx.com` 留待定版后绑定。
+- **Polaris v0.4.2 变更摘要（液态玻璃质感 + 分级触觉反馈）**：
+  1. **双色材质与液态玻璃悬浮层**：浅色模式采用苹果冷灰 `#F2F2F7` + 纯白卡 `#FFFFFF`（`1px rgba(17,19,24,0.06)` 细描边与柔光投影）+ 曜石黑主按钮 `#111318`（琥珀 `#B45309`/`#D97706` 仅作可更新与已收藏微点缀）；深色模式采用 `#090B10` + `#11141C` 微纵深渐变与顶部镜面高光线 `inset 0 1px 0 rgba(255,255,255,0.08)`；仅固定悬浮层（顶部导航、状态栏遮罩、底部 Dock、Modal Sheet 与 Toast）使用 `blur(24px) saturate(180%)` 液态玻璃，滚动卡片 `.polaris-card` 严禁添加 `backdrop-filter` 保障 120Hz 滚动性能。
+  2. **卡片排版精修（消灭胶囊汤）**：移除彩色分类胶囊与版本/体积灰框，统一为一行极简纯文字元数据 `效率工具 · v1.0.19 · 7.1 MB · 19 小时前`（左对齐图标左边缘，停更预警仅末尾用克制琥珀色）；右上角 GitHub 章鱼猫胶囊替换为无外框精致实心星 `★`（维持仅已置顶卡显示实心小钉子）；第三方图标统一 `rounded-[22.5%]` 超椭圆 + 极细内描边 + 柔阴影；操作栏左侧次级按钮去硬描边改极轻半透明底色，拉开与右侧实心主按钮的主次层次。
+  3. **SF Symbols 双态 Dock**：底部三栏保留 `10px` 文字，图标升级为未选中 `1.75px` 描边 / 选中实心填充（圆角四宫格、书签、齿轮），叠加柔和选中高光胶囊。
+  4. **物理微动效与分级触觉反馈**：新增 `.polaris-btn-press` 阻尼按压缩放（`scale(0.96)`，150ms `cubic-bezier(0.22,1,0.36,1)`），展开区维持 `grid-template-rows` 200ms 平滑过渡且遵守 `prefers-reduced-motion`；补齐并校准分级触觉（轻触感 `selection`/`light` 用于 Tab、筛选、收藏、复制、置顶、暂停追踪与设置切换；中触感 `medium` 用于转签、下载、标记已更、全部标为已装与 Token 保存；列表滚动/展开收起/搜索聚焦严禁震动）。
+  5. **版本号同步**：全仓版本号升至 `0.4.2`（`package.json`、`src/lib/version.ts`、`public/data/config/site.json`、`project.pbxproj`）。
+- **下一步**：推送 `main` 确认 `Workers Builds: polaris` 绿灯后，按需打 tag `ipa-v0.4.2` 出包。自定义域名 `fnhubx.com` 留待定版后绑定。
 - **低优备忘与明确不做**：
   1. **可选极客扩展（低优）**：视需要评估将 GitHub 搜索收藏项纳入本地通知检查；在「备份与恢复」中提供次级「导出为 AltSource JSON」。
   2. **明确不做**：不做自定义源横滑胶囊长按拖拽排序（iOS 手势冲突高、频次低）；不做面向普通用户的“收藏夹一键生成订阅源”主功能（零后端无公网托管 URL）。

@@ -331,6 +331,7 @@ export default function AppsHub() {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(text);
       }
+      triggerHaptic('light');
       showToast(msg);
     } catch {
       showToast('已生成内容，请手动复制');
@@ -574,7 +575,7 @@ export default function AppsHub() {
       {/* 吸顶顶栏（2A 极简品牌头 + 高星热门/自定义源） */}
       <div
         className="polaris-glass sticky top-[env(safe-area-inset-top)] z-20 -mx-4 px-4 py-2 border-b flex items-center justify-between gap-2"
-        style={{ borderColor: 'var(--polaris-border)' }}
+        style={{ borderColor: 'var(--polaris-glass-border)' }}
       >
         <div className="shrink-0 flex items-center gap-2 min-w-0">
           <img
@@ -599,7 +600,7 @@ export default function AppsHub() {
                 type="button"
                 data-active-pill={selected ? 'true' : undefined}
                 onClick={() => selectAppsTab(tab.id)}
-                className="shrink-0 px-3 py-1.5 rounded-full text-xs transition-colors"
+                className="shrink-0 px-3 py-1.5 rounded-full text-xs polaris-btn-press"
                 style={
                   selected
                     ? {
@@ -679,7 +680,7 @@ export default function AppsHub() {
                 type="button"
                 onClick={() => void handleGitHubSearch()}
                 disabled={ghState?.loading}
-                className="shrink-0 px-3 py-2 rounded-xl border text-xs font-medium disabled:opacity-60"
+                className="shrink-0 px-3 py-2 rounded-xl border text-xs font-medium disabled:opacity-60 polaris-btn-press"
                 style={{
                   backgroundColor: 'var(--polaris-surface)',
                   borderColor: 'var(--polaris-border)',
@@ -990,7 +991,7 @@ export default function AppsHub() {
                         savePrefs({ platform: opt.id });
                         showToast(opt.id === 'ios' ? '已切换至 iOS 应用' : '已切换至安卓应用');
                       }}
-                      className="px-2.5 py-0.5 rounded-full text-[11px] transition-colors"
+                      className="px-2.5 py-0.5 rounded-full text-[11px] polaris-btn-press"
                       style={
                         active
                           ? {
@@ -1025,7 +1026,7 @@ export default function AppsHub() {
                 <button
                   type="button"
                   onClick={() => void handleGitHubSearch()}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold polaris-btn-press"
                   style={{
                     backgroundColor: 'var(--polaris-primary-bg)',
                     color: 'var(--polaris-primary-fg)'

@@ -830,8 +830,11 @@ export default function CustomSourcesPanel({
             <div className="flex items-center gap-1.5 overflow-x-auto polaris-scroll-hide polaris-mask-fade-r pr-6">
               <button
                 type="button"
-                onClick={() => selectActiveSourceFilter('all')}
-                className="shrink-0 px-2.5 py-1 rounded-full border text-[11px] transition-colors"
+                onClick={() => {
+                  triggerHaptic('selection');
+                  selectActiveSourceFilter('all');
+                }}
+                className="shrink-0 px-2.5 py-1 rounded-full border text-[11px] polaris-btn-press"
                 style={
                   activeSourceFilter === 'all'
                     ? {
@@ -856,8 +859,11 @@ export default function CustomSourcesPanel({
                   <button
                     key={src.id}
                     type="button"
-                    onClick={() => selectActiveSourceFilter(src.id)}
-                    className="shrink-0 px-2.5 py-1 rounded-full border text-[11px] max-w-[140px] truncate transition-colors"
+                    onClick={() => {
+                      triggerHaptic('selection');
+                      selectActiveSourceFilter(src.id);
+                    }}
+                    className="shrink-0 px-2.5 py-1 rounded-full border text-[11px] max-w-[140px] truncate polaris-btn-press"
                     style={
                       active
                         ? {
@@ -1028,7 +1034,7 @@ export default function CustomSourcesPanel({
                       !presetList.some((p) => selectedPresets[p.id] && !existingSourceUrls.has(p.url))
                     }
                     onClick={() => void handleAddCheckedPresets()}
-                    className="w-full py-2 rounded-xl text-xs font-semibold disabled:opacity-50"
+                    className="w-full py-2 rounded-xl text-xs font-semibold disabled:opacity-50 polaris-btn-press"
                     style={{
                       backgroundColor: 'var(--polaris-primary-bg)',
                       color: 'var(--polaris-primary-fg)'
@@ -1079,7 +1085,7 @@ export default function CustomSourcesPanel({
                   <button
                     type="submit"
                     disabled={addingSource}
-                    className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-medium disabled:opacity-60"
+                    className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-medium disabled:opacity-60 polaris-btn-press"
                     style={{
                       backgroundColor: 'var(--polaris-surface)',
                       borderColor: 'var(--polaris-border)',
@@ -1095,7 +1101,7 @@ export default function CustomSourcesPanel({
                   <button
                     type="button"
                     onClick={() => void handlePasteAndAdd()}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium polaris-btn-press"
                     style={{
                       backgroundColor: 'var(--polaris-surface)',
                       borderColor: 'var(--polaris-border)',
@@ -1624,7 +1630,7 @@ export default function CustomSourcesPanel({
                   type="button"
                   disabled={importPreview.duplicate}
                   onClick={handleConfirmImportSource}
-                  className="px-4 py-2 rounded-xl font-semibold disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl font-semibold disabled:opacity-50 polaris-btn-press"
                   style={{
                     backgroundColor: 'var(--polaris-primary-bg)',
                     color: 'var(--polaris-primary-fg)'

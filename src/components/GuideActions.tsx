@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Bookmark, Copy, Sparkles } from 'lucide-react';
+import { triggerHaptic } from '@/lib/native';
 import { STORAGE_CHANGE_EVENT, getFavorites, toggleFavorite } from '@/lib/storage';
 import type { GuideSummary } from '@/types/contract';
 
@@ -48,6 +49,7 @@ export default function GuideActions({ guide }: Props) {
       setToastMsg('本地存储空间不足，可清理部分自定义源后重试');
       return;
     }
+    triggerHaptic('light');
     setPopping(true);
     setTimeout(() => setPopping(false), 260);
     setToastMsg(saved ? '已收藏教程（含离线快照）' : '已取消收藏');
@@ -59,6 +61,7 @@ export default function GuideActions({ guide }: Props) {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(guide.aiPrompt);
       }
+      triggerHaptic('light');
       setToastMsg('已复制 AI 一句话部署提示词');
     } catch {
       setToastMsg('已生成提示词，请手动复制');
@@ -71,7 +74,7 @@ export default function GuideActions({ guide }: Props) {
         <button
           type="button"
           onClick={handleToggleFav}
-          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium ${
+          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium polaris-btn-press ${
             popping ? 'polaris-pop' : ''
           }`}
           style={{
@@ -88,7 +91,7 @@ export default function GuideActions({ guide }: Props) {
           <button
             type="button"
             onClick={() => void handleCopyPrompt()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium polaris-btn-press"
             style={{
               backgroundColor: 'var(--polaris-surface)',
               borderColor: 'var(--polaris-border)',

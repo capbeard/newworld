@@ -9,7 +9,8 @@ import {
   Download,
   ExternalLink,
   Pin,
-  ShieldCheck
+  ShieldCheck,
+  Star
 } from 'lucide-react';
 import { deriveGitHubRepoUrl, fetchReleaseNotesWithStatus } from '@/lib/data';
 import {
@@ -82,9 +83,9 @@ interface Props {
 function formatCompactSize(bytes?: number): string | null {
   if (typeof bytes !== 'number' || bytes <= 0) return null;
   const mb = bytes / (1024 * 1024);
-  if (mb >= 1024) return `${(mb / 1024).toFixed(2)}GB`;
-  if (mb < 1) return `${Math.round(bytes / 1024)}KB`;
-  return `${mb.toFixed(1)}MB`;
+  if (mb >= 1024) return `${(mb / 1024).toFixed(2)} GB`;
+  if (mb < 1) return `${Math.round(bytes / 1024)} KB`;
+  return `${mb.toFixed(1)} MB`;
 }
 
 function formatShortDate(iso?: string): string {
@@ -352,7 +353,7 @@ export default function AppCard({
     const targetName = customFileName || ipaFileName;
     triggerHaptic('medium');
     recordSignerLaunchAndScheduleResignReminder();
-    if (!customIpaUrl) handleRecordDownload();
+    if (!customIpaUrl) handleRecordDownload(true);
     void openInSignerWithFallback({
       signerId,
       ipaUrl: targetUrl,
@@ -425,7 +426,8 @@ export default function AppCard({
       .finally(() => setHistoryLoading(false));
   };
 
-  const handleRecordDownload = () => {
+  const handleRecordDownload = (skipHaptic = false) => {
+    if (!skipHaptic) triggerHaptic('medium');
     if (!actionBaseUrl) return;
     recordDownloadFavorite({
       type: 'app',
@@ -440,22 +442,34 @@ export default function AppCard({
   };
 
   const iconEl = showIcon ? (
-    <img
-      src={safeIcon}
-      alt={app.name}
-      loading="lazy"
-      referrerPolicy="no-referrer"
-      onError={() => setIconFailed(true)}
-      className="w-10 h-10 rounded-xl border object-cover shrink-0"
-      style={{ borderColor: 'var(--polaris-border)', backgroundColor: 'var(--polaris-surface)' }}
-    />
-  ) : (
     <div
-      className="w-10 h-10 rounded-xl border flex items-center justify-center text-sm font-bold shrink-0"
+      className="relative w-10 h-10 rounded-[22.5%] overflow-hidden shrink-0"
       style={{
         backgroundColor: 'var(--polaris-surface)',
-        borderColor: 'var(--polaris-border)',
-        color: 'var(--polaris-text)'
+        boxShadow: '0 2px 6px rgba(0, 0, 0, 0.08)'
+      }}
+    >
+      <img
+        src={safeIcon}
+        alt={app.name}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onError={() => setIconFailed(true)}
+        className="w-full h-full object-cover"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-[22.5%]"
+        style={{ boxShadow: 'var(--polaris-icon-ring)' }}
+      />
+    </div>
+  ) : (
+    <div
+      className="w-10 h-10 rounded-[22.5%] flex items-center justify-center text-sm font-bold shrink-0"
+      style={{
+        backgroundColor: 'var(--polaris-surface)',
+        color: 'var(--polaris-text)',
+        boxShadow: 'var(--polaris-icon-ring), 0 2px 6px rgba(0, 0, 0, 0.08)'
       }}
     >
       {app.name.slice(0, 1).toUpperCase()}
@@ -569,17 +583,11 @@ export default function AppCard({
           )}
           {starsText && (
             <span
-              className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-medium polaris-num"
-              style={{
-                backgroundColor: 'var(--polaris-surface)',
-                borderColor: 'var(--polaris-border)',
-                color: 'var(--polaris-muted)'
-              }}
+              className="shrink-0 inline-flex items-center gap-0.5 text-[11px] font-medium polaris-num"
+              style={{ color: 'var(--polaris-star-fg)' }}
               title={`GitHub 星标 ${starsText}`}
             >
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.42.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-              </svg>
+              <Star size={11} fill="currentColor" strokeWidth={0} aria-hidden="true" />
               <span>{starsText}</span>
             </span>
           )}
@@ -615,10 +623,10 @@ export default function AppCard({
                 onClick={(e) => {
                   e.stopPropagation();
                   markFavoriteInstalled(favRecord.canonicalId, rawVersion);
-                  triggerHaptic('light');
+                  triggerHaptic('medium');
                   onToast?.(`已标为最新 ${versionText}`);
                 }}
-                className="px-2 py-0.5 rounded-full border text-[10px] font-medium whitespace-nowrap transition-opacity hover:opacity-85"
+                className="px-2 py-0.5 rounded-full border text-[10px] font-medium whitespace-nowrap polaris-btn-press"
                 style={{
                   backgroundColor: 'var(--polaris-card)',
                   borderColor: 'var(--polaris-gold-border)',
@@ -649,85 +657,38 @@ export default function AppCard({
         </div>
       )}
 
-      {/* 元信息行：平台微标(仅混排) + 来源徽标(仅跨源搜索) + 分类/版本/体积胶囊，日期右对齐弱色/停更预警 */}
-      <div
-        className="flex items-center justify-between gap-2 text-[10px] polaris-num"
-        style={{ color: 'var(--polaris-muted)' }}
-      >
-        <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
-          {showPlatformBadge && (app.platform === 'ios' || app.platform === 'android') && (
-            <span
-              className="px-1.5 py-0.5 rounded-full font-semibold border leading-none"
-              style={{
-                backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
-                borderColor: 'var(--polaris-border)',
-                color: 'var(--polaris-text)'
-              }}
-            >
-              {app.platform === 'android' ? 'APK' : 'IPA'}
-            </span>
-          )}
-          {sourceBadgeLabel && (
-            <span
-              className="px-1.5 py-0.5 rounded-full border leading-none truncate max-w-[140px]"
-              style={{
-                backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
-                borderColor: 'var(--polaris-border)',
-                color: 'var(--polaris-muted)'
-              }}
-            >
-              来自 {sourceBadgeLabel}
-            </span>
-          )}
-          {showCategoryBadge && (
-            <span
-              className="px-1.5 py-0.5 rounded-full font-medium border leading-none"
-              style={{
-                backgroundColor: catMeta.bg,
-                color: catMeta.fg,
-                borderColor: catMeta.border
-              }}
-            >
-              {catMeta.label}
-            </span>
-          )}
-          {versionText && (
-            <span
-              className="px-2 py-0.5 rounded-full border leading-none"
-              style={{
-                backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
-                borderColor: 'var(--polaris-border)',
-                color: 'var(--polaris-text)'
-              }}
-            >
-              {versionText}
-            </span>
-          )}
-          {sizeText && (
-            <span
-              className="px-2 py-0.5 rounded-full border leading-none"
-              style={{
-                backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
-                borderColor: 'var(--polaris-border)',
-                color: 'var(--polaris-muted)'
-              }}
-            >
-              {sizeText}
-            </span>
-          )}
-        </div>
-        {dateRight && (
-          <span
-            className="shrink-0 text-right text-[11px]"
-            style={{
-              color: staleWarning ? 'var(--polaris-amber)' : 'var(--polaris-muted)',
-              opacity: staleWarning ? 0.92 : 0.8
-            }}
+      {/* 极简纯文字元数据行（左对齐图标左边缘，消灭胶囊汤） */}
+      {(() => {
+        const metaParts = [
+          showPlatformBadge && (app.platform === 'ios' || app.platform === 'android')
+            ? app.platform === 'android'
+              ? 'APK'
+              : 'IPA'
+            : '',
+          sourceBadgeLabel ? `来自 ${sourceBadgeLabel}` : '',
+          showCategoryBadge ? catMeta.label : '',
+          versionText,
+          sizeText,
+          !staleWarning ? dateRight : ''
+        ].filter(Boolean);
+        if (metaParts.length === 0 && !staleWarning) return null;
+        return (
+          <div
+            className="flex items-center gap-1 min-w-0 text-[12px] leading-snug polaris-num"
+            style={{ color: 'var(--polaris-muted)' }}
           >
-            {dateRight}
-          </span>
-        )}
-      </div>
+            {metaParts.length > 0 && (
+              <span className="min-w-0 truncate">{metaParts.join(' · ')}</span>
+            )}
+            {staleWarning && (
+              <span className="shrink-0 whitespace-nowrap">
+                {metaParts.length > 0 ? '· ' : ''}
+                <span style={{ color: 'var(--polaris-amber)' }}>{staleWarning}</span>
+              </span>
+            )}
+          </div>
+        );
+      })()}
 
       {/* 直接操作栏：收藏 / 复制 / (iOS .ipa 转 LCSign) / 下载或发布页 */}
       <div
@@ -744,19 +705,17 @@ export default function AppCard({
                   aria-label={isFav ? `取消收藏 ${app.name}` : `收藏 ${app.name}`}
                   title={isFav ? '取消收藏' : '收藏'}
                   onClick={(e) => onToggleFavorite(e, app)}
-                  className={`inline-flex items-center justify-center gap-1 rounded-full border text-[11px] font-medium whitespace-nowrap transition-colors ${
-                    nested ? 'px-2 py-1' : 'px-2.5 py-1'
+                  className={`inline-flex items-center justify-center gap-1 rounded-full text-[11px] font-medium whitespace-nowrap polaris-btn-press ${
+                    nested ? 'px-2.5 py-1' : 'px-3 py-1'
                   } ${isPopping ? 'polaris-pop' : ''}`}
                   style={
                     isFav
                       ? {
                           backgroundColor: 'var(--polaris-gold-soft)',
-                          borderColor: 'var(--polaris-gold-border)',
                           color: 'var(--polaris-gold)'
                         }
                       : {
-                          backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
-                          borderColor: 'var(--polaris-border)',
+                          backgroundColor: 'var(--polaris-action-bg)',
                           color: 'var(--polaris-text)'
                         }
                   }
@@ -779,12 +738,11 @@ export default function AppCard({
                           : '已复制下载直链'
                       );
                     }}
-                    className={`inline-flex items-center justify-center gap-1 rounded-full border text-[11px] font-medium whitespace-nowrap transition-colors ${
-                      nested ? 'px-2 py-1' : 'px-2.5 py-1'
+                    className={`inline-flex items-center justify-center gap-1 rounded-full text-[11px] font-medium whitespace-nowrap polaris-btn-press ${
+                      nested ? 'px-2.5 py-1' : 'px-3 py-1'
                     }`}
                     style={{
-                      backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
-                      borderColor: 'var(--polaris-border)',
+                      backgroundColor: 'var(--polaris-action-bg)',
                       color: 'var(--polaris-text)'
                     }}
                   >
@@ -802,12 +760,11 @@ export default function AppCard({
                       e.stopPropagation();
                       if (isDirectPackage) handleRecordDownload();
                     }}
-                    className={`inline-flex items-center justify-center gap-1 rounded-full border text-[11px] font-medium whitespace-nowrap transition-colors ${
-                      nested ? 'px-2 py-1' : 'px-2.5 py-1'
+                    className={`inline-flex items-center justify-center gap-1 rounded-full text-[11px] font-medium whitespace-nowrap polaris-btn-press ${
+                      nested ? 'px-2.5 py-1' : 'px-3 py-1'
                     }`}
                     style={{
-                      backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
-                      borderColor: 'var(--polaris-border)',
+                      backgroundColor: 'var(--polaris-action-bg)',
                       color: 'var(--polaris-text)'
                     }}
                   >
@@ -820,10 +777,9 @@ export default function AppCard({
               <div className="shrink-0 flex items-center flex-nowrap">
                 {hasSplitSigner && signerHref ? (
                   <div
-                    className="inline-flex items-stretch rounded-full border overflow-hidden select-none shrink-0 shadow-sm"
+                    className="inline-flex items-stretch rounded-full overflow-hidden select-none shrink-0 shadow-sm polaris-btn-press"
                     style={{
                       backgroundColor: 'var(--polaris-primary-bg)',
-                      borderColor: 'var(--polaris-primary-bg)',
                       color: 'var(--polaris-primary-fg)'
                     }}
                   >
@@ -898,7 +854,7 @@ export default function AppCard({
                         e.stopPropagation();
                         if (isDirectPackage) handleRecordDownload();
                       }}
-                      className={`inline-flex items-center gap-1 py-1 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 shadow-sm transition-transform active:scale-95 ${
+                      className={`inline-flex items-center gap-1 py-1 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 shadow-sm polaris-btn-press ${
                         nested ? 'px-2.5' : 'px-3'
                       }`}
                       style={{
@@ -1115,7 +1071,7 @@ export default function AppCard({
                                         e.stopPropagation();
                                         launchSigner(activeSigner.id, relMirrored.url, rel.assetName);
                                       }}
-                                      className="px-2 py-0.5 rounded-full text-[10px] font-semibold"
+                                      className="px-2 py-0.5 rounded-full text-[10px] font-semibold polaris-btn-press"
                                       style={{
                                         backgroundColor: 'var(--polaris-primary-bg)',
                                         color: 'var(--polaris-primary-fg)'
@@ -1128,11 +1084,13 @@ export default function AppCard({
                                     href={relMirrored.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    onClick={(e) => e.stopPropagation()}
-                                    className="px-2 py-0.5 rounded-full border text-[10px] font-medium"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      triggerHaptic('medium');
+                                    }}
+                                    className="px-2 py-0.5 rounded-full text-[10px] font-medium polaris-btn-press"
                                     style={{
-                                      backgroundColor: 'var(--polaris-card)',
-                                      borderColor: 'var(--polaris-border)',
+                                      backgroundColor: 'var(--polaris-action-bg)',
                                       color: 'var(--polaris-text)'
                                     }}
                                   >
