@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Semantic version without v prefix (e.g. 0.3.1)
+        description: Semantic version without v prefix (e.g. 0.4.2)
         type: string
-        default: '0.4.0'
+        default: '0.4.2'
         required: false
   push:
     tags:
@@ -27,6 +27,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Resolve version and tag
         id: meta
@@ -37,7 +39,7 @@ jobs:
             TAG_NAME="${GITHUB_REF_NAME}"
             IPA_VERSION="${TAG_NAME#ipa-v}"
           else
-            RAW="${INPUT_VERSION:-0.4.0}"
+            RAW="${INPUT_VERSION:-0.4.2}"
             RAW="${RAW#ipa-v}"
             RAW="${RAW#v}"
             IPA_VERSION="${RAW}"
@@ -151,6 +153,8 @@ jobs:
           SIZE_BYTES: ${{ steps.pkg.outputs.size_bytes }}
         run: |
           SIZE_MB=$(awk "BEGIN {printf \"%.2f\", ${SIZE_BYTES}/1048576}")
+          RELEASE_NOTES_FILE="docs/releases/v${IPA_VERSION}.md"
+
           cat > build-ipa-out/release-notes.md <<EOF
           ## 版本信息
 
@@ -164,15 +168,30 @@ jobs:
 
           ## 本次变更（Polaris v${IPA_VERSION}）
 
-          > **从 v0.2.x 及更早版本升级的迁移指南**：由于包名已收口为 \`app.polaris.ios\`，老版本用户需先在旧 App 的『设置 → 备份与恢复』导出 JSON，卸载旧包后安装新包，再导入 JSON 恢复收藏与配置。
+          EOF
 
-          - **搜 GitHub → 无限应用库闭环**：GitHub 公开搜索结果升级为一等 \`AppCard\`，严格按 \`owner/repo\` 精确匹配收藏（修复同名仓库碰撞 Bug），支持一键收藏纳入 ETag 实时追更、展开按需解析 Latest Release 的 \`.ipa\` / \`.apk\`（\`arm64-v8a\` 优先）与直接转签/镜像下载；混排场景展示克制 \`IPA\` / \`APK\` 微标。
-          - **隐藏装机热度与 3 维内联排序**：「高星热门」更名为「精选库」，移除「宝藏精选」与「精选」徽章，仅保留 \`热度\`（默认，累加最近 5 个 Release 平台资产下载量的隐藏 \`heatScore\`）、\`最近更新\`、\`高星\` 三个纯数学维度，收进 \`共 N 款\` 同行轻量下拉 \`按热度 ⌄\`（首屏卡片上方严格 <= 4 层）；管线优先正式稳定版，过滤 nightly / beta / dev / canary 日构包；展开详情底部按需懒加载 \`历史版本\`（最近 5 个含安装包旧版直下/转签）；超过 180 天 / 1 年未发版显示弱色停更预警。
-          - **收藏页高频主场进化**：砍掉「已下载」分组，升级为「收藏即追踪」（收藏即记 \`trackedVersion\`）；顶部精简为单行 2 格 \`44px\` 分段条（\`全部 N\` | \`可更新 M\`）+ 并排检查更新按钮；支持可更新自动置顶、常用置顶（Pin）、点击版本对比条直看更新日志。
-          - **自定义源升维**：顶部常驻跨源搜索框（命中含折叠源应用并标注 \`来自 XXX 源\`）、多源筛选胶囊、主动点击 \`粘贴并添加\`（绝不自动读剪贴板）、推荐公开源标示「第三方公开源」，非 URL 关键词支持一键搜 GitHub 开源源（\`topic:altsource\`）。
-          - **设置页精简与 iOS 18 原生质感**：外观内联为 \`浅色 | 深色 | 系统\`、新增默认首页 \`应用 | 收藏\`、移除通知行冗余「立即检查」按钮、新增可选「6 天重签提醒」；补齐公开 Telegram 交流反馈群与 GitHub Issues 入口；配齐 \`Any / Dark / Tinted\` 三版北极星图标、接入 \`@capacitor/haptics\` 触觉反馈，\`ShareExtension\` 同时支持导入 JSON 源与 GitHub 仓库。
-          - **保留不变**：三底栏（应用 / 收藏 / 设置）、Bundle ID \`app.polaris.ios\` 与双 URL Scheme（\`polaris://\` + \`newworld://\`）、全站单行统一操作栏与无后端纯静态架构。
+          if [[ -f "${RELEASE_NOTES_FILE}" && -s "${RELEASE_NOTES_FILE}" ]]; then
+            echo "Using release notes from ${RELEASE_NOTES_FILE}"
+            cat "${RELEASE_NOTES_FILE}" >> build-ipa-out/release-notes.md
+            printf "\n\n" >> build-ipa-out/release-notes.md
+          else
+            echo "Release notes file ${RELEASE_NOTES_FILE} not found; generating from git log"
+            PREV_TAG=$(git describe --tags --abbrev=0 --match 'ipa-v*' HEAD^ 2>/dev/null \
+              || git tag --list 'ipa-v*' --sort=-v:refname | grep -Fxv "${TAG_NAME}" | head -n 1 \
+              || true)
+            if [[ -n "${PREV_TAG}" ]]; then
+              CHANGELOG=$(git log --no-merges --pretty=format:'- %s (%h)' "${PREV_TAG}..HEAD" || true)
+            else
+              CHANGELOG=$(git log -n 20 --no-merges --pretty=format:'- %s (%h)' || true)
+            fi
+            if [[ -n "${CHANGELOG}" ]]; then
+              printf "%s\n\n" "${CHANGELOG}" >> build-ipa-out/release-notes.md
+            else
+              printf "%s\n\n" "- 常规维护与构建更新" >> build-ipa-out/release-notes.md
+            fi
+          fi
 
+          cat >> build-ipa-out/release-notes.md <<EOF
           ## 签名与安装方法
 
           ### 1. 支持的签名与安装工具
