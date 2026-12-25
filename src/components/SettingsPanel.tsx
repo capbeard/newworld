@@ -6,15 +6,18 @@ import {
   ChevronDown,
   ChevronRight,
   ChevronUp,
+  Clock,
   Download,
   ExternalLink,
   Gauge,
+  Home,
   Info,
   KeyRound,
+  MessageSquare,
+  Palette,
   RefreshCw,
   Send,
   Shield,
-  SlidersHorizontal,
   Upload,
   Wrench,
   X
@@ -22,13 +25,14 @@ import {
 import siteConfigJson from '../../public/data/config/site.json';
 import { fetchJsonWithTimeout, fetchSiteConfig } from '@/lib/data';
 import {
-  checkFavoriteUpdatesAndNotify,
   formatCacheTimestamp,
   getLocalNotifySummary,
   getNativeCapabilities,
   getSignerById,
   isNativeApp,
-  requestLocalNotifyPermission
+  requestLocalNotifyPermission,
+  syncResignReminderSchedule,
+  triggerHaptic
 } from '@/lib/native';
 import {
   compareVersions,
@@ -61,13 +65,7 @@ const InfoLegalModal = lazy(() =>
   import('./me/MeModals').then((m) => ({ default: m.InfoLegalModal }))
 );
 
-type SubmenuKey = 'prefs' | 'backup' | null;
-
-const THEME_LABELS: Record<ThemeMode, string> = {
-  dark: '深色',
-  light: '浅色',
-  system: '跟随系统'
-};
+type SubmenuKey = 'backup' | null;
 
 // Build-time static defaults guarantee zero CLS on first paint (no async row popping)
 const STATIC_SITE_CONFIG = siteConfigJson as SiteConfig;
@@ -98,7 +96,6 @@ export default function SettingsPanel() {
   const [ghTokenInput, setGhTokenInput] = useState<string>(() => getGitHubToken());
   const [hasLocalNotifyCap, setHasLocalNotifyCap] = useState(false);
   const [lastNotifyCheckAt, setLastNotifyCheckAt] = useState<string | null>(null);
-  const [checkingLocalNotify, setCheckingLocalNotify] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const showToast = useCallback((msg: string) => {
@@ -164,7 +161,7 @@ export default function SettingsPanel() {
     }
     try {
       const sub = new URLSearchParams(window.location.search).get('submenu');
-      if (sub === 'prefs' || sub === 'backup') {
+      if (sub === 'backup') {
         setActiveSubmenu(sub);
       }
     } catch {
@@ -229,7 +226,14 @@ export default function SettingsPanel() {
 
   const handleThemeChange = (mode: ThemeMode) => {
     savePrefs({ theme: mode });
+    triggerHaptic('selection');
     showToast(mode === 'dark' ? '已切换深色模式' : mode === 'light' ? '已切换浅色模式' : '已设为跟随系统');
+  };
+
+  const handleDefaultHomeChange = (home: 'apps' | 'favorites') => {
+    savePrefs({ defaultHomeTab: home });
+    triggerHaptic('selection');
+    showToast(home === 'favorites' ? '默认首页已设为「收藏」' : '默认首页已设为「应用」');
   };
 
   const handleOpenExport = () => {
@@ -378,66 +382,112 @@ export default function SettingsPanel() {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setActiveSubmenu('prefs')}
-          className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left"
+        {/* 外观：内联 3 格迷你分段控件（浅色 | 深色 | 系统） */}
+        <div
+          className="px-4 py-3 flex items-center justify-between gap-2"
           style={{ borderColor: 'var(--polaris-border)' }}
         >
           <span className="inline-flex items-center gap-2.5 min-w-0">
-            <SlidersHorizontal size={15} style={{ color: 'var(--polaris-muted)' }} className="shrink-0" />
-            <span className="font-medium text-sm">外观与偏好</span>
+            <Palette size={15} style={{ color: 'var(--polaris-muted)' }} className="shrink-0" />
+            <span className="font-medium text-sm">外观</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 shrink-0 truncate" style={{ color: 'var(--polaris-muted)' }}>
-            <span>{THEME_LABELS[prefs.theme]}</span>
-            <ChevronRight size={14} />
+          <div
+            role="group"
+            aria-label="外观模式"
+            className="shrink-0 inline-flex rounded-full p-0.5 border"
+            style={{ backgroundColor: 'var(--polaris-bg)', borderColor: 'var(--polaris-border)' }}
+          >
+            {(
+              [
+                { id: 'light', label: '浅色' },
+                { id: 'dark', label: '深色' },
+                { id: 'system', label: '系统' }
+              ] as const
+            ).map((opt) => {
+              const active = prefs.theme === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => handleThemeChange(opt.id)}
+                  className="px-2.5 py-1 rounded-full text-[11px] transition-colors"
+                  style={
+                    active
+                      ? {
+                          backgroundColor: 'var(--polaris-primary-bg)',
+                          color: 'var(--polaris-primary-fg)',
+                          fontWeight: 600
+                        }
+                      : { color: 'var(--polaris-muted)' }
+                  }
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 默认首页：内联 2 格分段控件（应用 | 收藏） */}
+        <div
+          className="px-4 py-3 flex items-center justify-between gap-2"
+          style={{ borderColor: 'var(--polaris-border)' }}
+        >
+          <span className="inline-flex items-center gap-2.5 min-w-0">
+            <Home size={15} style={{ color: 'var(--polaris-muted)' }} className="shrink-0" />
+            <span className="font-medium text-sm">默认首页</span>
           </span>
-        </button>
+          <div
+            role="group"
+            aria-label="默认首页"
+            className="shrink-0 inline-flex rounded-full p-0.5 border"
+            style={{ backgroundColor: 'var(--polaris-bg)', borderColor: 'var(--polaris-border)' }}
+          >
+            {(
+              [
+                { id: 'apps', label: '应用' },
+                { id: 'favorites', label: '收藏' }
+              ] as const
+            ).map((opt) => {
+              const active = (prefs.defaultHomeTab || 'apps') === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => handleDefaultHomeChange(opt.id)}
+                  className="px-3 py-1 rounded-full text-[11px] transition-colors"
+                  style={
+                    active
+                      ? {
+                          backgroundColor: 'var(--polaris-primary-bg)',
+                          color: 'var(--polaris-primary-fg)',
+                          fontWeight: 600
+                        }
+                      : { color: 'var(--polaris-muted)' }
+                  }
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         {hasLocalNotifyCap && (
-          <div className="px-4 py-3 space-y-2" style={{ borderColor: 'var(--polaris-border)' }}>
-            <div className="flex items-center justify-between gap-2">
-              <div className="min-w-0 space-y-0.5">
-                <div className="flex items-center gap-2.5 text-sm font-medium">
-                  <Bell size={15} style={{ color: 'var(--polaris-muted)' }} className="shrink-0" />
-                  <span>本地更新通知</span>
+          <>
+            <div className="px-4 py-3" style={{ borderColor: 'var(--polaris-border)' }}>
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0 space-y-0.5">
+                  <div className="flex items-center gap-2.5 text-sm font-medium">
+                    <Bell size={15} style={{ color: 'var(--polaris-muted)' }} className="shrink-0" />
+                    <span>本地更新通知</span>
+                  </div>
+                  <div className="text-[11px] pl-[25px] leading-relaxed" style={{ color: 'var(--polaris-muted)' }}>
+                    {lastNotifyCheckAt
+                      ? `启动与每日最多 1 次检查收藏更新（上次 ${formatCacheTimestamp(lastNotifyCheckAt)}）`
+                      : '启动与每日最多 1 次检查收藏更新，同版本不重复提醒'}
+                  </div>
                 </div>
-                <div className="text-[11px] truncate pl-[25px]" style={{ color: 'var(--polaris-muted)' }}>
-                  {lastNotifyCheckAt
-                    ? `启动 + 每日最多 1 次（上次 ${formatCacheTimestamp(lastNotifyCheckAt)}）`
-                    : '启动 + 每日最多 1 次检查收藏更新，同版本不重复'}
-                </div>
-              </div>
-              <div className="shrink-0 flex items-center gap-1.5">
-                <button
-                  type="button"
-                  disabled={checkingLocalNotify || prefs.localUpdateNotifyEnabled === false}
-                  onClick={() => {
-                    void (async () => {
-                      setCheckingLocalNotify(true);
-                      const res = await checkFavoriteUpdatesAndNotify('manual');
-                      setLastNotifyCheckAt(getLocalNotifySummary().lastCheckAt);
-                      setCheckingLocalNotify(false);
-                      if (res.newlyNotified > 0) {
-                        showToast(`已发送 ${res.newlyNotified} 项新版通知`);
-                      } else if (res.permission === 'denied') {
-                        showToast('未获得系统通知权限，请在系统设置开启');
-                      } else if (res.updatableTotal > 0) {
-                        showToast('当前版本已提醒过，不重复通知');
-                      } else {
-                        showToast('收藏应用均已是最新');
-                      }
-                    })();
-                  }}
-                  className="px-2.5 py-1 rounded-full border text-[11px] font-medium disabled:opacity-50"
-                  style={{
-                    backgroundColor: 'var(--polaris-surface)',
-                    borderColor: 'var(--polaris-border)',
-                    color: 'var(--polaris-text)'
-                  }}
-                >
-                  {checkingLocalNotify ? '检查中' : '立即检查'}
-                </button>
                 <button
                   type="button"
                   role="switch"
@@ -453,10 +503,11 @@ export default function SettingsPanel() {
                       }
                       const next = savePrefs({ localUpdateNotifyEnabled: nextEnabled });
                       setPrefs(next);
+                      triggerHaptic('selection');
                       showToast(nextEnabled ? '已开启本地更新通知' : '已关闭本地更新通知');
                     })();
                   }}
-                  className="px-2.5 py-1 rounded-full border text-[11px] font-semibold transition-colors"
+                  className="shrink-0 px-3 py-1 rounded-full border text-[11px] font-semibold transition-colors"
                   style={
                     prefs.localUpdateNotifyEnabled !== false
                       ? {
@@ -475,7 +526,60 @@ export default function SettingsPanel() {
                 </button>
               </div>
             </div>
-          </div>
+
+            <div className="px-4 py-3" style={{ borderColor: 'var(--polaris-border)' }}>
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0 space-y-0.5">
+                  <div className="flex items-center gap-2.5 text-sm font-medium">
+                    <Clock size={15} style={{ color: 'var(--polaris-muted)' }} className="shrink-0" />
+                    <span>6 天重签提醒</span>
+                  </div>
+                  <div className="text-[11px] pl-[25px] leading-relaxed" style={{ color: 'var(--polaris-muted)' }}>
+                    {prefs.lastSignedAt
+                      ? `SideStore / AltStore 续签提醒（上次转签 ${formatCacheTimestamp(prefs.lastSignedAt)}）`
+                      : '面向 SideStore / AltStore 用户，在点击转签 6 天后提醒续签'}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={Boolean(prefs.resignReminderEnabled)}
+                  onClick={() => {
+                    void (async () => {
+                      const nextEnabled = !prefs.resignReminderEnabled;
+                      if (nextEnabled) {
+                        const perm = await requestLocalNotifyPermission();
+                        if (perm === 'denied') {
+                          showToast('未获得系统通知权限，可在 iOS 设置中开启');
+                        }
+                      }
+                      const next = savePrefs({ resignReminderEnabled: nextEnabled });
+                      setPrefs(next);
+                      await syncResignReminderSchedule(nextEnabled, next.lastSignedAt);
+                      triggerHaptic('selection');
+                      showToast(nextEnabled ? '已开启 6 天重签提醒' : '已关闭 6 天重签提醒');
+                    })();
+                  }}
+                  className="shrink-0 px-3 py-1 rounded-full border text-[11px] font-semibold transition-colors"
+                  style={
+                    prefs.resignReminderEnabled
+                      ? {
+                          backgroundColor: 'var(--polaris-primary-bg)',
+                          color: 'var(--polaris-primary-fg)',
+                          borderColor: 'var(--polaris-primary-bg)'
+                        }
+                      : {
+                          backgroundColor: 'var(--polaris-surface)',
+                          color: 'var(--polaris-muted)',
+                          borderColor: 'var(--polaris-border)'
+                        }
+                  }
+                >
+                  {prefs.resignReminderEnabled ? '已开' : '已关'}
+                </button>
+              </div>
+            </div>
+          </>
         )}
       </section>
 
@@ -602,7 +706,23 @@ export default function SettingsPanel() {
           >
             <span className="inline-flex items-center gap-2 font-medium">
               <Send size={14} style={{ color: 'var(--polaris-muted)' }} />
-              <span>Telegram 群组</span>
+              <span>Telegram 交流反馈群</span>
+            </span>
+            <ExternalLink size={13} style={{ color: 'var(--polaris-muted)' }} />
+          </a>
+        )}
+
+        {safeRepoUrl && (
+          <a
+            href={`${safeRepoUrl.replace(/\/+$/, '')}/issues`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full px-4 py-3 flex items-center justify-between gap-2"
+            style={{ borderColor: 'var(--polaris-border)' }}
+          >
+            <span className="inline-flex items-center gap-2 font-medium">
+              <MessageSquare size={14} style={{ color: 'var(--polaris-muted)' }} />
+              <span>GitHub Issues 反馈</span>
             </span>
             <ExternalLink size={13} style={{ color: 'var(--polaris-muted)' }} />
           </a>
@@ -713,9 +833,7 @@ export default function SettingsPanel() {
               className="flex items-center justify-between gap-2 pb-2.5 border-b"
               style={{ borderColor: 'var(--polaris-border)' }}
             >
-              <h3 className="text-sm font-semibold">
-                {activeSubmenu === 'prefs' ? '外观与偏好' : '备份与恢复'}
-              </h3>
+              <h3 className="text-sm font-semibold">备份与恢复</h3>
               <button
                 type="button"
                 aria-label="关闭"
@@ -730,50 +848,6 @@ export default function SettingsPanel() {
                 <X size={15} />
               </button>
             </div>
-
-            {activeSubmenu === 'prefs' && (
-              <div className="space-y-4 text-xs">
-                <div className="flex items-center justify-between gap-2">
-                  <div>
-                    <div className="text-sm font-semibold">外观模式</div>
-                    <div style={{ color: 'var(--polaris-muted)' }}>深浅切换时自动适配北极星图标</div>
-                  </div>
-                  <div
-                    className="inline-flex rounded-full p-0.5 border"
-                    style={{ backgroundColor: 'var(--polaris-bg)', borderColor: 'var(--polaris-border)' }}
-                  >
-                    {(
-                      [
-                        { id: 'dark', label: '深色' },
-                        { id: 'light', label: '浅色' },
-                        { id: 'system', label: '系统' }
-                      ] as const
-                    ).map((opt) => {
-                      const active = prefs.theme === opt.id;
-                      return (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => handleThemeChange(opt.id)}
-                          className="px-2.5 py-1 rounded-full transition-colors"
-                          style={
-                            active
-                              ? {
-                                  backgroundColor: 'var(--polaris-primary-bg)',
-                                  color: 'var(--polaris-primary-fg)',
-                                  fontWeight: 600
-                                }
-                              : { color: 'var(--polaris-muted)' }
-                          }
-                        >
-                          {opt.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            )}
 
             {activeSubmenu === 'backup' && (
               <div className="space-y-3 text-xs">

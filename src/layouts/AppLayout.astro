@@ -92,11 +92,31 @@ const navItems = [
           }
           var raw = localStorage.getItem('polaris:prefs:v3');
           var mode = 'system';
+          var defaultHome = 'apps';
           if (raw) {
             var parsed = JSON.parse(raw);
             if (parsed && (parsed.theme === 'light' || parsed.theme === 'dark' || parsed.theme === 'system')) {
               mode = parsed.theme;
             }
+            if (parsed && parsed.defaultHomeTab === 'favorites') {
+              defaultHome = 'favorites';
+            }
+          }
+          var normRoot = (window.location.pathname || '/').replace(/\/index\.html$/i, '').replace(/\/+$/, '') || '/';
+          if (
+            defaultHome === 'favorites' &&
+            normRoot === '/' &&
+            !window.location.search &&
+            sessionStorage.getItem('polaris:home-redirected') !== '1'
+          ) {
+            sessionStorage.setItem('polaris:home-redirected', '1');
+            var isNativeBoot = Boolean(
+              window.Capacitor &&
+                typeof window.Capacitor.isNativePlatform === 'function' &&
+                window.Capacitor.isNativePlatform()
+            );
+            window.location.replace(isNativeBoot ? '/favorites/index.html' : '/favorites');
+            return;
           }
           var resolved = mode === 'system'
             ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
@@ -195,39 +215,6 @@ const navItems = [
           </button>
           <button
             id="polaris-app-reload-close"
-            type="button"
-            class="px-2 py-1 rounded-full border text-[11px]"
-            style="background-color: var(--polaris-surface); border-color: var(--polaris-border); color: var(--polaris-muted);"
-          >
-            稍后
-          </button>
-        </div>
-      </div>
-
-      <!-- 站内发现新版本轻提示条（单次会话可关闭） -->
-      <div
-        id="polaris-update-popup"
-        role="status"
-        aria-live="polite"
-        class="hidden fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-[456px] rounded-2xl border px-3.5 py-2.5 shadow-lg polaris-glass items-center justify-between gap-2.5"
-        style="border-color: var(--polaris-gold-border);"
-      >
-        <div class="min-w-0 flex items-center gap-2 text-xs">
-          <span class="w-2 h-2 rounded-full bg-red-500 shrink-0" aria-hidden="true"></span>
-          <span id="polaris-update-popup-text" class="truncate font-medium" style="color: var(--polaris-text);">
-            发现可更新应用
-          </span>
-        </div>
-        <div class="shrink-0 flex items-center gap-1.5">
-          <a
-            href="/favorites?filter=updatable"
-            class="px-2.5 py-1 rounded-full text-[11px] font-semibold"
-            style="background-color: var(--polaris-primary-bg); color: var(--polaris-primary-fg);"
-          >
-            立即查看
-          </a>
-          <button
-            id="polaris-update-popup-close"
             type="button"
             class="px-2 py-1 rounded-full border text-[11px]"
             style="background-color: var(--polaris-surface); border-color: var(--polaris-border); color: var(--polaris-muted);"
@@ -349,8 +336,6 @@ const navItems = [
         function applyFavBadgeCount(count) {
           var badge = document.getElementById('polaris-fav-badge');
           var link = document.getElementById('polaris-nav-favorites');
-          var popup = document.getElementById('polaris-update-popup');
-          var popupText = document.getElementById('polaris-update-popup-text');
           var n = Number(count) || 0;
           if (badge) {
             if (n > 0) badge.classList.remove('hidden');
@@ -359,36 +344,6 @@ const navItems = [
           if (link) {
             link.setAttribute('href', n > 0 ? '/favorites?filter=updatable' : '/favorites');
           }
-          if (popup) {
-            var dismissed = false;
-            try {
-              dismissed = sessionStorage.getItem('polaris:update-popup-dismissed') === '1';
-            } catch (e) {}
-            var normPath = (window.location.pathname || '/').replace(/\/index\.html$/i, '').replace(/\/+$/, '') || '/';
-            var onFavPage = normPath === '/favorites';
-            if (n > 0 && !onFavPage && !dismissed) {
-              if (popupText) popupText.textContent = '发现 ' + n + ' 款已下载应用有新版本';
-              popup.classList.remove('hidden');
-              popup.classList.add('flex');
-            } else {
-              popup.classList.add('hidden');
-              popup.classList.remove('flex');
-            }
-          }
-        }
-
-        var popupCloseBtn = document.getElementById('polaris-update-popup-close');
-        if (popupCloseBtn) {
-          popupCloseBtn.addEventListener('click', function () {
-            try {
-              sessionStorage.setItem('polaris:update-popup-dismissed', '1');
-            } catch (e) {}
-            var popupEl = document.getElementById('polaris-update-popup');
-            if (popupEl) {
-              popupEl.classList.add('hidden');
-              popupEl.classList.remove('flex');
-            }
-          });
         }
 
         function parseVerParts(v) {
@@ -447,11 +402,13 @@ const navItems = [
             var rawFav = localStorage.getItem('polaris:favorites:v3');
             var parsedFav = rawFav ? JSON.parse(rawFav) : null;
             var favList = Array.isArray(parsedFav) ? parsedFav : (parsedFav && Array.isArray(parsedFav.items) ? parsedFav.items : []);
-            var downloadedFavs = favList.filter(function (f) {
-              return f && f.type === 'app' && typeof f.downloadedVersion === 'string' && f.downloadedVersion.trim().length > 0;
+            var trackedFavs = favList.filter(function (f) {
+              if (!f || f.type !== 'app') return false;
+              var baseVer = f.trackedVersion || f.downloadedVersion || (f.snapshot && f.snapshot.version);
+              return typeof baseVer === 'string' && baseVer.trim().length > 0;
             });
 
-            if (downloadedFavs.length === 0) {
+            if (trackedFavs.length === 0) {
               localStorage.setItem('polaris:updatable-count:v1', '0');
               applyFavBadgeCount(0);
               return;
@@ -460,11 +417,11 @@ const navItems = [
             var cachedCount = parseInt(localStorage.getItem('polaris:updatable-count:v1') || '0', 10);
             if (!isNaN(cachedCount)) applyFavBadgeCount(cachedCount);
 
-            var needIos = downloadedFavs.some(function (f) {
+            var needIos = trackedFavs.some(function (f) {
               var tid = f.snapshot && f.snapshot.targetId ? String(f.snapshot.targetId) : '';
               return !String(f.canonicalId).startsWith('android:') || tid.startsWith('ios:');
             });
-            var needAndroid = downloadedFavs.some(function (f) {
+            var needAndroid = trackedFavs.some(function (f) {
               var tid = f.snapshot && f.snapshot.targetId ? String(f.snapshot.targetId) : '';
               return String(f.canonicalId).startsWith('android:') || tid.startsWith('android:');
             });
@@ -481,8 +438,9 @@ const navItems = [
               } catch (e) {}
               if (Object.keys(merged).length === 0 && Object.keys(liveCache).length === 0) return;
               var count = 0;
-              for (var i = 0; i < downloadedFavs.length; i++) {
-                var fav = downloadedFavs[i];
+              for (var i = 0; i < trackedFavs.length; i++) {
+                var fav = trackedFavs[i];
+                var baseVer = fav.trackedVersion || fav.downloadedVersion || (fav.snapshot && fav.snapshot.version) || '';
                 var tid = fav.snapshot && fav.snapshot.targetId ? fav.snapshot.targetId : '';
                 var latestVer = merged[fav.canonicalId] || (tid ? merged[tid] : '');
                 var repoUrl = (fav.snapshot && fav.snapshot.repoUrl) || '';
@@ -494,7 +452,7 @@ const navItems = [
                 }
                 if (!latestVer) continue;
                 var skipped = fav.ignoredVersion && !hasNewerVer(fav.ignoredVersion, latestVer);
-                if (!skipped && hasNewerVer(fav.downloadedVersion, latestVer)) count += 1;
+                if (!skipped && hasNewerVer(baseVer, latestVer)) count += 1;
               }
               localStorage.setItem('polaris:updatable-count:v1', String(count));
               applyFavBadgeCount(count);
@@ -534,9 +492,11 @@ const navItems = [
           }
         });
 
-        // 点击当前激活的底栏图标触发平滑回顶与页面刷新
+        // 点击底栏图标标记已自主选页 + 轻触觉；点击当前激活图标触发平滑回顶与刷新
         document.querySelectorAll('nav[aria-label="主导航"] a[data-tab-id]').forEach(function (a) {
           a.addEventListener('click', function (e) {
+            try { sessionStorage.setItem('polaris:home-redirected', '1'); } catch (err) {}
+            window.dispatchEvent(new CustomEvent('polaris:haptic', { detail: 'selection' }));
             if (a.getAttribute('data-active') === 'true') {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });

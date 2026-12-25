@@ -424,6 +424,9 @@ export function InfoLegalModal({ mode, appVersion, siteConfig, onClose }: InfoMo
               </p>
             </div>
             <p>{siteConfig?.aboutText}</p>
+            <p className="text-[11px] pt-1 opacity-85">
+              开发者：由 {siteConfig?.curatorName || 'capbeard'} 开源维护
+            </p>
           </div>
         ) : (
           <div className="space-y-3 text-xs leading-relaxed" style={{ color: 'var(--polaris-muted)' }}>

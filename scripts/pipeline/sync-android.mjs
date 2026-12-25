@@ -54,7 +54,7 @@ async function main() {
       hasToken ||
       bilingualStale ||
       hasLegacy32BitApk ||
-      ((!prev.latestVersion || !prevChannel?.sizeBytes || !prev.releaseNotes) &&
+      ((!prev.latestVersion || !prevChannel?.sizeBytes || !prev.releaseNotes || typeof prev.heatScore !== 'number') &&
         releaseCalls < maxLocalReleaseCalls);
     if (spec.githubOwnerRepo && needRelease) {
       rel = await fetchGitHubLatestReleaseOnly(spec.githubOwnerRepo, 'apk');
@@ -109,6 +109,13 @@ async function main() {
       (typeof prev.iconUrl === 'string' && prev.iconUrl.startsWith('https://') && prev.iconUrl) ||
       (owner && /^[A-Za-z0-9_.-]+$/.test(owner) ? `https://github.com/${owner}.png?size=128` : undefined);
 
+    const heatScore =
+      typeof rel?.heatScore === 'number' && rel.heatScore > 0
+        ? rel.heatScore
+        : typeof prev.heatScore === 'number' && prev.heatScore > 0
+          ? prev.heatScore
+          : undefined;
+
     nextItems.push({
       canonicalId: spec.canonicalId,
       platform: 'android',
@@ -120,10 +127,10 @@ async function main() {
       summary: cleanSummary,
       ...(releaseNotes ? { releaseNotes } : {}),
       category: classifyAppCategoryNode(cleanName, cleanSummary, spec.category),
-      // Android side strictly has no editorial picks or official endorsement
-      featured: false,
+      featured: Boolean(spec.featured),
       isOfficial: true,
       ...(typeof stars === 'number' ? { stars } : {}),
+      ...(typeof heatScore === 'number' ? { heatScore } : {}),
       versionDate: updatedAt,
       updatedAt,
       ...(version ? { latestVersion: version } : {}),

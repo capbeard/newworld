@@ -1,4 +1,6 @@
 export { initNativeShell } from './bootstrap';
+export { triggerHaptic } from './haptics';
+export type { HapticKind } from './haptics';
 export { installExternalLinkInterceptor, openExternalUrl } from './externalLinks';
 export {
   installInternalLinkInterceptor,
@@ -19,7 +21,9 @@ export {
   checkFavoriteUpdatesAndNotify,
   getLocalNotifySummary,
   initLocalNotifications,
-  requestLocalNotifyPermission
+  recordSignerLaunchAndScheduleResignReminder,
+  requestLocalNotifyPermission,
+  syncResignReminderSchedule
 } from './notifications';
 export type { UpdateCheckResult } from './notifications';
 export { initOfflineBanner } from './offlineBanner';
@@ -38,6 +42,7 @@ export { getNativeCapabilities, isNativeApp, isNativeIos } from './platform';
 export type { NativeCapabilities } from './platform';
 export {
   SHARE_IMPORT_EVENT,
+  extractGitHubRepoFromUrl,
   extractImportSourceUrl,
   initShareImportListener
 } from './shareImport';

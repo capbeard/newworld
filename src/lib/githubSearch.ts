@@ -1,3 +1,6 @@
+import type { AppEntry } from '@/types/contract';
+import { classifyAppCategory } from './classify';
+import { pickBestReleaseAssetClient } from './githubReleases';
 import { getGitHubToken } from './storage';
 import { sanitizeHttpsUrl } from './url';
 
@@ -15,7 +18,13 @@ export interface GitHubRepoHit {
   assetKind: 'ipa' | 'apk' | 'docker' | 'none';
   releaseUrl?: string;
   releaseAssetUrl?: string;
+  assetSize?: number;
+  releasePublishedAt?: string;
+  releaseNotes?: string;
   latestVersion?: string;
+  hasIpa?: boolean;
+  hasApk?: boolean;
+  inspected?: boolean;
   isLowRelevance?: boolean;
 }
 
@@ -106,40 +115,222 @@ async function fetchWithTimeout(url: string, timeoutMs = 6500): Promise<Response
   }
 }
 
+export interface InspectedReleaseResult {
+  matched: boolean;
+  hasIpa: boolean;
+  hasApk: boolean;
+  releaseUrl?: string;
+  releaseAssetUrl?: string;
+  assetSize?: number;
+  publishedAt?: string;
+  releaseNotes?: string;
+  latestVersion?: string;
+}
+
 async function inspectReleaseAsset(
   fullName: string,
   ext: 'ipa' | 'apk'
-): Promise<{
-  matched: boolean;
-  releaseUrl?: string;
-  releaseAssetUrl?: string;
-  latestVersion?: string;
-}> {
+): Promise<InspectedReleaseResult> {
   try {
     const res = await fetchWithTimeout(
       `https://api.github.com/repos/${fullName}/releases/latest`,
-      4500
+      5500
     );
-    if (!res.ok) return { matched: false };
+    if (!res.ok) return { matched: false, hasIpa: false, hasApk: false };
     const data = (await res.json()) as {
       tag_name?: string;
       html_url?: string;
-      assets?: Array<{ name?: string; browser_download_url?: string }>;
+      published_at?: string;
+      body?: string;
+      assets?: Array<{ name?: string; browser_download_url?: string; size?: number }>;
     };
     const assets = Array.isArray(data.assets) ? data.assets : [];
-    const suffix = ext === 'ipa' ? '.ipa' : '.apk';
-    const hit = assets.find((a) => (a.name || '').toLowerCase().endsWith(suffix));
-    const safeAsset = sanitizeHttpsUrl(hit?.browser_download_url);
+    const ipaAsset = pickBestReleaseAssetClient(assets, 'ipa');
+    const apkAsset = pickBestReleaseAssetClient(assets, 'apk');
+    const targetAsset = ext === 'ipa' ? ipaAsset : apkAsset;
     const safeRelease = sanitizeHttpsUrl(data.html_url);
     return {
-      matched: Boolean(hit && safeAsset),
+      matched: Boolean(targetAsset),
+      hasIpa: Boolean(ipaAsset),
+      hasApk: Boolean(apkAsset),
       releaseUrl: safeRelease,
-      releaseAssetUrl: safeAsset,
+      releaseAssetUrl: targetAsset?.url,
+      assetSize: targetAsset?.size,
+      publishedAt: typeof data.published_at === 'string' ? data.published_at : undefined,
+      releaseNotes:
+        typeof data.body === 'string' && data.body.trim()
+          ? data.body.trim().slice(0, 1200)
+          : undefined,
       latestVersion:
         typeof data.tag_name === 'string' ? data.tag_name.replace(/^v/i, '') : undefined
     };
   } catch {
-    return { matched: false };
+    return { matched: false, hasIpa: false, hasApk: false };
+  }
+}
+
+/** On-demand resolve latest release assets for an uninspected GitHub search result. */
+export async function fetchGitHubRepoRelease(
+  fullName: string,
+  mode: 'ios' | 'android'
+): Promise<InspectedReleaseResult> {
+  return inspectReleaseAsset(fullName, mode === 'android' ? 'apk' : 'ipa');
+}
+
+/** Fetch single GitHub repository + latest release for Share Extension import. */
+export async function fetchGitHubRepoByFullName(
+  fullName: string,
+  mode: 'ios' | 'android'
+): Promise<GitHubRepoHit | null> {
+  const clean = fullName.trim().replace(/^\/+|\/+$/g, '');
+  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(clean)) return null;
+  try {
+    const res = await fetchWithTimeout(`https://api.github.com/repos/${clean}`, 6500);
+    if (!res.ok) return null;
+    const item = (await res.json()) as {
+      id: number;
+      full_name?: string;
+      name?: string;
+      description?: string | null;
+      html_url?: string;
+      stargazers_count?: number;
+      updated_at?: string;
+      topics?: string[];
+    };
+    const htmlUrl = sanitizeHttpsUrl(item.html_url);
+    if (!htmlUrl || !item.full_name) return null;
+    const ext = mode === 'android' ? 'apk' : 'ipa';
+    const rel = await inspectReleaseAsset(item.full_name, ext);
+    return {
+      id: item.id,
+      fullName: item.full_name,
+      name: item.name || item.full_name,
+      description:
+        typeof item.description === 'string' && item.description.trim()
+          ? item.description.trim()
+          : '暂无仓库简介',
+      htmlUrl,
+      stars: typeof item.stargazers_count === 'number' ? item.stargazers_count : 0,
+      updatedAt: typeof item.updated_at === 'string' ? item.updated_at : '',
+      topics: Array.isArray(item.topics) ? item.topics.slice(0, 4) : [],
+      assetKind: rel.matched ? ext : 'none',
+      releaseUrl: rel.releaseUrl,
+      releaseAssetUrl: rel.releaseAssetUrl,
+      assetSize: rel.assetSize,
+      releasePublishedAt: rel.publishedAt,
+      releaseNotes: rel.releaseNotes,
+      latestVersion: rel.latestVersion,
+      hasIpa: rel.hasIpa,
+      hasApk: rel.hasApk,
+      inspected: true
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** Convert any GitHub search hit into a first-class AppEntry compatible with AppCard & Favorites. */
+export function githubHitToAppEntry(
+  hit: GitHubRepoHit,
+  fallbackPlatform: 'ios' | 'android'
+): AppEntry {
+  const effectivePlatform: 'ios' | 'android' =
+    hit.assetKind === 'apk'
+      ? 'android'
+      : hit.assetKind === 'ipa'
+        ? 'ios'
+        : fallbackPlatform;
+  const owner = hit.fullName.split('/')[0] || '';
+  const channelUrl = hit.releaseAssetUrl || hit.releaseUrl || hit.htmlUrl;
+  const action =
+    hit.assetKind === 'ipa'
+      ? 'ipa'
+      : hit.assetKind === 'apk'
+        ? 'apk'
+        : 'page';
+  const updatedAt = hit.releasePublishedAt || hit.updatedAt;
+
+  return {
+    canonicalId: `${effectivePlatform}:gh:${hit.fullName}`,
+    platform: effectivePlatform,
+    name: hit.name,
+    ...(owner ? { author: owner, iconUrl: `https://github.com/${owner}.png?size=80` } : {}),
+    repoUrl: hit.htmlUrl,
+    summary: hit.description || '来自 GitHub 公开搜索的开源仓库。',
+    ...(hit.releaseNotes ? { releaseNotes: hit.releaseNotes } : {}),
+    hasReleaseNotes: Boolean(hit.releaseNotes),
+    category: classifyAppCategory(hit.name, hit.description),
+    featured: false,
+    isOfficial: true,
+    stars: hit.stars > 0 ? hit.stars : undefined,
+    latestVersion: hit.latestVersion,
+    versionDate: updatedAt || undefined,
+    updatedAt: updatedAt || undefined,
+    channels: [
+      {
+        kind: 'official',
+        action,
+        label: action === 'page' ? 'GitHub 仓库' : 'GitHub Releases',
+        url: channelUrl,
+        ...(hit.releaseUrl ? { releaseUrl: hit.releaseUrl } : {}),
+        ...(hit.latestVersion ? { version: hit.latestVersion } : {}),
+        ...(updatedAt ? { releasedAt: updatedAt } : {}),
+        ...(typeof hit.assetSize === 'number' && hit.assetSize > 0
+          ? { sizeBytes: hit.assetSize }
+          : {}),
+        lastCheckedAt: new Date().toISOString(),
+        status: 'ok'
+      }
+    ]
+  };
+}
+
+/** Search public open-source AltSource repositories on GitHub when user enters a non-URL keyword. */
+export async function searchGitHubAltSources(
+  rawKeyword: string
+): Promise<
+  | { ok: true; items: Array<{ id: number; fullName: string; description: string; stars: number; htmlUrl: string }> }
+  | { ok: false; message: string }
+> {
+  const q = rawKeyword.trim();
+  if (!q) return { ok: false, message: '请输入关键词' };
+  const query = `${q} (topic:altsource OR topic:altstore-source OR altstore-source)`;
+  try {
+    const res = await fetchWithTimeout(
+      `https://api.github.com/search/repositories?q=${encodeURIComponent(query)}&sort=stars&order=desc&per_page=8`,
+      7000
+    );
+    if (res.status === 403 || res.status === 429) {
+      return { ok: false, message: 'GitHub 公开搜索频率达临时上限，请稍后再试' };
+    }
+    if (!res.ok) {
+      return { ok: false, message: `检索失败（HTTP ${res.status}）` };
+    }
+    const data = (await res.json()) as {
+      items?: Array<{
+        id: number;
+        full_name?: string;
+        description?: string | null;
+        stargazers_count?: number;
+        html_url?: string;
+      }>;
+    };
+    const items = (Array.isArray(data.items) ? data.items : [])
+      .map((it) => {
+        const htmlUrl = sanitizeHttpsUrl(it.html_url);
+        if (!htmlUrl || !it.full_name) return null;
+        return {
+          id: it.id,
+          fullName: it.full_name,
+          description: (it.description || '开源 AltSource 软件源仓库').trim(),
+          stars: typeof it.stargazers_count === 'number' ? it.stargazers_count : 0,
+          htmlUrl
+        };
+      })
+      .filter((x): x is { id: number; fullName: string; description: string; stars: number; htmlUrl: string } => x !== null);
+    return { ok: true, items };
+  } catch {
+    return { ok: false, message: '网络请求超时，请稍后再试' };
   }
 }
 
@@ -247,8 +438,14 @@ export async function searchGitHubRepos(
       checks.forEach((chk, idx) => {
         const target = inspectTargets[idx];
         if (!target) return;
+        target.inspected = true;
+        target.hasIpa = chk.hasIpa;
+        target.hasApk = chk.hasApk;
         target.releaseUrl = chk.releaseUrl;
         target.releaseAssetUrl = chk.releaseAssetUrl;
+        target.assetSize = chk.assetSize;
+        target.releasePublishedAt = chk.publishedAt;
+        target.releaseNotes = chk.releaseNotes;
         target.latestVersion = chk.latestVersion;
         if (chk.matched) {
           target.assetKind = ext;

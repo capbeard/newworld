@@ -13,9 +13,11 @@ import {
   type LiveReleaseInfo
 } from '@/lib/githubReleases';
 import { compareVersions, isVersionUpdatePending } from '@/lib/mirror';
+import { triggerHaptic } from '@/lib/native';
 import {
   STORAGE_CHANGE_EVENT,
   buildAppFavoriteSnapshot,
+  getFavoriteTrackedVersion,
   getFavorites,
   getPrefs,
   markAllFavoritesInstalled,
@@ -38,7 +40,7 @@ const ReviewFavoriteModal = lazy(() =>
   import('./me/MeModals').then((m) => ({ default: m.ReviewFavoriteModal }))
 );
 
-type FavFilter = 'all' | 'downloaded' | 'updatable';
+type FavFilter = 'all' | 'updatable';
 
 function isValidAppCategory(cat?: string): cat is AppCategory {
   return (
@@ -105,7 +107,7 @@ function getInitialFavFilter(): FavFilter {
   if (typeof window === 'undefined') return 'all';
   try {
     const f = new URLSearchParams(window.location.search).get('filter');
-    if (f === 'updatable' || f === 'downloaded') return f;
+    if (f === 'updatable') return f;
   } catch {
     // ignore
   }
@@ -224,6 +226,7 @@ export default function FavoritesPanel() {
           if (res.rateLimited) {
             showToast('已达 GitHub 限额（60 次/时），可在设置→进阶配置本地 Token');
           } else {
+            triggerHaptic('success');
             showToast(
               res.updatedCount > 0
                 ? `已实时核对 GitHub 最新版本（刷新 ${res.updatedCount} 项）`
@@ -311,16 +314,12 @@ export default function FavoritesPanel() {
 
   const isFavUpdatable = useCallback(
     (fav: FavoriteRecord): boolean => {
-      if (!fav.downloadedVersion) return false;
+      const tracked = getFavoriteTrackedVersion(fav);
+      if (!tracked) return false;
       const latestVer = resolveLatestVersion(fav);
-      return isVersionUpdatePending(fav.downloadedVersion, latestVer, fav.ignoredVersion);
+      return isVersionUpdatePending(tracked, latestVer, fav.ignoredVersion);
     },
     [resolveLatestVersion]
-  );
-
-  const downloadedCount = useMemo(
-    () => favorites.filter((f) => Boolean(f.downloadedVersion?.trim())).length,
-    [favorites]
   );
 
   const updatableFavorites = useMemo(
@@ -329,11 +328,22 @@ export default function FavoritesPanel() {
   );
 
   const updatableCount = updatableFavorites.length;
+  const hasMixedPlatforms = useMemo(() => {
+    let hasIos = false;
+    let hasAndroid = false;
+    for (const f of favorites) {
+      if (f.type !== 'app') continue;
+      if (f.canonicalId.startsWith('android:')) hasAndroid = true;
+      else hasIos = true;
+      if (hasIos && hasAndroid) return true;
+    }
+    return false;
+  }, [favorites]);
 
   useEffect(() => {
-    const hasDownloaded = favorites.some((f) => f.type === 'app' && Boolean(f.downloadedVersion));
+    const hasTracked = favorites.some((f) => f.type === 'app' && Boolean(getFavoriteTrackedVersion(f)));
     const catalogLoaded = Object.keys(appCatalog).length > 0;
-    if (hasDownloaded && !catalogLoaded && Object.keys(liveReleases).length === 0) return;
+    if (hasTracked && !catalogLoaded && Object.keys(liveReleases).length === 0) return;
     try {
       localStorage.setItem('polaris:updatable-count:v1', String(updatableCount));
       const badgeEl = document.getElementById('polaris-fav-badge');
@@ -350,13 +360,12 @@ export default function FavoritesPanel() {
     }
   }, [favorites, appCatalog, liveReleases, updatableCount]);
 
-  // 排序口径：可更新优先置顶，其次按收藏时间（savedAt）倒序
+  // 排序口径：可更新自动置顶 → 常用置顶（Pin）→ 更新时间倒序
   const orderedFavorites = useMemo(() => {
     const q = favQuery.trim().toLowerCase();
     const matched = favorites.filter((item) => {
       if (item.type === 'docker') return false;
       if (favFilter === 'updatable' && !isFavUpdatable(item)) return false;
-      if (favFilter === 'downloaded' && !item.downloadedVersion?.trim()) return false;
       if (!q) return true;
       const resolvedApp = appCatalog[item.canonicalId];
       const haystack = [
@@ -376,12 +385,25 @@ export default function FavoritesPanel() {
       const aUp = isFavUpdatable(a) ? 1 : 0;
       const bUp = isFavUpdatable(b) ? 1 : 0;
       if (aUp !== bUp) return bUp - aUp;
-      return String(b.savedAt || '').localeCompare(String(a.savedAt || ''));
+
+      const aPin = a.pinned ? 1 : 0;
+      const bPin = b.pinned ? 1 : 0;
+      if (aPin !== bPin) return bPin - aPin;
+      if (aPin && bPin) {
+        const pDiff = String(b.pinnedAt || '').localeCompare(String(a.pinnedAt || ''));
+        if (pDiff !== 0) return pDiff;
+      }
+
+      const appA = a.type === 'app' ? resolveAppEntryWithLive(a) : null;
+      const appB = b.type === 'app' ? resolveAppEntryWithLive(b) : null;
+      const tA = appA?.versionDate || appA?.updatedAt || a.snapshot.updatedAt || a.savedAt || '';
+      const tB = appB?.versionDate || appB?.updatedAt || b.snapshot.updatedAt || b.savedAt || '';
+      return String(tB).localeCompare(String(tA));
     });
-  }, [favorites, favQuery, favFilter, isFavUpdatable, appCatalog]);
+  }, [favorites, favQuery, favFilter, isFavUpdatable, appCatalog, resolveAppEntryWithLive]);
 
   const favSwipeHandlers = useSwipeTabs(
-    ['all', 'downloaded', 'updatable'] as const,
+    ['all', 'updatable'] as const,
     favFilter,
     setFavFilter
   );
@@ -406,6 +428,7 @@ export default function FavoritesPanel() {
       snapshot: buildAppFavoriteSnapshot(app)
     });
     setPopId(app.canonicalId);
+    triggerHaptic('light');
     setTimeout(() => setPopId((prev) => (prev === app.canonicalId ? null : prev)), 260);
     showToast(saved ? '已加入收藏夹' : '已取消收藏');
   };
@@ -431,8 +454,7 @@ export default function FavoritesPanel() {
     count: number;
     highlightGold?: boolean;
   }> = [
-    { id: 'all', label: '全部', count: favorites.length },
-    { id: 'downloaded', label: '已下载', count: downloadedCount },
+    { id: 'all', label: '全部', count: favorites.filter((f) => f.type !== 'docker').length },
     {
       id: 'updatable',
       label: '可更新',
@@ -469,110 +491,97 @@ export default function FavoritesPanel() {
         </section>
       ) : (
         <>
-          {/* 顶部实时追更状态栏 + 极简刷新按钮 */}
-          <div className="flex items-center justify-between gap-2 px-0.5 text-[11px]" style={{ color: 'var(--polaris-muted)' }}>
-            <span className="truncate polaris-num">
-              {checkingLive
-                ? '正在核对 GitHub 最新版本...'
-                : liveCheckedAt
-                  ? `已实时核对 GitHub 最新版本 · ${formatRelativeTime(new Date(liveCheckedAt).toISOString())}`
-                  : '点击右侧按钮实时核对 GitHub 最新版本'}
-            </span>
+          {/* 单行 2 格紧凑分段条（高 44px）+ 右侧并排检查更新按钮 */}
+          <div className="flex items-center gap-2">
+            <section
+              role="tablist"
+              aria-label="收藏统计与筛选"
+              className="flex-1 min-w-0 polaris-glass rounded-2xl border p-1 grid grid-cols-2 h-[44px] items-stretch"
+              style={{ borderColor: 'var(--polaris-border)' }}
+            >
+              {segments.map((seg) => {
+                const active = favFilter === seg.id;
+                const countColor = active
+                  ? seg.highlightGold
+                    ? 'var(--polaris-amber-on-primary)'
+                    : 'var(--polaris-segment-active-fg)'
+                  : seg.highlightGold
+                    ? 'var(--polaris-amber)'
+                    : seg.count === 0
+                      ? 'var(--polaris-muted)'
+                      : 'var(--polaris-text)';
+
+                return (
+                  <button
+                    key={seg.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => {
+                      if (favFilter === seg.id) return;
+                      triggerHaptic('selection');
+                      setFavFilter(seg.id);
+                    }}
+                    className="relative flex items-center justify-center gap-1.5 rounded-xl text-xs transition-all active:scale-[0.98]"
+                    style={
+                      active
+                        ? {
+                            backgroundColor: 'var(--polaris-segment-active-bg)',
+                            color: 'var(--polaris-segment-active-fg)',
+                            boxShadow: '0 1px 4px rgba(0,0,0,0.14)',
+                            fontWeight: 600
+                          }
+                        : {
+                            backgroundColor: 'transparent',
+                            color: 'var(--polaris-muted)',
+                            fontWeight: 500
+                          }
+                    }
+                  >
+                    <span>{seg.label}</span>
+                    <span
+                      className={`tabular-nums polaris-num font-semibold ${
+                        seg.count === 0 && !seg.highlightGold && !active ? 'opacity-50' : ''
+                      }`}
+                      style={{ color: countColor }}
+                    >
+                      {seg.count}
+                    </span>
+                    {seg.highlightGold && (
+                      <span
+                        aria-hidden="true"
+                        className="w-1.5 h-1.5 rounded-full shrink-0"
+                        style={{
+                          backgroundColor: active
+                            ? 'var(--polaris-amber-on-primary)'
+                            : 'var(--polaris-amber)'
+                        }}
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </section>
+
             <button
               type="button"
               aria-label="检查更新"
-              title="检查更新（ETag 实时核对 GitHub）"
+              title={
+                liveCheckedAt
+                  ? `上次核对：${formatRelativeTime(new Date(liveCheckedAt).toISOString())}（点击立即检查）`
+                  : '检查更新（ETag 实时核对 GitHub）'
+              }
               disabled={checkingLive}
               onClick={() => void runLiveCheck(true)}
-              className="shrink-0 w-7 h-7 rounded-full border inline-flex items-center justify-center transition-colors disabled:opacity-60"
+              className="shrink-0 w-[44px] h-[44px] rounded-2xl border polaris-glass inline-flex items-center justify-center transition-colors disabled:opacity-60"
               style={{
-                backgroundColor: 'var(--polaris-card)',
                 borderColor: 'var(--polaris-border)',
                 color: 'var(--polaris-text)'
               }}
             >
-              <RefreshCw size={13} className={checkingLive ? 'animate-spin' : ''} />
+              <RefreshCw size={15} className={checkingLive ? 'animate-spin' : ''} />
             </button>
           </div>
-
-          {/* Segmented Metric Bar（二合一：统计 + 筛选） */}
-          <section
-            role="tablist"
-            aria-label="收藏统计与筛选"
-            className="polaris-glass rounded-2xl border p-1 grid grid-cols-3 h-[64px] items-stretch"
-            style={{ borderColor: 'var(--polaris-border)' }}
-          >
-            {segments.map((seg, idx) => {
-              const active = favFilter === seg.id;
-              const prevActive = idx > 0 && favFilter === segments[idx - 1].id;
-              const showLeftDivider = idx > 0 && !active && !prevActive;
-              const numberColor = active
-                ? seg.highlightGold
-                  ? 'var(--polaris-amber-on-primary)'
-                  : 'var(--polaris-segment-active-fg)'
-                : seg.highlightGold
-                  ? 'var(--polaris-amber)'
-                  : seg.count === 0
-                    ? 'var(--polaris-muted)'
-                    : 'var(--polaris-text)';
-
-              return (
-                <button
-                  key={seg.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setFavFilter(seg.id)}
-                  className="relative flex flex-col items-center justify-center gap-0.5 rounded-xl transition-all active:scale-[0.98]"
-                  style={
-                    active
-                      ? {
-                          backgroundColor: 'var(--polaris-segment-active-bg)',
-                          boxShadow: '0 1px 4px rgba(0,0,0,0.16)',
-                          border: '1px solid var(--polaris-border)'
-                        }
-                      : {
-                          backgroundColor: 'transparent',
-                          border: '1px solid transparent'
-                        }
-                  }
-                >
-                  {showLeftDivider && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute left-0 top-3 bottom-3 w-px opacity-50"
-                      style={{ backgroundColor: 'var(--polaris-border)' }}
-                    />
-                  )}
-                  {seg.highlightGold && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-2 right-3 w-1.5 h-1.5 rounded-full"
-                      style={{
-                        backgroundColor: active
-                          ? 'var(--polaris-amber-on-primary)'
-                          : 'var(--polaris-amber)'
-                      }}
-                    />
-                  )}
-                  <span
-                    className={`text-[20px] font-semibold leading-tight tabular-nums polaris-num ${
-                      seg.count === 0 && !seg.highlightGold && !active ? 'opacity-45' : ''
-                    }`}
-                    style={{ color: numberColor }}
-                  >
-                    {seg.count}
-                  </span>
-                  <span
-                    className="text-[11px] font-medium leading-none"
-                    style={{ color: active ? 'var(--polaris-segment-active-sub)' : 'var(--polaris-muted)' }}
-                  >
-                    {seg.label}
-                  </span>
-                </button>
-              );
-            })}
-          </section>
 
           {/* 搜索栏 + 待更新批量操作 */}
           <section {...favSwipeHandlers} className="space-y-2.5">
@@ -637,16 +646,12 @@ export default function FavoritesPanel() {
                 <p className="text-sm font-medium" style={{ color: 'var(--polaris-text)' }}>
                   {favFilter === 'updatable'
                     ? '当前没有检测到待更新应用'
-                    : favFilter === 'downloaded'
-                      ? '当前还没有记录已下载的应用'
-                      : '未找到匹配的收藏'}
+                    : '未找到匹配的收藏'}
                 </p>
                 <p>
                   {favFilter === 'updatable'
-                    ? '已记录下载版本的条目均已是最新（或已跳过当前版本）。'
-                    : favFilter === 'downloaded'
-                      ? '在「应用」点击下载或唤起签名工具时会自动记录版本，便于后续追踪更新。'
-                      : '试试清空搜索关键词或切换上方分段查看。'}
+                    ? '已追踪版本的收藏应用均已是最新（或已跳过当前版本）。'
+                    : '试试清空搜索关键词或切换上方分段查看。'}
                 </p>
               </div>
             ) : (
@@ -654,6 +659,11 @@ export default function FavoritesPanel() {
                 {orderedFavorites.map((fav) => {
                   if (fav.type === 'app') {
                     const resolvedApp = resolveAppEntryWithLive(fav);
+                    const repoKey =
+                      extractGitHubRepoKey(resolvedApp.repoUrl) ||
+                      extractGitHubRepoKey(resolvedApp.channels[0]?.url) ||
+                      extractGitHubRepoKey(fav.snapshot.repoUrl) ||
+                      extractGitHubRepoKey(fav.snapshot.url);
                     return (
                       <AppCard
                         key={fav.canonicalId}
@@ -662,7 +672,10 @@ export default function FavoritesPanel() {
                         siteConfig={siteConfig}
                         favorites={favorites}
                         showCategoryBadge
+                        showPlatformBadge={hasMixedPlatforms}
+                        showPinButton
                         showDownloadedBanner
+                        liveReleaseNotes={repoKey ? liveReleases[repoKey]?.releaseBody : undefined}
                         isPopping={popId === resolvedApp.canonicalId}
                         onToggleFavorite={handleToggleAppFav}
                         onCopy={(text, msg) => void copyText(text, msg)}

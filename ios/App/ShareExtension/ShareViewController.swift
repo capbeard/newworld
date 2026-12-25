@@ -31,7 +31,7 @@ final class ShareViewController: UIViewController {
         titleLabel.font = UIFont.systemFont(ofSize: 16, weight: .semibold)
         titleLabel.textColor = UIColor(red: 0.96, green: 0.96, blue: 0.97, alpha: 1.0)
         titleLabel.textAlignment = .center
-        titleLabel.text = "导入软件源到 Polaris"
+        titleLabel.text = "导入到 Polaris"
         cardView.addSubview(titleLabel)
 
         spinner.translatesAutoresizingMaskIntoConstraints = false
@@ -44,7 +44,7 @@ final class ShareViewController: UIViewController {
         messageLabel.textColor = UIColor(red: 0.61, green: 0.65, blue: 0.72, alpha: 1.0)
         messageLabel.textAlignment = .center
         messageLabel.numberOfLines = 0
-        messageLabel.text = "正在识别分享的软件源链接..."
+        messageLabel.text = "正在识别软件源或 GitHub 仓库链接..."
         cardView.addSubview(messageLabel)
 
         closeButton.translatesAutoresizingMaskIntoConstraints = false
@@ -159,7 +159,11 @@ final class ShareViewController: UIViewController {
 
         var components = URLComponents()
         components.scheme = "polaris"
-        components.host = "import-source"
+        if isGitHubRepoURL(url) {
+            components.host = "import-repo"
+        } else {
+            components.host = "import-source"
+        }
         components.queryItems = [URLQueryItem(name: "url", value: trimmed)]
         guard let deepLink = components.url else {
             showError("链接编码失败，请复制后回到应用内手动添加。")
@@ -171,9 +175,24 @@ final class ShareViewController: UIViewController {
             if opened {
                 self.extensionContext?.completeRequest(returningItems: nil, completionHandler: nil)
             } else {
-                self.showError("未能自动打开 Polaris 主应用，请回到应用内「应用 -> 自定义源」手动粘贴该链接。")
+                self.showError("未能自动打开 Polaris 主应用，请回到应用内手动粘贴该链接。")
             }
         }
+    }
+
+    private func isGitHubRepoURL(_ url: URL) -> Bool {
+        guard let host = url.host?.lowercased(), host == "github.com" || host == "www.github.com" else {
+            return false
+        }
+        let parts = url.pathComponents.filter { $0 != "/" && !$0.isEmpty }
+        guard parts.count >= 2 else { return false }
+        let reserved: Set<String> = ["search", "topics", "explore", "settings", "notifications", "orgs", "marketplace", "sponsors", "features", "about", "pricing", "login", "join", "collections", "trending"]
+        if reserved.contains(parts[0].lowercased()) { return false }
+        if parts.count >= 3 && (parts[2] == "raw" || parts[2] == "blob") && url.path.lowercased().hasSuffix(".json") {
+            return false
+        }
+        if parts[1].lowercased().hasSuffix(".json") { return false }
+        return true
     }
 
     private func openHostApp(_ url: URL) -> Bool {

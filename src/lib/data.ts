@@ -34,7 +34,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
   repoUrl: 'https://github.com/capbeard/polaris',
   telegramChannelUrl: '',
   telegramFeedbackUrl: '',
-  telegramGroupUrl: '',
+  telegramGroupUrl: 'https://t.me/newworld_app',
   telegramNote: '',
   telegramBotUsername: '',
   telegramBotNote: '',
@@ -54,7 +54,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
       name: 'capbeard 开源软件源（lcsign.json）',
       url: 'https://raw.githubusercontent.com/capbeard/ipa-source/main/lcsign.json',
       platform: 'ios',
-      summary: '公开 GitHub 仓库维护的常用开源 iOS 应用直链源（29 款）'
+      summary: '公开 GitHub 仓库维护的常用开源 iOS 应用直链源'
     },
     {
       id: 'preset-altgallery',
@@ -62,6 +62,20 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
       url: 'https://raw.githubusercontent.com/bebound/AltGallery/master/all-apps.json',
       platform: 'ios',
       summary: '社区公开维护的 AltSource 开源应用聚合源'
+    },
+    {
+      id: 'preset-sidestore-community',
+      name: 'SideStore 社区公开源',
+      url: 'https://community-apps.sidestore.io/sidecommunity.json',
+      platform: 'ios',
+      summary: 'SideStore 官方维护的社区开源应用聚合源'
+    },
+    {
+      id: 'preset-altstore-official',
+      name: 'AltStore 官方公开源',
+      url: 'https://apps.altstore.io',
+      platform: 'ios',
+      summary: 'AltStore 官方发布的标杆应用源（Delta / Clip 等）'
     }
   ],
   aboutText:
@@ -414,9 +428,13 @@ async function fetchPlatformApps(
             ? item.hasReleaseNotes
             : Boolean(releaseNotes),
         category: classifyAppCategory(name, summary, item.category),
-        featured: platform === 'ios' ? Boolean(item.featured) : false,
+        featured: Boolean(item.featured),
         isOfficial,
         stars: typeof item.stars === 'number' ? item.stars : undefined,
+        heatScore:
+          typeof item.heatScore === 'number' && Number.isFinite(item.heatScore)
+            ? item.heatScore
+            : undefined,
         versionDate:
           (typeof item.versionDate === 'string' && item.versionDate) ||
           (typeof primary?.releasedAt === 'string' && primary.releasedAt) ||
@@ -463,6 +481,21 @@ export function fetchIosApps(bypassCache = false): Promise<AppsResponse> {
 
 export function fetchAndroidApps(bypassCache = false): Promise<AppsResponse> {
   return fetchPlatformApps('android', bypassCache);
+}
+
+export function sortAppsByHeat(apps: AppEntry[]): AppEntry[] {
+  return [...apps].sort((a, b) => {
+    const aHeat = typeof a.heatScore === 'number' && a.heatScore > 0 ? a.heatScore : 0;
+    const bHeat = typeof b.heatScore === 'number' && b.heatScore > 0 ? b.heatScore : 0;
+    if (aHeat > 0 || bHeat > 0) {
+      if (bHeat !== aHeat) return bHeat - aHeat;
+    }
+    const starDiff = (b.stars ?? 0) - (a.stars ?? 0);
+    if (starDiff !== 0) return starDiff;
+    const tA = a.versionDate || a.updatedAt || '';
+    const tB = b.versionDate || b.updatedAt || '';
+    return tB.localeCompare(tA);
+  });
 }
 
 /** Dynamic ranking comparator reserving stars/updatedAt fields for Stage C live pipeline. */

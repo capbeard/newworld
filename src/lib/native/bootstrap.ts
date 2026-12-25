@@ -1,4 +1,5 @@
 import { installExternalLinkInterceptor } from './externalLinks';
+import { triggerHaptic, type HapticKind } from './haptics';
 import { installInternalLinkInterceptor } from './internalLinks';
 import { initLocalNotifications } from './notifications';
 import { isNativeApp } from './platform';
@@ -21,4 +22,11 @@ export function initNativeShell(): void {
   installInternalLinkInterceptor();
   initLocalNotifications();
   initShareImportListener();
+
+  window.addEventListener('polaris:haptic', (ev) => {
+    const kind = (ev as CustomEvent<HapticKind>).detail;
+    if (kind === 'light' || kind === 'medium' || kind === 'selection' || kind === 'success') {
+      triggerHaptic(kind);
+    }
+  });
 }

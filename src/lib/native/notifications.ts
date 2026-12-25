@@ -2,13 +2,15 @@ import { App } from '@capacitor/app';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { fetchAndroidApps, fetchIosApps } from '@/lib/data';
 import { isVersionUpdatePending } from '@/lib/mirror';
-import { getFavorites, getPrefs } from '@/lib/storage';
+import { getFavoriteTrackedVersion, getFavorites, getPrefs, savePrefs } from '@/lib/storage';
 import { toNativeRouteUrl } from './internalLinks';
 import { getNativeCapabilities, isNativeApp } from './platform';
 
 const NOTIFY_STATE_KEY = 'polaris:local-notify-state:v1';
 const CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000;
+const RESIGN_REMINDER_MS = 6 * 24 * 60 * 60 * 1000;
 const SUMMARY_NOTIFICATION_ID = 9001;
+const RESIGN_NOTIFICATION_ID = 9002;
 
 interface LocalNotifyState {
   lastCheckAt?: string;
@@ -111,7 +113,7 @@ export async function checkFavoriteUpdatesAndNotify(
   }
 
   const trackedFavs = getFavorites().filter(
-    (f) => f.type === 'app' && Boolean(f.downloadedVersion?.trim())
+    (f) => f.type === 'app' && Boolean(getFavoriteTrackedVersion(f))
   );
   if (trackedFavs.length === 0) {
     writeState({ ...state, lastCheckAt: new Date().toISOString() });
@@ -144,7 +146,7 @@ export async function checkFavoriteUpdatesAndNotify(
         latestMap.get(fav.canonicalId) ||
         (fav.snapshot.targetId ? latestMap.get(fav.snapshot.targetId) : undefined);
       if (!latest) continue;
-      if (isVersionUpdatePending(fav.downloadedVersion, latest.version, fav.ignoredVersion)) {
+      if (isVersionUpdatePending(getFavoriteTrackedVersion(fav), latest.version, fav.ignoredVersion)) {
         updatable.push({
           canonicalId: fav.canonicalId,
           name: latest.name || fav.snapshot.title,
@@ -225,6 +227,48 @@ export async function checkFavoriteUpdatesAndNotify(
     return { checked: false, reason: 'error', updatableTotal: 0, newlyNotified: 0 };
   } finally {
     isChecking = false;
+  }
+}
+
+export async function syncResignReminderSchedule(
+  enabled: boolean,
+  lastSignedAtIso?: string
+): Promise<void> {
+  const caps = getNativeCapabilities();
+  if (!caps.isNative || !caps.localNotifications) return;
+  try {
+    await LocalNotifications.cancel({
+      notifications: [{ id: RESIGN_NOTIFICATION_ID }]
+    }).catch(() => {});
+    if (!enabled) return;
+    const baseMs = lastSignedAtIso ? Date.parse(lastSignedAtIso) : NaN;
+    if (!Number.isFinite(baseMs) || baseMs <= 0) return;
+    const targetMs = baseMs + RESIGN_REMINDER_MS;
+    if (targetMs <= Date.now()) return;
+    const perm = await LocalNotifications.checkPermissions().catch(() => null);
+    if (perm?.display !== 'granted') return;
+    await LocalNotifications.schedule({
+      notifications: [
+        {
+          id: RESIGN_NOTIFICATION_ID,
+          title: 'Polaris · 侧载续签提醒',
+          body: '距离上次签名已满 6 天，记得打开 SideStore / AltStore 续签应用。',
+          schedule: { at: new Date(targetMs) },
+          extra: { route: '/favorites' }
+        }
+      ]
+    });
+  } catch {
+    // Ignore local notification scheduling errors
+  }
+}
+
+/** Silently record last signing time and reschedule 6-day reminder when enabled. */
+export function recordSignerLaunchAndScheduleResignReminder(): void {
+  const nowIso = new Date().toISOString();
+  const nextPrefs = savePrefs({ lastSignedAt: nowIso });
+  if (nextPrefs.resignReminderEnabled) {
+    void syncResignReminderSchedule(true, nowIso);
   }
 }
 

@@ -33,6 +33,11 @@ async function main() {
   const cfg = await readJsonSafe(path.join(PIPELINE_DIR, 'sources.config.json'));
   const upstreamUrl = cfg?.iosUpstreamUrl;
   const altGalleryUrl = cfg?.iosExtraSources?.altGalleryUrl;
+  const featuredRepoSet = new Set(
+    (Array.isArray(cfg?.iosFeaturedRepos) ? cfg.iosFeaturedRepos : []).map((r) =>
+      String(r || '').trim().toLowerCase()
+    )
+  );
 
   const iosPath = path.join(DATA_DIR, 'apps', 'ios.json');
   const localIos = await readJsonSafe(iosPath, null);
@@ -269,10 +274,16 @@ async function main() {
       const owner = repo.split('/')[0];
       if (owner) rest.author = owner;
       rest.repoUrl = `https://github.com/${repo}`;
+      if (featuredRepoSet.size > 0) {
+        rest.featured = featuredRepoSet.has(repo.toLowerCase());
+      }
       const mustRefresh = needsBilingualRefresh(rest.releaseNotes);
-      if (hasToken || ((mustRefresh || !rest.releaseNotes) && relCalls < maxLocalRel)) {
+      if (hasToken || ((mustRefresh || !rest.releaseNotes || typeof rest.heatScore !== 'number') && relCalls < maxLocalRel)) {
         const rel = await fetchGitHubLatestReleaseOnly(repo, 'ipa');
         relCalls += 1;
+        if (typeof rel?.heatScore === 'number' && rel.heatScore > 0) {
+          rest.heatScore = rel.heatScore;
+        }
         if (rel?.releaseNotes) {
           // Prefer official Chinese release notes if already present and GitHub notes are pure English
           if (mustRefresh || !(hasChinese(rest.releaseNotes) && !hasChinese(rel.releaseNotes))) {

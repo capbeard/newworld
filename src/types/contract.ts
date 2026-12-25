@@ -103,6 +103,7 @@ export interface AppEntry {
   featured: boolean;
   isOfficial?: boolean;
   stars?: number;
+  heatScore?: number;
   versionDate?: string;
   updatedAt?: string;
   latestVersion?: string;
@@ -213,9 +214,12 @@ export interface FavoriteRecord {
   id: string;
   starred: boolean;
   savedAt: string;
+  trackedVersion?: string;
   downloadedVersion?: string;
   downloadedAt?: string;
   ignoredVersion?: string;
+  pinned?: boolean;
+  pinnedAt?: string;
   snapshot: FavoriteSnapshot;
 }
 
@@ -239,6 +243,7 @@ export type IosSignerId = 'lcsign' | 'feather' | 'sidestore' | 'altstore' | 'tro
 
 export interface UserPrefs {
   theme: ThemeMode;
+  defaultHomeTab?: 'apps' | 'favorites';
   appIcon?: AppIconTheme;
   defaultSigner?: IosSignerId;
   platform: Platform;
@@ -261,6 +266,10 @@ export interface UserPrefs {
   botRemindersEnabled?: boolean;
   /** 原生壳本地更新通知开关（仅具备 LocalNotifications 能力时展示） */
   localUpdateNotifyEnabled?: boolean;
+  /** 面向 SideStore / AltStore 用户的 6 天重签提醒开关 */
+  resignReminderEnabled?: boolean;
+  /** 最近一次在 Polaris 内点击转签唤起签名工具的时间（ISO 字符串） */
+  lastSignedAt?: string;
 }
 
 export interface ExportPayloadV3 {

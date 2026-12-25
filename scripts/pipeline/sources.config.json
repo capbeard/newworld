@@ -1,6 +1,22 @@
 {
   "version": 4,
   "iosUpstreamUrl": "https://raw.githubusercontent.com/capbeard/ipa-source/main/lcsign.json",
+  "iosFeaturedRepos": [
+    "Predidit/Kazumi",
+    "utmapp/UTM",
+    "open-ani/animeko",
+    "bggRGjQaUbCoE/PiliPlus",
+    "LiveContainer/LiveContainer",
+    "altstoreio/AltStore",
+    "lollipopkit/ServerBox",
+    "InukaAsith/TwinDesk",
+    "Provenance-Emu/Provenance",
+    "Lakr233/Asspp",
+    "claration/feather",
+    "Aidoku/Aidoku",
+    "team-spotube/spotube",
+    "NuvioMedia/NuvioMobile"
+  ],
   "iosExtraSources": {
     "altGalleryUrl": "https://raw.githubusercontent.com/bebound/AltGallery/master/all-apps.json",
     "githubSearchQueries": [
@@ -21,6 +37,7 @@
       "bundleId": "dev.imranr.obtainium.fdroid",
       "githubOwnerRepo": "ImranR98/Obtainium",
       "category": "tool",
+      "featured": true,
       "summary": "直接跟踪 GitHub / GitLab 等开源仓库 Release，不用等商店上架就能收应用更新提醒。",
       "minOsVersion": "8.0"
     },
@@ -30,6 +47,7 @@
       "bundleId": "org.localsend.localsend_app",
       "githubOwnerRepo": "localsend/localsend",
       "category": "tool",
+      "featured": true,
       "summary": "开源局域网跨平台传文件神器，同一 Wi-Fi 下手机电脑互相秒传，不走外网不限速。",
       "minOsVersion": "6.0"
     },
@@ -39,6 +57,7 @@
       "bundleId": "com.github.metacubex.clash.meta",
       "githubOwnerRepo": "MetaCubeX/ClashMetaForAndroid",
       "category": "proxy",
+      "featured": true,
       "summary": "开源安卓代理客户端，原生支持 mihomo 规则与最新分流协议，配置与桌面/NAS 互通。",
       "minOsVersion": "7.0"
     },
@@ -48,6 +67,7 @@
       "bundleId": "app.mihon",
       "githubOwnerRepo": "mihonapp/mihon",
       "category": "media",
+      "featured": true,
       "summary": "Tachiyomi 正统开源继任漫画阅读器，阅读器体验干净顺滑，支持自建漫画源扩展。",
       "minOsVersion": "8.0"
     },
@@ -57,6 +77,7 @@
       "bundleId": "org.jellyfin.mobile",
       "githubOwnerRepo": "jellyfin/jellyfin-android",
       "category": "media",
+      "featured": true,
       "summary": "Jellyfin 开源家庭影院官方客户端，配合家里 NAS 私服直放海报墙与字幕。",
       "minOsVersion": "5.0"
     },
@@ -75,6 +96,7 @@
       "bundleId": "org.schabi.newpipe",
       "githubOwnerRepo": "TeamNewPipe/NewPipe",
       "category": "media",
+      "featured": true,
       "summary": "轻量级开源视频前端，支持后台播放、画中画及本地订阅，无需登录账号。",
       "minOsVersion": "5.0"
     },
@@ -84,6 +106,7 @@
       "bundleId": "com.junkfood.seal",
       "githubOwnerRepo": "JunkFood02/Seal",
       "category": "media",
+      "featured": true,
       "summary": "基于 yt-dlp 的开源 Material You 视频与音频下载器，支持字幕与自定义参数。",
       "minOsVersion": "7.0"
     },
@@ -192,6 +215,7 @@
       "bundleId": "com.v2ray.ang",
       "githubOwnerRepo": "2dust/v2rayNG",
       "category": "proxy",
+      "featured": true,
       "summary": "安卓端高星开源 Xray-core 客户端，支持多协议配置导入与分应用代理分流。",
       "minOsVersion": "6.0"
     },
@@ -273,6 +297,7 @@
       "bundleId": "com.x8bit.bitwarden",
       "githubOwnerRepo": "bitwarden/android",
       "category": "tool",
+      "featured": true,
       "summary": "开源跨平台密码管理器官方安卓客户端，可无缝连接自建 Vaultwarden 私服。",
       "minOsVersion": "8.0"
     },
@@ -327,6 +352,7 @@
       "bundleId": "com.termux",
       "githubOwnerRepo": "termux/termux-app",
       "category": "tool",
+      "featured": true,
       "summary": "安卓最强开源 Linux 终端与软件包环境，直接运行 SSH、Python 与 Git 工具链。",
       "minOsVersion": "7.0"
     },
@@ -336,6 +362,7 @@
       "bundleId": "moe.shizuku.privileged.api",
       "githubOwnerRepo": "RikkaApps/Shizuku",
       "category": "tool",
+      "featured": true,
       "summary": "通过无线调试向其他工具提供高权限系统 API 的开源基础设施，无需 Root 即可使用。",
       "minOsVersion": "6.0"
     },
@@ -381,6 +408,7 @@
       "bundleId": "app.organicmaps",
       "githubOwnerRepo": "organicmaps/organicmaps",
       "category": "tool",
+      "featured": true,
       "summary": "基于 OpenStreetMap 的完全离线开源地图与导航应用，零广告追踪且省电流畅。",
       "minOsVersion": "6.0"
     },
@@ -462,6 +490,7 @@
       "bundleId": "org.ppsspp.ppsspp",
       "githubOwnerRepo": "hrydgard/ppsspp",
       "category": "game",
+      "featured": true,
       "summary": "口碑极佳的开源 PSP 高清模拟器，支持 Vulkan 渲染、倍线画质与蓝牙手柄映射。",
       "minOsVersion": "6.0"
     },

@@ -6,7 +6,7 @@ on:
       version:
         description: Semantic version without v prefix (e.g. 0.3.1)
         type: string
-        default: '0.3.3'
+        default: '0.4.0'
         required: false
   push:
     tags:
@@ -37,7 +37,7 @@ jobs:
             TAG_NAME="${GITHUB_REF_NAME}"
             IPA_VERSION="${TAG_NAME#ipa-v}"
           else
-            RAW="${INPUT_VERSION:-0.3.3}"
+            RAW="${INPUT_VERSION:-0.4.0}"
             RAW="${RAW#ipa-v}"
             RAW="${RAW#v}"
             IPA_VERSION="${RAW}"
@@ -166,12 +166,12 @@ jobs:
 
           > **从 v0.2.x 及更早版本升级的迁移指南**：由于包名已收口为 \`app.polaris.ios\`，老版本用户需先在旧 App 的『设置 → 备份与恢复』导出 JSON，卸载旧包后安装新包，再导入 JSON 恢复收藏与配置。
 
-          - **iOS 搜索防放大与 GitHub 搜索净化**：全站输入框移动端字号统一为 \`16px\`（viewport 补 \`maximum-scale=1, viewport-fit=cover\`），消除聚焦放大；GitHub 公开搜索对齐 \`AppCard\` 视觉、过滤/折叠 \`homebrew-*\` 等非安装包噪音仓库，确保 \`390px\` 零横向溢出。
-          - **收藏页分段指标条与 ETag 实时追更**：合并统计卡与筛选为三格毛玻璃分段条（\`全部\` / \`已下载\` / \`可更新\`）；支持并发 \`ETag\` / \`If-None-Match\` 实时检查更新（30 分钟静默节流 + 设置页可选本地 GitHub PAT）；新增「标为已装」「跳过此版」「全部标为已装」消红点闭环，\`/favorites\` 与 \`/settings\` 消除水合闪烁。
-          - **浅色极黑主色与默认跟随系统**：深色模式保持黑金不变；浅色模式主按钮与大块选中态改为 \`#111318\` 深炭黑 + 纯白字，暖琥珀退居微点缀；新用户默认外观主题改为「跟随系统」（老用户偏好不变）。
-          - **全站卡片操作栏统一与布局精修**：iOS 端卡片底部严格单行（左侧 \`[收藏][复制][下载]\`、右侧实心分裂按钮 \`[LCSign | ▾]\`），安卓端保留右侧 \`[下载]\`；自定义源 PC 端补齐双列网格、搜索框一键清空、设置页按使用频率重排为三组并补齐图标对齐。
-          - **自定义源升级与直链/架构修正**：支持 Tailscale / 局域网 \`http://\` 源（iOS 原生 \`CapacitorHttp\` + ATS \`NSAllowsArbitraryLoads\` 直连，HTTPS 网页版给出明确引导）；记住上次视图、有源默认折叠表单；新增单源与一键全部强制刷新、30 分钟 SWR 缓存与静默后台刷新（失败不弹报错 Toast）；补齐源与源内应用图标及 Polaris 自身图标回退；修正直链镜像不再误代理 \`/releases/tag/\` 页面；安卓 APK 架构优先级改为 \`arm64-v8a\` > \`universal\` > \`arm32v7\`。
-          - **保留不变**：三底栏（应用 / 收藏 / 设置）、Bundle ID \`app.polaris.ios\` 与双 URL Scheme（\`polaris://\` + \`newworld://\`）、镜像默认开启、长按切换 5 款签名工具与无后端纯静态架构。
+          - **搜 GitHub → 无限应用库闭环**：GitHub 公开搜索结果升级为一等 \`AppCard\`，支持一键收藏纳入 ETag 实时追更、展开按需解析 Latest Release 的 \`.ipa\` / \`.apk\`（\`arm64-v8a\` 优先）与直接转签/镜像下载；混排场景展示克制 \`IPA\` / \`APK\` 微标。
+          - **隐藏装机热度与排序引擎**：「高星热门」更名为「精选库」，新增 \`热度\`（累加最近 5 个 Release 平台资产下载量的隐藏 \`heatScore\`）、\`高星\`、\`最近更新\`、\`宝藏精选\` 切换；展开详情底部按需懒加载 \`历史版本\`（最近 5 个含安装包旧版直下/转签）；超过 180 天 / 1 年未发版显示弱色停更预警。
+          - **收藏页高频主场进化**：砍掉「已下载」分组，升级为「收藏即追踪」（收藏即记 \`trackedVersion\`）；顶部精简为单行 2 格 \`44px\` 分段条（\`全部 N\` | \`可更新 M\`）+ 并排检查更新按钮；支持可更新自动置顶、常用置顶（Pin）、点击版本对比条直看更新日志。
+          - **自定义源升维**：顶部常驻跨源搜索框（命中含折叠源应用并标注 \`来自 XXX 源\`）、多源筛选胶囊、主动点击 \`粘贴并添加\`（绝不自动读剪贴板）、推荐公开源标示「第三方公开源」，非 URL 关键词支持一键搜 GitHub 开源源（\`topic:altsource\`）。
+          - **设置页精简与 iOS 18 原生质感**：外观内联为 \`浅色 | 深色 | 系统\`、新增默认首页 \`应用 | 收藏\`、移除通知行冗余「立即检查」按钮、新增可选「6 天重签提醒」；补齐公开 Telegram 交流反馈群与 GitHub Issues 入口；配齐 \`Any / Dark / Tinted\` 三版北极星图标、接入 \`@capacitor/haptics\` 触觉反馈，\`ShareExtension\` 同时支持导入 JSON 源与 GitHub 仓库。
+          - **保留不变**：三底栏（应用 / 收藏 / 设置）、Bundle ID \`app.polaris.ios\` 与双 URL Scheme（\`polaris://\` + \`newworld://\`）、全站单行统一操作栏与无后端纯静态架构。
 
           ## 签名与安装方法
 

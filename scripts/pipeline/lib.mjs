@@ -447,10 +447,38 @@ export function pickBestReleaseAsset(assets, wantedExt = '') {
   return [...candidates].sort((a, b) => scoreApk(b) - scoreApk(a))[0];
 }
 
+export function computeReleasesHeatScore(releases, wantedExt = '') {
+  if (!Array.isArray(releases) || releases.length === 0) return 0;
+  const extLower = wantedExt ? `.${wantedExt.toLowerCase()}` : '';
+  let total = 0;
+  for (const rel of releases.slice(0, 5)) {
+    if (!rel || rel.draft || !Array.isArray(rel.assets)) continue;
+    for (const asset of rel.assets) {
+      const name = String(asset?.name || '').toLowerCase();
+      if (extLower && !name.endsWith(extLower)) continue;
+      if (typeof asset?.download_count === 'number' && Number.isFinite(asset.download_count) && asset.download_count > 0) {
+        total += asset.download_count;
+      }
+    }
+  }
+  return total;
+}
+
 export async function fetchGitHubLatestReleaseOnly(ownerRepo, wantedExt = '') {
   if (!ownerRepo) return null;
-  const release = await fetchJsonSafe(`https://api.github.com/repos/${ownerRepo}/releases/latest`);
-  if (!release || typeof release !== 'object') return null;
+  const listRaw = await fetchJsonSafe(`https://api.github.com/repos/${ownerRepo}/releases?per_page=5`);
+  let release = null;
+  let heatScore;
+  if (Array.isArray(listRaw) && listRaw.length > 0) {
+    const valid = listRaw.filter((r) => r && typeof r === 'object' && !r.draft);
+    release = valid.find((r) => !r.prerelease) || valid[0] || null;
+    heatScore = computeReleasesHeatScore(valid, wantedExt);
+  } else {
+    release = await fetchJsonSafe(`https://api.github.com/repos/${ownerRepo}/releases/latest`);
+  }
+  if (!release || typeof release !== 'object') {
+    return typeof heatScore === 'number' && heatScore > 0 ? { heatScore } : null;
+  }
   const latestVersion = typeof release.tag_name === 'string' && release.tag_name
     ? release.tag_name.replace(/^v/i, '')
     : undefined;
@@ -469,7 +497,7 @@ export async function fetchGitHubLatestReleaseOnly(ownerRepo, wantedExt = '') {
     assetUrl = matched.browser_download_url;
     assetSize = typeof matched.size === 'number' ? matched.size : undefined;
   }
-  return { latestVersion, updatedAt, publishedAt, releaseNotes, releaseUrl, assetUrl, assetSize };
+  return { latestVersion, updatedAt, publishedAt, releaseNotes, releaseUrl, assetUrl, assetSize, heatScore };
 }
 
 export async function translateEnToZhSafe(text) {

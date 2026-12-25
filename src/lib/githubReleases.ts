@@ -12,7 +12,170 @@ export interface LiveReleaseInfo {
   latestVersion?: string;
   publishedAt?: string;
   releaseUrl?: string;
+  releaseBody?: string;
   checkedAt: number;
+}
+
+export interface HistoryReleaseItem {
+  id: number;
+  version: string;
+  tagName: string;
+  publishedAt?: string;
+  releaseUrl: string;
+  assetUrl: string;
+  assetName: string;
+  assetSize?: number;
+}
+
+interface GitHubAssetRaw {
+  name?: string;
+  browser_download_url?: string;
+  size?: number;
+}
+
+/** Pick best matching release asset for platform (Android prefers arm64-v8a > universal > arm32v7). */
+export function pickBestReleaseAssetClient(
+  assets: GitHubAssetRaw[] | undefined,
+  ext: 'ipa' | 'apk'
+): { name: string; url: string; size?: number } | null {
+  if (!Array.isArray(assets) || assets.length === 0) return null;
+  const suffix = `.${ext}`;
+  const candidates = assets
+    .map((a) => {
+      const name = typeof a?.name === 'string' ? a.name.trim() : '';
+      const url = sanitizeHttpsUrl(a?.browser_download_url);
+      if (!name || !url || !name.toLowerCase().endsWith(suffix)) return null;
+      return {
+        name,
+        url,
+        size: typeof a?.size === 'number' && a.size > 0 ? a.size : undefined
+      };
+    })
+    .filter((x): x is { name: string; url: string; size: number | undefined } => x !== null);
+  if (candidates.length === 0) return null;
+
+  if (ext === 'ipa') {
+    return candidates.find((c) => !/debug/i.test(c.name)) || candidates[0];
+  }
+
+  const scoreApk = (name: string): number => {
+    const n = name.toLowerCase();
+    let score = 0;
+    const isArm64 = /(arm64-v8a|arm64v8|arm64|aarch64|v8a)/i.test(n);
+    const isArm32 = /(armeabi-v7a|arm32v7|armv7|arm32|armeabi|v7a)/i.test(n);
+    const isX86 = /(x86_64|x86|x64|mips)/i.test(n);
+    const isUniversal = /(universal|all|fat)/i.test(n);
+
+    if (isArm64) score += 300;
+    else if (isUniversal || (!isArm32 && !isX86)) score += 200;
+    else if (isArm32) score += 100;
+    else score += 10;
+
+    if (/debug/i.test(n)) score -= 500;
+    if (/(unsigned|wear|tv)/i.test(n)) score -= 200;
+    return score;
+  };
+
+  return [...candidates].sort((a, b) => scoreApk(b.name) - scoreApk(a.name))[0];
+}
+
+const historyCache = new Map<string, HistoryReleaseItem[]>();
+const bodyCache = new Map<string, string>();
+
+export async function fetchGitHubHistoryReleases(
+  repoKey: string,
+  platform: 'ios' | 'android'
+): Promise<{ ok: true; items: HistoryReleaseItem[] } | { ok: false; rateLimited: boolean; message: string }> {
+  const normKey = repoKey.trim().toLowerCase();
+  const cacheKey = `${platform}:${normKey}`;
+  const hit = historyCache.get(cacheKey);
+  if (hit) return { ok: true, items: hit };
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  try {
+    const headers: Record<string, string> = { Accept: 'application/vnd.github+json' };
+    const token = getGitHubToken();
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const res = await fetch(`https://api.github.com/repos/${normKey}/releases?per_page=5`, {
+      signal: controller.signal,
+      headers
+    });
+    if (res.status === 403 || res.status === 429) {
+      return { ok: false, rateLimited: true, message: '已达 GitHub 限额（60 次/时），可在设置→进阶配置本地 Token' };
+    }
+    if (!res.ok) {
+      return { ok: false, rateLimited: false, message: `暂无法获取历史版本（HTTP ${res.status}）` };
+    }
+    const raw = (await res.json()) as Array<{
+      id?: number;
+      tag_name?: string;
+      published_at?: string;
+      html_url?: string;
+      draft?: boolean;
+      assets?: GitHubAssetRaw[];
+    }>;
+    const list = Array.isArray(raw) ? raw : [];
+    const ext = platform === 'android' ? 'apk' : 'ipa';
+    const items: HistoryReleaseItem[] = [];
+    for (const rel of list) {
+      if (!rel || rel.draft) continue;
+      const asset = pickBestReleaseAssetClient(rel.assets, ext);
+      if (!asset) continue;
+      const tagName = typeof rel.tag_name === 'string' ? rel.tag_name.trim() : '';
+      const releaseUrl = sanitizeHttpsUrl(rel.html_url) || `https://github.com/${normKey}/releases`;
+      items.push({
+        id: typeof rel.id === 'number' ? rel.id : items.length + 1,
+        tagName,
+        version: tagName ? tagName.replace(/^v/i, '') : asset.name,
+        publishedAt: typeof rel.published_at === 'string' ? rel.published_at : undefined,
+        releaseUrl,
+        assetUrl: asset.url,
+        assetName: asset.name,
+        assetSize: asset.size
+      });
+      if (items.length >= 5) break;
+    }
+    historyCache.set(cacheKey, items);
+    return { ok: true, items };
+  } catch {
+    return { ok: false, rateLimited: false, message: '请求超时或网络受限，稍后再试' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function fetchLatestGitHubReleaseBody(repoKey: string): Promise<string | undefined> {
+  const normKey = repoKey.trim().toLowerCase();
+  const cachedMem = bodyCache.get(normKey);
+  if (cachedMem) return cachedMem;
+  const cachedEtag = getCachedLiveReleases()[normKey]?.releaseBody;
+  if (cachedEtag) {
+    bodyCache.set(normKey, cachedEtag);
+    return cachedEtag;
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  try {
+    const headers: Record<string, string> = { Accept: 'application/vnd.github+json' };
+    const token = getGitHubToken();
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const res = await fetch(`https://api.github.com/repos/${normKey}/releases/latest`, {
+      signal: controller.signal,
+      headers
+    });
+    if (!res.ok) return undefined;
+    const data = (await res.json()) as { body?: string };
+    const trimmed = typeof data.body === 'string' ? data.body.trim().slice(0, 1200) : '';
+    if (!trimmed) return undefined;
+    bodyCache.set(normKey, trimmed);
+    return trimmed;
+  } catch {
+    return undefined;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export interface LiveCheckTarget {
@@ -129,12 +292,17 @@ async function fetchLatestWithEtag(
       tag_name?: string;
       published_at?: string;
       html_url?: string;
+      body?: string;
     };
     const rawTag = typeof data.tag_name === 'string' ? data.tag_name.trim() : '';
     const latestVersion = rawTag ? rawTag.replace(/^v/i, '') : cached?.latestVersion;
     const publishedAt =
       typeof data.published_at === 'string' ? data.published_at : cached?.publishedAt;
     const releaseUrl = sanitizeHttpsUrl(data.html_url) || cached?.releaseUrl;
+    const releaseBody =
+      typeof data.body === 'string' && data.body.trim()
+        ? data.body.trim().slice(0, 1200)
+        : cached?.releaseBody;
 
     return {
       kind: '200',
@@ -143,6 +311,7 @@ async function fetchLatestWithEtag(
         ...(latestVersion ? { latestVersion } : {}),
         ...(publishedAt ? { publishedAt } : {}),
         ...(releaseUrl ? { releaseUrl } : {}),
+        ...(releaseBody ? { releaseBody } : {}),
         checkedAt: Date.now()
       }
     };

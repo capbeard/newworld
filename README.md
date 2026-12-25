@@ -19,12 +19,12 @@
 
 ## 核心特性
 
-1. **GitHub 开源直链与净化搜索**：精选高星 iOS / 安卓开源应用直链，公开搜索按当前平台优先匹配 `.ipa` / `.apk` Release 资产，自动折叠 `homebrew-*` / CLI 等噪音仓库。
-2. **5 款签名工具分裂转签**：主按钮一键唤起默认签名工具，点右侧 `▾` 或长按切换 **LCSign / Feather / SideStore / AltStore / TrollStore**，未安装自动回退复制直链。
+1. **GitHub 开源直链与无限应用库**：精选库支持按隐藏装机热度 / 高星 / 最近更新 / 宝藏精选排序；公开搜索结果直接升级为一等卡片，一键收藏追更、展开按需解析 `.ipa` / `.apk`（`arm64-v8a` 优先）并启用分裂转签与历史版本懒加载。
+2. **5 款签名工具分裂转签**：主按钮一键唤起默认签名工具，点右侧 `▾` 或长按切换 **LCSign / Feather / SideStore / AltStore / TrollStore**，未安装自动回退复制直链，可选开启 6 天重签提醒。
 3. **GHProxy 镜像自动测速**：默认开启并实测多节点延迟，全部不可达时透明回退官方直连，支持随时手动重测。
-4. **纯浏览器 AltSource / TeleStore 自定义源**：零后端、零 CORS 代理；兼容标准 AltSource、F-Droid、Polaris JSON 及 TeleStore 等外部转换源，支持 iOS 系统分享预览导入。
-5. **浅色极黑 + 深色黑金双主题**：浅色模式 `#111318` 极黑主色、深色模式黑金配色，默认跟随系统。
-6. **免登录本地备份与 ETag 实时追更**：收藏夹直连 GitHub Releases 并持久化 `ETag`（命中 `304` 不耗限额，可选在「设置 → 进阶」配置仅存本地的 GitHub Token 提限至 5,000 次/小时）；支持 `标为已装` / `跳过此版` 消除假红点及 `version: 4` JSON 备份恢复。
+4. **纯浏览器 AltSource / TeleStore 自定义源**：零后端、零 CORS 代理；支持跨源搜索、多源筛选胶囊、主动点击「粘贴并添加」（不自动读剪贴板）、关键词检索 GitHub 开源源与 iOS 系统分享导入（支持 JSON 源及 GitHub 仓库）。
+5. **浅色极黑 + 深色黑金与 iOS 18 三版图标**：浅色模式 `#111318` 极黑主色、深色模式黑金配色，默认跟随系统；原生端配齐 `Any / Dark / Tinted` 三版北极星图标与轻触觉反馈。
+6. **收藏即追踪与免登录本地备份**：收藏任意应用即自动记录基准版本纳入 ETag 实时更新雷达（命中 `304` 不耗限额，可选配置本地 GitHub Token 提限至 5,000 次/小时）；顶部单行 2 格分段条、可更新置顶、常用置顶（Pin）、点击版本对比条直看更新日志、`标为已装` / `跳过此版` 消红点及 `version: 4` JSON 备份恢复。
 
 ---
 
@@ -74,9 +74,9 @@
 
 ## 页面结构（3 底栏）
 
-- **应用**（`/`）：极简 `[北极星图标] Polaris` 顶栏、站内/GitHub 净化搜索、分类筛选、iOS / 安卓切换、高星开源应用列表与自定义 JSON 软件源。桌面端（`>=1024px`）双列网格，支持 `/` 或 `Cmd/Ctrl+K` 聚焦搜索、`Esc` 关闭弹窗。
-- **收藏**（`/favorites`）：一体化 3 格分段指标条（`全部` / `已下载` / `可更新`）、ETag 实时检查与批量已装操作，复用 `AppCard` 完整展示图标、版本、Star 与体积。
-- **设置**（`/settings`）：镜像下载加速（自动测速与重测）、默认签名工具、外观模式、本地 GitHub Token（进阶）、本地更新通知（原生壳）、备份与恢复、关于与新手指南。
+- **应用**（`/`）：极简 `[北极星图标] Polaris` 顶栏、「精选库 / 自定义源」视图、站内与 GitHub 无限应用库搜索、隐藏热度/高星/最近更新/宝藏精选排序、iOS / 安卓切换与跨源搜索。桌面端（`>=1024px`）双列网格，支持 `/` 或 `Cmd/Ctrl+K` 聚焦搜索、`Esc` 关闭弹窗。
+- **收藏**（`/favorites`）：单行 2 格紧凑分段条（`全部` / `可更新`）+ 并排 ETag 实时检查更新按钮，支持可更新置顶、常用置顶（Pin）、点击版本对比条直看更新日志与 `标为已装` / `跳过此版`。
+- **设置**（`/settings`）：默认签名工具、镜像下载加速、内联外观（`浅色 | 深色 | 系统`）与默认首页（`应用 | 收藏`）、本地更新通知与 6 天重签提醒（原生壳）、本地 GitHub Token（进阶）、备份与恢复、Telegram 交流反馈群与 GitHub Issues。
 
 ## 本地开发与构建
 
@@ -113,4 +113,4 @@ iOS 未签名 IPA 由 `.github/workflows/build-ipa.yml` 在 `macos-latest` 上�
 
 - 仓库原名 `capbeard/newworld`，已更名为 `capbeard/polaris`。
 - 线上生产域名：`https://polaris.finn199502.workers.dev/`（旧域名 `newworld.finn199502.workers.dev` 保留为独立 301 跳转桩）。
-- 反馈与问题提交：[GitHub Issues](https://github.com/capbeard/polaris/issues)。
+- 反馈与问题提交：[GitHub Issues](https://github.com/capbeard/polaris/issues) · 由 `capbeard` 开源维护。

@@ -1,25 +1,30 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Bookmark,
   ChevronDown,
   ChevronUp,
   ExternalLink,
   RefreshCw,
   RotateCcw,
   Search,
-  Star,
   X
 } from 'lucide-react';
 import {
   fetchAndroidApps,
   fetchIosApps,
   fetchSiteConfig,
-  sortAppsByTrending
+  sortAppsByHeat,
+  sortAppsByTrending,
+  sortAppsByUpdatedAt
 } from '@/lib/data';
-import { formatGitHubStars } from '@/lib/format';
-import { searchGitHubRepos, type GitHubRepoHit } from '@/lib/githubSearch';
-import { applyMirrorUrl, ensureAutoMirrorSpeedtest } from '@/lib/mirror';
-import { SHARE_IMPORT_EVENT, type ShareImportPayload } from '@/lib/native';
+import {
+  fetchGitHubRepoByFullName,
+  fetchGitHubRepoRelease,
+  githubHitToAppEntry,
+  searchGitHubRepos,
+  type GitHubRepoHit
+} from '@/lib/githubSearch';
+import { ensureAutoMirrorSpeedtest } from '@/lib/mirror';
+import { SHARE_IMPORT_EVENT, triggerHaptic, type ShareImportPayload } from '@/lib/native';
 import {
   STORAGE_CHANGE_EVENT,
   buildAppFavoriteSnapshot,
@@ -28,8 +33,6 @@ import {
   getFavorites,
   getPrefs,
   getSavedAppsTab,
-  isAppFavorited,
-  recordDownloadFavorite,
   savePrefs,
   setSavedAppsTab,
   toggleFavorite
@@ -51,6 +54,7 @@ import AppCard from './apps/AppCard';
 const CustomSourcesPanel = lazy(() => import('./apps/CustomSourcesPanel'));
 
 type AppsTab = 'trending' | 'sources';
+type CatalogSort = 'heat' | 'stars' | 'updated' | 'featured';
 
 const APPS_PAGE_SIZE = 20;
 
@@ -68,8 +72,10 @@ export default function AppsHub() {
   const selectAppsTab = useCallback((next: AppsTab) => {
     setActiveTab(next);
     setSavedAppsTab(next);
+    triggerHaptic('selection');
   }, []);
   const [selectedCategory, setSelectedCategory] = useState<'all' | AppCategory>('all');
+  const [catalogSort, setCatalogSort] = useState<CatalogSort>('heat');
   const [visibleCount, setVisibleCount] = useState<number>(APPS_PAGE_SIZE);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const [favoritesList, setFavoritesList] = useState<FavoriteRecord[]>([]);
@@ -135,6 +141,7 @@ export default function AppsHub() {
       const appParam = params.get('app')?.trim() || '';
       const importSource = params.get('importSource');
       const importError = params.get('importError');
+      const importRepo = params.get('importRepo')?.trim() || '';
       let effectivePlatform: 'ios' | 'android' =
         getPrefs().platform === 'android' ? 'android' : 'ios';
       if (appParam) {
@@ -158,8 +165,30 @@ export default function AppsHub() {
       } else if (!appParam) {
         setActiveTab(getSavedAppsTab(effectivePlatform));
       }
-      if (importSource || importError) {
+      if (importRepo) {
+        setActiveTab('trending');
+        setSavedAppsTab('trending');
+        setSearchInput(importRepo);
+        setGhState({ loading: true, query: importRepo, items: [] });
+        void fetchGitHubRepoByFullName(importRepo, effectivePlatform).then((hit) => {
+          if (hit) {
+            setGhState({ loading: false, query: importRepo, items: [hit] });
+          } else {
+            setGhState({
+              loading: false,
+              query: importRepo,
+              items: [],
+              errorMsg: `未能读取 GitHub 仓库 ${importRepo}`,
+              fallbackUrl: `https://github.com/${importRepo}`
+            });
+          }
+        });
+        params.delete('importRepo');
+        const nextQuery = params.toString();
+        window.history.replaceState(null, '', `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ''}${window.location.hash}`);
+      } else if (importSource || importError) {
         setPendingImport({
+          kind: 'source',
           ...(importSource ? { url: importSource } : {}),
           ...(importError ? { error: importError } : {})
         });
@@ -175,6 +204,28 @@ export default function AppsHub() {
     const onShareImport = (e: Event) => {
       const detail = (e as CustomEvent<ShareImportPayload>).detail;
       if (!detail) return;
+      if (detail.kind === 'github-repo' && detail.repoFullName) {
+        const repoName = detail.repoFullName;
+        setActiveTab('trending');
+        setSavedAppsTab('trending');
+        setSearchInput(repoName);
+        setGhState({ loading: true, query: repoName, items: [] });
+        const currPlat: 'ios' | 'android' = getPrefs().platform === 'android' ? 'android' : 'ios';
+        void fetchGitHubRepoByFullName(repoName, currPlat).then((hit) => {
+          if (hit) {
+            setGhState({ loading: false, query: repoName, items: [hit] });
+          } else {
+            setGhState({
+              loading: false,
+              query: repoName,
+              items: [],
+              errorMsg: detail.error || `未能读取 GitHub 仓库 ${repoName}`,
+              fallbackUrl: `https://github.com/${repoName}`
+            });
+          }
+        });
+        return;
+      }
       setActiveTab('sources');
       setPendingImport(detail);
     };
@@ -221,6 +272,7 @@ export default function AppsHub() {
           void ensureAutoMirrorSpeedtest(cfg, false);
         }
         if (bypassCache) {
+          triggerHaptic('success');
           showToast('已刷新应用列表');
         }
       } catch (err) {
@@ -306,14 +358,24 @@ export default function AppsHub() {
   }, [apps, focusedAppId]);
 
   const trendingApps = useMemo(() => {
-    const sorted = sortAppsByTrending(apps).filter(matchesCategoryAndSearch);
+    let base = apps;
+    if (catalogSort === 'featured') {
+      base = sortAppsByHeat(apps.filter((a) => a.featured));
+    } else if (catalogSort === 'stars') {
+      base = sortAppsByTrending(apps);
+    } else if (catalogSort === 'updated') {
+      base = sortAppsByUpdatedAt(apps);
+    } else {
+      base = sortAppsByHeat(apps);
+    }
+    const sorted = base.filter(matchesCategoryAndSearch);
     if (!focusedApp) return sorted;
     return [focusedApp, ...sorted.filter((a) => a.canonicalId !== focusedApp.canonicalId)];
-  }, [apps, matchesCategoryAndSearch, focusedApp]);
+  }, [apps, catalogSort, matchesCategoryAndSearch, focusedApp]);
 
   useEffect(() => {
     setVisibleCount(APPS_PAGE_SIZE);
-  }, [activeTab, platform, selectedCategory, debouncedQuery]);
+  }, [activeTab, platform, selectedCategory, catalogSort, debouncedQuery]);
 
   const displayedTrendingApps = useMemo(
     () => trendingApps.slice(0, visibleCount),
@@ -344,35 +406,14 @@ export default function AppsHub() {
       canonicalId: app.canonicalId,
       snapshot: buildAppFavoriteSnapshot(app)
     });
+    triggerHaptic('light');
     setPopId(app.canonicalId);
     setTimeout(() => setPopId((prev) => (prev === app.canonicalId ? null : prev)), 260);
-    showToast(saved ? '已加入收藏夹（含离线快照）' : '已取消收藏');
+    showToast(saved ? '已加入收藏夹（自动追踪新版）' : '已取消收藏');
   };
 
-  const handleToggleGhFav = (hit: GitHubRepoHit) => {
-    const cid = `${platform}:gh:${hit.fullName}`;
-    const owner = hit.fullName.split('/')[0];
-    const saved = toggleFavorite({
-      type: 'app',
-      id: cid,
-      canonicalId: cid,
-      snapshot: {
-        title: hit.name,
-        summary: hit.description,
-        category: 'other',
-        url: hit.releaseAssetUrl || hit.releaseUrl || hit.htmlUrl,
-        repoUrl: hit.htmlUrl,
-        ...(owner ? { author: owner, iconUrl: `https://github.com/${owner}.png?size=80` } : {}),
-        ...(hit.latestVersion ? { version: hit.latestVersion } : {}),
-        ...(hit.stars > 0 ? { stars: hit.stars } : {}),
-        ...(hit.updatedAt ? { updatedAt: hit.updatedAt } : {})
-      }
-    });
-    showToast(saved ? '已加入收藏夹' : '已取消收藏');
-  };
-
-  const handleGitHubSearch = async () => {
-    const q = searchInput.trim();
+  const handleGitHubSearch = async (overrideQuery?: string) => {
+    const q = (overrideQuery ?? searchInput).trim();
     if (!q) return;
     setShowLowRelGh(false);
     setGhState({ loading: true, query: q, items: [] });
@@ -395,8 +436,39 @@ export default function AppsHub() {
     });
   };
 
+  const handleInspectGhHit = useCallback(
+    (hit: GitHubRepoHit) => {
+      if (hit.inspected) return;
+      void fetchGitHubRepoRelease(hit.fullName, platform).then((rel) => {
+        setGhState((prev) => {
+          if (!prev) return prev;
+          return {
+            ...prev,
+            items: prev.items.map((item) => {
+              if (item.id !== hit.id) return item;
+              return {
+                ...item,
+                inspected: true,
+                hasIpa: rel.hasIpa,
+                hasApk: rel.hasApk,
+                releaseUrl: rel.releaseUrl || item.releaseUrl,
+                releaseAssetUrl: rel.releaseAssetUrl || item.releaseAssetUrl,
+                assetSize: rel.assetSize ?? item.assetSize,
+                releasePublishedAt: rel.publishedAt || item.releasePublishedAt,
+                releaseNotes: rel.releaseNotes || item.releaseNotes,
+                latestVersion: rel.latestVersion || item.latestVersion,
+                assetKind: rel.matched ? (platform === 'android' ? 'apk' : 'ipa') : item.assetKind
+              };
+            })
+          };
+        });
+      });
+    },
+    [platform]
+  );
+
   const tabOptions: Array<{ id: AppsTab; label: string }> = [
-    { id: 'trending', label: '高星热门' },
+    { id: 'trending', label: '精选库' },
     { id: 'sources', label: '自定义源' }
   ];
 
@@ -624,189 +696,27 @@ export default function AppsHub() {
               {!ghState.loading && ghState.items.length > 0 && (() => {
                 const primaryHits = ghState.items.filter((i) => !i.isLowRelevance);
                 const lowRelHits = ghState.items.filter((i) => i.isLowRelevance);
+                const hasMixedGhPlatforms =
+                  ghState.items.some((i) => i.hasIpa || i.assetKind === 'ipa') &&
+                  ghState.items.some((i) => i.hasApk || i.assetKind === 'apk');
                 const renderHitCard = (hit: GitHubRepoHit) => {
-                  const cid = `${platform}:gh:${hit.fullName}`;
-                  const owner = hit.fullName.split('/')[0] || '';
-                  const isFav = isAppFavorited(favoritesList, {
-                    canonicalId: cid,
-                    name: hit.name,
-                    url: hit.releaseUrl || hit.htmlUrl
-                  });
-                  const assetUrl = hit.releaseAssetUrl
-                    ? applyMirrorUrl(hit.releaseAssetUrl, prefs, siteConfig)
-                    : null;
-                  const starsBadge = formatGitHubStars(hit.stars) || hit.stars.toLocaleString();
-
+                  const hitApp = githubHitToAppEntry(hit, platform);
                   return (
-                    <article
+                    <AppCard
                       key={hit.id}
-                      className="polaris-card border p-3.5 space-y-2 overflow-hidden"
-                    >
-                      <div className="flex items-start justify-between gap-2 min-w-0">
-                        <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                          {owner ? (
-                            <img
-                              src={`https://github.com/${owner}.png?size=80`}
-                              alt={owner}
-                              loading="lazy"
-                              referrerPolicy="no-referrer"
-                              className="w-9 h-9 rounded-xl border object-cover shrink-0"
-                              style={{
-                                borderColor: 'var(--polaris-border)',
-                                backgroundColor: 'var(--polaris-surface)'
-                              }}
-                            />
-                          ) : (
-                            <div
-                              className="w-9 h-9 rounded-xl border flex items-center justify-center text-xs font-bold shrink-0"
-                              style={{
-                                backgroundColor: 'var(--polaris-surface)',
-                                borderColor: 'var(--polaris-border)'
-                              }}
-                            >
-                              {hit.name.slice(0, 1).toUpperCase()}
-                            </div>
-                          )}
-                          <div className="min-w-0 flex-1 space-y-0.5">
-                            <div className="flex items-center gap-1.5 flex-wrap min-w-0">
-                              <span className="text-[13px] font-semibold leading-snug break-all min-w-0">
-                                {hit.fullName}
-                              </span>
-                              {(hit.assetKind === 'ipa' || hit.assetKind === 'apk') && (
-                                <span
-                                  className="shrink-0 px-1.5 py-0.5 rounded-full border text-[10px] font-semibold leading-none"
-                                  style={{
-                                    backgroundColor: 'var(--polaris-gold-soft)',
-                                    color: 'var(--polaris-gold)',
-                                    borderColor: 'var(--polaris-gold-border)'
-                                  }}
-                                >
-                                  {hit.assetKind.toUpperCase()}
-                                </span>
-                              )}
-                              {hit.latestVersion && (
-                                <span
-                                  className="shrink-0 px-1.5 py-0.5 rounded-full border text-[10px] leading-none polaris-num"
-                                  style={{
-                                    backgroundColor: 'var(--polaris-surface)',
-                                    borderColor: 'var(--polaris-border)',
-                                    color: 'var(--polaris-text)'
-                                  }}
-                                >
-                                  v{hit.latestVersion.replace(/^v/i, '')}
-                                </span>
-                              )}
-                            </div>
-                            <p
-                              className="text-xs leading-relaxed line-clamp-2 break-words"
-                              style={{ color: 'var(--polaris-muted)' }}
-                            >
-                              {hit.description}
-                            </p>
-                          </div>
-                        </div>
-
-                        <span
-                          className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-medium polaris-num"
-                          style={{
-                            backgroundColor: 'var(--polaris-surface)',
-                            borderColor: 'var(--polaris-border)',
-                            color: 'var(--polaris-muted)'
-                          }}
-                          title={`GitHub 星标 ${hit.stars.toLocaleString()}`}
-                        >
-                          <Star size={11} className="shrink-0" />
-                          <span>{starsBadge}</span>
-                        </span>
-                      </div>
-
-                      <div
-                        className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t"
-                        style={{ borderColor: 'var(--polaris-border)', color: 'var(--polaris-muted)' }}
-                      >
-                        <div className="flex items-center gap-1.5 min-w-0">
-                          <button
-                            type="button"
-                            aria-label="收藏 GitHub 仓库"
-                            onClick={() => handleToggleGhFav(hit)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium"
-                            style={
-                              isFav
-                                ? {
-                                    backgroundColor: 'var(--polaris-gold-soft)',
-                                    borderColor: 'var(--polaris-gold-border)',
-                                    color: 'var(--polaris-gold)'
-                                  }
-                                : {
-                                    backgroundColor: 'var(--polaris-surface)',
-                                    borderColor: 'var(--polaris-border)',
-                                    color: 'var(--polaris-text)'
-                                  }
-                            }
-                          >
-                            <Bookmark size={11} fill={isFav ? 'currentColor' : 'none'} />
-                            <span>{isFav ? '已收藏' : '收藏'}</span>
-                          </button>
-                          {hit.updatedAt && (
-                            <span className="text-[11px] truncate polaris-num">
-                              {formatRelativeTime(hit.updatedAt)}
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="shrink-0 flex items-center gap-2">
-                          <a
-                            href={hit.releaseUrl || hit.htmlUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[11px] underline underline-offset-4"
-                            style={{ color: 'var(--polaris-text)' }}
-                          >
-                            <span>仓库</span>
-                            <ExternalLink size={11} />
-                          </a>
-                          {assetUrl && (
-                            <a
-                              href={assetUrl.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={() =>
-                                recordDownloadFavorite({
-                                  type: 'app',
-                                  id: cid,
-                                  canonicalId: cid,
-                                  version: hit.latestVersion,
-                                  snapshot: {
-                                    title: hit.name,
-                                    summary: hit.description,
-                                    category: 'other',
-                                    url: hit.releaseAssetUrl || hit.releaseUrl || hit.htmlUrl,
-                                    repoUrl: hit.htmlUrl,
-                                    ...(owner
-                                      ? {
-                                          author: owner,
-                                          iconUrl: `https://github.com/${owner}.png?size=80`
-                                        }
-                                      : {}),
-                                    ...(hit.latestVersion ? { version: hit.latestVersion } : {}),
-                                    ...(hit.stars > 0 ? { stars: hit.stars } : {}),
-                                    ...(hit.updatedAt ? { updatedAt: hit.updatedAt } : {})
-                                  }
-                                })
-                              }
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold"
-                              style={{
-                                backgroundColor: 'var(--polaris-primary-bg)',
-                                color: 'var(--polaris-primary-fg)'
-                              }}
-                            >
-                              <span>下载</span>
-                              <ExternalLink size={11} />
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </article>
+                      app={hitApp}
+                      prefs={prefs}
+                      siteConfig={siteConfig}
+                      favorites={favoritesList}
+                      showCategoryBadge={false}
+                      showFeaturedBadge={false}
+                      showPlatformBadge={hasMixedGhPlatforms || Boolean(hit.hasIpa && hit.hasApk)}
+                      isPopping={popId === hitApp.canonicalId}
+                      onExpandInspect={hit.inspected ? undefined : () => handleInspectGhHit(hit)}
+                      onToggleFavorite={handleToggleFav}
+                      onCopy={(text, msg) => void copyText(text, msg)}
+                      onToast={showToast}
+                    />
                   );
                 };
 
@@ -817,7 +727,9 @@ export default function AppsHub() {
                         未找到直接匹配的移动端应用仓库，已折叠 {lowRelHits.length} 个 CLI / 包管理仓库。
                       </p>
                     ) : (
-                      primaryHits.map(renderHitCard)
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 lg:gap-3 items-start">
+                        {primaryHits.map(renderHitCard)}
+                      </div>
                     )}
                     {lowRelHits.length > 0 && (
                       <div className="space-y-2 pt-1">
@@ -838,7 +750,11 @@ export default function AppsHub() {
                           </span>
                           {showLowRelGh ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
                         </button>
-                        {showLowRelGh && lowRelHits.map(renderHitCard)}
+                        {showLowRelGh && (
+                          <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 lg:gap-3 items-start">
+                            {lowRelHits.map(renderHitCard)}
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
@@ -925,45 +841,89 @@ export default function AppsHub() {
         </div>
       )}
 
-      {/* Tab 1: 高星热门 */}
+      {/* Tab 1: 精选库 */}
       {!loading && !error && activeTab === 'trending' && (
         <div className="space-y-2.5">
-          <div className="flex items-center justify-between gap-2 text-xs" style={{ color: 'var(--polaris-muted)' }}>
-            <span className="polaris-num min-w-0 truncate">
-              共 {trendingApps.length} 款
-              {catalogUpdatedAt ? ` · 目录同步于 ${formatRelativeTime(catalogUpdatedAt)}` : ''}
-            </span>
-            <div
-              role="group"
-              aria-label="快速切换应用平台"
-              className="inline-flex rounded-full p-0.5 border shrink-0"
-              style={{ backgroundColor: 'var(--polaris-card)', borderColor: 'var(--polaris-border)' }}
-            >
+          <div className="space-y-1.5 text-xs" style={{ color: 'var(--polaris-muted)' }}>
+            <div className="flex items-center justify-between gap-2">
+              <span className="polaris-num min-w-0 truncate">
+                共 {trendingApps.length} 款
+                {catalogUpdatedAt ? ` · ${formatRelativeTime(catalogUpdatedAt)}同步` : ''}
+              </span>
+              <div
+                role="group"
+                aria-label="快速切换应用平台"
+                className="inline-flex rounded-full p-0.5 border shrink-0"
+                style={{ backgroundColor: 'var(--polaris-card)', borderColor: 'var(--polaris-border)' }}
+              >
+                {(
+                  [
+                    { id: 'ios', label: 'iOS' },
+                    { id: 'android', label: '安卓' }
+                  ] as const
+                ).map((opt) => {
+                  const active = platform === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => {
+                        if (platform === opt.id) return;
+                        triggerHaptic('selection');
+                        savePrefs({ platform: opt.id });
+                        showToast(opt.id === 'ios' ? '已切换至 iOS 应用' : '已切换至安卓应用');
+                      }}
+                      className="px-2.5 py-0.5 rounded-full text-[11px] transition-colors"
+                      style={
+                        active
+                          ? {
+                              backgroundColor: 'var(--polaris-primary-bg)',
+                              color: 'var(--polaris-primary-fg)',
+                              fontWeight: 600
+                            }
+                          : { color: 'var(--polaris-muted)' }
+                      }
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1.5 overflow-x-auto polaris-scroll-hide">
               {(
                 [
-                  { id: 'ios', label: 'iOS' },
-                  { id: 'android', label: '安卓' }
+                  { id: 'heat', label: '热度' },
+                  { id: 'stars', label: '高星' },
+                  { id: 'updated', label: '最近更新' },
+                  { id: 'featured', label: '宝藏精选' }
                 ] as const
               ).map((opt) => {
-                const active = platform === opt.id;
+                const active = catalogSort === opt.id;
                 return (
                   <button
                     key={opt.id}
                     type="button"
                     onClick={() => {
-                      if (platform === opt.id) return;
-                      savePrefs({ platform: opt.id });
-                      showToast(opt.id === 'ios' ? '已切换至 iOS 应用' : '已切换至安卓应用');
+                      if (catalogSort === opt.id) return;
+                      triggerHaptic('selection');
+                      setCatalogSort(opt.id);
                     }}
-                    className="px-2.5 py-0.5 rounded-full text-[11px] transition-colors"
+                    className="shrink-0 px-2.5 py-1 rounded-full border text-[11px] transition-colors"
                     style={
                       active
                         ? {
                             backgroundColor: 'var(--polaris-primary-bg)',
+                            borderColor: 'var(--polaris-primary-bg)',
                             color: 'var(--polaris-primary-fg)',
                             fontWeight: 600
                           }
-                        : { color: 'var(--polaris-muted)' }
+                        : {
+                            backgroundColor: 'var(--polaris-card)',
+                            borderColor: 'var(--polaris-border)',
+                            color: 'var(--polaris-muted)'
+                          }
                     }
                   >
                     {opt.label}
@@ -1084,6 +1044,11 @@ export default function AppsHub() {
             favorites={favoritesList}
             pendingImport={pendingImport}
             onClearPendingImport={() => setPendingImport(null)}
+            onSearchGitHub={(q) => {
+              selectAppsTab('trending');
+              setSearchInput(q);
+              void handleGitHubSearch(q);
+            }}
             onToggleFavorite={handleToggleFav}
             onCopy={(text, msg) => void copyText(text, msg)}
             onToast={showToast}

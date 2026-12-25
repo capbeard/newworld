@@ -2,27 +2,39 @@ import { useEffect, useRef, useState } from 'react';
 import {
   Bookmark,
   ChevronDown,
+  ChevronUp,
   Copy,
   Download,
   ExternalLink,
+  Pin,
   ShieldCheck
 } from 'lucide-react';
 import { deriveGitHubRepoUrl, fetchReleaseNotesForItem } from '@/lib/data';
 import {
+  extractGitHubRepoKey,
+  fetchGitHubHistoryReleases,
+  fetchLatestGitHubReleaseBody,
+  type HistoryReleaseItem
+} from '@/lib/githubReleases';
+import {
   buildSignerUrl,
   getSignerById,
-  openInSignerWithFallback
+  openInSignerWithFallback,
+  recordSignerLaunchAndScheduleResignReminder,
+  triggerHaptic
 } from '@/lib/native';
 import { applyMirrorUrl, compareVersions, isVersionUpdatePending } from '@/lib/mirror';
 import {
   STORAGE_CHANGE_EVENT,
   buildAppFavoriteSnapshot,
   findMatchingFavorite,
+  getFavoriteTrackedVersion,
   isAppFavorited,
   markFavoriteInstalled,
   recordDownloadFavorite,
   savePrefs,
-  skipFavoriteVersion
+  skipFavoriteVersion,
+  toggleFavoritePin
 } from '@/lib/storage';
 import { formatGitHubStars } from '@/lib/format';
 import { formatRelativeTime } from '@/lib/time';
@@ -50,6 +62,12 @@ interface Props {
   siteConfig: SiteConfig | null;
   favorites: FavoriteRecord[];
   showCategoryBadge?: boolean;
+  showPlatformBadge?: boolean;
+  showFeaturedBadge?: boolean;
+  showPinButton?: boolean;
+  sourceBadgeLabel?: string;
+  liveReleaseNotes?: string;
+  onExpandInspect?: () => void;
   isPopping?: boolean;
   onToggleFavorite: (e: React.MouseEvent, app: AppEntry) => void;
   onCopy: (text: string, msg: string) => void;
@@ -87,12 +105,28 @@ function extractFileNameFromUrl(url: string, fallbackName: string, ext: string):
   return clean.toLowerCase().endsWith(ext) ? clean : `${clean}${ext}`;
 }
 
+function getStaleWarningLabel(iso?: string): string | null {
+  if (!iso) return null;
+  const ms = Date.parse(iso);
+  if (!Number.isFinite(ms)) return null;
+  const days = (Date.now() - ms) / (24 * 60 * 60 * 1000);
+  if (days >= 365) return '超过 1 年未更新';
+  if (days >= 180) return '超过半年未更新';
+  return null;
+}
+
 export default function AppCard({
   app,
   prefs,
   siteConfig,
   favorites,
   showCategoryBadge = false,
+  showPlatformBadge = false,
+  showFeaturedBadge = true,
+  showPinButton = false,
+  sourceBadgeLabel,
+  liveReleaseNotes,
+  onExpandInspect,
   isPopping = false,
   onToggleFavorite,
   onCopy,
@@ -105,8 +139,13 @@ export default function AppCard({
   const [hasOpened, setHasOpened] = useState(initialExpanded);
   const [lazyNotes, setLazyNotes] = useState<string | undefined>(undefined);
   const [loadingNotes, setLoadingNotes] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [historyError, setHistoryError] = useState<string | null>(null);
+  const [historyItems, setHistoryItems] = useState<HistoryReleaseItem[] | null>(null);
   const [iconFailed, setIconFailed] = useState(false);
   const [showSignerPicker, setShowSignerPicker] = useState(false);
+  const expandInspectCalledRef = useRef(false);
   const isPolarisSelf = isPolarisSelfApp(app);
   const [isLightTheme, setIsLightTheme] = useState<boolean>(() =>
     typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'light'
@@ -151,24 +190,43 @@ export default function AppCard({
     };
   }, []);
 
-  const resolvedNotes = app.releaseNotes || lazyNotes;
+  const resolvedNotes = liveReleaseNotes || app.releaseNotes || lazyNotes;
 
   useEffect(() => {
-    if (!expanded || resolvedNotes || !app.hasReleaseNotes) return;
+    if (!expanded) return;
+    if (onExpandInspect && !expandInspectCalledRef.current) {
+      expandInspectCalledRef.current = true;
+      onExpandInspect();
+    }
+    if (resolvedNotes) return;
     if (app.platform !== 'ios' && app.platform !== 'android') return;
     let active = true;
-    setLoadingNotes(true);
-    void fetchReleaseNotesForItem(app.platform, app.canonicalId)
-      .then((text) => {
-        if (active && text) setLazyNotes(text);
-      })
-      .finally(() => {
-        if (active) setLoadingNotes(false);
-      });
+    if (app.hasReleaseNotes) {
+      setLoadingNotes(true);
+      void fetchReleaseNotesForItem(app.platform, app.canonicalId)
+        .then((text) => {
+          if (active && text) setLazyNotes(text);
+        })
+        .finally(() => {
+          if (active) setLoadingNotes(false);
+        });
+    } else if (showDownloadedBanner) {
+      const repoKey = extractGitHubRepoKey(app.repoUrl || app.channels[0]?.releaseUrl || app.channels[0]?.url);
+      if (repoKey) {
+        setLoadingNotes(true);
+        void fetchLatestGitHubReleaseBody(repoKey)
+          .then((text) => {
+            if (active && text) setLazyNotes(text);
+          })
+          .finally(() => {
+            if (active) setLoadingNotes(false);
+          });
+      }
+    }
     return () => {
       active = false;
     };
-  }, [expanded, resolvedNotes, app.hasReleaseNotes, app.platform, app.canonicalId]);
+  }, [expanded, resolvedNotes, app.hasReleaseNotes, app.platform, app.canonicalId, app.repoUrl, app.channels, onExpandInspect, showDownloadedBanner]);
 
   const primary = app.channels[0];
   const catMeta = APP_CATEGORY_META[app.category] || APP_CATEGORY_META.other;
@@ -221,13 +279,17 @@ export default function AppCard({
     pressStartRef.current = null;
   };
 
-  const launchSigner = (signerId: IosSignerId) => {
-    if (!mirroredAction || !isIosIpa) return;
-    handleRecordDownload();
+  const launchSigner = (signerId: IosSignerId, customIpaUrl?: string, customFileName?: string) => {
+    const targetUrl = customIpaUrl || mirroredAction?.url;
+    if (!targetUrl || (!customIpaUrl && !isIosIpa)) return;
+    const targetName = customFileName || ipaFileName;
+    triggerHaptic('medium');
+    recordSignerLaunchAndScheduleResignReminder();
+    if (!customIpaUrl) handleRecordDownload();
     void openInSignerWithFallback({
       signerId,
-      ipaUrl: mirroredAction.url,
-      fileName: ipaFileName,
+      ipaUrl: targetUrl,
+      fileName: targetName,
       onFallbackCopy: (fallbackUrl, message) => {
         onCopy(fallbackUrl, message);
       }
@@ -238,12 +300,13 @@ export default function AppCard({
   const isFav = isAppFavorited(favorites, favLookup);
   const favRecord = findMatchingFavorite(favorites, favLookup);
   const rawVersion = app.latestVersion || primary?.version || '';
+  const trackedVer = favRecord ? getFavoriteTrackedVersion(favRecord) : undefined;
   const hasUpdate = isVersionUpdatePending(
-    favRecord?.downloadedVersion,
+    trackedVer,
     rawVersion,
     favRecord?.ignoredVersion
   );
-  const verStatus = compareVersions(favRecord?.downloadedVersion, rawVersion);
+  const verStatus = compareVersions(trackedVer, rawVersion);
   const isSkippedThisVersion = Boolean(
     !hasUpdate &&
       verStatus === 'update' &&
@@ -251,10 +314,10 @@ export default function AppCard({
       rawVersion &&
       compareVersions(favRecord.ignoredVersion, rawVersion) !== 'update'
   );
-  const downloadedVerText = favRecord?.downloadedVersion
-    ? /^v/i.test(favRecord.downloadedVersion)
-      ? favRecord.downloadedVersion
-      : `v${favRecord.downloadedVersion}`
+  const trackedVerText = trackedVer
+    ? /^v/i.test(trackedVer)
+      ? trackedVer
+      : `v${trackedVer}`
     : '';
 
   const versionText = rawVersion
@@ -264,10 +327,31 @@ export default function AppCard({
     : '';
   const sizeText = formatCompactSize(primary?.sizeBytes);
 
-  const timeSource =
-    app.versionDate || app.updatedAt || primary?.releasedAt || primary?.lastCheckedAt;
-  const dateRight = formatShortDate(timeSource);
+  const releaseDateSource = app.versionDate || app.updatedAt || primary?.releasedAt;
+  const staleWarning = getStaleWarningLabel(releaseDateSource);
+  const timeSource = releaseDateSource || primary?.lastCheckedAt;
+  const dateRight = staleWarning || formatShortDate(timeSource);
   const starsText = formatGitHubStars(app.stars);
+  const historyRepoKey =
+    app.platform === 'ios' || app.platform === 'android'
+      ? extractGitHubRepoKey(resolvedRepoUrl)
+      : null;
+
+  const handleToggleHistory = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!historyRepoKey || (app.platform !== 'ios' && app.platform !== 'android')) return;
+    const nextOpen = !historyOpen;
+    setHistoryOpen(nextOpen);
+    if (!nextOpen || historyItems !== null || historyLoading) return;
+    setHistoryLoading(true);
+    setHistoryError(null);
+    void fetchGitHubHistoryReleases(historyRepoKey, app.platform)
+      .then((res) => {
+        if (res.ok) setHistoryItems(res.items);
+        else setHistoryError(res.message);
+      })
+      .finally(() => setHistoryLoading(false));
+  };
 
   const handleRecordDownload = () => {
     if (!actionBaseUrl) return;
@@ -363,6 +447,18 @@ export default function AppCard({
                   <span>官方</span>
                 </span>
               )}
+              {showFeaturedBadge && app.featured && (
+                <span
+                  className="px-1.5 py-0.5 rounded-full text-[10px] border font-medium"
+                  style={{
+                    backgroundColor: 'var(--polaris-gold-soft)',
+                    borderColor: 'var(--polaris-gold-border)',
+                    color: 'var(--polaris-amber)'
+                  }}
+                >
+                  精选
+                </span>
+              )}
               {hasUpdate && (
                 <span
                   className="px-1.5 py-0.5 rounded-full text-[10px] border font-medium"
@@ -389,26 +485,57 @@ export default function AppCard({
           </div>
         </div>
 
-        {starsText && (
-          <span
-            className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-medium polaris-num"
-            style={{
-              backgroundColor: 'var(--polaris-surface)',
-              borderColor: 'var(--polaris-border)',
-              color: 'var(--polaris-muted)'
-            }}
-            title={`GitHub 星标 ${starsText}`}
-          >
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.42.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-            </svg>
-            <span>{starsText}</span>
-          </span>
-        )}
+        <div className="shrink-0 flex items-center gap-1.5">
+          {showPinButton && favRecord && (
+            <button
+              type="button"
+              aria-label={favRecord.pinned ? `取消置顶 ${app.name}` : `置顶 ${app.name}`}
+              title={favRecord.pinned ? '取消置顶' : '置顶常用'}
+              onClick={(e) => {
+                e.stopPropagation();
+                const pinned = toggleFavoritePin(favRecord.canonicalId);
+                triggerHaptic('light');
+                onToast?.(pinned ? `已置顶 ${app.name}` : `已取消置顶 ${app.name}`);
+              }}
+              className="w-6 h-6 rounded-full border inline-flex items-center justify-center transition-colors"
+              style={
+                favRecord.pinned
+                  ? {
+                      backgroundColor: 'var(--polaris-gold-soft)',
+                      borderColor: 'var(--polaris-gold-border)',
+                      color: 'var(--polaris-gold)'
+                    }
+                  : {
+                      backgroundColor: 'var(--polaris-surface)',
+                      borderColor: 'var(--polaris-border)',
+                      color: 'var(--polaris-muted)'
+                    }
+              }
+            >
+              <Pin size={11} fill={favRecord.pinned ? 'currentColor' : 'none'} />
+            </button>
+          )}
+          {starsText && (
+            <span
+              className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-medium polaris-num"
+              style={{
+                backgroundColor: 'var(--polaris-surface)',
+                borderColor: 'var(--polaris-border)',
+                color: 'var(--polaris-muted)'
+              }}
+              title={`GitHub 星标 ${starsText}`}
+            >
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.42.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+              </svg>
+              <span>{starsText}</span>
+            </span>
+          )}
+        </div>
       </div>
 
-      {/* 收藏页版本对比提示行（支持一键标为已装 / 跳过此版消除假红点） */}
-      {showDownloadedBanner && favRecord?.downloadedVersion && (
+      {/* 收藏页版本追踪行（点击对比条直看更新日志，支持一键标为已装 / 跳过此版） */}
+      {showDownloadedBanner && favRecord && trackedVerText && (
         <div
           className="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border text-[11px] polaris-num"
           style={
@@ -425,13 +552,26 @@ export default function AppCard({
                 }
           }
         >
-          <span className="min-w-0 truncate">
-            {hasUpdate && versionText
-              ? `已下载 ${downloadedVerText} → 最新 ${versionText}`
-              : isSkippedThisVersion && versionText
-                ? `已下载 ${downloadedVerText} · 已跳过 ${versionText}`
-                : `已下载 ${downloadedVerText} · ${verStatus === 'current' ? '已是最新' : '已记录'}`}
-          </span>
+          {hasUpdate && versionText ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setExpanded(true);
+                setHasOpened(true);
+              }}
+              className="min-w-0 truncate text-left underline decoration-dotted underline-offset-2 font-medium"
+              title="点击查看更新日志"
+            >
+              {trackedVerText} → {versionText} · 更新日志
+            </button>
+          ) : (
+            <span className="min-w-0 truncate">
+              {isSkippedThisVersion && versionText
+                ? `已追踪 ${trackedVerText} · 已跳过 ${versionText}`
+                : `已追踪 ${trackedVerText} · ${verStatus === 'current' ? '已是最新' : '监听中'}`}
+            </span>
+          )}
           {hasUpdate && rawVersion ? (
             <div className="shrink-0 flex items-center gap-1.5">
               <button
@@ -439,6 +579,7 @@ export default function AppCard({
                 onClick={(e) => {
                   e.stopPropagation();
                   markFavoriteInstalled(favRecord.canonicalId, rawVersion);
+                  triggerHaptic('light');
                   onToast?.(`已标为最新 ${versionText}`);
                 }}
                 className="px-2 py-0.5 rounded-full border text-[10px] font-medium transition-opacity hover:opacity-85"
@@ -455,6 +596,7 @@ export default function AppCard({
                 onClick={(e) => {
                   e.stopPropagation();
                   skipFavoriteVersion(favRecord.canonicalId, rawVersion);
+                  triggerHaptic('light');
                   onToast?.(`已跳过 ${versionText}，下个新版将自动提醒`);
                 }}
                 className="px-2 py-0.5 rounded-full border text-[10px] font-medium transition-opacity hover:opacity-85"
@@ -475,12 +617,36 @@ export default function AppCard({
         </div>
       )}
 
-      {/* 元信息行：分类胶囊 + 版本胶囊 + 体积胶囊，日期右对齐弱色 */}
+      {/* 元信息行：平台微标(仅混排) + 来源徽标(仅跨源搜索) + 分类/版本/体积胶囊，日期右对齐弱色/停更预警 */}
       <div
         className="flex items-center justify-between gap-2 text-[10px] polaris-num"
         style={{ color: 'var(--polaris-muted)' }}
       >
         <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
+          {showPlatformBadge && (app.platform === 'ios' || app.platform === 'android') && (
+            <span
+              className="px-1.5 py-0.5 rounded-full font-semibold border leading-none"
+              style={{
+                backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
+                borderColor: 'var(--polaris-border)',
+                color: 'var(--polaris-text)'
+              }}
+            >
+              {app.platform === 'android' ? 'APK' : 'IPA'}
+            </span>
+          )}
+          {sourceBadgeLabel && (
+            <span
+              className="px-1.5 py-0.5 rounded-full border leading-none truncate max-w-[140px]"
+              style={{
+                backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
+                borderColor: 'var(--polaris-border)',
+                color: 'var(--polaris-muted)'
+              }}
+            >
+              来自 {sourceBadgeLabel}
+            </span>
+          )}
           {showCategoryBadge && (
             <span
               className="px-1.5 py-0.5 rounded-full font-medium border leading-none"
@@ -518,7 +684,17 @@ export default function AppCard({
             </span>
           )}
         </div>
-        {dateRight && <span className="shrink-0 opacity-80 text-right text-[11px]">{dateRight}</span>}
+        {dateRight && (
+          <span
+            className="shrink-0 text-right text-[11px]"
+            style={{
+              color: staleWarning ? 'var(--polaris-amber)' : 'var(--polaris-muted)',
+              opacity: staleWarning ? 0.92 : 0.8
+            }}
+          >
+            {dateRight}
+          </span>
+        )}
       </div>
 
       {/* 直接操作栏：收藏 / 复制 / (iOS .ipa 转 LCSign) / 下载或发布页 */}
@@ -630,6 +806,7 @@ export default function AppCard({
                         longPressTimerRef.current = window.setTimeout(() => {
                           longPressTimerRef.current = null;
                           longPressTriggeredRef.current = true;
+                          triggerHaptic('medium');
                           setShowSignerPicker(true);
                         }, 450);
                       }}
@@ -670,6 +847,7 @@ export default function AppCard({
                       title="切换默认签名工具"
                       onClick={(e) => {
                         e.stopPropagation();
+                        triggerHaptic('medium');
                         setShowSignerPicker(true);
                       }}
                       className="inline-flex items-center justify-center px-1.5 py-1 border-l whitespace-nowrap transition-opacity hover:opacity-85"
@@ -739,6 +917,106 @@ export default function AppCard({
                   <span>前往官方仓库</span>
                   <ExternalLink size={11} />
                 </a>
+              )}
+
+              {historyRepoKey && (
+                <div className="pt-2 border-t space-y-2" style={{ borderColor: 'var(--polaris-border)' }}>
+                  <button
+                    type="button"
+                    aria-expanded={historyOpen}
+                    onClick={handleToggleHistory}
+                    className="inline-flex items-center gap-1 font-medium text-xs"
+                    style={{ color: 'var(--polaris-text)' }}
+                  >
+                    <span>历史版本</span>
+                    {historyOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                  </button>
+
+                  {historyOpen && (
+                    <div className="space-y-1.5">
+                      {historyLoading && (
+                        <p className="text-[11px]" style={{ color: 'var(--polaris-muted)' }}>
+                          正在读取最近 5 个 Release 资产...
+                        </p>
+                      )}
+                      {!historyLoading && historyError && (
+                        <p className="text-[11px]" style={{ color: 'var(--polaris-muted)' }}>
+                          {historyError}
+                        </p>
+                      )}
+                      {!historyLoading && !historyError && historyItems && historyItems.length === 0 && (
+                        <p className="text-[11px]" style={{ color: 'var(--polaris-muted)' }}>
+                          最近 5 个 Release 中暂无匹配安装包资产。
+                        </p>
+                      )}
+                      {!historyLoading && historyItems && historyItems.length > 0 && (
+                        <div className="space-y-1.5">
+                          {historyItems.map((rel) => {
+                            const relMirrored = applyMirrorUrl(rel.assetUrl, prefs, siteConfig);
+                            const relSize = formatCompactSize(rel.assetSize);
+                            const relVer = /^v/i.test(rel.version) ? rel.version : `v${rel.version}`;
+                            return (
+                              <div
+                                key={rel.id}
+                                className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border text-[11px] polaris-num"
+                                style={{
+                                  backgroundColor: nested ? 'var(--polaris-card)' : 'var(--polaris-surface)',
+                                  borderColor: 'var(--polaris-border)'
+                                }}
+                              >
+                                <div className="min-w-0 flex items-center gap-1.5 truncate">
+                                  <span className="font-medium" style={{ color: 'var(--polaris-text)' }}>
+                                    {relVer}
+                                  </span>
+                                  {relSize && (
+                                    <span style={{ color: 'var(--polaris-muted)' }}>{relSize}</span>
+                                  )}
+                                  {rel.publishedAt && (
+                                    <span className="truncate opacity-80" style={{ color: 'var(--polaris-muted)' }}>
+                                      {formatShortDate(rel.publishedAt)}
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="shrink-0 flex items-center gap-1.5">
+                                  {app.platform === 'ios' && (
+                                    <button
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        launchSigner(activeSigner.id, relMirrored.url, rel.assetName);
+                                      }}
+                                      className="px-2 py-0.5 rounded-full text-[10px] font-semibold"
+                                      style={{
+                                        backgroundColor: 'var(--polaris-primary-bg)',
+                                        color: 'var(--polaris-primary-fg)'
+                                      }}
+                                    >
+                                      转签
+                                    </button>
+                                  )}
+                                  <a
+                                    href={relMirrored.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="px-2 py-0.5 rounded-full border text-[10px] font-medium"
+                                    style={{
+                                      backgroundColor: 'var(--polaris-card)',
+                                      borderColor: 'var(--polaris-border)',
+                                      color: 'var(--polaris-text)'
+                                    }}
+                                  >
+                                    下载
+                                  </a>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
               )}
             </div>
           </div>

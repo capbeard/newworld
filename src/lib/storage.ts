@@ -179,6 +179,7 @@ const VALID_IOS_SIGNERS = new Set<IosSignerId>([
 export function getDefaultPrefs(): UserPrefs {
   return {
     theme: 'system',
+    defaultHomeTab: 'apps',
     appIcon: 'pro',
     defaultSigner: 'lcsign',
     platform: 'ios',
@@ -197,8 +198,19 @@ export function getDefaultPrefs(): UserPrefs {
       channelUrl: '',
       feedbackUrl: ''
     },
-    localUpdateNotifyEnabled: true
+    localUpdateNotifyEnabled: true,
+    resignReminderEnabled: false
   };
+}
+
+/** Resolve baseline version used by "收藏即追踪" update radar. */
+export function getFavoriteTrackedVersion(fav: FavoriteRecord): string | undefined {
+  const tracked = fav.trackedVersion?.trim();
+  if (tracked) return tracked;
+  const dl = fav.downloadedVersion?.trim();
+  if (dl) return dl;
+  const snap = fav.snapshot?.version?.trim();
+  return snap || undefined;
 }
 
 function normalizeCanonical(type: FavoriteType, id: string): string {
@@ -266,6 +278,14 @@ function normalizeFavoriteItem(raw: unknown): FavoriteRecord | null {
     id,
     starred: typeof rec.starred === 'boolean' ? rec.starred : true,
     savedAt: typeof rec.savedAt === 'string' ? rec.savedAt : new Date().toISOString(),
+    trackedVersion:
+      typeof rec.trackedVersion === 'string' && rec.trackedVersion.trim()
+        ? rec.trackedVersion.trim()
+        : typeof rec.downloadedVersion === 'string' && rec.downloadedVersion.trim()
+          ? rec.downloadedVersion.trim()
+          : typeof snapRaw.version === 'string' && snapRaw.version.trim()
+            ? snapRaw.version.trim()
+            : undefined,
     downloadedVersion:
       typeof rec.downloadedVersion === 'string' && rec.downloadedVersion.trim()
         ? rec.downloadedVersion.trim()
@@ -275,6 +295,8 @@ function normalizeFavoriteItem(raw: unknown): FavoriteRecord | null {
       typeof rec.ignoredVersion === 'string' && rec.ignoredVersion.trim()
         ? rec.ignoredVersion.trim()
         : undefined,
+    pinned: Boolean(rec.pinned),
+    pinnedAt: typeof rec.pinnedAt === 'string' && rec.pinnedAt.trim() ? rec.pinnedAt.trim() : undefined,
     snapshot: {
       title: typeof snapRaw.title === 'string' && snapRaw.title ? snapRaw.title : id,
       summary: typeof snapRaw.summary === 'string' ? snapRaw.summary : '',
@@ -455,6 +477,7 @@ export function toggleFavorite(record: {
     id: record.id,
     starred: true,
     savedAt: new Date().toISOString(),
+    trackedVersion: record.snapshot.version?.trim() || undefined,
     snapshot: {
       ...record.snapshot,
       url:
@@ -501,15 +524,19 @@ export function recordDownloadFavorite(record: {
       ? record.snapshot.url
       : existing?.snapshot.url;
 
+  const nextVer = record.version?.trim() || existing?.trackedVersion || existing?.downloadedVersion;
   const updated: FavoriteRecord = {
     canonicalId: canonical,
     type: record.type,
     id: record.id,
     starred: true,
     savedAt: existing?.savedAt || now,
+    trackedVersion: nextVer,
     downloadedVersion: record.version?.trim() || existing?.downloadedVersion,
     downloadedAt: now,
     ignoredVersion: record.version?.trim() ? undefined : existing?.ignoredVersion,
+    pinned: existing?.pinned,
+    pinnedAt: existing?.pinnedAt,
     snapshot: {
       ...(existing?.snapshot || {}),
       ...record.snapshot,
@@ -543,12 +570,29 @@ export function markFavoriteInstalled(canonicalId: string, latestVersion: string
   const now = new Date().toISOString();
   current[idx] = {
     ...current[idx],
+    trackedVersion: ver,
     downloadedVersion: ver,
     downloadedAt: now,
     ignoredVersion: undefined
   };
   writeJson(STORAGE_KEYS.favorites, current);
   return true;
+}
+
+/** Toggle pin state for frequently watched favorites. */
+export function toggleFavoritePin(canonicalId: string): boolean {
+  if (!canonicalId) return false;
+  const current = getFavorites();
+  const idx = current.findIndex((item) => item.canonicalId === canonicalId);
+  if (idx < 0) return false;
+  const nextPinned = !current[idx].pinned;
+  current[idx] = {
+    ...current[idx],
+    pinned: nextPinned,
+    pinnedAt: nextPinned ? new Date().toISOString() : undefined
+  };
+  writeJson(STORAGE_KEYS.favorites, current);
+  return nextPinned;
 }
 
 /** Skip update alerts for a specific version; newer versions will automatically alert again. */
@@ -586,6 +630,7 @@ export function markAllFavoritesInstalled(
     updatedCount += 1;
     return {
       ...item,
+      trackedVersion: targetVer,
       downloadedVersion: targetVer,
       downloadedAt: now,
       ignoredVersion: undefined
@@ -676,8 +721,12 @@ export function getPrefs(): UserPrefs {
       ? (raw.defaultSigner as IosSignerId)
       : 'lcsign';
 
+  const defaultHomeTab: 'apps' | 'favorites' =
+    raw.defaultHomeTab === 'favorites' ? 'favorites' : 'apps';
+
   return {
     theme,
+    defaultHomeTab,
     appIcon,
     defaultSigner,
     platform,
@@ -704,7 +753,15 @@ export function getPrefs(): UserPrefs {
     localUpdateNotifyEnabled:
       typeof raw.localUpdateNotifyEnabled === 'boolean'
         ? raw.localUpdateNotifyEnabled
-        : true
+        : true,
+    resignReminderEnabled:
+      typeof raw.resignReminderEnabled === 'boolean'
+        ? raw.resignReminderEnabled
+        : false,
+    lastSignedAt:
+      typeof raw.lastSignedAt === 'string' && raw.lastSignedAt.trim()
+        ? raw.lastSignedAt.trim()
+        : undefined
   };
 }
 
@@ -1020,6 +1077,10 @@ export function importBackupJson(rawText: string): ImportResult {
     const p = rawPrefs as Partial<UserPrefs>;
     savePrefs({
       theme: p.theme,
+      defaultHomeTab:
+        p.defaultHomeTab === 'favorites' || p.defaultHomeTab === 'apps'
+          ? p.defaultHomeTab
+          : undefined,
       appIcon: p.appIcon === 'piggy' ? 'piggy' : p.appIcon === 'pro' ? 'pro' : undefined,
       defaultSigner:
         typeof p.defaultSigner === 'string' && VALID_IOS_SIGNERS.has(p.defaultSigner as IosSignerId)
@@ -1033,6 +1094,14 @@ export function importBackupJson(rawText: string): ImportResult {
       localUpdateNotifyEnabled:
         typeof p.localUpdateNotifyEnabled === 'boolean'
           ? p.localUpdateNotifyEnabled
+          : undefined,
+      resignReminderEnabled:
+        typeof p.resignReminderEnabled === 'boolean'
+          ? p.resignReminderEnabled
+          : undefined,
+      lastSignedAt:
+        typeof p.lastSignedAt === 'string' && p.lastSignedAt.trim()
+          ? p.lastSignedAt.trim()
           : undefined
     });
   }

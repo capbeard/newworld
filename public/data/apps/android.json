@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T22:51:04.627Z",
+  "generatedAt": "2026-12-25T01:10:39.760Z",
   "version": 3,
-  "updatedAt": "2026-12-24T22:51:04.627Z",
+  "updatedAt": "2026-12-25T01:10:39.760Z",
   "items": [
     {
       "canonicalId": "android:dev.imranr.obtainium.fdroid",
@@ -15,9 +15,10 @@
       "summary": "直接跟踪 GitHub / GitLab 等开源仓库 Release，不用等商店上架就能收应用更新提醒。",
       "releaseNotes": "## What's Changed\n* Rework version settings and read real APK versions (#2348) by @ImranR98 in https://github.com/ImranR98/Obtainium/pull/3620\n* Translate remaining English strings in fr.json by @Mickael81 in https://github.com/ImranR98/Obtainium/pull/3546\n* Update Russian translation by @solokot in https://github.com/ImranR98/Obtainium/pull/3549\n* Update ja.json by @bluefly000 in https://github.com/ImranR98/Obtainium/pull/3558\n* Add TV installation note by @dav-hofmann in https://github.com/ImranR98/Obtainium/pull/3591\n* Apply the minimum update age to apps that have no release yet by @uveshm003 in https://github.com/ImranR98/Obtainium/pull/3555\n* Fix architecture filter treating every APK as universal when the app name contains \"universal\" (#3556) by @mohamedmajid91 in https://github.com/ImranR98/Obtainium/pull/3565\n* Normalize official F-Droid package URLs (#3584) by @ArtemChikolaev in https://github.com/ImranR98/Obtainium/pull/3600\n* Prefer the device's primary ABI in F-Droid repo selection (#3246) by @Sharique-Hassan-Malik in https://github.com/ImranR98/Obtainium/pull/3603\n* Collapse groups on startup only after the apps have loaded by @Sharique-Hassan-Malik in https://github....",
       "category": "tool",
-      "featured": false,
+      "featured": true,
       "isOfficial": true,
-      "stars": 23032,
+      "stars": 23035,
+      "heatScore": 1095312,
       "versionDate": "2026-12-18T05:01:20Z",
       "updatedAt": "2026-12-18T05:01:20Z",
       "latestVersion": "1.7.6",
@@ -32,7 +33,7 @@
           "version": "1.7.6",
           "releasedAt": "2026-12-18T05:01:20Z",
           "sizeBytes": 34351790,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -48,9 +49,10 @@
       "summary": "开源局域网跨平台传文件神器，同一 Wi-Fi 下手机电脑互相秒传，不走外网不限速。",
       "releaseNotes": "Contains crucial bug fixes and QoL changes for Android TV.\n\n- feat: show a banner in the receive tab instead of a popup for what's new after an update (@Tienisto)\n- feat(android): draw a focus ring around the focused control on TV (@Tienisto)\n- security: verify the saved fingerprint when sending to a favorite device (@Tienisto)\n- security: limit the size of JSON request bodies to prevent memory exhaustion (@Tienisto)\n- perf: stop the rotating logo animation when idle, covered or in background (@juanjomurillo12)\n- fix: show loading indicator while importing a large file selection from \"Send to\" or launch arguments (@zhangkom)\n- fix: keep multicast discovery working on old kernels without `SO_REUSEPORT` (@k6G52m4Dz75W)\n- fix: remove dead Ko-fi donate button (@Bittu-the-coder)\n- fix(cli): remove the file of an upload that did not complete (@imeerkhurram)\n- fix(android): navigation fixes for TV (@Tienisto)\n- fix(linux): drag and drop from Dolphin and other portal-based file managers adds no files (@mehmetbahadirgungor)\n\nFull Changelog",
       "category": "tool",
-      "featured": false,
+      "featured": true,
       "isOfficial": true,
-      "stars": 106079,
+      "stars": 106090,
+      "heatScore": 757342,
       "versionDate": "2026-12-12T13:22:09Z",
       "updatedAt": "2026-12-12T13:22:09Z",
       "latestVersion": "1.19.1",
@@ -65,7 +67,7 @@
           "version": "1.19.1",
           "releasedAt": "2026-12-12T13:22:09Z",
           "sizeBytes": 46890169,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -81,9 +83,10 @@
       "summary": "开源安卓代理客户端，原生支持 mihomo 规则与最新分流协议，配置与桌面/NAS 互通。",
       "releaseNotes": "## What's Changed\n* fix: retry scheduled profile update after a failure by @viktorvich in https://github.com/MetaCubeX/ClashMetaForAndroid/pull/894\n* Update Dependencies by @clash-meta-maintainer[bot] in https://github.com/MetaCubeX/ClashMetaForAndroid/pull/892\n\n## New Contributors\n* @viktorvich made their first contribution in https://github.com/MetaCubeX/ClashMetaForAndroid/pull/894\n\n**Full Changelog**: https://github.com/MetaCubeX/ClashMetaForAndroid/compare/v2.11.38...v2.11.39",
       "category": "proxy",
-      "featured": false,
+      "featured": true,
       "isOfficial": true,
       "stars": 51651,
+      "heatScore": 709535,
       "versionDate": "2026-12-24T13:35:55Z",
       "updatedAt": "2026-12-24T13:35:55Z",
       "latestVersion": "2.11.39",
@@ -98,7 +101,7 @@
           "version": "2.11.39",
           "releasedAt": "2026-12-24T13:35:55Z",
           "sizeBytes": 50107935,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -114,9 +117,10 @@
       "summary": "Tachiyomi 正统开源继任漫画阅读器，阅读器体验干净顺滑，支持自建漫画源扩展。",
       "releaseNotes": "Consider supporting the development on Patreon or OpenCollective to keep Mihon improving!\n\nCheck out the past release notes if you're upgrading from an earlier version.\n\n## And in v0.21.2\n\n### Fixes\n- Fixed Comick showing reading progress with long decimal numbers (@MajorTanya)\n- Fixed updating from v0.20.x failing on some older databases, which left the app on the updating screen or crashing on launch (@AntsyLich)\n- Fixed a crash when using the back gesture while the reader or a dialog was closing (@AntsyLich)\n- Fixed Kitsu login failing with \"Failed to bypass Cloudflare\" (@AntsyLich)\n- Fixed the tracker start date being a day off when adding tracking to an entry you already read, in some timezones (@hazptr)\n- Fixed the paged reader crashing when moving to another chapter with \"Split wide pages\" on (@AntsyLich)\n- Fixed a crash when opening the filters of some sources (@AntsyLich)\n- Fixed a crash when installing an extension on devices where the system installer can't ask for confirmation (@AntsyLich)\n- Fixed a crash when tapping in the long strip reader as it closed (@AntsyLich)\n- Fixed some chapters downloaded before v0.21.0 no longer showing as downloaded (@AntsyLich)\n- Fixed th...",
       "category": "media",
-      "featured": false,
+      "featured": true,
       "isOfficial": true,
-      "stars": 26503,
+      "stars": 26504,
+      "heatScore": 4952103,
       "versionDate": "2026-10-25T21:53:00Z",
       "updatedAt": "2026-10-25T21:53:00Z",
       "latestVersion": "0.21.3",
@@ -131,7 +135,7 @@
           "version": "0.21.3",
           "releasedAt": "2026-10-25T21:53:00Z",
           "sizeBytes": 27755052,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -147,9 +151,10 @@
       "summary": "Jellyfin 开源家庭影院官方客户端，配合家里 NAS 私服直放海报墙与字幕。",
       "releaseNotes": "## Enhancements\n\n- Allow 2 lines for download names #2189, by @nielsvanvelzen\n- Propagate max streaming bitrate from web appsettings to native player #2199, by @nielsvanvelzen\n\n## Bugfixes\n\n- Fix integrated player stopping in the background #2104, by @pardovot\n- Support external URLs #2186, by @nielsvanvelzen\n- Fix player hover highlight by isolating the seek ripple #2194, by @manuelmorales\n\n## Contributors\n\n- @nielsvanvelzen\n- @pardovot\n- @manuelmorales",
       "category": "media",
-      "featured": false,
+      "featured": true,
       "isOfficial": true,
-      "stars": 2937,
+      "stars": 2938,
+      "heatScore": 100653,
       "versionDate": "2026-09-14T15:50:19Z",
       "updatedAt": "2026-09-14T15:50:19Z",
       "latestVersion": "2.7.3",
@@ -164,7 +169,7 @@
           "version": "2.7.3",
           "releasedAt": "2026-09-14T15:50:19Z",
           "sizeBytes": 8964986,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -181,7 +186,7 @@
       "category": "game",
       "featured": false,
       "isOfficial": true,
-      "stars": 14906,
+      "stars": 14907,
       "versionDate": "2025-11-20T03:12:17Z",
       "updatedAt": "2025-11-20T03:12:17Z",
       "latestVersion": "1.22.2",
@@ -195,7 +200,7 @@
           "releaseUrl": "https://github.com/libretro/RetroArch/releases/tag/v1.22.2",
           "version": "1.22.2",
           "releasedAt": "2025-11-20T03:12:17Z",
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -211,9 +216,10 @@
       "summary": "轻量级开源视频前端，支持后台播放、画中画及本地订阅，无需登录账号。",
       "releaseNotes": "This is a hotfix update which resolves recent problems with Bandcamp and SoundCloud.\n\n[SoundCloud] Fixed not being able to extract streams by adding support for aac_96k audio streams\n[Bandcamp] Bypass client verification\n[Bandcamp] Fixed search when using a non-English content language",
       "category": "media",
-      "featured": false,
+      "featured": true,
       "isOfficial": true,
-      "stars": 41601,
+      "stars": 41604,
+      "heatScore": 679775,
       "versionDate": "2026-11-10T09:52:10Z",
       "updatedAt": "2026-11-10T09:52:10Z",
       "latestVersion": "0.29.3",
@@ -228,7 +234,7 @@
           "version": "0.29.3",
           "releasedAt": "2026-11-10T09:52:10Z",
           "sizeBytes": 16980865,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -244,9 +250,10 @@
       "summary": "基于 yt-dlp 的开源 Material You 视频与音频下载器，支持字幕与自定义参数。",
       "releaseNotes": "### Fixes\n- Update python to 3.11\n\n**Full Changelog**: https://github.com/JunkFood02/Seal/compare/v1.13.0...v1.13.1",
       "category": "media",
-      "featured": false,
+      "featured": true,
       "isOfficial": true,
-      "stars": 31962,
+      "stars": 31964,
+      "heatScore": 5818553,
       "versionDate": "2024-10-16T17:00:00Z",
       "updatedAt": "2024-10-16T17:00:00Z",
       "latestVersion": "1.13.1",
@@ -261,7 +268,7 @@
           "version": "1.13.1",
           "releasedAt": "2024-10-16T17:00:00Z",
           "sizeBytes": 43069442,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -290,7 +297,7 @@
           "url": "https://github.com/videolan/vlc-android/releases",
           "releaseUrl": "https://github.com/videolan/vlc-android/releases",
           "releasedAt": "2026-12-18T08:42:26Z",
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -309,6 +316,7 @@
       "featured": false,
       "isOfficial": true,
       "stars": 4335,
+      "heatScore": 44105,
       "versionDate": "2026-11-29T16:48:58Z",
       "updatedAt": "2026-11-29T16:48:58Z",
       "latestVersion": "1.2.1",
@@ -323,7 +331,7 @@
           "version": "1.2.1",
           "releasedAt": "2026-11-29T16:48:58Z",
           "sizeBytes": 40954836,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -342,6 +350,7 @@
       "featured": false,
       "isOfficial": true,
       "stars": 7929,
+      "heatScore": 1970080,
       "versionDate": "2026-09-14T18:52:46Z",
       "updatedAt": "2026-09-14T18:52:46Z",
       "latestVersion": "0.18.2.1",
@@ -356,7 +365,7 @@
           "version": "0.18.2.1",
           "releasedAt": "2026-09-14T18:52:46Z",
           "sizeBytes": 83370215,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -385,7 +394,7 @@
           "url": "https://github.com/KotatsuApp/Kotatsu/releases",
           "releaseUrl": "https://github.com/KotatsuApp/Kotatsu/releases",
           "releasedAt": "2025-11-04T08:40:47Z",
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -417,7 +426,7 @@
           "releaseUrl": "https://github.com/AntennaPod/AntennaPod/releases/tag/3.13.0",
           "version": "3.13.0",
           "releasedAt": "2026-11-22T14:12:43Z",
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -436,6 +445,7 @@
       "featured": false,
       "isOfficial": true,
       "stars": 4622,
+      "heatScore": 55383,
       "versionDate": "2026-08-04T04:07:24Z",
       "updatedAt": "2026-08-04T04:07:24Z",
       "latestVersion": "4.1.5",
@@ -450,7 +460,7 @@
           "version": "4.1.5",
           "releasedAt": "2026-08-04T04:07:24Z",
           "sizeBytes": 11149659,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -468,7 +478,8 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "stars": 13232,
+      "stars": 13233,
+      "heatScore": 278869,
       "versionDate": "2026-08-20T20:14:35Z",
       "updatedAt": "2026-08-20T20:14:35Z",
       "latestVersion": "32.1",
@@ -483,7 +494,7 @@
           "version": "32.1",
           "releasedAt": "2026-08-20T20:14:35Z",
           "sizeBytes": 9253519,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -512,7 +523,7 @@
           "url": "https://github.com/gedoor/legado/releases",
           "releaseUrl": "https://github.com/gedoor/legado/releases",
           "releasedAt": "2026-05-27T08:41:54Z",
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -531,6 +542,7 @@
       "featured": false,
       "isOfficial": true,
       "stars": 32023,
+      "heatScore": 372670,
       "versionDate": "2026-08-01T11:10:30Z",
       "updatedAt": "2026-08-01T11:10:30Z",
       "latestVersion": "2026.07.1",
@@ -545,7 +557,7 @@
           "version": "2026.07.1",
           "releasedAt": "2026-08-01T11:10:30Z",
           "sizeBytes": 30084751,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -564,6 +576,7 @@
       "featured": false,
       "isOfficial": true,
       "stars": 6172,
+      "heatScore": 558382,
       "versionDate": "2024-09-01T15:22:41Z",
       "updatedAt": "2024-09-01T15:22:41Z",
       "latestVersion": "0.5.10",
@@ -578,7 +591,7 @@
           "version": "0.5.10",
           "releasedAt": "2024-09-01T15:22:41Z",
           "sizeBytes": 25801587,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -596,7 +609,8 @@
       "category": "media",
       "featured": false,
       "isOfficial": true,
-      "stars": 11730,
+      "stars": 11731,
+      "heatScore": 2108203,
       "versionDate": "2026-11-09T12:58:06Z",
       "updatedAt": "2026-11-09T12:58:06Z",
       "latestVersion": "4.9.1",
@@ -611,7 +625,7 @@
           "version": "4.9.1",
           "releasedAt": "2026-11-09T12:58:06Z",
           "sizeBytes": 76064972,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -625,26 +639,27 @@
       "bundleId": "com.v2ray.ang",
       "iconUrl": "https://github.com/2dust.png?size=128",
       "summary": "安卓端高星开源 Xray-core 客户端，支持多协议配置导入与分应用代理分流。",
-      "releaseNotes": "### 本次更新\n\n- 迁移到 Jetpack Compose UI , 感谢 @fuilloi - #5866\n- 订阅分组设置中，更新订阅时可以组合多个选项进行后台任务，如果只更新订阅，则会在当前页面进行 。\n\n 1. 更新订阅\n 2. 更新订阅后自动测试\n 3. 测试后自动删除无效\n 4. 测试后自动排序\n\n- 添加 TCP ping 测试，有最大并发控制\n- 支持导入v2rayN 内部分享 `v2rayn://`\n- 为订阅更新添加自定义 HTTP headers ， JSON 格式内容随意，例子如下 \n```\n{\n \"X-hwid\": \"my_test_device\",\n \"Authorization\": \"Bearer test\"\n}\n```\n- 修复了一些迁移 UI 导致的问题\n- 一些界面和功能的优化和修复，感谢 @eliotcougar \n- 支持莫奈动态色彩 - #6067\n- 添加手动配置文件存储修复 - #6094\n- 添加翻译贡献者页面 #6114\n- 改进启动自动连接 VPN 设置 - #6179\n- WireGuard 添加 remoteDNS 字段 - #6230\n- 一些优化和修复\n- 在订阅组中显示订阅使用情况信息框（流量、到期时间、支持链接）- #6333\n- 将订阅组标签重新设计为带有计数徽章的浮动药丸条- #6336\n\n- 紧急安全更新 Xray-core v26.10.31\n\n### 发布文件介绍，不知道下载哪个文件的请看\n\n### 关于 跳过证书验证 allowInsecure 参数被移除的说明",
+      "releaseNotes": "### 本次更新\n\n- 添加 MASQUE (+WARP) 协议支持 - #6402\n- 支持从 JSON 导入自定义出站配置 - #6401\n- 修复保留备注中包含逗号的代理链成员 #6438\n- Android TV 用户界面，主屏幕和设置界面优化 - #6441\n- 支持从剪贴板和二维码中的网络 URL 导入路由规则集\n- 添加 Hy2 全局端口跳转间隔设置\n- 添加 xdrive 传输支持 - #6464\n- 订阅信息从主界面移除， 订阅分组设置中添加流量信息并添加更新单个订阅\n- 修复一些已知的问题和改进 UI\n- 按测试结果排序后自动滚动到顶部\n- 添加巴西葡萄牙语 (pt-BR) 翻译 - #6548\n- Android TV 用户界面，主屏幕和设置界面重构 \n- 增加订阅更新（更多），用户可按需选择\n- Android TV 添加更多界面 \n- https://github.com/XTLS/Xray-core/releases/tag/v26.12.22\n\n### 发布文件介绍，不知道下载哪个文件的请看\n\n### 关于 跳过证书验证 allowInsecure 参数被移除的说明",
       "category": "proxy",
-      "featured": false,
+      "featured": true,
       "isOfficial": true,
-      "stars": 68423,
-      "versionDate": "2026-11-01T06:59:32Z",
-      "updatedAt": "2026-11-01T06:59:32Z",
-      "latestVersion": "2.3.15",
+      "stars": 68428,
+      "heatScore": 207864,
+      "versionDate": "2026-12-23T03:30:48Z",
+      "updatedAt": "2026-12-23T03:30:48Z",
+      "latestVersion": "2.4.8",
       "minOsVersion": "6.0",
       "channels": [
         {
           "kind": "official",
           "action": "apk",
           "label": "GitHub 官方发布",
-          "url": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15-fdroid_arm64-v8a.apk",
-          "releaseUrl": "https://github.com/2dust/v2rayNG/releases/tag/2.3.15",
-          "version": "2.3.15",
-          "releasedAt": "2026-11-01T06:59:32Z",
-          "sizeBytes": 32462388,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "url": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8-fdroid_arm64-v8a.apk",
+          "releaseUrl": "https://github.com/2dust/v2rayNG/releases/tag/2.4.8",
+          "version": "2.4.8",
+          "releasedAt": "2026-12-23T03:30:48Z",
+          "sizeBytes": 35368033,
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -662,7 +677,8 @@
       "category": "proxy",
       "featured": false,
       "isOfficial": true,
-      "stars": 23769,
+      "stars": 23768,
+      "heatScore": 1958115,
       "versionDate": "2026-02-09T03:55:00Z",
       "updatedAt": "2026-02-09T03:55:00Z",
       "latestVersion": "1.4.2",
@@ -677,7 +693,7 @@
           "version": "1.4.2",
           "releasedAt": "2026-02-09T03:55:00Z",
           "sizeBytes": 15252519,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -695,7 +711,8 @@
       "category": "proxy",
       "featured": false,
       "isOfficial": true,
-      "stars": 41268,
+      "stars": 41271,
+      "heatScore": 17163,
       "versionDate": "2026-12-23T10:07:38Z",
       "updatedAt": "2026-12-23T10:07:38Z",
       "latestVersion": "1.14.11",
@@ -710,7 +727,7 @@
           "version": "1.14.11",
           "releasedAt": "2026-12-23T10:07:38Z",
           "sizeBytes": 37727920,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -728,7 +745,8 @@
       "category": "proxy",
       "featured": false,
       "isOfficial": true,
-      "stars": 35387,
+      "stars": 35390,
+      "heatScore": 201539,
       "versionDate": "2026-11-19T07:44:59Z",
       "updatedAt": "2026-11-19T07:44:59Z",
       "latestVersion": "5.9.15",
@@ -743,7 +761,7 @@
           "version": "5.9.15",
           "releasedAt": "2026-11-19T07:44:59Z",
           "sizeBytes": 67260345,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -761,7 +779,8 @@
       "category": "proxy",
       "featured": false,
       "isOfficial": true,
-      "stars": 16788,
+      "stars": 16789,
+      "heatScore": 134333,
       "versionDate": "2026-12-24T10:20:18Z",
       "updatedAt": "2026-12-24T10:20:18Z",
       "latestVersion": "1.2.29.3212",
@@ -776,7 +795,7 @@
           "version": "1.2.29.3212",
           "releasedAt": "2026-12-24T10:20:18Z",
           "sizeBytes": 61143506,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -805,7 +824,7 @@
           "url": "https://github.com/WireGuard/wireguard-android/releases",
           "releaseUrl": "https://github.com/WireGuard/wireguard-android/releases",
           "releasedAt": "2026-06-29T18:47:36Z",
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -824,6 +843,7 @@
       "featured": false,
       "isOfficial": true,
       "stars": 3140,
+      "heatScore": 141563,
       "versionDate": "2026-12-17T14:47:04Z",
       "updatedAt": "2026-12-17T14:47:04Z",
       "latestVersion": "1.106.7-t6e0a772fa-gcadacfb78",
@@ -838,7 +858,7 @@
           "version": "1.106.7-t6e0a772fa-gcadacfb78",
           "releasedAt": "2026-12-17T14:47:04Z",
           "sizeBytes": 107919953,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -857,6 +877,7 @@
       "featured": false,
       "isOfficial": true,
       "stars": 6182,
+      "heatScore": 123996,
       "versionDate": "2026-12-24T21:09:36Z",
       "updatedAt": "2026-12-24T21:09:36Z",
       "latestVersion": "0.5.9",
@@ -871,7 +892,7 @@
           "version": "0.5.9",
           "releasedAt": "2026-12-24T21:09:36Z",
           "sizeBytes": 32801623,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -890,6 +911,7 @@
       "featured": false,
       "isOfficial": true,
       "stars": 9771,
+      "heatScore": 1310832,
       "versionDate": "2024-10-27T14:19:54Z",
       "updatedAt": "2024-10-27T14:19:54Z",
       "latestVersion": "6.1.4",
@@ -904,7 +926,7 @@
           "version": "6.1.4",
           "releasedAt": "2024-10-27T14:19:54Z",
           "sizeBytes": 13955875,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -920,9 +942,10 @@
       "summary": "开源跨平台密码管理器官方安卓客户端，可无缝连接自建 Vaultwarden 私服。",
       "releaseNotes": "# Overview\n* Improved account security\n* Fixed the Use accessibility setting showing as off when turned on\n\n## What's Changed\n### Community Highlight\n* [PM-46511] [PM-41337] fix: use distinct vault icon for My Vault quick-action tile by @rack0911 in https://github.com/bitwarden/android/pull/7584\n* [PM-46627] fix: Don't force Key Connector users promoted to admin to set a master password by @acul021 in https://github.com/bitwarden/android/pull/7594\n* [PM-46955] [PM-43426] fix: Read identity titles case-insensitively by @feather2222 in https://github.com/bitwarden/android/pull/7616\n* [PM-40773] bug: Track accessibility service connection state from the service by @7heMech in https://github.com/bitwarden/android/pull/7302\n### :shipit: Feature Development\n* [PM-45372] feat: Add Navigation3 base classes and tools to the UI module by @david-livefront in https://github.com/bitwarden/android/pull/7507\n* PM-45252: feat: Premium upgrade paths by @david-livefront in https://github.com/bitwarden/android/pull/7579\n* PM-45252: feat: Update the Premium dialog copy and preserve the plan badge state on soft-logout by @david-livefront in https://github.com/bitwarden/android/pull/7607\n* PM-47137: fea...",
       "category": "tool",
-      "featured": false,
+      "featured": true,
       "isOfficial": true,
-      "stars": 9835,
+      "stars": 9836,
+      "heatScore": 293880,
       "versionDate": "2026-12-11T13:41:33Z",
       "updatedAt": "2026-12-11T13:41:33Z",
       "latestVersion": "2026.12.0-bwpm",
@@ -937,7 +960,7 @@
           "version": "2026.12.0-bwpm",
           "releasedAt": "2026-12-11T13:41:33Z",
           "sizeBytes": 100464191,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -956,6 +979,7 @@
       "featured": false,
       "isOfficial": true,
       "stars": 7977,
+      "heatScore": 77078,
       "versionDate": "2026-12-24T16:43:13Z",
       "updatedAt": "2026-12-24T16:43:13Z",
       "latestVersion": "4.6.3",
@@ -970,7 +994,7 @@
           "version": "4.6.3",
           "releasedAt": "2026-12-24T16:43:13Z",
           "sizeBytes": 16381366,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -988,7 +1012,8 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 13916,
+      "stars": 13918,
+      "heatScore": 202868,
       "versionDate": "2026-09-06T10:31:12Z",
       "updatedAt": "2026-09-06T10:31:12Z",
       "latestVersion": "3.4.3",
@@ -1003,7 +1028,7 @@
           "version": "3.4.3",
           "releasedAt": "2026-09-06T10:31:12Z",
           "sizeBytes": 6881897,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1021,6 +1046,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
+      "heatScore": 12595,
       "versionDate": "2026-12-23T09:35:15Z",
       "updatedAt": "2026-12-23T09:35:15Z",
       "latestVersion": "ente-cli-v0.4.10",
@@ -1035,7 +1061,7 @@
           "version": "ente-cli-v0.4.10",
           "releasedAt": "2026-12-23T09:35:15Z",
           "sizeBytes": 232249965,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1053,6 +1079,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
+      "heatScore": 299154,
       "versionDate": "2026-12-15T13:24:38Z",
       "updatedAt": "2026-12-15T13:24:38Z",
       "latestVersion": "2.2.0.2",
@@ -1067,7 +1094,7 @@
           "version": "2.2.0.2",
           "releasedAt": "2026-12-15T13:24:38Z",
           "sizeBytes": 19319025,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1085,7 +1112,8 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 9876,
+      "stars": 9877,
+      "heatScore": 359187,
       "versionDate": "2026-09-20T06:28:21Z",
       "updatedAt": "2026-09-20T06:28:21Z",
       "latestVersion": "1.7.5",
@@ -1100,7 +1128,7 @@
           "version": "1.7.5",
           "releasedAt": "2026-09-20T06:28:21Z",
           "sizeBytes": 10944578,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1116,9 +1144,10 @@
       "summary": "安卓最强开源 Linux 终端与软件包环境，直接运行 SSH、Python 与 Git 工具链。",
       "releaseNotes": "## v0.118.3 - 2025-05-22 10:47\n\n**Commit history:** `v0.118.2...v0.118.3`\n\n<details>\n<summary>Changelog</summary>\n\n### Changed\n\n- **!** Remove `TERMUX_APP__BUILD_DATA_DIR` as a different naming scheme will be used for build variables and rename `TERMUX__ROOTFS` to `TERMUX__ROOTFS_DIR`. (`849e6b10`)\n\n## &nbsp;\n\n&nbsp;\n\n### Fixed\n\n- Bump `org.lsposed.hiddenapibypass:hiddenapibypass` to `6.1` to fix crash on Android 16 QPR1. Related commit https://github.com/LSPosed/AndroidHiddenApiBypass/commit/9efadf06. Related commit https://android-review.googlesource.com/c/platform/libcore/+/3380841. Related commit https://cs.android.com/android/_/android/platform/libcore/+/0dc31afe. Closes #4556. (`fda17afa`) \n\n- Declare `MANAGE_EXTERNAL_STORAGE` as it being added in Termux:API version `0.51.0` is revoking the storage permission of Termux app after updates and sometimes later. Related issue #4486. (`23756528`) \n\n- Add explicit `serialVersionUID` to `Serializable` classes like `ReportInfo` and `TextIOInfo`. Reading `ReportInfo` with `Bundle.getSerializable()` by `ReportActivity` is triggering exception when default algorithm is used for `serialVersionUID` in Termux:API plugin app when error notif...",
       "category": "tool",
-      "featured": false,
+      "featured": true,
       "isOfficial": true,
-      "stars": 67806,
+      "stars": 67811,
+      "heatScore": 7861853,
       "versionDate": "2025-05-22T22:47:26Z",
       "updatedAt": "2025-05-22T22:47:26Z",
       "latestVersion": "0.118.3",
@@ -1133,7 +1162,7 @@
           "version": "0.118.3",
           "releasedAt": "2025-05-22T22:47:26Z",
           "sizeBytes": 35106607,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1149,9 +1178,10 @@
       "summary": "通过无线调试向其他工具提供高权限系统 API 的开源基础设施，无需 Root 即可使用。",
       "releaseNotes": "## What's Changed\n- Support Android16 QPR1\n- Support auto start without root on Android13+ when connected to a trusted WiFi\n- Update the start command\n```sh\npm_path=$(pm path moe.shizuku.privileged.api) && apk_path=${pm_path#package:} && $(dirname $apk_path)/lib/*/libshizuku.so\n```\nYou can copy `libshizuku.so` file to any executable location, such as /data/local/tmp/shizuku\n\n**Full Changelog**: https://github.com/RikkaApps/Shizuku/compare/v13.5.4...v13.6.0",
       "category": "tool",
-      "featured": false,
+      "featured": true,
       "isOfficial": true,
-      "stars": 37723,
+      "stars": 37730,
+      "heatScore": 5960835,
       "versionDate": "2025-05-25T13:19:47Z",
       "updatedAt": "2025-05-25T13:19:47Z",
       "latestVersion": "13.6.0",
@@ -1166,7 +1196,7 @@
           "version": "13.6.0",
           "releasedAt": "2025-05-25T13:19:47Z",
           "sizeBytes": 2571773,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1184,7 +1214,8 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 10051,
+      "stars": 10052,
+      "heatScore": 523662,
       "versionDate": "2026-09-04T11:52:33Z",
       "updatedAt": "2026-09-04T11:52:33Z",
       "latestVersion": "4.1.1",
@@ -1199,7 +1230,7 @@
           "version": "4.1.1",
           "releasedAt": "2026-09-04T11:52:33Z",
           "sizeBytes": 28270163,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1217,7 +1248,8 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 8801,
+      "stars": 8803,
+      "heatScore": 313453,
       "versionDate": "2026-12-11T22:31:07Z",
       "updatedAt": "2026-12-11T22:31:07Z",
       "latestVersion": "2.3.0-rc0",
@@ -1232,7 +1264,7 @@
           "version": "2.3.0-rc0",
           "releasedAt": "2026-12-11T22:31:07Z",
           "sizeBytes": 18359855,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1251,6 +1283,7 @@
       "featured": false,
       "isOfficial": true,
       "stars": 7892,
+      "heatScore": 366085,
       "versionDate": "2026-08-26T07:23:01Z",
       "updatedAt": "2026-08-26T07:23:01Z",
       "latestVersion": "1.11.0",
@@ -1265,7 +1298,7 @@
           "version": "1.11.0",
           "releasedAt": "2026-08-26T07:23:01Z",
           "sizeBytes": 5760575,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1283,7 +1316,8 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 12539,
+      "stars": 12541,
+      "heatScore": 557861,
       "versionDate": "2026-12-16T13:27:25Z",
       "updatedAt": "2026-12-16T13:27:25Z",
       "latestVersion": "6.2.3",
@@ -1298,7 +1332,7 @@
           "version": "6.2.3",
           "releasedAt": "2026-12-16T13:27:25Z",
           "sizeBytes": 15850727,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1314,9 +1348,10 @@
       "summary": "基于 OpenStreetMap 的完全离线开源地图与导航应用，零广告追踪且省电流畅。",
       "releaseNotes": "• Follow hiking and cycling routes from the map\n• Follow tracks on Android Auto while driving\n• Avoid unpaved roads on walking, cycling, or driving routes\n• Edit and sort imported areas alongside bookmarks and tracks\n• OSM data as of December 22\n• Find bomb shelters on the map\n• Fixed slow animations to the current position\n• Fixed routing failures and long detours near dead ends and disconnected roads\n• Bug fixes and improvements\nMore details at omaps.org/news\nSee a detailed announce on our website when app updates are published in all stores.\nYou can get automatic app updates from GitHub using Obtainium.\n\nsha256sum:\n\n```\n716cc28bc92280e435220d2fd2f29346950e9d29dbd34c5c4afce7a4193534b0 OrganicMaps-26122301-web-release.apk\n```",
       "category": "tool",
-      "featured": false,
+      "featured": true,
       "isOfficial": true,
       "stars": 16429,
+      "heatScore": 155133,
       "versionDate": "2026-12-23T00:54:29Z",
       "updatedAt": "2026-12-23T00:54:29Z",
       "latestVersion": "2026.12.23-1-android",
@@ -1331,7 +1366,7 @@
           "version": "2026.12.23-1-android",
           "releasedAt": "2026-12-23T00:54:29Z",
           "sizeBytes": 66138937,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1362,7 +1397,7 @@
           "releaseUrl": "https://github.com/osmandapp/OsmAnd/releases/tag/2.0.0",
           "version": "2.0.0",
           "releasedAt": "2019-10-15T09:45:30Z",
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1380,6 +1415,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
+      "heatScore": 597202,
       "versionDate": "2026-09-15T11:51:14Z",
       "updatedAt": "2026-09-15T11:51:14Z",
       "latestVersion": "153.0.8010.37-11507ac1061b5ea227806f5e84db5a57df6ccf6a",
@@ -1394,7 +1430,7 @@
           "version": "153.0.8010.37-11507ac1061b5ea227806f5e84db5a57df6ccf6a",
           "releasedAt": "2026-09-15T11:51:14Z",
           "sizeBytes": 323809949,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1412,7 +1448,8 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 15114,
+      "stars": 15115,
+      "heatScore": 29244,
       "versionDate": "2026-12-12T07:43:22Z",
       "updatedAt": "2026-12-12T07:43:22Z",
       "latestVersion": "3.4.15",
@@ -1426,7 +1463,7 @@
           "releaseUrl": "https://github.com/streetwriters/notesnook/releases/tag/v3.4.15",
           "version": "3.4.15",
           "releasedAt": "2026-12-12T07:43:22Z",
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1444,7 +1481,7 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 57809,
+      "stars": 57806,
       "versionDate": "2026-12-20T20:51:45Z",
       "updatedAt": "2026-12-20T20:51:45Z",
       "latestVersion": "3.7.27",
@@ -1458,7 +1495,7 @@
           "releaseUrl": "https://github.com/laurent22/joplin/releases/tag/v3.7.27",
           "version": "3.7.27",
           "releasedAt": "2026-12-20T20:51:45Z",
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1477,6 +1514,7 @@
       "featured": false,
       "isOfficial": true,
       "stars": 3417,
+      "heatScore": 79142,
       "versionDate": "2024-01-24T09:01:27Z",
       "updatedAt": "2024-01-24T09:01:27Z",
       "latestVersion": "1.18.0",
@@ -1491,7 +1529,7 @@
           "version": "1.18.0",
           "releasedAt": "2024-01-24T09:01:27Z",
           "sizeBytes": 12688611,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1510,6 +1548,7 @@
       "featured": false,
       "isOfficial": true,
       "stars": 7956,
+      "heatScore": 239374,
       "versionDate": "2026-09-12T18:59:36Z",
       "updatedAt": "2026-09-12T18:59:36Z",
       "latestVersion": "0.7.8",
@@ -1524,7 +1563,7 @@
           "version": "0.7.8",
           "releasedAt": "2026-09-12T18:59:36Z",
           "sizeBytes": 5997579,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1542,7 +1581,8 @@
       "category": "tool",
       "featured": false,
       "isOfficial": true,
-      "stars": 5912,
+      "stars": 5913,
+      "heatScore": 118843,
       "versionDate": "2026-10-23T00:58:55Z",
       "updatedAt": "2026-10-23T00:58:55Z",
       "latestVersion": "1.3.3",
@@ -1557,7 +1597,7 @@
           "version": "1.3.3",
           "releasedAt": "2026-10-23T00:58:55Z",
           "sizeBytes": 5971935,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1576,6 +1616,7 @@
       "featured": false,
       "isOfficial": true,
       "stars": 7910,
+      "heatScore": 710907,
       "versionDate": "2026-09-12T19:28:27Z",
       "updatedAt": "2026-09-12T19:28:27Z",
       "latestVersion": "12.2",
@@ -1590,7 +1631,7 @@
           "version": "12.2",
           "releasedAt": "2026-09-12T19:28:27Z",
           "sizeBytes": 11137885,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1606,7 +1647,7 @@
       "summary": "口碑极佳的开源 PSP 高清模拟器，支持 Vulkan 渲染、倍线画质与蓝牙手柄映射。",
       "releaseNotes": "PPSSPP is a cross-platform PSP emulator. See the release announcement for what's new, and the downloads page for all platforms.",
       "category": "game",
-      "featured": false,
+      "featured": true,
       "isOfficial": true,
       "stars": 15391,
       "versionDate": "2026-12-22T18:07:30Z",
@@ -1622,7 +1663,7 @@
           "releaseUrl": "https://github.com/hrydgard/ppsspp/releases/tag/v2.0.2",
           "version": "2.0.2",
           "releasedAt": "2026-12-22T18:07:30Z",
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1639,7 +1680,7 @@
       "category": "game",
       "featured": false,
       "isOfficial": true,
-      "stars": 16008,
+      "stars": 16009,
       "versionDate": "2026-12-24T06:38:26Z",
       "updatedAt": "2026-12-24T06:38:26Z",
       "minOsVersion": "8.0",
@@ -1651,7 +1692,7 @@
           "url": "https://github.com/dolphin-emu/dolphin/releases",
           "releaseUrl": "https://github.com/dolphin-emu/dolphin/releases",
           "releasedAt": "2026-12-24T06:38:26Z",
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1670,6 +1711,7 @@
       "featured": false,
       "isOfficial": true,
       "stars": 4629,
+      "heatScore": 106004,
       "versionDate": "2026-04-21T08:52:05Z",
       "updatedAt": "2026-04-21T08:52:05Z",
       "latestVersion": "1.17.0",
@@ -1684,7 +1726,7 @@
           "version": "1.17.0",
           "releasedAt": "2026-04-21T08:52:05Z",
           "sizeBytes": 11985230,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1716,7 +1758,7 @@
           "releaseUrl": "https://github.com/Anuken/Mindustry/releases/tag/v160.9",
           "version": "160.9",
           "releasedAt": "2026-12-21T23:21:02Z",
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1734,7 +1776,8 @@
       "category": "game",
       "featured": false,
       "isOfficial": true,
-      "stars": 7006,
+      "stars": 7005,
+      "heatScore": 66701,
       "versionDate": "2026-12-17T05:00:09Z",
       "updatedAt": "2026-12-17T05:00:09Z",
       "latestVersion": "4.0.4",
@@ -1749,7 +1792,7 @@
           "version": "4.0.4",
           "releasedAt": "2026-12-17T05:00:09Z",
           "sizeBytes": 30575830,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1781,7 +1824,7 @@
           "releaseUrl": "https://github.com/scummvm/scummvm/releases/tag/v2026.4.0",
           "version": "2026.4.0",
           "releasedAt": "2026-10-11T18:04:33Z",
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]
@@ -1800,6 +1843,7 @@
       "featured": false,
       "isOfficial": true,
       "stars": 2033,
+      "heatScore": 261006,
       "versionDate": "2026-01-15T22:26:35Z",
       "updatedAt": "2026-01-15T22:26:35Z",
       "latestVersion": "1.5.0",
@@ -1814,7 +1858,7 @@
           "version": "1.5.0",
           "releasedAt": "2026-01-15T22:26:35Z",
           "sizeBytes": 17912484,
-          "lastCheckedAt": "2026-12-24T22:51:04.627Z",
+          "lastCheckedAt": "2026-12-25T01:10:39.760Z",
           "status": "ok"
         }
       ]

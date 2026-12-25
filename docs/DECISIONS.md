@@ -315,3 +315,11 @@
 - **私网/局域网 HTTP 源与 SWR 刷新机制**：放宽自定义源 URL 校验支持 `http://`（兼容 Tailscale `100.x`、局域网、`localhost`、`*.local` 与端口）；iOS 端走原生 `CapacitorHttp` 并在 `Info.plist` 启用 `NSAllowsArbitraryLoads=true`，HTTPS 网页版直连受阻时给出精确 Mixed Content 引导提示。新增 `customSourceCache.ts`（`polaris:custom-source-cache:v1`）：切至自定义源优先 0ms 渲染缓存，单源与顶部「全部刷新」强制绕缓存并 Toast 反馈结果，超过 30 分钟后台静默刷新（静默失败不弹报错 Toast）。
 - **默认跟随系统与自身图标回退**：新用户默认主题由 `dark` 改为 `system`（`AppLayout.astro` 防闪烁脚本与 `storage.ts` 同步更新，老用户已选偏好不变）。当自定义源内的 Polaris 自身条目返回 GitHub 默认头像时，前端自动回退为本地自适应北极星图标，并发布静态 `/apple-touch-icon.png` 供上游 `ipa-source` 直接引用。
 - **重打 Tag 自动公开发版**：`build-ipa.yml` 的 `gh release edit` 强制追加 `--draft=false --tag "${TAG_NAME}"` 并同步 v0.3.3 更新日志，避免重打 tag 后 GitHub 将旧 Release 转为草稿导致新产物停留在 Draft 状态。
+
+
+## 2026-12-25 (main · v0.4.0)：无限应用库闭环、隐藏装机热度、收藏即追踪、跨源搜索与原生微质感
+
+- **搜 GitHub → 无限应用库与隐藏热度排序**：GitHub 公开搜索结果统一复用 `AppCard`（展开按需解析 Latest Release `.ipa`/`.apk` 资产并启用分裂转签/镜像直链），混排列表才显示 `IPA`/`APK` 微标。管线单次拉取 `/releases?per_page=5` 累加对应平台安装包 `download_count` 生成隐藏字段 `heatScore`（卡片不显数字）；「高星热门」更名「精选库」，新增 `热度` / `高星` / `最近更新` / `宝藏精选`（`featured: true`）排序筛选；详情抽屉按需懒加载最近 5 个含安装包的 `历史版本`，超过 180 天 / 1 年未发版显示弱色停更预警。
+- **收藏即追踪与高频主场重构**：砍掉「已下载」分组，收藏任意应用即记录 `trackedVersion` 纳入更新雷达，转签/下载/`标为已装` 自动推进并消红点；移除站内更新提示弹窗 `#polaris-update-popup`；顶部改为单行 `44px` 两格分段条（`全部 N` | `可更新 M`）+ 并排刷新按钮，支持可更新置顶、常用置顶（Pin）与点击版本对比条直看更新日志。
+- **自定义源跨源搜索与克制源生态**：常驻跨源搜索框（命中含折叠源并标注 `来自 XXX 源`）、多源筛选胶囊、主动点击「粘贴并添加」（严禁启动自动读剪贴板）；推荐公开源扩为 4 个官方/开源标杆源并标注「第三方公开源」，非 URL 关键词支持一键检索 `topic:altsource` GitHub 开源源。
+- **设置内联化与 iOS 18 原生微质感**：外观改为内联 `浅色 | 深色 | 系统`、新增内联默认首页 `应用 | 收藏`；移除通知行冗余「立即检查」按钮、新增可选「6 天重签提醒」；补齐公开 Telegram 交流反馈群与 GitHub Issues 入口，`capbeard` 仅克制展示于「关于 Polaris」与 `README.md`；补齐 `AppIcon-Tinted.png`（Any/Dark/Tinted 三版）、接入 `@capacitor/haptics` 轻触觉反馈，`ShareExtension` 同时支持导入 JSON 源与 GitHub 仓库。

@@ -8,6 +8,7 @@ export interface NativeCapabilities {
   app: boolean;
   appLauncher: boolean;
   localNotifications: boolean;
+  haptics: boolean;
   /** MVP 无 APNs 服务端，严格为 false，禁止展示假入口 */
   pushNotifications: false;
   /** 仅真实探测到 iCloud 容器能力才为 true，MVP 默认隐藏入口 */
@@ -57,6 +58,7 @@ export function getNativeCapabilities(): NativeCapabilities {
     app: hasPlugin('App'),
     appLauncher: hasPlugin('AppLauncher'),
     localNotifications: hasPlugin('LocalNotifications'),
+    haptics: hasPlugin('Haptics'),
     pushNotifications: false,
     icloudSync: false,
     appGroup: false
