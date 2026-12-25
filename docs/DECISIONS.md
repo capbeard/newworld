@@ -338,3 +338,17 @@
 - **更新说明 5s 超时与 4 态机**：`fetchLatestGitHubReleaseBody` 与 `fetchReleaseNotesWithStatus` 统一加 5s `AbortController` 超时保护（仅缓存 `success`/`empty`，不缓存 `error` 以便重试）；`AppCard` 清理 `useEffect` 不稳定引用依赖，严格渲染 `loading` / `success` / `empty`（「该版本暂无更新说明」）/ `error`（错误原因 + 「重试」按钮），绝不阻塞下方「前往官方仓库」与「历史版本」。
 - **自定义源支持 Android `.apk`**：扩展现有 AltSource / Polaris JSON 解析器识别 `.apk` 链接、`apkURL`、`platform: "android"` 与 `type: "apk"`（不接入 F-Droid 巨型 `index-v2.json`）；`.apk` 条目自动隐藏 `[LCSign | ▾]` 转签按钮并切换右侧为实心 `[下载]`，展示平台徽标，且 `FavoritesPanel`、`AppLayout` 底栏红点与本地通知均合并 `customSourceCache` 实时追踪版本。
 - **GitHub Token 真实 `/rate_limit` 校验**：取消「非空即静态显示 `5,000 次/时`」逻辑；点击「保存」先携带 Bearer Token 请求 `GET /rate_limit`（5s 超时，不消耗配额，绝不打印日志或随备份导出）；`200` 展示真实剩余额度、`401/403` 拒绝保存并红字报错、`network-error` 允许先存本地并诚实提示待验证，同时提供「测试」按钮与展开静默刷新。
+
+## 2026-12-25 · v0.4.1 收藏降噪与暂停追踪
+
+- 收藏卡片正常状态静默，仅在发现新版本时醒目展示更新对比条，消灭假红点噪音。
+- 展开区新增单应用「暂停追踪」开关：暂停后不计入可更新、不亮红点、跳过联网检查与本地通知。
+- 收藏严格按「可更新 > 已置顶 > 普通」三层排序，未置顶卡片不显示空心钉子。
+- 2 个及以上自定义源默认折叠为紧凑概览卡，并记忆会话内选中源。
+
+## 2026-12-25 · v0.4.2 液态玻璃与分体底栏
+
+- 视觉体系升级：浅色苹果冷灰 `#F2F2F7` + 纯白卡片 + 曜石黑主按钮，深色 `#090B10` + 卡片顶部 1px 镜面高光；固定悬浮层（顶栏、底栏、弹窗、Toast）启用 `blur(24px) saturate(180%)` 液态玻璃，滚动卡片零模糊滤镜保 120Hz；卡片移除彩色胶囊，收敛为一行纯文字元数据与无框实心星标。
+- 分体底栏：左侧 3 栏胶囊 Dock（Apple 层级化双层透叠定制图标）+ 右侧等高 54px 独立正圆液态玻璃搜索按钮；全局搜索浮层按「收藏 / 已订自定义源 / 精选库 / GitHub 公开仓库」四维分组实时检索，支持 `/`、`Cmd/Ctrl+K` 唤起；三页顶部冗余搜索框移除。
+- 全新 A+ 极简光学切面应用图标（北极星 + 单道雷达缺口弧线 + 暖金锁相点，8 切面无接缝），同步 iOS 18 Light / Dark / Tinted 三版与 Web/PWA 全尺寸资产。
+- ATS 保持开启（`NSAllowsArbitraryLoads`），以支持 Tailscale / 局域网 `http://` 自定义源直连；公网源仍由前端 URL 白名单分级约束。

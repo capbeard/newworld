@@ -1,4 +1,4 @@
-# 新世界：定版交接稿（历史归档 · 已由 Polaris v0.4.0 取代）
+# 新世界：定版交接稿（历史归档 · 已由 Polaris v0.4.2 取代）
 
 > [!NOTE]
 > 本文档为 2026-12-17 历史交接稿，仅作追溯留档。**当前有效产品规格与状态**请以 [DECISIONS.md](DECISIONS.md)、[STATE.md](STATE.md) 与 [README.md](../README.md) 为准（现行形态：**Polaris v0.4.0**，生产域名 `https://polaris.finn199502.workers.dev/`、`wrangler.jsonc` 服务名 `polaris`；旧域名 `https://newworld.finn199502.workers.dev/` 已断开 Git 自动部署并保留为独立 301 跳转桩（`ENABLE_LEGACY_REDIRECT=true` + `assets.run_worker_first=true`）；三底栏 **应用 / 收藏 / 设置**，已彻底下线私服容器、「今日种草」、RSS/TG 信息流管线与 Telegram 推送残留）。
