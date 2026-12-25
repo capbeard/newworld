@@ -10,7 +10,7 @@
 [![iOS Unsigned IPA](https://img.shields.io/badge/iOS-Unsigned%20IPA-111827?style=flat-square&logo=apple&logoColor=white)](https://github.com/capbeard/polaris/releases)
 [![Live PWA](https://img.shields.io/badge/PWA-Online-0ea5e9?style=flat-square&logo=cloudflare&logoColor=white)](https://polaris.finn199502.workers.dev/)
 [![Downloads](https://img.shields.io/github/downloads/capbeard/polaris/total?style=flat-square&color=8b5cf6&label=Downloads)](https://github.com/capbeard/polaris/releases)
-[![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](https://github.com/capbeard/polaris)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg?style=flat-square)](https://github.com/capbeard/polaris/blob/main/LICENSE)
 
 **[立即打开在线 PWA](https://polaris.finn199502.workers.dev/) · [下载最新 iOS IPA](https://github.com/capbeard/polaris/releases/latest) · [快速上手](#快速上手)**
 
@@ -118,4 +118,4 @@ iOS 未签名 IPA 由 `.github/workflows/build-ipa.yml` 在 `macos-latest` 上�
 - 仓库原名 `capbeard/newworld`，已更名为 `capbeard/polaris`。
 - 线上生产域名：`https://polaris.finn199502.workers.dev/`（旧域名 `newworld.finn199502.workers.dev` 保留为独立 301 跳转桩）。
 - 反馈与交流：[Telegram 交流反馈群](https://t.me/newworld_app) · [GitHub Issues](https://github.com/capbeard/polaris/issues)
-- 由开发者 `capbeard` 开源维护（MIT License）。本项目仅聚合公开开源项目官方直链，不托管安装包、不提供签名服务或证书销售，不对第三方应用作安全担保。
+- 由开发者 `capbeard` 开源维护（[AGPL-3.0](LICENSE)）。本项目仅聚合公开开源项目官方直链，不托管安装包、不提供签名服务或证书销售，不对第三方应用作安全担保。
